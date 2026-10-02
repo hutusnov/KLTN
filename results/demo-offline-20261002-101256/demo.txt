@@ -1,0 +1,60 @@
+OFFLINE DEMO: synthetic observations; no Kubernetes connectivity measured.
+
+CASE: match
+# NetPolGuard TAM/OAM report
+
+Status: **pass**; exit code: 0.
+
+Coverage: 2/2 relations. Scope: declared plan, offline validation.
+
+| Relation | Expected | Classification |
+|---|---|---|
+| database-to-frontend | deny | match |
+| frontend-to-database | allow | match |
+
+Untested/inconclusive is not a successful connectivity check. See JSON and OAM for per-attempt evidence.
+
+CLI exit code: 0; expected: 0
+
+CASE: under-and-over-permission
+# NetPolGuard TAM/OAM report
+
+Status: **drift**; exit code: 1.
+
+Coverage: 2/2 relations. Scope: declared plan, offline validation.
+
+| Relation | Expected | Classification |
+|---|---|---|
+| database-to-frontend | deny | over-permission |
+| frontend-to-database | allow | under-permission |
+
+Untested/inconclusive is not a successful connectivity check. See JSON and OAM for per-attempt evidence.
+
+CLI exit code: 1; expected: 1
+
+CASE: missing-attempt
+# NetPolGuard TAM/OAM report
+
+Status: **inconclusive**; exit code: 3.
+
+Coverage: 1/2 relations. Scope: declared plan, offline validation.
+
+| Relation | Expected | Classification |
+|---|---|---|
+| database-to-frontend | deny | match |
+| frontend-to-database | allow | inconclusive |
+
+Untested/inconclusive is not a successful connectivity check. See JSON and OAM for per-attempt evidence.
+
+CLI exit code: 3; expected: 3
+
+CASE: wrong-tam-hash
+# NetPolGuard TAM/OAM report
+
+Status: **invalid**; exit code: 2.
+
+| Path | Code | Message |
+|---|---|---|
+| /metadata/tamSha256 | tam.mismatch | OAM belongs to different TAM content. |
+
+CLI exit code: 2; expected: 2

@@ -1,0 +1,127 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "ObservedAccessMatrix",
+  "metadata": {
+    "runId": "example-run",
+    "tamSha256": "09842a478b98c57e395e3158c0aa613374bc224cf64069e43fc856d99a7c77e6"
+  },
+  "strategy": "full-matrix",
+  "config": {
+    "attempts": 2,
+    "timeoutSeconds": 3,
+    "retryIntervalSeconds": 1,
+    "settleSeconds": 5
+  },
+  "plan": [
+    {
+      "id": "probe-1",
+      "relationId": "frontend-to-database",
+      "source": {
+        "namespace": "shop",
+        "pod": "probe-frontend",
+        "uid": "fixture-source-1",
+        "ip": "10.0.0.10",
+        "node": "worker-1",
+        "labels": {
+          "app": "frontend"
+        }
+      },
+      "destination": {
+        "namespace": "data",
+        "pod": "database-0",
+        "uid": "fixture-destination-1",
+        "ip": "10.0.0.20",
+        "node": "worker-2",
+        "labels": {
+          "app": "database"
+        }
+      },
+      "port": 5432,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-2",
+      "relationId": "database-to-frontend",
+      "source": {
+        "namespace": "data",
+        "pod": "database-0",
+        "uid": "fixture-destination-1",
+        "ip": "10.0.0.20",
+        "node": "worker-2",
+        "labels": {
+          "app": "database"
+        }
+      },
+      "destination": {
+        "namespace": "shop",
+        "pod": "probe-frontend",
+        "uid": "fixture-source-1",
+        "ip": "10.0.0.10",
+        "node": "worker-1",
+        "labels": {
+          "app": "frontend"
+        }
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    }
+  ],
+  "attempts": [
+    {
+      "probeId": "probe-1",
+      "number": 1,
+      "startedAt": "2026-09-28T00:00:00Z",
+      "finishedAt": "2026-09-28T00:00:03Z",
+      "outcome": "connected",
+      "reason": "Synthetic example, not cluster evidence.",
+      "checks": {
+        "workloadsReady": true,
+        "listenerVerified": true,
+        "controlsHealthy": true,
+        "policySettled": true
+      }
+    },
+    {
+      "probeId": "probe-1",
+      "number": 2,
+      "startedAt": "2026-09-28T00:00:05Z",
+      "finishedAt": "2026-09-28T00:00:08Z",
+      "outcome": "connected",
+      "reason": "Synthetic example, not cluster evidence.",
+      "checks": {
+        "workloadsReady": true,
+        "listenerVerified": true,
+        "controlsHealthy": true,
+        "policySettled": true
+      }
+    },
+    {
+      "probeId": "probe-2",
+      "number": 1,
+      "startedAt": "2026-09-28T00:00:00Z",
+      "finishedAt": "2026-09-28T00:00:03Z",
+      "outcome": "timeout",
+      "reason": "Synthetic example, not cluster evidence.",
+      "checks": {
+        "workloadsReady": true,
+        "listenerVerified": true,
+        "controlsHealthy": true,
+        "policySettled": true
+      }
+    },
+    {
+      "probeId": "probe-2",
+      "number": 2,
+      "startedAt": "2026-09-28T00:00:05Z",
+      "finishedAt": "2026-09-28T00:00:08Z",
+      "outcome": "timeout",
+      "reason": "Synthetic example, not cluster evidence.",
+      "checks": {
+        "workloadsReady": true,
+        "listenerVerified": true,
+        "controlsHealthy": true,
+        "policySettled": true
+      }
+    }
+  ]
+}

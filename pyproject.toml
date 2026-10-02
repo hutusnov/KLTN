@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netpolguard"
+version = "0.1.0"
+description = "Intent-aware Kubernetes NetworkPolicy regression testing"
+requires-python = ">=3.11"
+dependencies = ["jsonschema==4.25.1", "PyYAML==6.0.3"]
+
+[project.scripts]
+netpolguard = "netpolguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"netpolguard.tam" = ["*.schema.json"]
+"netpolguard.oam" = ["*.schema.json"]

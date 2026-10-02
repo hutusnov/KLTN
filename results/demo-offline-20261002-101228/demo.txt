@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "D:\STUDY\KLTN\docs\demo-offline.py", line 7, in <module>
+    from netpolguard.cli import main
+  File "D:\STUDY\KLTN\src\netpolguard\cli.py", line 6, in <module>
+    from .tam import Issue, TamInputError, load_tam, validate_tam
+  File "D:\STUDY\KLTN\src\netpolguard\tam\__init__.py", line 3, in <module>
+    from .validation import Issue, TamInputError, load_tam, validate_tam
+  File "D:\STUDY\KLTN\src\netpolguard\tam\validation.py", line 8, in <module>
+    from jsonschema import Draft202012Validator
+  File "D:\STUDY\KLTN\.venv\Lib\site-packages\jsonschema\__init__.py", line 16, in <module>
+    from jsonschema.validators import (
+  File "D:\STUDY\KLTN\.venv\Lib\site-packages\jsonschema\validators.py", line 20, in <module>
+    from jsonschema_specifications import REGISTRY as SPECIFICATIONS
+  File "D:\STUDY\KLTN\.venv\Lib\site-packages\jsonschema_specifications\__init__.py", line 11, in <module>
+    REGISTRY = (_schemas() @ _EMPTY_REGISTRY).crawl()
+                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+  File "D:\STUDY\KLTN\.venv\Lib\site-packages\referencing\_core.py", line 389, in __rmatmul__
+    for resource in new:
+                    ^^^
+  File "D:\STUDY\KLTN\.venv\Lib\site-packages\jsonschema_specifications\_core.py", line 32, in _schemas
+    for child in version.iterdir():
+                 ^^^^^^^^^^^^^^^^^
+  File "C:\Users\CHT\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1056, in iterdir
+    for name in os.listdir(self):
+                ^^^^^^^^^^^^^^^^
+NotADirectoryError: [WinError 267] The directory name is invalid: 'D:\\STUDY\\KLTN\\.venv\\Lib\\site-packages\\jsonschema_specifications\\schemas\\desktop.ini'

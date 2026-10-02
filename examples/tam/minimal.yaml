@@ -1,0 +1,33 @@
+apiVersion: netpolguard/v1alpha1
+kind: TargetAccessMatrix
+metadata:
+  name: example-shop
+  revision: "example-1"
+  description: Illustrative intent only; not a verified benchmark baseline.
+workloads:
+  - id: frontend
+    namespace: shop
+    kind: Deployment
+    name: frontend
+    matchLabels:
+      app: frontend
+  - id: database
+    namespace: data
+    kind: StatefulSet
+    name: database
+    matchLabels:
+      app: database
+relations:
+  - id: frontend-to-database
+    source: frontend
+    destination: database
+    port: 5432
+    protocol: TCP
+    expected: allow
+  - id: database-to-frontend
+    source: database
+    destination: frontend
+    port: 8080
+    protocol: TCP
+    expected: deny
+    rationale: Database must not initiate connections to the frontend.

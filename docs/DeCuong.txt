@@ -1,0 +1,160 @@
+ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH
+TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN
+KHOA MẠNG MÁY TÍNH VÀ TRUYỀN THÔNG
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc Lập - Tự Do - Hạnh Phúc
+
+ĐỀ CƯƠNG CHI TIẾT KHÓA LUẬN TỐT NGHIỆP
+HỌC KỲ 1 NĂM HỌC 2026 - 2027
+
+Tên đề tài:
+-	Tên tiếng Việt: Giải pháp kiểm thử hồi quy chính sách mạng và hỗ trợ khắc phục bằng trí tuệ nhân tạo cho hệ thống Kubernetes
+-	Tên tiếng Anh: NetPolGuard: A solution for intent-aware NetworkPolicy regression testing with artificial intelligence-assisted remediation for Kubernetes systems
+Cán bộ hướng dẫn: ThS. Trần Thị Dung
+Thời gian thực hiện: Từ ngày 1/09/2026 đến ngày 10/01/2027
+Sinh viên thực hiện:
+Cáp Hữu Tú – 23521696 – MMTT2023.3 – 0345474746
+Nguyễn Quốc Việt – 23521782 – MMTT2023.3 – 0941663458
+Nội dung đề tài:
+1. Tổng quan đề tài
+Chính sách mạng (NetworkPolicy) kiểm soát lưu lượng giữa các Pod/khối lượng công việc theo không gian tên, nhãn, cổng và giao thức. Khi cấu hình, nhãn hoặc dịch vụ thay đổi nhưng chính sách không được cập nhật tương ứng, hệ thống có thể bị mở thừa quyền hoặc chặn kết nối hợp lệ. Nghiên cứu Inside Job (2025) [1] phát hiện 634 lỗi cấu hình mạng trên 287 ứng dụng Kubernetes mã nguồn mở, cho thấy đây là vấn đề thực tế đáng kể.
+Các nghiên cứu liên quan đã giải quyết nhiều phần riêng của bài toán: NPV [2] tập trung kiểm chứng chính sách mạng nhanh và có khả năng mở rộng; KUBETEUS [3] tập trung sinh chính sách; Intent-Driven Network Isolation [6] chuyển ý định mức cao thành chính sách; Inside Job [1] phát hiện lỗi từ hành vi kết nối thực tế. Các nghiên cứu về lỗi cấu hình Kubernetes [4], bộ chuẩn công cụ phát hiện lỗi [5] và hỗ trợ sửa cấu hình bằng mô hình ngôn ngữ lớn [7] cung cấp thêm cơ sở cho phát hiện và khắc phục sai lệch.
+Trong phạm vi tài liệu khảo sát, chưa có hướng tập trung trực tiếp vào kiểm thử hồi quy chính sách mạng ở cấp ý định kết nối của ứng dụng tại thời điểm Pull Request bằng cách dùng đặc tả do nhà phát triển khai báo làm điểm tham chiếu, kiểm chứng động trên Kubernetes và đối chiếu hành vi sau thay đổi.
+Khả năng phát hiện cần được đánh giá định lượng bằng bộ chuẩn đột biến chuyên biệt cho chính sách mạng có nhãn đúng đã biết trước, với các toán tử đột biến dựa trên nhóm lỗi thực nghiệm [1], [4], [5].
+Từ khoảng trống trên, khóa luận đề xuất NetPolGuard, phương pháp kiểm thử hồi quy chính sách mạng tích hợp CI/CD. Nhà phát triển khai báo Ma trận truy cập mục tiêu (Target Access Matrix, TAM); NetPolGuard thăm dò kết nối để tạo Ma trận truy cập quan sát (Observed Access Matrix, OAM) và đối chiếu với TAM nhằm phát hiện sai lệch trước khi hợp nhất thay đổi.
+NetPolGuard so sánh hai chiến lược: thăm dò toàn ma trận kiểm tra toàn bộ quan hệ cần kiểm chứng, còn thăm dò nhận biết thay đổi chỉ kiểm tra phạm vi có khả năng bị ảnh hưởng bởi Pull Request. Hai chiến lược được đánh giá theo khả năng phát hiện, số lượt thăm dò và thời gian thực thi.
+AI được dùng ở mức hỗ trợ khắc phục: giải thích sai lệch và đề xuất bản vá YAML. Bản vá chỉ được kiểm chứng trong môi trường cô lập và do nhà phát triển quyết định áp dụng; AI không quyết định kết quả CI/CD hoặc tự thay đổi môi trường thật.
+2. Mục tiêu của đề tài
+Mục tiêu tổng quát: đề xuất và đánh giá phương pháp kiểm thử hồi quy chính sách mạng dựa trên ý định kết nối trong CI/CD cho Kubernetes, hiện thực bằng nguyên mẫu NetPolGuard và đánh giá cơ chế AI hỗ trợ khắc phục.
+Mục tiêu cụ thể:
+1.	Xây dựng mô hình biểu diễn ý định kết nối và cơ chế quan sát hành vi kết nối thực tế trong hệ thống Kubernetes thông qua Ma trận truy cập mục tiêu (TAM) và Ma trận truy cập quan sát (OAM).
+2.	Xây dựng cơ chế phát hiện hồi quy chính sách mạng bằng hai chiến lược thăm dò, phân loại so khớp, thừa quyền và thiếu quyền, đồng thời tích hợp vào CI/CD.
+3.	Xây dựng bộ chuẩn đột biến chuyên biệt cho chính sách mạng, gồm danh mục toán tử dựa trên các nhóm lỗi thực nghiệm và nhãn đúng đã biết trước.
+4.	Xây dựng và đánh giá cơ chế AI giải thích sai lệch và đề xuất bản vá YAML, với bản vá được kiểm chứng tự động trong môi trường cô lập trước khi nhà phát triển xem xét áp dụng.
+3. Phạm vi đề tài
+Về mặt kỹ thuật, đề tài tập trung vào chính sách mạng ở tầng L3/L4 trong hệ thống vi dịch vụ trên Kubernetes, không xử lý chính sách tầng L7 như HTTP path, HTTP method hoặc JWT authorization.
+Đánh giá thực nghiệm chính sử dụng TeaStore, Online Boutique và Train Ticket làm ba hệ thống cơ sở để xây dựng các cấu hình quy mô nhỏ, trung bình và lớn.
+Nhóm cố định phiên bản triển khai, thống kê số dịch vụ, Pod, container và quan hệ kết nối; các Pod hệ thống Kubernetes/CNI và Pod phục vụ kiểm thử được thống kê riêng.
+Ba mức thí nghiệm dự kiến gồm 10–15, 25–35 và 50–80 Pod, được tạo từ cấu hình cơ sở bằng cách điều chỉnh số bản sao dịch vụ không trạng thái khi cần. Đây là cấu hình giả lập quy mô vận hành, không phải môi trường sản xuất thực tế.
+Sock Shop và OpenTelemetry Demo là các trường hợp kiểm chứng mở rộng nếu tiến độ và tài nguyên cho phép.
+Đề tài không sử dụng dữ liệu hoặc thông tin xác thực sản xuất. Các hướng mở rộng, chỉ thực hiện nếu tiến độ và tài nguyên cho phép, gồm: kiểm chứng trên bộ thực thi chính sách mạng khác (Calico, Antrea) để đánh giá tính khả chuyển của phương pháp, và kiểm chứng trên Kubernetes quản trị bởi nhà cung cấp đám mây (GKE, AKS hoặc EKS) bằng tài khoản dùng thử.
+Về mặt thời gian, đề tài được thực hiện trong học kỳ 1 năm học 2026-2027 (từ 09/2026 đến 01/2027).
+4. Đối tượng đề tài
+Đối tượng nghiên cứu là cấu hình chính sách mạng, hành vi kết nối của hệ thống vi dịch vụ Kubernetes và quy trình kiểm thử hồi quy trong CI/CD; đối tượng hướng đến là đội ngũ DevOps/SRE cần kiểm chứng chính sách trước khi hợp nhất thay đổi.
+5. Phương pháp nghiên cứu tổng thể
+Đề tài kết hợp thiết kế hệ thống và đánh giá thực nghiệm: thiết kế TAM/OAM và cơ chế phát hiện, xây dựng NetPolGuard và bộ chuẩn đột biến, thực hiện thí nghiệm, sau đó tích hợp và đánh giá cơ chế AI hỗ trợ khắc phục.
+Kiến trúc NetPolGuard gồm 4 lớp: lớp biểu diễn ý định và quan sát kết nối (TAM/OAM) → lớp phát hiện sai lệch và tích hợp CI/CD → lớp đánh giá bằng bộ chuẩn đột biến → lớp hỗ trợ khắc phục bằng AI.
+Mô hình triển khai thực nghiệm:
+Toàn bộ hạ tầng thực nghiệm được triển khai trên NC Cloud (nền tảng OpenStack), gồm ba thành phần với tổng 40 vCPU và 80 GB RAM:
+-	Cụm đánh giá thực nghiệm: 1 nút control-plane (m1.large: 4 vCPU, 8 GB RAM) và 3 nút worker (m1.xlarge: 8 vCPU, 16 GB RAM mỗi nút), tổng 28 vCPU và 56 GB RAM, đáp ứng mức thí nghiệm lớn nhất 50–80 Pod. Mỗi nút dùng ổ khởi động 100 GB để chứa image container của các ứng dụng bộ chuẩn.
+-	Máy chủ CI: một máy ảo m1.large (4 vCPU, 8 GB RAM, ổ khởi động 100 GB) chạy self-hosted runner, dựng cụm Kubernetes tạm bằng kind cho mỗi Pull Request và hủy sau khi kiểm thử.
+-	Nút mô-đun AI: một máy ảo m1.xlarge (8 vCPU, 16 GB RAM) chạy mô hình ngôn ngữ lớn chuyên mã nguồn đã lượng tử hóa, suy luận trên CPU do hạ tầng không cấp GPU.
+Phiên bản Kubernetes, Cilium và cấu hình tài nguyên của từng nút được cố định và giữ nguyên giữa các lần chạy để bảo đảm khả năng so sánh kết quả.
+Quy trình triển khai hệ thống:
+-	Cấp phát hạ tầng: sử dụng Terraform với provider OpenStack để tạo máy ảo, mạng nội bộ, nhóm bảo mật và ổ đĩa theo cấu hình đã khai báo, bảo đảm hạ tầng có thể tái lập nguyên trạng khi cần chạy lại thí nghiệm.
+-	Cài đặt cụm Kubernetes: dùng Ansible để cài đặt Kubernetes trên các máy ảo đã cấp phát, sau đó cài Cilium làm bộ thực thi chính sách mạng bằng Helm với phiên bản và tham số được cố định.
+-	Triển khai ứng dụng bộ chuẩn: mỗi ứng dụng được triển khai vào một không gian tên riêng từ manifest hoặc Helm chart của dự án gốc, cố định theo phiên bản đã chọn và không chỉnh sửa mã ứng dụng.
+-	Triển khai NetPolGuard: công cụ được đóng gói thành image container và bản thực thi CLI; trong CI, CLI chạy trên runner, còn các Pod thăm dò được NetPolGuard tạo và thu hồi trực tiếp trong cụm.
+-	Triển khai mô-đun AI: mô hình ngôn ngữ lớn đã lượng tử hóa được phục vụ qua API nội bộ trên nút dành riêng, chỉ cho phép truy cập từ trong mạng nội bộ của hạ tầng thí nghiệm.
+-	Quản lý cấu hình: toàn bộ mã Terraform, playbook Ansible, manifest ứng dụng, TAM và chính sách mạng cơ sở được lưu trong kho Git của đề tài để bảo đảm khả năng tái lập và truy vết thay đổi.
+Hình dưới đây minh họa nhánh triển khai phục vụ kiểm thử CI/CD; cụm Kubernetes cố định dùng cho đánh giá thực nghiệm được mô tả riêng trong phần trên.
+ 
+Hình 1. Mô hình triển khai NetPolGuard trong quy trình CI/CD
+Cụm tạm dùng để kiểm tra chức năng và các quan hệ bị ảnh hưởng; các thí nghiệm toàn ma trận và khả năng mở rộng 10–15, 25–35, 50–80 Pod chạy trên cụm cố định với phiên bản Kubernetes/Cilium và tài nguyên được giữ nguyên giữa các lần chạy.
+Trên mỗi ứng dụng, TAM được xác định từ kiến trúc và luồng kết nối kỳ vọng. Sau khi xác nhận ứng dụng hoạt động khi chưa có chính sách giới hạn, nhóm áp dụng chính sách mạng cơ sở và thăm dò toàn ma trận; chỉ khi OAM phù hợp TAM mới chốt cấu hình nền cho thí nghiệm hồi quy và đột biến.
+Khi có Pull Request, NetPolGuard triển khai phiên bản cần kiểm thử, phân tích phạm vi ảnh hưởng, thăm dò để tạo OAM, đối chiếu TAM và trả trạng thái đạt/không đạt cùng báo cáo so khớp, thừa quyền hoặc thiếu quyền; nếu có sai lệch, AI có thể đề xuất bản vá để kiểm chứng trong môi trường cô lập.
+6. Nội dung triển khai
+Nhóm nội dung 1: Thiết kế mô hình biểu diễn ý định truy cập và cơ chế quan sát kết nối thực tế
+Nội dung:
+-	Thiết kế TAM dạng YAML biểu diễn quan hệ nguồn, đích, cổng và giao thức; sinh OAM từ kết quả thăm dò.
+-	Xây dựng bộ thăm dò để kiểm tra khả năng kết nối thực tế giữa các khối lượng công việc trên Kubernetes.
+Phương pháp:
+-	Xây dựng lược đồ TAM, ánh xạ dịch vụ/khối lượng công việc với tài nguyên Kubernetes và kiểm tra tham chiếu, cổng/giao thức, quan hệ trùng lặp hoặc mâu thuẫn.
+-	Thăm dò chủ động bằng Pod chuyên dụng do NetPolGuard quản lý, không phụ thuộc công cụ trong container ứng dụng; Pod thăm dò mô phỏng danh tính nguồn và chỉ chạy sau khi ứng dụng cùng chính sách mạng sẵn sàng.
+Nhóm nội dung 2: Xây dựng cơ chế phát hiện sai lệch chính sách mạng và tích hợp vào CI/CD
+Nội dung:
+-	Xây dựng bộ phân tích thay đổi và bộ lập kế hoạch thăm dò để xác định tài nguyên, quan hệ kết nối bị ảnh hưởng và các trường hợp cần kiểm tra.
+-	Xây dựng bộ so sánh TAM/OAM và phân loại kết quả thành so khớp, thừa quyền, thiếu quyền.
+-	Đóng gói NetPolGuard thành CLI, sinh báo cáo/mã thoát và tích hợp GitHub Actions cho Pull Request liên quan đến chính sách mạng hoặc cấu hình.
+Phương pháp:
+-	Phân tích Git diff và đồ thị phụ thuộc giữa dịch vụ, nhãn, không gian tên và bộ chọn chính sách để ước lượng phạm vi ảnh hưởng; mở rộng phạm vi khi thay đổi có tác động diện rộng.
+-	Lập kế hoạch gồm cả quan hệ kỳ vọng cho phép và từ chối, sau đó đối chiếu TAM/OAM để phát hiện thiếu quyền và thừa quyền.
+-	So sánh thăm dò toàn ma trận làm cấu hình tham chiếu với thăm dò nhận biết thay đổi theo số lượt thăm dò, khả năng phát hiện và thời gian thực thi.
+-	Kiểm thử toàn bộ quy trình trên cụm Kubernetes tạm trong CI và dùng mã thoát của CLI làm trạng thái cổng kiểm soát CI.
+Nhóm nội dung 3: Xây dựng bộ chuẩn và đánh giá thực nghiệm khả năng phát hiện sai lệch hồi quy chính sách mạng
+Nội dung:
+-	Xây dựng bộ chuẩn đột biến chuyên biệt cho chính sách mạng có nhãn đúng đã biết trước.
+-	Đánh giá trên TeaStore, Online Boutique và Train Ticket ở các mức 10–15, 25–35 và 50–80 Pod; so sánh thăm dò toàn ma trận với thăm dò nhận biết thay đổi.
+-	Kiểm chứng mở rộng trên Sock Shop và OpenTelemetry Demo nếu điều kiện cho phép.
+Phương pháp:
+-	Xây dựng cấu hình cơ sở phù hợp TAM, tạo đột biến có kiểm soát và gán loại sai lệch kỳ vọng cho từng trường hợp.
+-	Bổ sung trường hợp đối chứng không thay đổi ý định kết nối để đo dương tính giả.
+-	Chạy NetPolGuard lặp lại, đối chiếu nhãn đúng và đánh giá Precision, Recall, F1-score, tỷ lệ dương tính giả cùng thời gian dựng cụm, triển khai, thăm dò và tổng chi phí thời gian.
+Nhóm nội dung 4: Xây dựng và đánh giá cơ chế AI hỗ trợ khắc phục sai lệch hồi quy chính sách mạng
+Nội dung:
+-	Xây dựng mô-đun AI giải thích sai lệch và đề xuất bản vá YAML; xây dựng cơ chế sửa lỗi dựa trên quy tắc làm cấu hình cơ sở so sánh đối với các trường hợp có thể ánh xạ tất định.
+-	Kiểm chứng bản vá trong môi trường cô lập và đưa bản vá đạt yêu cầu vào Pull Request dưới dạng gợi ý chỉnh sửa mã.
+Phương pháp:
+-	Khi phát hiện sai lệch, AI nhận TAM/OAM, chính sách hiện tại, không gian tên, nhãn, cổng/giao thức và thay đổi Git để tạo giải thích và bản vá, nhưng không trực tiếp thay đổi môi trường thật.
+-	Bản vá được kiểm chứng theo ba bước: áp dụng trong cụm tạm; chạy lại NetPolGuard để kiểm tra YAML/Kubernetes chấp nhận, sai lệch mục tiêu được sửa và không phát sinh sai lệch mới; cuối cùng nhà phát triển quyết định áp dụng.
+-	Mô hình chính là mô hình ngôn ngữ lớn chuyên mã nguồn triển khai cục bộ; mô hình đám mây và cơ chế sửa lỗi theo quy tắc dùng làm cấu hình cơ sở so sánh. Đánh giá dựa trên tỷ lệ bản vá hợp lệ, được Kubernetes chấp nhận, sửa đúng sai lệch và không tạo sai lệch mới.
+7. Giới hạn của đề tài
+Bên cạnh phạm vi kỹ thuật đã nêu ở Mục 3, đề tài còn có các giới hạn sau:
+-	TAM do nhà phát triển khai báo và là điểm tham chiếu kiểm thử; NetPolGuard chỉ kiểm tra tính hợp lệ cấu trúc/tham chiếu, không tự suy luận ý định nghiệp vụ.
+-	AI chỉ hỗ trợ giải thích và đề xuất bản vá, không quyết định đạt/không đạt hoặc tự áp dụng vào môi trường thật; mô hình đám mây chỉ dùng làm cấu hình so sánh.
+-	Đánh giá trên các ứng dụng mã nguồn mở không bảo đảm kết quả khái quát cho mọi hệ thống Kubernetes.
+-	Thăm dò nhận biết thay đổi phụ thuộc độ chính xác của bộ phân tích phạm vi ảnh hưởng và có thể bỏ sót sai lệch so với thăm dò toàn ma trận; đây là đánh đổi được đo định lượng.
+-	Hạ tầng không có GPU nên mô-đun AI dùng mô hình lượng tử hóa suy luận trên CPU; điều này giới hạn kích thước mô hình và tốc độ sinh bản vá, nên kết quả có thể khác khi dùng mô hình lớn hơn hoặc có GPU.
+8. Phương pháp đánh giá
+NetPolGuard được đánh giá trên bộ chuẩn đột biến có nhãn đúng đã biết trước theo ba nhóm tiêu chí:
+-	Khả năng phát hiện sai lệch: Precision, Recall, F1-score và tỷ lệ dương tính giả. 
+-	Chi phí thực thi: số lượt thăm dò, thời gian triển khai, thời gian thăm dò và tổng chi phí thời gian của quy trình; đồng thời so sánh thăm dò toàn ma trận với thăm dò nhận biết thay đổi.
+-	Khả năng hỗ trợ khắc phục bằng AI: tỷ lệ bản vá YAML hợp lệ, được Kubernetes chấp nhận, khắc phục đúng sai lệch mục tiêu và không tạo sai lệch mới; đồng thời so sánh với cơ chế sửa lỗi theo quy tắc làm cấu hình cơ sở so sánh. 
+Các thí nghiệm thời gian được lặp lại trên cùng cấu hình để tăng độ tin cậy.
+9. Kết quả mong đợi
+Đề tài dự kiến đạt được:
+-	Phương pháp kiểm thử hồi quy dựa trên ý định kết nối và nguyên mẫu NetPolGuard/CLI tích hợp CI/CD, được đánh giá chính trên TeaStore, Online Boutique và Train Ticket.
+-	Bộ chuẩn đột biến có nhãn đúng đã biết trước cùng số liệu Precision, Recall, F1-score, tỷ lệ dương tính giả, số lượt thăm dò và chi phí thời gian; kèm so sánh hai chiến lược thăm dò.
+-	Cơ chế AI hỗ trợ khắc phục dạng chạy thử, được kiểm chứng về tính hợp lệ, khả năng sửa đúng sai lệch và không tạo sai lệch mới.
+-	Báo cáo khóa luận, mã nguồn và tài liệu hướng dẫn cài đặt phục vụ bảo vệ.
+Kế hoạch thực hiện dự kiến:
+Thời gian	Nội dung công việc	Phân công
+Tuần 1 - 2	-	Khảo sát chính sách mạng, CI/CD, kiểm thử hồi quy/đột biến và nghiên cứu liên quan.
+-	Chốt khoảng trống nghiên cứu, phạm vi, câu hỏi nghiên cứu và phương pháp tổng thể.	Cả hai
+Tuần 3 - 4	-	Thiết kế TAM/OAM, điểm tham chiếu và logic so khớp/thừa quyền/thiếu quyền.
+-	Xây dựng bộ thăm dò bằng Pod chuyên dụng và kiểm tra tính hợp lệ TAM.	Tú: TAM/OAM, logic phân loại; Việt: bộ thăm dò và thu thập kết quả.
+Tuần 5 - 6	-	Xây dựng bộ phân tích thay đổi, lập kế hoạch thăm dò và so sánh sai lệch.
+-	Thiết kế phân loại lỗi, toán tử đột biến và nhãn đúng đã biết trước.	Tú: thăm dò nhận biết thay đổi; Việt: bộ chuẩn đột biến.
+Tuần 7 - 8	-	Xây dựng CLI/bộ điều phối; dựng Kubernetes/Cilium và chuẩn bị 3 ứng dụng, TAM, chính sách cơ sở.
+-	Xây dựng bộ tiêm đột biến, bộ chạy thí nghiệm và tự động hóa thu thập kết quả.	Tú: CLI, Kubernetes/Cilium, ứng dụng; Việt: bộ tiêm đột biến và bộ chạy thí nghiệm.
+Tuần 9 - 10	-	Tích hợp GitHub Actions, cổng kiểm soát CI, mã thoát và báo cáo.
+-	Chạy bộ chuẩn sơ bộ và đánh giá Precision, Recall, F1-score, tỷ lệ dương tính giả.	Tú: CI/CD; Việt: bộ chuẩn và độ chính xác.
+Tuần 11 - 12	-	Thực nghiệm sơ bộ trên TeaStore và Online Boutique; kiểm tra quy trình ở quy mô nhỏ/trung bình.
+-	Tổng hợp kết quả giữa kỳ.	Tú: CI/CD, hiệu năng; Việt: độ chính xác; cả hai: tích hợp và tổng hợp.
+Tuần 13 - 14	-	Mở rộng sang Train Ticket; so sánh hai chiến lược thăm dò và ảnh hưởng của quy mô.
+-	Tích hợp AI hỗ trợ khắc phục và cấu hình cơ sở so sánh sửa lỗi theo quy tắc.	Tú: hiệu năng/thăm dò; Việt: bộ chuẩn và AI.
+Tuần 15 - 16	-	Kiểm chứng bản vá trong môi trường cô lập, chạy lại NetPolGuard và tích hợp gợi ý Pull Request.
+-	Đánh giá bản vá AI; chạy lại thí nghiệm chính. Kiểm chứng đa nền tảng/Sock Shop/OpenTelemetry Demo nếu điều kiện cho phép.	Tú: kiểm chứng/CI; Việt: AI và đột biến; cả hai: hoàn thiện số liệu.
+Tuần 17 - 18	-	Phân tích kết quả, giới hạn và mối đe dọa đến tính hợp lệ.
+-	Hoàn thiện luận văn, mã nguồn và trình diễn hệ thống theo góp ý.	Cả hai; Tú phụ trách hiệu năng, Việt phụ trách độ chính xác/bộ chuẩn/AI.
+
+Tài liệu tham khảo:
+[1] J. Bufalino, J. L. Martin-Navarro, M. Di Francesco, and T. Aura, “Inside Job: Defending Kubernetes Clusters Against Network Misconfigurations,” Proceedings of the ACM on Networking, vol. 3, no. CoNEXT3, pp. 1-25, 2025. doi: 10.1145/3749220.
+[2] S. Dong, Y. Xie, J. Zhao, and K. Qiu, “NPV: Fast Network Policy Verification for Cloud-Native Networking,” in Proc. IEEE ICDCS, 2024, pp. 461-472. doi: 10.1109/ICDCS60910.2024.00050.
+[3] B. Kim, H. Park, and S. Lee, “KUBETEUS: An Intelligent Network Policy Generation Framework for Containers,” in Proc. IEEE INFOCOM, 2025, pp. 1-10. doi: 10.1109/INFOCOM55648.2025.11044592.
+[4] Y. Zhang, U. Paul, M. d'Amorim, and A. Rahman, “Configuration Defects in Kubernetes,” IEEE Transactions on Software Engineering, 2026. doi: 10.1109/TSE.2026.3659785.
+[5] H. Eom, B. Suk, and S. Hwang, “An Empirical Study and Benchmark of Kubernetes Misconfiguration Scanners,” in Proc. ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA), 2026. Dataset: doi: 10.5281/zenodo.21288745.
+[6] F. Pizzato, D. Bringhenti, R. Sisto, and F. Valenza, “Intent-Driven Network Isolation for the Cloud Computing Continuum,” Journal of Network and Systems Management, vol. 34, art. 6, 2026. doi: 10.1007/s10922-025-09986-1.
+[7] F. Minna, F. Massacci, and K. Tuma, “Analyzing and mitigating (with LLMs) the security misconfigurations of Helm charts from Artifact Hub,” Empirical Software Engineering, vol. 30, art. 132, 2025. doi: 10.1007/s10664-025-10688-0.
+Xác nhận của CBHD
+(ghi rõ họ tên)
+
+
+	TP. HCM, ngày….tháng …..năm…..
+Sinh viên
+(ghi rõ họ tên)
+
+
+
+Cáp Hữu Tú        Nguyễn Quốc Việt	
+
