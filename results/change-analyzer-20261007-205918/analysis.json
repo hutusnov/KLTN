@@ -1,0 +1,104 @@
+{
+  "afterSha256": "55b2434b0060c365aec32de04872c7614692c57f6d8e0689ad43d5fa4f599edc",
+  "analysisScope": "offline-rendered-manifests",
+  "apiVersion": "netpolguard/v1alpha1",
+  "beforeSha256": "72bd3478441d036777800405920bd19061927174a5467439db67132abf3565c6",
+  "changes": [
+    {
+      "action": "modified",
+      "afterContext": {
+        "labels": {},
+        "policySpec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8081,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "backend"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      "beforeContext": {
+        "labels": {},
+        "policySpec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "backend"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      "changedPaths": [
+        "/spec/ingress"
+      ],
+      "impact": {
+        "mode": "namespace",
+        "namespaces": [
+          "shop"
+        ],
+        "reason": "network-policy-change"
+      },
+      "resource": {
+        "group": "networking.k8s.io",
+        "kind": "NetworkPolicy",
+        "name": "backend-ingress",
+        "namespace": "shop"
+      }
+    }
+  ],
+  "heuristic": true,
+  "impact": {
+    "mode": "namespace",
+    "namespaces": [
+      "shop"
+    ]
+  },
+  "kind": "ManifestChangeAnalysis",
+  "limitations": [
+    "Requires comparable snapshots covering the intended scope.",
+    "Impact hints are not runtime evidence, a soundness guarantee or a CI verdict.",
+    "No dependency graph or TAM relation selection yet; namespace scope means either endpoint."
+  ]
+}

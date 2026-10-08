@@ -1,0 +1,504 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "baselineTamSha256": "bb31c6140f603f355b2044b406e4c4b58a876bd2fc99f757b074274abe752250",
+  "ciVerdict": "not-evaluated",
+  "executionStatus": "not-run",
+  "fallbackReason": null,
+  "graph": {
+    "edges": [
+      {
+        "source": "label:[\"data\",\"app\",\"database\"]",
+        "target": "workload:[\"database\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"jobs\",\"app\",\"batch\"]",
+        "target": "workload:[\"batch\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"shop\",\"app\",\"backend\"]",
+        "target": "workload:[\"backend\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"shop\",\"app\",\"frontend\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "namespace:[\"data\"]",
+        "target": "workload:[\"database\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"jobs\"]",
+        "target": "workload:[\"batch\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"shop\"]",
+        "target": "workload:[\"backend\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"shop\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\"]",
+        "target": "namespace:[\"shop\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\"]",
+        "target": "namespace:[\"shop\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"backend\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"batch\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"database\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"backend\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"backend\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"batch\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"database\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"backend\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "workload:[\"backend\"]",
+        "target": "relation:[\"api-db\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"backend\"]",
+        "target": "relation:[\"web-api\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"batch\"]",
+        "target": "relation:[\"batch-db\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"database\"]",
+        "target": "relation:[\"api-db\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"database\"]",
+        "target": "relation:[\"batch-db\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"database\"]",
+        "target": "relation:[\"db-web\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"frontend\"]",
+        "target": "relation:[\"db-web\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"frontend\"]",
+        "target": "relation:[\"web-api\"]",
+        "type": "source-of"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "label:[\"data\",\"app\",\"database\"]",
+        "key": "app",
+        "type": "label",
+        "value": "database"
+      },
+      {
+        "id": "label:[\"jobs\",\"app\",\"batch\"]",
+        "key": "app",
+        "type": "label",
+        "value": "batch"
+      },
+      {
+        "id": "label:[\"shop\",\"app\",\"backend\"]",
+        "key": "app",
+        "type": "label",
+        "value": "backend"
+      },
+      {
+        "id": "label:[\"shop\",\"app\",\"frontend\"]",
+        "key": "app",
+        "type": "label",
+        "value": "frontend"
+      },
+      {
+        "id": "namespace:[\"data\"]",
+        "name": "data",
+        "type": "namespace"
+      },
+      {
+        "id": "namespace:[\"jobs\"]",
+        "name": "jobs",
+        "type": "namespace"
+      },
+      {
+        "id": "namespace:[\"shop\"]",
+        "name": "shop",
+        "type": "namespace"
+      },
+      {
+        "id": "relation:[\"api-db\"]",
+        "relationId": "api-db",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"batch-db\"]",
+        "relationId": "batch-db",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"db-web\"]",
+        "relationId": "db-web",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"web-api\"]",
+        "relationId": "web-api",
+        "type": "relation"
+      },
+      {
+        "id": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\"]",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "name": "backend-ingress",
+          "namespace": "shop"
+        },
+        "snapshot": "after",
+        "type": "resource"
+      },
+      {
+        "id": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\"]",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "name": "backend-ingress",
+          "namespace": "shop"
+        },
+        "snapshot": "before",
+        "type": "resource"
+      },
+      {
+        "expression": {
+          "matchLabels": {
+            "app": "frontend"
+          }
+        },
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "path": "/spec/ingress/0/from/0/podSelector",
+        "selectorKind": "podSelector",
+        "type": "selector"
+      },
+      {
+        "expression": {
+          "matchLabels": {
+            "app": "backend"
+          }
+        },
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/podSelector\"]",
+        "path": "/spec/podSelector",
+        "selectorKind": "podSelector",
+        "type": "selector"
+      },
+      {
+        "expression": {
+          "matchLabels": {
+            "app": "frontend"
+          }
+        },
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "path": "/spec/ingress/0/from/0/podSelector",
+        "selectorKind": "podSelector",
+        "type": "selector"
+      },
+      {
+        "expression": {
+          "matchLabels": {
+            "app": "backend"
+          }
+        },
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"shop\",\"backend-ingress\",\"/spec/podSelector\"]",
+        "path": "/spec/podSelector",
+        "selectorKind": "podSelector",
+        "type": "selector"
+      },
+      {
+        "id": "workload:[\"backend\"]",
+        "type": "workload",
+        "workload": {
+          "id": "backend",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "backend"
+          },
+          "name": "backend",
+          "namespace": "shop"
+        }
+      },
+      {
+        "id": "workload:[\"batch\"]",
+        "type": "workload",
+        "workload": {
+          "id": "batch",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "batch"
+          },
+          "name": "batch",
+          "namespace": "jobs"
+        }
+      },
+      {
+        "id": "workload:[\"database\"]",
+        "type": "workload",
+        "workload": {
+          "id": "database",
+          "kind": "StatefulSet",
+          "matchLabels": {
+            "app": "database"
+          },
+          "name": "database",
+          "namespace": "data"
+        }
+      },
+      {
+        "id": "workload:[\"frontend\"]",
+        "type": "workload",
+        "workload": {
+          "id": "frontend",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "frontend"
+          },
+          "name": "frontend",
+          "namespace": "shop"
+        }
+      }
+    ]
+  },
+  "heuristic": true,
+  "kind": "LogicalProbePlan",
+  "limitations": [
+    "Logical relations only: runtime producer must resolve Pod UID/IP and verify identity/readiness.",
+    "Omitted relations are untested, not matches; an empty plan is not CI success.",
+    "Requires comparable snapshots and a previously verified baseline; baseline TAM alone is not proof.",
+    "Selector edges are candidate scopes, not evaluated matches or a reachability proof.",
+    "Planned relation reduction is not measured probe count, runtime reduction or detection recall."
+  ],
+  "manifestDigests": {
+    "after": "55b2434b0060c365aec32de04872c7614692c57f6d8e0689ad43d5fa4f599edc",
+    "before": "72bd3478441d036777800405920bd19061927174a5467439db67132abf3565c6"
+  },
+  "omittedRelationIds": [
+    "batch-db"
+  ],
+  "selectedRelations": [
+    {
+      "destination": {
+        "id": "database",
+        "kind": "StatefulSet",
+        "matchLabels": {
+          "app": "database"
+        },
+        "name": "database",
+        "namespace": "data"
+      },
+      "expected": "allow",
+      "port": 5432,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "namespaces": [
+            "shop"
+          ],
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "name": "backend-ingress",
+            "namespace": "shop"
+          },
+          "scope": "namespace"
+        }
+      ],
+      "relationId": "api-db",
+      "source": {
+        "id": "backend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "backend"
+        },
+        "name": "backend",
+        "namespace": "shop"
+      }
+    },
+    {
+      "destination": {
+        "id": "frontend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "frontend"
+        },
+        "name": "frontend",
+        "namespace": "shop"
+      },
+      "expected": "deny",
+      "port": 8080,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "namespaces": [
+            "shop"
+          ],
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "name": "backend-ingress",
+            "namespace": "shop"
+          },
+          "scope": "namespace"
+        }
+      ],
+      "relationId": "db-web",
+      "source": {
+        "id": "database",
+        "kind": "StatefulSet",
+        "matchLabels": {
+          "app": "database"
+        },
+        "name": "database",
+        "namespace": "data"
+      }
+    },
+    {
+      "destination": {
+        "id": "backend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "backend"
+        },
+        "name": "backend",
+        "namespace": "shop"
+      },
+      "expected": "allow",
+      "port": 8080,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "namespaces": [
+            "shop"
+          ],
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "name": "backend-ingress",
+            "namespace": "shop"
+          },
+          "scope": "namespace"
+        }
+      ],
+      "relationId": "web-api",
+      "source": {
+        "id": "frontend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "frontend"
+        },
+        "name": "frontend",
+        "namespace": "shop"
+      }
+    }
+  ],
+  "selectionRule": "namespace-endpoints-v1",
+  "strategy": "change-aware",
+  "summary": {
+    "omittedRelations": 1,
+    "plannedRelationReductionPercent": 25.0,
+    "selectedRelations": 3,
+    "totalRelations": 4
+  },
+  "tamSha256": "bb31c6140f603f355b2044b406e4c4b58a876bd2fc99f757b074274abe752250"
+}

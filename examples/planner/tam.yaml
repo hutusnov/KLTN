@@ -1,0 +1,32 @@
+# Synthetic planning example; not a runtime-verified application baseline.
+apiVersion: netpolguard/v1alpha1
+kind: TargetAccessMatrix
+metadata:
+  name: planner-example
+  revision: "1"
+workloads:
+  - id: frontend
+    namespace: shop
+    kind: Deployment
+    name: frontend
+    matchLabels: {app: frontend}
+  - id: backend
+    namespace: shop
+    kind: Deployment
+    name: backend
+    matchLabels: {app: backend}
+  - id: database
+    namespace: data
+    kind: StatefulSet
+    name: database
+    matchLabels: {app: database}
+  - id: batch
+    namespace: jobs
+    kind: Deployment
+    name: batch
+    matchLabels: {app: batch}
+relations:
+  - {id: web-api, source: frontend, destination: backend, port: 8080, protocol: TCP, expected: allow}
+  - {id: api-db, source: backend, destination: database, port: 5432, protocol: TCP, expected: allow}
+  - {id: db-web, source: database, destination: frontend, port: 8080, protocol: TCP, expected: deny}
+  - {id: batch-db, source: batch, destination: database, port: 5432, protocol: TCP, expected: deny}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-08",
+  "scope": "offline-synthetic-planning-demo",
+  "gitCommit": "39ab110be00b35b87744bc096abb5528361ad703",
+  "uncommittedChanges": true,
+  "commands": {
+    "full.json": [
+      "D:\\STUDY\\KLTN\\KLTN\\.venv\\Scripts\\python.exe",
+      "-m",
+      "netpolguard",
+      "plan-probes",
+      "--tam",
+      "examples/planner/tam.yaml",
+      "--strategy",
+      "full-matrix"
+    ],
+    "change-aware.json": [
+      "D:\\STUDY\\KLTN\\KLTN\\.venv\\Scripts\\python.exe",
+      "-m",
+      "netpolguard",
+      "plan-probes",
+      "--tam",
+      "examples/planner/tam.yaml",
+      "--strategy",
+      "change-aware",
+      "--baseline-tam",
+      "examples/planner/tam.yaml",
+      "--before",
+      "examples/changes/before.yaml",
+      "--after",
+      "examples/changes/after.yaml"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-07",
+  "scope": "offline-unit-tests-and-synthetic-manifest-demo",
+  "gitCommit": "39ab110be00b35b87744bc096abb5528361ad703",
+  "workingTreeHasUncommittedChanges": true,
+  "commands": {
+    "tests.txt": [
+      "D:\\STUDY\\KLTN\\KLTN\\.venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "analysis.json": [
+      "D:\\STUDY\\KLTN\\KLTN\\.venv\\Scripts\\python.exe",
+      "-m",
+      "netpolguard",
+      "analyze-changes",
+      "--before",
+      "examples/changes/before.yaml",
+      "--after",
+      "examples/changes/after.yaml"
+    ]
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "baselineTamSha256": null,
+  "ciVerdict": "not-evaluated",
+  "executionStatus": "not-run",
+  "fallbackReason": null,
+  "graph": {
+    "edges": [
+      {
+        "source": "label:[\"data\",\"app\",\"database\"]",
+        "target": "workload:[\"database\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"jobs\",\"app\",\"batch\"]",
+        "target": "workload:[\"batch\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"shop\",\"app\",\"backend\"]",
+        "target": "workload:[\"backend\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"shop\",\"app\",\"frontend\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "namespace:[\"data\"]",
+        "target": "workload:[\"database\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"jobs\"]",
+        "target": "workload:[\"batch\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"shop\"]",
+        "target": "workload:[\"backend\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"shop\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "workload:[\"backend\"]",
+        "target": "relation:[\"api-db\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"backend\"]",
+        "target": "relation:[\"web-api\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"batch\"]",
+        "target": "relation:[\"batch-db\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"database\"]",
+        "target": "relation:[\"api-db\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"database\"]",
+        "target": "relation:[\"batch-db\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"database\"]",
+        "target": "relation:[\"db-web\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"frontend\"]",
+        "target": "relation:[\"db-web\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"frontend\"]",
+        "target": "relation:[\"web-api\"]",
+        "type": "source-of"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "label:[\"data\",\"app\",\"database\"]",
+        "key": "app",
+        "type": "label",
+        "value": "database"
+      },
+      {
+        "id": "label:[\"jobs\",\"app\",\"batch\"]",
+        "key": "app",
+        "type": "label",
+        "value": "batch"
+      },
+      {
+        "id": "label:[\"shop\",\"app\",\"backend\"]",
+        "key": "app",
+        "type": "label",
+        "value": "backend"
+      },
+      {
+        "id": "label:[\"shop\",\"app\",\"frontend\"]",
+        "key": "app",
+        "type": "label",
+        "value": "frontend"
+      },
+      {
+        "id": "namespace:[\"data\"]",
+        "name": "data",
+        "type": "namespace"
+      },
+      {
+        "id": "namespace:[\"jobs\"]",
+        "name": "jobs",
+        "type": "namespace"
+      },
+      {
+        "id": "namespace:[\"shop\"]",
+        "name": "shop",
+        "type": "namespace"
+      },
+      {
+        "id": "relation:[\"api-db\"]",
+        "relationId": "api-db",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"batch-db\"]",
+        "relationId": "batch-db",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"db-web\"]",
+        "relationId": "db-web",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"web-api\"]",
+        "relationId": "web-api",
+        "type": "relation"
+      },
+      {
+        "id": "workload:[\"backend\"]",
+        "type": "workload",
+        "workload": {
+          "id": "backend",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "backend"
+          },
+          "name": "backend",
+          "namespace": "shop"
+        }
+      },
+      {
+        "id": "workload:[\"batch\"]",
+        "type": "workload",
+        "workload": {
+          "id": "batch",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "batch"
+          },
+          "name": "batch",
+          "namespace": "jobs"
+        }
+      },
+      {
+        "id": "workload:[\"database\"]",
+        "type": "workload",
+        "workload": {
+          "id": "database",
+          "kind": "StatefulSet",
+          "matchLabels": {
+            "app": "database"
+          },
+          "name": "database",
+          "namespace": "data"
+        }
+      },
+      {
+        "id": "workload:[\"frontend\"]",
+        "type": "workload",
+        "workload": {
+          "id": "frontend",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "frontend"
+          },
+          "name": "frontend",
+          "namespace": "shop"
+        }
+      }
+    ]
+  },
+  "heuristic": false,
+  "kind": "LogicalProbePlan",
+  "limitations": [
+    "Logical relations only: runtime producer must resolve Pod UID/IP and verify identity/readiness.",
+    "Omitted relations are untested, not matches; an empty plan is not CI success.",
+    "Requires comparable snapshots and a previously verified baseline; baseline TAM alone is not proof.",
+    "Selector edges are candidate scopes, not evaluated matches or a reachability proof.",
+    "Planned relation reduction is not measured probe count, runtime reduction or detection recall."
+  ],
+  "manifestDigests": null,
+  "omittedRelationIds": [],
+  "selectedRelations": [
+    {
+      "destination": {
+        "id": "database",
+        "kind": "StatefulSet",
+        "matchLabels": {
+          "app": "database"
+        },
+        "name": "database",
+        "namespace": "data"
+      },
+      "expected": "allow",
+      "port": 5432,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "api-db",
+      "source": {
+        "id": "backend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "backend"
+        },
+        "name": "backend",
+        "namespace": "shop"
+      }
+    },
+    {
+      "destination": {
+        "id": "database",
+        "kind": "StatefulSet",
+        "matchLabels": {
+          "app": "database"
+        },
+        "name": "database",
+        "namespace": "data"
+      },
+      "expected": "deny",
+      "port": 5432,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "batch-db",
+      "source": {
+        "id": "batch",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "batch"
+        },
+        "name": "batch",
+        "namespace": "jobs"
+      }
+    },
+    {
+      "destination": {
+        "id": "frontend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "frontend"
+        },
+        "name": "frontend",
+        "namespace": "shop"
+      },
+      "expected": "deny",
+      "port": 8080,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "db-web",
+      "source": {
+        "id": "database",
+        "kind": "StatefulSet",
+        "matchLabels": {
+          "app": "database"
+        },
+        "name": "database",
+        "namespace": "data"
+      }
+    },
+    {
+      "destination": {
+        "id": "backend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "backend"
+        },
+        "name": "backend",
+        "namespace": "shop"
+      },
+      "expected": "allow",
+      "port": 8080,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "web-api",
+      "source": {
+        "id": "frontend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "frontend"
+        },
+        "name": "frontend",
+        "namespace": "shop"
+      }
+    }
+  ],
+  "selectionRule": "namespace-endpoints-v1",
+  "strategy": "full-matrix",
+  "summary": {
+    "omittedRelations": 0,
+    "plannedRelationReductionPercent": 0.0,
+    "selectedRelations": 4,
+    "totalRelations": 4
+  },
+  "tamSha256": "bb31c6140f603f355b2044b406e4c4b58a876bd2fc99f757b074274abe752250"
+}
