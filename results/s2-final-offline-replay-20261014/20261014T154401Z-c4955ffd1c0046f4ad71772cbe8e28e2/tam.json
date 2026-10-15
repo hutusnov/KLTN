@@ -1,0 +1,72 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "TargetAccessMatrix",
+  "metadata": {
+    "name": "s2-udp",
+    "revision": "1"
+  },
+  "relations": [
+    {
+      "destination": "udp",
+      "expected": "allow",
+      "id": "frontend-to-udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "source": "frontend"
+    },
+    {
+      "destination": "udp",
+      "expected": "deny",
+      "id": "outsider-to-udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "source": "outsider"
+    },
+    {
+      "destination": "udp",
+      "expected": "allow",
+      "id": "control-to-udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "source": "control"
+    }
+  ],
+  "workloads": [
+    {
+      "id": "frontend",
+      "kind": "Deployment",
+      "matchLabels": {
+        "app": "frontend"
+      },
+      "name": "frontend",
+      "namespace": "kltn-s2"
+    },
+    {
+      "id": "outsider",
+      "kind": "Deployment",
+      "matchLabels": {
+        "app": "outsider"
+      },
+      "name": "outsider",
+      "namespace": "kltn-s2"
+    },
+    {
+      "id": "control",
+      "kind": "Deployment",
+      "matchLabels": {
+        "app": "control"
+      },
+      "name": "control",
+      "namespace": "kltn-s2"
+    },
+    {
+      "id": "udp",
+      "kind": "Deployment",
+      "matchLabels": {
+        "app": "udp"
+      },
+      "name": "udp",
+      "namespace": "kltn-s2"
+    }
+  ]
+}

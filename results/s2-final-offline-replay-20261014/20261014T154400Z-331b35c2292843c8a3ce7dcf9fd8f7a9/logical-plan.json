@@ -1,0 +1,288 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "baselineTamSha256": null,
+  "ciVerdict": "not-evaluated",
+  "executionStatus": "not-run",
+  "fallbackReason": null,
+  "graph": {
+    "edges": [
+      {
+        "source": "label:[\"kltn-s2\",\"app\",\"api\"]",
+        "target": "workload:[\"api\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s2\",\"app\",\"control\"]",
+        "target": "workload:[\"control\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s2\",\"app\",\"frontend\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s2\",\"app\",\"outsider\"]",
+        "target": "workload:[\"outsider\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "namespace:[\"kltn-s2\"]",
+        "target": "workload:[\"api\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s2\"]",
+        "target": "workload:[\"control\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s2\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s2\"]",
+        "target": "workload:[\"outsider\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "workload:[\"api\"]",
+        "target": "relation:[\"control-to-api\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"api\"]",
+        "target": "relation:[\"frontend-to-api\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"api\"]",
+        "target": "relation:[\"outsider-to-api\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"control\"]",
+        "target": "relation:[\"control-to-api\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"frontend\"]",
+        "target": "relation:[\"frontend-to-api\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"outsider\"]",
+        "target": "relation:[\"outsider-to-api\"]",
+        "type": "source-of"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "label:[\"kltn-s2\",\"app\",\"api\"]",
+        "key": "app",
+        "type": "label",
+        "value": "api"
+      },
+      {
+        "id": "label:[\"kltn-s2\",\"app\",\"control\"]",
+        "key": "app",
+        "type": "label",
+        "value": "control"
+      },
+      {
+        "id": "label:[\"kltn-s2\",\"app\",\"frontend\"]",
+        "key": "app",
+        "type": "label",
+        "value": "frontend"
+      },
+      {
+        "id": "label:[\"kltn-s2\",\"app\",\"outsider\"]",
+        "key": "app",
+        "type": "label",
+        "value": "outsider"
+      },
+      {
+        "id": "namespace:[\"kltn-s2\"]",
+        "name": "kltn-s2",
+        "type": "namespace"
+      },
+      {
+        "id": "relation:[\"control-to-api\"]",
+        "relationId": "control-to-api",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"frontend-to-api\"]",
+        "relationId": "frontend-to-api",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"outsider-to-api\"]",
+        "relationId": "outsider-to-api",
+        "type": "relation"
+      },
+      {
+        "id": "workload:[\"api\"]",
+        "type": "workload",
+        "workload": {
+          "id": "api",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "api"
+          },
+          "name": "api",
+          "namespace": "kltn-s2"
+        }
+      },
+      {
+        "id": "workload:[\"control\"]",
+        "type": "workload",
+        "workload": {
+          "id": "control",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "control"
+          },
+          "name": "control",
+          "namespace": "kltn-s2"
+        }
+      },
+      {
+        "id": "workload:[\"frontend\"]",
+        "type": "workload",
+        "workload": {
+          "id": "frontend",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "frontend"
+          },
+          "name": "frontend",
+          "namespace": "kltn-s2"
+        }
+      },
+      {
+        "id": "workload:[\"outsider\"]",
+        "type": "workload",
+        "workload": {
+          "id": "outsider",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "outsider"
+          },
+          "name": "outsider",
+          "namespace": "kltn-s2"
+        }
+      }
+    ]
+  },
+  "heuristic": false,
+  "kind": "LogicalProbePlan",
+  "limitations": [
+    "Logical relations only: runtime producer must resolve Pod UID/IP and verify identity/readiness.",
+    "Omitted relations are untested, not matches; an empty plan is not CI success.",
+    "Requires comparable snapshots and a previously verified baseline; baseline TAM alone is not proof.",
+    "Selector edges are candidate scopes, not evaluated matches or a reachability proof.",
+    "Planned relation reduction is not measured probe count, runtime reduction or detection recall."
+  ],
+  "manifestDigests": null,
+  "omittedRelationIds": [],
+  "selectedRelations": [
+    {
+      "destination": {
+        "id": "api",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "api"
+        },
+        "name": "api",
+        "namespace": "kltn-s2"
+      },
+      "expected": "allow",
+      "port": 8080,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "control-to-api",
+      "source": {
+        "id": "control",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "control"
+        },
+        "name": "control",
+        "namespace": "kltn-s2"
+      }
+    },
+    {
+      "destination": {
+        "id": "api",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "api"
+        },
+        "name": "api",
+        "namespace": "kltn-s2"
+      },
+      "expected": "allow",
+      "port": 8080,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "frontend-to-api",
+      "source": {
+        "id": "frontend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "frontend"
+        },
+        "name": "frontend",
+        "namespace": "kltn-s2"
+      }
+    },
+    {
+      "destination": {
+        "id": "api",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "api"
+        },
+        "name": "api",
+        "namespace": "kltn-s2"
+      },
+      "expected": "deny",
+      "port": 8080,
+      "protocol": "TCP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "outsider-to-api",
+      "source": {
+        "id": "outsider",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "outsider"
+        },
+        "name": "outsider",
+        "namespace": "kltn-s2"
+      }
+    }
+  ],
+  "selectionRule": "namespace-endpoints-v1",
+  "strategy": "full-matrix",
+  "summary": {
+    "omittedRelations": 0,
+    "plannedRelationReductionPercent": 0.0,
+    "selectedRelations": 3,
+    "totalRelations": 3
+  },
+  "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983"
+}

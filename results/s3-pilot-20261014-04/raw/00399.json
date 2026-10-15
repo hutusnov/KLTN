@@ -1,0 +1,20 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "delete",
+    "networkpolicy",
+    "--all",
+    "-n",
+    "kltn-s3-b",
+    "--wait=true"
+  ],
+  "startedAt": "2026-10-14T16:11:53.177043+00:00",
+  "exitCode": 0,
+  "stdout": "networkpolicy.networking.k8s.io \"api-default-deny\" deleted from kltn-s3-b namespace\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:11:53.264553+00:00"
+}

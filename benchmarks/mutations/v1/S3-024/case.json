@@ -1,0 +1,95 @@
+{
+  "id": "S3-024",
+  "operator": "EXT02",
+  "family": "missing-rule",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "section": "missing-rule",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "NetworkPolicy/kltn-s3-a/api-ingress",
+    "path": [
+      "spec",
+      "ingress"
+    ],
+    "action": "replace",
+    "before": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "role": "client"
+              }
+            }
+          },
+          {
+            "namespaceSelector": {
+              "matchLabels": {
+                "team": "trusted"
+              }
+            },
+            "podSelector": {
+              "matchLabels": {
+                "role": "client"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "after": []
+  },
+  "rationale": "Removing the sole ingress rule preserves isolation and removes both grants.",
+  "contextVariant": false,
+  "expected": {
+    "apiValid": true,
+    "category": "valid-changing",
+    "labels": {
+      "r1": "under-permission",
+      "r2": "match",
+      "r3": "under-permission",
+      "r4": "match",
+      "r5": "match",
+      "r6": "match",
+      "r7": "match",
+      "r8": "match",
+      "r9": "match"
+    },
+    "affectedRelationIds": [
+      "r1",
+      "r3"
+    ],
+    "unchangedRelationIds": [
+      "r2",
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r8",
+      "r9"
+    ]
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "e1980fd3d163d43953ac2b9712db2b517da6acbce1f8469f256e81a7ebc328a3"
+}

@@ -1,0 +1,79 @@
+{
+  "timeUTC": "2026-10-13T14:20:47.073239+00:00",
+  "python": "3.12.11",
+  "context": "kind-netpolguard",
+  "steps": [
+    {
+      "step": "versions",
+      "exitCode": 0
+    },
+    {
+      "step": "nodes",
+      "exitCode": 0
+    },
+    {
+      "step": "cilium",
+      "exitCode": 0
+    },
+    {
+      "step": "apply-app",
+      "exitCode": 0
+    },
+    {
+      "step": "readiness",
+      "exitCode": 0
+    },
+    {
+      "step": "apply-baseline",
+      "exitCode": 0
+    },
+    {
+      "step": "probe-baseline",
+      "exitCode": 0
+    },
+    {
+      "step": "apply-blocked",
+      "exitCode": 0
+    },
+    {
+      "step": "probe-blocked",
+      "exitCode": 1
+    },
+    {
+      "step": "apply-open",
+      "exitCode": 0
+    },
+    {
+      "step": "probe-open",
+      "exitCode": 1
+    },
+    {
+      "step": "restore-baseline",
+      "exitCode": 0
+    },
+    {
+      "step": "pods-after",
+      "exitCode": 0
+    }
+  ],
+  "checks": [
+    {
+      "case": "baseline",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "passed": true
+    },
+    {
+      "case": "blocked",
+      "expectedExitCode": 1,
+      "actualExitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "open",
+      "expectedExitCode": 1,
+      "actualExitCode": 1,
+      "passed": true
+    }
+  ]
+}

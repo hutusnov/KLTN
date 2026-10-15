@@ -1,0 +1,18 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "create",
+    "-f",
+    "-"
+  ],
+  "startedAt": "2026-10-14T16:13:25.239869+00:00",
+  "exitCode": 0,
+  "stdout": "namespace/kltn-s3-b created\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:13:25.371153+00:00",
+  "stdin": "{\"apiVersion\": \"v1\", \"kind\": \"Namespace\", \"metadata\": {\"name\": \"kltn-s3-b\", \"labels\": {\"team\": \"trusted\", \"netpolguard-fixture\": \"s3-v1\"}}}"
+}

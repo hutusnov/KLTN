@@ -1,0 +1,20 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "get",
+    "networkpolicy",
+    "-n",
+    "kltn-s3-b",
+    "-o",
+    "json"
+  ],
+  "startedAt": "2026-10-14T16:18:13.326805+00:00",
+  "exitCode": 0,
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"items\": [\n        {\n            \"apiVersion\": \"networking.k8s.io/v1\",\n            \"kind\": \"NetworkPolicy\",\n            \"metadata\": {\n                \"annotations\": {\n                    \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"networking.k8s.io/v1\\\",\\\"kind\\\":\\\"NetworkPolicy\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"name\\\":\\\"api-default-deny\\\",\\\"namespace\\\":\\\"kltn-s3-b\\\"},\\\"spec\\\":{\\\"ingress\\\":[],\\\"podSelector\\\":{\\\"matchLabels\\\":{\\\"role\\\":\\\"api\\\"}},\\\"policyTypes\\\":[\\\"Ingress\\\"]}}\\n\"\n                },\n                \"creationTimestamp\": \"2026-10-14T16:18:12Z\",\n                \"generation\": 1,\n                \"name\": \"api-default-deny\",\n                \"namespace\": \"kltn-s3-b\",\n                \"resourceVersion\": \"82439\",\n                \"uid\": \"b8f8bcd6-b034-4f0d-bed6-ea63d0ddcd4a\"\n            },\n            \"spec\": {\n                \"podSelector\": {\n                    \"matchLabels\": {\n                        \"role\": \"api\"\n                    }\n                },\n                \"policyTypes\": [\n                    \"Ingress\"\n                ]\n            }\n        }\n    ],\n    \"kind\": \"List\",\n    \"metadata\": {\n        \"resourceVersion\": \"\"\n    }\n}\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:18:13.408311+00:00"
+}

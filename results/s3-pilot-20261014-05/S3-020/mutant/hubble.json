@@ -1,0 +1,2985 @@
+[
+  {
+    "time": "2026-10-14T16:22:47.464753543Z",
+    "uuid": "d3ff41f4-d9dc-4623-b6aa-3476d0c98d0e",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.170",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 42533,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 1409,
+      "identity": 26589,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=outsider-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.464780644Z",
+    "uuid": "8febb830-9d32-44ca-9579-07516086f1e2",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.170",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 42533,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 1409,
+      "identity": 26589,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=outsider-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.464788891Z",
+    "uuid": "9b79f512-fa8f-4c26-af0d-99f39366ade5",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.169",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 36705,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 227,
+      "identity": 4645,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=outsider-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-b"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.464789589Z",
+    "uuid": "63152e2a-e36e-4ac5-a97c-f1d2e8b2e4c7",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.169",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 36705,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 227,
+      "identity": 4645,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=outsider-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-b"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.515799507Z",
+    "uuid": "9fd45ca5-a10f-46c1-b172-fbec55f4137c",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 49043,
+        "destination_port": 8081,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.515802804Z",
+    "uuid": "f74c8262-e5d9-479c-8bd9-bbd7c29ab743",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 49043,
+        "destination_port": 8081,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.537482374Z",
+    "uuid": "e5d8c7af-af14-4197-bb34-98907d4850ec",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "d6:9a:d3:05:a7:bc",
+      "destination": "e2:e7:6b:b9:92:40"
+    },
+    "IP": {
+      "source": "10.244.0.24",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 33407,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.537482971Z",
+    "uuid": "c34ff6bc-2beb-4119-9641-fb54faad9f63",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "d6:9a:d3:05:a7:bc",
+      "destination": "e2:e7:6b:b9:92:40"
+    },
+    "IP": {
+      "source": "10.244.0.24",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 33407,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.543953039Z",
+    "uuid": "acab591e-671b-45fa-ad6c-5d2bbff2cc8f",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "22:2b:b1:67:7f:28",
+      "destination": "86:d6:c2:31:37:ba"
+    },
+    "IP": {
+      "source": "10.244.0.190",
+      "destination": "10.244.0.24",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 41331,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3224,
+      "identity": 23840,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=egress-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=egress-control"
+      ],
+      "pod_name": "egress-a"
+    },
+    "destination": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "EGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:47.543983923Z",
+    "uuid": "cb833397-388c-45cc-a83f-3ffa2887d72d",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "22:2b:b1:67:7f:28",
+      "destination": "86:d6:c2:31:37:ba"
+    },
+    "IP": {
+      "source": "10.244.0.190",
+      "destination": "10.244.0.24",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 41331,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3224,
+      "identity": 23840,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=egress-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=egress-control"
+      ],
+      "pod_name": "egress-a"
+    },
+    "destination": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "EGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 1370
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.465382926Z",
+    "uuid": "7d3f86d4-973e-4b5c-b7bc-d070c05df9df",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.169",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 40241,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 227,
+      "identity": 4645,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=outsider-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-b"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.465388446Z",
+    "uuid": "01832aab-b1fb-4200-a603-2e47c415998e",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.169",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 40241,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 227,
+      "identity": 4645,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=outsider-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-b"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.465497989Z",
+    "uuid": "ae2ab87d-398a-4da3-bb13-371cc008f25f",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.170",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 48667,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 1409,
+      "identity": 26589,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=outsider-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.465501148Z",
+    "uuid": "8699e190-d9b0-4100-8236-ab139b893f27",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.170",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 48667,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 1409,
+      "identity": 26589,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=outsider-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.516300606Z",
+    "uuid": "45b9f099-bd1a-4e70-b308-0baac889db2f",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 39395,
+        "destination_port": 8081,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.516303058Z",
+    "uuid": "7f9bf533-cdba-4f35-88f5-d47c3cae5c92",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 39395,
+        "destination_port": 8081,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.537926105Z",
+    "uuid": "5d13bb2f-b5d5-4583-99ea-b8035df7042b",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "d6:9a:d3:05:a7:bc",
+      "destination": "e2:e7:6b:b9:92:40"
+    },
+    "IP": {
+      "source": "10.244.0.24",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 59139,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.538002073Z",
+    "uuid": "56836376-db9f-4d89-b27c-9100b515561a",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "d6:9a:d3:05:a7:bc",
+      "destination": "e2:e7:6b:b9:92:40"
+    },
+    "IP": {
+      "source": "10.244.0.24",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 59139,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.544994216Z",
+    "uuid": "8439c5be-362d-4fc1-a665-3748da8b1188",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "22:2b:b1:67:7f:28",
+      "destination": "86:d6:c2:31:37:ba"
+    },
+    "IP": {
+      "source": "10.244.0.190",
+      "destination": "10.244.0.24",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 46267,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3224,
+      "identity": 23840,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=egress-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=egress-control"
+      ],
+      "pod_name": "egress-a"
+    },
+    "destination": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "EGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:48.545054507Z",
+    "uuid": "46635fa5-20de-40a9-aca9-9d2b9997e983",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "22:2b:b1:67:7f:28",
+      "destination": "86:d6:c2:31:37:ba"
+    },
+    "IP": {
+      "source": "10.244.0.190",
+      "destination": "10.244.0.24",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 46267,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3224,
+      "identity": 23840,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=egress-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=egress-control"
+      ],
+      "pod_name": "egress-a"
+    },
+    "destination": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "EGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 1370
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.466454536Z",
+    "uuid": "7952236c-4743-467d-b1b1-29499a9d655b",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.169",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 57129,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 227,
+      "identity": 4645,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=outsider-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-b"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.466486927Z",
+    "uuid": "c93b42f3-a0d5-48e8-984f-ccfafa73749f",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.169",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 57129,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 227,
+      "identity": 4645,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=outsider-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-b"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.466603161Z",
+    "uuid": "497b1385-08c5-44a5-9010-dfb934594bc9",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.170",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 39485,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 1409,
+      "identity": 26589,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=outsider-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.466605530Z",
+    "uuid": "6edf9238-3eab-4be3-a579-00569dc9c89d",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.170",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 39485,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 1409,
+      "identity": 26589,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=outsider-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=outsider"
+      ],
+      "pod_name": "outsider-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.517114484Z",
+    "uuid": "da0bc143-e03e-41af-aebe-d4213fa04ebd",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 50373,
+        "destination_port": 8081,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.517138967Z",
+    "uuid": "834956d6-3ea4-4aeb-99de-673601efbd35",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "32:81:a1:e1:6f:17",
+      "destination": "f6:58:2a:b5:ca:52"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.152",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 50373,
+        "destination_port": 8081,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 2200,
+      "identity": 26559,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=api-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-a"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.539023551Z",
+    "uuid": "7b2b1ed4-f39a-4106-892f-d90931827da5",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "d6:9a:d3:05:a7:bc",
+      "destination": "e2:e7:6b:b9:92:40"
+    },
+    "IP": {
+      "source": "10.244.0.24",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 56729,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "INGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.539125697Z",
+    "uuid": "1087abf1-4406-449e-a620-eaf0bb3de291",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "d6:9a:d3:05:a7:bc",
+      "destination": "e2:e7:6b:b9:92:40"
+    },
+    "IP": {
+      "source": "10.244.0.24",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 56729,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "INGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 2136
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.545157444Z",
+    "uuid": "6fc3f286-22c9-405f-80e2-36c38df413b3",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "22:2b:b1:67:7f:28",
+      "destination": "86:d6:c2:31:37:ba"
+    },
+    "IP": {
+      "source": "10.244.0.190",
+      "destination": "10.244.0.24",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 46267,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3224,
+      "identity": 23840,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=egress-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=egress-control"
+      ],
+      "pod_name": "egress-a"
+    },
+    "destination": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "EGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.545188972Z",
+    "uuid": "73fc50e4-d2a2-4f05-97a1-ed7d909635c5",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "22:2b:b1:67:7f:28",
+      "destination": "86:d6:c2:31:37:ba"
+    },
+    "IP": {
+      "source": "10.244.0.190",
+      "destination": "10.244.0.24",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 46267,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3224,
+      "identity": 23840,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=egress-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=egress-control"
+      ],
+      "pod_name": "egress-a"
+    },
+    "destination": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "EGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 1370
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.545923825Z",
+    "uuid": "d1e496c9-8ee3-49b3-9a01-98ebf1e1340b",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "22:2b:b1:67:7f:28",
+      "destination": "86:d6:c2:31:37:ba"
+    },
+    "IP": {
+      "source": "10.244.0.190",
+      "destination": "10.244.0.24",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 47879,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3224,
+      "identity": 23840,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=egress-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=egress-control"
+      ],
+      "pod_name": "egress-a"
+    },
+    "destination": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "EGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:49.545941890Z",
+    "uuid": "2e2ffadd-4362-4027-8b75-cbbd4b792230",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "22:2b:b1:67:7f:28",
+      "destination": "86:d6:c2:31:37:ba"
+    },
+    "IP": {
+      "source": "10.244.0.190",
+      "destination": "10.244.0.24",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 47879,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3224,
+      "identity": 23840,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=egress-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=egress-control"
+      ],
+      "pod_name": "egress-a"
+    },
+    "destination": {
+      "ID": 534,
+      "identity": 26293,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=beta-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "beta-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "EGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 1370
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:50.518287049Z",
+    "uuid": "3cd61888-3c75-4b2d-a6bf-dcdbb5221368",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "2e:93:38:c3:ec:17",
+      "destination": "22:25:c6:78:6c:6d"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 51669,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "EGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:50.518306923Z",
+    "uuid": "538e8b1f-a23b-4a8c-a050-6702a7b9286d",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "2e:93:38:c3:ec:17",
+      "destination": "22:25:c6:78:6c:6d"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 51669,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "EGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 1370
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:51.519393320Z",
+    "uuid": "ef49b9c0-cbaa-4518-9f1a-57a6059e4891",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "2e:93:38:c3:ec:17",
+      "destination": "22:25:c6:78:6c:6d"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 37303,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "EGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:51.519412551Z",
+    "uuid": "45f2ff4f-2585-4f66-a1de-5949e418e1f7",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "2e:93:38:c3:ec:17",
+      "destination": "22:25:c6:78:6c:6d"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 37303,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "EGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 1370
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:52.519806649Z",
+    "uuid": "c0076f3d-3401-474f-ac34-9a5483e42606",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "2e:93:38:c3:ec:17",
+      "destination": "22:25:c6:78:6c:6d"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 46943,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 5
+    },
+    "traffic_direction": "EGRESS",
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  },
+  {
+    "time": "2026-10-14T16:22:52.519877602Z",
+    "uuid": "d9f6adfa-4d1b-42ce-a6f6-28a725a8ee49",
+    "verdict": "DROPPED",
+    "drop_reason": 133,
+    "ethernet": {
+      "source": "2e:93:38:c3:ec:17",
+      "destination": "22:25:c6:78:6c:6d"
+    },
+    "IP": {
+      "source": "10.244.0.81",
+      "destination": "10.244.0.5",
+      "ipVersion": "IPv4"
+    },
+    "l4": {
+      "TCP": {
+        "source_port": 46943,
+        "destination_port": 8080,
+        "flags": {
+          "SYN": true
+        }
+      }
+    },
+    "source": {
+      "ID": 3603,
+      "identity": 30560,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-a",
+      "labels": [
+        "k8s:fixture-id=alpha-a",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-a",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=local",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-a",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=client"
+      ],
+      "pod_name": "alpha-a"
+    },
+    "destination": {
+      "ID": 593,
+      "identity": 13193,
+      "cluster_name": "default",
+      "namespace": "kltn-s3-b",
+      "labels": [
+        "k8s:fixture-id=api-b",
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s3-b",
+        "k8s:io.cilium.k8s.namespace.labels.netpolguard-fixture=s3-v1",
+        "k8s:io.cilium.k8s.namespace.labels.team=trusted",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=kltn-s3-b",
+        "k8s:netpolguard-fixture=s3-v1",
+        "k8s:role=api"
+      ],
+      "pod_name": "api-b"
+    },
+    "Type": "L3_L4",
+    "node_name": "netpolguard-control-plane",
+    "node_labels": [
+      "beta.kubernetes.io/arch=amd64",
+      "beta.kubernetes.io/os=linux",
+      "kubernetes.io/arch=amd64",
+      "kubernetes.io/hostname=netpolguard-control-plane",
+      "kubernetes.io/os=linux",
+      "node-role.kubernetes.io/control-plane="
+    ],
+    "event_type": {
+      "type": 1,
+      "sub_type": 133
+    },
+    "traffic_direction": "EGRESS",
+    "file": {
+      "name": "bpf_lxc.c",
+      "line": 1370
+    },
+    "drop_reason_desc": "POLICY_DENIED",
+    "Summary": "TCP Flags: SYN"
+  }
+]

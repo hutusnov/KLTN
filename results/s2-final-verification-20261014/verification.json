@@ -1,0 +1,21 @@
+{
+  "timeUTC": "2026-10-14T03:55:44.439825+00:00",
+  "unitTestsExitCode": 0,
+  "runtimeAllChecksPassed": true,
+  "runtimeCases": 7,
+  "runtimeSamples": 93,
+  "controlSockets": 465,
+  "commands": {
+    "verification": [
+      "scripts/verify_s2_integrated.py",
+      "--runtime",
+      "results/s2-integrated-final-20261014",
+      "--edges",
+      "results/s2-edges-final-20261014",
+      "--output",
+      "results/s2-final-verification-20261014"
+    ],
+    "tests": "python -m unittest discover -s tests -v"
+  },
+  "scope": "Single-node Docker Desktop kind/Cilium integration, not research benchmark validation."
+}

@@ -1,0 +1,324 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "kubeadm.alpha.kubernetes.io/cri-socket": "unix:///run/containerd/containerd.sock",
+                    "node.alpha.kubernetes.io/ttl": "0",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-09-18T08:42:50Z",
+                "labels": {
+                    "beta.kubernetes.io/arch": "amd64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "netpolguard-control-plane",
+                    "kubernetes.io/os": "linux",
+                    "node-role.kubernetes.io/control-plane": ""
+                },
+                "name": "netpolguard-control-plane",
+                "resourceVersion": "50020",
+                "uid": "3efddbef-f667-4c8c-b027-0df43d05a743"
+            },
+            "spec": {
+                "podCIDR": "10.244.0.0/24",
+                "podCIDRs": [
+                    "10.244.0.0/24"
+                ],
+                "providerID": "kind://docker/netpolguard/netpolguard-control-plane"
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "172.19.0.2",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "netpolguard-control-plane",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "16",
+                    "ephemeral-storage": "1055762868Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "7772348Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "16",
+                    "ephemeral-storage": "1055762868Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "7772348Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-09-18T08:45:00Z",
+                        "lastTransitionTime": "2026-09-18T08:45:00Z",
+                        "message": "Cilium is running on this node",
+                        "reason": "CiliumIsUp",
+                        "status": "False",
+                        "type": "NetworkUnavailable"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-10-14T03:28:17Z",
+                        "lastTransitionTime": "2026-09-18T08:42:50Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-10-14T03:28:17Z",
+                        "lastTransitionTime": "2026-09-18T08:42:50Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-10-14T03:28:17Z",
+                        "lastTransitionTime": "2026-09-18T08:42:50Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-10-14T03:28:17Z",
+                        "lastTransitionTime": "2026-09-18T08:45:09Z",
+                        "message": "kubelet is posting ready status",
+                        "reason": "KubeletReady",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "features": {
+                    "supplementalGroupsPolicy": true
+                },
+                "images": [
+                    {
+                        "names": [
+                            "quay.io/cilium/cilium@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15"
+                        ],
+                        "sizeBytes": 248779807
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice@sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8"
+                        ],
+                        "sizeBytes": 109886572
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-apiserver-amd64:v1.33.0",
+                            "registry.k8s.io/kube-apiserver:v1.33.0"
+                        ],
+                        "sizeBytes": 102853105
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-proxy-amd64:v1.33.0",
+                            "registry.k8s.io/kube-proxy:v1.33.0"
+                        ],
+                        "sizeBytes": 99142857
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-controller-manager-amd64:v1.33.0",
+                            "registry.k8s.io/kube-controller-manager:v1.33.0"
+                        ],
+                        "sizeBytes": 95648087
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-scheduler-amd64:v1.33.0",
+                            "registry.k8s.io/kube-scheduler:v1.33.0"
+                        ],
+                        "sizeBytes": 74496343
+                    },
+                    {
+                        "names": [
+                            "quay.io/cilium/cilium-envoy@sha256:ca76eb4e9812d114c7f43215a742c00b8bf41200992af0d21b5561d46156fd15"
+                        ],
+                        "sizeBytes": 67692445
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/etcd:3.5.21-0"
+                        ],
+                        "sizeBytes": 58938593
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice@sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74"
+                        ],
+                        "sizeBytes": 50756989
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice@sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602"
+                        ],
+                        "sizeBytes": 49012100
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator@sha256:f86f07c0da48bc00e7843e060b6811b56b1ad8a184d3962f5e80e15f42370cc8"
+                        ],
+                        "sizeBytes": 45105060
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice@sha256:1142813191b50f7e74bd1d8957d3b272496e9648b745d2c9914752b94356eade"
+                        ],
+                        "sizeBytes": 40748054
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice@sha256:69291992f5511e9199d08c24a3ceb6470b39461933304fbdad1c7ddfc7358fd9"
+                        ],
+                        "sizeBytes": 40089154
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/redis@sha256:ba6e394f6acc2a695ef1b6944f161b9ca813711739be68319fa0db3470673f1d"
+                        ],
+                        "sizeBytes": 39122324
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/kindnetd:v20250214-acbabc1a"
+                        ],
+                        "sizeBytes": 38996835
+                    },
+                    {
+                        "names": [
+                            "quay.io/cilium/operator-generic@sha256:b5a0138e1a38e4437c5215257ff4e35373619501f4877dbaf92c89ecfad81797"
+                        ],
+                        "sizeBytes": 32938130
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/local-path-provisioner:v20250214-acbabc1a"
+                        ],
+                        "sizeBytes": 22540870
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/coredns/coredns:v1.12.0"
+                        ],
+                        "sizeBytes": 20939036
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice@sha256:e5310c2aa45732e351c55c88051700d958dc7ed2693e66405fc6c70cf080109e"
+                        ],
+                        "sizeBytes": 17877810
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/python@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+                            "docker.io/library/python:3.12.9-alpine3.21"
+                        ],
+                        "sizeBytes": 17767497
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend@sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483"
+                        ],
+                        "sizeBytes": 12733339
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice@sha256:ba573405e9b03ea29970185eeaf0a9de9db7400b9104695e39d4dfc0fb651cb5"
+                        ],
+                        "sizeBytes": 10028947
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice@sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f"
+                        ],
+                        "sizeBytes": 7844068
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice@sha256:3984397422ef1b45bd8a7c6736f935f4b6a41a1724ea39f9563b26733ed633e4"
+                        ],
+                        "sizeBytes": 7631042
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/local-path-helper:v20241212-8ac705d0"
+                        ],
+                        "sizeBytes": 3084671
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/busybox@sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616"
+                        ],
+                        "sizeBytes": 2236931
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/pause:3.10"
+                        ],
+                        "sizeBytes": 320368
+                    }
+                ],
+                "nodeInfo": {
+                    "architecture": "amd64",
+                    "bootID": "c4ec8fac-b2d0-4eef-8f92-5e03bc5434e0",
+                    "containerRuntimeVersion": "containerd://2.0.2",
+                    "kernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+                    "kubeProxyVersion": "",
+                    "kubeletVersion": "v1.33.0",
+                    "machineID": "65b21abca514476bbcc73975d909b402",
+                    "operatingSystem": "linux",
+                    "osImage": "Debian GNU/Linux 12 (bookworm)",
+                    "swap": {
+                        "capacity": 2147483648
+                    },
+                    "systemUUID": "65b21abca514476bbcc73975d909b402"
+                },
+                "runtimeHandlers": [
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "runc"
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": ""
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "test-handler"
+                    }
+                ]
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

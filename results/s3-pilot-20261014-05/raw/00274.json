@@ -1,0 +1,26 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "exec",
+    "-n",
+    "kltn-s3-b",
+    "beta-b",
+    "-c",
+    "fixture",
+    "--",
+    "python",
+    "-c",
+    "\nimport json,socket,sys,time\nfrom datetime import datetime,timezone\nrequests=json.loads(sys.argv[1]); results=[]\nfor request in requests:\n for attempt in range(int(sys.argv[2])):\n  s=socket.socket();s.settimeout(1.0);s.bind(('0.0.0.0',0))\n  row=dict(request,attempt=attempt+1,sourcePort=s.getsockname()[1],startedAt=datetime.now(timezone.utc).isoformat())\n  try:\n   s.connect((request['ip'],request['port']));row['outcome']='connected';row['payload']=s.recv(32).decode()\n  except socket.timeout: row['outcome']='timeout'\n  except OSError as exc: row['outcome']='error';row['error']=str(exc)\n  finally: row['endedAt']=datetime.now(timezone.utc).isoformat();s.close()\n  results.append(row)\nprint(json.dumps(results))\n",
+    "[{\"relationId\": \"listener-beta-b-8080\", \"ip\": \"127.0.0.1\", \"port\": 8080}, {\"relationId\": \"listener-beta-b-8081\", \"ip\": \"127.0.0.1\", \"port\": 8081}]",
+    "1"
+  ],
+  "startedAt": "2026-10-14T16:14:54.602694+00:00",
+  "exitCode": 0,
+  "stdout": "[{\"relationId\": \"listener-beta-b-8080\", \"ip\": \"127.0.0.1\", \"port\": 8080, \"attempt\": 1, \"sourcePort\": 54153, \"startedAt\": \"2026-10-14T16:14:54.891474+00:00\", \"outcome\": \"connected\", \"payload\": \"fixture-ok\", \"endedAt\": \"2026-10-14T16:14:54.891641+00:00\"}, {\"relationId\": \"listener-beta-b-8081\", \"ip\": \"127.0.0.1\", \"port\": 8081, \"attempt\": 1, \"sourcePort\": 51859, \"startedAt\": \"2026-10-14T16:14:54.891693+00:00\", \"outcome\": \"connected\", \"payload\": \"fixture-ok\", \"endedAt\": \"2026-10-14T16:14:54.891836+00:00\"}]\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:14:54.836820+00:00"
+}

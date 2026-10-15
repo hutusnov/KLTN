@@ -1,0 +1,20 @@
+{
+  "listenerSource": "control",
+  "sentinel": {
+    "id": "sentinel",
+    "namespace": "kltn-s2",
+    "podSelector": {
+      "app": "npg-sentinel"
+    }
+  },
+  "ports": {
+    "TCP": {
+      "allow": 8091,
+      "deny": 8090
+    },
+    "UDP": {
+      "allow": 8090,
+      "deny": 8091
+    }
+  }
+}

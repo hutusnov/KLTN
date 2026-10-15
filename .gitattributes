@@ -1,0 +1,6 @@
+# Preserve exact experiment bytes: manifests and evidence contain SHA-256 bindings.
+results/** -text -diff
+benchmarks/** -text whitespace=cr-at-eol
+examples/runtime/** -text whitespace=cr-at-eol
+src/netpolguard/runtime/runner.py -text whitespace=cr-at-eol
+tests/test_runtime_integration.py -text whitespace=cr-at-eol

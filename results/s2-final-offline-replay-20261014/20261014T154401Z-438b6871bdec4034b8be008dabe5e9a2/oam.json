@@ -1,0 +1,271 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "attempts": [
+    {
+      "checks": {
+        "controlsHealthy": true,
+        "listenerVerified": false,
+        "policySettled": true,
+        "workloadsReady": true
+      },
+      "finishedAt": "2026-10-14T03:54:26.562315+00:00",
+      "number": 1,
+      "outcome": "connected",
+      "probeId": "probe-1",
+      "reason": "connected",
+      "startedAt": "2026-10-14T03:54:26.562063+00:00"
+    },
+    {
+      "checks": {
+        "controlsHealthy": true,
+        "listenerVerified": false,
+        "policySettled": true,
+        "workloadsReady": true
+      },
+      "finishedAt": "2026-10-14T03:54:35.194060+00:00",
+      "number": 1,
+      "outcome": "connected",
+      "probeId": "probe-2",
+      "reason": "connected",
+      "startedAt": "2026-10-14T03:54:35.101635+00:00"
+    },
+    {
+      "checks": {
+        "controlsHealthy": true,
+        "listenerVerified": false,
+        "policySettled": true,
+        "workloadsReady": true
+      },
+      "finishedAt": "2026-10-14T03:54:46.855797+00:00",
+      "number": 1,
+      "outcome": "timeout",
+      "probeId": "probe-3",
+      "reason": "timeout",
+      "startedAt": "2026-10-14T03:54:45.855395+00:00"
+    },
+    {
+      "checks": {
+        "controlsHealthy": true,
+        "listenerVerified": false,
+        "policySettled": true,
+        "workloadsReady": true
+      },
+      "finishedAt": "2026-10-14T03:55:03.458709+00:00",
+      "number": 1,
+      "outcome": "timeout",
+      "probeId": "probe-4",
+      "reason": "timeout",
+      "startedAt": "2026-10-14T03:55:02.457607+00:00"
+    },
+    {
+      "checks": {
+        "controlsHealthy": true,
+        "listenerVerified": false,
+        "policySettled": true,
+        "workloadsReady": true
+      },
+      "finishedAt": "2026-10-14T03:55:14.424853+00:00",
+      "number": 1,
+      "outcome": "connected",
+      "probeId": "probe-5",
+      "reason": "connected",
+      "startedAt": "2026-10-14T03:55:14.424590+00:00"
+    },
+    {
+      "checks": {
+        "controlsHealthy": true,
+        "listenerVerified": false,
+        "policySettled": true,
+        "workloadsReady": true
+      },
+      "finishedAt": "2026-10-14T03:55:22.928334+00:00",
+      "number": 1,
+      "outcome": "connected",
+      "probeId": "probe-6",
+      "reason": "connected",
+      "startedAt": "2026-10-14T03:55:22.928064+00:00"
+    }
+  ],
+  "config": {
+    "attempts": 1,
+    "retryIntervalSeconds": 0.2,
+    "settleSeconds": 0,
+    "timeoutSeconds": 1.0
+  },
+  "kind": "ObservedAccessMatrix",
+  "metadata": {
+    "runId": "run-320bcfb78fb34a7badc0cf807951399c",
+    "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983"
+  },
+  "plan": [
+    {
+      "destination": {
+        "ip": "10.244.0.33",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "api-cf8c7c784-g7sh9",
+        "uid": "2e5016ab-d1de-48d2-8b00-092cce75c0c0"
+      },
+      "id": "probe-1",
+      "port": 8080,
+      "protocol": "TCP",
+      "relationId": "frontend-to-api",
+      "source": {
+        "ip": "10.244.0.170",
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "npg-320bcfb78fb3-0",
+        "uid": "dd68e9dc-a698-4d82-9cf8-ac2662e53992"
+      }
+    },
+    {
+      "destination": {
+        "ip": "10.244.0.166",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "api-cf8c7c784-r5857",
+        "uid": "a724889f-2c93-45f5-b30e-027a1993c8e6"
+      },
+      "id": "probe-2",
+      "port": 8080,
+      "protocol": "TCP",
+      "relationId": "frontend-to-api",
+      "source": {
+        "ip": "10.244.0.170",
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "npg-320bcfb78fb3-0",
+        "uid": "dd68e9dc-a698-4d82-9cf8-ac2662e53992"
+      }
+    },
+    {
+      "destination": {
+        "ip": "10.244.0.33",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "api-cf8c7c784-g7sh9",
+        "uid": "2e5016ab-d1de-48d2-8b00-092cce75c0c0"
+      },
+      "id": "probe-3",
+      "port": 8080,
+      "protocol": "TCP",
+      "relationId": "outsider-to-api",
+      "source": {
+        "ip": "10.244.0.221",
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "npg-320bcfb78fb3-1",
+        "uid": "e3a4061e-bd1f-415f-b2df-d8a84cdc3f82"
+      }
+    },
+    {
+      "destination": {
+        "ip": "10.244.0.166",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "api-cf8c7c784-r5857",
+        "uid": "a724889f-2c93-45f5-b30e-027a1993c8e6"
+      },
+      "id": "probe-4",
+      "port": 8080,
+      "protocol": "TCP",
+      "relationId": "outsider-to-api",
+      "source": {
+        "ip": "10.244.0.221",
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "npg-320bcfb78fb3-1",
+        "uid": "e3a4061e-bd1f-415f-b2df-d8a84cdc3f82"
+      }
+    },
+    {
+      "destination": {
+        "ip": "10.244.0.33",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "api-cf8c7c784-g7sh9",
+        "uid": "2e5016ab-d1de-48d2-8b00-092cce75c0c0"
+      },
+      "id": "probe-5",
+      "port": 8080,
+      "protocol": "TCP",
+      "relationId": "control-to-api",
+      "source": {
+        "ip": "10.244.0.199",
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "npg-320bcfb78fb3-2",
+        "uid": "b765c618-eca7-47ed-afed-c8652c2c3573"
+      }
+    },
+    {
+      "destination": {
+        "ip": "10.244.0.166",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "api-cf8c7c784-r5857",
+        "uid": "a724889f-2c93-45f5-b30e-027a1993c8e6"
+      },
+      "id": "probe-6",
+      "port": 8080,
+      "protocol": "TCP",
+      "relationId": "control-to-api",
+      "source": {
+        "ip": "10.244.0.199",
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "namespace": "kltn-s2",
+        "node": "netpolguard-control-plane",
+        "pod": "npg-320bcfb78fb3-2",
+        "uid": "b765c618-eca7-47ed-afed-c8652c2c3573"
+      }
+    }
+  ],
+  "strategy": "full-matrix"
+}

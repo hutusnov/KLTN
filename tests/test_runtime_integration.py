@@ -1,0 +1,213 @@
+from copy import deepcopy
+from pathlib import Path
+import unittest
+from unittest.mock import Mock, patch
+
+from netpolguard.tam import load_tam
+from netpolguard.diff import compare
+from netpolguard.runtime.core import ValidationError
+from netpolguard.runtime.runner import RuntimeClient, backend_tam, run, to_oam
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class IntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.tam = load_tam(ROOT / 'examples/runtime/tam.yaml')
+        self.config = {'attempts': 2, 'timeoutSeconds': 1, 'retryIntervalSeconds': 0, 'settleSeconds': 0}
+        def pod(name):
+            return {'name': name, 'namespace': 'kltn-s2', 'uid': name, 'ip': '10.0.0.1', 'node': 'n', 'labels': {}}
+        self.evidence = {'runId': 'abc', 'status': 'complete', 'inventoryStable': True,
+            'barrierBefore': [{'revision': 1}], 'barrierAfter': [{'revision': 1}],
+            'sourceInventory': {s: [pod(s)] for s in ('frontend', 'outsider', 'control')},
+            'originalInventory': {'api': [pod('api')]},
+            'sourceControls': [{'sourceUID': s, 'healthy': True} for s in ('frontend', 'outsider', 'control')], 'samples': []}
+        for source in ('frontend', 'outsider', 'control'):
+            for number in (1, 2):
+                self.evidence['samples'].append({'source': source, 'destination': 'api', 'port': 8080, 'protocol': 'TCP',
+                    'sourcePod': source, 'destinationPod': 'api', 'attempt': number,
+                    'startedAt': '2026-10-13T12:00:00Z', 'endedAt': '2026-10-13T12:00:01Z',
+                    'outcome': 'policy-denied' if source == 'outsider' else 'connected',
+                    'rawOutcome': 'timeout' if source == 'outsider' else 'connected'})
+
+        for sample in self.evidence['samples']:
+            rows = []
+            for kind in ('listener', 'network-allow', 'network-deny'):
+                rows.append({'kind': kind, 'sourceUID': 'witness' if kind == 'listener' else sample['sourcePod'],
+                    'destinationUID': 'api' if kind == 'listener' else 'sentinel',
+                    'port': 8080 if kind == 'listener' else 8090 if kind == 'network-allow' else 8091,
+                    'protocol': 'TCP', 'healthy': True, 'startedMonotonic': 98, 'finishedMonotonic': 99,
+                    'startedAt': '2026-10-13T11:59:58Z', 'finishedAt': '2026-10-13T11:59:59Z'})
+            after = deepcopy(rows[:2])
+            for row in after:
+                row.update(startedAt='2026-10-13T12:00:02Z', finishedAt='2026-10-13T12:00:03Z', startedMonotonic=102, finishedMonotonic=103)
+            sample['controlEvidence'] = {'id': 'control-' + sample['sourcePod'] + str(sample['attempt']),
+                'sourceUID': sample['sourcePod'], 'destinationUID': 'api', 'port': 8080, 'protocol': 'TCP',
+                'sampleStartedAt': sample['startedAt'], 'sampleFinishedAt': sample['endedAt'],
+                'sampleStartedMonotonic': 100, 'sampleFinishedMonotonic': 101,
+                'before': rows, 'after': after}
+
+    def report(self):
+        return compare(self.tam, to_oam(self.tam, self.evidence, self.config))
+
+    def test_explicit_relations_only(self):
+        original = deepcopy(self.tam)
+        _, selected = backend_tam(self.tam)
+        self.assertEqual(len(selected), 3)
+        self.assertNotIn('api', {f.source for f in selected})
+        self.assertEqual(self.tam, original)
+
+    def test_roundtrip_raw_policy_denied_timeout(self):
+        oam = to_oam(self.tam, self.evidence, self.config)
+        self.assertEqual({p['relationId'] for p in oam['plan']}, {r['id'] for r in self.tam['relations']})
+        self.assertEqual(oam['attempts'][2]['outcome'], 'timeout')
+        self.assertEqual(self.report()['exitCode'], 0)
+
+    def test_no_assumed_listener_when_all_attempts_timeout(self):
+        for s in self.evidence['samples']:
+            s.update(rawOutcome='timeout', outcome='timeout')
+            for row in s['controlEvidence']['before'] + s['controlEvidence']['after']:
+                if row['kind'] == 'listener': row['healthy'] = False
+        self.assertEqual(self.report()['exitCode'], 3)
+
+    def test_mixed_attempts_remain_inconclusive(self):
+        self.evidence['samples'][0]['rawOutcome'] = 'timeout'
+        self.assertEqual(self.report()['exitCode'], 3)
+
+    def test_missing_attempt_keeps_full_plan(self):
+        self.evidence['samples'].pop()
+        oam = to_oam(self.tam, self.evidence, self.config)
+        self.assertEqual(len(oam['plan']), 3)
+        self.assertEqual(self.report()['exitCode'], 3)
+
+    def test_barrier_change_and_each_missing_check_prevent_pass(self):
+        base = deepcopy(self.evidence)
+        for change in ({'inventoryStable': False}, {'barrierAfter': []}):
+            self.evidence = {**deepcopy(base), **change}
+            self.assertEqual(self.report()['exitCode'], 3)
+
+    def test_refused_not_under_permission(self):
+        for s in self.evidence['samples'][:2]:
+            s.update(rawOutcome='socket-error', errno=111)
+        self.assertEqual(self.report()['exitCode'], 3)
+
+    def test_udp_response_and_timeout_not_deny(self):
+        for r in self.tam['relations']:
+            r['protocol'] = 'UDP'
+        for s in self.evidence['samples']:
+            s['protocol'] = 'UDP'
+            s['controlEvidence']['protocol'] = 'UDP'
+            for row in s['controlEvidence']['before'] + s['controlEvidence']['after']:
+                row['protocol'] = 'UDP'
+        oam = to_oam(self.tam, self.evidence, self.config)
+        self.assertEqual(oam['attempts'][0]['outcome'], 'response')
+        self.assertEqual(self.report()['exitCode'], 3)
+
+    def test_no_invented_attempt_on_exec_failure(self):
+        del self.evidence['samples'][0]['startedAt']
+        oam = to_oam(self.tam, self.evidence, self.config)
+        self.assertEqual(len(oam['attempts']), 5)
+        self.assertEqual(self.report()['exitCode'], 3)
+
+    def test_drift_survives_another_missing_probe(self):
+        for s in self.evidence['samples'][2:4]:
+            s['rawOutcome'] = 'connected'
+        self.evidence['samples'].pop(0)
+        report = self.report()
+        self.assertEqual(report['exitCode'], 1)
+        self.assertEqual(report['summary']['over-permission'], 1)
+        self.assertLess(report['summary']['coverage'], 1)
+
+    def test_gate_failure_yields_empty_plan_no_fake_success(self):
+        client = Mock(controls=[])
+        with patch('netpolguard.runtime.runner.dedicated_probe', side_effect=ValidationError('gate timeout')):
+            oam, report, evidence = run(self.tam, client, 'test')
+        self.assertEqual(oam['attempts'], [])
+        self.assertEqual(report['exitCode'], 3)
+        self.assertEqual(evidence['status'], 'failed')
+
+    def test_wrong_controller_owner_rejected(self):
+        client = RuntimeClient(self.tam, 'test')
+        record = {'name': 'p', 'namespace': 'kltn-s2', 'uid': 'p'}
+        deployment = {'metadata': {'uid': 'correct', 'generation': 1}, 'spec': {'replicas': 1},
+                      'status': {'observedGeneration': 1, 'readyReplicas': 1, 'updatedReplicas': 1}}
+        pod = {'metadata': {'uid': 'p', 'ownerReferences': [{'controller': True, 'kind': 'ReplicaSet', 'name': 'rs', 'uid': 'rs'}]}}
+        rs = {'metadata': {'uid': 'rs', 'ownerReferences': [{'controller': True, 'kind': 'Deployment', 'name': 'other', 'uid': 'wrong'}]}}
+        client.run = Mock(side_effect=[deployment, pod, rs])
+        with patch('netpolguard.runtime.runner.Kubectl.pods', return_value=[record]):
+            with self.assertRaisesRegex(ValidationError, 'different workload'):
+                client.pods({'id': 'frontend'})
+
+    def test_unsupported_attempt_count_rejected_before_backend(self):
+        with patch('netpolguard.runtime.runner.dedicated_probe') as backend:
+            with self.assertRaisesRegex(ValidationError, '1..5'):
+                run(self.tam, Mock(), 'test', attempts=6)
+            backend.assert_not_called()
+
+    def test_all_deny_success_is_over_permission(self):
+        for relation in self.tam['relations']:
+            relation['expected'] = 'deny'
+        for sample in self.evidence['samples']:
+            sample['rawOutcome'] = 'connected'
+        self.assertEqual(self.report()['summary']['over-permission'], 3)
+
+    def test_missing_stale_failed_and_wrong_target_controls_are_inconclusive(self):
+        base = deepcopy(self.evidence)
+        for mutation in ('missing', 'stale', 'failed', 'target', 'protocol', 'post-listener'):
+            self.evidence = deepcopy(base)
+            for sample in self.evidence['samples']:
+                ev = sample['controlEvidence']
+                if mutation == 'missing': sample.pop('controlEvidence')
+                elif mutation == 'stale': ev['sampleStartedMonotonic'] = 500
+                elif mutation == 'failed': ev['before'][1]['healthy'] = False
+                elif mutation == 'target': ev['destinationUID'] = 'another-pod'
+                elif mutation == 'protocol': ev['protocol'] = 'UDP'
+                elif mutation == 'post-listener': ev['after'][0]['healthy'] = False
+            with self.subTest(mutation=mutation):
+                self.assertEqual(self.report()['exitCode'], 3)
+
+    def test_cleanup_failure_preserves_comparator_and_fails_process(self):
+        def backend(*args, **kwargs):
+            kwargs['evidence'].update(deepcopy(self.evidence), status='cleanup-failed')
+        with patch('netpolguard.runtime.runner.dedicated_probe', side_effect=backend):
+            oam, report, _ = run(self.tam, Mock(controls=[]), 'test', attempts=2)
+        replay = compare(self.tam, oam)
+        self.assertEqual(report['exitCode'], 0)
+        self.assertEqual(report['orchestration']['exitCode'], 3)
+        self.assertEqual({k: report[k] for k in replay}, replay)
+
+    def test_ready_service_endpoint_rejected(self):
+        client = RuntimeClient(self.tam, 'test')
+        original = {'uid': 'original', 'namespace': 'kltn-s2', 'node': 'node', 'labels': {'app': 'frontend'}}
+        probe = {**original, 'uid': 'probe', 'name': 'probe', 'ip': '10.0.0.9'}
+        raw = {'metadata': {'annotations': {'netpolguard.io/probe-run': 'run'},
+                           'ownerReferences': [{'uid': 'original', 'controller': True}]},
+               'spec': {'containers': [{'name': 'probe'}]}}
+        slice_ = {'metadata': {'namespace': 'kltn-s2', 'name': 'frontend'},
+                  'endpoints': [{'targetRef': {'uid': 'probe'}, 'addresses': ['10.0.0.9'],
+                                 'conditions': {'ready': True}}]}
+        client.run = Mock(side_effect=[{'items': [slice_]}, raw])
+        with self.assertRaisesRegex(ValidationError, 'ready Service endpoint'):
+            client.verify_probe_safety({'frontend': [original]}, {'frontend': [probe]}, 'run')
+
+    def test_unready_service_endpoint_and_correct_identity_recorded(self):
+        client = RuntimeClient(self.tam, 'test')
+        original = {'uid': 'original', 'namespace': 'kltn-s2', 'node': 'node', 'labels': {'app': 'frontend'}}
+        probe = {**original, 'uid': 'probe', 'name': 'probe', 'ip': '10.0.0.9'}
+        raw = {'metadata': {'annotations': {'netpolguard.io/probe-run': 'run'},
+                           'ownerReferences': [{'uid': 'original', 'controller': True}]},
+               'spec': {'containers': [{'name': 'probe'}]}}
+        slice_ = {'metadata': {'namespace': 'kltn-s2', 'name': 'frontend'},
+                  'endpoints': [{'targetRef': {'uid': 'probe'}, 'addresses': ['10.0.0.9'],
+                                 'conditions': {'ready': False}}]}
+        client.run = Mock(side_effect=[{'items': [slice_]}, raw])
+        records = client.verify_probe_safety({'frontend': [original]}, {'frontend': [probe]}, 'run')
+        self.assertFalse(records[0]['readyServiceMember'])
+        self.assertEqual(records[0]['endpointSlices'][0]['conditions'], {'ready': False})
+
+    def test_host_vm_clock_skew_does_not_invalidate_monotonic_order(self):
+        for sample in self.evidence['samples']:
+            for row in sample['controlEvidence']['after']:
+                row['startedAt'] = '2026-10-13T11:00:00Z'
+                row['finishedAt'] = '2026-10-13T11:00:01Z'
+        self.assertEqual(self.report()['exitCode'], 0)

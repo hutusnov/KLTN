@@ -1,0 +1,341 @@
+{
+  "startedAt": "2026-10-14T16:16:22.257366+00:00",
+  "endedAt": "2026-10-14T16:16:24.336732+00:00",
+  "attemptsPerRelation": 1,
+  "independentRuns": 1,
+  "identityAndPolicyStable": true,
+  "listenerControlsBefore": [
+    {
+      "relationId": "listener-api-a-8080",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 32887,
+      "startedAt": "2026-10-14T16:16:22.013408+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:22.086380+00:00",
+      "source": "api-a",
+      "sourceIP": "10.244.0.152"
+    },
+    {
+      "relationId": "listener-api-a-8081",
+      "ip": "127.0.0.1",
+      "port": 8081,
+      "attempt": 1,
+      "sourcePort": 34459,
+      "startedAt": "2026-10-14T16:16:22.086533+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:22.086728+00:00",
+      "source": "api-a",
+      "sourceIP": "10.244.0.152"
+    },
+    {
+      "relationId": "listener-api-b-8080",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 49907,
+      "startedAt": "2026-10-14T16:16:22.062552+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:22.062727+00:00",
+      "source": "api-b",
+      "sourceIP": "10.244.0.5"
+    },
+    {
+      "relationId": "listener-api-b-8081",
+      "ip": "127.0.0.1",
+      "port": 8081,
+      "attempt": 1,
+      "sourcePort": 47953,
+      "startedAt": "2026-10-14T16:16:22.062777+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:22.062898+00:00",
+      "source": "api-b",
+      "sourceIP": "10.244.0.5"
+    },
+    {
+      "relationId": "listener-beta-b-8080",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 42691,
+      "startedAt": "2026-10-14T16:16:22.013294+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:22.047156+00:00",
+      "source": "beta-b",
+      "sourceIP": "10.244.0.24"
+    },
+    {
+      "relationId": "listener-beta-b-8081",
+      "ip": "127.0.0.1",
+      "port": 8081,
+      "attempt": 1,
+      "sourcePort": 44685,
+      "startedAt": "2026-10-14T16:16:22.047354+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:22.047555+00:00",
+      "source": "beta-b",
+      "sourceIP": "10.244.0.24"
+    }
+  ],
+  "listenerControlsAfter": [
+    {
+      "relationId": "listener-api-a-8080",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 34285,
+      "startedAt": "2026-10-14T16:16:24.520698+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:24.520976+00:00",
+      "source": "api-a",
+      "sourceIP": "10.244.0.152"
+    },
+    {
+      "relationId": "listener-api-a-8081",
+      "ip": "127.0.0.1",
+      "port": 8081,
+      "attempt": 1,
+      "sourcePort": 43647,
+      "startedAt": "2026-10-14T16:16:24.521081+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:24.586395+00:00",
+      "source": "api-a",
+      "sourceIP": "10.244.0.152"
+    },
+    {
+      "relationId": "listener-api-b-8080",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 53591,
+      "startedAt": "2026-10-14T16:16:24.561000+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:24.561244+00:00",
+      "source": "api-b",
+      "sourceIP": "10.244.0.5"
+    },
+    {
+      "relationId": "listener-api-b-8081",
+      "ip": "127.0.0.1",
+      "port": 8081,
+      "attempt": 1,
+      "sourcePort": 50959,
+      "startedAt": "2026-10-14T16:16:24.561331+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:24.561480+00:00",
+      "source": "api-b",
+      "sourceIP": "10.244.0.5"
+    },
+    {
+      "relationId": "listener-beta-b-8080",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 46615,
+      "startedAt": "2026-10-14T16:16:24.521190+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:24.547165+00:00",
+      "source": "beta-b",
+      "sourceIP": "10.244.0.24"
+    },
+    {
+      "relationId": "listener-beta-b-8081",
+      "ip": "127.0.0.1",
+      "port": 8081,
+      "attempt": 1,
+      "sourcePort": 55887,
+      "startedAt": "2026-10-14T16:16:24.547313+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:24.547499+00:00",
+      "source": "beta-b",
+      "sourceIP": "10.244.0.24"
+    }
+  ],
+  "samples": [
+    {
+      "relationId": "r1",
+      "ip": "10.244.0.152",
+      "destination": "api-a",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 49369,
+      "startedAt": "2026-10-14T16:16:22.334311+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:22.334677+00:00",
+      "source": "alpha-a",
+      "sourceIP": "10.244.0.81",
+      "policyDropEventIndices": [],
+      "observed": "allow"
+    },
+    {
+      "relationId": "r5",
+      "ip": "10.244.0.152",
+      "destination": "api-a",
+      "port": 8081,
+      "attempt": 1,
+      "sourcePort": 46613,
+      "startedAt": "2026-10-14T16:16:22.334840+00:00",
+      "outcome": "timeout",
+      "endedAt": "2026-10-14T16:16:23.335666+00:00",
+      "source": "alpha-a",
+      "sourceIP": "10.244.0.81",
+      "policyDropEventIndices": [
+        8,
+        9
+      ],
+      "observed": "deny"
+    },
+    {
+      "relationId": "r7",
+      "ip": "10.244.0.5",
+      "destination": "api-b",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 34861,
+      "startedAt": "2026-10-14T16:16:23.335778+00:00",
+      "outcome": "timeout",
+      "endedAt": "2026-10-14T16:16:24.336732+00:00",
+      "source": "alpha-a",
+      "sourceIP": "10.244.0.81",
+      "policyDropEventIndices": [
+        10,
+        11
+      ],
+      "observed": "deny"
+    },
+    {
+      "relationId": "r2",
+      "ip": "10.244.0.152",
+      "destination": "api-a",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 41155,
+      "startedAt": "2026-10-14T16:16:22.332391+00:00",
+      "outcome": "timeout",
+      "endedAt": "2026-10-14T16:16:23.333510+00:00",
+      "source": "outsider-a",
+      "sourceIP": "10.244.0.170",
+      "policyDropEventIndices": [
+        6,
+        7
+      ],
+      "observed": "deny"
+    },
+    {
+      "relationId": "r3",
+      "ip": "10.244.0.152",
+      "destination": "api-a",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 49669,
+      "startedAt": "2026-10-14T16:16:22.257366+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:22.257770+00:00",
+      "source": "beta-b",
+      "sourceIP": "10.244.0.24",
+      "policyDropEventIndices": [],
+      "observed": "allow"
+    },
+    {
+      "relationId": "r6",
+      "ip": "10.244.0.5",
+      "destination": "api-b",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 36521,
+      "startedAt": "2026-10-14T16:16:22.257910+00:00",
+      "outcome": "timeout",
+      "endedAt": "2026-10-14T16:16:23.258988+00:00",
+      "source": "beta-b",
+      "sourceIP": "10.244.0.24",
+      "policyDropEventIndices": [
+        0,
+        1
+      ],
+      "observed": "deny"
+    },
+    {
+      "relationId": "r4",
+      "ip": "10.244.0.152",
+      "destination": "api-a",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 53597,
+      "startedAt": "2026-10-14T16:16:22.310339+00:00",
+      "outcome": "timeout",
+      "endedAt": "2026-10-14T16:16:23.311487+00:00",
+      "source": "outsider-b",
+      "sourceIP": "10.244.0.169",
+      "policyDropEventIndices": [
+        4,
+        5
+      ],
+      "observed": "deny"
+    },
+    {
+      "relationId": "r9",
+      "ip": "10.244.0.24",
+      "destination": "beta-b",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 45737,
+      "startedAt": "2026-10-14T16:16:23.311646+00:00",
+      "outcome": "connected",
+      "payload": "fixture-ok",
+      "endedAt": "2026-10-14T16:16:23.312052+00:00",
+      "source": "outsider-b",
+      "sourceIP": "10.244.0.169",
+      "policyDropEventIndices": [],
+      "observed": "allow"
+    },
+    {
+      "relationId": "r8",
+      "ip": "10.244.0.24",
+      "destination": "beta-b",
+      "port": 8080,
+      "attempt": 1,
+      "sourcePort": 59569,
+      "startedAt": "2026-10-14T16:16:22.261113+00:00",
+      "outcome": "timeout",
+      "endedAt": "2026-10-14T16:16:23.262093+00:00",
+      "source": "egress-a",
+      "sourceIP": "10.244.0.190",
+      "policyDropEventIndices": [
+        2,
+        3
+      ],
+      "observed": "deny"
+    }
+  ],
+  "observations": {
+    "r1": "allow",
+    "r2": "deny",
+    "r3": "allow",
+    "r4": "deny",
+    "r5": "deny",
+    "r6": "deny",
+    "r7": "deny",
+    "r8": "deny",
+    "r9": "allow"
+  },
+  "telemetryNotices": [],
+  "limitations": [
+    "Local listener controls are not independent network witnesses.",
+    "This is a direct-source TCP pilot, not a detector execution or accepted evaluation."
+  ]
+}

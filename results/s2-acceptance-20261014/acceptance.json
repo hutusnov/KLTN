@@ -1,0 +1,164 @@
+{
+  "timeUTC": "2026-10-14T15:44:01.717883+00:00",
+  "offlineReplayChecks": [
+    {
+      "case": "baseline",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "run-offline",
+        "--tam",
+        "results\\s2-integrated-final-20261014\\baseline\\tam.json",
+        "--oam",
+        "results\\s2-integrated-final-20261014\\baseline\\oam.json",
+        "--output-dir",
+        "results/s2-final-offline-replay-20261014"
+      ],
+      "artifact": "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-final-offline-replay-20261014\\20261014T154359Z-e30ffe5993aa4b8da3fcfd78fd1f8144",
+      "exitCode": 0,
+      "passed": true,
+      "artifactHashesValid": true
+    },
+    {
+      "case": "blocked",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "run-offline",
+        "--tam",
+        "results\\s2-integrated-final-20261014\\blocked\\tam.json",
+        "--oam",
+        "results\\s2-integrated-final-20261014\\blocked\\oam.json",
+        "--output-dir",
+        "results/s2-final-offline-replay-20261014"
+      ],
+      "artifact": "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-final-offline-replay-20261014\\20261014T154400Z-8fad56780e73482a8f7bae15c2abd6b7",
+      "exitCode": 1,
+      "passed": true,
+      "artifactHashesValid": true
+    },
+    {
+      "case": "open",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "run-offline",
+        "--tam",
+        "results\\s2-integrated-final-20261014\\open\\tam.json",
+        "--oam",
+        "results\\s2-integrated-final-20261014\\open\\oam.json",
+        "--output-dir",
+        "results/s2-final-offline-replay-20261014"
+      ],
+      "artifact": "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-final-offline-replay-20261014\\20261014T154400Z-331b35c2292843c8a3ce7dcf9fd8f7a9",
+      "exitCode": 1,
+      "passed": true,
+      "artifactHashesValid": true
+    },
+    {
+      "case": "all-deny",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "run-offline",
+        "--tam",
+        "results\\s2-edges-final-20261014\\all-deny\\tam.json",
+        "--oam",
+        "results\\s2-edges-final-20261014\\all-deny\\oam.json",
+        "--output-dir",
+        "results/s2-final-offline-replay-20261014"
+      ],
+      "artifact": "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-final-offline-replay-20261014\\20261014T154400Z-a5634a9d798a4d568a4e92fde327fa76",
+      "exitCode": 1,
+      "passed": true,
+      "artifactHashesValid": true
+    },
+    {
+      "case": "udp",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "run-offline",
+        "--tam",
+        "results\\s2-edges-final-20261014\\udp\\tam.json",
+        "--oam",
+        "results\\s2-edges-final-20261014\\udp\\oam.json",
+        "--output-dir",
+        "results/s2-final-offline-replay-20261014"
+      ],
+      "artifact": "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-final-offline-replay-20261014\\20261014T154401Z-c4955ffd1c0046f4ad71772cbe8e28e2",
+      "exitCode": 3,
+      "passed": true,
+      "artifactHashesValid": true
+    },
+    {
+      "case": "network-control-failure",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "run-offline",
+        "--tam",
+        "results\\s2-edges-final-20261014\\network-control-failure\\tam.json",
+        "--oam",
+        "results\\s2-edges-final-20261014\\network-control-failure\\oam.json",
+        "--output-dir",
+        "results/s2-final-offline-replay-20261014"
+      ],
+      "artifact": "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-final-offline-replay-20261014\\20261014T154401Z-19dc698da3b3444abb5d142914bf9874",
+      "exitCode": 3,
+      "passed": true,
+      "artifactHashesValid": true
+    },
+    {
+      "case": "listener-control-failure",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "run-offline",
+        "--tam",
+        "results\\s2-edges-final-20261014\\listener-control-failure\\tam.json",
+        "--oam",
+        "results\\s2-edges-final-20261014\\listener-control-failure\\oam.json",
+        "--output-dir",
+        "results/s2-final-offline-replay-20261014"
+      ],
+      "artifact": "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-final-offline-replay-20261014\\20261014T154401Z-438b6871bdec4034b8be008dabe5e9a2",
+      "exitCode": 3,
+      "passed": true,
+      "artifactHashesValid": true
+    }
+  ],
+  "importProvenance": [
+    {
+      "path": "src/netpolguard/orchestration/__init__.py",
+      "sourceSha256": "29f48a37e699e05719085f11930a8e8d6473a1d14d4455fe27bbbe9007835c0e",
+      "projectSha256": "29f48a37e699e05719085f11930a8e8d6473a1d14d4455fe27bbbe9007835c0e",
+      "identicalBytes": true
+    },
+    {
+      "path": "src/netpolguard/orchestration/offline.py",
+      "sourceSha256": "1225cdbf3df3d8ecac2d0e89e686900a42fd638e6bac38cfe9379e1b373b07c5",
+      "projectSha256": "1225cdbf3df3d8ecac2d0e89e686900a42fd638e6bac38cfe9379e1b373b07c5",
+      "identicalBytes": true
+    },
+    {
+      "path": "tests/test_offline_run.py",
+      "sourceSha256": "ebf5df77e19739601623bce01c6efcbb29d64986d496b696f74514d8c53bb41d",
+      "projectSha256": "ebf5df77e19739601623bce01c6efcbb29d64986d496b696f74514d8c53bb41d",
+      "identicalBytes": true
+    }
+  ],
+  "changesSinceVerification": {
+    "code-hashes": [],
+    "artifact-hashes": []
+  },
+  "passed": true,
+  "scope": "Offline replay of seven existing runtime runs; no new cluster samples."
+}

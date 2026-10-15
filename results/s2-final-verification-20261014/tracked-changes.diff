@@ -1,0 +1,180 @@
+diff --git a/.gitignore b/.gitignore
+index fcadfaf..d0d5543 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,3 +5,8 @@ __pycache__/
+ build/
+ dist/
+ .pytest_cache/
++tmp/python/
++tmp/python-tools/
++tmp/read-tools/
++tmp/huu-tu-reading/
++.kube/
+diff --git a/README.md b/README.md
+index b4ff3f4..8e59a94 100644
+--- a/README.md
++++ b/README.md
+@@ -8,5 +8,12 @@ Prototype nghiên cứu kiểm thử hồi quy NetworkPolicy theo ý định k
+ - Job 2.2: OAM, phân loại TAM/OAM và báo cáo JSON/Markdown, hướng dẫn tại `docs/oam-v1alpha1.md`.
+ - Job 3.1: Change Analyzer offline cho manifest trước/sau, hướng dẫn và demo tại `docs/change-analyzer.md`.
+ - Job 3.2: Probe Planner full-matrix/change-aware và dependency graph offline, hướng dẫn tại `docs/probe-planner.md`.
++- Job 4.1 (phạm vi offline): `run-offline` của Hữu Tú đã ghép cùng CLI `probe`; [hướng dẫn](docs/offline-orchestration.md).
+ 
+-Hiện chưa có probe engine hoặc đánh giá runtime. Ví dụ TAM chỉ minh họa hợp đồng, không phải baseline benchmark đã xác minh.
++Tuần 3–4: bắt đầu tại [bộ hồ sơ Sprint 2](docs/sprint-2/README.md). Mỗi mục 2.1–2.5 có tổng hợp kiến thức, nội dung thực hiện, kết quả và giới hạn riêng.
++
++Đã hợp nhất probe Pod chuyên dụng và Cilium readiness barrier vào `src/netpolguard/runtime`, nối với TAM/OAM v1alpha1 qua lệnh `probe`. Fixture lab nằm ở `examples/runtime`, kịch bản chạy ở `scripts/run_s2_lab.py`. Kết quả lab nhỏ không thay thế benchmark hay chứng minh độ chính xác tổng quát.
++
++Lệnh `probe` yêu cầu `--controls examples/runtime/controls.json`; áp dụng thêm fixture `controls-app.yaml`. Xem [control độc lập và mã thoát điều phối](docs/runtime-controls.md). `report.exitCode` là kết luận connectivity; mã thoát tiến trình là `report.orchestration.exitCode`, có tính lỗi lifecycle/cleanup.
++
++Python 3.11+; môi trường local dùng `.venv/Scripts/python.exe`. Cài đặt: `python -m pip install -r requirements.lock` rồi `python -m pip install --no-deps -e .`. Chạy tests: `python -m unittest discover -s tests -v`.
+diff --git a/docs/Muc_2_3_Probe_Pod_Chuyen_Dung.md b/docs/Muc_2_3_Probe_Pod_Chuyen_Dung.md
+index 8a1219a..a8aa995 100644
+--- a/docs/Muc_2_3_Probe_Pod_Chuyen_Dung.md
++++ b/docs/Muc_2_3_Probe_Pod_Chuyen_Dung.md
+@@ -1,3 +1,5 @@
++> Bản nghiên cứu lịch sử trước tích hợp. Trạng thái hợp nhất và kiểm chứng mới ngày 13/10/2026 xem [hồ sơ Sprint 2](sprint-2/2.3-probe-pod.md). Các số liệu 23/09 và 02/10 dưới đây giữ nguyên phạm vi lịch sử.
++
+ # Probe Pod chuyên dụng — mục 2.3
+ 
+ Báo cáo nghiên cứu, hiện thực và kiểm chứng — Sprint S2.
+@@ -360,7 +362,7 @@ Các ca này là yêu cầu test của adapter tương lai, không nằm trong t
+ - `tam-v1alpha1.md`: Hợp đồng đầu vào; Chạy và kiểm tra; Giới hạn và bước tiếp theo. Đây là căn cứ cho relation ID, allow/deny, untested và phân chia validation offline/runtime.
+ - `related-work-matrix.md`: §7.1 về nghĩa vụ kiểm tra danh tính probe; §7.2 về độc lập công cụ trong container ứng dụng và sai số; §8.1 về thời điểm enforcement; §9 về giới hạn tuyên bố tính mới. Các nhận định từ công trình liên quan được sử dụng qua bản tổng hợp này, không được xem là kết quả thực nghiệm của hệ thống.
+ - [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), mục Pod lifecycle; [Cilium Endpoint Lifecycle](https://docs.cilium.io/en/stable/security/policy/lifecycle/). Đã đọc lại trong lần rà soát trước ngày 02/10; trang stable không thay version pin của lab.
+-- Code đối chiếu: [dedicated.py](../netpolguard/dedicated.py), [probe.py](../netpolguard/probe.py), [core.py](../netpolguard/core.py); tests: [test_dedicated.py](../tests/test_dedicated.py), [test_probe.py](../tests/test_probe.py).
++- Code đối chiếu: [dedicated.py](../src/netpolguard/runtime/dedicated.py), [probe.py](../src/netpolguard/runtime/probe.py), [core.py](../src/netpolguard/runtime/core.py); tests: [test_dedicated.py](../tests/test_runtime_dedicated.py), `test_probe.py` (project nguồn; xem provenance trong hồ sơ Sprint 2).
+ 
+ Dấu vết ba file đầu vào (SHA-256; tại thời điểm đọc, không phải hash code nhóm):
+ 
+diff --git a/docs/Muc_2_4_Readiness_Policy_Hieu_Luc.md b/docs/Muc_2_4_Readiness_Policy_Hieu_Luc.md
+index 4665a17..34e64b8 100644
+--- a/docs/Muc_2_4_Readiness_Policy_Hieu_Luc.md
++++ b/docs/Muc_2_4_Readiness_Policy_Hieu_Luc.md
+@@ -1,3 +1,5 @@
++> Bản nghiên cứu lịch sử trước tích hợp. Trạng thái hợp nhất và kiểm chứng mới ngày 13/10/2026 xem [hồ sơ Sprint 2](sprint-2/2.4-readiness.md). Các số liệu 23/09 và 02/10 dưới đây giữ nguyên phạm vi lịch sử.
++
+ # Readiness và thời điểm policy có hiệu lực — mục 2.4
+ 
+ Báo cáo nghiên cứu, hiện thực và kiểm chứng — Sprint S2.
+@@ -303,7 +305,7 @@ Cặp nguồn frontend/probe trong barrierBefore (bản đầy đủ còn có đ
+ - `tam-v1alpha1.md`: Hợp đồng đầu vào; Chạy và kiểm tra; Giới hạn và bước tiếp theo. Đây là căn cứ cho relation ID, allow/deny, untested và phân chia validation offline/runtime.
+ - `related-work-matrix.md`: §7.1 về nghĩa vụ kiểm tra danh tính probe; §7.2 về độc lập công cụ trong container ứng dụng và sai số; §8.1 về thời điểm enforcement; §9 về giới hạn tuyên bố tính mới. Các nhận định từ công trình liên quan được sử dụng qua bản tổng hợp này, không được xem là kết quả thực nghiệm của hệ thống.
+ - [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), mục Pod lifecycle; [Cilium Endpoint Lifecycle](https://docs.cilium.io/en/stable/security/policy/lifecycle/). Đã đọc lại trong lần rà soát trước ngày 02/10; trang stable không thay version pin của lab.
+-- Code đối chiếu: [dedicated.py](../netpolguard/dedicated.py), [probe.py](../netpolguard/probe.py), [core.py](../netpolguard/core.py); tests: [test_dedicated.py](../tests/test_dedicated.py), [test_probe.py](../tests/test_probe.py).
++- Code đối chiếu: [dedicated.py](../src/netpolguard/runtime/dedicated.py), [probe.py](../src/netpolguard/runtime/probe.py), [core.py](../src/netpolguard/runtime/core.py); tests: [test_dedicated.py](../tests/test_runtime_dedicated.py), `test_probe.py` (project nguồn; xem provenance trong hồ sơ Sprint 2).
+ 
+ Dấu vết ba file đầu vào (SHA-256; tại thời điểm đọc, không phải hash code nhóm):
+ 
+diff --git a/docs/oam-v1alpha1.md b/docs/oam-v1alpha1.md
+index aba3038..6dabedd 100644
+--- a/docs/oam-v1alpha1.md
++++ b/docs/oam-v1alpha1.md
+@@ -1,3 +1,5 @@
++> Cập nhật 13/10/2026: đã bổ sung producer runtime trong KLTN; xem [hồ sơ Sprint 2](sprint-2/README.md). Các mô tả giới hạn triển khai bên dưới phản ánh thời điểm viết đặc tả offline; hợp đồng dữ liệu vẫn được giữ.
++
+ # OAM và TAM/OAM diff — Job 2.2
+ 
+ Đã có hợp đồng OAM, validator, chuẩn hóa kết quả lần thử, phân loại quan hệ và báo cáo offline. Chưa tạo Pod hay thu kết quả từ cụm; `examples/oam/match.json` là dữ liệu minh họa tổng hợp, không phải kết quả thực nghiệm.
+diff --git a/docs/tam-v1alpha1.md b/docs/tam-v1alpha1.md
+index 05129e8..cfb7a88 100644
+--- a/docs/tam-v1alpha1.md
++++ b/docs/tam-v1alpha1.md
+@@ -1,3 +1,5 @@
++> Cập nhật 13/10/2026: đã bổ sung producer runtime trong KLTN; xem [hồ sơ Sprint 2](sprint-2/README.md). Các mô tả giới hạn triển khai bên dưới phản ánh thời điểm viết đặc tả offline; hợp đồng dữ liệu vẫn được giữ.
++
+ # TAM v1alpha1 — Job 2.1
+ 
+ Job 2.1 cung cấp schema, validator offline, ví dụ và tests. OAM/diff (2.2) đã bổ sung trong `docs/oam-v1alpha1.md`; chưa có probe Pod (2.3), readiness (2.4) hay gọi Kubernetes API.
+diff --git a/src/netpolguard/cli.py b/src/netpolguard/cli.py
+index fb22cc5..df30a13 100644
+--- a/src/netpolguard/cli.py
++++ b/src/netpolguard/cli.py
+@@ -8,6 +8,7 @@ from .oam import load_oam, tam_digest, validate_oam
+ from .diff import compare, render_markdown
+ from .change_analyzer import analyze_changes, load_snapshot
+ from .probe_planner import build_plan
++from .orchestration import run_offline
+ 
+ 
+ def main(argv=None) -> int:
+@@ -17,6 +18,17 @@ def main(argv=None) -> int:
+     validate.add_argument("path")
+     digest = subparsers.add_parser("tam-digest", help="Hash a valid TAM for OAM binding")
+     digest.add_argument("path")
++    runtime = subparsers.add_parser('probe', help='Dedicated Cilium probes for explicit TAM relations')
++    runtime.add_argument('--tam', required=True)
++    runtime.add_argument('--controls', required=True, help='Independent listener and network sentinel configuration')
++    runtime.add_argument('--context', required=True)
++    runtime.add_argument('--kubeconfig')
++    runtime.add_argument('--output', required=True, help='New directory for OAM, report and raw evidence')
++    runtime.add_argument('--attempts', type=int, default=3, choices=range(1, 6))
++    runtime.add_argument('--timeout', type=float, default=2)
++    runtime.add_argument('--wait-timeout', type=float, default=180)
++    runtime.add_argument('--interval', type=float, default=2)
++    runtime.add_argument('--trial-interval', type=float, default=1)
+     change = subparsers.add_parser("analyze-changes", help="Compare rendered manifest snapshots offline")
+     change.add_argument("--before", nargs="+", required=True)
+     change.add_argument("--after", nargs="+", required=True)
+@@ -28,6 +40,15 @@ def main(argv=None) -> int:
+     plan.add_argument("--after", nargs="+")
+     plan.add_argument("--baseline-tam")
+     plan.add_argument("--default-namespace", default="default")
++    replay = subparsers.add_parser('run-offline', help='Replay supplied OAM; no runtime probing')
++    replay.add_argument('--tam', required=True)
++    replay.add_argument('--oam', required=True)
++    replay.add_argument('--output-dir', required=True)
++    replay.add_argument('--strategy', choices=('full-matrix', 'change-aware'), default='full-matrix')
++    replay.add_argument('--before', nargs='+')
++    replay.add_argument('--after', nargs='+')
++    replay.add_argument('--baseline-tam')
++    replay.add_argument('--default-namespace', default='default')
+     for command in ("validate-oam", "diff"):
+         sub = subparsers.add_parser(command)
+         sub.add_argument("--tam", required=True)
+@@ -35,6 +56,44 @@ def main(argv=None) -> int:
+         if command == "diff":
+             sub.add_argument("--format", choices=("json", "markdown"), default="json")
+     args = parser.parse_args(argv)
++    if args.command == 'run-offline':
++        try:
++            result = run_offline(load_tam(args.tam), load_oam(args.oam), args.output_dir, args.strategy,
++                                 load_snapshot(args.before) if args.before else None,
++                                 load_snapshot(args.after) if args.after else None,
++                                 load_tam(args.baseline_tam) if args.baseline_tam else None,
++                                 args.default_namespace)
++        except TamInputError:
++            result = {'status': 'invalid', 'exitCode': 2, 'executionMode': 'offline-replay',
++                      'runtimeExecuted': False, 'message': 'Invalid input or artifact write failure; partial artifacts retained.'}
++        print(json.dumps(result, sort_keys=True, indent=2))
++        return result['exitCode']
++    if args.command == 'probe':
++        from pathlib import Path
++        from .runtime.runner import RuntimeClient, run
++        from .runtime.core import ValidationError
++        evidence = {}
++        try:
++            tam = load_tam(args.tam)
++            if validate_tam(tam):
++                raise ValidationError('Invalid TAM')
++            if not (0 < args.timeout <= 30 and 0 < args.wait_timeout <= 1800
++                    and 0 < args.interval <= 30 and 0 <= args.trial_interval <= 30):
++                raise ValidationError('Runtime timeout/retry settings outside supported bounds')
++            output = Path(args.output)
++            output.mkdir(parents=True, exist_ok=False)
++            client = RuntimeClient(tam, args.context, args.kubeconfig, controls=load_tam(args.controls))
++            oam, report, evidence = run(tam, client, args.context, attempts=args.attempts,
++                timeout=args.timeout, wait_timeout=args.wait_timeout,
++                interval=args.interval, trial_interval=args.trial_interval, evidence=evidence)
++            for name, value in [('tam', tam), ('oam', oam), ('report', report), ('evidence', evidence)]:
++                (output / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
++            (output / 'report.md').write_text(render_markdown(report), encoding='utf-8')
++        except (TamInputError, ValidationError, OSError) as exc:
++            print(json.dumps({'status': 'invalid', 'exitCode': 2, 'message': str(exc)}))
++            return 2
++        print(json.dumps(report, ensure_ascii=False, indent=2))
++        return report['orchestration']['exitCode']
+     if args.command == "plan-probes":
+         try:
+             report = build_plan(load_tam(args.tam), args.strategy,

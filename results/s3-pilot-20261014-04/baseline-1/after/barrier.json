@@ -1,0 +1,152 @@
+{
+  "timeUTC": "2026-10-14T16:10:40.495103+00:00",
+  "repositoryRevision": 53,
+  "policyUIDs": [
+    "088ec28e-1050-4728-a61b-537448045efe",
+    "0d4567d9-3afe-437e-a00d-110c7d1863e4",
+    "3df447f6-e13f-41a3-9c96-b3b431102d34",
+    "52d3ba33-f835-4cf1-b1ed-04a454dfda30"
+  ],
+  "pods": [
+    {
+      "name": "alpha-a",
+      "uid": "909c997d-faba-4369-ba4d-4ad24531cf5c",
+      "ip": "10.244.0.209",
+      "labels": {
+        "fixture-id": "alpha-a",
+        "netpolguard-fixture": "s3-v1",
+        "role": "client"
+      },
+      "namespace": "kltn-s3-a",
+      "node": "netpolguard-control-plane",
+      "restarts": [
+        0
+      ],
+      "imageIDs": [
+        "docker.io/library/python@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4"
+      ],
+      "endpointId": 101,
+      "identity": 30560
+    },
+    {
+      "name": "api-a",
+      "uid": "3132f0e8-b22b-4f6d-b8f1-dd9a54ceca71",
+      "ip": "10.244.0.184",
+      "labels": {
+        "fixture-id": "api-a",
+        "netpolguard-fixture": "s3-v1",
+        "role": "api"
+      },
+      "namespace": "kltn-s3-a",
+      "node": "netpolguard-control-plane",
+      "restarts": [
+        0
+      ],
+      "imageIDs": [
+        "docker.io/library/python@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4"
+      ],
+      "endpointId": 2285,
+      "identity": 26559
+    },
+    {
+      "name": "api-b",
+      "uid": "49595839-8eb3-47fd-801e-95b706c216b5",
+      "ip": "10.244.0.252",
+      "labels": {
+        "fixture-id": "api-b",
+        "netpolguard-fixture": "s3-v1",
+        "role": "api"
+      },
+      "namespace": "kltn-s3-b",
+      "node": "netpolguard-control-plane",
+      "restarts": [
+        0
+      ],
+      "imageIDs": [
+        "docker.io/library/python@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4"
+      ],
+      "endpointId": 2512,
+      "identity": 13193
+    },
+    {
+      "name": "beta-b",
+      "uid": "5ac8f6a2-54c6-45b8-945c-3adefe12be6d",
+      "ip": "10.244.0.24",
+      "labels": {
+        "fixture-id": "beta-b",
+        "netpolguard-fixture": "s3-v1",
+        "role": "client"
+      },
+      "namespace": "kltn-s3-b",
+      "node": "netpolguard-control-plane",
+      "restarts": [
+        0
+      ],
+      "imageIDs": [
+        "docker.io/library/python@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4"
+      ],
+      "endpointId": 4040,
+      "identity": 26293
+    },
+    {
+      "name": "egress-a",
+      "uid": "22801601-1c00-4237-a9e5-bc852af9e12c",
+      "ip": "10.244.0.13",
+      "labels": {
+        "fixture-id": "egress-a",
+        "netpolguard-fixture": "s3-v1",
+        "role": "egress-control"
+      },
+      "namespace": "kltn-s3-a",
+      "node": "netpolguard-control-plane",
+      "restarts": [
+        0
+      ],
+      "imageIDs": [
+        "docker.io/library/python@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4"
+      ],
+      "endpointId": 3737,
+      "identity": 23840
+    },
+    {
+      "name": "outsider-a",
+      "uid": "b3e5335b-dace-4a60-99ec-d3c4344e55c8",
+      "ip": "10.244.0.11",
+      "labels": {
+        "fixture-id": "outsider-a",
+        "netpolguard-fixture": "s3-v1",
+        "role": "outsider"
+      },
+      "namespace": "kltn-s3-a",
+      "node": "netpolguard-control-plane",
+      "restarts": [
+        0
+      ],
+      "imageIDs": [
+        "docker.io/library/python@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4"
+      ],
+      "endpointId": 1864,
+      "identity": 26589
+    },
+    {
+      "name": "outsider-b",
+      "uid": "5d101a7b-0c0e-44e6-a05e-a799e8317be0",
+      "ip": "10.244.0.121",
+      "labels": {
+        "fixture-id": "outsider-b",
+        "netpolguard-fixture": "s3-v1",
+        "role": "outsider"
+      },
+      "namespace": "kltn-s3-b",
+      "node": "netpolguard-control-plane",
+      "restarts": [
+        0
+      ],
+      "imageIDs": [
+        "docker.io/library/python@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4"
+      ],
+      "endpointId": 596,
+      "identity": 4645
+    }
+  ]
+}

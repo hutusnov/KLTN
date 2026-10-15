@@ -1,0 +1,56 @@
+{
+  "method": "offline revalidation and synthetic edge cases; no new cluster measurements",
+  "specificationBodyMatchesReference": {
+    "tam-v1alpha1.md": true,
+    "oam-v1alpha1.md": true
+  },
+  "savedRuns": [
+    {
+      "folder": "results\\s2-runtime-20261013\\baseline",
+      "valid": true,
+      "sameExitCode": true,
+      "sameSummary": true
+    },
+    {
+      "folder": "results\\s2-runtime-20261013\\blocked",
+      "valid": true,
+      "sameExitCode": true,
+      "sameSummary": true
+    },
+    {
+      "folder": "results\\s2-runtime-20261013\\open",
+      "valid": true,
+      "sameExitCode": true,
+      "sameSummary": true
+    },
+    {
+      "folder": "results\\s2-udp-20261013",
+      "valid": true,
+      "sameExitCode": true,
+      "sameSummary": true
+    }
+  ],
+  "allDenySynthetic": {
+    "description": "Reinterpret successful saved TCP transport under an all-deny synthetic TAM",
+    "status": "inconclusive",
+    "summary": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 0,
+      "coverage": 0.0,
+      "plannedProbes": 6,
+      "attemptCount": 18,
+      "match": 0,
+      "over-permission": 0,
+      "under-permission": 0,
+      "untested": 0,
+      "inconclusive": 3
+    },
+    "listenerChecks": [
+      false
+    ]
+  },
+  "cleanupFailureSynthetic": {
+    "runnerExitCode": 3,
+    "offlineDiffExitCode": 0
+  }
+}

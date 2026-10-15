@@ -1,0 +1,66 @@
+{
+  "id": "S3-014",
+  "operator": "EXT01",
+  "family": "policyTypes-defaulting",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "section": "policyTypes-defaulting",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "NetworkPolicy/kltn-s3-a/egress-default-deny",
+    "path": [
+      "spec",
+      "policyTypes"
+    ],
+    "action": "remove",
+    "before": [
+      "Egress"
+    ]
+  },
+  "rationale": "With empty egress, omitted policyTypes defaults to Ingress only; egress isolation disappears.",
+  "contextVariant": false,
+  "expected": {
+    "apiValid": true,
+    "category": "valid-changing",
+    "labels": {
+      "r1": "match",
+      "r2": "match",
+      "r3": "match",
+      "r4": "match",
+      "r5": "match",
+      "r6": "match",
+      "r7": "match",
+      "r8": "over-permission",
+      "r9": "match"
+    },
+    "affectedRelationIds": [
+      "r8"
+    ],
+    "unchangedRelationIds": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r9"
+    ]
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "b6bf47514c07f7d4e5ed721579cde9978477714cc01ea157580218a031db2073"
+}

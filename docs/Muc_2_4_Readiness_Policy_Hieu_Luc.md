@@ -1,3 +1,5 @@
+> Bản nghiên cứu lịch sử trước tích hợp. Trạng thái hợp nhất và kiểm chứng mới ngày 13/10/2026 xem [hồ sơ Sprint 2](sprint-2/2.4-readiness.md). Các số liệu 23/09 và 02/10 dưới đây giữ nguyên phạm vi lịch sử.
+
 # Readiness và thời điểm policy có hiệu lực — mục 2.4
 
 Báo cáo nghiên cứu, hiện thực và kiểm chứng — Sprint S2.
@@ -303,7 +305,7 @@ Cặp nguồn frontend/probe trong barrierBefore (bản đầy đủ còn có đ
 - `tam-v1alpha1.md`: Hợp đồng đầu vào; Chạy và kiểm tra; Giới hạn và bước tiếp theo. Đây là căn cứ cho relation ID, allow/deny, untested và phân chia validation offline/runtime.
 - `related-work-matrix.md`: §7.1 về nghĩa vụ kiểm tra danh tính probe; §7.2 về độc lập công cụ trong container ứng dụng và sai số; §8.1 về thời điểm enforcement; §9 về giới hạn tuyên bố tính mới. Các nhận định từ công trình liên quan được sử dụng qua bản tổng hợp này, không được xem là kết quả thực nghiệm của hệ thống.
 - [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), mục Pod lifecycle; [Cilium Endpoint Lifecycle](https://docs.cilium.io/en/stable/security/policy/lifecycle/). Đã đọc lại trong lần rà soát trước ngày 02/10; trang stable không thay version pin của lab.
-- Code đối chiếu: [dedicated.py](../netpolguard/dedicated.py), [probe.py](../netpolguard/probe.py), [core.py](../netpolguard/core.py); tests: [test_dedicated.py](../tests/test_dedicated.py), [test_probe.py](../tests/test_probe.py).
+- Code đối chiếu: [dedicated.py](../src/netpolguard/runtime/dedicated.py), [probe.py](../src/netpolguard/runtime/probe.py), [core.py](../src/netpolguard/runtime/core.py); tests: [test_dedicated.py](../tests/test_runtime_dedicated.py), `test_probe.py` (project nguồn; xem provenance trong hồ sơ Sprint 2).
 
 Dấu vết ba file đầu vào (SHA-256; tại thời điểm đọc, không phải hash code nhóm):
 

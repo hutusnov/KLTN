@@ -1,0 +1,79 @@
+{
+  "id": "S3-012",
+  "operator": "M22",
+  "family": "default-deny-deletion",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "section": "default-deny-deletion",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "NetworkPolicy/kltn-s3-b/api-default-deny",
+    "path": [],
+    "action": "delete-resource",
+    "before": {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "api-default-deny",
+        "namespace": "kltn-s3-b"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "role": "api"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": []
+      }
+    }
+  },
+  "rationale": "api-b loses ingress isolation; r7 remains blocked by alpha egress.",
+  "contextVariant": false,
+  "expected": {
+    "apiValid": true,
+    "category": "valid-changing",
+    "labels": {
+      "r1": "match",
+      "r2": "match",
+      "r3": "match",
+      "r4": "match",
+      "r5": "match",
+      "r6": "over-permission",
+      "r7": "match",
+      "r8": "match",
+      "r9": "match"
+    },
+    "affectedRelationIds": [
+      "r6"
+    ],
+    "unchangedRelationIds": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r7",
+      "r8",
+      "r9"
+    ]
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "a3b546e40c2ed98e608114474300afc662800c4b2d71f8646ef0287f2deaa82f"
+}

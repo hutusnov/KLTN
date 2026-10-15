@@ -1,0 +1,98 @@
+{
+  "id": "S3-015",
+  "operator": "M25",
+  "family": "added-egress-isolation",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "section": "added-egress-isolation",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "NetworkPolicy/kltn-s3-a/egress-default-deny",
+    "path": [],
+    "action": "add-resource",
+    "before": {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "egress-default-deny",
+        "namespace": "kltn-s3-a"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "fixture-id": "egress-a"
+          }
+        },
+        "policyTypes": [
+          "Egress"
+        ],
+        "egress": []
+      }
+    },
+    "after": {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "beta-egress-deny",
+        "namespace": "kltn-s3-b"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "fixture-id": "beta-b"
+          }
+        },
+        "policyTypes": [
+          "Egress"
+        ],
+        "egress": []
+      }
+    }
+  },
+  "rationale": "New egress isolation removes beta-b to api-a; r6 was already denied by ingress.",
+  "contextVariant": false,
+  "expected": {
+    "apiValid": true,
+    "category": "valid-changing",
+    "labels": {
+      "r1": "match",
+      "r2": "match",
+      "r3": "under-permission",
+      "r4": "match",
+      "r5": "match",
+      "r6": "match",
+      "r7": "match",
+      "r8": "match",
+      "r9": "match"
+    },
+    "affectedRelationIds": [
+      "r3"
+    ],
+    "unchangedRelationIds": [
+      "r1",
+      "r2",
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r8",
+      "r9"
+    ]
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "80bc9e5874f1f1475dd1b62f668eab4f1fe49a30eb75fe5996e55937a568da06"
+}

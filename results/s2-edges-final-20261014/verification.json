@@ -1,0 +1,325 @@
+{
+  "timeUTC": "2026-10-14T03:55:42.414914+00:00",
+  "checks": [
+    {
+      "case": "all-deny",
+      "expectedExitCode": 1,
+      "actualExitCode": 1,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 0,
+        "over-permission": 3,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "udp",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 2,
+        "coverage": 0.6666666666666666,
+        "plannedProbes": 3,
+        "attemptCount": 9,
+        "match": 2,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "network-control-failure",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 0,
+        "coverage": 0.0,
+        "plannedProbes": 6,
+        "attemptCount": 6,
+        "match": 0,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "listener-control-failure",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 0,
+        "coverage": 0.0,
+        "plannedProbes": 6,
+        "attemptCount": 6,
+        "match": 0,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 3
+      },
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "step": "apply-app.yaml",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "apply",
+        "-f",
+        "examples/runtime/app.yaml"
+      ],
+      "startedAt": "2026-10-14T03:47:02.053795+00:00",
+      "finishedAt": "2026-10-14T03:47:02.350362+00:00",
+      "exitCode": 0
+    },
+    {
+      "step": "apply-controls-app.yaml",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "apply",
+        "-f",
+        "examples/runtime/controls-app.yaml"
+      ],
+      "startedAt": "2026-10-14T03:47:02.350362+00:00",
+      "finishedAt": "2026-10-14T03:47:02.481703+00:00",
+      "exitCode": 0
+    },
+    {
+      "step": "apply-udp-app.yaml",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "apply",
+        "-f",
+        "examples/runtime/udp-app.yaml"
+      ],
+      "startedAt": "2026-10-14T03:47:02.481703+00:00",
+      "finishedAt": "2026-10-14T03:47:02.611802+00:00",
+      "exitCode": 0
+    },
+    {
+      "step": "readiness",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "rollout",
+        "status",
+        "deployment",
+        "-n",
+        "kltn-s2",
+        "--timeout=180s"
+      ],
+      "startedAt": "2026-10-14T03:47:02.611802+00:00",
+      "finishedAt": "2026-10-14T03:47:02.719966+00:00",
+      "exitCode": 0
+    },
+    {
+      "step": "apply-open",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "apply",
+        "-f",
+        "examples/runtime/open.yaml"
+      ],
+      "startedAt": "2026-10-14T03:47:02.719966+00:00",
+      "finishedAt": "2026-10-14T03:47:02.825832+00:00",
+      "exitCode": 0
+    },
+    {
+      "step": "all-deny",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "probe",
+        "--tam",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-edges-final-20261014\\all-deny-tam.json",
+        "--controls",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\examples\\runtime\\controls.json",
+        "--context",
+        "kind-netpolguard",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--output",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-edges-final-20261014\\all-deny",
+        "--attempts",
+        "3",
+        "--timeout",
+        "1",
+        "--trial-interval",
+        "0.2"
+      ],
+      "startedAt": "2026-10-14T03:47:02.825832+00:00",
+      "finishedAt": "2026-10-14T03:50:28.691373+00:00",
+      "exitCode": 1
+    },
+    {
+      "step": "apply-baseline",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "apply",
+        "-f",
+        "examples/runtime/baseline.yaml"
+      ],
+      "startedAt": "2026-10-14T03:50:28.694927+00:00",
+      "finishedAt": "2026-10-14T03:50:28.807771+00:00",
+      "exitCode": 0
+    },
+    {
+      "step": "udp",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "probe",
+        "--tam",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\examples\\runtime\\udp-tam.yaml",
+        "--controls",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\examples\\runtime\\controls.json",
+        "--context",
+        "kind-netpolguard",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--output",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-edges-final-20261014\\udp",
+        "--attempts",
+        "3",
+        "--timeout",
+        "1",
+        "--trial-interval",
+        "0.2"
+      ],
+      "startedAt": "2026-10-14T03:50:28.808298+00:00",
+      "finishedAt": "2026-10-14T03:52:39.046965+00:00",
+      "exitCode": 3
+    },
+    {
+      "step": "network-control-failure",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "probe",
+        "--tam",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\examples\\runtime\\tam.yaml",
+        "--controls",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-edges-final-20261014\\failed-network-controls.json",
+        "--context",
+        "kind-netpolguard",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--output",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-edges-final-20261014\\network-control-failure",
+        "--attempts",
+        "1",
+        "--timeout",
+        "1",
+        "--trial-interval",
+        "0.2"
+      ],
+      "startedAt": "2026-10-14T03:52:39.052460+00:00",
+      "finishedAt": "2026-10-14T03:54:08.984764+00:00",
+      "exitCode": 3
+    },
+    {
+      "step": "listener-control-failure",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "netpolguard",
+        "probe",
+        "--tam",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\examples\\runtime\\tam.yaml",
+        "--controls",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-edges-final-20261014\\failed-listener-controls.json",
+        "--context",
+        "kind-netpolguard",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--output",
+        "C:\\Users\\Admin\\Desktop\\KLTN\\results\\s2-edges-final-20261014\\listener-control-failure",
+        "--attempts",
+        "1",
+        "--timeout",
+        "1",
+        "--trial-interval",
+        "0.2"
+      ],
+      "startedAt": "2026-10-14T03:54:08.990879+00:00",
+      "finishedAt": "2026-10-14T03:55:42.192389+00:00",
+      "exitCode": 3
+    },
+    {
+      "step": "restore-baseline",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "apply",
+        "-f",
+        "examples/runtime/baseline.yaml"
+      ],
+      "startedAt": "2026-10-14T03:55:42.200170+00:00",
+      "finishedAt": "2026-10-14T03:55:42.317903+00:00",
+      "exitCode": 0
+    },
+    {
+      "step": "pods-after",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "get",
+        "pods",
+        "-n",
+        "kltn-s2",
+        "-o",
+        "json"
+      ],
+      "startedAt": "2026-10-14T03:55:42.317903+00:00",
+      "finishedAt": "2026-10-14T03:55:42.414914+00:00",
+      "exitCode": 0
+    }
+  ]
+}

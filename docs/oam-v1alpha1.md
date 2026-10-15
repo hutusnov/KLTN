@@ -1,3 +1,5 @@
+> Cập nhật 13/10/2026: đã bổ sung producer runtime trong KLTN; xem [hồ sơ Sprint 2](sprint-2/README.md). Các mô tả giới hạn triển khai bên dưới phản ánh thời điểm viết đặc tả offline; hợp đồng dữ liệu vẫn được giữ.
+
 # OAM và TAM/OAM diff — Job 2.2
 
 Đã có hợp đồng OAM, validator, chuẩn hóa kết quả lần thử, phân loại quan hệ và báo cáo offline. Chưa tạo Pod hay thu kết quả từ cụm; `examples/oam/match.json` là dữ liệu minh họa tổng hợp, không phải kết quả thực nghiệm.

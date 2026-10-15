@@ -1,0 +1,19 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "delete",
+    "namespace",
+    "kltn-s3-b",
+    "--wait=true",
+    "--timeout=120s"
+  ],
+  "startedAt": "2026-10-14T16:24:44.652023+00:00",
+  "exitCode": 0,
+  "stdout": "namespace \"kltn-s3-b\" deleted\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:25:29.970802+00:00"
+}

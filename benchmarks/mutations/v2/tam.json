@@ -1,0 +1,147 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "TargetAccessMatrix",
+  "metadata": {
+    "name": "mutation-micro-v1",
+    "revision": "1"
+  },
+  "workloads": [
+    {
+      "id": "alpha-a",
+      "namespace": "kltn-s3-a",
+      "name": "alpha-a",
+      "kind": "Pod",
+      "matchLabels": {
+        "fixture-id": "alpha-a"
+      }
+    },
+    {
+      "id": "outsider-a",
+      "namespace": "kltn-s3-a",
+      "name": "outsider-a",
+      "kind": "Pod",
+      "matchLabels": {
+        "fixture-id": "outsider-a"
+      }
+    },
+    {
+      "id": "api-a",
+      "namespace": "kltn-s3-a",
+      "name": "api-a",
+      "kind": "Pod",
+      "matchLabels": {
+        "fixture-id": "api-a"
+      }
+    },
+    {
+      "id": "egress-a",
+      "namespace": "kltn-s3-a",
+      "name": "egress-a",
+      "kind": "Pod",
+      "matchLabels": {
+        "fixture-id": "egress-a"
+      }
+    },
+    {
+      "id": "beta-b",
+      "namespace": "kltn-s3-b",
+      "name": "beta-b",
+      "kind": "Pod",
+      "matchLabels": {
+        "fixture-id": "beta-b"
+      }
+    },
+    {
+      "id": "outsider-b",
+      "namespace": "kltn-s3-b",
+      "name": "outsider-b",
+      "kind": "Pod",
+      "matchLabels": {
+        "fixture-id": "outsider-b"
+      }
+    },
+    {
+      "id": "api-b",
+      "namespace": "kltn-s3-b",
+      "name": "api-b",
+      "kind": "Pod",
+      "matchLabels": {
+        "fixture-id": "api-b"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "source": "alpha-a",
+      "destination": "api-a",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow"
+    },
+    {
+      "id": "r2",
+      "source": "outsider-a",
+      "destination": "api-a",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny"
+    },
+    {
+      "id": "r3",
+      "source": "beta-b",
+      "destination": "api-a",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow"
+    },
+    {
+      "id": "r4",
+      "source": "outsider-b",
+      "destination": "api-a",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny"
+    },
+    {
+      "id": "r5",
+      "source": "alpha-a",
+      "destination": "api-a",
+      "port": 8081,
+      "protocol": "TCP",
+      "expected": "deny"
+    },
+    {
+      "id": "r6",
+      "source": "beta-b",
+      "destination": "api-b",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny"
+    },
+    {
+      "id": "r7",
+      "source": "alpha-a",
+      "destination": "api-b",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny"
+    },
+    {
+      "id": "r8",
+      "source": "egress-a",
+      "destination": "beta-b",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny"
+    },
+    {
+      "id": "r9",
+      "source": "outsider-b",
+      "destination": "beta-b",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow"
+    }
+  ]
+}

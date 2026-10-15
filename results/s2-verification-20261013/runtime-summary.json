@@ -1,0 +1,236 @@
+[
+  {
+    "case": "baseline",
+    "artifact": "results\\s2-runtime-20261013\\baseline",
+    "startedAt": "2026-10-13T14:14:41.650310+00:00",
+    "runtimeStatus": "complete",
+    "exitCode": 0,
+    "summary": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 3,
+      "coverage": 1.0,
+      "plannedProbes": 6,
+      "attemptCount": 18,
+      "match": 3,
+      "over-permission": 0,
+      "under-permission": 0,
+      "untested": 0,
+      "inconclusive": 0
+    },
+    "rawSamples": 18,
+    "hubblePolicyDeniedSamples": 6,
+    "config": {
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 180,
+      "readinessPollSeconds": 2
+    },
+    "waits": [
+      {
+        "stage": "workload-readiness",
+        "ready": true,
+        "elapsedSeconds": 2.109
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": false,
+        "elapsedSeconds": 0.109,
+        "reason": "Probe Pod not running"
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": true,
+        "elapsedSeconds": 2.406
+      },
+      {
+        "stage": "cilium-policy-realization",
+        "ready": true,
+        "elapsedSeconds": 1.375
+      }
+    ],
+    "durationSeconds": 138.516,
+    "cleanupOK": true,
+    "barrierStable": true,
+    "oamIssues": [],
+    "passed": true
+  },
+  {
+    "case": "blocked",
+    "artifact": "results\\s2-runtime-20261013\\blocked",
+    "startedAt": "2026-10-13T14:17:00.790113+00:00",
+    "runtimeStatus": "complete",
+    "exitCode": 1,
+    "summary": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 3,
+      "coverage": 1.0,
+      "plannedProbes": 6,
+      "attemptCount": 18,
+      "match": 2,
+      "over-permission": 0,
+      "under-permission": 1,
+      "untested": 0,
+      "inconclusive": 0
+    },
+    "rawSamples": 18,
+    "hubblePolicyDeniedSamples": 12,
+    "config": {
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 180,
+      "readinessPollSeconds": 2
+    },
+    "waits": [
+      {
+        "stage": "workload-readiness",
+        "ready": true,
+        "elapsedSeconds": 2.25
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": false,
+        "elapsedSeconds": 0.093,
+        "reason": "Probe Pod not running"
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": false,
+        "elapsedSeconds": 2.328,
+        "reason": "Probe Pod not running"
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": true,
+        "elapsedSeconds": 4.687
+      },
+      {
+        "stage": "cilium-policy-realization",
+        "ready": true,
+        "elapsedSeconds": 1.547
+      }
+    ],
+    "durationSeconds": 136.953,
+    "cleanupOK": true,
+    "barrierStable": true,
+    "oamIssues": [],
+    "passed": true
+  },
+  {
+    "case": "open",
+    "artifact": "results\\s2-runtime-20261013\\open",
+    "startedAt": "2026-10-13T14:19:18.284617+00:00",
+    "runtimeStatus": "complete",
+    "exitCode": 1,
+    "summary": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 3,
+      "coverage": 1.0,
+      "plannedProbes": 6,
+      "attemptCount": 18,
+      "match": 2,
+      "over-permission": 1,
+      "under-permission": 0,
+      "untested": 0,
+      "inconclusive": 0
+    },
+    "rawSamples": 18,
+    "hubblePolicyDeniedSamples": 0,
+    "config": {
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 180,
+      "readinessPollSeconds": 2
+    },
+    "waits": [
+      {
+        "stage": "workload-readiness",
+        "ready": true,
+        "elapsedSeconds": 1.953
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": false,
+        "elapsedSeconds": 0.079,
+        "reason": "Probe Pod not running"
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": true,
+        "elapsedSeconds": 2.329
+      },
+      {
+        "stage": "cilium-policy-realization",
+        "ready": true,
+        "elapsedSeconds": 1.078
+      }
+    ],
+    "durationSeconds": 88.547,
+    "cleanupOK": true,
+    "barrierStable": true,
+    "oamIssues": [],
+    "passed": true
+  },
+  {
+    "case": "udp",
+    "artifact": "results\\s2-udp-20261013",
+    "startedAt": "2026-10-13T14:22:09.740766+00:00",
+    "runtimeStatus": "complete",
+    "exitCode": 3,
+    "summary": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 2,
+      "coverage": 0.6666666666666666,
+      "plannedProbes": 3,
+      "attemptCount": 9,
+      "match": 2,
+      "over-permission": 0,
+      "under-permission": 0,
+      "untested": 0,
+      "inconclusive": 1
+    },
+    "rawSamples": 9,
+    "hubblePolicyDeniedSamples": 3,
+    "config": {
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 180,
+      "readinessPollSeconds": 2
+    },
+    "waits": [
+      {
+        "stage": "workload-readiness",
+        "ready": true,
+        "elapsedSeconds": 1.313
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": false,
+        "elapsedSeconds": 0.078,
+        "reason": "Probe Pod not running"
+      },
+      {
+        "stage": "probe-container-readiness",
+        "ready": true,
+        "elapsedSeconds": 2.297
+      },
+      {
+        "stage": "cilium-policy-realization",
+        "ready": true,
+        "elapsedSeconds": 0.969
+      }
+    ],
+    "durationSeconds": 60.906,
+    "cleanupOK": true,
+    "barrierStable": true,
+    "oamIssues": [],
+    "passed": true
+  }
+]

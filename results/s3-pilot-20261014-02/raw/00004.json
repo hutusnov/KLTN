@@ -1,0 +1,20 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "get",
+    "namespace",
+    "kltn-s3-a",
+    "--ignore-not-found",
+    "-o",
+    "json"
+  ],
+  "startedAt": "2026-10-14T16:03:13.021116+00:00",
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:03:13.122094+00:00"
+}

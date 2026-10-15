@@ -1,0 +1,20 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "get",
+    "networkpolicy",
+    "-n",
+    "kltn-s3-b",
+    "-o",
+    "json"
+  ],
+  "startedAt": "2026-10-14T16:17:45.870581+00:00",
+  "exitCode": 0,
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"items\": [],\n    \"kind\": \"List\",\n    \"metadata\": {\n        \"resourceVersion\": \"\"\n    }\n}\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:17:45.978438+00:00"
+}

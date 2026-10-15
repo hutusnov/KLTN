@@ -1,0 +1,20 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "get",
+    "namespace",
+    "kltn-s3-b",
+    "--ignore-not-found",
+    "-o",
+    "json"
+  ],
+  "startedAt": "2026-10-14T16:03:13.123136+00:00",
+  "exitCode": 0,
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Namespace\",\n    \"metadata\": {\n        \"annotations\": {\n            \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"v1\\\",\\\"kind\\\":\\\"Namespace\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"labels\\\":{\\\"netpolguard-fixture\\\":\\\"s3-v1\\\",\\\"team\\\":\\\"trusted\\\"},\\\"name\\\":\\\"kltn-s3-b\\\"}}\\n\"\n        },\n        \"creationTimestamp\": \"2026-10-14T16:02:11Z\",\n        \"deletionTimestamp\": \"2026-10-14T16:03:13Z\",\n        \"labels\": {\n            \"kubernetes.io/metadata.name\": \"kltn-s3-b\",\n            \"netpolguard-fixture\": \"s3-v1\",\n            \"team\": \"trusted\"\n        },\n        \"name\": \"kltn-s3-b\",\n        \"resourceVersion\": \"80178\",\n        \"uid\": \"c587c4e5-39db-4c64-bb12-ff5bc90d5aaa\"\n    },\n    \"spec\": {\n        \"finalizers\": [\n            \"kubernetes\"\n        ]\n    },\n    \"status\": {\n        \"phase\": \"Terminating\"\n    }\n}\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:03:13.200404+00:00"
+}

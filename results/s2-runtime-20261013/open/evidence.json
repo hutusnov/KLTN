@@ -1,0 +1,1482 @@
+{
+  "effectiveConfig": {
+    "attempts": 3,
+    "timeoutSeconds": 1.5,
+    "retryIntervalSeconds": 0.2,
+    "settleSeconds": 0,
+    "readinessTimeoutSeconds": 180,
+    "readinessPollSeconds": 2
+  },
+  "mode": "dedicated",
+  "runId": "7b142ef470fc4733ba9cd42adf0f9699",
+  "waits": [
+    {
+      "stage": "workload-readiness",
+      "ready": true,
+      "elapsedSeconds": 1.953
+    },
+    {
+      "stage": "probe-container-readiness",
+      "ready": false,
+      "elapsedSeconds": 0.079,
+      "reason": "Probe Pod not running"
+    },
+    {
+      "stage": "probe-container-readiness",
+      "ready": true,
+      "elapsedSeconds": 2.329
+    },
+    {
+      "stage": "cilium-policy-realization",
+      "ready": true,
+      "elapsedSeconds": 1.078
+    }
+  ],
+  "cleanup": [
+    {
+      "namespace": "kltn-s2",
+      "name": "npg-7b142ef470fc-2",
+      "deleted": true
+    },
+    {
+      "namespace": "kltn-s2",
+      "name": "npg-7b142ef470fc-1",
+      "deleted": true
+    },
+    {
+      "namespace": "kltn-s2",
+      "name": "npg-7b142ef470fc-0",
+      "deleted": true
+    }
+  ],
+  "sourceMapping": [
+    {
+      "originalUID": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+      "namespace": "kltn-s2",
+      "probeName": "npg-7b142ef470fc-0"
+    },
+    {
+      "originalUID": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+      "namespace": "kltn-s2",
+      "probeName": "npg-7b142ef470fc-1"
+    },
+    {
+      "originalUID": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+      "namespace": "kltn-s2",
+      "probeName": "npg-7b142ef470fc-2"
+    }
+  ],
+  "status": "complete",
+  "runStartedAt": "2026-10-13T14:19:18.284617+00:00",
+  "originalInventory": {
+    "frontend": [
+      {
+        "name": "frontend-88df58fdc-x8kfg",
+        "namespace": "kltn-s2",
+        "uid": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+        "ip": "10.244.0.10",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "restarts": {
+          "app": 0
+        }
+      }
+    ],
+    "outsider": [
+      {
+        "name": "outsider-7db4ddf5d4-nvd9t",
+        "namespace": "kltn-s2",
+        "uid": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+        "ip": "10.244.0.205",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "restarts": {
+          "app": 0
+        }
+      }
+    ],
+    "control": [
+      {
+        "name": "control-58667d6578-gtdpp",
+        "namespace": "kltn-s2",
+        "uid": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+        "ip": "10.244.0.79",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "restarts": {
+          "app": 0
+        }
+      }
+    ],
+    "api": [
+      {
+        "name": "api-cf8c7c784-g7sh9",
+        "namespace": "kltn-s2",
+        "uid": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+        "ip": "10.244.0.213",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "restarts": {
+          "app": 0
+        }
+      },
+      {
+        "name": "api-cf8c7c784-r5857",
+        "namespace": "kltn-s2",
+        "uid": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+        "ip": "10.244.0.36",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "restarts": {
+          "app": 0
+        }
+      }
+    ]
+  },
+  "policySnapshot": {
+    "policies": [
+      {
+        "metadata": {
+          "name": "allow-adservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "0237dae1-3f73-45ca-8d73-2a5c9ae352e3",
+          "resourceVersion": "11301"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 9555,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "adservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-shippingservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "20edbbb9-28e9-4125-8069-d3ada6ceb9f3",
+          "resourceVersion": "11311"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 50051,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 50051,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "shippingservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-redis-cart",
+          "namespace": "netpolguard-boutique",
+          "uid": "3f3ae2c9-c415-4213-a56d-45197550bf1f",
+          "resourceVersion": "11310"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "cartservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 6379,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "redis-cart"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-productcatalogservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "41828c62-c055-41d5-bc86-37e44a2aefd7",
+          "resourceVersion": "11308"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 3550,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 3550,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "recommendationservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 3550,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "productcatalogservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-recommendationservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "41d1cefe-01fb-41c4-a064-a7fc58b0a712",
+          "resourceVersion": "11309"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "recommendationservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-currencyservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "5a3e8b2e-7fbc-4eba-8d21-fbf974630801",
+          "resourceVersion": "11304"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 7000,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 7000,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "currencyservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "api-ingress",
+          "namespace": "kltn-s2",
+          "uid": "68076933-31d7-4480-83b0-900e3f63e6d3",
+          "resourceVersion": "42658"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                },
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "control"
+                    }
+                  }
+                },
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "outsider"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "api"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-paymentservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "72fafccc-b545-4492-9225-fd242849b495",
+          "resourceVersion": "11307"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 50051,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "paymentservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "default-deny-ingress",
+          "namespace": "netpolguard-boutique",
+          "uid": "80afb72e-267e-4f49-aed6-13ea89f0b5ed",
+          "resourceVersion": "11300"
+        },
+        "spec": {
+          "podSelector": {},
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-emailservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "9a3398a0-81fa-45bc-bba6-66868149bed3",
+          "resourceVersion": "11305"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "emailservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-cartservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "a1bfa164-c66c-4988-9b8a-25d9403dd1a0",
+          "resourceVersion": "11302"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 7070,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 7070,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "cartservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-checkoutservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "c9b0c61e-b8f7-4d91-bf27-f9c1db3a86d5",
+          "resourceVersion": "11303"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 5050,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "checkoutservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-frontend",
+          "namespace": "netpolguard-boutique",
+          "uid": "d0cff9e4-9638-4bd4-b9f0-64e927ef1f27",
+          "resourceVersion": "11306"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "loadgenerator"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "frontend"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "api-ingress",
+          "namespace": "netpolguard-demo",
+          "uid": "e2e88614-f000-48e0-b423-d178b54ad54b",
+          "resourceVersion": "31534"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                },
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "api"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "api"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      }
+    ],
+    "namespaceLabels": {
+      "cilium-secrets": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/part-of": "cilium",
+        "kubernetes.io/metadata.name": "cilium-secrets"
+      },
+      "default": {
+        "kubernetes.io/metadata.name": "default"
+      },
+      "kltn-s2": {
+        "kubernetes.io/metadata.name": "kltn-s2"
+      },
+      "kube-node-lease": {
+        "kubernetes.io/metadata.name": "kube-node-lease"
+      },
+      "kube-public": {
+        "kubernetes.io/metadata.name": "kube-public"
+      },
+      "kube-system": {
+        "kubernetes.io/metadata.name": "kube-system"
+      },
+      "local-path-storage": {
+        "kubernetes.io/metadata.name": "local-path-storage"
+      },
+      "netpolguard-boutique": {
+        "kubernetes.io/metadata.name": "netpolguard-boutique"
+      },
+      "netpolguard-demo": {
+        "kubernetes.io/metadata.name": "netpolguard-demo"
+      }
+    }
+  },
+  "policySnapshotSha256": "1de6bc084934832bfd9719c4ca8417123582aba80afb6c2127c220a79eff4ad7",
+  "sourceInventory": {
+    "frontend": [
+      {
+        "name": "npg-7b142ef470fc-0",
+        "namespace": "kltn-s2",
+        "uid": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+        "ip": "10.244.0.59",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "containers": [
+          "probe"
+        ],
+        "restarts": {
+          "probe": 0
+        }
+      }
+    ],
+    "outsider": [
+      {
+        "name": "npg-7b142ef470fc-1",
+        "namespace": "kltn-s2",
+        "uid": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+        "ip": "10.244.0.27",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "containers": [
+          "probe"
+        ],
+        "restarts": {
+          "probe": 0
+        }
+      }
+    ],
+    "control": [
+      {
+        "name": "npg-7b142ef470fc-2",
+        "namespace": "kltn-s2",
+        "uid": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+        "ip": "10.244.0.200",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "containers": [
+          "probe"
+        ],
+        "restarts": {
+          "probe": 0
+        }
+      }
+    ],
+    "api": []
+  },
+  "barrierBefore": [
+    {
+      "node": "netpolguard-control-plane",
+      "agentUID": "eb73571f-97a7-42ef-8e23-acba0f1d3ee0",
+      "repositoryRevision": 17,
+      "endpoints": [
+        {
+          "podUID": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+          "endpointId": 340,
+          "revision": 17,
+          "identity": 7413
+        },
+        {
+          "podUID": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+          "endpointId": 2826,
+          "revision": 17,
+          "identity": 53563
+        },
+        {
+          "podUID": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+          "endpointId": 412,
+          "revision": 17,
+          "identity": 41774
+        },
+        {
+          "podUID": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+          "endpointId": 2407,
+          "revision": 17,
+          "identity": 56371
+        },
+        {
+          "podUID": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+          "endpointId": 864,
+          "revision": 17,
+          "identity": 56371
+        },
+        {
+          "podUID": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+          "endpointId": 1848,
+          "revision": 17,
+          "identity": 7413
+        },
+        {
+          "podUID": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+          "endpointId": 274,
+          "revision": 17,
+          "identity": 53563
+        },
+        {
+          "podUID": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+          "endpointId": 188,
+          "revision": 17,
+          "identity": 41774
+        }
+      ]
+    }
+  ],
+  "context": "kind-netpolguard",
+  "startedAt": "2026-10-13T14:19:27.620266+00:00",
+  "tamScope": "all-workloads",
+  "inventory": {
+    "frontend": [
+      {
+        "name": "frontend-88df58fdc-x8kfg",
+        "namespace": "kltn-s2",
+        "uid": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+        "ip": "10.244.0.10",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "restarts": {
+          "app": 0
+        }
+      }
+    ],
+    "outsider": [
+      {
+        "name": "outsider-7db4ddf5d4-nvd9t",
+        "namespace": "kltn-s2",
+        "uid": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+        "ip": "10.244.0.205",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "restarts": {
+          "app": 0
+        }
+      }
+    ],
+    "control": [
+      {
+        "name": "control-58667d6578-gtdpp",
+        "namespace": "kltn-s2",
+        "uid": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+        "ip": "10.244.0.79",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "restarts": {
+          "app": 0
+        }
+      }
+    ],
+    "api": [
+      {
+        "name": "api-cf8c7c784-g7sh9",
+        "namespace": "kltn-s2",
+        "uid": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+        "ip": "10.244.0.213",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "restarts": {
+          "app": 0
+        }
+      },
+      {
+        "name": "api-cf8c7c784-r5857",
+        "namespace": "kltn-s2",
+        "uid": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+        "ip": "10.244.0.36",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "restarts": {
+          "app": 0
+        }
+      }
+    ]
+  },
+  "attempts": 3,
+  "timeoutSeconds": 1.5,
+  "policyVerdicts": true,
+  "samples": [
+    {
+      "source": "frontend",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "connected",
+      "sourcePort": 51859,
+      "startedAt": "2026-10-13T14:19:32.129882+00:00",
+      "endedAt": "2026-10-13T14:19:32.130157+00:00",
+      "durationMs": 0.284,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "frontend",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "connected",
+      "sourcePort": 43957,
+      "startedAt": "2026-10-13T14:19:35.493066+00:00",
+      "endedAt": "2026-10-13T14:19:35.493300+00:00",
+      "durationMs": 0.244,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "frontend",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "connected",
+      "sourcePort": 56289,
+      "startedAt": "2026-10-13T14:19:38.930007+00:00",
+      "endedAt": "2026-10-13T14:19:38.930247+00:00",
+      "durationMs": 0.25,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "frontend",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "connected",
+      "sourcePort": 56395,
+      "startedAt": "2026-10-13T14:19:42.195763+00:00",
+      "endedAt": "2026-10-13T14:19:42.196067+00:00",
+      "durationMs": 0.316,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "frontend",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "connected",
+      "sourcePort": 39947,
+      "startedAt": "2026-10-13T14:19:45.628417+00:00",
+      "endedAt": "2026-10-13T14:19:45.628703+00:00",
+      "durationMs": 0.295,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "frontend",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "connected",
+      "sourcePort": 33919,
+      "startedAt": "2026-10-13T14:19:48.934258+00:00",
+      "endedAt": "2026-10-13T14:19:48.934461+00:00",
+      "durationMs": 0.212,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "outsider",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "connected",
+      "sourcePort": 41811,
+      "startedAt": "2026-10-13T14:19:54.244503+00:00",
+      "endedAt": "2026-10-13T14:19:54.244735+00:00",
+      "durationMs": 0.24,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "outsider",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "connected",
+      "sourcePort": 45317,
+      "startedAt": "2026-10-13T14:19:57.546044+00:00",
+      "endedAt": "2026-10-13T14:19:57.546277+00:00",
+      "durationMs": 0.245,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "outsider",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "connected",
+      "sourcePort": 48053,
+      "startedAt": "2026-10-13T14:20:01.044178+00:00",
+      "endedAt": "2026-10-13T14:20:01.044598+00:00",
+      "durationMs": 0.435,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "outsider",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "connected",
+      "sourcePort": 37497,
+      "startedAt": "2026-10-13T14:20:04.149092+00:00",
+      "endedAt": "2026-10-13T14:20:04.149354+00:00",
+      "durationMs": 0.27,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "outsider",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "connected",
+      "sourcePort": 35329,
+      "startedAt": "2026-10-13T14:20:07.646113+00:00",
+      "endedAt": "2026-10-13T14:20:07.646353+00:00",
+      "durationMs": 0.249,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "outsider",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "connected",
+      "sourcePort": 55113,
+      "startedAt": "2026-10-13T14:20:11.143438+00:00",
+      "endedAt": "2026-10-13T14:20:11.143906+00:00",
+      "durationMs": 0.477,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "control",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "connected",
+      "sourcePort": 43359,
+      "startedAt": "2026-10-13T14:20:14.301229+00:00",
+      "endedAt": "2026-10-13T14:20:14.301553+00:00",
+      "durationMs": 0.332,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "control",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "connected",
+      "sourcePort": 41095,
+      "startedAt": "2026-10-13T14:20:17.754001+00:00",
+      "endedAt": "2026-10-13T14:20:17.754310+00:00",
+      "durationMs": 0.32,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "control",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "destinationPod": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "connected",
+      "sourcePort": 54681,
+      "startedAt": "2026-10-13T14:20:21.101987+00:00",
+      "endedAt": "2026-10-13T14:20:21.102250+00:00",
+      "durationMs": 0.271,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "control",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "connected",
+      "sourcePort": 42755,
+      "startedAt": "2026-10-13T14:20:26.526762+00:00",
+      "endedAt": "2026-10-13T14:20:26.526961+00:00",
+      "durationMs": 0.208,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "control",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "connected",
+      "sourcePort": 59989,
+      "startedAt": "2026-10-13T14:20:29.969462+00:00",
+      "endedAt": "2026-10-13T14:20:29.969749+00:00",
+      "durationMs": 0.296,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    },
+    {
+      "source": "control",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "sourcePod": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "destinationPod": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "connected",
+      "sourcePort": 43481,
+      "startedAt": "2026-10-13T14:20:33.371412+00:00",
+      "endedAt": "2026-10-13T14:20:33.371694+00:00",
+      "durationMs": 0.291,
+      "rawOutcome": "connected",
+      "resultCode": 0
+    }
+  ],
+  "inventoryStable": true,
+  "durationSeconds": 67.687,
+  "trialIntervalSeconds": 0.2,
+  "barrierAfter": [
+    {
+      "node": "netpolguard-control-plane",
+      "agentUID": "eb73571f-97a7-42ef-8e23-acba0f1d3ee0",
+      "repositoryRevision": 17,
+      "endpoints": [
+        {
+          "podUID": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+          "endpointId": 340,
+          "revision": 17,
+          "identity": 7413
+        },
+        {
+          "podUID": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+          "endpointId": 2826,
+          "revision": 17,
+          "identity": 53563
+        },
+        {
+          "podUID": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+          "endpointId": 412,
+          "revision": 17,
+          "identity": 41774
+        },
+        {
+          "podUID": "2e5016ab-d1de-48d2-8b00-092cce75c0c0",
+          "endpointId": 2407,
+          "revision": 17,
+          "identity": 56371
+        },
+        {
+          "podUID": "a724889f-2c93-45f5-b30e-027a1993c8e6",
+          "endpointId": 864,
+          "revision": 17,
+          "identity": 56371
+        },
+        {
+          "podUID": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+          "endpointId": 1848,
+          "revision": 17,
+          "identity": 7413
+        },
+        {
+          "podUID": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+          "endpointId": 274,
+          "revision": 17,
+          "identity": 53563
+        },
+        {
+          "podUID": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+          "endpointId": 188,
+          "revision": 17,
+          "identity": 41774
+        }
+      ]
+    }
+  ],
+  "totalDurationSeconds": 88.547,
+  "sourceControls": [
+    {
+      "sourceUID": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "ad554ef4-129a-41d4-8407-a096e99d33a1",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "a76c09c5-90b6-4bd4-97fd-14c7f85be530",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    },
+    {
+      "sourceUID": "b464f80c-d0b2-4074-916a-fbbe1ff3abb6",
+      "healthy": true,
+      "method": "dedicated-container-loopback-tcp"
+    }
+  ]
+}

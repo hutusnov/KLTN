@@ -1,0 +1,189 @@
+{
+  "startedAt": "2026-10-14T16:04:36.654768+00:00",
+  "context": "kind-netpolguard",
+  "kind": "IndependentMutationPilot",
+  "detectorExecuted": false,
+  "humanReview": "pending",
+  "mainEvaluationEligible": false,
+  "apiChecks": [
+    {
+      "id": "S3-001",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-002",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-003",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-004",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-005",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-006",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-007",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-008",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-009",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-010",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-011",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-012",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-013",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-014",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-015",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-016",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-017",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-018",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-019",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-020",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-021",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-022",
+      "expectedValid": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "id": "S3-023",
+      "expectedValid": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "id": "S3-024",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-025",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "baselines": [],
+  "cases": [],
+  "cleanup": [
+    {
+      "namespace": "kltn-s3-a",
+      "exitCode": 0
+    },
+    {
+      "namespace": "kltn-s3-b",
+      "exitCode": 0
+    }
+  ],
+  "errors": [
+    "'flow'"
+  ],
+  "corpusFileSha256": "3e71c65b4d690571bf3c36ce51ac2a5db703567f0b4934350b5d23e15bc79b41",
+  "scriptSha256": "f1d9d30e63fbf484735ee485fd93c6ead2cc8aabbc04ce9d0f72991018d9c657",
+  "corpusCheck": {
+    "cases": 25,
+    "validChanging": 20,
+    "equivalentOnF": 3,
+    "invalid": 2,
+    "referenceModel": "pass",
+    "runtimeExecuted": false,
+    "independentReview": "pending",
+    "mainEvaluationEligible": false
+  },
+  "endedAt": "2026-10-14T16:06:38.875027+00:00",
+  "passed": false
+}

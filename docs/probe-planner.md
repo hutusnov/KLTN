@@ -1,6 +1,8 @@
 # Job 3.2 — Probe Planner và dependency graph
 
-Ngày: 08/10/2026. Phần việc của Tú, sprint tuần 5–6.
+Ngày: 08/10/2026. Sprint tuần 5–6.
+
+Tích hợp fixture tuần 5–6: [bộ mutation](mutation-operators.md) và [ground-truth cases](ground-truth-cases.md) dùng nguyên TAM v1alpha1 và manifest trước/sau. Kết quả đối chiếu từng kế hoạch được dẫn tại [hồ sơ Sprint 3](sprint-3/README.md); kiểm tra tĩnh không thay thế kết quả chạy detector.
 
 ## Đã hiện thực
 
@@ -15,7 +17,7 @@ Không cần cluster để chạy bước lập kế hoạch. Không thay đổi
 
 ## Cách chạy demo
 
-Tại `D:\STUDY\KLTN\KLTN`:
+Tại thư mục gốc KLTN:
 
 ```powershell
 .\.venv\Scripts\python.exe -m netpolguard plan-probes --tam examples/planner/tam.yaml --strategy full-matrix

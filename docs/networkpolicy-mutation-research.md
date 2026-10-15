@@ -1,5 +1,7 @@
 # KHẢO SÁT LỖI NETWORKPOLICY VÀ MUTATION TESTING
 
+> Tiếp nối ở tuần 5–6: [Job 3.3](mutation-operators.md) hiện thực tập operator có guard; [Job 3.4](ground-truth-cases.md) xây dựng và kiểm chứng micro-fixture có nhãn dự kiến. Kết quả triển khai được báo cáo riêng, không thay đổi trạng thái lịch sử của bản khảo sát này thành “đã thực nghiệm toàn bộ catalog”.
+
 Chuyên đề nghiên cứu mục 1.2 — Taxonomy lỗi, toán tử đột biến ứng viên và phương pháp xây dựng ground truth cho benchmark Kubernetes.
 
 Ngày biên soạn: 29/09/2026. Phạm vi: networking.k8s.io/v1 NetworkPolicy; đối chiếu với Kubernetes 1.33 cho ví dụ tái lập. Đây là khảo sát tài liệu có định hướng và đề xuất thiết kế benchmark, không phải báo cáo đã thực nghiệm toàn bộ catalog.

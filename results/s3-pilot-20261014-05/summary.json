@@ -1,0 +1,823 @@
+{
+  "startedAt": "2026-10-14T16:13:24.402014+00:00",
+  "context": "kind-netpolguard",
+  "kind": "IndependentMutationPilot",
+  "detectorExecuted": false,
+  "humanReview": "pending",
+  "mainEvaluationEligible": false,
+  "apiChecks": [
+    {
+      "id": "S3-001",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-002",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-003",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-004",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-005",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-006",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-007",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-008",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-009",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-010",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-011",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-012",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-013",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-014",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-015",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-016",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-017",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-018",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-019",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-020",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-021",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-022",
+      "expectedValid": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "id": "S3-023",
+      "expectedValid": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "id": "S3-024",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-025",
+      "expectedValid": true,
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "baselines": [
+    {
+      "id": "baseline-1",
+      "passed": true
+    },
+    {
+      "id": "baseline-2",
+      "passed": true
+    },
+    {
+      "id": "baseline-3",
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "S3-001",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-001/mutant/measurement.json"
+    },
+    {
+      "id": "S3-002",
+      "observedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-002/mutant/measurement.json"
+    },
+    {
+      "id": "S3-003",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-003/mutant/measurement.json"
+    },
+    {
+      "id": "S3-004",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-004/mutant/measurement.json"
+    },
+    {
+      "id": "S3-005",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "over-permission",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "over-permission",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-005/mutant/measurement.json"
+    },
+    {
+      "id": "S3-006",
+      "observedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "over-permission",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "over-permission",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-006/mutant/measurement.json"
+    },
+    {
+      "id": "S3-007",
+      "observedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-007/mutant/measurement.json"
+    },
+    {
+      "id": "S3-008",
+      "observedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-008/mutant/measurement.json"
+    },
+    {
+      "id": "S3-009",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-009/mutant/measurement.json"
+    },
+    {
+      "id": "S3-010",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-010/mutant/measurement.json"
+    },
+    {
+      "id": "S3-011",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-011/mutant/measurement.json"
+    },
+    {
+      "id": "S3-012",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "over-permission",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "over-permission",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-012/mutant/measurement.json"
+    },
+    {
+      "id": "S3-013",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "over-permission",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "over-permission",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-013/mutant/measurement.json"
+    },
+    {
+      "id": "S3-014",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "over-permission",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "over-permission",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-014/mutant/measurement.json"
+    },
+    {
+      "id": "S3-015",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-015/mutant/measurement.json"
+    },
+    {
+      "id": "S3-016",
+      "observedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-016/mutant/measurement.json"
+    },
+    {
+      "id": "S3-017",
+      "observedLabels": {
+        "r1": "under-permission",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "under-permission",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-017/mutant/measurement.json"
+    },
+    {
+      "id": "S3-018",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-018/mutant/measurement.json"
+    },
+    {
+      "id": "S3-019",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-019/mutant/measurement.json"
+    },
+    {
+      "id": "S3-020",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-020/mutant/measurement.json"
+    },
+    {
+      "id": "S3-021",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "match",
+        "r3": "match",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-021/mutant/measurement.json"
+    },
+    {
+      "id": "S3-024",
+      "observedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "under-permission",
+        "r2": "match",
+        "r3": "under-permission",
+        "r4": "match",
+        "r5": "match",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-024/mutant/measurement.json"
+    },
+    {
+      "id": "S3-025",
+      "observedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "expectedLabels": {
+        "r1": "match",
+        "r2": "over-permission",
+        "r3": "match",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "match",
+        "r7": "match",
+        "r8": "match",
+        "r9": "match"
+      },
+      "passed": true,
+      "measurement": "S3-025/mutant/measurement.json"
+    }
+  ],
+  "cleanup": [
+    {
+      "namespace": "kltn-s3-a",
+      "exitCode": 0
+    },
+    {
+      "namespace": "kltn-s3-b",
+      "exitCode": 0
+    }
+  ],
+  "errors": [],
+  "corpusFileSha256": "421380252974a9a7f9c54865efbed912aea316f0486d1c48eaf8deba0836196b",
+  "scriptSha256": "3352eea3869fd47681a3311d806b5e82e852d2af2c8477b872e6c582992f0fce",
+  "corpusCheck": {
+    "cases": 25,
+    "validChanging": 20,
+    "equivalentOnF": 3,
+    "invalid": 2,
+    "referenceModel": "pass",
+    "runtimeExecuted": false,
+    "independentReview": "pending",
+    "mainEvaluationEligible": false
+  },
+  "finalBaselinePassed": true,
+  "endedAt": "2026-10-14T16:25:29.971866+00:00",
+  "passed": true
+}

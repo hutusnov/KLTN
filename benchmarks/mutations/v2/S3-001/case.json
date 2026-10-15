@@ -1,0 +1,67 @@
+{
+  "id": "S3-001",
+  "operator": "M01",
+  "family": "target-selector",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "section": "target-selector",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "NetworkPolicy/kltn-s3-a/api-ingress",
+    "path": [
+      "spec",
+      "podSelector",
+      "matchLabels",
+      "role"
+    ],
+    "action": "replace",
+    "before": "api",
+    "after": "missing"
+  },
+  "rationale": "No remaining ingress policy selects api-a; alpha egress still masks r7.",
+  "contextVariant": false,
+  "expected": {
+    "apiValid": true,
+    "category": "valid-changing",
+    "labels": {
+      "r1": "match",
+      "r2": "over-permission",
+      "r3": "match",
+      "r4": "over-permission",
+      "r5": "over-permission",
+      "r6": "match",
+      "r7": "match",
+      "r8": "match",
+      "r9": "match"
+    },
+    "affectedRelationIds": [
+      "r2",
+      "r4",
+      "r5"
+    ],
+    "unchangedRelationIds": [
+      "r1",
+      "r3",
+      "r6",
+      "r7",
+      "r8",
+      "r9"
+    ]
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "1bc9ce5ce27eb9188d2faf8f0dac4722c951b84420567e77a02e441af1807153"
+}

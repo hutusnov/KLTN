@@ -1,0 +1,20 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "get",
+    "networkpolicy",
+    "-n",
+    "kltn-s3-a",
+    "-o",
+    "json"
+  ],
+  "startedAt": "2026-10-14T16:15:33.697794+00:00",
+  "exitCode": 0,
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"items\": [\n        {\n            \"apiVersion\": \"networking.k8s.io/v1\",\n            \"kind\": \"NetworkPolicy\",\n            \"metadata\": {\n                \"annotations\": {\n                    \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"networking.k8s.io/v1\\\",\\\"kind\\\":\\\"NetworkPolicy\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"name\\\":\\\"alpha-egress\\\",\\\"namespace\\\":\\\"kltn-s3-a\\\"},\\\"spec\\\":{\\\"egress\\\":[{\\\"ports\\\":[{\\\"port\\\":8080,\\\"protocol\\\":\\\"TCP\\\"},{\\\"port\\\":8081,\\\"protocol\\\":\\\"TCP\\\"}],\\\"to\\\":[{\\\"podSelector\\\":{\\\"matchLabels\\\":{\\\"role\\\":\\\"api\\\"}}}]}],\\\"podSelector\\\":{\\\"matchLabels\\\":{\\\"fixture-id\\\":\\\"alpha-a\\\"}},\\\"policyTypes\\\":[\\\"Egress\\\"]}}\\n\"\n                },\n                \"creationTimestamp\": \"2026-10-14T16:15:32Z\",\n                \"generation\": 1,\n                \"name\": \"alpha-egress\",\n                \"namespace\": \"kltn-s3-a\",\n                \"resourceVersion\": \"82032\",\n                \"uid\": \"d4dac1c1-a056-458c-8937-41c8bef03c98\"\n            },\n            \"spec\": {\n                \"egress\": [\n                    {\n                        \"ports\": [\n                            {\n                                \"port\": 8080,\n                                \"protocol\": \"TCP\"\n                            },\n                            {\n                                \"port\": 8081,\n                                \"protocol\": \"TCP\"\n                            }\n                        ],\n                        \"to\": [\n                            {\n                                \"podSelector\": {\n                                    \"matchLabels\": {\n                                        \"role\": \"api\"\n                                    }\n                                }\n                            }\n                        ]\n                    }\n                ],\n                \"podSelector\": {\n                    \"matchLabels\": {\n                        \"fixture-id\": \"alpha-a\"\n                    }\n                },\n                \"policyTypes\": [\n                    \"Egress\"\n                ]\n            }\n        },\n        {\n            \"apiVersion\": \"networking.k8s.io/v1\",\n            \"kind\": \"NetworkPolicy\",\n            \"metadata\": {\n                \"annotations\": {\n                    \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"networking.k8s.io/v1\\\",\\\"kind\\\":\\\"NetworkPolicy\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"name\\\":\\\"egress-default-deny\\\",\\\"namespace\\\":\\\"kltn-s3-a\\\"},\\\"spec\\\":{\\\"egress\\\":[],\\\"podSelector\\\":{\\\"matchLabels\\\":{\\\"fixture-id\\\":\\\"egress-a\\\"}},\\\"policyTypes\\\":[\\\"Egress\\\"]}}\\n\"\n                },\n                \"creationTimestamp\": \"2026-10-14T16:15:32Z\",\n                \"generation\": 1,\n                \"name\": \"egress-default-deny\",\n                \"namespace\": \"kltn-s3-a\",\n                \"resourceVersion\": \"82033\",\n                \"uid\": \"4f771b19-528d-48b8-9f21-55a32b1bd27f\"\n            },\n            \"spec\": {\n                \"podSelector\": {\n                    \"matchLabels\": {\n                        \"fixture-id\": \"egress-a\"\n                    }\n                },\n                \"policyTypes\": [\n                    \"Egress\"\n                ]\n            }\n        }\n    ],\n    \"kind\": \"List\",\n    \"metadata\": {\n        \"resourceVersion\": \"\"\n    }\n}\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:15:33.776151+00:00"
+}

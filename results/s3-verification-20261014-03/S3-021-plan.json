@@ -1,0 +1,1764 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "LogicalProbePlan",
+  "strategy": "change-aware",
+  "heuristic": true,
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "baselineTamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "manifestDigests": {
+    "before": "53fdde1f5bb9402f7c5aa405c0334863f62978d7ea65158f92f7f0985f96cff5",
+    "after": "18d7028d9d9a27cfd28490129cb1193f460e931ffd122b9dbcb8360ff1711c7e"
+  },
+  "selectionRule": "namespace-endpoints-v1",
+  "fallbackReason": null,
+  "executionStatus": "not-run",
+  "ciVerdict": "not-evaluated",
+  "selectedRelations": [
+    {
+      "relationId": "r1",
+      "source": {
+        "id": "alpha-a",
+        "namespace": "kltn-s3-a",
+        "name": "alpha-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "alpha-a"
+        }
+      },
+      "destination": {
+        "id": "api-a",
+        "namespace": "kltn-s3-a",
+        "name": "api-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "api-a"
+        }
+      },
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "namespace": "kltn-s3-a",
+            "name": "api-ingress"
+          },
+          "scope": "namespace",
+          "namespaces": [
+            "kltn-s3-a"
+          ]
+        }
+      ]
+    },
+    {
+      "relationId": "r2",
+      "source": {
+        "id": "outsider-a",
+        "namespace": "kltn-s3-a",
+        "name": "outsider-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "outsider-a"
+        }
+      },
+      "destination": {
+        "id": "api-a",
+        "namespace": "kltn-s3-a",
+        "name": "api-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "api-a"
+        }
+      },
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "namespace": "kltn-s3-a",
+            "name": "api-ingress"
+          },
+          "scope": "namespace",
+          "namespaces": [
+            "kltn-s3-a"
+          ]
+        }
+      ]
+    },
+    {
+      "relationId": "r3",
+      "source": {
+        "id": "beta-b",
+        "namespace": "kltn-s3-b",
+        "name": "beta-b",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "beta-b"
+        }
+      },
+      "destination": {
+        "id": "api-a",
+        "namespace": "kltn-s3-a",
+        "name": "api-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "api-a"
+        }
+      },
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "namespace": "kltn-s3-a",
+            "name": "api-ingress"
+          },
+          "scope": "namespace",
+          "namespaces": [
+            "kltn-s3-a"
+          ]
+        }
+      ]
+    },
+    {
+      "relationId": "r4",
+      "source": {
+        "id": "outsider-b",
+        "namespace": "kltn-s3-b",
+        "name": "outsider-b",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "outsider-b"
+        }
+      },
+      "destination": {
+        "id": "api-a",
+        "namespace": "kltn-s3-a",
+        "name": "api-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "api-a"
+        }
+      },
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "namespace": "kltn-s3-a",
+            "name": "api-ingress"
+          },
+          "scope": "namespace",
+          "namespaces": [
+            "kltn-s3-a"
+          ]
+        }
+      ]
+    },
+    {
+      "relationId": "r5",
+      "source": {
+        "id": "alpha-a",
+        "namespace": "kltn-s3-a",
+        "name": "alpha-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "alpha-a"
+        }
+      },
+      "destination": {
+        "id": "api-a",
+        "namespace": "kltn-s3-a",
+        "name": "api-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "api-a"
+        }
+      },
+      "port": 8081,
+      "protocol": "TCP",
+      "expected": "deny",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "namespace": "kltn-s3-a",
+            "name": "api-ingress"
+          },
+          "scope": "namespace",
+          "namespaces": [
+            "kltn-s3-a"
+          ]
+        }
+      ]
+    },
+    {
+      "relationId": "r7",
+      "source": {
+        "id": "alpha-a",
+        "namespace": "kltn-s3-a",
+        "name": "alpha-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "alpha-a"
+        }
+      },
+      "destination": {
+        "id": "api-b",
+        "namespace": "kltn-s3-b",
+        "name": "api-b",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "api-b"
+        }
+      },
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "namespace": "kltn-s3-a",
+            "name": "api-ingress"
+          },
+          "scope": "namespace",
+          "namespaces": [
+            "kltn-s3-a"
+          ]
+        }
+      ]
+    },
+    {
+      "relationId": "r8",
+      "source": {
+        "id": "egress-a",
+        "namespace": "kltn-s3-a",
+        "name": "egress-a",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "egress-a"
+        }
+      },
+      "destination": {
+        "id": "beta-b",
+        "namespace": "kltn-s3-b",
+        "name": "beta-b",
+        "kind": "Pod",
+        "matchLabels": {
+          "fixture-id": "beta-b"
+        }
+      },
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "reasons": [
+        {
+          "code": "network-policy-change",
+          "resource": {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "namespace": "kltn-s3-a",
+            "name": "api-ingress"
+          },
+          "scope": "namespace",
+          "namespaces": [
+            "kltn-s3-a"
+          ]
+        }
+      ]
+    }
+  ],
+  "omittedRelationIds": [
+    "r6",
+    "r9"
+  ],
+  "summary": {
+    "totalRelations": 9,
+    "selectedRelations": 7,
+    "omittedRelations": 2,
+    "plannedRelationReductionPercent": 22.2222
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "label:[\"kltn-s3-a\",\"fixture-id\",\"alpha-a\"]",
+        "type": "label",
+        "key": "fixture-id",
+        "value": "alpha-a"
+      },
+      {
+        "id": "label:[\"kltn-s3-a\",\"fixture-id\",\"api-a\"]",
+        "type": "label",
+        "key": "fixture-id",
+        "value": "api-a"
+      },
+      {
+        "id": "label:[\"kltn-s3-a\",\"fixture-id\",\"egress-a\"]",
+        "type": "label",
+        "key": "fixture-id",
+        "value": "egress-a"
+      },
+      {
+        "id": "label:[\"kltn-s3-a\",\"fixture-id\",\"outsider-a\"]",
+        "type": "label",
+        "key": "fixture-id",
+        "value": "outsider-a"
+      },
+      {
+        "id": "label:[\"kltn-s3-b\",\"fixture-id\",\"api-b\"]",
+        "type": "label",
+        "key": "fixture-id",
+        "value": "api-b"
+      },
+      {
+        "id": "label:[\"kltn-s3-b\",\"fixture-id\",\"beta-b\"]",
+        "type": "label",
+        "key": "fixture-id",
+        "value": "beta-b"
+      },
+      {
+        "id": "label:[\"kltn-s3-b\",\"fixture-id\",\"outsider-b\"]",
+        "type": "label",
+        "key": "fixture-id",
+        "value": "outsider-b"
+      },
+      {
+        "id": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace",
+        "name": "kltn-s3-a"
+      },
+      {
+        "id": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace",
+        "name": "kltn-s3-b"
+      },
+      {
+        "id": "relation:[\"r1\"]",
+        "type": "relation",
+        "relationId": "r1"
+      },
+      {
+        "id": "relation:[\"r2\"]",
+        "type": "relation",
+        "relationId": "r2"
+      },
+      {
+        "id": "relation:[\"r3\"]",
+        "type": "relation",
+        "relationId": "r3"
+      },
+      {
+        "id": "relation:[\"r4\"]",
+        "type": "relation",
+        "relationId": "r4"
+      },
+      {
+        "id": "relation:[\"r5\"]",
+        "type": "relation",
+        "relationId": "r5"
+      },
+      {
+        "id": "relation:[\"r6\"]",
+        "type": "relation",
+        "relationId": "r6"
+      },
+      {
+        "id": "relation:[\"r7\"]",
+        "type": "relation",
+        "relationId": "r7"
+      },
+      {
+        "id": "relation:[\"r8\"]",
+        "type": "relation",
+        "relationId": "r8"
+      },
+      {
+        "id": "relation:[\"r9\"]",
+        "type": "relation",
+        "relationId": "r9"
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Namespace\",\"\",\"kltn-s3-a\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Namespace",
+          "namespace": "",
+          "name": "kltn-s3-a"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Namespace\",\"\",\"kltn-s3-b\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Namespace",
+          "namespace": "",
+          "name": "kltn-s3-b"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"alpha-a\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-a",
+          "name": "alpha-a"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"api-a\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-a",
+          "name": "api-a"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"egress-a\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-a",
+          "name": "egress-a"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"outsider-a\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-a",
+          "name": "outsider-a"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"api-b\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-b",
+          "name": "api-b"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"beta-b\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-b",
+          "name": "beta-b"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"outsider-b\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-b",
+          "name": "outsider-b"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "namespace": "kltn-s3-a",
+          "name": "alpha-egress"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "namespace": "kltn-s3-a",
+          "name": "api-ingress"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "namespace": "kltn-s3-a",
+          "name": "egress-default-deny"
+        }
+      },
+      {
+        "id": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\"]",
+        "type": "resource",
+        "snapshot": "after",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "namespace": "kltn-s3-b",
+          "name": "api-default-deny"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Namespace\",\"\",\"kltn-s3-a\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Namespace",
+          "namespace": "",
+          "name": "kltn-s3-a"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Namespace\",\"\",\"kltn-s3-b\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Namespace",
+          "namespace": "",
+          "name": "kltn-s3-b"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"alpha-a\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-a",
+          "name": "alpha-a"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"api-a\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-a",
+          "name": "api-a"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"egress-a\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-a",
+          "name": "egress-a"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"outsider-a\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-a",
+          "name": "outsider-a"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"api-b\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-b",
+          "name": "api-b"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"beta-b\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-b",
+          "name": "beta-b"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"outsider-b\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "",
+          "kind": "Pod",
+          "namespace": "kltn-s3-b",
+          "name": "outsider-b"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "namespace": "kltn-s3-a",
+          "name": "alpha-egress"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "namespace": "kltn-s3-a",
+          "name": "api-ingress"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "namespace": "kltn-s3-a",
+          "name": "egress-default-deny"
+        }
+      },
+      {
+        "id": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\"]",
+        "type": "resource",
+        "snapshot": "before",
+        "resource": {
+          "group": "networking.k8s.io",
+          "kind": "NetworkPolicy",
+          "namespace": "kltn-s3-b",
+          "name": "api-default-deny"
+        }
+      },
+      {
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/egress/0/to/0/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/podSelector",
+        "expression": {
+          "matchLabels": {
+            "fixture-id": "alpha-a"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/ingress/0/from/0/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "client"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/namespaceSelector\"]",
+        "type": "selector",
+        "selectorKind": "namespaceSelector",
+        "path": "/spec/ingress/0/from/1/namespaceSelector",
+        "expression": {
+          "matchLabels": {
+            "team": "trusted"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/ingress/0/from/1/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "client"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/podSelector",
+        "expression": {
+          "matchLabels": {
+            "fixture-id": "egress-a"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/egress/0/to/0/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/podSelector",
+        "expression": {
+          "matchLabels": {
+            "fixture-id": "alpha-a"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/ingress/0/from/0/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "client"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/namespaceSelector\"]",
+        "type": "selector",
+        "selectorKind": "namespaceSelector",
+        "path": "/spec/ingress/0/from/1/namespaceSelector",
+        "expression": {
+          "matchLabels": {
+            "team": "trusted"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/ingress/0/from/1/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "client"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/podSelector",
+        "expression": {
+          "matchLabels": {
+            "fixture-id": "egress-a"
+          }
+        }
+      },
+      {
+        "id": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "type": "selector",
+        "selectorKind": "podSelector",
+        "path": "/spec/podSelector",
+        "expression": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      {
+        "id": "workload:[\"alpha-a\"]",
+        "type": "workload",
+        "workload": {
+          "id": "alpha-a",
+          "namespace": "kltn-s3-a",
+          "name": "alpha-a",
+          "kind": "Pod",
+          "matchLabels": {
+            "fixture-id": "alpha-a"
+          }
+        }
+      },
+      {
+        "id": "workload:[\"api-a\"]",
+        "type": "workload",
+        "workload": {
+          "id": "api-a",
+          "namespace": "kltn-s3-a",
+          "name": "api-a",
+          "kind": "Pod",
+          "matchLabels": {
+            "fixture-id": "api-a"
+          }
+        }
+      },
+      {
+        "id": "workload:[\"api-b\"]",
+        "type": "workload",
+        "workload": {
+          "id": "api-b",
+          "namespace": "kltn-s3-b",
+          "name": "api-b",
+          "kind": "Pod",
+          "matchLabels": {
+            "fixture-id": "api-b"
+          }
+        }
+      },
+      {
+        "id": "workload:[\"beta-b\"]",
+        "type": "workload",
+        "workload": {
+          "id": "beta-b",
+          "namespace": "kltn-s3-b",
+          "name": "beta-b",
+          "kind": "Pod",
+          "matchLabels": {
+            "fixture-id": "beta-b"
+          }
+        }
+      },
+      {
+        "id": "workload:[\"egress-a\"]",
+        "type": "workload",
+        "workload": {
+          "id": "egress-a",
+          "namespace": "kltn-s3-a",
+          "name": "egress-a",
+          "kind": "Pod",
+          "matchLabels": {
+            "fixture-id": "egress-a"
+          }
+        }
+      },
+      {
+        "id": "workload:[\"outsider-a\"]",
+        "type": "workload",
+        "workload": {
+          "id": "outsider-a",
+          "namespace": "kltn-s3-a",
+          "name": "outsider-a",
+          "kind": "Pod",
+          "matchLabels": {
+            "fixture-id": "outsider-a"
+          }
+        }
+      },
+      {
+        "id": "workload:[\"outsider-b\"]",
+        "type": "workload",
+        "workload": {
+          "id": "outsider-b",
+          "namespace": "kltn-s3-b",
+          "name": "outsider-b",
+          "kind": "Pod",
+          "matchLabels": {
+            "fixture-id": "outsider-b"
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "label:[\"kltn-s3-a\",\"fixture-id\",\"alpha-a\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s3-a\",\"fixture-id\",\"api-a\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s3-a\",\"fixture-id\",\"egress-a\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s3-a\",\"fixture-id\",\"outsider-a\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s3-b\",\"fixture-id\",\"api-b\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s3-b\",\"fixture-id\",\"beta-b\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s3-b\",\"fixture-id\",\"outsider-b\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "namespace:[\"kltn-s3-a\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s3-a\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s3-a\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s3-a\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s3-b\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s3-b\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s3-b\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"alpha-a\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"alpha-a\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"api-a\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"api-a\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"egress-a\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"egress-a\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"outsider-a\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-a\",\"outsider-a\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"api-b\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"api-b\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"beta-b\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"beta-b\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"outsider-b\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"\",\"Pod\",\"kltn-s3-b\",\"outsider-b\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/namespaceSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\"]",
+        "target": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"alpha-a\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"alpha-a\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"api-a\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"api-a\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"egress-a\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"egress-a\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"outsider-a\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-a\",\"outsider-a\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"api-b\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"api-b\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"beta-b\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"beta-b\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"outsider-b\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"\",\"Pod\",\"kltn-s3-b\",\"outsider-b\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "manifest-for"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/namespaceSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "namespace-scope"
+      },
+      {
+        "source": "resource:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\"]",
+        "target": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "type": "declares-selector"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/namespaceSelector\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "candidate-namespace-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/namespaceSelector\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "candidate-namespace-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"after\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/egress/0/to/0/podSelector\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"alpha-egress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/0/podSelector\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/namespaceSelector\"]",
+        "target": "namespace:[\"kltn-s3-a\"]",
+        "type": "candidate-namespace-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/namespaceSelector\"]",
+        "target": "namespace:[\"kltn-s3-b\"]",
+        "type": "candidate-namespace-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/ingress/0/from/1/podSelector\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"api-ingress\",\"/spec/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"alpha-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"api-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"egress-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-a\",\"egress-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"outsider-a\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"api-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"beta-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "selector:[\"before\",\"networking.k8s.io\",\"NetworkPolicy\",\"kltn-s3-b\",\"api-default-deny\",\"/spec/podSelector\"]",
+        "target": "workload:[\"outsider-b\"]",
+        "type": "candidate-workload-scope"
+      },
+      {
+        "source": "workload:[\"alpha-a\"]",
+        "target": "relation:[\"r1\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"alpha-a\"]",
+        "target": "relation:[\"r5\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"alpha-a\"]",
+        "target": "relation:[\"r7\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"api-a\"]",
+        "target": "relation:[\"r1\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"api-a\"]",
+        "target": "relation:[\"r2\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"api-a\"]",
+        "target": "relation:[\"r3\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"api-a\"]",
+        "target": "relation:[\"r4\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"api-a\"]",
+        "target": "relation:[\"r5\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"api-b\"]",
+        "target": "relation:[\"r6\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"api-b\"]",
+        "target": "relation:[\"r7\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"beta-b\"]",
+        "target": "relation:[\"r3\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"beta-b\"]",
+        "target": "relation:[\"r6\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"beta-b\"]",
+        "target": "relation:[\"r8\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"beta-b\"]",
+        "target": "relation:[\"r9\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"egress-a\"]",
+        "target": "relation:[\"r8\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"outsider-a\"]",
+        "target": "relation:[\"r2\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"outsider-b\"]",
+        "target": "relation:[\"r4\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"outsider-b\"]",
+        "target": "relation:[\"r9\"]",
+        "type": "source-of"
+      }
+    ]
+  },
+  "limitations": [
+    "Logical relations only: runtime producer must resolve Pod UID/IP and verify identity/readiness.",
+    "Omitted relations are untested, not matches; an empty plan is not CI success.",
+    "Requires comparable snapshots and a previously verified baseline; baseline TAM alone is not proof.",
+    "Selector edges are candidate scopes, not evaluated matches or a reachability proof.",
+    "Planned relation reduction is not measured probe count, runtime reduction or detection recall."
+  ]
+}

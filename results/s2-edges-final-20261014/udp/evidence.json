@@ -1,0 +1,5202 @@
+{
+  "effectiveConfig": {
+    "attempts": 3,
+    "timeoutSeconds": 1.0,
+    "retryIntervalSeconds": 0.2,
+    "settleSeconds": 0,
+    "readinessTimeoutSeconds": 180,
+    "readinessPollSeconds": 2
+  },
+  "mode": "dedicated",
+  "runId": "3c51e6b42c8947db8eea9c3d38aad261",
+  "waits": [
+    {
+      "stage": "workload-readiness",
+      "ready": true,
+      "elapsedSeconds": 1.438
+    },
+    {
+      "stage": "probe-container-readiness",
+      "ready": false,
+      "elapsedSeconds": 0.078,
+      "reason": "Probe Pod not running"
+    },
+    {
+      "stage": "probe-container-readiness",
+      "ready": true,
+      "elapsedSeconds": 2.328
+    },
+    {
+      "stage": "cilium-policy-realization",
+      "ready": true,
+      "elapsedSeconds": 1.031
+    }
+  ],
+  "cleanup": [
+    {
+      "namespace": "kltn-s2",
+      "name": "npg-3c51e6b42c89-2",
+      "deleted": true
+    },
+    {
+      "namespace": "kltn-s2",
+      "name": "npg-3c51e6b42c89-1",
+      "deleted": true
+    },
+    {
+      "namespace": "kltn-s2",
+      "name": "npg-3c51e6b42c89-0",
+      "deleted": true
+    }
+  ],
+  "sourceMapping": [
+    {
+      "originalUID": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+      "namespace": "kltn-s2",
+      "probeName": "npg-3c51e6b42c89-0"
+    },
+    {
+      "originalUID": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+      "namespace": "kltn-s2",
+      "probeName": "npg-3c51e6b42c89-1"
+    },
+    {
+      "originalUID": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+      "namespace": "kltn-s2",
+      "probeName": "npg-3c51e6b42c89-2"
+    }
+  ],
+  "status": "complete",
+  "runStartedAt": "2026-10-14T03:50:29.069568+00:00",
+  "originalInventory": {
+    "frontend": [
+      {
+        "name": "frontend-88df58fdc-x8kfg",
+        "namespace": "kltn-s2",
+        "uid": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+        "ip": "10.244.0.89",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "restarts": {
+          "app": 1
+        }
+      }
+    ],
+    "outsider": [
+      {
+        "name": "outsider-7db4ddf5d4-nvd9t",
+        "namespace": "kltn-s2",
+        "uid": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+        "ip": "10.244.0.174",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "restarts": {
+          "app": 1
+        }
+      }
+    ],
+    "control": [
+      {
+        "name": "control-58667d6578-gtdpp",
+        "namespace": "kltn-s2",
+        "uid": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+        "ip": "10.244.0.203",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "restarts": {
+          "app": 1
+        }
+      }
+    ],
+    "udp": [
+      {
+        "name": "udp-6cbb6df8b6-68h5l",
+        "namespace": "kltn-s2",
+        "uid": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "ip": "10.244.0.58",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "udp",
+          "pod-template-hash": "6cbb6df8b6"
+        },
+        "restarts": {
+          "app": 1
+        }
+      }
+    ]
+  },
+  "policySnapshot": {
+    "policies": [
+      {
+        "metadata": {
+          "name": "allow-adservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "0237dae1-3f73-45ca-8d73-2a5c9ae352e3",
+          "resourceVersion": "11301"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 9555,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "adservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-shippingservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "20edbbb9-28e9-4125-8069-d3ada6ceb9f3",
+          "resourceVersion": "11311"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 50051,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 50051,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "shippingservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-redis-cart",
+          "namespace": "netpolguard-boutique",
+          "uid": "3f3ae2c9-c415-4213-a56d-45197550bf1f",
+          "resourceVersion": "11310"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "cartservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 6379,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "redis-cart"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-productcatalogservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "41828c62-c055-41d5-bc86-37e44a2aefd7",
+          "resourceVersion": "11308"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 3550,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 3550,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "recommendationservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 3550,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "productcatalogservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-recommendationservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "41d1cefe-01fb-41c4-a064-a7fc58b0a712",
+          "resourceVersion": "11309"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "recommendationservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-currencyservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "5a3e8b2e-7fbc-4eba-8d21-fbf974630801",
+          "resourceVersion": "11304"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 7000,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 7000,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "currencyservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "npg-sentinel-ingress",
+          "namespace": "kltn-s2",
+          "uid": "61ad05ea-ff1f-40cf-9a2e-90383c1cd204",
+          "resourceVersion": "48606"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "ports": [
+                {
+                  "port": 8090,
+                  "protocol": "TCP"
+                },
+                {
+                  "port": 8090,
+                  "protocol": "UDP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "npg-sentinel"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "api-ingress",
+          "namespace": "kltn-s2",
+          "uid": "68076933-31d7-4480-83b0-900e3f63e6d3",
+          "resourceVersion": "52458"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                },
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "control"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "api"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-paymentservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "72fafccc-b545-4492-9225-fd242849b495",
+          "resourceVersion": "11307"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 50051,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "paymentservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "default-deny-ingress",
+          "namespace": "netpolguard-boutique",
+          "uid": "80afb72e-267e-4f49-aed6-13ea89f0b5ed",
+          "resourceVersion": "11300"
+        },
+        "spec": {
+          "podSelector": {},
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-emailservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "9a3398a0-81fa-45bc-bba6-66868149bed3",
+          "resourceVersion": "11305"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "emailservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-cartservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "a1bfa164-c66c-4988-9b8a-25d9403dd1a0",
+          "resourceVersion": "11302"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 7070,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "checkoutservice"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 7070,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "cartservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "udp-ingress",
+          "namespace": "kltn-s2",
+          "uid": "a682ad8f-ad01-4f79-b3fc-2901eba8fa50",
+          "resourceVersion": "42988"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                },
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "control"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 9999,
+                  "protocol": "UDP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "udp"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-checkoutservice",
+          "namespace": "netpolguard-boutique",
+          "uid": "c9b0c61e-b8f7-4d91-bf27-f9c1db3a86d5",
+          "resourceVersion": "11303"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 5050,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "checkoutservice"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "allow-frontend",
+          "namespace": "netpolguard-boutique",
+          "uid": "d0cff9e4-9638-4bd4-b9f0-64e927ef1f27",
+          "resourceVersion": "11306"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "loadgenerator"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "frontend"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "name": "api-ingress",
+          "namespace": "netpolguard-demo",
+          "uid": "e2e88614-f000-48e0-b423-d178b54ad54b",
+          "resourceVersion": "31534"
+        },
+        "spec": {
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "frontend"
+                    }
+                  }
+                },
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "app": "api"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "port": 8080,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app": "api"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      }
+    ],
+    "namespaceLabels": {
+      "cilium-secrets": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/part-of": "cilium",
+        "kubernetes.io/metadata.name": "cilium-secrets"
+      },
+      "default": {
+        "kubernetes.io/metadata.name": "default"
+      },
+      "kltn-s2": {
+        "kubernetes.io/metadata.name": "kltn-s2"
+      },
+      "kube-node-lease": {
+        "kubernetes.io/metadata.name": "kube-node-lease"
+      },
+      "kube-public": {
+        "kubernetes.io/metadata.name": "kube-public"
+      },
+      "kube-system": {
+        "kubernetes.io/metadata.name": "kube-system"
+      },
+      "local-path-storage": {
+        "kubernetes.io/metadata.name": "local-path-storage"
+      },
+      "netpolguard-boutique": {
+        "kubernetes.io/metadata.name": "netpolguard-boutique"
+      },
+      "netpolguard-demo": {
+        "kubernetes.io/metadata.name": "netpolguard-demo"
+      }
+    }
+  },
+  "policySnapshotSha256": "f7563c346ec5df9688afc3fca09c4174b6397e1198e016fb1e05063eb5f8b09f",
+  "sourceInventory": {
+    "frontend": [
+      {
+        "name": "npg-3c51e6b42c89-0",
+        "namespace": "kltn-s2",
+        "uid": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+        "ip": "10.244.0.26",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "containers": [
+          "probe"
+        ],
+        "restarts": {
+          "probe": 0
+        }
+      }
+    ],
+    "outsider": [
+      {
+        "name": "npg-3c51e6b42c89-1",
+        "namespace": "kltn-s2",
+        "uid": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+        "ip": "10.244.0.88",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "containers": [
+          "probe"
+        ],
+        "restarts": {
+          "probe": 0
+        }
+      }
+    ],
+    "control": [
+      {
+        "name": "npg-3c51e6b42c89-2",
+        "namespace": "kltn-s2",
+        "uid": "00575bff-eb35-4724-bff2-0b32e51209d9",
+        "ip": "10.244.0.120",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "containers": [
+          "probe"
+        ],
+        "restarts": {
+          "probe": 0
+        }
+      }
+    ],
+    "udp": []
+  },
+  "identitySafetyBefore": [
+    {
+      "probeUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+      "originalUID": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+      "sameLabelsNamespaceNode": true,
+      "readyServiceMember": false,
+      "endpointSlices": [
+        {
+          "slice": "frontend-identity-check-z2rb5",
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          }
+        }
+      ]
+    },
+    {
+      "probeUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+      "originalUID": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+      "sameLabelsNamespaceNode": true,
+      "readyServiceMember": false,
+      "endpointSlices": []
+    },
+    {
+      "probeUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+      "originalUID": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+      "sameLabelsNamespaceNode": true,
+      "readyServiceMember": false,
+      "endpointSlices": []
+    }
+  ],
+  "controlInventory": [
+    {
+      "name": "npg-sentinel-b5f784c5f-xsm7r",
+      "namespace": "kltn-s2",
+      "uid": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+      "ip": "10.244.0.175",
+      "node": "netpolguard-control-plane",
+      "containers": [
+        "sentinel"
+      ],
+      "labels": {
+        "app": "npg-sentinel",
+        "pod-template-hash": "b5f784c5f"
+      },
+      "restarts": {
+        "sentinel": 0
+      }
+    }
+  ],
+  "controlConfig": {
+    "listenerSource": "control",
+    "sentinel": {
+      "id": "sentinel",
+      "namespace": "kltn-s2",
+      "podSelector": {
+        "app": "npg-sentinel"
+      }
+    },
+    "ports": {
+      "TCP": {
+        "allow": 8090,
+        "deny": 8091
+      },
+      "UDP": {
+        "allow": 8090,
+        "deny": 8091
+      }
+    }
+  },
+  "barrierBefore": [
+    {
+      "node": "netpolguard-control-plane",
+      "agentUID": "eb73571f-97a7-42ef-8e23-acba0f1d3ee0",
+      "repositoryRevision": 25,
+      "endpoints": [
+        {
+          "podUID": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+          "endpointId": 3265,
+          "revision": 25,
+          "identity": 7413
+        },
+        {
+          "podUID": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+          "endpointId": 1309,
+          "revision": 25,
+          "identity": 53563
+        },
+        {
+          "podUID": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+          "endpointId": 319,
+          "revision": 25,
+          "identity": 41774
+        },
+        {
+          "podUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "endpointId": 1619,
+          "revision": 25,
+          "identity": 53933
+        },
+        {
+          "podUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "endpointId": 3781,
+          "revision": 25,
+          "identity": 7413
+        },
+        {
+          "podUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "endpointId": 1373,
+          "revision": 25,
+          "identity": 53563
+        },
+        {
+          "podUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "endpointId": 1406,
+          "revision": 25,
+          "identity": 41774
+        },
+        {
+          "podUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "endpointId": 1372,
+          "revision": 25,
+          "identity": 696
+        }
+      ]
+    }
+  ],
+  "context": "kind-netpolguard",
+  "startedAt": "2026-10-14T03:50:37.939527+00:00",
+  "tamScope": "all-workloads",
+  "inventory": {
+    "frontend": [
+      {
+        "name": "frontend-88df58fdc-x8kfg",
+        "namespace": "kltn-s2",
+        "uid": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+        "ip": "10.244.0.89",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "restarts": {
+          "app": 1
+        }
+      }
+    ],
+    "outsider": [
+      {
+        "name": "outsider-7db4ddf5d4-nvd9t",
+        "namespace": "kltn-s2",
+        "uid": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+        "ip": "10.244.0.174",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "restarts": {
+          "app": 1
+        }
+      }
+    ],
+    "control": [
+      {
+        "name": "control-58667d6578-gtdpp",
+        "namespace": "kltn-s2",
+        "uid": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+        "ip": "10.244.0.203",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "restarts": {
+          "app": 1
+        }
+      }
+    ],
+    "udp": [
+      {
+        "name": "udp-6cbb6df8b6-68h5l",
+        "namespace": "kltn-s2",
+        "uid": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "ip": "10.244.0.58",
+        "node": "netpolguard-control-plane",
+        "containers": [
+          "app"
+        ],
+        "labels": {
+          "app": "udp",
+          "pod-template-hash": "6cbb6df8b6"
+        },
+        "restarts": {
+          "app": 1
+        }
+      }
+    ]
+  },
+  "attempts": 3,
+  "timeoutSeconds": 1.0,
+  "policyVerdicts": true,
+  "samples": [
+    {
+      "source": "frontend",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "connected",
+      "resultCode": 0,
+      "sourcePort": 41326,
+      "startedAt": "2026-10-14T03:50:46.202648+00:00",
+      "endedAt": "2026-10-14T03:50:46.203487+00:00",
+      "durationMs": 0.854,
+      "controlEvidence": {
+        "id": "3f546a935cba48da943b105c289f5b8f",
+        "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:37.940055+00:00",
+            "startedMonotonic": 50902.718,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 50150,
+              "startedAt": "2026-10-14T03:50:41.439944+00:00",
+              "endedAt": "2026-10-14T03:50:41.527219+00:00",
+              "durationMs": 87.306
+            },
+            "finishedAt": "2026-10-14T03:50:40.397096+00:00",
+            "finishedMonotonic": 50905.171
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:37.940055+00:00",
+            "startedMonotonic": 50902.718,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 56934,
+              "startedAt": "2026-10-14T03:50:42.301629+00:00",
+              "endedAt": "2026-10-14T03:50:42.304919+00:00",
+              "durationMs": 3.309
+            },
+            "finishedAt": "2026-10-14T03:50:41.568719+00:00",
+            "finishedMonotonic": 50906.343
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:50:37.940585+00:00",
+            "startedMonotonic": 50902.718,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 46293,
+              "startedAt": "2026-10-14T03:50:43.105856+00:00",
+              "endedAt": "2026-10-14T03:50:44.106936+00:00",
+              "durationMs": 1001.109
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:50:43.106085402Z",
+                "uuid": "d562a05d-25e7-4f5a-ad3e-0e5d40ab5b22",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.26",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 46293,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 3781,
+                  "identity": 7413,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=frontend",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-0"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:50:43.106085402Z"
+            },
+            "finishedAt": "2026-10-14T03:50:43.523821+00:00",
+            "finishedMonotonic": 50908.296
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:45.683432+00:00",
+            "startedMonotonic": 50910.468,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 57024,
+              "startedAt": "2026-10-14T03:50:48.138832+00:00",
+              "endedAt": "2026-10-14T03:50:48.139985+00:00",
+              "durationMs": 1.168
+            },
+            "finishedAt": "2026-10-14T03:50:47.834862+00:00",
+            "finishedMonotonic": 50912.609
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:45.683957+00:00",
+            "startedMonotonic": 50910.468,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 33146,
+              "startedAt": "2026-10-14T03:50:48.007199+00:00",
+              "endedAt": "2026-10-14T03:50:48.099328+00:00",
+              "durationMs": 92.157
+            },
+            "finishedAt": "2026-10-14T03:50:47.685964+00:00",
+            "finishedMonotonic": 50912.468
+          }
+        ],
+        "sampleStartedMonotonic": 50908.312,
+        "sampleFinishedMonotonic": 50910.468,
+        "sampleStartedAt": "2026-10-14T03:50:46.202648+00:00",
+        "sampleFinishedAt": "2026-10-14T03:50:46.203487+00:00"
+      },
+      "rawOutcome": "connected"
+    },
+    {
+      "source": "frontend",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "connected",
+      "resultCode": 0,
+      "sourcePort": 33727,
+      "startedAt": "2026-10-14T03:50:55.608228+00:00",
+      "endedAt": "2026-10-14T03:50:55.699303+00:00",
+      "durationMs": 91.1,
+      "controlEvidence": {
+        "id": "d3add34247b84cd9b35c61e7b06d4b98",
+        "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:48.036137+00:00",
+            "startedMonotonic": 50912.812,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 36336,
+              "startedAt": "2026-10-14T03:50:50.147628+00:00",
+              "endedAt": "2026-10-14T03:50:50.236687+00:00",
+              "durationMs": 89.087
+            },
+            "finishedAt": "2026-10-14T03:50:50.060927+00:00",
+            "finishedMonotonic": 50914.843
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:48.036137+00:00",
+            "startedMonotonic": 50912.812,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 38241,
+              "startedAt": "2026-10-14T03:50:52.098676+00:00",
+              "endedAt": "2026-10-14T03:50:52.099312+00:00",
+              "durationMs": 0.653
+            },
+            "finishedAt": "2026-10-14T03:50:52.349850+00:00",
+            "finishedMonotonic": 50917.125
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:50:48.036137+00:00",
+            "startedMonotonic": 50912.812,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 43195,
+              "startedAt": "2026-10-14T03:50:52.398475+00:00",
+              "endedAt": "2026-10-14T03:50:53.399354+00:00",
+              "durationMs": 1000.908
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:50:52.398675156Z",
+                "uuid": "02cab3c7-b93b-43c5-9494-c252d1d5b4c2",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.26",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 43195,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 3781,
+                  "identity": 7413,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=frontend",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-0"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:50:52.398675156Z"
+            },
+            "finishedAt": "2026-10-14T03:50:53.869527+00:00",
+            "finishedMonotonic": 50918.656
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:56.132224+00:00",
+            "startedMonotonic": 50920.906,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 58204,
+              "startedAt": "2026-10-14T03:50:57.643541+00:00",
+              "endedAt": "2026-10-14T03:50:57.643852+00:00",
+              "durationMs": 0.324
+            },
+            "finishedAt": "2026-10-14T03:50:58.397345+00:00",
+            "finishedMonotonic": 50923.171
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:56.132756+00:00",
+            "startedMonotonic": 50920.906,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 43342,
+              "startedAt": "2026-10-14T03:50:57.508364+00:00",
+              "endedAt": "2026-10-14T03:50:57.599355+00:00",
+              "durationMs": 91.023
+            },
+            "finishedAt": "2026-10-14T03:50:58.242957+00:00",
+            "finishedMonotonic": 50923.031
+          }
+        ],
+        "sampleStartedMonotonic": 50918.656,
+        "sampleFinishedMonotonic": 50920.906,
+        "sampleStartedAt": "2026-10-14T03:50:55.608228+00:00",
+        "sampleFinishedAt": "2026-10-14T03:50:55.699303+00:00"
+      },
+      "rawOutcome": "connected"
+    },
+    {
+      "source": "frontend",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "connected",
+      "resultCode": 0,
+      "sourcePort": 45130,
+      "startedAt": "2026-10-14T03:51:07.781000+00:00",
+      "endedAt": "2026-10-14T03:51:07.781438+00:00",
+      "durationMs": 0.457,
+      "controlEvidence": {
+        "id": "a50bab02dbfc494eaefb99ed9933d198",
+        "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:58.597858+00:00",
+            "startedMonotonic": 50923.375,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 53213,
+              "startedAt": "2026-10-14T03:50:59.843311+00:00",
+              "endedAt": "2026-10-14T03:50:59.843720+00:00",
+              "durationMs": 0.424
+            },
+            "finishedAt": "2026-10-14T03:51:00.737500+00:00",
+            "finishedMonotonic": 50925.515
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:50:58.597858+00:00",
+            "startedMonotonic": 50923.375,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 48917,
+              "startedAt": "2026-10-14T03:51:01.901113+00:00",
+              "endedAt": "2026-10-14T03:51:01.901508+00:00",
+              "durationMs": 0.413
+            },
+            "finishedAt": "2026-10-14T03:51:02.949655+00:00",
+            "finishedMonotonic": 50927.734
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:50:58.597858+00:00",
+            "startedMonotonic": 50923.375,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 46448,
+              "startedAt": "2026-10-14T03:51:01.803689+00:00",
+              "endedAt": "2026-10-14T03:51:03.795461+00:00",
+              "durationMs": 1001.071
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:51:01.803906809Z",
+                "uuid": "522cd49b-a68d-4d0a-be14-0ee3062d67c7",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.26",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 46448,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 3781,
+                  "identity": 7413,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=frontend",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-0"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:51:01.803906809Z"
+            },
+            "finishedAt": "2026-10-14T03:51:04.116801+00:00",
+            "finishedMonotonic": 50928.89
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:06.165526+00:00",
+            "startedMonotonic": 50930.953,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 54811,
+              "startedAt": "2026-10-14T03:51:09.619057+00:00",
+              "endedAt": "2026-10-14T03:51:09.619433+00:00",
+              "durationMs": 0.39
+            },
+            "finishedAt": "2026-10-14T03:51:08.264362+00:00",
+            "finishedMonotonic": 50933.046
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:06.166123+00:00",
+            "startedMonotonic": 50930.953,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 52272,
+              "startedAt": "2026-10-14T03:51:09.485942+00:00",
+              "endedAt": "2026-10-14T03:51:09.578966+00:00",
+              "durationMs": 93.056
+            },
+            "finishedAt": "2026-10-14T03:51:08.117951+00:00",
+            "finishedMonotonic": 50932.906
+          }
+        ],
+        "sampleStartedMonotonic": 50928.89,
+        "sampleFinishedMonotonic": 50930.937,
+        "sampleStartedAt": "2026-10-14T03:51:07.781000+00:00",
+        "sampleFinishedAt": "2026-10-14T03:51:07.781438+00:00"
+      },
+      "rawOutcome": "connected"
+    },
+    {
+      "source": "outsider",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "policy-denied",
+      "resultCode": 1,
+      "sourcePort": 51022,
+      "startedAt": "2026-10-14T03:51:16.958951+00:00",
+      "endedAt": "2026-10-14T03:51:17.959805+00:00",
+      "durationMs": 1000.88,
+      "controlEvidence": {
+        "id": "5005aaa869af46df9c6dded195e7ec0e",
+        "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:08.264899+00:00",
+            "startedMonotonic": 50933.046,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 45175,
+              "startedAt": "2026-10-14T03:51:11.617112+00:00",
+              "endedAt": "2026-10-14T03:51:11.617426+00:00",
+              "durationMs": 0.326
+            },
+            "finishedAt": "2026-10-14T03:51:10.352977+00:00",
+            "finishedMonotonic": 50935.14
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:08.264899+00:00",
+            "startedMonotonic": 50933.046,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 55498,
+              "startedAt": "2026-10-14T03:51:13.363321+00:00",
+              "endedAt": "2026-10-14T03:51:13.453742+00:00",
+              "durationMs": 90.448
+            },
+            "finishedAt": "2026-10-14T03:51:12.473628+00:00",
+            "finishedMonotonic": 50937.25
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:51:08.265439+00:00",
+            "startedMonotonic": 50933.046,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 35624,
+              "startedAt": "2026-10-14T03:51:13.862143+00:00",
+              "endedAt": "2026-10-14T03:51:14.863121+00:00",
+              "durationMs": 1001.004
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:51:13.862310399Z",
+                "uuid": "ea89ad3b-0a9f-4f74-ac44-868cd916182c",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.88",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 35624,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 1373,
+                  "identity": 53563,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=outsider",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-1"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:51:13.862310399Z"
+            },
+            "finishedAt": "2026-10-14T03:51:14.211801+00:00",
+            "finishedMonotonic": 50939.0
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:17.332815+00:00",
+            "startedMonotonic": 50942.109,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 51210,
+              "startedAt": "2026-10-14T03:51:19.810609+00:00",
+              "endedAt": "2026-10-14T03:51:19.812007+00:00",
+              "durationMs": 1.411
+            },
+            "finishedAt": "2026-10-14T03:51:19.501667+00:00",
+            "finishedMonotonic": 50944.281
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:17.333339+00:00",
+            "startedMonotonic": 50942.109,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 52573,
+              "startedAt": "2026-10-14T03:51:19.808569+00:00",
+              "endedAt": "2026-10-14T03:51:19.808881+00:00",
+              "durationMs": 0.321
+            },
+            "finishedAt": "2026-10-14T03:51:19.386672+00:00",
+            "finishedMonotonic": 50944.171
+          }
+        ],
+        "sampleStartedMonotonic": 50939.0,
+        "sampleFinishedMonotonic": 50942.109,
+        "sampleStartedAt": "2026-10-14T03:51:16.958951+00:00",
+        "sampleFinishedAt": "2026-10-14T03:51:17.959805+00:00"
+      },
+      "rawOutcome": "timeout",
+      "policyVerdict": {
+        "flow": {
+          "time": "2026-10-14T03:51:16.959097771Z",
+          "uuid": "d87a4f23-2f95-4ad9-b2d7-211f1c82bc22",
+          "verdict": "DROPPED",
+          "drop_reason": 133,
+          "ethernet": {
+            "source": "1e:df:22:9c:66:64",
+            "destination": "7e:3f:0a:40:a5:4d"
+          },
+          "IP": {
+            "source": "10.244.0.88",
+            "destination": "10.244.0.58",
+            "ipVersion": "IPv4"
+          },
+          "l4": {
+            "UDP": {
+              "source_port": 51022,
+              "destination_port": 9999
+            }
+          },
+          "source": {
+            "ID": 1373,
+            "identity": 53563,
+            "cluster_name": "default",
+            "namespace": "kltn-s2",
+            "labels": [
+              "k8s:app=outsider",
+              "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+              "k8s:io.cilium.k8s.policy.cluster=default",
+              "k8s:io.cilium.k8s.policy.serviceaccount=default",
+              "k8s:io.kubernetes.pod.namespace=kltn-s2"
+            ],
+            "pod_name": "npg-3c51e6b42c89-1"
+          },
+          "destination": {
+            "ID": 1619,
+            "identity": 53933,
+            "cluster_name": "default",
+            "namespace": "kltn-s2",
+            "labels": [
+              "k8s:app=udp",
+              "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+              "k8s:io.cilium.k8s.policy.cluster=default",
+              "k8s:io.cilium.k8s.policy.serviceaccount=default",
+              "k8s:io.kubernetes.pod.namespace=kltn-s2"
+            ],
+            "pod_name": "udp-6cbb6df8b6-68h5l",
+            "workloads": [
+              {
+                "name": "udp",
+                "kind": "Deployment"
+              }
+            ]
+          },
+          "Type": "L3_L4",
+          "node_name": "netpolguard-control-plane",
+          "node_labels": [
+            "beta.kubernetes.io/arch=amd64",
+            "beta.kubernetes.io/os=linux",
+            "kubernetes.io/arch=amd64",
+            "kubernetes.io/hostname=netpolguard-control-plane",
+            "kubernetes.io/os=linux",
+            "node-role.kubernetes.io/control-plane="
+          ],
+          "event_type": {
+            "type": 5
+          },
+          "traffic_direction": "INGRESS",
+          "drop_reason_desc": "POLICY_DENIED",
+          "Summary": "UDP"
+        },
+        "node_name": "netpolguard-control-plane",
+        "time": "2026-10-14T03:51:16.959097771Z"
+      }
+    },
+    {
+      "source": "outsider",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "policy-denied",
+      "resultCode": 1,
+      "sourcePort": 51306,
+      "startedAt": "2026-10-14T03:51:27.553908+00:00",
+      "endedAt": "2026-10-14T03:51:28.554943+00:00",
+      "durationMs": 1001.063,
+      "controlEvidence": {
+        "id": "ceb0f4911f774ea2b702f59534cdcca7",
+        "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:20.017614+00:00",
+            "startedMonotonic": 50944.796,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 38279,
+              "startedAt": "2026-10-14T03:51:22.219432+00:00",
+              "endedAt": "2026-10-14T03:51:22.219815+00:00",
+              "durationMs": 0.394
+            },
+            "finishedAt": "2026-10-14T03:51:22.169168+00:00",
+            "finishedMonotonic": 50946.953
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:20.017614+00:00",
+            "startedMonotonic": 50944.796,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 59060,
+              "startedAt": "2026-10-14T03:51:24.006356+00:00",
+              "endedAt": "2026-10-14T03:51:24.006760+00:00",
+              "durationMs": 0.418
+            },
+            "finishedAt": "2026-10-14T03:51:24.090600+00:00",
+            "finishedMonotonic": 50948.875
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:51:20.017614+00:00",
+            "startedMonotonic": 50944.796,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 60027,
+              "startedAt": "2026-10-14T03:51:24.407445+00:00",
+              "endedAt": "2026-10-14T03:51:25.408776+00:00",
+              "durationMs": 1001.357
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:51:24.407712114Z",
+                "uuid": "ab8b05e9-b6e8-4ee2-a4e0-ad46a7941293",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.88",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 60027,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 1373,
+                  "identity": 53563,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=outsider",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-1"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:51:24.407712114Z"
+            },
+            "finishedAt": "2026-10-14T03:51:25.792283+00:00",
+            "finishedMonotonic": 50950.578
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:28.979205+00:00",
+            "startedMonotonic": 50953.765,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 39538,
+              "startedAt": "2026-10-14T03:51:30.418088+00:00",
+              "endedAt": "2026-10-14T03:51:30.418514+00:00",
+              "durationMs": 0.44
+            },
+            "finishedAt": "2026-10-14T03:51:31.128185+00:00",
+            "finishedMonotonic": 50955.906
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:28.979205+00:00",
+            "startedMonotonic": 50953.765,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 45643,
+              "startedAt": "2026-10-14T03:51:30.409745+00:00",
+              "endedAt": "2026-10-14T03:51:30.410125+00:00",
+              "durationMs": 0.394
+            },
+            "finishedAt": "2026-10-14T03:51:31.120791+00:00",
+            "finishedMonotonic": 50955.906
+          }
+        ],
+        "sampleStartedMonotonic": 50950.578,
+        "sampleFinishedMonotonic": 50953.765,
+        "sampleStartedAt": "2026-10-14T03:51:27.553908+00:00",
+        "sampleFinishedAt": "2026-10-14T03:51:28.554943+00:00"
+      },
+      "rawOutcome": "timeout",
+      "policyVerdict": {
+        "flow": {
+          "time": "2026-10-14T03:51:27.554103114Z",
+          "uuid": "609df1a8-02d2-46ec-b288-ac72a128ad0f",
+          "verdict": "DROPPED",
+          "drop_reason": 133,
+          "ethernet": {
+            "source": "1e:df:22:9c:66:64",
+            "destination": "7e:3f:0a:40:a5:4d"
+          },
+          "IP": {
+            "source": "10.244.0.88",
+            "destination": "10.244.0.58",
+            "ipVersion": "IPv4"
+          },
+          "l4": {
+            "UDP": {
+              "source_port": 51306,
+              "destination_port": 9999
+            }
+          },
+          "source": {
+            "ID": 1373,
+            "identity": 53563,
+            "cluster_name": "default",
+            "namespace": "kltn-s2",
+            "labels": [
+              "k8s:app=outsider",
+              "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+              "k8s:io.cilium.k8s.policy.cluster=default",
+              "k8s:io.cilium.k8s.policy.serviceaccount=default",
+              "k8s:io.kubernetes.pod.namespace=kltn-s2"
+            ],
+            "pod_name": "npg-3c51e6b42c89-1"
+          },
+          "destination": {
+            "ID": 1619,
+            "identity": 53933,
+            "cluster_name": "default",
+            "namespace": "kltn-s2",
+            "labels": [
+              "k8s:app=udp",
+              "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+              "k8s:io.cilium.k8s.policy.cluster=default",
+              "k8s:io.cilium.k8s.policy.serviceaccount=default",
+              "k8s:io.kubernetes.pod.namespace=kltn-s2"
+            ],
+            "pod_name": "udp-6cbb6df8b6-68h5l",
+            "workloads": [
+              {
+                "name": "udp",
+                "kind": "Deployment"
+              }
+            ]
+          },
+          "Type": "L3_L4",
+          "node_name": "netpolguard-control-plane",
+          "node_labels": [
+            "beta.kubernetes.io/arch=amd64",
+            "beta.kubernetes.io/os=linux",
+            "kubernetes.io/arch=amd64",
+            "kubernetes.io/hostname=netpolguard-control-plane",
+            "kubernetes.io/os=linux",
+            "node-role.kubernetes.io/control-plane="
+          ],
+          "event_type": {
+            "type": 5
+          },
+          "traffic_direction": "INGRESS",
+          "drop_reason_desc": "POLICY_DENIED",
+          "Summary": "UDP"
+        },
+        "node_name": "netpolguard-control-plane",
+        "time": "2026-10-14T03:51:27.554103114Z"
+      }
+    },
+    {
+      "source": "outsider",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "policy-denied",
+      "resultCode": 1,
+      "sourcePort": 60827,
+      "startedAt": "2026-10-14T03:51:41.028024+00:00",
+      "endedAt": "2026-10-14T03:51:42.029310+00:00",
+      "durationMs": 1001.317,
+      "controlEvidence": {
+        "id": "19efa6a8b5a546048a0d9c92ff4d064c",
+        "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:31.602810+00:00",
+            "startedMonotonic": 50956.39,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 41489,
+              "startedAt": "2026-10-14T03:51:32.819260+00:00",
+              "endedAt": "2026-10-14T03:51:32.819722+00:00",
+              "durationMs": 0.479
+            },
+            "finishedAt": "2026-10-14T03:51:33.722996+00:00",
+            "finishedMonotonic": 50958.5
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:31.602810+00:00",
+            "startedMonotonic": 50956.39,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 42466,
+              "startedAt": "2026-10-14T03:51:34.706813+00:00",
+              "endedAt": "2026-10-14T03:51:34.707151+00:00",
+              "durationMs": 0.351
+            },
+            "finishedAt": "2026-10-14T03:51:35.771456+00:00",
+            "finishedMonotonic": 50960.546
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:51:31.602810+00:00",
+            "startedMonotonic": 50956.39,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 43188,
+              "startedAt": "2026-10-14T03:51:35.214783+00:00",
+              "endedAt": "2026-10-14T03:51:39.028319+00:00",
+              "durationMs": 1001.19
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:51:35.214926083Z",
+                "uuid": "563f8e33-85a1-4b10-afdd-152fc8382c15",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.88",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 43188,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 1373,
+                  "identity": 53563,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=outsider",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-1"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:51:35.214926083Z"
+            },
+            "finishedAt": "2026-10-14T03:51:37.561077+00:00",
+            "finishedMonotonic": 50962.343
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:40.537286+00:00",
+            "startedMonotonic": 50965.312,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 49713,
+              "startedAt": "2026-10-14T03:51:43.834096+00:00",
+              "endedAt": "2026-10-14T03:51:43.834398+00:00",
+              "durationMs": 0.315
+            },
+            "finishedAt": "2026-10-14T03:51:42.591562+00:00",
+            "finishedMonotonic": 50967.375
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:40.537822+00:00",
+            "startedMonotonic": 50965.312,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 41490,
+              "startedAt": "2026-10-14T03:51:43.775352+00:00",
+              "endedAt": "2026-10-14T03:51:43.866054+00:00",
+              "durationMs": 90.726
+            },
+            "finishedAt": "2026-10-14T03:51:42.523885+00:00",
+            "finishedMonotonic": 50967.312
+          }
+        ],
+        "sampleStartedMonotonic": 50962.343,
+        "sampleFinishedMonotonic": 50965.312,
+        "sampleStartedAt": "2026-10-14T03:51:41.028024+00:00",
+        "sampleFinishedAt": "2026-10-14T03:51:42.029310+00:00"
+      },
+      "rawOutcome": "timeout",
+      "policyVerdict": {
+        "flow": {
+          "time": "2026-10-14T03:51:41.028369758Z",
+          "uuid": "3ac40d5e-1dfb-460c-b9a4-96a52953855b",
+          "verdict": "DROPPED",
+          "drop_reason": 133,
+          "ethernet": {
+            "source": "1e:df:22:9c:66:64",
+            "destination": "7e:3f:0a:40:a5:4d"
+          },
+          "IP": {
+            "source": "10.244.0.88",
+            "destination": "10.244.0.58",
+            "ipVersion": "IPv4"
+          },
+          "l4": {
+            "UDP": {
+              "source_port": 60827,
+              "destination_port": 9999
+            }
+          },
+          "source": {
+            "ID": 1373,
+            "identity": 53563,
+            "cluster_name": "default",
+            "namespace": "kltn-s2",
+            "labels": [
+              "k8s:app=outsider",
+              "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+              "k8s:io.cilium.k8s.policy.cluster=default",
+              "k8s:io.cilium.k8s.policy.serviceaccount=default",
+              "k8s:io.kubernetes.pod.namespace=kltn-s2"
+            ],
+            "pod_name": "npg-3c51e6b42c89-1"
+          },
+          "destination": {
+            "ID": 1619,
+            "identity": 53933,
+            "cluster_name": "default",
+            "namespace": "kltn-s2",
+            "labels": [
+              "k8s:app=udp",
+              "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+              "k8s:io.cilium.k8s.policy.cluster=default",
+              "k8s:io.cilium.k8s.policy.serviceaccount=default",
+              "k8s:io.kubernetes.pod.namespace=kltn-s2"
+            ],
+            "pod_name": "udp-6cbb6df8b6-68h5l",
+            "workloads": [
+              {
+                "name": "udp",
+                "kind": "Deployment"
+              }
+            ]
+          },
+          "Type": "L3_L4",
+          "node_name": "netpolguard-control-plane",
+          "node_labels": [
+            "beta.kubernetes.io/arch=amd64",
+            "beta.kubernetes.io/os=linux",
+            "kubernetes.io/arch=amd64",
+            "kubernetes.io/hostname=netpolguard-control-plane",
+            "kubernetes.io/os=linux",
+            "node-role.kubernetes.io/control-plane="
+          ],
+          "event_type": {
+            "type": 5
+          },
+          "traffic_direction": "INGRESS",
+          "drop_reason_desc": "POLICY_DENIED",
+          "Summary": "UDP"
+        },
+        "node_name": "netpolguard-control-plane",
+        "time": "2026-10-14T03:51:41.028369758Z"
+      }
+    },
+    {
+      "source": "control",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "00575bff-eb35-4724-bff2-0b32e51209d9",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 1,
+      "outcome": "connected",
+      "resultCode": 0,
+      "sourcePort": 42159,
+      "startedAt": "2026-10-14T03:51:52.935809+00:00",
+      "endedAt": "2026-10-14T03:51:53.028578+00:00",
+      "durationMs": 92.8,
+      "controlEvidence": {
+        "id": "9623b2bfb2ab477e849bac321ecb3ce8",
+        "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:42.863625+00:00",
+            "startedMonotonic": 50967.64,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 44060,
+              "startedAt": "2026-10-14T03:51:50.132609+00:00",
+              "endedAt": "2026-10-14T03:51:50.132954+00:00",
+              "durationMs": 0.354
+            },
+            "finishedAt": "2026-10-14T03:51:49.386030+00:00",
+            "finishedMonotonic": 50974.171
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:42.863625+00:00",
+            "startedMonotonic": 50967.64,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 45971,
+              "startedAt": "2026-10-14T03:51:49.229118+00:00",
+              "endedAt": "2026-10-14T03:51:49.230528+00:00",
+              "durationMs": 1.479
+            },
+            "finishedAt": "2026-10-14T03:51:48.502356+00:00",
+            "finishedMonotonic": 50973.281
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:51:42.863625+00:00",
+            "startedMonotonic": 50967.64,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 36226,
+              "startedAt": "2026-10-14T03:51:49.932590+00:00",
+              "endedAt": "2026-10-14T03:51:50.933715+00:00",
+              "durationMs": 1001.152
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:51:49.932732428Z",
+                "uuid": "043caf43-30f3-4535-9afb-37f28d6e0132",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.120",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 36226,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 1406,
+                  "identity": 41774,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=control",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-2"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:51:49.932732428Z"
+            },
+            "finishedAt": "2026-10-14T03:51:50.562622+00:00",
+            "finishedMonotonic": 50975.343
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:52.568233+00:00",
+            "startedMonotonic": 50977.343,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 44860,
+              "startedAt": "2026-10-14T03:51:56.932115+00:00",
+              "endedAt": "2026-10-14T03:51:56.932474+00:00",
+              "durationMs": 0.374
+            },
+            "finishedAt": "2026-10-14T03:51:56.865079+00:00",
+            "finishedMonotonic": 50981.64
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:52.568830+00:00",
+            "startedMonotonic": 50977.343,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 52645,
+              "startedAt": "2026-10-14T03:51:56.631100+00:00",
+              "endedAt": "2026-10-14T03:51:56.631375+00:00",
+              "durationMs": 0.297
+            },
+            "finishedAt": "2026-10-14T03:51:56.743809+00:00",
+            "finishedMonotonic": 50981.531
+          }
+        ],
+        "sampleStartedMonotonic": 50975.343,
+        "sampleFinishedMonotonic": 50977.343,
+        "sampleStartedAt": "2026-10-14T03:51:52.935809+00:00",
+        "sampleFinishedAt": "2026-10-14T03:51:53.028578+00:00"
+      },
+      "rawOutcome": "connected"
+    },
+    {
+      "source": "control",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "00575bff-eb35-4724-bff2-0b32e51209d9",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 2,
+      "outcome": "connected",
+      "resultCode": 0,
+      "sourcePort": 39993,
+      "startedAt": "2026-10-14T03:52:05.935854+00:00",
+      "endedAt": "2026-10-14T03:52:06.028614+00:00",
+      "durationMs": 92.798,
+      "controlEvidence": {
+        "id": "5cedf83703894e319e9084bc75083fc9",
+        "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:57.067446+00:00",
+            "startedMonotonic": 50981.843,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 56976,
+              "startedAt": "2026-10-14T03:52:03.224000+00:00",
+              "endedAt": "2026-10-14T03:52:03.224294+00:00",
+              "durationMs": 0.305
+            },
+            "finishedAt": "2026-10-14T03:52:03.710423+00:00",
+            "finishedMonotonic": 50988.484
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:51:57.067446+00:00",
+            "startedMonotonic": 50981.843,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 42638,
+              "startedAt": "2026-10-14T03:52:02.222389+00:00",
+              "endedAt": "2026-10-14T03:52:02.222649+00:00",
+              "durationMs": 0.269
+            },
+            "finishedAt": "2026-10-14T03:52:02.625451+00:00",
+            "finishedMonotonic": 50987.406
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:51:57.067446+00:00",
+            "startedMonotonic": 50981.843,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 50737,
+              "startedAt": "2026-10-14T03:52:02.930374+00:00",
+              "endedAt": "2026-10-14T03:52:03.931397+00:00",
+              "durationMs": 1001.048
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:52:02.930540073Z",
+                "uuid": "58b9b7a7-7c3b-40d7-b0c8-5594608a55fd",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.120",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 50737,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 1406,
+                  "identity": 41774,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=control",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-2"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:52:02.930540073Z"
+            },
+            "finishedAt": "2026-10-14T03:52:04.763185+00:00",
+            "finishedMonotonic": 50989.546
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:52:06.760723+00:00",
+            "startedMonotonic": 50991.546,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 37550,
+              "startedAt": "2026-10-14T03:52:12.541832+00:00",
+              "endedAt": "2026-10-14T03:52:12.542329+00:00",
+              "durationMs": 0.51
+            },
+            "finishedAt": "2026-10-14T03:52:10.995079+00:00",
+            "finishedMonotonic": 50995.781
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:52:06.760723+00:00",
+            "startedMonotonic": 50991.546,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 47878,
+              "startedAt": "2026-10-14T03:52:12.140542+00:00",
+              "endedAt": "2026-10-14T03:52:12.236282+00:00",
+              "durationMs": 95.769
+            },
+            "finishedAt": "2026-10-14T03:52:10.562684+00:00",
+            "finishedMonotonic": 50995.343
+          }
+        ],
+        "sampleStartedMonotonic": 50989.546,
+        "sampleFinishedMonotonic": 50991.546,
+        "sampleStartedAt": "2026-10-14T03:52:05.935854+00:00",
+        "sampleFinishedAt": "2026-10-14T03:52:06.028614+00:00"
+      },
+      "rawOutcome": "connected"
+    },
+    {
+      "source": "control",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "sourcePod": "00575bff-eb35-4724-bff2-0b32e51209d9",
+      "destinationPod": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "container": "probe",
+      "attempt": 3,
+      "outcome": "connected",
+      "resultCode": 0,
+      "sourcePort": 37898,
+      "startedAt": "2026-10-14T03:52:21.238984+00:00",
+      "endedAt": "2026-10-14T03:52:21.239367+00:00",
+      "durationMs": 0.396,
+      "controlEvidence": {
+        "id": "3af2e02f144c498b803a8d86758383d2",
+        "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+        "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+        "port": 9999,
+        "protocol": "UDP",
+        "before": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:52:11.196021+00:00",
+            "startedMonotonic": 50995.984,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 56172,
+              "startedAt": "2026-10-14T03:52:17.741123+00:00",
+              "endedAt": "2026-10-14T03:52:17.936166+00:00",
+              "durationMs": 295.136
+            },
+            "finishedAt": "2026-10-14T03:52:16.939243+00:00",
+            "finishedMonotonic": 51001.718
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:52:11.196021+00:00",
+            "startedMonotonic": 50995.984,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 39767,
+              "startedAt": "2026-10-14T03:52:18.637898+00:00",
+              "endedAt": "2026-10-14T03:52:18.638460+00:00",
+              "durationMs": 0.58
+            },
+            "finishedAt": "2026-10-14T03:52:17.592486+00:00",
+            "finishedMonotonic": 51002.375
+          },
+          {
+            "kind": "network-deny",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8091,
+            "protocol": "UDP",
+            "expected": "deny",
+            "startedAt": "2026-10-14T03:52:11.197027+00:00",
+            "startedMonotonic": 50995.984,
+            "healthy": true,
+            "transport": {
+              "outcome": "timeout",
+              "resultCode": 2,
+              "protocol": "UDP",
+              "sourcePort": 43531,
+              "startedAt": "2026-10-14T03:52:18.043303+00:00",
+              "endedAt": "2026-10-14T03:52:19.044380+00:00",
+              "durationMs": 1001.105
+            },
+            "policyVerdict": {
+              "flow": {
+                "time": "2026-10-14T03:52:18.043469999Z",
+                "uuid": "ca44eb33-eb4c-4d63-b7ef-f9f00c048a15",
+                "verdict": "DROPPED",
+                "drop_reason": 133,
+                "ethernet": {
+                  "source": "82:fe:ab:0d:54:41",
+                  "destination": "5e:bd:dc:09:06:da"
+                },
+                "IP": {
+                  "source": "10.244.0.120",
+                  "destination": "10.244.0.175",
+                  "ipVersion": "IPv4"
+                },
+                "l4": {
+                  "UDP": {
+                    "source_port": 43531,
+                    "destination_port": 8091
+                  }
+                },
+                "source": {
+                  "ID": 1406,
+                  "identity": 41774,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=control",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-3c51e6b42c89-2"
+                },
+                "destination": {
+                  "ID": 1372,
+                  "identity": 696,
+                  "cluster_name": "default",
+                  "namespace": "kltn-s2",
+                  "labels": [
+                    "k8s:app=npg-sentinel",
+                    "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                    "k8s:io.cilium.k8s.policy.cluster=default",
+                    "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                    "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                  ],
+                  "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                  "workloads": [
+                    {
+                      "name": "npg-sentinel",
+                      "kind": "Deployment"
+                    }
+                  ]
+                },
+                "Type": "L3_L4",
+                "node_name": "netpolguard-control-plane",
+                "node_labels": [
+                  "beta.kubernetes.io/arch=amd64",
+                  "beta.kubernetes.io/os=linux",
+                  "kubernetes.io/arch=amd64",
+                  "kubernetes.io/hostname=netpolguard-control-plane",
+                  "kubernetes.io/os=linux",
+                  "node-role.kubernetes.io/control-plane="
+                ],
+                "event_type": {
+                  "type": 5
+                },
+                "traffic_direction": "INGRESS",
+                "drop_reason_desc": "POLICY_DENIED",
+                "Summary": "UDP"
+              },
+              "node_name": "netpolguard-control-plane",
+              "time": "2026-10-14T03:52:18.043469999Z"
+            },
+            "finishedAt": "2026-10-14T03:52:18.212232+00:00",
+            "finishedMonotonic": 51003.0
+          }
+        ],
+        "after": [
+          {
+            "kind": "listener",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "port": 9999,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:52:20.436574+00:00",
+            "startedMonotonic": 51005.218,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 34100,
+              "startedAt": "2026-10-14T03:52:25.141497+00:00",
+              "endedAt": "2026-10-14T03:52:25.141896+00:00",
+              "durationMs": 0.414
+            },
+            "finishedAt": "2026-10-14T03:52:24.601224+00:00",
+            "finishedMonotonic": 51009.375
+          },
+          {
+            "kind": "network-allow",
+            "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+            "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+            "port": 8090,
+            "protocol": "UDP",
+            "expected": "allow",
+            "startedAt": "2026-10-14T03:52:20.437112+00:00",
+            "startedMonotonic": 51005.218,
+            "healthy": true,
+            "transport": {
+              "outcome": "connected",
+              "resultCode": 0,
+              "protocol": "UDP",
+              "sourcePort": 48175,
+              "startedAt": "2026-10-14T03:52:24.739662+00:00",
+              "endedAt": "2026-10-14T03:52:24.836318+00:00",
+              "durationMs": 96.686
+            },
+            "finishedAt": "2026-10-14T03:52:24.370666+00:00",
+            "finishedMonotonic": 51009.156
+          }
+        ],
+        "sampleStartedMonotonic": 51003.0,
+        "sampleFinishedMonotonic": 51005.218,
+        "sampleStartedAt": "2026-10-14T03:52:21.238984+00:00",
+        "sampleFinishedAt": "2026-10-14T03:52:21.239367+00:00"
+      },
+      "rawOutcome": "connected"
+    }
+  ],
+  "inventoryStable": true,
+  "durationSeconds": 109.203,
+  "trialIntervalSeconds": 0.2,
+  "identitySafetyAfter": [
+    {
+      "probeUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+      "originalUID": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+      "sameLabelsNamespaceNode": true,
+      "readyServiceMember": false,
+      "endpointSlices": [
+        {
+          "slice": "frontend-identity-check-z2rb5",
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          }
+        }
+      ]
+    },
+    {
+      "probeUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+      "originalUID": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+      "sameLabelsNamespaceNode": true,
+      "readyServiceMember": false,
+      "endpointSlices": []
+    },
+    {
+      "probeUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+      "originalUID": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+      "sameLabelsNamespaceNode": true,
+      "readyServiceMember": false,
+      "endpointSlices": []
+    }
+  ],
+  "barrierAfter": [
+    {
+      "node": "netpolguard-control-plane",
+      "agentUID": "eb73571f-97a7-42ef-8e23-acba0f1d3ee0",
+      "repositoryRevision": 25,
+      "endpoints": [
+        {
+          "podUID": "f8094fff-c76d-48fc-82a1-cc89c8de20d2",
+          "endpointId": 3265,
+          "revision": 25,
+          "identity": 7413
+        },
+        {
+          "podUID": "6086e9d4-c843-4c20-9283-5a30d797fe32",
+          "endpointId": 1309,
+          "revision": 25,
+          "identity": 53563
+        },
+        {
+          "podUID": "9696edf6-026a-4bdd-894e-aa8803a1a226",
+          "endpointId": 319,
+          "revision": 25,
+          "identity": 41774
+        },
+        {
+          "podUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "endpointId": 1619,
+          "revision": 25,
+          "identity": 53933
+        },
+        {
+          "podUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "endpointId": 3781,
+          "revision": 25,
+          "identity": 7413
+        },
+        {
+          "podUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "endpointId": 1373,
+          "revision": 25,
+          "identity": 53563
+        },
+        {
+          "podUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "endpointId": 1406,
+          "revision": 25,
+          "identity": 41774
+        },
+        {
+          "podUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "endpointId": 1372,
+          "revision": 25,
+          "identity": 696
+        }
+      ]
+    }
+  ],
+  "totalDurationSeconds": 129.938,
+  "sourceControls": [
+    {
+      "id": "3f546a935cba48da943b105c289f5b8f",
+      "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:37.940055+00:00",
+          "startedMonotonic": 50902.718,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 50150,
+            "startedAt": "2026-10-14T03:50:41.439944+00:00",
+            "endedAt": "2026-10-14T03:50:41.527219+00:00",
+            "durationMs": 87.306
+          },
+          "finishedAt": "2026-10-14T03:50:40.397096+00:00",
+          "finishedMonotonic": 50905.171
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:37.940055+00:00",
+          "startedMonotonic": 50902.718,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 56934,
+            "startedAt": "2026-10-14T03:50:42.301629+00:00",
+            "endedAt": "2026-10-14T03:50:42.304919+00:00",
+            "durationMs": 3.309
+          },
+          "finishedAt": "2026-10-14T03:50:41.568719+00:00",
+          "finishedMonotonic": 50906.343
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:50:37.940585+00:00",
+          "startedMonotonic": 50902.718,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 46293,
+            "startedAt": "2026-10-14T03:50:43.105856+00:00",
+            "endedAt": "2026-10-14T03:50:44.106936+00:00",
+            "durationMs": 1001.109
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:50:43.106085402Z",
+              "uuid": "d562a05d-25e7-4f5a-ad3e-0e5d40ab5b22",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.26",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 46293,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 3781,
+                "identity": 7413,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=frontend",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-0"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:50:43.106085402Z"
+          },
+          "finishedAt": "2026-10-14T03:50:43.523821+00:00",
+          "finishedMonotonic": 50908.296
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:45.683432+00:00",
+          "startedMonotonic": 50910.468,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 57024,
+            "startedAt": "2026-10-14T03:50:48.138832+00:00",
+            "endedAt": "2026-10-14T03:50:48.139985+00:00",
+            "durationMs": 1.168
+          },
+          "finishedAt": "2026-10-14T03:50:47.834862+00:00",
+          "finishedMonotonic": 50912.609
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:45.683957+00:00",
+          "startedMonotonic": 50910.468,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 33146,
+            "startedAt": "2026-10-14T03:50:48.007199+00:00",
+            "endedAt": "2026-10-14T03:50:48.099328+00:00",
+            "durationMs": 92.157
+          },
+          "finishedAt": "2026-10-14T03:50:47.685964+00:00",
+          "finishedMonotonic": 50912.468
+        }
+      ],
+      "sampleStartedMonotonic": 50908.312,
+      "sampleFinishedMonotonic": 50910.468,
+      "sampleStartedAt": "2026-10-14T03:50:46.202648+00:00",
+      "sampleFinishedAt": "2026-10-14T03:50:46.203487+00:00"
+    },
+    {
+      "id": "d3add34247b84cd9b35c61e7b06d4b98",
+      "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:48.036137+00:00",
+          "startedMonotonic": 50912.812,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 36336,
+            "startedAt": "2026-10-14T03:50:50.147628+00:00",
+            "endedAt": "2026-10-14T03:50:50.236687+00:00",
+            "durationMs": 89.087
+          },
+          "finishedAt": "2026-10-14T03:50:50.060927+00:00",
+          "finishedMonotonic": 50914.843
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:48.036137+00:00",
+          "startedMonotonic": 50912.812,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 38241,
+            "startedAt": "2026-10-14T03:50:52.098676+00:00",
+            "endedAt": "2026-10-14T03:50:52.099312+00:00",
+            "durationMs": 0.653
+          },
+          "finishedAt": "2026-10-14T03:50:52.349850+00:00",
+          "finishedMonotonic": 50917.125
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:50:48.036137+00:00",
+          "startedMonotonic": 50912.812,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 43195,
+            "startedAt": "2026-10-14T03:50:52.398475+00:00",
+            "endedAt": "2026-10-14T03:50:53.399354+00:00",
+            "durationMs": 1000.908
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:50:52.398675156Z",
+              "uuid": "02cab3c7-b93b-43c5-9494-c252d1d5b4c2",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.26",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 43195,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 3781,
+                "identity": 7413,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=frontend",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-0"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:50:52.398675156Z"
+          },
+          "finishedAt": "2026-10-14T03:50:53.869527+00:00",
+          "finishedMonotonic": 50918.656
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:56.132224+00:00",
+          "startedMonotonic": 50920.906,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 58204,
+            "startedAt": "2026-10-14T03:50:57.643541+00:00",
+            "endedAt": "2026-10-14T03:50:57.643852+00:00",
+            "durationMs": 0.324
+          },
+          "finishedAt": "2026-10-14T03:50:58.397345+00:00",
+          "finishedMonotonic": 50923.171
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:56.132756+00:00",
+          "startedMonotonic": 50920.906,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 43342,
+            "startedAt": "2026-10-14T03:50:57.508364+00:00",
+            "endedAt": "2026-10-14T03:50:57.599355+00:00",
+            "durationMs": 91.023
+          },
+          "finishedAt": "2026-10-14T03:50:58.242957+00:00",
+          "finishedMonotonic": 50923.031
+        }
+      ],
+      "sampleStartedMonotonic": 50918.656,
+      "sampleFinishedMonotonic": 50920.906,
+      "sampleStartedAt": "2026-10-14T03:50:55.608228+00:00",
+      "sampleFinishedAt": "2026-10-14T03:50:55.699303+00:00"
+    },
+    {
+      "id": "a50bab02dbfc494eaefb99ed9933d198",
+      "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:58.597858+00:00",
+          "startedMonotonic": 50923.375,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 53213,
+            "startedAt": "2026-10-14T03:50:59.843311+00:00",
+            "endedAt": "2026-10-14T03:50:59.843720+00:00",
+            "durationMs": 0.424
+          },
+          "finishedAt": "2026-10-14T03:51:00.737500+00:00",
+          "finishedMonotonic": 50925.515
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:50:58.597858+00:00",
+          "startedMonotonic": 50923.375,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 48917,
+            "startedAt": "2026-10-14T03:51:01.901113+00:00",
+            "endedAt": "2026-10-14T03:51:01.901508+00:00",
+            "durationMs": 0.413
+          },
+          "finishedAt": "2026-10-14T03:51:02.949655+00:00",
+          "finishedMonotonic": 50927.734
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:50:58.597858+00:00",
+          "startedMonotonic": 50923.375,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 46448,
+            "startedAt": "2026-10-14T03:51:01.803689+00:00",
+            "endedAt": "2026-10-14T03:51:03.795461+00:00",
+            "durationMs": 1001.071
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:51:01.803906809Z",
+              "uuid": "522cd49b-a68d-4d0a-be14-0ee3062d67c7",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.26",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 46448,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 3781,
+                "identity": 7413,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=frontend",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-0"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:51:01.803906809Z"
+          },
+          "finishedAt": "2026-10-14T03:51:04.116801+00:00",
+          "finishedMonotonic": 50928.89
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:06.165526+00:00",
+          "startedMonotonic": 50930.953,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 54811,
+            "startedAt": "2026-10-14T03:51:09.619057+00:00",
+            "endedAt": "2026-10-14T03:51:09.619433+00:00",
+            "durationMs": 0.39
+          },
+          "finishedAt": "2026-10-14T03:51:08.264362+00:00",
+          "finishedMonotonic": 50933.046
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "83aa1ed6-9ee0-4a9a-ab49-4024690df243",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:06.166123+00:00",
+          "startedMonotonic": 50930.953,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 52272,
+            "startedAt": "2026-10-14T03:51:09.485942+00:00",
+            "endedAt": "2026-10-14T03:51:09.578966+00:00",
+            "durationMs": 93.056
+          },
+          "finishedAt": "2026-10-14T03:51:08.117951+00:00",
+          "finishedMonotonic": 50932.906
+        }
+      ],
+      "sampleStartedMonotonic": 50928.89,
+      "sampleFinishedMonotonic": 50930.937,
+      "sampleStartedAt": "2026-10-14T03:51:07.781000+00:00",
+      "sampleFinishedAt": "2026-10-14T03:51:07.781438+00:00"
+    },
+    {
+      "id": "5005aaa869af46df9c6dded195e7ec0e",
+      "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:08.264899+00:00",
+          "startedMonotonic": 50933.046,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 45175,
+            "startedAt": "2026-10-14T03:51:11.617112+00:00",
+            "endedAt": "2026-10-14T03:51:11.617426+00:00",
+            "durationMs": 0.326
+          },
+          "finishedAt": "2026-10-14T03:51:10.352977+00:00",
+          "finishedMonotonic": 50935.14
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:08.264899+00:00",
+          "startedMonotonic": 50933.046,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 55498,
+            "startedAt": "2026-10-14T03:51:13.363321+00:00",
+            "endedAt": "2026-10-14T03:51:13.453742+00:00",
+            "durationMs": 90.448
+          },
+          "finishedAt": "2026-10-14T03:51:12.473628+00:00",
+          "finishedMonotonic": 50937.25
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:51:08.265439+00:00",
+          "startedMonotonic": 50933.046,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 35624,
+            "startedAt": "2026-10-14T03:51:13.862143+00:00",
+            "endedAt": "2026-10-14T03:51:14.863121+00:00",
+            "durationMs": 1001.004
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:51:13.862310399Z",
+              "uuid": "ea89ad3b-0a9f-4f74-ac44-868cd916182c",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.88",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 35624,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 1373,
+                "identity": 53563,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=outsider",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-1"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:51:13.862310399Z"
+          },
+          "finishedAt": "2026-10-14T03:51:14.211801+00:00",
+          "finishedMonotonic": 50939.0
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:17.332815+00:00",
+          "startedMonotonic": 50942.109,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 51210,
+            "startedAt": "2026-10-14T03:51:19.810609+00:00",
+            "endedAt": "2026-10-14T03:51:19.812007+00:00",
+            "durationMs": 1.411
+          },
+          "finishedAt": "2026-10-14T03:51:19.501667+00:00",
+          "finishedMonotonic": 50944.281
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:17.333339+00:00",
+          "startedMonotonic": 50942.109,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 52573,
+            "startedAt": "2026-10-14T03:51:19.808569+00:00",
+            "endedAt": "2026-10-14T03:51:19.808881+00:00",
+            "durationMs": 0.321
+          },
+          "finishedAt": "2026-10-14T03:51:19.386672+00:00",
+          "finishedMonotonic": 50944.171
+        }
+      ],
+      "sampleStartedMonotonic": 50939.0,
+      "sampleFinishedMonotonic": 50942.109,
+      "sampleStartedAt": "2026-10-14T03:51:16.958951+00:00",
+      "sampleFinishedAt": "2026-10-14T03:51:17.959805+00:00"
+    },
+    {
+      "id": "ceb0f4911f774ea2b702f59534cdcca7",
+      "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:20.017614+00:00",
+          "startedMonotonic": 50944.796,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 38279,
+            "startedAt": "2026-10-14T03:51:22.219432+00:00",
+            "endedAt": "2026-10-14T03:51:22.219815+00:00",
+            "durationMs": 0.394
+          },
+          "finishedAt": "2026-10-14T03:51:22.169168+00:00",
+          "finishedMonotonic": 50946.953
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:20.017614+00:00",
+          "startedMonotonic": 50944.796,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 59060,
+            "startedAt": "2026-10-14T03:51:24.006356+00:00",
+            "endedAt": "2026-10-14T03:51:24.006760+00:00",
+            "durationMs": 0.418
+          },
+          "finishedAt": "2026-10-14T03:51:24.090600+00:00",
+          "finishedMonotonic": 50948.875
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:51:20.017614+00:00",
+          "startedMonotonic": 50944.796,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 60027,
+            "startedAt": "2026-10-14T03:51:24.407445+00:00",
+            "endedAt": "2026-10-14T03:51:25.408776+00:00",
+            "durationMs": 1001.357
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:51:24.407712114Z",
+              "uuid": "ab8b05e9-b6e8-4ee2-a4e0-ad46a7941293",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.88",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 60027,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 1373,
+                "identity": 53563,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=outsider",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-1"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:51:24.407712114Z"
+          },
+          "finishedAt": "2026-10-14T03:51:25.792283+00:00",
+          "finishedMonotonic": 50950.578
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:28.979205+00:00",
+          "startedMonotonic": 50953.765,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 39538,
+            "startedAt": "2026-10-14T03:51:30.418088+00:00",
+            "endedAt": "2026-10-14T03:51:30.418514+00:00",
+            "durationMs": 0.44
+          },
+          "finishedAt": "2026-10-14T03:51:31.128185+00:00",
+          "finishedMonotonic": 50955.906
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:28.979205+00:00",
+          "startedMonotonic": 50953.765,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 45643,
+            "startedAt": "2026-10-14T03:51:30.409745+00:00",
+            "endedAt": "2026-10-14T03:51:30.410125+00:00",
+            "durationMs": 0.394
+          },
+          "finishedAt": "2026-10-14T03:51:31.120791+00:00",
+          "finishedMonotonic": 50955.906
+        }
+      ],
+      "sampleStartedMonotonic": 50950.578,
+      "sampleFinishedMonotonic": 50953.765,
+      "sampleStartedAt": "2026-10-14T03:51:27.553908+00:00",
+      "sampleFinishedAt": "2026-10-14T03:51:28.554943+00:00"
+    },
+    {
+      "id": "19efa6a8b5a546048a0d9c92ff4d064c",
+      "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:31.602810+00:00",
+          "startedMonotonic": 50956.39,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 41489,
+            "startedAt": "2026-10-14T03:51:32.819260+00:00",
+            "endedAt": "2026-10-14T03:51:32.819722+00:00",
+            "durationMs": 0.479
+          },
+          "finishedAt": "2026-10-14T03:51:33.722996+00:00",
+          "finishedMonotonic": 50958.5
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:31.602810+00:00",
+          "startedMonotonic": 50956.39,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 42466,
+            "startedAt": "2026-10-14T03:51:34.706813+00:00",
+            "endedAt": "2026-10-14T03:51:34.707151+00:00",
+            "durationMs": 0.351
+          },
+          "finishedAt": "2026-10-14T03:51:35.771456+00:00",
+          "finishedMonotonic": 50960.546
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:51:31.602810+00:00",
+          "startedMonotonic": 50956.39,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 43188,
+            "startedAt": "2026-10-14T03:51:35.214783+00:00",
+            "endedAt": "2026-10-14T03:51:39.028319+00:00",
+            "durationMs": 1001.19
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:51:35.214926083Z",
+              "uuid": "563f8e33-85a1-4b10-afdd-152fc8382c15",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.88",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 43188,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 1373,
+                "identity": 53563,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=outsider",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-1"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:51:35.214926083Z"
+          },
+          "finishedAt": "2026-10-14T03:51:37.561077+00:00",
+          "finishedMonotonic": 50962.343
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:40.537286+00:00",
+          "startedMonotonic": 50965.312,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 49713,
+            "startedAt": "2026-10-14T03:51:43.834096+00:00",
+            "endedAt": "2026-10-14T03:51:43.834398+00:00",
+            "durationMs": 0.315
+          },
+          "finishedAt": "2026-10-14T03:51:42.591562+00:00",
+          "finishedMonotonic": 50967.375
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "5e498721-4eb6-4bb1-8a69-6093a112c823",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:40.537822+00:00",
+          "startedMonotonic": 50965.312,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 41490,
+            "startedAt": "2026-10-14T03:51:43.775352+00:00",
+            "endedAt": "2026-10-14T03:51:43.866054+00:00",
+            "durationMs": 90.726
+          },
+          "finishedAt": "2026-10-14T03:51:42.523885+00:00",
+          "finishedMonotonic": 50967.312
+        }
+      ],
+      "sampleStartedMonotonic": 50962.343,
+      "sampleFinishedMonotonic": 50965.312,
+      "sampleStartedAt": "2026-10-14T03:51:41.028024+00:00",
+      "sampleFinishedAt": "2026-10-14T03:51:42.029310+00:00"
+    },
+    {
+      "id": "9623b2bfb2ab477e849bac321ecb3ce8",
+      "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:42.863625+00:00",
+          "startedMonotonic": 50967.64,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 44060,
+            "startedAt": "2026-10-14T03:51:50.132609+00:00",
+            "endedAt": "2026-10-14T03:51:50.132954+00:00",
+            "durationMs": 0.354
+          },
+          "finishedAt": "2026-10-14T03:51:49.386030+00:00",
+          "finishedMonotonic": 50974.171
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:42.863625+00:00",
+          "startedMonotonic": 50967.64,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 45971,
+            "startedAt": "2026-10-14T03:51:49.229118+00:00",
+            "endedAt": "2026-10-14T03:51:49.230528+00:00",
+            "durationMs": 1.479
+          },
+          "finishedAt": "2026-10-14T03:51:48.502356+00:00",
+          "finishedMonotonic": 50973.281
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:51:42.863625+00:00",
+          "startedMonotonic": 50967.64,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 36226,
+            "startedAt": "2026-10-14T03:51:49.932590+00:00",
+            "endedAt": "2026-10-14T03:51:50.933715+00:00",
+            "durationMs": 1001.152
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:51:49.932732428Z",
+              "uuid": "043caf43-30f3-4535-9afb-37f28d6e0132",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.120",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 36226,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 1406,
+                "identity": 41774,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=control",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-2"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:51:49.932732428Z"
+          },
+          "finishedAt": "2026-10-14T03:51:50.562622+00:00",
+          "finishedMonotonic": 50975.343
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:52.568233+00:00",
+          "startedMonotonic": 50977.343,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 44860,
+            "startedAt": "2026-10-14T03:51:56.932115+00:00",
+            "endedAt": "2026-10-14T03:51:56.932474+00:00",
+            "durationMs": 0.374
+          },
+          "finishedAt": "2026-10-14T03:51:56.865079+00:00",
+          "finishedMonotonic": 50981.64
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:52.568830+00:00",
+          "startedMonotonic": 50977.343,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 52645,
+            "startedAt": "2026-10-14T03:51:56.631100+00:00",
+            "endedAt": "2026-10-14T03:51:56.631375+00:00",
+            "durationMs": 0.297
+          },
+          "finishedAt": "2026-10-14T03:51:56.743809+00:00",
+          "finishedMonotonic": 50981.531
+        }
+      ],
+      "sampleStartedMonotonic": 50975.343,
+      "sampleFinishedMonotonic": 50977.343,
+      "sampleStartedAt": "2026-10-14T03:51:52.935809+00:00",
+      "sampleFinishedAt": "2026-10-14T03:51:53.028578+00:00"
+    },
+    {
+      "id": "5cedf83703894e319e9084bc75083fc9",
+      "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:57.067446+00:00",
+          "startedMonotonic": 50981.843,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 56976,
+            "startedAt": "2026-10-14T03:52:03.224000+00:00",
+            "endedAt": "2026-10-14T03:52:03.224294+00:00",
+            "durationMs": 0.305
+          },
+          "finishedAt": "2026-10-14T03:52:03.710423+00:00",
+          "finishedMonotonic": 50988.484
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:51:57.067446+00:00",
+          "startedMonotonic": 50981.843,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 42638,
+            "startedAt": "2026-10-14T03:52:02.222389+00:00",
+            "endedAt": "2026-10-14T03:52:02.222649+00:00",
+            "durationMs": 0.269
+          },
+          "finishedAt": "2026-10-14T03:52:02.625451+00:00",
+          "finishedMonotonic": 50987.406
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:51:57.067446+00:00",
+          "startedMonotonic": 50981.843,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 50737,
+            "startedAt": "2026-10-14T03:52:02.930374+00:00",
+            "endedAt": "2026-10-14T03:52:03.931397+00:00",
+            "durationMs": 1001.048
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:52:02.930540073Z",
+              "uuid": "58b9b7a7-7c3b-40d7-b0c8-5594608a55fd",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.120",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 50737,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 1406,
+                "identity": 41774,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=control",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-2"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:52:02.930540073Z"
+          },
+          "finishedAt": "2026-10-14T03:52:04.763185+00:00",
+          "finishedMonotonic": 50989.546
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:52:06.760723+00:00",
+          "startedMonotonic": 50991.546,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 37550,
+            "startedAt": "2026-10-14T03:52:12.541832+00:00",
+            "endedAt": "2026-10-14T03:52:12.542329+00:00",
+            "durationMs": 0.51
+          },
+          "finishedAt": "2026-10-14T03:52:10.995079+00:00",
+          "finishedMonotonic": 50995.781
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:52:06.760723+00:00",
+          "startedMonotonic": 50991.546,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 47878,
+            "startedAt": "2026-10-14T03:52:12.140542+00:00",
+            "endedAt": "2026-10-14T03:52:12.236282+00:00",
+            "durationMs": 95.769
+          },
+          "finishedAt": "2026-10-14T03:52:10.562684+00:00",
+          "finishedMonotonic": 50995.343
+        }
+      ],
+      "sampleStartedMonotonic": 50989.546,
+      "sampleFinishedMonotonic": 50991.546,
+      "sampleStartedAt": "2026-10-14T03:52:05.935854+00:00",
+      "sampleFinishedAt": "2026-10-14T03:52:06.028614+00:00"
+    },
+    {
+      "id": "3af2e02f144c498b803a8d86758383d2",
+      "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+      "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+      "port": 9999,
+      "protocol": "UDP",
+      "before": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:52:11.196021+00:00",
+          "startedMonotonic": 50995.984,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 56172,
+            "startedAt": "2026-10-14T03:52:17.741123+00:00",
+            "endedAt": "2026-10-14T03:52:17.936166+00:00",
+            "durationMs": 295.136
+          },
+          "finishedAt": "2026-10-14T03:52:16.939243+00:00",
+          "finishedMonotonic": 51001.718
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:52:11.196021+00:00",
+          "startedMonotonic": 50995.984,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 39767,
+            "startedAt": "2026-10-14T03:52:18.637898+00:00",
+            "endedAt": "2026-10-14T03:52:18.638460+00:00",
+            "durationMs": 0.58
+          },
+          "finishedAt": "2026-10-14T03:52:17.592486+00:00",
+          "finishedMonotonic": 51002.375
+        },
+        {
+          "kind": "network-deny",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8091,
+          "protocol": "UDP",
+          "expected": "deny",
+          "startedAt": "2026-10-14T03:52:11.197027+00:00",
+          "startedMonotonic": 50995.984,
+          "healthy": true,
+          "transport": {
+            "outcome": "timeout",
+            "resultCode": 2,
+            "protocol": "UDP",
+            "sourcePort": 43531,
+            "startedAt": "2026-10-14T03:52:18.043303+00:00",
+            "endedAt": "2026-10-14T03:52:19.044380+00:00",
+            "durationMs": 1001.105
+          },
+          "policyVerdict": {
+            "flow": {
+              "time": "2026-10-14T03:52:18.043469999Z",
+              "uuid": "ca44eb33-eb4c-4d63-b7ef-f9f00c048a15",
+              "verdict": "DROPPED",
+              "drop_reason": 133,
+              "ethernet": {
+                "source": "82:fe:ab:0d:54:41",
+                "destination": "5e:bd:dc:09:06:da"
+              },
+              "IP": {
+                "source": "10.244.0.120",
+                "destination": "10.244.0.175",
+                "ipVersion": "IPv4"
+              },
+              "l4": {
+                "UDP": {
+                  "source_port": 43531,
+                  "destination_port": 8091
+                }
+              },
+              "source": {
+                "ID": 1406,
+                "identity": 41774,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=control",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-3c51e6b42c89-2"
+              },
+              "destination": {
+                "ID": 1372,
+                "identity": 696,
+                "cluster_name": "default",
+                "namespace": "kltn-s2",
+                "labels": [
+                  "k8s:app=npg-sentinel",
+                  "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kltn-s2",
+                  "k8s:io.cilium.k8s.policy.cluster=default",
+                  "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                  "k8s:io.kubernetes.pod.namespace=kltn-s2"
+                ],
+                "pod_name": "npg-sentinel-b5f784c5f-xsm7r",
+                "workloads": [
+                  {
+                    "name": "npg-sentinel",
+                    "kind": "Deployment"
+                  }
+                ]
+              },
+              "Type": "L3_L4",
+              "node_name": "netpolguard-control-plane",
+              "node_labels": [
+                "beta.kubernetes.io/arch=amd64",
+                "beta.kubernetes.io/os=linux",
+                "kubernetes.io/arch=amd64",
+                "kubernetes.io/hostname=netpolguard-control-plane",
+                "kubernetes.io/os=linux",
+                "node-role.kubernetes.io/control-plane="
+              ],
+              "event_type": {
+                "type": 5
+              },
+              "traffic_direction": "INGRESS",
+              "drop_reason_desc": "POLICY_DENIED",
+              "Summary": "UDP"
+            },
+            "node_name": "netpolguard-control-plane",
+            "time": "2026-10-14T03:52:18.043469999Z"
+          },
+          "finishedAt": "2026-10-14T03:52:18.212232+00:00",
+          "finishedMonotonic": 51003.0
+        }
+      ],
+      "after": [
+        {
+          "kind": "listener",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+          "port": 9999,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:52:20.436574+00:00",
+          "startedMonotonic": 51005.218,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 34100,
+            "startedAt": "2026-10-14T03:52:25.141497+00:00",
+            "endedAt": "2026-10-14T03:52:25.141896+00:00",
+            "durationMs": 0.414
+          },
+          "finishedAt": "2026-10-14T03:52:24.601224+00:00",
+          "finishedMonotonic": 51009.375
+        },
+        {
+          "kind": "network-allow",
+          "sourceUID": "00575bff-eb35-4724-bff2-0b32e51209d9",
+          "destinationUID": "a299b0d1-91d8-496c-b4c6-0dcafcb9c094",
+          "port": 8090,
+          "protocol": "UDP",
+          "expected": "allow",
+          "startedAt": "2026-10-14T03:52:20.437112+00:00",
+          "startedMonotonic": 51005.218,
+          "healthy": true,
+          "transport": {
+            "outcome": "connected",
+            "resultCode": 0,
+            "protocol": "UDP",
+            "sourcePort": 48175,
+            "startedAt": "2026-10-14T03:52:24.739662+00:00",
+            "endedAt": "2026-10-14T03:52:24.836318+00:00",
+            "durationMs": 96.686
+          },
+          "finishedAt": "2026-10-14T03:52:24.370666+00:00",
+          "finishedMonotonic": 51009.156
+        }
+      ],
+      "sampleStartedMonotonic": 51003.0,
+      "sampleFinishedMonotonic": 51005.218,
+      "sampleStartedAt": "2026-10-14T03:52:21.238984+00:00",
+      "sampleFinishedAt": "2026-10-14T03:52:21.239367+00:00"
+    }
+  ]
+}

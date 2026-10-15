@@ -1,0 +1,157 @@
+{
+  "id": "S3-020",
+  "operator": "C04",
+  "family": "control-additive-overlap",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "section": "control-additive-overlap",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "NetworkPolicy/kltn-s3-a/api-ingress",
+    "path": [],
+    "action": "add-resource",
+    "before": {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "api-ingress",
+        "namespace": "kltn-s3-a"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "role": "api"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "client"
+                  }
+                }
+              },
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "team": "trusted"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "client"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "after": {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "api-ingress-duplicate",
+        "namespace": "kltn-s3-a"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "role": "api"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "client"
+                  }
+                }
+              },
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "team": "trusted"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "client"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rationale": "An identical allow policy contributes no new permissions to the union.",
+  "contextVariant": false,
+  "expected": {
+    "apiValid": true,
+    "category": "equivalent-on-F",
+    "labels": {
+      "r1": "match",
+      "r2": "match",
+      "r3": "match",
+      "r4": "match",
+      "r5": "match",
+      "r6": "match",
+      "r7": "match",
+      "r8": "match",
+      "r9": "match"
+    },
+    "affectedRelationIds": [],
+    "unchangedRelationIds": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r8",
+      "r9"
+    ]
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "60d201adafa4154f10916c011c76576e5aecc0c6eba73129fb679d5aa1dc2f64"
+}

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "wait",
+    "pod",
+    "--all",
+    "-n",
+    "kltn-s3-a",
+    "--for=condition=Ready",
+    "--timeout=180s"
+  ],
+  "startedAt": "2026-10-14T16:17:54.490926+00:00",
+  "exitCode": 0,
+  "stdout": "pod/alpha-a condition met\npod/api-a condition met\npod/egress-a condition met\npod/outsider-a condition met\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:17:54.983703+00:00"
+}

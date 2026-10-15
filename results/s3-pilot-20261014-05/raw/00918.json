@@ -1,0 +1,26 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "exec",
+    "-n",
+    "kltn-s3-a",
+    "alpha-a",
+    "-c",
+    "fixture",
+    "--",
+    "python",
+    "-c",
+    "\nimport json,socket,sys,time\nfrom datetime import datetime,timezone\nrequests=json.loads(sys.argv[1]); results=[]\nfor request in requests:\n for attempt in range(int(sys.argv[2])):\n  s=socket.socket();s.settimeout(1.0);s.bind(('0.0.0.0',0))\n  row=dict(request,attempt=attempt+1,sourcePort=s.getsockname()[1],startedAt=datetime.now(timezone.utc).isoformat())\n  try:\n   s.connect((request['ip'],request['port']));row['outcome']='connected';row['payload']=s.recv(32).decode()\n  except socket.timeout: row['outcome']='timeout'\n  except OSError as exc: row['outcome']='error';row['error']=str(exc)\n  finally: row['endedAt']=datetime.now(timezone.utc).isoformat();s.close()\n  results.append(row)\nprint(json.dumps(results))\n",
+    "[{\"relationId\": \"r1\", \"ip\": \"10.244.0.152\", \"destination\": \"api-a\", \"port\": 8080}, {\"relationId\": \"r5\", \"ip\": \"10.244.0.152\", \"destination\": \"api-a\", \"port\": 8081}, {\"relationId\": \"r7\", \"ip\": \"10.244.0.5\", \"destination\": \"api-b\", \"port\": 8080}]",
+    "3"
+  ],
+  "startedAt": "2026-10-14T16:17:56.660407+00:00",
+  "exitCode": 0,
+  "stdout": "[{\"relationId\": \"r1\", \"ip\": \"10.244.0.152\", \"destination\": \"api-a\", \"port\": 8080, \"attempt\": 1, \"sourcePort\": 44443, \"startedAt\": \"2026-10-14T16:17:57.673327+00:00\", \"outcome\": \"connected\", \"payload\": \"fixture-ok\", \"endedAt\": \"2026-10-14T16:17:57.673671+00:00\"}, {\"relationId\": \"r1\", \"ip\": \"10.244.0.152\", \"destination\": \"api-a\", \"port\": 8080, \"attempt\": 2, \"sourcePort\": 33727, \"startedAt\": \"2026-10-14T16:17:57.673876+00:00\", \"outcome\": \"connected\", \"payload\": \"fixture-ok\", \"endedAt\": \"2026-10-14T16:17:57.674181+00:00\"}, {\"relationId\": \"r1\", \"ip\": \"10.244.0.152\", \"destination\": \"api-a\", \"port\": 8080, \"attempt\": 3, \"sourcePort\": 44677, \"startedAt\": \"2026-10-14T16:17:57.674363+00:00\", \"outcome\": \"connected\", \"payload\": \"fixture-ok\", \"endedAt\": \"2026-10-14T16:17:57.674694+00:00\"}, {\"relationId\": \"r5\", \"ip\": \"10.244.0.152\", \"destination\": \"api-a\", \"port\": 8081, \"attempt\": 1, \"sourcePort\": 53645, \"startedAt\": \"2026-10-14T16:17:57.674822+00:00\", \"outcome\": \"timeout\", \"endedAt\": \"2026-10-14T16:17:58.675447+00:00\"}, {\"relationId\": \"r5\", \"ip\": \"10.244.0.152\", \"destination\": \"api-a\", \"port\": 8081, \"attempt\": 2, \"sourcePort\": 38045, \"startedAt\": \"2026-10-14T16:17:58.675547+00:00\", \"outcome\": \"timeout\", \"endedAt\": \"2026-10-14T16:17:59.676374+00:00\"}, {\"relationId\": \"r5\", \"ip\": \"10.244.0.152\", \"destination\": \"api-a\", \"port\": 8081, \"attempt\": 3, \"sourcePort\": 34909, \"startedAt\": \"2026-10-14T16:17:59.676452+00:00\", \"outcome\": \"timeout\", \"endedAt\": \"2026-10-14T16:18:00.677086+00:00\"}, {\"relationId\": \"r7\", \"ip\": \"10.244.0.5\", \"destination\": \"api-b\", \"port\": 8080, \"attempt\": 1, \"sourcePort\": 39289, \"startedAt\": \"2026-10-14T16:18:00.677185+00:00\", \"outcome\": \"timeout\", \"endedAt\": \"2026-10-14T16:18:01.678218+00:00\"}, {\"relationId\": \"r7\", \"ip\": \"10.244.0.5\", \"destination\": \"api-b\", \"port\": 8080, \"attempt\": 2, \"sourcePort\": 57153, \"startedAt\": \"2026-10-14T16:18:01.678331+00:00\", \"outcome\": \"timeout\", \"endedAt\": \"2026-10-14T16:18:02.679530+00:00\"}, {\"relationId\": \"r7\", \"ip\": \"10.244.0.5\", \"destination\": \"api-b\", \"port\": 8080, \"attempt\": 3, \"sourcePort\": 52207, \"startedAt\": \"2026-10-14T16:18:02.679647+00:00\", \"outcome\": \"timeout\", \"endedAt\": \"2026-10-14T16:18:03.680263+00:00\"}]\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:18:03.369325+00:00"
+}

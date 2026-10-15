@@ -1,0 +1,48 @@
+{
+  "id": "S3-023",
+  "operator": "INVALID02",
+  "family": "invalid-protocol",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/reference/kubernetes-api/networking/network-policy-v1/",
+    "section": "invalid-protocol",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "NetworkPolicy/kltn-s3-a/api-ingress",
+    "path": [
+      "spec",
+      "ingress",
+      0,
+      "ports",
+      0,
+      "protocol"
+    ],
+    "action": "replace",
+    "before": "TCP",
+    "after": "FOO"
+  },
+  "rationale": "API must reject an unknown protocol; not a policy-regression observation.",
+  "contextVariant": false,
+  "expected": {
+    "apiValid": false,
+    "category": "invalid",
+    "labels": {},
+    "affectedRelationIds": [],
+    "unchangedRelationIds": []
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "3f653da3bfd95bfac36dcc5e98fe8a89643383850f54bca9a8ccd307a78eaae9"
+}

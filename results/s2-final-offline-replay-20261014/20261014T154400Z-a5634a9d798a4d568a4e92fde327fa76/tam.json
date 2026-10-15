@@ -1,0 +1,72 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "TargetAccessMatrix",
+  "metadata": {
+    "name": "s2-all-deny-regression",
+    "revision": "1"
+  },
+  "relations": [
+    {
+      "destination": "api",
+      "expected": "deny",
+      "id": "frontend-to-api",
+      "port": 8080,
+      "protocol": "TCP",
+      "source": "frontend"
+    },
+    {
+      "destination": "api",
+      "expected": "deny",
+      "id": "outsider-to-api",
+      "port": 8080,
+      "protocol": "TCP",
+      "source": "outsider"
+    },
+    {
+      "destination": "api",
+      "expected": "deny",
+      "id": "control-to-api",
+      "port": 8080,
+      "protocol": "TCP",
+      "source": "control"
+    }
+  ],
+  "workloads": [
+    {
+      "id": "frontend",
+      "kind": "Deployment",
+      "matchLabels": {
+        "app": "frontend"
+      },
+      "name": "frontend",
+      "namespace": "kltn-s2"
+    },
+    {
+      "id": "outsider",
+      "kind": "Deployment",
+      "matchLabels": {
+        "app": "outsider"
+      },
+      "name": "outsider",
+      "namespace": "kltn-s2"
+    },
+    {
+      "id": "control",
+      "kind": "Deployment",
+      "matchLabels": {
+        "app": "control"
+      },
+      "name": "control",
+      "namespace": "kltn-s2"
+    },
+    {
+      "id": "api",
+      "kind": "Deployment",
+      "matchLabels": {
+        "app": "api"
+      },
+      "name": "api",
+      "namespace": "kltn-s2"
+    }
+  ]
+}

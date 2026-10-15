@@ -1,0 +1,20 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "delete",
+    "networkpolicy",
+    "--all",
+    "-n",
+    "kltn-s3-b",
+    "--wait=true"
+  ],
+  "startedAt": "2026-10-14T16:17:46.913465+00:00",
+  "exitCode": 0,
+  "stdout": "No resources found\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:17:47.002458+00:00"
+}

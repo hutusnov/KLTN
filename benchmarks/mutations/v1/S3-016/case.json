@@ -1,0 +1,66 @@
+{
+  "id": "S3-016",
+  "operator": "CTX01",
+  "family": "pod-label-context",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "section": "pod-label-context",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "Pod/kltn-s3-a/alpha-a",
+    "path": [
+      "metadata",
+      "labels",
+      "role"
+    ],
+    "action": "replace",
+    "before": "client",
+    "after": "outsider"
+  },
+  "rationale": "Only the mutable role changes; stable TAM identity and egress identity remain.",
+  "contextVariant": true,
+  "expected": {
+    "apiValid": true,
+    "category": "valid-changing",
+    "labels": {
+      "r1": "under-permission",
+      "r2": "match",
+      "r3": "match",
+      "r4": "match",
+      "r5": "match",
+      "r6": "match",
+      "r7": "match",
+      "r8": "match",
+      "r9": "match"
+    },
+    "affectedRelationIds": [
+      "r1"
+    ],
+    "unchangedRelationIds": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r8",
+      "r9"
+    ]
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "02cd1645051022ac44e7d3bd9856f2ba315ebaf13b250019b4a4ecdf6ca55103"
+}

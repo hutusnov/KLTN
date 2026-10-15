@@ -1,0 +1,200 @@
+{
+  "archive": "dedicated-probes-20260923.zip",
+  "archiveSha256": "b8dace9f1edea022090e5c6e827b3b16475250ad7fcfbaf6fcf534d47d5144d3",
+  "reanalysisDate": "2026-10-02",
+  "cases": [
+    {
+      "case": "baseline",
+      "evidencePath": "baseline/baseline.evidence.json",
+      "reportPath": "baseline/baseline.report.json",
+      "samples": 24,
+      "summary": {
+        "Match": 3,
+        "Over-Permissive": 0,
+        "Over-Restrictive": 0,
+        "Inconclusive": 0
+      },
+      "runId": "e6dcec3d171c4af0893b8c906a7d7c81",
+      "startedAt": "2026-09-23T01:26:36.110032+00:00",
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "trialIntervalSeconds": 1,
+      "barrierStable": true,
+      "cleanupOK": true,
+      "waits": [
+        {
+          "stage": "workload-readiness",
+          "ready": true,
+          "elapsedSeconds": 0.39
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": false,
+          "elapsedSeconds": 0.094,
+          "reason": "Probe Pod not running"
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": true,
+          "elapsedSeconds": 2.516
+        },
+        {
+          "stage": "cilium-policy-realization",
+          "ready": true,
+          "elapsedSeconds": 1.234
+        }
+      ]
+    },
+    {
+      "case": "blocked",
+      "evidencePath": "blocked/blocked.evidence.json",
+      "reportPath": "blocked/blocked.report.json",
+      "samples": 24,
+      "summary": {
+        "Match": 2,
+        "Over-Permissive": 0,
+        "Over-Restrictive": 1,
+        "Inconclusive": 0
+      },
+      "runId": "f89c47e1e71a44728adf4c2bcb7bfa22",
+      "startedAt": "2026-09-23T01:28:18.237131+00:00",
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "trialIntervalSeconds": 1,
+      "barrierStable": true,
+      "cleanupOK": true,
+      "waits": [
+        {
+          "stage": "workload-readiness",
+          "ready": true,
+          "elapsedSeconds": 0.375
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": false,
+          "elapsedSeconds": 0.109,
+          "reason": "Probe Pod not running"
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": true,
+          "elapsedSeconds": 2.5
+        },
+        {
+          "stage": "cilium-policy-realization",
+          "ready": true,
+          "elapsedSeconds": 1.203
+        }
+      ]
+    },
+    {
+      "case": "open",
+      "evidencePath": "open/open.evidence.json",
+      "reportPath": "open/open.report.json",
+      "samples": 24,
+      "summary": {
+        "Match": 2,
+        "Over-Permissive": 1,
+        "Over-Restrictive": 0,
+        "Inconclusive": 0
+      },
+      "runId": "7ce93b6e4c9d4b3d8eabf9a690d7eafe",
+      "startedAt": "2026-09-23T01:33:42.936007+00:00",
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "trialIntervalSeconds": 1,
+      "barrierStable": true,
+      "cleanupOK": true,
+      "waits": [
+        {
+          "stage": "workload-readiness",
+          "ready": true,
+          "elapsedSeconds": 0.375
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": false,
+          "elapsedSeconds": 0.094,
+          "reason": "Probe Pod not running"
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": false,
+          "elapsedSeconds": 2.375,
+          "reason": "Probe Pod not running"
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": true,
+          "elapsedSeconds": 4.75
+        },
+        {
+          "stage": "cilium-policy-realization",
+          "ready": true,
+          "elapsedSeconds": 1.125
+        }
+      ]
+    },
+    {
+      "case": "udp",
+      "evidencePath": "udp/oam.evidence.json",
+      "reportPath": "udp/report.json",
+      "samples": 6,
+      "summary": {
+        "Match": 2,
+        "Over-Permissive": 0,
+        "Over-Restrictive": 0,
+        "Inconclusive": 0
+      },
+      "runId": "01a623c1ea81461da3ddfdc77f0e115c",
+      "startedAt": "2026-09-23T01:35:33.915703+00:00",
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "trialIntervalSeconds": 1,
+      "barrierStable": true,
+      "cleanupOK": true,
+      "waits": [
+        {
+          "stage": "workload-readiness",
+          "ready": false,
+          "elapsedSeconds": 0.094,
+          "reason": "Pod source is not ready"
+        },
+        {
+          "stage": "workload-readiness",
+          "ready": false,
+          "elapsedSeconds": 2.375,
+          "reason": "Pod echo is not ready"
+        },
+        {
+          "stage": "workload-readiness",
+          "ready": false,
+          "elapsedSeconds": 4.656,
+          "reason": "Pod echo is not ready"
+        },
+        {
+          "stage": "workload-readiness",
+          "ready": true,
+          "elapsedSeconds": 7.031
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": false,
+          "elapsedSeconds": 0.109,
+          "reason": "Probe Pod not running"
+        },
+        {
+          "stage": "probe-container-readiness",
+          "ready": true,
+          "elapsedSeconds": 2.281
+        },
+        {
+          "stage": "cilium-policy-realization",
+          "ready": true,
+          "elapsedSeconds": 1.203
+        }
+      ]
+    }
+  ],
+  "totalSamples": 78
+}

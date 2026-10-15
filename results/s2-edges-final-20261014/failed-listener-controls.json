@@ -1,0 +1,20 @@
+{
+  "listenerSource": "outsider",
+  "sentinel": {
+    "id": "sentinel",
+    "namespace": "kltn-s2",
+    "podSelector": {
+      "app": "npg-sentinel"
+    }
+  },
+  "ports": {
+    "TCP": {
+      "allow": 8090,
+      "deny": 8091
+    },
+    "UDP": {
+      "allow": 8090,
+      "deny": 8091
+    }
+  }
+}

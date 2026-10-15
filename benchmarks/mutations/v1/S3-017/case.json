@@ -1,0 +1,66 @@
+{
+  "id": "S3-017",
+  "operator": "CTX02",
+  "family": "pod-label-context",
+  "provenance": {
+    "type": "spec-derived",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "section": "pod-label-context",
+    "empiricalFault": false
+  },
+  "preconditions": [
+    "Exact baseline digest and guarded old value",
+    "Stable fixture-id and TAM",
+    "All declared TCP listeners ready",
+    "Both ingress and egress evaluated"
+  ],
+  "mutation": {
+    "resource": "Pod/kltn-s3-a/api-a",
+    "path": [
+      "metadata",
+      "labels",
+      "role"
+    ],
+    "action": "replace",
+    "before": "api",
+    "after": "renamed"
+  },
+  "rationale": "Ingress loses its target but alpha egress also loses its destination match.",
+  "contextVariant": true,
+  "expected": {
+    "apiValid": true,
+    "category": "valid-changing",
+    "labels": {
+      "r1": "under-permission",
+      "r2": "over-permission",
+      "r3": "match",
+      "r4": "over-permission",
+      "r5": "match",
+      "r6": "match",
+      "r7": "match",
+      "r8": "match",
+      "r9": "match"
+    },
+    "affectedRelationIds": [
+      "r1",
+      "r2",
+      "r4"
+    ],
+    "unchangedRelationIds": [
+      "r3",
+      "r5",
+      "r6",
+      "r7",
+      "r8",
+      "r9"
+    ]
+  },
+  "review": {
+    "decision": "pending",
+    "reviewers": [],
+    "evaluationEligible": false
+  },
+  "baselineSha256": "a60c25db65b07044f8750dad7667b326d6a4af78037daabca4358e779298c226",
+  "tamSha256": "e784b36c5cb5abd2e6ebcd775fe3218976eb181001d110afe65e2212ffb76f8c",
+  "afterSha256": "44dad85b2952e005ac85985888289886cc1879f4a6ce4aaa934fe94f753e039d"
+}

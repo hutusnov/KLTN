@@ -1,0 +1,288 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "baselineTamSha256": null,
+  "ciVerdict": "not-evaluated",
+  "executionStatus": "not-run",
+  "fallbackReason": null,
+  "graph": {
+    "edges": [
+      {
+        "source": "label:[\"kltn-s2\",\"app\",\"control\"]",
+        "target": "workload:[\"control\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s2\",\"app\",\"frontend\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s2\",\"app\",\"outsider\"]",
+        "target": "workload:[\"outsider\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "label:[\"kltn-s2\",\"app\",\"udp\"]",
+        "target": "workload:[\"udp\"]",
+        "type": "declared-label"
+      },
+      {
+        "source": "namespace:[\"kltn-s2\"]",
+        "target": "workload:[\"control\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s2\"]",
+        "target": "workload:[\"frontend\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s2\"]",
+        "target": "workload:[\"outsider\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "namespace:[\"kltn-s2\"]",
+        "target": "workload:[\"udp\"]",
+        "type": "contains-workload"
+      },
+      {
+        "source": "workload:[\"control\"]",
+        "target": "relation:[\"control-to-udp\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"frontend\"]",
+        "target": "relation:[\"frontend-to-udp\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"outsider\"]",
+        "target": "relation:[\"outsider-to-udp\"]",
+        "type": "source-of"
+      },
+      {
+        "source": "workload:[\"udp\"]",
+        "target": "relation:[\"control-to-udp\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"udp\"]",
+        "target": "relation:[\"frontend-to-udp\"]",
+        "type": "destination-of"
+      },
+      {
+        "source": "workload:[\"udp\"]",
+        "target": "relation:[\"outsider-to-udp\"]",
+        "type": "destination-of"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "label:[\"kltn-s2\",\"app\",\"control\"]",
+        "key": "app",
+        "type": "label",
+        "value": "control"
+      },
+      {
+        "id": "label:[\"kltn-s2\",\"app\",\"frontend\"]",
+        "key": "app",
+        "type": "label",
+        "value": "frontend"
+      },
+      {
+        "id": "label:[\"kltn-s2\",\"app\",\"outsider\"]",
+        "key": "app",
+        "type": "label",
+        "value": "outsider"
+      },
+      {
+        "id": "label:[\"kltn-s2\",\"app\",\"udp\"]",
+        "key": "app",
+        "type": "label",
+        "value": "udp"
+      },
+      {
+        "id": "namespace:[\"kltn-s2\"]",
+        "name": "kltn-s2",
+        "type": "namespace"
+      },
+      {
+        "id": "relation:[\"control-to-udp\"]",
+        "relationId": "control-to-udp",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"frontend-to-udp\"]",
+        "relationId": "frontend-to-udp",
+        "type": "relation"
+      },
+      {
+        "id": "relation:[\"outsider-to-udp\"]",
+        "relationId": "outsider-to-udp",
+        "type": "relation"
+      },
+      {
+        "id": "workload:[\"control\"]",
+        "type": "workload",
+        "workload": {
+          "id": "control",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "control"
+          },
+          "name": "control",
+          "namespace": "kltn-s2"
+        }
+      },
+      {
+        "id": "workload:[\"frontend\"]",
+        "type": "workload",
+        "workload": {
+          "id": "frontend",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "frontend"
+          },
+          "name": "frontend",
+          "namespace": "kltn-s2"
+        }
+      },
+      {
+        "id": "workload:[\"outsider\"]",
+        "type": "workload",
+        "workload": {
+          "id": "outsider",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "outsider"
+          },
+          "name": "outsider",
+          "namespace": "kltn-s2"
+        }
+      },
+      {
+        "id": "workload:[\"udp\"]",
+        "type": "workload",
+        "workload": {
+          "id": "udp",
+          "kind": "Deployment",
+          "matchLabels": {
+            "app": "udp"
+          },
+          "name": "udp",
+          "namespace": "kltn-s2"
+        }
+      }
+    ]
+  },
+  "heuristic": false,
+  "kind": "LogicalProbePlan",
+  "limitations": [
+    "Logical relations only: runtime producer must resolve Pod UID/IP and verify identity/readiness.",
+    "Omitted relations are untested, not matches; an empty plan is not CI success.",
+    "Requires comparable snapshots and a previously verified baseline; baseline TAM alone is not proof.",
+    "Selector edges are candidate scopes, not evaluated matches or a reachability proof.",
+    "Planned relation reduction is not measured probe count, runtime reduction or detection recall."
+  ],
+  "manifestDigests": null,
+  "omittedRelationIds": [],
+  "selectedRelations": [
+    {
+      "destination": {
+        "id": "udp",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "udp"
+        },
+        "name": "udp",
+        "namespace": "kltn-s2"
+      },
+      "expected": "allow",
+      "port": 9999,
+      "protocol": "UDP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "control-to-udp",
+      "source": {
+        "id": "control",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "control"
+        },
+        "name": "control",
+        "namespace": "kltn-s2"
+      }
+    },
+    {
+      "destination": {
+        "id": "udp",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "udp"
+        },
+        "name": "udp",
+        "namespace": "kltn-s2"
+      },
+      "expected": "allow",
+      "port": 9999,
+      "protocol": "UDP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "frontend-to-udp",
+      "source": {
+        "id": "frontend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "frontend"
+        },
+        "name": "frontend",
+        "namespace": "kltn-s2"
+      }
+    },
+    {
+      "destination": {
+        "id": "udp",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "udp"
+        },
+        "name": "udp",
+        "namespace": "kltn-s2"
+      },
+      "expected": "deny",
+      "port": 9999,
+      "protocol": "UDP",
+      "reasons": [
+        {
+          "code": "full-matrix-requested"
+        }
+      ],
+      "relationId": "outsider-to-udp",
+      "source": {
+        "id": "outsider",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "outsider"
+        },
+        "name": "outsider",
+        "namespace": "kltn-s2"
+      }
+    }
+  ],
+  "selectionRule": "namespace-endpoints-v1",
+  "strategy": "full-matrix",
+  "summary": {
+    "omittedRelations": 0,
+    "plannedRelationReductionPercent": 0.0,
+    "selectedRelations": 3,
+    "totalRelations": 3
+  },
+  "tamSha256": "8e5f7740753fbec682ec3c977ae212d5e57a63153a9cf6de9a57adfe9061dd44"
+}

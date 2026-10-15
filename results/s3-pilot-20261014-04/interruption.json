@@ -1,0 +1,51 @@
+{
+  "passed": false,
+  "status": "interrupted",
+  "reason": "Unordered Cilium policy list caused unnecessary barrier retries; rerun with normalized comparison.",
+  "endedAt": "2026-10-14T16:12:56.252027+00:00",
+  "completedMeasurements": [
+    "baseline-1\\measurement.json",
+    "baseline-2\\measurement.json",
+    "baseline-3\\measurement.json",
+    "S3-001\\restored-baseline\\measurement.json"
+  ],
+  "cleanup": [
+    {
+      "namespace": "kltn-s3-a",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "delete",
+        "namespace",
+        "kltn-s3-a",
+        "--wait=true",
+        "--timeout=120s"
+      ],
+      "exitCode": 0,
+      "stdout": "namespace \"kltn-s3-a\" deleted\n",
+      "stderr": ""
+    },
+    {
+      "namespace": "kltn-s3-b",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        ".kube/netpolguard.config",
+        "--context",
+        "kind-netpolguard",
+        "delete",
+        "namespace",
+        "kltn-s3-b",
+        "--wait=true",
+        "--timeout=120s"
+      ],
+      "exitCode": 0,
+      "stdout": "namespace \"kltn-s3-b\" deleted\n",
+      "stderr": ""
+    }
+  ],
+  "mainEvaluationEligible": false
+}

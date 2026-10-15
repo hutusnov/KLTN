@@ -1,0 +1,30 @@
+{
+  "verificationDate": "2026-10-02",
+  "timezone": "Asia/Saigon",
+  "codeCommit": "3a0f5aec0921598cb451fe5bcb68866c65248846",
+  "python": "3.10.11",
+  "unitTestCommand": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "unitTestExitCode": 0,
+  "clusterCommand": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "--request-timeout=5s",
+    "get",
+    "nodes",
+    "-o",
+    "wide"
+  ],
+  "clusterExitCode": 1,
+  "newClusterExperiment": false
+}

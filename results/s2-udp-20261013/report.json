@@ -1,0 +1,270 @@
+{
+  "status": "inconclusive",
+  "exitCode": 3,
+  "runId": "run-9e2e43512b2c423eb989859016321ddf",
+  "tamSha256": "8e5f7740753fbec682ec3c977ae212d5e57a63153a9cf6de9a57adfe9061dd44",
+  "strategy": "full-matrix",
+  "validationScope": "declared-plan-offline",
+  "issues": [],
+  "summary": {
+    "totalRelations": 3,
+    "fullyObservedRelations": 2,
+    "coverage": 0.6666666666666666,
+    "plannedProbes": 3,
+    "attemptCount": 9,
+    "match": 2,
+    "over-permission": 0,
+    "under-permission": 0,
+    "untested": 0,
+    "inconclusive": 1
+  },
+  "relations": [
+    {
+      "relationId": "control-to-udp",
+      "source": "control",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "expected": "allow",
+      "classification": "match",
+      "probes": [
+        {
+          "probeId": "probe-3",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "ed411b5b-9e14-41f5-883d-01d3b3149d0a",
+            "ip": "10.244.0.251",
+            "node": "netpolguard-control-plane",
+            "labels": {
+              "app": "control",
+              "pod-template-hash": "58667d6578"
+            },
+            "pod": "npg-9e2e43512b2c-2"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "ip": "10.244.0.24",
+            "node": "netpolguard-control-plane",
+            "labels": {
+              "app": "udp",
+              "pod-template-hash": "6cbb6df8b6"
+            },
+            "pod": "udp-6cbb6df8b6-68h5l"
+          },
+          "observed": "allow",
+          "reason": "consistent_success",
+          "attempts": [
+            {
+              "probeId": "probe-3",
+              "number": 1,
+              "startedAt": "2026-10-13T14:22:49.694369+00:00",
+              "finishedAt": "2026-10-13T14:22:49.694793+00:00",
+              "outcome": "response",
+              "reason": "connected",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            },
+            {
+              "probeId": "probe-3",
+              "number": 2,
+              "startedAt": "2026-10-13T14:22:53.230951+00:00",
+              "finishedAt": "2026-10-13T14:22:53.231235+00:00",
+              "outcome": "response",
+              "reason": "connected",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            },
+            {
+              "probeId": "probe-3",
+              "number": 3,
+              "startedAt": "2026-10-13T14:22:56.931329+00:00",
+              "finishedAt": "2026-10-13T14:22:56.931749+00:00",
+              "outcome": "response",
+              "reason": "connected",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "relationId": "frontend-to-udp",
+      "source": "frontend",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "expected": "allow",
+      "classification": "match",
+      "probes": [
+        {
+          "probeId": "probe-1",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "4d2e8aeb-cdb0-407c-9da2-16bbf1502cc5",
+            "ip": "10.244.0.224",
+            "node": "netpolguard-control-plane",
+            "labels": {
+              "app": "frontend",
+              "pod-template-hash": "88df58fdc"
+            },
+            "pod": "npg-9e2e43512b2c-0"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "ip": "10.244.0.24",
+            "node": "netpolguard-control-plane",
+            "labels": {
+              "app": "udp",
+              "pod-template-hash": "6cbb6df8b6"
+            },
+            "pod": "udp-6cbb6df8b6-68h5l"
+          },
+          "observed": "allow",
+          "reason": "consistent_success",
+          "attempts": [
+            {
+              "probeId": "probe-1",
+              "number": 1,
+              "startedAt": "2026-10-13T14:22:21.183459+00:00",
+              "finishedAt": "2026-10-13T14:22:21.183886+00:00",
+              "outcome": "response",
+              "reason": "connected",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            },
+            {
+              "probeId": "probe-1",
+              "number": 2,
+              "startedAt": "2026-10-13T14:22:24.690491+00:00",
+              "finishedAt": "2026-10-13T14:22:24.690923+00:00",
+              "outcome": "response",
+              "reason": "connected",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            },
+            {
+              "probeId": "probe-1",
+              "number": 3,
+              "startedAt": "2026-10-13T14:22:28.282612+00:00",
+              "finishedAt": "2026-10-13T14:22:28.282948+00:00",
+              "outcome": "response",
+              "reason": "connected",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "relationId": "outsider-to-udp",
+      "source": "outsider",
+      "destination": "udp",
+      "port": 9999,
+      "protocol": "UDP",
+      "expected": "deny",
+      "classification": "inconclusive",
+      "probes": [
+        {
+          "probeId": "probe-2",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "184598d3-e7a0-42da-bdf2-eb9a3c1cdee0",
+            "ip": "10.244.0.55",
+            "node": "netpolguard-control-plane",
+            "labels": {
+              "app": "outsider",
+              "pod-template-hash": "7db4ddf5d4"
+            },
+            "pod": "npg-9e2e43512b2c-1"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "96805d86-bcb6-486e-a7fe-5957db384aa6",
+            "ip": "10.244.0.24",
+            "node": "netpolguard-control-plane",
+            "labels": {
+              "app": "udp",
+              "pod-template-hash": "6cbb6df8b6"
+            },
+            "pod": "udp-6cbb6df8b6-68h5l"
+          },
+          "observed": "indeterminate",
+          "reason": "mixed_or_unqualified_results",
+          "attempts": [
+            {
+              "probeId": "probe-2",
+              "number": 1,
+              "startedAt": "2026-10-13T14:22:34.017787+00:00",
+              "finishedAt": "2026-10-13T14:22:35.519565+00:00",
+              "outcome": "timeout",
+              "reason": "timeout",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            },
+            {
+              "probeId": "probe-2",
+              "number": 2,
+              "startedAt": "2026-10-13T14:22:39.320227+00:00",
+              "finishedAt": "2026-10-13T14:22:40.821722+00:00",
+              "outcome": "timeout",
+              "reason": "timeout",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            },
+            {
+              "probeId": "probe-2",
+              "number": 3,
+              "startedAt": "2026-10-13T14:22:44.619560+00:00",
+              "finishedAt": "2026-10-13T14:22:46.120794+00:00",
+              "outcome": "timeout",
+              "reason": "timeout",
+              "checks": {
+                "workloadsReady": true,
+                "policySettled": true,
+                "controlsHealthy": true,
+                "listenerVerified": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "runtimeStatus": "complete"
+}

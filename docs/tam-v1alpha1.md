@@ -1,3 +1,5 @@
+> Cập nhật 13/10/2026: đã bổ sung producer runtime trong KLTN; xem [hồ sơ Sprint 2](sprint-2/README.md). Các mô tả giới hạn triển khai bên dưới phản ánh thời điểm viết đặc tả offline; hợp đồng dữ liệu vẫn được giữ.
+
 # TAM v1alpha1 — Job 2.1
 
 Job 2.1 cung cấp schema, validator offline, ví dụ và tests. OAM/diff (2.2) đã bổ sung trong `docs/oam-v1alpha1.md`; chưa có probe Pod (2.3), readiness (2.4) hay gọi Kubernetes API.

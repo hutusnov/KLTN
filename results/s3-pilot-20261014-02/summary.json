@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-10-14T16:03:12.611947+00:00",
+  "context": "kind-netpolguard",
+  "kind": "IndependentMutationPilot",
+  "detectorExecuted": false,
+  "humanReview": "pending",
+  "mainEvaluationEligible": false,
+  "apiChecks": [],
+  "baselines": [],
+  "cases": [],
+  "cleanup": [],
+  "errors": [
+    "Refusing to modify preexisting namespace kltn-s3-b"
+  ],
+  "corpusFileSha256": "3e71c65b4d690571bf3c36ce51ac2a5db703567f0b4934350b5d23e15bc79b41",
+  "scriptSha256": "f1d9d30e63fbf484735ee485fd93c6ead2cc8aabbc04ce9d0f72991018d9c657",
+  "corpusCheck": {
+    "cases": 25,
+    "validChanging": 20,
+    "equivalentOnF": 3,
+    "invalid": 2,
+    "referenceModel": "pass",
+    "runtimeExecuted": false,
+    "independentReview": "pending",
+    "mainEvaluationEligible": false
+  },
+  "endedAt": "2026-10-14T16:03:13.200930+00:00",
+  "passed": false
+}

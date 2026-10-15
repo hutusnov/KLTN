@@ -1,0 +1,22 @@
+{
+  "dateLocal": "2026-10-13",
+  "timeUTC": "2026-10-13T14:23:50.208700+00:00",
+  "python": "3.12.11",
+  "executable": "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+  "unitTestsExitCode": 0,
+  "runtimeAllChecksPassed": true,
+  "commands": {
+    "tests": "python -m unittest discover -s tests -v",
+    "verification": [
+      "scripts/verify_s2.py",
+      "--output",
+      "results/s2-verification-20261013",
+      "--runtime",
+      "results/s2-runtime-20261013",
+      "--udp",
+      "results/s2-udp-20261013",
+      "--source",
+      "C:\\Users\\Admin\\Desktop\\TESTING-FINAL-PROJECT-"
+    ]
+  }
+}

@@ -1,6 +1,8 @@
 # Job 3.1 — Phân tích thay đổi manifest
 
-Ngày thực hiện: 07/10/2026. Phụ trách: Tú. Đây là mô-đun offline đầu tiên của sprint tuần 5–6, theo tab Task của [bảng phân công](https://docs.google.com/spreadsheets/d/1fk-ou0JC38lhn4w0OVgoc4p0VU2l3oGCf_p0x9kC1CA/edit?gid=0).
+Ngày thực hiện: 07/10/2026. Đây là mô-đun offline đầu tiên của sprint tuần 5–6, theo tab Task của [bảng công việc](https://docs.google.com/spreadsheets/d/1fk-ou0JC38lhn4w0OVgoc4p0VU2l3oGCf_p0x9kC1CA/edit?gid=0).
+
+Tích hợp fixture tuần 5–6: [taxonomy/operator](mutation-operators.md) và [ground-truth cases](ground-truth-cases.md) cung cấp snapshot trước/sau theo giao diện hiện có. Nhãn mutation chỉ phục vụ đối chiếu đánh giá, không đi vào bước phân tích thay đổi.
 
 ## Chức năng và vị trí trong luồng
 
@@ -10,7 +12,7 @@ Mô-đun này không tạo Pod, không sửa cluster, không quyết định all
 
 ## Cách chạy
 
-Từ `D:\STUDY\KLTN\KLTN`, dùng PowerShell:
+Từ thư mục gốc KLTN, dùng PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m netpolguard analyze-changes --before examples/changes/before.yaml --after examples/changes/after.yaml

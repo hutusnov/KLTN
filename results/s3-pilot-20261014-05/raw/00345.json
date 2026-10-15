@@ -1,0 +1,20 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "delete",
+    "networkpolicy",
+    "--all",
+    "-n",
+    "kltn-s3-a",
+    "--wait=true"
+  ],
+  "startedAt": "2026-10-14T16:15:14.153896+00:00",
+  "exitCode": 0,
+  "stdout": "networkpolicy.networking.k8s.io \"alpha-egress\" deleted from kltn-s3-a namespace\nnetworkpolicy.networking.k8s.io \"api-ingress\" deleted from kltn-s3-a namespace\nnetworkpolicy.networking.k8s.io \"egress-default-deny\" deleted from kltn-s3-a namespace\n",
+  "stderr": "",
+  "endedAt": "2026-10-14T16:15:14.262458+00:00"
+}
