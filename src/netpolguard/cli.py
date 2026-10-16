@@ -23,6 +23,11 @@ def main(argv=None) -> int:
     runtime.add_argument('--controls', required=True, help='Independent listener and network sentinel configuration')
     runtime.add_argument('--context', required=True)
     runtime.add_argument('--kubeconfig')
+    runtime.add_argument('--strategy', choices=('full-matrix', 'change-aware'), default='full-matrix')
+    runtime.add_argument('--before', nargs='+')
+    runtime.add_argument('--after', nargs='+')
+    runtime.add_argument('--baseline-tam')
+    runtime.add_argument('--default-namespace', default='default')
     runtime.add_argument('--output', required=True, help='New directory for OAM, report and raw evidence')
     runtime.add_argument('--attempts', type=int, default=3, choices=range(1, 6))
     runtime.add_argument('--timeout', type=float, default=2)
@@ -80,12 +85,22 @@ def main(argv=None) -> int:
             if not (0 < args.timeout <= 30 and 0 < args.wait_timeout <= 1800
                     and 0 < args.interval <= 30 and 0 <= args.trial_interval <= 30):
                 raise ValidationError('Runtime timeout/retry settings outside supported bounds')
+            logical_plan = build_plan(tam, args.strategy,
+                load_snapshot(args.before) if args.before else None,
+                load_snapshot(args.after) if args.after else None,
+                load_tam(args.baseline_tam) if args.baseline_tam else None,
+                args.default_namespace)
             output = Path(args.output)
             output.mkdir(parents=True, exist_ok=False)
+            (output / 'logical-plan.json').write_text(json.dumps(logical_plan, indent=2), encoding='utf-8')
+            evidence['planning'] = {'tamSha256': logical_plan['tamSha256'],
+                                    'manifestDigests': logical_plan['manifestDigests'],
+                                    'selectionRule': logical_plan['selectionRule']}
             client = RuntimeClient(tam, args.context, args.kubeconfig, controls=load_tam(args.controls))
             oam, report, evidence = run(tam, client, args.context, attempts=args.attempts,
                 timeout=args.timeout, wait_timeout=args.wait_timeout,
-                interval=args.interval, trial_interval=args.trial_interval, evidence=evidence)
+                interval=args.interval, trial_interval=args.trial_interval, evidence=evidence,
+                relation_ids=[r['relationId'] for r in logical_plan['selectedRelations']], strategy=args.strategy)
             for name, value in [('tam', tam), ('oam', oam), ('report', report), ('evidence', evidence)]:
                 (output / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
             (output / 'report.md').write_text(render_markdown(report), encoding='utf-8')
