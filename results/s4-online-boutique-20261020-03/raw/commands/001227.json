@@ -1,0 +1,24 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "delete",
+    "pod",
+    "npg-018bbc71ea0e-0",
+    "-n",
+    "kltn-s4-online-boutique",
+    "--ignore-not-found",
+    "--wait=true",
+    "--timeout=30s"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T02:04:40.657062+00:00",
+  "stdout": "pod \"npg-018bbc71ea0e-0\" deleted from kltn-s4-online-boutique namespace\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T02:04:43.614042+00:00",
+  "durationSeconds": 2.952999999979511
+}

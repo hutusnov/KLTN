@@ -1,0 +1,24 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "delete",
+    "pod",
+    "npg-f02bc36d898d-6",
+    "-n",
+    "kltn-s4-teastore",
+    "--ignore-not-found",
+    "--wait=true",
+    "--timeout=30s"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-23T02:26:23.820131+00:00",
+  "stdout": "pod \"npg-f02bc36d898d-6\" deleted from kltn-s4-teastore namespace\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T02:26:26.992799+00:00",
+  "durationSeconds": 3.1719999999913853
+}

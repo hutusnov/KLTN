@@ -1,0 +1,272 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-auth",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-auth"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-db",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-db"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 3306,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-image",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-image"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-persistence",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-persistence"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-recommender",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-recommender"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-registry",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-registry"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-webui",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-webui"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

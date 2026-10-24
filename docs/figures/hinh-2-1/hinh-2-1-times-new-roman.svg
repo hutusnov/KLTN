@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+  <style>
+    text { font-family: 'Times New Roman', Times, serif; font-size: 20px; fill: #222; text-anchor: middle; }
+    .box { fill: white; stroke: #333; stroke-width: 1.2; }
+    .line { fill: none; stroke: #333; stroke-width: 1.2; marker-end: url(#arrow); }
+    .ref { stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="500" fill="white"/>
+  <rect class="box" x="40" y="245" width="160" height="60"/>
+  <rect class="box" x="350" y="245" width="180" height="60"/>
+  <rect class="box" x="350" y="55" width="180" height="60"/>
+  <rect class="box" x="750" y="155" width="210" height="230"/>
+  <rect class="box" x="775" y="205" width="160" height="60"/>
+  <rect class="box" x="775" y="300" width="160" height="60"/>
+  <text x="120" y="282">Pod nguồn</text>
+  <text x="440" y="282">Service</text>
+  <text x="440" y="92">EndpointSlice</text>
+  <text x="855" y="185">app=api</text>
+  <text x="855" y="242">Pod 1</text>
+  <text x="855" y="337">Pod 2</text>
+  <path class="line" d="M200 275 H350"/>
+  <text x="275" y="262">TCP 80</text>
+  <path class="line" d="M530 275 H600 V235 H775"/>
+  <path class="line" d="M530 275 H600 V330 H775"/>
+  <text x="680" y="222">TCP 8080</text>
+  <text x="680" y="317">TCP 8080</text>
+  <path class="line ref" d="M440 245 V115" marker-end="none"/>
+  <path class="line ref" d="M530 85 H855 V155"/>
+  <text x="690" y="72">Tham chiếu điểm cuối</text>
+  <path class="line ref" d="M440 305 V440 H855 V385"/>
+  <text x="650" y="427">selector app=api</text>
+</svg>

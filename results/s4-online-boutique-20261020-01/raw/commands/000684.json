@@ -1,0 +1,21 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "create",
+    "-f",
+    "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpj3uc7xkg\\npg-cbc2ad97a5bc-2.json",
+    "-o",
+    "json"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T01:53:52.762144+00:00",
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Pod\",\n    \"metadata\": {\n        \"annotations\": {\n            \"netpolguard.io/probe-run\": \"cbc2ad97a5bc4e73b90b01be6f77c6b2\"\n        },\n        \"creationTimestamp\": \"2026-10-20T01:53:53Z\",\n        \"generation\": 1,\n        \"labels\": {\n            \"app\": \"frontend\",\n            \"npg-application\": \"online-boutique\",\n            \"pod-template-hash\": \"74f75b464\"\n        },\n        \"name\": \"npg-cbc2ad97a5bc-2\",\n        \"namespace\": \"kltn-s4-online-boutique\",\n        \"ownerReferences\": [\n            {\n                \"apiVersion\": \"v1\",\n                \"blockOwnerDeletion\": false,\n                \"controller\": true,\n                \"kind\": \"Pod\",\n                \"name\": \"frontend-74f75b464-s47pr\",\n                \"uid\": \"3d52ff91-4408-4c29-a6bc-484f0ecf3141\"\n            }\n        ],\n        \"resourceVersion\": \"86487\",\n        \"uid\": \"33a55e0f-49e6-4fe7-a612-222c36a672d3\"\n    },\n    \"spec\": {\n        \"activeDeadlineSeconds\": 3600,\n        \"automountServiceAccountToken\": false,\n        \"containers\": [\n            {\n                \"command\": [\n                    \"python3\",\n                    \"-c\",\n                    \"import time; time.sleep(3600)\"\n                ],\n                \"image\": \"python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e\",\n                \"imagePullPolicy\": \"IfNotPresent\",\n                \"name\": \"probe\",\n                \"resources\": {\n                    \"limits\": {\n                        \"cpu\": \"100m\",\n                        \"memory\": \"64Mi\"\n                    },\n                    \"requests\": {\n                        \"cpu\": \"5m\",\n                        \"memory\": \"16Mi\"\n                    }\n                },\n                \"securityContext\": {\n                    \"allowPrivilegeEscalation\": false,\n                    \"capabilities\": {\n                        \"drop\": [\n                            \"ALL\"\n                        ]\n                    },\n                    \"readOnlyRootFilesystem\": true\n                },\n                \"terminationMessagePath\": \"/dev/termination-log\",\n                \"terminationMessagePolicy\": \"File\"\n            }\n        ],\n        \"dnsPolicy\": \"ClusterFirst\",\n        \"enableServiceLinks\": true,\n        \"nodeName\": \"netpolguard-control-plane\",\n        \"preemptionPolicy\": \"PreemptLowerPriority\",\n        \"priority\": 0,\n        \"readinessGates\": [\n            {\n                \"conditionType\": \"netpolguard.io/not-a-service-backend\"\n            }\n        ],\n        \"restartPolicy\": \"Never\",\n        \"schedulerName\": \"default-scheduler\",\n        \"securityContext\": {\n            \"runAsNonRoot\": true,\n            \"runAsUser\": 65532,\n            \"seccompProfile\": {\n                \"type\": \"RuntimeDefault\"\n            }\n        },\n        \"serviceAccount\": \"frontend\",\n        \"serviceAccountName\": \"frontend\",\n        \"terminationGracePeriodSeconds\": 1,\n        \"tolerations\": [\n            {\n                \"effect\": \"NoExecute\",\n                \"key\": \"node.kubernetes.io/not-ready\",\n                \"operator\": \"Exists\",\n                \"tolerationSeconds\": 300\n            },\n            {\n                \"effect\": \"NoExecute\",\n                \"key\": \"node.kubernetes.io/unreachable\",\n                \"operator\": \"Exists\",\n                \"tolerationSeconds\": 300\n            }\n        ]\n    },\n    \"status\": {\n        \"phase\": \"Pending\",\n        \"qosClass\": \"Burstable\"\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T01:53:52.915766+00:00",
+  "durationSeconds": 0.14100000000325963
+}

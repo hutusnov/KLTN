@@ -1,0 +1,29 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "exec",
+    "-n",
+    "kltn-s4-online-boutique",
+    "npg-6dcbdb3662c1-2",
+    "-c",
+    "probe",
+    "--",
+    "python3",
+    "-c",
+    "import socket,sys,json,time,datetime\nstarted=time.monotonic()\nstart_time=datetime.datetime.now(datetime.timezone.utc).isoformat()\nsock=socket.socket(socket.AF_INET6 if ':' in sys.argv[1] else socket.AF_INET,socket.SOCK_STREAM)\nsock.settimeout(float(sys.argv[3]))\nsock.bind(('::' if ':' in sys.argv[1] else '0.0.0.0',0))\nsource_port=sock.getsockname()[1]\ntry:\n    sock.connect((sys.argv[1],int(sys.argv[2])))\n    result={'outcome':'connected'}\nexcept socket.timeout:\n    result={'outcome':'timeout'}\nexcept OSError as exc:\n    result={'outcome':'socket-error','errno':exc.errno,'message':str(exc)}\nfinally:\n    sock.close()\nresult.update(sourcePort=source_port,startedAt=start_time,endedAt=datetime.datetime.now(datetime.timezone.utc).isoformat())\nresult['durationMs']=round((time.monotonic()-started)*1000,3)\nprint(json.dumps(result))\n",
+    "10.244.0.31",
+    "8090",
+    "1"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T02:30:29.675916+00:00",
+  "stdout": "{\"outcome\": \"connected\", \"sourcePort\": 56851, \"startedAt\": \"2026-10-20T02:30:30.494708+00:00\", \"endedAt\": \"2026-10-20T02:30:30.495173+00:00\", \"durationMs\": 0.48}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T02:30:30.204826+00:00",
+  "durationSeconds": 0.5309999999590218
+}

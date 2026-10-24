@@ -1,0 +1,21 @@
+{
+  "name": "teastore",
+  "namespace": "kltn-s4-teastore",
+  "schemaVersion": 1,
+  "sourceCommit": "14648b79406db9be0cbbbc1620dd6a688b74109c",
+  "scope": "full upstream application, one replica; explicit static TCP intent subset; ingress-only broad internal baseline",
+  "baselinePolicyDesign": "All application identities may reach declared application Service ports. Witness separately allowed. Outsider explicitly denied. Not a least-privilege business-policy claim.",
+  "adaptations": [
+    "teastore-db: TCP readiness added (not a business transaction test)",
+    "teastore-registry: TCP readiness added (not a business transaction test)",
+    "teastore-persistence: TCP readiness added (not a business transaction test)",
+    "teastore-auth: TCP readiness added (not a business transaction test)",
+    "teastore-image: TCP readiness added (not a business transaction test)",
+    "teastore-recommender: TCP readiness added (not a business transaction test)",
+    "teastore-webui: TCP readiness added (not a business transaction test)",
+    "teastore-webui: external Service changed to ClusterIP; no public exposure needed"
+  ],
+  "minimumHeadroomMi": 1024,
+  "baselineAccepted": false,
+  "review": "pending"
+}

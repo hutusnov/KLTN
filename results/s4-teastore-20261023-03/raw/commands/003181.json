@@ -1,0 +1,21 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    "C:\\Users\\Admin\\Desktop\\KLTN\\.kube\\netpolguard.config",
+    "apply",
+    "-f",
+    "-",
+    "-o",
+    "json"
+  ],
+  "stdin": "{\"apiVersion\": \"v1\", \"kind\": \"List\", \"items\": [{\"apiVersion\": \"networking.k8s.io/v1\", \"kind\": \"NetworkPolicy\", \"metadata\": {\"name\": \"app-teastore-auth\", \"namespace\": \"kltn-s4-teastore\"}, \"spec\": {\"podSelector\": {\"matchLabels\": {\"app\": \"teastore\", \"run\": \"teastore-auth\"}}, \"policyTypes\": [\"Ingress\"], \"ingress\": [{\"from\": [{\"podSelector\": {\"matchLabels\": {\"npg-application\": \"teastore\"}}}, {\"podSelector\": {\"matchLabels\": {\"npg-application\": \"teastore\"}}}], \"ports\": [{\"port\": 8080, \"protocol\": \"TCP\"}]}]}}]}",
+  "startedAt": "2026-10-23T02:35:42.578321+00:00",
+  "stdout": "{\n    \"apiVersion\": \"networking.k8s.io/v1\",\n    \"kind\": \"NetworkPolicy\",\n    \"metadata\": {\n        \"annotations\": {\n            \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"networking.k8s.io/v1\\\",\\\"kind\\\":\\\"NetworkPolicy\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"name\\\":\\\"app-teastore-auth\\\",\\\"namespace\\\":\\\"kltn-s4-teastore\\\"},\\\"spec\\\":{\\\"ingress\\\":[{\\\"from\\\":[{\\\"podSelector\\\":{\\\"matchLabels\\\":{\\\"npg-application\\\":\\\"teastore\\\"}}},{\\\"podSelector\\\":{\\\"matchLabels\\\":{\\\"npg-application\\\":\\\"teastore\\\"}}}],\\\"ports\\\":[{\\\"port\\\":8080,\\\"protocol\\\":\\\"TCP\\\"}]}],\\\"podSelector\\\":{\\\"matchLabels\\\":{\\\"app\\\":\\\"teastore\\\",\\\"run\\\":\\\"teastore-auth\\\"}},\\\"policyTypes\\\":[\\\"Ingress\\\"]}}\\n\"\n        },\n        \"creationTimestamp\": \"2026-10-23T02:22:51Z\",\n        \"generation\": 4,\n        \"name\": \"app-teastore-auth\",\n        \"namespace\": \"kltn-s4-teastore\",\n        \"resourceVersion\": \"109209\",\n        \"uid\": \"d4f4e843-0f42-40db-b9e4-3273c35aab97\"\n    },\n    \"spec\": {\n        \"ingress\": [\n            {\n                \"from\": [\n                    {\n                        \"podSelector\": {\n                            \"matchLabels\": {\n                                \"npg-application\": \"teastore\"\n                            }\n                        }\n                    },\n                    {\n                        \"podSelector\": {\n                            \"matchLabels\": {\n                                \"npg-application\": \"teastore\"\n                            }\n                        }\n                    }\n                ],\n                \"ports\": [\n                    {\n                        \"port\": 8080,\n                        \"protocol\": \"TCP\"\n                    }\n                ]\n            }\n        ],\n        \"podSelector\": {\n            \"matchLabels\": {\n                \"app\": \"teastore\",\n                \"run\": \"teastore-auth\"\n            }\n        },\n        \"policyTypes\": [\n            \"Ingress\"\n        ]\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T02:35:42.736365+00:00",
+  "durationSeconds": 0.15599999998812564
+}

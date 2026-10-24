@@ -1,0 +1,23 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "exec",
+    "-n",
+    "kltn-s4-teastore",
+    "teastore-recommender-cb6fc6b47-wskr2",
+    "--",
+    "jcmd",
+    "-l"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-23T01:57:15.429096+00:00",
+  "stdout": "43 org.apache.catalina.startup.Bootstrap start\n255 jdk.jcmd/sun.tools.jcmd.JCmd -l\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T01:57:15.912798+00:00",
+  "durationSeconds": 0.485000000015134
+}

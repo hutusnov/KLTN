@@ -1,0 +1,258 @@
+{
+  "basis": "Static source/configuration candidates plus explicit outsider-deny intent; not inferred from NetworkPolicy.",
+  "review": "pending",
+  "connections": [
+    {
+      "source": "cartservice",
+      "destination": "redis-cart",
+      "port": 6379,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "redis-cart",
+      "servicePort": 6379,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "REDIS_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "cartservice",
+      "port": 7070,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "cartservice",
+      "servicePort": 7070,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "CART_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "currencyservice",
+      "port": 7000,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "currencyservice",
+      "servicePort": 7000,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "CURRENCY_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "emailservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "emailservice",
+      "servicePort": 5000,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "EMAIL_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "paymentservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "paymentservice",
+      "servicePort": 50051,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "PAYMENT_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "productcatalogservice",
+      "servicePort": 3550,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "PRODUCT_CATALOG_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "shippingservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "shippingservice",
+      "servicePort": 50051,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "SHIPPING_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "frontend",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "adservice",
+      "servicePort": 9555,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "AD_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "frontend",
+      "destination": "cartservice",
+      "port": 7070,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "cartservice",
+      "servicePort": 7070,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "CART_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "frontend",
+      "destination": "checkoutservice",
+      "port": 5050,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "checkoutservice",
+      "servicePort": 5050,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "CHECKOUT_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "frontend",
+      "destination": "currencyservice",
+      "port": 7000,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "currencyservice",
+      "servicePort": 7000,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "CURRENCY_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "frontend",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "productcatalogservice",
+      "servicePort": 3550,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "PRODUCT_CATALOG_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "frontend",
+      "destination": "recommendationservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "recommendationservice",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "RECOMMENDATION_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "frontend",
+      "destination": "shippingservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "shippingservice",
+      "servicePort": 50051,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "SHIPPING_SERVICE_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "loadgenerator",
+      "destination": "frontend",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "frontend",
+      "servicePort": 80,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "FRONTEND_ADDR"
+        }
+      ]
+    },
+    {
+      "source": "recommendationservice",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "productcatalogservice",
+      "servicePort": 3550,
+      "evidence": [
+        {
+          "file": "release/kubernetes-manifests.yaml",
+          "env": "PRODUCT_CATALOG_SERVICE_ADDR"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "source": "frontend",
+      "service": "shoppingassistantservice",
+      "servicePort": 80,
+      "evidence": {
+        "file": "release/kubernetes-manifests.yaml",
+        "env": "SHOPPING_ASSISTANT_SERVICE_ADDR"
+      }
+    }
+  ],
+  "negativeIntent": "npg-outsider must not reach any declared application Service listener. Undeclared relations remain unknown."
+}

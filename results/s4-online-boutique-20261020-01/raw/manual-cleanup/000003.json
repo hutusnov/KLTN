@@ -1,0 +1,21 @@
+{
+  "command": [
+    "kubectl",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "--context",
+    "kind-netpolguard",
+    "delete",
+    "namespace",
+    "kltn-s4-online-boutique",
+    "--wait=true",
+    "--timeout=120s"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T01:57:31.944544+00:00",
+  "stdout": "namespace \"kltn-s4-online-boutique\" deleted\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T01:58:17.064573+00:00",
+  "durationSeconds": 45.125
+}

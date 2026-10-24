@@ -1,0 +1,19 @@
+direction right
+colorMode outline
+styleMode plain
+typeface clean
+
+Frontend [label: "Pod nguồn", color: black]
+Service [label: "Service", color: black]
+Slice [label: "EndpointSlice", color: black]
+Backend [label: "app=api", color: black] {
+  Pod1 [label: "Pod 1", color: black]
+  Pod2 [label: "Pod 2", color: black]
+}
+
+Frontend > Service: TCP 80 [color: black]
+Service > Pod1: TCP 8080 [color: black]
+Service > Pod2: TCP 8080 [color: black]
+Service --> Backend: selector app=api [color: black]
+Service -- Slice [color: black]
+Slice --> Backend: Tham chiếu điểm cuối [color: black]

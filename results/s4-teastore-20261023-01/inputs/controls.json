@@ -1,0 +1,16 @@
+{
+  "listenerSource": "npg-witness",
+  "sentinel": {
+    "id": "sentinel",
+    "namespace": "kltn-s4-teastore",
+    "podSelector": {
+      "npg-helper": "npg-sentinel"
+    }
+  },
+  "ports": {
+    "TCP": {
+      "allow": 8090,
+      "deny": 8091
+    }
+  }
+}

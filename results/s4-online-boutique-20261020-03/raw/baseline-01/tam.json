@@ -1,0 +1,354 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "TargetAccessMatrix",
+  "metadata": {
+    "name": "online-boutique",
+    "revision": "s4-candidate-1"
+  },
+  "workloads": [
+    {
+      "id": "adservice",
+      "kind": "Deployment",
+      "name": "adservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "adservice"
+      }
+    },
+    {
+      "id": "cartservice",
+      "kind": "Deployment",
+      "name": "cartservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "cartservice"
+      }
+    },
+    {
+      "id": "checkoutservice",
+      "kind": "Deployment",
+      "name": "checkoutservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "checkoutservice"
+      }
+    },
+    {
+      "id": "currencyservice",
+      "kind": "Deployment",
+      "name": "currencyservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "currencyservice"
+      }
+    },
+    {
+      "id": "emailservice",
+      "kind": "Deployment",
+      "name": "emailservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "emailservice"
+      }
+    },
+    {
+      "id": "frontend",
+      "kind": "Deployment",
+      "name": "frontend",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "frontend"
+      }
+    },
+    {
+      "id": "loadgenerator",
+      "kind": "Deployment",
+      "name": "loadgenerator",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "loadgenerator"
+      }
+    },
+    {
+      "id": "paymentservice",
+      "kind": "Deployment",
+      "name": "paymentservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "paymentservice"
+      }
+    },
+    {
+      "id": "productcatalogservice",
+      "kind": "Deployment",
+      "name": "productcatalogservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "productcatalogservice"
+      }
+    },
+    {
+      "id": "recommendationservice",
+      "kind": "Deployment",
+      "name": "recommendationservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "recommendationservice"
+      }
+    },
+    {
+      "id": "redis-cart",
+      "kind": "Deployment",
+      "name": "redis-cart",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "redis-cart"
+      }
+    },
+    {
+      "id": "shippingservice",
+      "kind": "Deployment",
+      "name": "shippingservice",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "app": "shippingservice"
+      }
+    },
+    {
+      "id": "npg-witness",
+      "kind": "Deployment",
+      "name": "npg-witness",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "npg-helper": "npg-witness"
+      }
+    },
+    {
+      "id": "npg-outsider",
+      "kind": "Deployment",
+      "name": "npg-outsider",
+      "namespace": "kltn-s4-online-boutique",
+      "matchLabels": {
+        "npg-helper": "npg-outsider"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source": "cartservice",
+      "destination": "redis-cart",
+      "port": 6379,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r001"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "cartservice",
+      "port": 7070,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r002"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "currencyservice",
+      "port": 7000,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r003"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "emailservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r004"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "paymentservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r005"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r006"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "shippingservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r007"
+    },
+    {
+      "source": "frontend",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r008"
+    },
+    {
+      "source": "frontend",
+      "destination": "cartservice",
+      "port": 7070,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r009"
+    },
+    {
+      "source": "frontend",
+      "destination": "checkoutservice",
+      "port": 5050,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r010"
+    },
+    {
+      "source": "frontend",
+      "destination": "currencyservice",
+      "port": 7000,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r011"
+    },
+    {
+      "source": "frontend",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r012"
+    },
+    {
+      "source": "frontend",
+      "destination": "recommendationservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r013"
+    },
+    {
+      "source": "frontend",
+      "destination": "shippingservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r014"
+    },
+    {
+      "source": "loadgenerator",
+      "destination": "frontend",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r015"
+    },
+    {
+      "source": "recommendationservice",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r016"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r017"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "cartservice",
+      "port": 7070,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r018"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "checkoutservice",
+      "port": 5050,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r019"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "currencyservice",
+      "port": 7000,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r020"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "emailservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r021"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "frontend",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r022"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "paymentservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r023"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r024"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "recommendationservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r025"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "redis-cart",
+      "port": 6379,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r026"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "shippingservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r027"
+    }
+  ]
+}

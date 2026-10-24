@@ -1,0 +1,224 @@
+[
+  {
+    "id": "peer-mismatch",
+    "operator": "M08",
+    "mutation": {
+      "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-auth",
+      "path": [
+        "spec",
+        "ingress",
+        0,
+        "from"
+      ],
+      "action": "replace",
+      "before": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "teastore"
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "nonexistent"
+            }
+          }
+        }
+      ]
+    },
+    "baselineSha256": "bcb407a619b89ebeb73657beb241a3324a3321a2e7919d7a708d6a5b9fefec61",
+    "afterSha256": "6678649bea23ce52dfe4c21e3a39511689da611de672cd2629925da6323da3dc",
+    "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+    "expected": {
+      "apiValid": true,
+      "labels": {
+        "r001": "match",
+        "r002": "match",
+        "r003": "match",
+        "r004": "match",
+        "r005": "match",
+        "r006": "match",
+        "r007": "match",
+        "r008": "match",
+        "r009": "match",
+        "r010": "under-permission",
+        "r011": "match",
+        "r012": "match",
+        "r013": "match",
+        "r014": "match",
+        "r015": "match",
+        "r016": "match",
+        "r017": "match",
+        "r018": "match",
+        "r019": "match",
+        "r020": "match",
+        "r021": "match"
+      },
+      "affectedRelationIds": [
+        "r010"
+      ]
+    },
+    "review": {
+      "decision": "pending",
+      "evaluationEligible": false,
+      "reviewers": []
+    },
+    "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review."
+  },
+  {
+    "id": "extra-peer",
+    "operator": "M05",
+    "mutation": {
+      "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-auth",
+      "path": [
+        "spec",
+        "ingress",
+        0,
+        "from"
+      ],
+      "action": "replace",
+      "before": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "teastore"
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "teastore"
+            }
+          }
+        },
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-helper": "npg-outsider"
+            }
+          }
+        }
+      ]
+    },
+    "baselineSha256": "bcb407a619b89ebeb73657beb241a3324a3321a2e7919d7a708d6a5b9fefec61",
+    "afterSha256": "24c4256c456f1cd28ca89577ac4ce76f056c8091e5996eadf6ccf1c2a597e6a9",
+    "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+    "expected": {
+      "apiValid": true,
+      "labels": {
+        "r001": "match",
+        "r002": "match",
+        "r003": "match",
+        "r004": "match",
+        "r005": "match",
+        "r006": "match",
+        "r007": "match",
+        "r008": "match",
+        "r009": "match",
+        "r010": "match",
+        "r011": "match",
+        "r012": "match",
+        "r013": "match",
+        "r014": "match",
+        "r015": "over-permission",
+        "r016": "match",
+        "r017": "match",
+        "r018": "match",
+        "r019": "match",
+        "r020": "match",
+        "r021": "match"
+      },
+      "affectedRelationIds": [
+        "r015"
+      ]
+    },
+    "review": {
+      "decision": "pending",
+      "evaluationEligible": false,
+      "reviewers": []
+    },
+    "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review."
+  },
+  {
+    "id": "equivalent-peer",
+    "operator": "C04-style",
+    "mutation": {
+      "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-auth",
+      "path": [
+        "spec",
+        "ingress",
+        0,
+        "from"
+      ],
+      "action": "replace",
+      "before": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "teastore"
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "teastore"
+            }
+          }
+        },
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "teastore"
+            }
+          }
+        }
+      ]
+    },
+    "baselineSha256": "bcb407a619b89ebeb73657beb241a3324a3321a2e7919d7a708d6a5b9fefec61",
+    "afterSha256": "0f9f386543637cedfbcbdf630e580f00afeba165e7c9e7a01c8d5712593e3f53",
+    "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+    "expected": {
+      "apiValid": true,
+      "labels": {
+        "r001": "match",
+        "r002": "match",
+        "r003": "match",
+        "r004": "match",
+        "r005": "match",
+        "r006": "match",
+        "r007": "match",
+        "r008": "match",
+        "r009": "match",
+        "r010": "match",
+        "r011": "match",
+        "r012": "match",
+        "r013": "match",
+        "r014": "match",
+        "r015": "match",
+        "r016": "match",
+        "r017": "match",
+        "r018": "match",
+        "r019": "match",
+        "r020": "match",
+        "r021": "match"
+      },
+      "affectedRelationIds": []
+    },
+    "review": {
+      "decision": "pending",
+      "evaluationEligible": false,
+      "reviewers": []
+    },
+    "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review."
+  }
+]

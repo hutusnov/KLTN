@@ -1,0 +1,322 @@
+{
+  "basis": "Static source/configuration candidates plus explicit outsider-deny intent; not inferred from NetworkPolicy.",
+  "review": "pending",
+  "connections": [
+    {
+      "source": "teastore-auth",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-persistence",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthCartRest.java",
+          "line": 60
+        },
+        {
+          "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java",
+          "line": 96
+        },
+        {
+          "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java",
+          "line": 106
+        },
+        {
+          "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java",
+          "line": 137
+        },
+        {
+          "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "source": "teastore-auth",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-registry",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "examples/kubernetes/teastore-clusterip.yaml",
+          "env": "REGISTRY_HOST"
+        }
+      ]
+    },
+    {
+      "source": "teastore-image",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-persistence",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+          "line": 60
+        },
+        {
+          "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java",
+          "line": 158
+        },
+        {
+          "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java",
+          "line": 194
+        },
+        {
+          "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java",
+          "line": 227
+        }
+      ]
+    },
+    {
+      "source": "teastore-image",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-registry",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "examples/kubernetes/teastore-clusterip.yaml",
+          "env": "REGISTRY_HOST"
+        }
+      ]
+    },
+    {
+      "source": "teastore-persistence",
+      "destination": "teastore-db",
+      "port": 3306,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-db",
+      "servicePort": 3306,
+      "evidence": [
+        {
+          "file": "examples/kubernetes/teastore-clusterip.yaml",
+          "env": "DB_HOST/DB_PORT"
+        }
+      ]
+    },
+    {
+      "source": "teastore-persistence",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-registry",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "examples/kubernetes/teastore-clusterip.yaml",
+          "env": "REGISTRY_HOST"
+        }
+      ]
+    },
+    {
+      "source": "teastore-recommender",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-persistence",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java",
+          "line": 72
+        },
+        {
+          "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java",
+          "line": 138
+        },
+        {
+          "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java",
+          "line": 184
+        },
+        {
+          "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "source": "teastore-recommender",
+      "destination": "teastore-recommender",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-recommender",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java",
+          "line": 214
+        }
+      ]
+    },
+    {
+      "source": "teastore-recommender",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-registry",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "examples/kubernetes/teastore-clusterip.yaml",
+          "env": "REGISTRY_HOST"
+        }
+      ]
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-auth",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-auth",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-image",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-image",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java",
+          "line": 110
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-persistence",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java",
+          "line": 74
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java",
+          "line": 82
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java",
+          "line": 92
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java",
+          "line": 68
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java",
+          "line": 93
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java",
+          "line": 67
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ErrorServlet.java",
+          "line": 61
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java",
+          "line": 56
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/LoginServlet.java",
+          "line": 55
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/OrderServlet.java",
+          "line": 69
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java",
+          "line": 69
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java",
+          "line": 83
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProfileServlet.java",
+          "line": 68
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProfileServlet.java",
+          "line": 70
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-recommender",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-recommender",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java",
+          "line": 84
+        },
+        {
+          "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "teastore-registry",
+      "servicePort": 8080,
+      "evidence": [
+        {
+          "file": "examples/kubernetes/teastore-clusterip.yaml",
+          "env": "REGISTRY_HOST"
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "negativeIntent": "npg-outsider must not reach any declared application Service listener. Undeclared relations remain unknown."
+}

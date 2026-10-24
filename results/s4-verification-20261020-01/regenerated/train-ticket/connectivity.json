@@ -1,0 +1,2637 @@
+{
+  "basis": "Static source/configuration candidates plus explicit outsider-deny intent; not inferred from NetworkPolicy.",
+  "review": "pending",
+  "connections": [
+    {
+      "source": "ts-admin-basic-info-service",
+      "destination": "ts-config-service",
+      "port": 15679,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-config-service",
+      "servicePort": 15679,
+      "evidence": [
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 29
+        },
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 242
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-basic-info-service",
+      "destination": "ts-contacts-service",
+      "port": 12347,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-contacts-service",
+      "servicePort": 12347,
+      "evidence": [
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 38
+        },
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 53
+        },
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 68
+        },
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-basic-info-service",
+      "destination": "ts-price-service",
+      "port": 16579,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-price-service",
+      "servicePort": 16579,
+      "evidence": [
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-basic-info-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-basic-info-service",
+      "destination": "ts-train-service",
+      "port": 14567,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-train-service",
+      "servicePort": 14567,
+      "evidence": [
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 28
+        },
+        {
+          "file": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-order-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java",
+          "line": 53
+        },
+        {
+          "file": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java",
+          "line": 89
+        },
+        {
+          "file": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java",
+          "line": 120
+        },
+        {
+          "file": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-order-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java",
+          "line": 36
+        },
+        {
+          "file": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java",
+          "line": 79
+        },
+        {
+          "file": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java",
+          "line": 110
+        },
+        {
+          "file": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-route-service",
+      "destination": "ts-route-service",
+      "port": 11178,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-service",
+      "servicePort": 11178,
+      "evidence": [
+        {
+          "file": "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java",
+          "line": 29
+        },
+        {
+          "file": "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java",
+          "line": 45
+        },
+        {
+          "file": "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-travel-service",
+      "destination": "ts-travel-service",
+      "port": 12346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-service",
+      "servicePort": 12346,
+      "evidence": [
+        {
+          "file": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java",
+          "line": 37
+        },
+        {
+          "file": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java",
+          "line": 78
+        },
+        {
+          "file": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java",
+          "line": 105
+        },
+        {
+          "file": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-travel-service",
+      "destination": "ts-travel2-service",
+      "port": 16346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel2-service",
+      "servicePort": 16346,
+      "evidence": [
+        {
+          "file": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java",
+          "line": 54
+        },
+        {
+          "file": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java",
+          "line": 80
+        },
+        {
+          "file": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java",
+          "line": 107
+        },
+        {
+          "file": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "source": "ts-admin-user-service",
+      "destination": "ts-user-service",
+      "port": 12342,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-user-service",
+      "servicePort": 12342,
+      "evidence": [
+        {
+          "file": "ts-admin-user-service/src/main/java/adminuser/service/AdminUserServiceImpl.java",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "source": "ts-assurance-service",
+      "destination": "ts-assurance-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-assurance-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-assurance-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-auth-service",
+      "destination": "ts-verification-code-service",
+      "port": 15678,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-verification-code-service",
+      "servicePort": 15678,
+      "evidence": [
+        {
+          "file": "ts-auth-service/src/main/java/auth/service/impl/TokenServiceImpl.java",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "source": "ts-basic-service",
+      "destination": "ts-price-service",
+      "port": 16579,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-price-service",
+      "servicePort": 16579,
+      "evidence": [
+        {
+          "file": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "source": "ts-basic-service",
+      "destination": "ts-route-service",
+      "port": 11178,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-service",
+      "servicePort": 11178,
+      "evidence": [
+        {
+          "file": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "source": "ts-basic-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java",
+          "line": 113
+        },
+        {
+          "file": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "source": "ts-basic-service",
+      "destination": "ts-train-service",
+      "port": 14567,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-train-service",
+      "servicePort": 14567,
+      "evidence": [
+        {
+          "file": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "source": "ts-cancel-service",
+      "destination": "ts-inside-payment-service",
+      "port": 18673,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-inside-payment-service",
+      "servicePort": 18673,
+      "evidence": [
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "line": 269
+        }
+      ]
+    },
+    {
+      "source": "ts-cancel-service",
+      "destination": "ts-notification-service",
+      "port": 17853,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-notification-service",
+      "servicePort": 17853,
+      "evidence": [
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "source": "ts-cancel-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "line": 255
+        },
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "line": 309
+        }
+      ]
+    },
+    {
+      "source": "ts-cancel-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "line": 232
+        },
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "line": 296
+        }
+      ]
+    },
+    {
+      "source": "ts-cancel-service",
+      "destination": "ts-user-service",
+      "port": 12342,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-user-service",
+      "servicePort": 12342,
+      "evidence": [
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "line": 283
+        }
+      ]
+    },
+    {
+      "source": "ts-config-service",
+      "destination": "ts-config-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-config-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-config-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-consign-price-service",
+      "destination": "ts-consign-price-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-consign-price-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-consign-price-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-consign-service",
+      "destination": "ts-consign-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-consign-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-consign-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-consign-service",
+      "destination": "ts-consign-price-service",
+      "port": 16110,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-consign-price-service",
+      "servicePort": 16110,
+      "evidence": [
+        {
+          "file": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java",
+          "line": 57
+        },
+        {
+          "file": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "source": "ts-contacts-service",
+      "destination": "ts-contacts-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-contacts-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-contacts-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-execute-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java",
+          "line": 143
+        },
+        {
+          "file": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java",
+          "line": 168
+        }
+      ]
+    },
+    {
+      "source": "ts-execute-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java",
+          "line": 130
+        },
+        {
+          "file": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "source": "ts-food-map-service",
+      "destination": "ts-food-map-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-food-map-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-food-map-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-food-service",
+      "destination": "ts-food-map-service",
+      "port": 18855,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-food-map-service",
+      "servicePort": 18855,
+      "evidence": [
+        {
+          "file": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java",
+          "line": 213
+        },
+        {
+          "file": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java",
+          "line": 284
+        }
+      ]
+    },
+    {
+      "source": "ts-food-service",
+      "destination": "ts-food-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-food-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-food-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-food-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java",
+          "line": 247
+        },
+        {
+          "file": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java",
+          "line": 266
+        }
+      ]
+    },
+    {
+      "source": "ts-food-service",
+      "destination": "ts-travel-service",
+      "port": 12346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-service",
+      "servicePort": 12346,
+      "evidence": [
+        {
+          "file": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java",
+          "line": 232
+        }
+      ]
+    },
+    {
+      "source": "ts-inside-payment-service",
+      "destination": "ts-inside-payment-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-inside-payment-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-inside-payment-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-inside-payment-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java",
+          "line": 47
+        },
+        {
+          "file": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java",
+          "line": 337
+        }
+      ]
+    },
+    {
+      "source": "ts-inside-payment-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java",
+          "line": 45
+        },
+        {
+          "file": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java",
+          "line": 328
+        }
+      ]
+    },
+    {
+      "source": "ts-inside-payment-service",
+      "destination": "ts-payment-service",
+      "port": 19001,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-payment-service",
+      "servicePort": 19001,
+      "evidence": [
+        {
+          "file": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java",
+          "line": 101
+        },
+        {
+          "file": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java",
+          "line": 287
+        }
+      ]
+    },
+    {
+      "source": "ts-order-other-service",
+      "destination": "ts-order-other-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-order-other-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-order-other-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java",
+          "line": 204
+        }
+      ]
+    },
+    {
+      "source": "ts-order-service",
+      "destination": "ts-order-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-order-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-order-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-order-service/src/main/java/order/service/OrderServiceImpl.java",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "source": "ts-payment-service",
+      "destination": "ts-payment-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-payment-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-payment-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-assurance-service",
+      "port": 18888,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-assurance-service",
+      "servicePort": 18888,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 302
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-consign-service",
+      "port": 16111,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-consign-service",
+      "servicePort": 16111,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 401
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-contacts-service",
+      "port": 12347,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-contacts-service",
+      "servicePort": 12347,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 359
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-food-service",
+      "port": 18856,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-food-service",
+      "servicePort": 18856,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 388
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 373
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-seat-service",
+      "port": 18898,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-seat-service",
+      "servicePort": 18898,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 259
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-security-service",
+      "port": 11188,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-security-service",
+      "servicePort": 11188,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 331
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 318
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-ticketinfo-service",
+      "port": 15681,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-ticketinfo-service",
+      "servicePort": 15681,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-travel2-service",
+      "port": 16346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel2-service",
+      "servicePort": 16346,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 345
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-other-service",
+      "destination": "ts-user-service",
+      "port": 12342,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-user-service",
+      "servicePort": 12342,
+      "evidence": [
+        {
+          "file": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java",
+          "line": 287
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-assurance-service",
+      "port": 18888,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-assurance-service",
+      "servicePort": 18888,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 297
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-consign-service",
+      "port": 16111,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-consign-service",
+      "servicePort": 16111,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 395
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-contacts-service",
+      "port": 12347,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-contacts-service",
+      "servicePort": 12347,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 354
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-food-service",
+      "port": 18856,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-food-service",
+      "servicePort": 18856,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 382
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 368
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-seat-service",
+      "port": 18898,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-seat-service",
+      "servicePort": 18898,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 256
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-security-service",
+      "port": 11188,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-security-service",
+      "servicePort": 11188,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 325
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 311
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-ticketinfo-service",
+      "port": 15681,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-ticketinfo-service",
+      "servicePort": 15681,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-travel-service",
+      "port": 12346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-service",
+      "servicePort": 12346,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 339
+        }
+      ]
+    },
+    {
+      "source": "ts-preserve-service",
+      "destination": "ts-user-service",
+      "port": 12342,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-user-service",
+      "servicePort": 12342,
+      "evidence": [
+        {
+          "file": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java",
+          "line": 284
+        }
+      ]
+    },
+    {
+      "source": "ts-price-service",
+      "destination": "ts-price-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-price-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-price-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-rebook-service",
+      "destination": "ts-inside-payment-service",
+      "port": 18673,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-inside-payment-service",
+      "servicePort": 18673,
+      "evidence": [
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 391
+        },
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 404
+        }
+      ]
+    },
+    {
+      "source": "ts-rebook-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 300
+        },
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 317
+        },
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 335
+        },
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 355
+        }
+      ]
+    },
+    {
+      "source": "ts-rebook-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 297
+        },
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 315
+        },
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 333
+        },
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 353
+        }
+      ]
+    },
+    {
+      "source": "ts-rebook-service",
+      "destination": "ts-seat-service",
+      "port": 18898,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-seat-service",
+      "servicePort": 18898,
+      "evidence": [
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 228
+        }
+      ]
+    },
+    {
+      "source": "ts-rebook-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 373
+        }
+      ]
+    },
+    {
+      "source": "ts-rebook-service",
+      "destination": "ts-travel-service",
+      "port": 12346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-service",
+      "servicePort": 12346,
+      "evidence": [
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 275
+        }
+      ]
+    },
+    {
+      "source": "ts-rebook-service",
+      "destination": "ts-travel2-service",
+      "port": 16346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel2-service",
+      "servicePort": 16346,
+      "evidence": [
+        {
+          "file": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java",
+          "line": 278
+        }
+      ]
+    },
+    {
+      "source": "ts-route-plan-service",
+      "destination": "ts-route-service",
+      "port": 11178,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-service",
+      "servicePort": 11178,
+      "evidence": [
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 158
+        },
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 290
+        }
+      ]
+    },
+    {
+      "source": "ts-route-plan-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 278
+        }
+      ]
+    },
+    {
+      "source": "ts-route-plan-service",
+      "destination": "ts-travel-service",
+      "port": 12346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-service",
+      "servicePort": 12346,
+      "evidence": [
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 193
+        },
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 236
+        },
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 310
+        },
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 339
+        }
+      ]
+    },
+    {
+      "source": "ts-route-plan-service",
+      "destination": "ts-travel2-service",
+      "port": 16346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel2-service",
+      "servicePort": 16346,
+      "evidence": [
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 203
+        },
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 238
+        },
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 325
+        },
+        {
+          "file": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java",
+          "line": 341
+        }
+      ]
+    },
+    {
+      "source": "ts-route-service",
+      "destination": "ts-route-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-route-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-seat-service",
+      "destination": "ts-config-service",
+      "port": 15679,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-config-service",
+      "servicePort": 15679,
+      "evidence": [
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 309
+        }
+      ]
+    },
+    {
+      "source": "ts-seat-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 96
+        },
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 239
+        }
+      ]
+    },
+    {
+      "source": "ts-seat-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 60
+        },
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 201
+        }
+      ]
+    },
+    {
+      "source": "ts-seat-service",
+      "destination": "ts-travel-service",
+      "port": 12346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-service",
+      "servicePort": 12346,
+      "evidence": [
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 49
+        },
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 71
+        },
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 190
+        },
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "source": "ts-seat-service",
+      "destination": "ts-travel2-service",
+      "port": 16346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel2-service",
+      "servicePort": 16346,
+      "evidence": [
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 85
+        },
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 107
+        },
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 228
+        },
+        {
+          "file": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java",
+          "line": 251
+        }
+      ]
+    },
+    {
+      "source": "ts-security-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "source": "ts-security-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "source": "ts-security-service",
+      "destination": "ts-security-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-security-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-security-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-station-service",
+      "destination": "ts-station-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-station-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-ticketinfo-service",
+      "destination": "ts-basic-service",
+      "port": 15680,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-basic-service",
+      "servicePort": 15680,
+      "evidence": [
+        {
+          "file": "ts-ticketinfo-service/src/main/java/ticketinfo/service/TicketInfoServiceImpl.java",
+          "line": 26
+        },
+        {
+          "file": "ts-ticketinfo-service/src/main/java/ticketinfo/service/TicketInfoServiceImpl.java",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "source": "ts-train-service",
+      "destination": "ts-train-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-train-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-train-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-plan-service",
+      "destination": "ts-route-plan-service",
+      "port": 14578,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-plan-service",
+      "servicePort": 14578,
+      "evidence": [
+        {
+          "file": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java",
+          "line": 229
+        },
+        {
+          "file": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java",
+          "line": 240
+        },
+        {
+          "file": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-plan-service",
+      "destination": "ts-seat-service",
+      "port": 18898,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-seat-service",
+      "servicePort": 18898,
+      "evidence": [
+        {
+          "file": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java",
+          "line": 217
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-plan-service",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java",
+          "line": 300
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-plan-service",
+      "destination": "ts-ticketinfo-service",
+      "port": 15681,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-ticketinfo-service",
+      "servicePort": 15681,
+      "evidence": [
+        {
+          "file": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java",
+          "line": 288
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-plan-service",
+      "destination": "ts-travel-service",
+      "port": 12346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-service",
+      "servicePort": 12346,
+      "evidence": [
+        {
+          "file": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java",
+          "line": 263
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-plan-service",
+      "destination": "ts-travel2-service",
+      "port": 16346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel2-service",
+      "servicePort": 16346,
+      "evidence": [
+        {
+          "file": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java",
+          "line": 275
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-service",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java",
+          "line": 318
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-service",
+      "destination": "ts-route-service",
+      "port": 11178,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-service",
+      "servicePort": 11178,
+      "evidence": [
+        {
+          "file": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java",
+          "line": 436
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-service",
+      "destination": "ts-seat-service",
+      "port": 18898,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-seat-service",
+      "servicePort": 18898,
+      "evidence": [
+        {
+          "file": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java",
+          "line": 467
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-service",
+      "destination": "ts-ticketinfo-service",
+      "port": 15681,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-ticketinfo-service",
+      "servicePort": 15681,
+      "evidence": [
+        {
+          "file": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java",
+          "line": 308
+        },
+        {
+          "file": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java",
+          "line": 422
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-service",
+      "destination": "ts-train-service",
+      "port": 14567,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-train-service",
+      "servicePort": 14567,
+      "evidence": [
+        {
+          "file": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java",
+          "line": 410
+        }
+      ]
+    },
+    {
+      "source": "ts-travel-service",
+      "destination": "ts-travel-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-travel-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-travel2-service",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java",
+          "line": 242
+        }
+      ]
+    },
+    {
+      "source": "ts-travel2-service",
+      "destination": "ts-route-service",
+      "port": 11178,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-service",
+      "servicePort": 11178,
+      "evidence": [
+        {
+          "file": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java",
+          "line": 370
+        }
+      ]
+    },
+    {
+      "source": "ts-travel2-service",
+      "destination": "ts-seat-service",
+      "port": 18898,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-seat-service",
+      "servicePort": 18898,
+      "evidence": [
+        {
+          "file": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java",
+          "line": 400
+        }
+      ]
+    },
+    {
+      "source": "ts-travel2-service",
+      "destination": "ts-ticketinfo-service",
+      "port": 15681,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-ticketinfo-service",
+      "servicePort": 15681,
+      "evidence": [
+        {
+          "file": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java",
+          "line": 229
+        },
+        {
+          "file": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java",
+          "line": 356
+        }
+      ]
+    },
+    {
+      "source": "ts-travel2-service",
+      "destination": "ts-train-service",
+      "port": 14567,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-train-service",
+      "servicePort": 14567,
+      "evidence": [
+        {
+          "file": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java",
+          "line": 344
+        }
+      ]
+    },
+    {
+      "source": "ts-travel2-service",
+      "destination": "ts-travel2-mongo",
+      "port": 27017,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel2-mongo",
+      "servicePort": 27017,
+      "evidence": [
+        {
+          "file": "ts-travel2-service/src/main/resources/application.yml",
+          "key": "spring.data.mongodb"
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-admin-basic-info-service",
+      "port": 18767,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-admin-basic-info-service",
+      "servicePort": 18767,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 343
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 347
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 352
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 357
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 362
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-admin-order-service",
+      "port": 16112,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-admin-order-service",
+      "servicePort": 16112,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 368
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-admin-route-service",
+      "port": 16113,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-admin-route-service",
+      "servicePort": 16113,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 374
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-admin-travel-service",
+      "port": 16114,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-admin-travel-service",
+      "servicePort": 16114,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 380
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-admin-user-service",
+      "port": 16115,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-admin-user-service",
+      "servicePort": 16115,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 386
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-assurance-service",
+      "port": 18888,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-assurance-service",
+      "servicePort": 18888,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 232
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 235
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 238
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 241
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 244
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 247
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 250
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 253
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-auth-service",
+      "port": 12340,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-auth-service",
+      "servicePort": 12340,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 54
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-avatar-service",
+      "port": 17001,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-avatar-service",
+      "servicePort": 17001,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 391
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-basic-service",
+      "port": 15680,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-basic-service",
+      "servicePort": 15680,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-cancel-service",
+      "port": 18885,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-cancel-service",
+      "servicePort": 18885,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 195
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-config-service",
+      "port": 15679,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-config-service",
+      "servicePort": 15679,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-consign-service",
+      "port": 16111,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-consign-service",
+      "servicePort": 16111,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 292
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 295
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-contacts-service",
+      "port": 12347,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-contacts-service",
+      "servicePort": 12347,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 101
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-execute-service",
+      "port": 12386,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-execute-service",
+      "servicePort": 12386,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 91
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-food-service",
+      "port": 18856,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-food-service",
+      "servicePort": 18856,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 314
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 318
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 321
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 324
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 327
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 330
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 333
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-inside-payment-service",
+      "port": 18673,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-inside-payment-service",
+      "servicePort": 18673,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-news-service",
+      "port": 12862,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-news-service",
+      "servicePort": 12862,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 338
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-notification-service",
+      "port": 17853,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-notification-service",
+      "servicePort": 17853,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 162
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 165
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 168
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-order-other-service",
+      "port": 12032,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-other-service",
+      "servicePort": 12032,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-order-service",
+      "port": 12031,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-order-service",
+      "servicePort": 12031,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-payment-service",
+      "port": 19001,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-payment-service",
+      "servicePort": 19001,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 179
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 182
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 185
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-preserve-other-service",
+      "port": 14569,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-preserve-other-service",
+      "servicePort": 14569,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-preserve-service",
+      "port": 14568,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-preserve-service",
+      "servicePort": 14568,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-price-service",
+      "port": 16579,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-price-service",
+      "servicePort": 16579,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 135
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 138
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 141
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 144
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-rebook-service",
+      "port": 18886,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-rebook-service",
+      "servicePort": 18886,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 190
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 207
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 210
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-route-plan-service",
+      "port": 14578,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-plan-service",
+      "servicePort": 14578,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 303
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 306
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 309
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-route-service",
+      "port": 11178,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-route-service",
+      "servicePort": 11178,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 215
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 218
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 221
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 224
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 227
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-security-service",
+      "port": 11188,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-security-service",
+      "servicePort": 11188,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-station-service",
+      "port": 12345,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-station-service",
+      "servicePort": 12345,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 69
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 202
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-ticket-office-service",
+      "port": 16108,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-ticket-office-service",
+      "servicePort": 16108,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 258
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 261
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 264
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 267
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 270
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 273
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-ticketinfo-service",
+      "port": 15681,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-ticketinfo-service",
+      "servicePort": 15681,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-train-service",
+      "port": 14567,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-train-service",
+      "servicePort": 14567,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-travel-plan-service",
+      "port": 14322,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-plan-service",
+      "servicePort": 14322,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 278
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 281
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 284
+        },
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 287
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-travel-service",
+      "port": 12346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel-service",
+      "servicePort": 12346,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-travel2-service",
+      "port": 16346,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-travel2-service",
+      "servicePort": 16346,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-user-service",
+      "port": 12342,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-user-service",
+      "servicePort": 12342,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-verification-code-service",
+      "port": 15678,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-verification-code-service",
+      "servicePort": 15678,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "source": "ts-ui-dashboard",
+      "destination": "ts-voucher-service",
+      "port": 16101,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-voucher-service",
+      "servicePort": 16101,
+      "evidence": [
+        {
+          "file": "ts-ui-dashboard/nginx.conf",
+          "line": 298
+        }
+      ]
+    },
+    {
+      "source": "ts-user-service",
+      "destination": "ts-auth-service",
+      "port": 12340,
+      "protocol": "TCP",
+      "expected": "allow",
+      "service": "ts-auth-service",
+      "servicePort": 12340,
+      "evidence": [
+        {
+          "file": "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java",
+          "line": 32
+        },
+        {
+          "file": "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java",
+          "line": 74
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "source": "ts-delivery-service",
+      "service": "${mongohost:ts-delivery-mongo}",
+      "servicePort": 27017,
+      "evidence": {
+        "file": "ts-delivery-service/src/main/resources/application.yml",
+        "key": "spring.data.mongodb"
+      }
+    },
+    {
+      "source": "ts-notification-service",
+      "service": "${mongohost:ts-notification-mongo}",
+      "servicePort": 27017,
+      "evidence": {
+        "file": "ts-notification-service/src/main/resources/application.yml",
+        "key": "spring.data.mongodb"
+      }
+    }
+  ],
+  "negativeIntent": "npg-outsider must not reach any declared application Service listener. Undeclared relations remain unknown."
+}

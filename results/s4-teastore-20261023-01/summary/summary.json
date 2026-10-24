@@ -1,0 +1,36 @@
+{
+  "runId": "961b09181d8c4eb2b0283c95f88eab33",
+  "application": "teastore",
+  "startedAt": "2026-10-23T01:51:18.738799+00:00",
+  "status": "failed",
+  "baselineAccepted": false,
+  "caseOrder": [],
+  "baselineRuns": [
+    {
+      "artifact": "raw/baseline-01",
+      "qualified": false,
+      "exitCode": 3,
+      "durationSeconds": 107.20300000000861,
+      "mainAttempts": 21,
+      "plannedProbes": 21,
+      "classifications": {
+        "match": 0,
+        "over-permission": 0,
+        "under-permission": 0,
+        "inconclusive": 21,
+        "untested": 0
+      }
+    }
+  ],
+  "cases": [],
+  "cleanup": {
+    "passed": true,
+    "namespace": "kltn-s4-teastore",
+    "uid": "41203791-bd5e-4154-92be-b0b557a692f8"
+  },
+  "mainEvaluationEligible": false,
+  "measurementMode": "canonical-runtime/full-matrix",
+  "diagnosticOnly": true,
+  "error": "ValidationError: Baseline OAM does not fully match TAM; mutations are gated",
+  "finishedAt": "2026-10-23T01:54:51.570739+00:00"
+}

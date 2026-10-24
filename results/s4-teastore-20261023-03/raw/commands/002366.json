@@ -1,0 +1,23 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "get",
+    "replicaset",
+    "teastore-db-6fcfdc4fbc",
+    "-n",
+    "kltn-s4-teastore",
+    "-o",
+    "json"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-23T02:32:16.115575+00:00",
+  "stdout": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"ReplicaSet\",\n    \"metadata\": {\n        \"annotations\": {\n            \"deployment.kubernetes.io/desired-replicas\": \"1\",\n            \"deployment.kubernetes.io/max-replicas\": \"2\",\n            \"deployment.kubernetes.io/revision\": \"1\"\n        },\n        \"creationTimestamp\": \"2026-10-23T02:22:51Z\",\n        \"generation\": 1,\n        \"labels\": {\n            \"app\": \"teastore\",\n            \"npg-application\": \"teastore\",\n            \"pod-template-hash\": \"6fcfdc4fbc\",\n            \"run\": \"teastore-db\"\n        },\n        \"name\": \"teastore-db-6fcfdc4fbc\",\n        \"namespace\": \"kltn-s4-teastore\",\n        \"ownerReferences\": [\n            {\n                \"apiVersion\": \"apps/v1\",\n                \"blockOwnerDeletion\": true,\n                \"controller\": true,\n                \"kind\": \"Deployment\",\n                \"name\": \"teastore-db\",\n                \"uid\": \"f64e50e1-3c76-48bb-b279-0686a98fd2cd\"\n            }\n        ],\n        \"resourceVersion\": \"107085\",\n        \"uid\": \"62583b3c-a72a-4b16-a5fc-8f9339a6d23f\"\n    },\n    \"spec\": {\n        \"replicas\": 1,\n        \"selector\": {\n            \"matchLabels\": {\n                \"app\": \"teastore\",\n                \"pod-template-hash\": \"6fcfdc4fbc\",\n                \"run\": \"teastore-db\"\n            }\n        },\n        \"template\": {\n            \"metadata\": {\n                \"creationTimestamp\": null,\n                \"labels\": {\n                    \"app\": \"teastore\",\n                    \"npg-application\": \"teastore\",\n                    \"pod-template-hash\": \"6fcfdc4fbc\",\n                    \"run\": \"teastore-db\"\n                }\n            },\n            \"spec\": {\n                \"containers\": [\n                    {\n                        \"image\": \"descartesresearch/teastore-db:1.4.2@sha256:7a22000cc6b5fa7bfa99f7c8ccca68651ddd44684f5a571341723c839722b60c\",\n                        \"imagePullPolicy\": \"IfNotPresent\",\n                        \"name\": \"teastore-db\",\n                        \"ports\": [\n                            {\n                                \"containerPort\": 3306,\n                                \"protocol\": \"TCP\"\n                            }\n                        ],\n                        \"readinessProbe\": {\n                            \"failureThreshold\": 12,\n                            \"periodSeconds\": 5,\n                            \"successThreshold\": 1,\n                            \"tcpSocket\": {\n                                \"port\": 3306\n                            },\n                            \"timeoutSeconds\": 2\n                        },\n                        \"resources\": {\n                            \"limits\": {\n                                \"cpu\": \"1\",\n                                \"memory\": \"512Mi\"\n                            },\n                            \"requests\": {\n                                \"cpu\": \"50m\",\n                                \"memory\": \"128Mi\"\n                            }\n                        },\n                        \"terminationMessagePath\": \"/dev/termination-log\",\n                        \"terminationMessagePolicy\": \"File\"\n                    }\n                ],\n                \"dnsPolicy\": \"ClusterFirst\",\n                \"restartPolicy\": \"Always\",\n                \"schedulerName\": \"default-scheduler\",\n                \"securityContext\": {},\n                \"terminationGracePeriodSeconds\": 30\n            }\n        }\n    },\n    \"status\": {\n        \"availableReplicas\": 1,\n        \"fullyLabeledReplicas\": 1,\n        \"observedGeneration\": 1,\n        \"readyReplicas\": 1,\n        \"replicas\": 1\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T02:32:16.195532+00:00",
+  "durationSeconds": 0.07800000000861473
+}

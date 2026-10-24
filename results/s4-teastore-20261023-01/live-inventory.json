@@ -1,0 +1,4152 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "npg-outsider-b88785484-",
+        "generation": 1,
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "name": "npg-outsider-b88785484-kq2jw",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "npg-outsider-b88785484",
+            "uid": "c181a95e-bc95-49d9-b0f0-80ca6e5767d8"
+          }
+        ],
+        "resourceVersion": "101659",
+        "uid": "0ab1e777-466d-46c1-9206-d0007b3468a9"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "python3",
+              "-c",
+              "import time;time.sleep(86400)"
+            ],
+            "image": "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "npg-outsider",
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "5m",
+                "memory": "16Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "5m",
+              "memory": "16Mi"
+            },
+            "containerID": "containerd://6d9c638f3e9f605dfde0196fb11b3f99170ce57eb024ef25b7039f2522b0f7e3",
+            "image": "docker.io/library/python:3.12.9-alpine3.21",
+            "imageID": "docker.io/library/python@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+            "lastState": {},
+            "name": "npg-outsider",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "5m",
+                "memory": "16Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:51:48Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  10,
+                  11,
+                  20,
+                  26,
+                  27
+                ],
+                "uid": 0
+              }
+            }
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.97",
+        "podIPs": [
+          {
+            "ip": "10.244.0.97"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "npg-sentinel-68b4b9d669-",
+        "generation": 1,
+        "labels": {
+          "npg-helper": "npg-sentinel",
+          "pod-template-hash": "68b4b9d669"
+        },
+        "name": "npg-sentinel-68b4b9d669-vrwrb",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "npg-sentinel-68b4b9d669",
+            "uid": "5c511d5c-d99f-4472-b3ab-292b2d6daab3"
+          }
+        ],
+        "resourceVersion": "101692",
+        "uid": "e114edc0-dcaf-4cba-aef5-5e8f2fabc567"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "python3",
+              "-c",
+              "import socket,threading,time\ndef serve(p):\n s=socket.socket();s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);s.bind(('0.0.0.0',p));s.listen(128)\n while True:\n  c,_=s.accept();c.close()\nfor p in (8090,8091):threading.Thread(target=serve,args=(p,),daemon=True).start()\ntime.sleep(86400)"
+            ],
+            "image": "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "npg-sentinel",
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "periodSeconds": 2,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": 8090
+              },
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "5m",
+                "memory": "16Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:52Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:52Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "5m",
+              "memory": "16Mi"
+            },
+            "containerID": "containerd://d2efacdb9c6c8fa3ebff177045f180abf2da10865df3c79a84b3e936aea0c853",
+            "image": "docker.io/library/python:3.12.9-alpine3.21",
+            "imageID": "docker.io/library/python@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+            "lastState": {},
+            "name": "npg-sentinel",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "5m",
+                "memory": "16Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:51:48Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  10,
+                  11,
+                  20,
+                  26,
+                  27
+                ],
+                "uid": 0
+              }
+            }
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.228",
+        "podIPs": [
+          {
+            "ip": "10.244.0.228"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "npg-witness-8b859bd76-",
+        "generation": 1,
+        "labels": {
+          "npg-helper": "npg-witness",
+          "pod-template-hash": "8b859bd76"
+        },
+        "name": "npg-witness-8b859bd76-dm8rj",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "npg-witness-8b859bd76",
+            "uid": "014790f1-960f-46af-8891-4cd838e59ac2"
+          }
+        ],
+        "resourceVersion": "101652",
+        "uid": "20d9ac48-cf8d-49a2-9ea7-36420f7cc06a"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "python3",
+              "-c",
+              "import time;time.sleep(86400)"
+            ],
+            "image": "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "npg-witness",
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "5m",
+                "memory": "16Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "5m",
+              "memory": "16Mi"
+            },
+            "containerID": "containerd://4bd72f6ade52551375a0c66c6b3d5b626f51902111329b8c17c424798f8776eb",
+            "image": "docker.io/library/python:3.12.9-alpine3.21",
+            "imageID": "docker.io/library/python@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+            "lastState": {},
+            "name": "npg-witness",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "5m",
+                "memory": "16Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:51:48Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  10,
+                  11,
+                  20,
+                  26,
+                  27
+                ],
+                "uid": 0
+              }
+            }
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.5",
+        "podIPs": [
+          {
+            "ip": "10.244.0.5"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-auth-5b659cf586-",
+        "generation": 1,
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "5b659cf586",
+          "run": "teastore-auth"
+        },
+        "name": "teastore-auth-5b659cf586-sd49p",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "teastore-auth-5b659cf586",
+            "uid": "9853a2a0-c738-4a13-9ac9-33555fb01f8d"
+          }
+        ],
+        "resourceVersion": "101765",
+        "uid": "94676904-8394-4b4e-9b8a-18066b418f56"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "HOST_NAME",
+                "value": "teastore-auth"
+              },
+              {
+                "name": "REGISTRY_HOST",
+                "value": "teastore-registry"
+              },
+              {
+                "name": "JAVA_OPTS",
+                "value": "-Xms64m -Xmx256m"
+              }
+            ],
+            "image": "descartesresearch/teastore-auth:1.4.2@sha256:1babe5ca10bda103daa03f52db3e2357e0d3ec32a9ed549c4b2e2020152b0dac",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "teastore-auth",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 12,
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 2
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-fbzhv",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-fbzhv",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:53Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:59Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:59Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://794a36848c720f42d819879b88ecd08185007c04f52c04caad1dbe3a205d3469",
+            "image": "sha256:88134a277bcb9d443927cf16ee4fa42441eaabc2fe5a449bffee8f89684c5d06",
+            "imageID": "docker.io/descartesresearch/teastore-auth@sha256:1babe5ca10bda103daa03f52db3e2357e0d3ec32a9ed549c4b2e2020152b0dac",
+            "lastState": {},
+            "name": "teastore-auth",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:51:52Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-fbzhv",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.230",
+        "podIPs": [
+          {
+            "ip": "10.244.0.230"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-db-6fcfdc4fbc-",
+        "generation": 1,
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "6fcfdc4fbc",
+          "run": "teastore-db"
+        },
+        "name": "teastore-db-6fcfdc4fbc-vhn76",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "teastore-db-6fcfdc4fbc",
+            "uid": "3cdcb30c-597c-40f0-ba70-06617bb81552"
+          }
+        ],
+        "resourceVersion": "102097",
+        "uid": "bb6af852-aacf-4e8a-a54c-718036b18fb4"
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "descartesresearch/teastore-db:1.4.2@sha256:7a22000cc6b5fa7bfa99f7c8ccca68651ddd44684f5a571341723c839722b60c",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "teastore-db",
+            "ports": [
+              {
+                "containerPort": 3306,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 12,
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": 3306
+              },
+              "timeoutSeconds": 2
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-tb77n",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-tb77n",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:58Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:52:20Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:52:20Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://83ab2a9b388990c225239824db614bf86da182dbb007782dee6cc0c8383156ee",
+            "image": "sha256:868441df2f305f4d8cb9a84c25af3e3afe0cfea72e1f16cb250b9a15444efb4b",
+            "imageID": "docker.io/descartesresearch/teastore-db@sha256:7a22000cc6b5fa7bfa99f7c8ccca68651ddd44684f5a571341723c839722b60c",
+            "lastState": {},
+            "name": "teastore-db",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:51:57Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-tb77n",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.1",
+        "podIPs": [
+          {
+            "ip": "10.244.0.1"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-image-58fdcb6f44-",
+        "generation": 1,
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "58fdcb6f44",
+          "run": "teastore-image"
+        },
+        "name": "teastore-image-58fdcb6f44-cjhjh",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "teastore-image-58fdcb6f44",
+            "uid": "b64499aa-0aae-4208-a0af-ada9adc1d25e"
+          }
+        ],
+        "resourceVersion": "101719",
+        "uid": "d3e3dfb9-a989-48a6-8063-8ffff001318b"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "HOST_NAME",
+                "value": "teastore-image"
+              },
+              {
+                "name": "REGISTRY_HOST",
+                "value": "teastore-registry"
+              },
+              {
+                "name": "JAVA_OPTS",
+                "value": "-Xms64m -Xmx256m"
+              }
+            ],
+            "image": "descartesresearch/teastore-image:1.4.2@sha256:8f339e6b8ee7d7b2c3efd173b1a23c7ffda03ab9d0bc5b8904beb6a1f2e2bd98",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "teastore-image",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 12,
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 2
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-w28vh",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-w28vh",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:48Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://58a2fac66224e47baf5dee8f7cd549900418de2511e9ea91677d510d4b92b75d",
+            "image": "sha256:8ea7763cd5370adb57ed7f609efb7f0fe7ac67f69218d518ac0854d5b61330a4",
+            "imageID": "docker.io/descartesresearch/teastore-image@sha256:8f339e6b8ee7d7b2c3efd173b1a23c7ffda03ab9d0bc5b8904beb6a1f2e2bd98",
+            "lastState": {},
+            "name": "teastore-image",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:51:48Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-w28vh",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.21",
+        "podIPs": [
+          {
+            "ip": "10.244.0.21"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-persistence-754b95647c-",
+        "generation": 1,
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "754b95647c",
+          "run": "teastore-persistence"
+        },
+        "name": "teastore-persistence-754b95647c-zzkjd",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "teastore-persistence-754b95647c",
+            "uid": "20bd1a65-f50d-4ea7-88b4-8e97eca43720"
+          }
+        ],
+        "resourceVersion": "101728",
+        "uid": "0181bf69-8e3a-4bc2-89dd-ca6e8a20babd"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "HOST_NAME",
+                "value": "teastore-persistence"
+              },
+              {
+                "name": "REGISTRY_HOST",
+                "value": "teastore-registry"
+              },
+              {
+                "name": "DB_HOST",
+                "value": "teastore-db"
+              },
+              {
+                "name": "DB_PORT",
+                "value": "3306"
+              },
+              {
+                "name": "JAVA_OPTS",
+                "value": "-Xms64m -Xmx256m"
+              }
+            ],
+            "image": "descartesresearch/teastore-persistence:1.4.2@sha256:ac6b0fe9aeca04ee31fea20caed0b49af2ddf709c28a2cf1f4b9b041af05279b",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "teastore-persistence",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 12,
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 2
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-2mxbv",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-2mxbv",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:48Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://44de94f38c91c092f8be81f72a75e77c22a530053827c88927df1dd1124590dc",
+            "image": "sha256:5c6fbb85d56197c49b89ac67c6ad4e3e75e8048754c5d0be3d9d05fecc255b3e",
+            "imageID": "docker.io/descartesresearch/teastore-persistence@sha256:ac6b0fe9aeca04ee31fea20caed0b49af2ddf709c28a2cf1f4b9b041af05279b",
+            "lastState": {},
+            "name": "teastore-persistence",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:51:48Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-2mxbv",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.235",
+        "podIPs": [
+          {
+            "ip": "10.244.0.235"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-recommender-8686964bf4-",
+        "generation": 1,
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "8686964bf4",
+          "run": "teastore-recommender"
+        },
+        "name": "teastore-recommender-8686964bf4-lvf4x",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "teastore-recommender-8686964bf4",
+            "uid": "d28b4df2-df55-4b03-aa53-a557d19d437d"
+          }
+        ],
+        "resourceVersion": "102053",
+        "uid": "17320ff1-4cfe-49b2-bba8-57978337e14b"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "HOST_NAME",
+                "value": "teastore-recommender"
+              },
+              {
+                "name": "REGISTRY_HOST",
+                "value": "teastore-registry"
+              },
+              {
+                "name": "JAVA_OPTS",
+                "value": "-Xms64m -Xmx256m"
+              }
+            ],
+            "image": "descartesresearch/teastore-recommender:1.4.2@sha256:8cd0cc779929f9a03ac5990d09637f95e24bb333cbcc0b8df139c4c16df93d50",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "teastore-recommender",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 12,
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 2
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-vx7kr",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-vx7kr",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:52:06Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:52:12Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:52:12Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://ade630a9c710b99df52b69f30ddff8a8f8705d50ab95f95c617cb8478f1e337d",
+            "image": "sha256:09e4bf37b49feae8a3793c155960b96e6232eeb586310d3492287c191abfbc0b",
+            "imageID": "docker.io/descartesresearch/teastore-recommender@sha256:8cd0cc779929f9a03ac5990d09637f95e24bb333cbcc0b8df139c4c16df93d50",
+            "lastState": {},
+            "name": "teastore-recommender",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:52:05Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-vx7kr",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.167",
+        "podIPs": [
+          {
+            "ip": "10.244.0.167"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-registry-7596f58cb9-",
+        "generation": 1,
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "7596f58cb9",
+          "run": "teastore-registry"
+        },
+        "name": "teastore-registry-7596f58cb9-qdkpb",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "teastore-registry-7596f58cb9",
+            "uid": "24b08c13-cd6f-422d-bb89-c957282ad407"
+          }
+        ],
+        "resourceVersion": "102024",
+        "uid": "1fda37cd-e70c-4dc7-aa9e-f42708db1568"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "JAVA_OPTS",
+                "value": "-Xms64m -Xmx256m"
+              }
+            ],
+            "image": "descartesresearch/teastore-registry:1.4.2@sha256:25000aa7fb7c1798febd464805d363a402cfe4a26877eb4d50874689efcc3e2f",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "teastore-registry",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 12,
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 2
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-gqcd7",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-gqcd7",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:52:03Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:52:09Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:52:09Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://536002d4ce50f297879ff7edc7e7cc45b68da576cf1c2ce2e4b4cf9fcfbee2b5",
+            "image": "sha256:0585b48143fb9d17a427cd2010504bfbc0586806fef9814cbf8070cca9c0e542",
+            "imageID": "docker.io/descartesresearch/teastore-registry@sha256:25000aa7fb7c1798febd464805d363a402cfe4a26877eb4d50874689efcc3e2f",
+            "lastState": {},
+            "name": "teastore-registry",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:52:02Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-gqcd7",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.95",
+        "podIPs": [
+          {
+            "ip": "10.244.0.95"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-webui-578bd49566-",
+        "generation": 1,
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "578bd49566",
+          "run": "teastore-webui"
+        },
+        "name": "teastore-webui-578bd49566-g29mm",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "teastore-webui-578bd49566",
+            "uid": "d09a4779-6912-4821-b69e-6a0adddfed2c"
+          }
+        ],
+        "resourceVersion": "101723",
+        "uid": "dd906c13-59a8-420d-bdfa-c56dc64c5961"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "HOST_NAME",
+                "value": "teastore-webui"
+              },
+              {
+                "name": "REGISTRY_HOST",
+                "value": "teastore-registry"
+              },
+              {
+                "name": "JAVA_OPTS",
+                "value": "-Xms64m -Xmx256m"
+              }
+            ],
+            "image": "descartesresearch/teastore-webui:1.4.2@sha256:d0e490bd025167fefaf84d43f978c3c6d14fad9bf3cba9bc49ef902a0d106078",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "teastore-webui",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 12,
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 2
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-j6c6s",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "netpolguard-control-plane",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-j6c6s",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:48Z",
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://98c40d166d3166e6af78699c44826625ff32c5a8dff5959bff6eec578dc52557",
+            "image": "sha256:7605cf5a4ab7053e5eda3821553466b63ac004bf7d8f28a8acd45ffb30e9e605",
+            "imageID": "docker.io/descartesresearch/teastore-webui@sha256:d0e490bd025167fefaf84d43f978c3c6d14fad9bf3cba9bc49ef902a0d106078",
+            "lastState": {},
+            "name": "teastore-webui",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-23T01:51:48Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-j6c6s",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.19.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.19.0.2"
+          }
+        ],
+        "phase": "Running",
+        "podIP": "10.244.0.70",
+        "podIPs": [
+          {
+            "ip": "10.244.0.70"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-23T01:51:27Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"teastore\",\"run\":\"teastore-auth\"},\"name\":\"teastore-auth\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"ports\":[{\"port\":8080,\"protocol\":\"TCP\"}],\"selector\":{\"run\":\"teastore-auth\"},\"type\":\"ClusterIP\"}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "labels": {
+          "app": "teastore",
+          "run": "teastore-auth"
+        },
+        "name": "teastore-auth",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101245",
+        "uid": "1debab4e-9c54-4d6e-9b5f-51e36d099c70"
+      },
+      "spec": {
+        "clusterIP": "10.96.217.161",
+        "clusterIPs": [
+          "10.96.217.161"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": 8080
+          }
+        ],
+        "selector": {
+          "run": "teastore-auth"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"teastore\",\"run\":\"teastore-db\"},\"name\":\"teastore-db\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"ports\":[{\"port\":3306,\"protocol\":\"TCP\"}],\"selector\":{\"run\":\"teastore-db\"},\"type\":\"ClusterIP\"}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "labels": {
+          "app": "teastore",
+          "run": "teastore-db"
+        },
+        "name": "teastore-db",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101233",
+        "uid": "be54e482-6e15-42f3-b7a9-3efefc85a1d3"
+      },
+      "spec": {
+        "clusterIP": "10.96.193.237",
+        "clusterIPs": [
+          "10.96.193.237"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "port": 3306,
+            "protocol": "TCP",
+            "targetPort": 3306
+          }
+        ],
+        "selector": {
+          "run": "teastore-db"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"teastore\",\"run\":\"teastore-image\"},\"name\":\"teastore-image\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"ports\":[{\"port\":8080,\"protocol\":\"TCP\"}],\"selector\":{\"run\":\"teastore-image\"},\"type\":\"ClusterIP\"}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "labels": {
+          "app": "teastore",
+          "run": "teastore-image"
+        },
+        "name": "teastore-image",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101249",
+        "uid": "0b7da3b4-258f-45f0-b33f-efe5566f85b4"
+      },
+      "spec": {
+        "clusterIP": "10.96.15.183",
+        "clusterIPs": [
+          "10.96.15.183"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": 8080
+          }
+        ],
+        "selector": {
+          "run": "teastore-image"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"teastore\",\"run\":\"teastore-persistence\"},\"name\":\"teastore-persistence\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"ports\":[{\"port\":8080,\"protocol\":\"TCP\"}],\"selector\":{\"run\":\"teastore-persistence\"},\"type\":\"ClusterIP\"}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "labels": {
+          "app": "teastore",
+          "run": "teastore-persistence"
+        },
+        "name": "teastore-persistence",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101241",
+        "uid": "bbce2ab0-e1b1-411e-84b9-906b5f5c26e4"
+      },
+      "spec": {
+        "clusterIP": "10.96.95.152",
+        "clusterIPs": [
+          "10.96.95.152"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": 8080
+          }
+        ],
+        "selector": {
+          "run": "teastore-persistence"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"teastore\",\"run\":\"teastore-recommender\"},\"name\":\"teastore-recommender\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"ports\":[{\"port\":8080,\"protocol\":\"TCP\"}],\"selector\":{\"run\":\"teastore-recommender\"},\"type\":\"ClusterIP\"}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "labels": {
+          "app": "teastore",
+          "run": "teastore-recommender"
+        },
+        "name": "teastore-recommender",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101253",
+        "uid": "345affae-6081-4f85-a789-7cb8981874d8"
+      },
+      "spec": {
+        "clusterIP": "10.96.161.169",
+        "clusterIPs": [
+          "10.96.161.169"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": 8080
+          }
+        ],
+        "selector": {
+          "run": "teastore-recommender"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"teastore\",\"run\":\"teastore-registry\"},\"name\":\"teastore-registry\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"ports\":[{\"port\":8080,\"protocol\":\"TCP\"}],\"selector\":{\"run\":\"teastore-registry\"},\"type\":\"ClusterIP\"}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "labels": {
+          "app": "teastore",
+          "run": "teastore-registry"
+        },
+        "name": "teastore-registry",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101237",
+        "uid": "cb5650aa-6f21-41e5-961c-e2a90b757456"
+      },
+      "spec": {
+        "clusterIP": "10.96.205.35",
+        "clusterIPs": [
+          "10.96.205.35"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": 8080
+          }
+        ],
+        "selector": {
+          "run": "teastore-registry"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"teastore\",\"run\":\"teastore-webui\"},\"name\":\"teastore-webui\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"ports\":[{\"port\":8080,\"protocol\":\"TCP\"}],\"selector\":{\"run\":\"teastore-webui\"},\"type\":\"ClusterIP\"}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "labels": {
+          "app": "teastore",
+          "run": "teastore-webui"
+        },
+        "name": "teastore-webui",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101257",
+        "uid": "275ff1e0-2138-43b9-ac59-c2d5d14b433b"
+      },
+      "spec": {
+        "clusterIP": "10.96.250.224",
+        "clusterIPs": [
+          "10.96.250.224"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": 8080
+          }
+        ],
+        "selector": {
+          "run": "teastore-webui"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"npg-outsider\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"npg-helper\":\"npg-outsider\"}},\"template\":{\"metadata\":{\"labels\":{\"npg-helper\":\"npg-outsider\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"command\":[\"python3\",\"-c\",\"import time;time.sleep(86400)\"],\"image\":\"python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e\",\"name\":\"npg-outsider\",\"resources\":{\"limits\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"},\"requests\":{\"cpu\":\"5m\",\"memory\":\"16Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "npg-outsider",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101664",
+        "uid": "1a61d6e0-6775-415b-9813-0439a9fdfeff"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "npg-helper": "npg-outsider"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "npg-helper": "npg-outsider"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "command": [
+                  "python3",
+                  "-c",
+                  "import time;time.sleep(86400)"
+                ],
+                "image": "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "npg-outsider",
+                "resources": {
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  },
+                  "requests": {
+                    "cpu": "5m",
+                    "memory": "16Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "lastUpdateTime": "2026-10-23T01:51:49Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:51:49Z",
+            "message": "ReplicaSet \"npg-outsider-b88785484\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"npg-sentinel\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"npg-helper\":\"npg-sentinel\"}},\"template\":{\"metadata\":{\"labels\":{\"npg-helper\":\"npg-sentinel\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"command\":[\"python3\",\"-c\",\"import socket,threading,time\\ndef serve(p):\\n s=socket.socket();s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);s.bind(('0.0.0.0',p));s.listen(128)\\n while True:\\n  c,_=s.accept();c.close()\\nfor p in (8090,8091):threading.Thread(target=serve,args=(p,),daemon=True).start()\\ntime.sleep(86400)\"],\"image\":\"python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e\",\"name\":\"npg-sentinel\",\"readinessProbe\":{\"periodSeconds\":2,\"tcpSocket\":{\"port\":8090}},\"resources\":{\"limits\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"},\"requests\":{\"cpu\":\"5m\",\"memory\":\"16Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "npg-sentinel",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101695",
+        "uid": "3e4f8a45-9126-49b5-9c69-5b6519250b1b"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "npg-helper": "npg-sentinel"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "npg-helper": "npg-sentinel"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "command": [
+                  "python3",
+                  "-c",
+                  "import socket,threading,time\ndef serve(p):\n s=socket.socket();s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);s.bind(('0.0.0.0',p));s.listen(128)\n while True:\n  c,_=s.accept();c.close()\nfor p in (8090,8091):threading.Thread(target=serve,args=(p,),daemon=True).start()\ntime.sleep(86400)"
+                ],
+                "image": "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "npg-sentinel",
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8090
+                  },
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  },
+                  "requests": {
+                    "cpu": "5m",
+                    "memory": "16Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:51:52Z",
+            "lastUpdateTime": "2026-10-23T01:51:52Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:51:52Z",
+            "message": "ReplicaSet \"npg-sentinel-68b4b9d669\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"npg-witness\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"npg-helper\":\"npg-witness\"}},\"template\":{\"metadata\":{\"labels\":{\"npg-helper\":\"npg-witness\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"command\":[\"python3\",\"-c\",\"import time;time.sleep(86400)\"],\"image\":\"python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e\",\"name\":\"npg-witness\",\"resources\":{\"limits\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"},\"requests\":{\"cpu\":\"5m\",\"memory\":\"16Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "npg-witness",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101656",
+        "uid": "0d69cdf8-db21-47a5-9a7b-3ea3001667e5"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "npg-helper": "npg-witness"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "npg-helper": "npg-witness"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "command": [
+                  "python3",
+                  "-c",
+                  "import time;time.sleep(86400)"
+                ],
+                "image": "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "npg-witness",
+                "resources": {
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  },
+                  "requests": {
+                    "cpu": "5m",
+                    "memory": "16Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:51:49Z",
+            "lastUpdateTime": "2026-10-23T01:51:49Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:51:49Z",
+            "message": "ReplicaSet \"npg-witness-8b859bd76\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"teastore-auth\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"teastore\",\"run\":\"teastore-auth\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"teastore\",\"npg-application\":\"teastore\",\"run\":\"teastore-auth\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"HOST_NAME\",\"value\":\"teastore-auth\"},{\"name\":\"REGISTRY_HOST\",\"value\":\"teastore-registry\"},{\"name\":\"JAVA_OPTS\",\"value\":\"-Xms64m -Xmx256m\"}],\"image\":\"descartesresearch/teastore-auth:1.4.2@sha256:1babe5ca10bda103daa03f52db3e2357e0d3ec32a9ed549c4b2e2020152b0dac\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"teastore-auth\",\"ports\":[{\"containerPort\":8080}],\"readinessProbe\":{\"failureThreshold\":12,\"periodSeconds\":5,\"tcpSocket\":{\"port\":8080},\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "teastore-auth",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101769",
+        "uid": "6b1105db-5b29-4174-87dd-8fd21ef630f5"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-auth"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "app": "teastore",
+              "npg-application": "teastore",
+              "run": "teastore-auth"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "HOST_NAME",
+                    "value": "teastore-auth"
+                  },
+                  {
+                    "name": "REGISTRY_HOST",
+                    "value": "teastore-registry"
+                  },
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xms64m -Xmx256m"
+                  }
+                ],
+                "image": "descartesresearch/teastore-auth:1.4.2@sha256:1babe5ca10bda103daa03f52db3e2357e0d3ec32a9ed549c4b2e2020152b0dac",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "teastore-auth",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 12,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8080
+                  },
+                  "timeoutSeconds": 2
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "128Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:51:59Z",
+            "lastUpdateTime": "2026-10-23T01:51:59Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:51:59Z",
+            "message": "ReplicaSet \"teastore-auth-5b659cf586\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"teastore-db\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"teastore\",\"run\":\"teastore-db\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"teastore\",\"npg-application\":\"teastore\",\"run\":\"teastore-db\"}},\"spec\":{\"containers\":[{\"image\":\"descartesresearch/teastore-db:1.4.2@sha256:7a22000cc6b5fa7bfa99f7c8ccca68651ddd44684f5a571341723c839722b60c\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"teastore-db\",\"ports\":[{\"containerPort\":3306}],\"readinessProbe\":{\"failureThreshold\":12,\"periodSeconds\":5,\"tcpSocket\":{\"port\":3306},\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "teastore-db",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "102101",
+        "uid": "f7e86148-d114-401a-9de5-98c3314fefcb"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-db"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "app": "teastore",
+              "npg-application": "teastore",
+              "run": "teastore-db"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "image": "descartesresearch/teastore-db:1.4.2@sha256:7a22000cc6b5fa7bfa99f7c8ccca68651ddd44684f5a571341723c839722b60c",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "teastore-db",
+                "ports": [
+                  {
+                    "containerPort": 3306,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 12,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "tcpSocket": {
+                    "port": 3306
+                  },
+                  "timeoutSeconds": 2
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "128Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:52:20Z",
+            "lastUpdateTime": "2026-10-23T01:52:20Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:52:20Z",
+            "message": "ReplicaSet \"teastore-db-6fcfdc4fbc\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"teastore-image\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"teastore\",\"run\":\"teastore-image\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"teastore\",\"npg-application\":\"teastore\",\"run\":\"teastore-image\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"HOST_NAME\",\"value\":\"teastore-image\"},{\"name\":\"REGISTRY_HOST\",\"value\":\"teastore-registry\"},{\"name\":\"JAVA_OPTS\",\"value\":\"-Xms64m -Xmx256m\"}],\"image\":\"descartesresearch/teastore-image:1.4.2@sha256:8f339e6b8ee7d7b2c3efd173b1a23c7ffda03ab9d0bc5b8904beb6a1f2e2bd98\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"teastore-image\",\"ports\":[{\"containerPort\":8080}],\"readinessProbe\":{\"failureThreshold\":12,\"periodSeconds\":5,\"tcpSocket\":{\"port\":8080},\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "teastore-image",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101724",
+        "uid": "a3058722-9032-48fe-a3e4-8bb848c8b233"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-image"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "app": "teastore",
+              "npg-application": "teastore",
+              "run": "teastore-image"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "HOST_NAME",
+                    "value": "teastore-image"
+                  },
+                  {
+                    "name": "REGISTRY_HOST",
+                    "value": "teastore-registry"
+                  },
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xms64m -Xmx256m"
+                  }
+                ],
+                "image": "descartesresearch/teastore-image:1.4.2@sha256:8f339e6b8ee7d7b2c3efd173b1a23c7ffda03ab9d0bc5b8904beb6a1f2e2bd98",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "teastore-image",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 12,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8080
+                  },
+                  "timeoutSeconds": 2
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "128Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "lastUpdateTime": "2026-10-23T01:51:54Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:51:54Z",
+            "message": "ReplicaSet \"teastore-image-58fdcb6f44\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"teastore-persistence\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"teastore\",\"run\":\"teastore-persistence\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"teastore\",\"npg-application\":\"teastore\",\"run\":\"teastore-persistence\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"HOST_NAME\",\"value\":\"teastore-persistence\"},{\"name\":\"REGISTRY_HOST\",\"value\":\"teastore-registry\"},{\"name\":\"DB_HOST\",\"value\":\"teastore-db\"},{\"name\":\"DB_PORT\",\"value\":\"3306\"},{\"name\":\"JAVA_OPTS\",\"value\":\"-Xms64m -Xmx256m\"}],\"image\":\"descartesresearch/teastore-persistence:1.4.2@sha256:ac6b0fe9aeca04ee31fea20caed0b49af2ddf709c28a2cf1f4b9b041af05279b\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"teastore-persistence\",\"ports\":[{\"containerPort\":8080}],\"readinessProbe\":{\"failureThreshold\":12,\"periodSeconds\":5,\"tcpSocket\":{\"port\":8080},\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "teastore-persistence",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101734",
+        "uid": "1f0affee-5e22-4cf0-9164-535a9bfdfee8"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-persistence"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "app": "teastore",
+              "npg-application": "teastore",
+              "run": "teastore-persistence"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "HOST_NAME",
+                    "value": "teastore-persistence"
+                  },
+                  {
+                    "name": "REGISTRY_HOST",
+                    "value": "teastore-registry"
+                  },
+                  {
+                    "name": "DB_HOST",
+                    "value": "teastore-db"
+                  },
+                  {
+                    "name": "DB_PORT",
+                    "value": "3306"
+                  },
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xms64m -Xmx256m"
+                  }
+                ],
+                "image": "descartesresearch/teastore-persistence:1.4.2@sha256:ac6b0fe9aeca04ee31fea20caed0b49af2ddf709c28a2cf1f4b9b041af05279b",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "teastore-persistence",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 12,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8080
+                  },
+                  "timeoutSeconds": 2
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "128Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "lastUpdateTime": "2026-10-23T01:51:54Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:51:54Z",
+            "message": "ReplicaSet \"teastore-persistence-754b95647c\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"teastore-recommender\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"teastore\",\"run\":\"teastore-recommender\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"teastore\",\"npg-application\":\"teastore\",\"run\":\"teastore-recommender\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"HOST_NAME\",\"value\":\"teastore-recommender\"},{\"name\":\"REGISTRY_HOST\",\"value\":\"teastore-registry\"},{\"name\":\"JAVA_OPTS\",\"value\":\"-Xms64m -Xmx256m\"}],\"image\":\"descartesresearch/teastore-recommender:1.4.2@sha256:8cd0cc779929f9a03ac5990d09637f95e24bb333cbcc0b8df139c4c16df93d50\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"teastore-recommender\",\"ports\":[{\"containerPort\":8080}],\"readinessProbe\":{\"failureThreshold\":12,\"periodSeconds\":5,\"tcpSocket\":{\"port\":8080},\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "teastore-recommender",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "102060",
+        "uid": "bdfed97d-a72e-4cc6-8138-a4f44c6055f1"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-recommender"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "app": "teastore",
+              "npg-application": "teastore",
+              "run": "teastore-recommender"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "HOST_NAME",
+                    "value": "teastore-recommender"
+                  },
+                  {
+                    "name": "REGISTRY_HOST",
+                    "value": "teastore-registry"
+                  },
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xms64m -Xmx256m"
+                  }
+                ],
+                "image": "descartesresearch/teastore-recommender:1.4.2@sha256:8cd0cc779929f9a03ac5990d09637f95e24bb333cbcc0b8df139c4c16df93d50",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "teastore-recommender",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 12,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8080
+                  },
+                  "timeoutSeconds": 2
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "128Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:52:12Z",
+            "lastUpdateTime": "2026-10-23T01:52:12Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:52:12Z",
+            "message": "ReplicaSet \"teastore-recommender-8686964bf4\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"teastore-registry\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"teastore\",\"run\":\"teastore-registry\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"teastore\",\"npg-application\":\"teastore\",\"run\":\"teastore-registry\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"JAVA_OPTS\",\"value\":\"-Xms64m -Xmx256m\"}],\"image\":\"descartesresearch/teastore-registry:1.4.2@sha256:25000aa7fb7c1798febd464805d363a402cfe4a26877eb4d50874689efcc3e2f\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"teastore-registry\",\"ports\":[{\"containerPort\":8080}],\"readinessProbe\":{\"failureThreshold\":12,\"periodSeconds\":5,\"tcpSocket\":{\"port\":8080},\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "teastore-registry",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "102028",
+        "uid": "4f8d897b-6b78-4263-9b41-b62e013e54b0"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-registry"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "app": "teastore",
+              "npg-application": "teastore",
+              "run": "teastore-registry"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xms64m -Xmx256m"
+                  }
+                ],
+                "image": "descartesresearch/teastore-registry:1.4.2@sha256:25000aa7fb7c1798febd464805d363a402cfe4a26877eb4d50874689efcc3e2f",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "teastore-registry",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 12,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8080
+                  },
+                  "timeoutSeconds": 2
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "128Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:52:09Z",
+            "lastUpdateTime": "2026-10-23T01:52:09Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:52:09Z",
+            "message": "ReplicaSet \"teastore-registry-7596f58cb9\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"teastore-webui\",\"namespace\":\"kltn-s4-teastore\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"teastore\",\"run\":\"teastore-webui\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"teastore\",\"npg-application\":\"teastore\",\"run\":\"teastore-webui\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"HOST_NAME\",\"value\":\"teastore-webui\"},{\"name\":\"REGISTRY_HOST\",\"value\":\"teastore-registry\"},{\"name\":\"JAVA_OPTS\",\"value\":\"-Xms64m -Xmx256m\"}],\"image\":\"descartesresearch/teastore-webui:1.4.2@sha256:d0e490bd025167fefaf84d43f978c3c6d14fad9bf3cba9bc49ef902a0d106078\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"teastore-webui\",\"ports\":[{\"containerPort\":8080}],\"readinessProbe\":{\"failureThreshold\":12,\"periodSeconds\":5,\"tcpSocket\":{\"port\":8080},\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}]}}}}\n"
+        },
+        "creationTimestamp": "2026-10-23T01:51:21Z",
+        "generation": 1,
+        "name": "teastore-webui",
+        "namespace": "kltn-s4-teastore",
+        "resourceVersion": "101730",
+        "uid": "1ecafd94-58f5-413e-96da-3b06d3d9f2f6"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-webui"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "creationTimestamp": null,
+            "labels": {
+              "app": "teastore",
+              "npg-application": "teastore",
+              "run": "teastore-webui"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "HOST_NAME",
+                    "value": "teastore-webui"
+                  },
+                  {
+                    "name": "REGISTRY_HOST",
+                    "value": "teastore-registry"
+                  },
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xms64m -Xmx256m"
+                  }
+                ],
+                "image": "descartesresearch/teastore-webui:1.4.2@sha256:d0e490bd025167fefaf84d43f978c3c6d14fad9bf3cba9bc49ef902a0d106078",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "teastore-webui",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 12,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8080
+                  },
+                  "timeoutSeconds": 2
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "128Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-23T01:51:54Z",
+            "lastUpdateTime": "2026-10-23T01:51:54Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-23T01:51:27Z",
+            "lastUpdateTime": "2026-10-23T01:51:54Z",
+            "message": "ReplicaSet \"teastore-webui-578bd49566\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.230"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "netpolguard-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "teastore-auth-5b659cf586-sd49p",
+            "namespace": "kltn-s4-teastore",
+            "uid": "94676904-8394-4b4e-9b8a-18066b418f56"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-10-23T01:51:59Z"
+        },
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-auth-",
+        "generation": 3,
+        "labels": {
+          "app": "teastore",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "teastore-auth",
+          "run": "teastore-auth"
+        },
+        "name": "teastore-auth-5skwn",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "teastore-auth",
+            "uid": "1debab4e-9c54-4d6e-9b5f-51e36d099c70"
+          }
+        ],
+        "resourceVersion": "101767",
+        "uid": "aba9d05f-0a3b-46f4-af50-6c12da21c99b"
+      },
+      "ports": [
+        {
+          "name": "",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.1"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "netpolguard-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "teastore-db-6fcfdc4fbc-vhn76",
+            "namespace": "kltn-s4-teastore",
+            "uid": "bb6af852-aacf-4e8a-a54c-718036b18fb4"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-10-23T01:52:20Z"
+        },
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-db-",
+        "generation": 3,
+        "labels": {
+          "app": "teastore",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "teastore-db",
+          "run": "teastore-db"
+        },
+        "name": "teastore-db-8vkbb",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "teastore-db",
+            "uid": "be54e482-6e15-42f3-b7a9-3efefc85a1d3"
+          }
+        ],
+        "resourceVersion": "102098",
+        "uid": "40c813fb-4596-4faf-b0d8-a3d626c7818b"
+      },
+      "ports": [
+        {
+          "name": "",
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.21"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "netpolguard-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "teastore-image-58fdcb6f44-cjhjh",
+            "namespace": "kltn-s4-teastore",
+            "uid": "d3e3dfb9-a989-48a6-8063-8ffff001318b"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-10-23T01:51:54Z"
+        },
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-image-",
+        "generation": 3,
+        "labels": {
+          "app": "teastore",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "teastore-image",
+          "run": "teastore-image"
+        },
+        "name": "teastore-image-9m686",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "teastore-image",
+            "uid": "0b7da3b4-258f-45f0-b33f-efe5566f85b4"
+          }
+        ],
+        "resourceVersion": "101721",
+        "uid": "7c4d89a5-747d-4915-ab7b-62c815a82b9f"
+      },
+      "ports": [
+        {
+          "name": "",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.235"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "netpolguard-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "teastore-persistence-754b95647c-zzkjd",
+            "namespace": "kltn-s4-teastore",
+            "uid": "0181bf69-8e3a-4bc2-89dd-ca6e8a20babd"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-10-23T01:51:54Z"
+        },
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-persistence-",
+        "generation": 3,
+        "labels": {
+          "app": "teastore",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "teastore-persistence",
+          "run": "teastore-persistence"
+        },
+        "name": "teastore-persistence-s7h7b",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "teastore-persistence",
+            "uid": "bbce2ab0-e1b1-411e-84b9-906b5f5c26e4"
+          }
+        ],
+        "resourceVersion": "101731",
+        "uid": "ac8f1b4e-b1ea-4e6a-b7a7-d674be3ab66b"
+      },
+      "ports": [
+        {
+          "name": "",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.167"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "netpolguard-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "teastore-recommender-8686964bf4-lvf4x",
+            "namespace": "kltn-s4-teastore",
+            "uid": "17320ff1-4cfe-49b2-bba8-57978337e14b"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-10-23T01:52:12Z"
+        },
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-recommender-",
+        "generation": 3,
+        "labels": {
+          "app": "teastore",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "teastore-recommender",
+          "run": "teastore-recommender"
+        },
+        "name": "teastore-recommender-5wmgt",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "teastore-recommender",
+            "uid": "345affae-6081-4f85-a789-7cb8981874d8"
+          }
+        ],
+        "resourceVersion": "102057",
+        "uid": "b3784fba-7457-4e15-a9c5-ae08e8a1fa7f"
+      },
+      "ports": [
+        {
+          "name": "",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.95"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "netpolguard-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "teastore-registry-7596f58cb9-qdkpb",
+            "namespace": "kltn-s4-teastore",
+            "uid": "1fda37cd-e70c-4dc7-aa9e-f42708db1568"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-10-23T01:52:09Z"
+        },
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-registry-",
+        "generation": 3,
+        "labels": {
+          "app": "teastore",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "teastore-registry",
+          "run": "teastore-registry"
+        },
+        "name": "teastore-registry-jlp7w",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "teastore-registry",
+            "uid": "cb5650aa-6f21-41e5-961c-e2a90b757456"
+          }
+        ],
+        "resourceVersion": "102026",
+        "uid": "d976f58c-f9b0-4d3a-9e32-13d0a5571390"
+      },
+      "ports": [
+        {
+          "name": "",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "addressType": "IPv4",
+      "apiVersion": "discovery.k8s.io/v1",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.244.0.70"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "netpolguard-control-plane",
+          "targetRef": {
+            "kind": "Pod",
+            "name": "teastore-webui-578bd49566-g29mm",
+            "namespace": "kltn-s4-teastore",
+            "uid": "dd906c13-59a8-420d-bdfa-c56dc64c5961"
+          }
+        }
+      ],
+      "kind": "EndpointSlice",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-10-23T01:51:54Z"
+        },
+        "creationTimestamp": "2026-10-23T01:51:27Z",
+        "generateName": "teastore-webui-",
+        "generation": 3,
+        "labels": {
+          "app": "teastore",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "teastore-webui",
+          "run": "teastore-webui"
+        },
+        "name": "teastore-webui-k67sj",
+        "namespace": "kltn-s4-teastore",
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Service",
+            "name": "teastore-webui",
+            "uid": "275ff1e0-2138-43b9-ac59-c2d5d14b433b"
+          }
+        ],
+        "resourceVersion": "101726",
+        "uid": "27b26f80-5c38-4134-8e28-9ed405ba99f9"
+      },
+      "ports": [
+        {
+          "name": "",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

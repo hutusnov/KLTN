@@ -1,0 +1,1196 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "ObservedAccessMatrix",
+  "metadata": {
+    "runId": "run-338cfb1f6ddb45778d37baa612adcf6a",
+    "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1"
+  },
+  "strategy": "full-matrix",
+  "config": {
+    "attempts": 1,
+    "timeoutSeconds": 1,
+    "retryIntervalSeconds": 0.2,
+    "settleSeconds": 0
+  },
+  "plan": [
+    {
+      "id": "probe-1",
+      "relationId": "r001",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "86525809-bf59-4082-ada2-5fd95499abbc",
+        "ip": "10.244.0.164",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "cartservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "76c7798cfc"
+        },
+        "pod": "npg-338cfb1f6ddb-0"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "ffb16c3a-ab31-4b31-8ec4-90a5d92a691e",
+        "ip": "10.244.0.191",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "redis-cart",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "68d774d6f"
+        },
+        "pod": "redis-cart-68d774d6f-czkpf"
+      },
+      "port": 6379,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-2",
+      "relationId": "r002",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2439adf0-c2f6-4d4b-9eb4-90da8479f116",
+        "ip": "10.244.0.194",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "checkoutservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6df7c7d7c5"
+        },
+        "pod": "npg-338cfb1f6ddb-1"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "fdfaab5e-ab7c-4e36-9add-fc1f07e2be49",
+        "ip": "10.244.0.252",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "cartservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "76c7798cfc"
+        },
+        "pod": "cartservice-76c7798cfc-rtx42"
+      },
+      "port": 7070,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-3",
+      "relationId": "r003",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2439adf0-c2f6-4d4b-9eb4-90da8479f116",
+        "ip": "10.244.0.194",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "checkoutservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6df7c7d7c5"
+        },
+        "pod": "npg-338cfb1f6ddb-1"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "670a7848-1009-4797-9d04-2ef64b2c057c",
+        "ip": "10.244.0.17",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "currencyservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "5cf95f9677"
+        },
+        "pod": "currencyservice-5cf95f9677-hg4rt"
+      },
+      "port": 7000,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-4",
+      "relationId": "r004",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2439adf0-c2f6-4d4b-9eb4-90da8479f116",
+        "ip": "10.244.0.194",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "checkoutservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6df7c7d7c5"
+        },
+        "pod": "npg-338cfb1f6ddb-1"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "54455707-a515-4b9e-ad25-6105be65b8bc",
+        "ip": "10.244.0.90",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "emailservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "69696f46cc"
+        },
+        "pod": "emailservice-69696f46cc-nzf2h"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-5",
+      "relationId": "r005",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2439adf0-c2f6-4d4b-9eb4-90da8479f116",
+        "ip": "10.244.0.194",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "checkoutservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6df7c7d7c5"
+        },
+        "pod": "npg-338cfb1f6ddb-1"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2e7ece1d-0734-47d9-9bfb-6d4ad030b432",
+        "ip": "10.244.0.229",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "paymentservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "65d8fd986c"
+        },
+        "pod": "paymentservice-65d8fd986c-6vvjn"
+      },
+      "port": 50051,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-6",
+      "relationId": "r006",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2439adf0-c2f6-4d4b-9eb4-90da8479f116",
+        "ip": "10.244.0.194",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "checkoutservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6df7c7d7c5"
+        },
+        "pod": "npg-338cfb1f6ddb-1"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "0b28992e-18d1-4241-b9a0-09381974954c",
+        "ip": "10.244.0.198",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "productcatalogservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "66ddc745b8"
+        },
+        "pod": "productcatalogservice-66ddc745b8-5pzjm"
+      },
+      "port": 3550,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-7",
+      "relationId": "r007",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2439adf0-c2f6-4d4b-9eb4-90da8479f116",
+        "ip": "10.244.0.194",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "checkoutservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6df7c7d7c5"
+        },
+        "pod": "npg-338cfb1f6ddb-1"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "24fc3ec3-d22a-429c-898e-4c0243aaf6ea",
+        "ip": "10.244.0.152",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "shippingservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "766656cbb4"
+        },
+        "pod": "shippingservice-766656cbb4-s5chd"
+      },
+      "port": 50051,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-8",
+      "relationId": "r008",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "851b575a-9a6b-4cfe-8eca-3fa2f25752eb",
+        "ip": "10.244.0.49",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "npg-338cfb1f6ddb-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "e7260fc1-035f-4d10-ad6e-b68ca7162f66",
+        "ip": "10.244.0.238",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "adservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "5748946cc8"
+        },
+        "pod": "adservice-5748946cc8-bbc6k"
+      },
+      "port": 9555,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-9",
+      "relationId": "r009",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "851b575a-9a6b-4cfe-8eca-3fa2f25752eb",
+        "ip": "10.244.0.49",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "npg-338cfb1f6ddb-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "fdfaab5e-ab7c-4e36-9add-fc1f07e2be49",
+        "ip": "10.244.0.252",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "cartservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "76c7798cfc"
+        },
+        "pod": "cartservice-76c7798cfc-rtx42"
+      },
+      "port": 7070,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-10",
+      "relationId": "r010",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "851b575a-9a6b-4cfe-8eca-3fa2f25752eb",
+        "ip": "10.244.0.49",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "npg-338cfb1f6ddb-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "54caca1d-f178-495c-83ff-11913ab5d255",
+        "ip": "10.244.0.103",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "checkoutservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6df7c7d7c5"
+        },
+        "pod": "checkoutservice-6df7c7d7c5-lgcbk"
+      },
+      "port": 5050,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-11",
+      "relationId": "r011",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "851b575a-9a6b-4cfe-8eca-3fa2f25752eb",
+        "ip": "10.244.0.49",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "npg-338cfb1f6ddb-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "670a7848-1009-4797-9d04-2ef64b2c057c",
+        "ip": "10.244.0.17",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "currencyservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "5cf95f9677"
+        },
+        "pod": "currencyservice-5cf95f9677-hg4rt"
+      },
+      "port": 7000,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-12",
+      "relationId": "r012",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "851b575a-9a6b-4cfe-8eca-3fa2f25752eb",
+        "ip": "10.244.0.49",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "npg-338cfb1f6ddb-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "0b28992e-18d1-4241-b9a0-09381974954c",
+        "ip": "10.244.0.198",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "productcatalogservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "66ddc745b8"
+        },
+        "pod": "productcatalogservice-66ddc745b8-5pzjm"
+      },
+      "port": 3550,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-13",
+      "relationId": "r013",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "851b575a-9a6b-4cfe-8eca-3fa2f25752eb",
+        "ip": "10.244.0.49",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "npg-338cfb1f6ddb-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "41312ed8-3759-4e96-85d7-b21afb60017b",
+        "ip": "10.244.0.210",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "recommendationservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6449cffccf"
+        },
+        "pod": "recommendationservice-6449cffccf-frnjq"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-14",
+      "relationId": "r014",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "851b575a-9a6b-4cfe-8eca-3fa2f25752eb",
+        "ip": "10.244.0.49",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "npg-338cfb1f6ddb-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "24fc3ec3-d22a-429c-898e-4c0243aaf6ea",
+        "ip": "10.244.0.152",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "shippingservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "766656cbb4"
+        },
+        "pod": "shippingservice-766656cbb4-s5chd"
+      },
+      "port": 50051,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-15",
+      "relationId": "r015",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "9e81f02d-930f-4c01-8277-a72bd1f2bea6",
+        "ip": "10.244.0.6",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "loadgenerator",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "bd945f96c"
+        },
+        "pod": "npg-338cfb1f6ddb-3"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "01036c66-08a9-4fd1-a2a0-2cd74cea307f",
+        "ip": "10.244.0.98",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "frontend-74f75b464-rvf9c"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-16",
+      "relationId": "r016",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "a2eb6361-616e-4507-a038-cfd84f313ff1",
+        "ip": "10.244.0.14",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "recommendationservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6449cffccf"
+        },
+        "pod": "npg-338cfb1f6ddb-4"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "0b28992e-18d1-4241-b9a0-09381974954c",
+        "ip": "10.244.0.198",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "productcatalogservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "66ddc745b8"
+        },
+        "pod": "productcatalogservice-66ddc745b8-5pzjm"
+      },
+      "port": 3550,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-17",
+      "relationId": "r017",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "e7260fc1-035f-4d10-ad6e-b68ca7162f66",
+        "ip": "10.244.0.238",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "adservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "5748946cc8"
+        },
+        "pod": "adservice-5748946cc8-bbc6k"
+      },
+      "port": 9555,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-18",
+      "relationId": "r018",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "fdfaab5e-ab7c-4e36-9add-fc1f07e2be49",
+        "ip": "10.244.0.252",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "cartservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "76c7798cfc"
+        },
+        "pod": "cartservice-76c7798cfc-rtx42"
+      },
+      "port": 7070,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-19",
+      "relationId": "r019",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "54caca1d-f178-495c-83ff-11913ab5d255",
+        "ip": "10.244.0.103",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "checkoutservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6df7c7d7c5"
+        },
+        "pod": "checkoutservice-6df7c7d7c5-lgcbk"
+      },
+      "port": 5050,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-20",
+      "relationId": "r020",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "670a7848-1009-4797-9d04-2ef64b2c057c",
+        "ip": "10.244.0.17",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "currencyservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "5cf95f9677"
+        },
+        "pod": "currencyservice-5cf95f9677-hg4rt"
+      },
+      "port": 7000,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-21",
+      "relationId": "r021",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "54455707-a515-4b9e-ad25-6105be65b8bc",
+        "ip": "10.244.0.90",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "emailservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "69696f46cc"
+        },
+        "pod": "emailservice-69696f46cc-nzf2h"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-22",
+      "relationId": "r022",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "01036c66-08a9-4fd1-a2a0-2cd74cea307f",
+        "ip": "10.244.0.98",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "frontend",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "74f75b464"
+        },
+        "pod": "frontend-74f75b464-rvf9c"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-23",
+      "relationId": "r023",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2e7ece1d-0734-47d9-9bfb-6d4ad030b432",
+        "ip": "10.244.0.229",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "paymentservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "65d8fd986c"
+        },
+        "pod": "paymentservice-65d8fd986c-6vvjn"
+      },
+      "port": 50051,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-24",
+      "relationId": "r024",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "0b28992e-18d1-4241-b9a0-09381974954c",
+        "ip": "10.244.0.198",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "productcatalogservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "66ddc745b8"
+        },
+        "pod": "productcatalogservice-66ddc745b8-5pzjm"
+      },
+      "port": 3550,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-25",
+      "relationId": "r025",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "41312ed8-3759-4e96-85d7-b21afb60017b",
+        "ip": "10.244.0.210",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "recommendationservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "6449cffccf"
+        },
+        "pod": "recommendationservice-6449cffccf-frnjq"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-26",
+      "relationId": "r026",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "ffb16c3a-ab31-4b31-8ec4-90a5d92a691e",
+        "ip": "10.244.0.191",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "redis-cart",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "68d774d6f"
+        },
+        "pod": "redis-cart-68d774d6f-czkpf"
+      },
+      "port": 6379,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-27",
+      "relationId": "r027",
+      "source": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "2f4bec50-2c14-4582-b8e6-d2fdec9ae537",
+        "ip": "10.244.0.154",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-338cfb1f6ddb-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-online-boutique",
+        "uid": "24fc3ec3-d22a-429c-898e-4c0243aaf6ea",
+        "ip": "10.244.0.152",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "shippingservice",
+          "npg-application": "online-boutique",
+          "pod-template-hash": "766656cbb4"
+        },
+        "pod": "shippingservice-766656cbb4-s5chd"
+      },
+      "port": 50051,
+      "protocol": "TCP"
+    }
+  ],
+  "attempts": [
+    {
+      "probeId": "probe-1",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:13.479027+00:00",
+      "finishedAt": "2026-10-20T02:05:13.479365+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-2",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:16.272053+00:00",
+      "finishedAt": "2026-10-20T02:05:16.272465+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-3",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:19.352124+00:00",
+      "finishedAt": "2026-10-20T02:05:19.352914+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-4",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:22.554573+00:00",
+      "finishedAt": "2026-10-20T02:05:22.554945+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-5",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:25.625363+00:00",
+      "finishedAt": "2026-10-20T02:05:25.625707+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-6",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:29.727783+00:00",
+      "finishedAt": "2026-10-20T02:05:29.728124+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-7",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:32.866629+00:00",
+      "finishedAt": "2026-10-20T02:05:32.867050+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-8",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:36.007127+00:00",
+      "finishedAt": "2026-10-20T02:05:36.007507+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-9",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:39.174839+00:00",
+      "finishedAt": "2026-10-20T02:05:39.175227+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-10",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:42.373554+00:00",
+      "finishedAt": "2026-10-20T02:05:42.374128+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-11",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:45.576313+00:00",
+      "finishedAt": "2026-10-20T02:05:45.576770+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-12",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:48.863417+00:00",
+      "finishedAt": "2026-10-20T02:05:48.863974+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-13",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:52.197561+00:00",
+      "finishedAt": "2026-10-20T02:05:52.197888+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-14",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:55.860400+00:00",
+      "finishedAt": "2026-10-20T02:05:55.860845+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-15",
+      "number": 1,
+      "startedAt": "2026-10-20T02:05:59.800747+00:00",
+      "finishedAt": "2026-10-20T02:05:59.801124+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-16",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:03.158249+00:00",
+      "finishedAt": "2026-10-20T02:06:03.158593+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-17",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:06.994774+00:00",
+      "finishedAt": "2026-10-20T02:06:07.996151+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-18",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:11.584099+00:00",
+      "finishedAt": "2026-10-20T02:06:12.585239+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-19",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:17.045450+00:00",
+      "finishedAt": "2026-10-20T02:06:18.046731+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-20",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:21.386958+00:00",
+      "finishedAt": "2026-10-20T02:06:22.388228+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-21",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:25.472758+00:00",
+      "finishedAt": "2026-10-20T02:06:26.473859+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-22",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:29.834337+00:00",
+      "finishedAt": "2026-10-20T02:06:31.370315+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-23",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:34.750914+00:00",
+      "finishedAt": "2026-10-20T02:06:35.751891+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-24",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:39.746378+00:00",
+      "finishedAt": "2026-10-20T02:06:40.747529+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-25",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:43.984733+00:00",
+      "finishedAt": "2026-10-20T02:06:44.985927+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-26",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:48.091059+00:00",
+      "finishedAt": "2026-10-20T02:06:49.091914+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-27",
+      "number": 1,
+      "startedAt": "2026-10-20T02:06:52.565643+00:00",
+      "finishedAt": "2026-10-20T02:06:53.566858+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    }
+  ]
+}

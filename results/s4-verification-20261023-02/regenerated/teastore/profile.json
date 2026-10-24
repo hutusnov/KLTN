@@ -1,0 +1,27 @@
+{
+  "name": "teastore",
+  "namespace": "kltn-s4-teastore",
+  "schemaVersion": 1,
+  "sourceCommit": "14648b79406db9be0cbbbc1620dd6a688b74109c",
+  "scope": "full upstream application, one replica; explicit static TCP intent subset; ingress-only broad internal baseline",
+  "baselinePolicyDesign": "All application identities may reach declared application Service ports. Witness separately allowed. Outsider explicitly denied. Not a least-privilege business-policy claim.",
+  "adaptations": [
+    "teastore-db: TCP readiness added (not a business transaction test)",
+    "teastore-registry: TCP readiness added (not a business transaction test)",
+    "teastore-registry: CATALINA_OPTS fixes heap at 64/256Mi; memory request/limit 256/768Mi. Upstream start.sh overwrites JAVA_OPTS; its memory configurator reads a cgroup-v1-only path.",
+    "teastore-persistence: TCP readiness added (not a business transaction test)",
+    "teastore-persistence: CATALINA_OPTS fixes heap at 64/256Mi; memory request/limit 256/768Mi. Upstream start.sh overwrites JAVA_OPTS; its memory configurator reads a cgroup-v1-only path.",
+    "teastore-auth: TCP readiness added (not a business transaction test)",
+    "teastore-auth: CATALINA_OPTS fixes heap at 64/256Mi; memory request/limit 256/768Mi. Upstream start.sh overwrites JAVA_OPTS; its memory configurator reads a cgroup-v1-only path.",
+    "teastore-image: TCP readiness added (not a business transaction test)",
+    "teastore-image: CATALINA_OPTS fixes heap at 64/256Mi; memory request/limit 256/768Mi. Upstream start.sh overwrites JAVA_OPTS; its memory configurator reads a cgroup-v1-only path.",
+    "teastore-recommender: TCP readiness added (not a business transaction test)",
+    "teastore-recommender: CATALINA_OPTS fixes heap at 64/256Mi; memory request/limit 256/768Mi. Upstream start.sh overwrites JAVA_OPTS; its memory configurator reads a cgroup-v1-only path.",
+    "teastore-webui: TCP readiness added (not a business transaction test)",
+    "teastore-webui: CATALINA_OPTS fixes heap at 64/256Mi; memory request/limit 256/768Mi. Upstream start.sh overwrites JAVA_OPTS; its memory configurator reads a cgroup-v1-only path.",
+    "teastore-webui: external Service changed to ClusterIP; no public exposure needed"
+  ],
+  "minimumHeadroomMi": 1024,
+  "baselineAccepted": false,
+  "review": "pending"
+}

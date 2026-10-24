@@ -1,0 +1,22 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    "C:\\Users\\Admin\\Desktop\\KLTN\\.kube\\netpolguard.config",
+    "rollout",
+    "status",
+    "deployment",
+    "-n",
+    "kltn-s4-teastore",
+    "--timeout=600s"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-23T01:56:00.458959+00:00",
+  "stdout": "Waiting for deployment spec update to be observed...\nWaiting for deployment spec update to be observed...\nWaiting for deployment \"npg-outsider\" rollout to finish: 0 of 1 updated replicas are available...\ndeployment \"npg-outsider\" successfully rolled out\nWaiting for deployment \"npg-sentinel\" rollout to finish: 0 of 1 updated replicas are available...\ndeployment \"npg-sentinel\" successfully rolled out\ndeployment \"npg-witness\" successfully rolled out\nWaiting for deployment \"teastore-auth\" rollout to finish: 0 of 1 updated replicas are available...\ndeployment \"teastore-auth\" successfully rolled out\nWaiting for deployment \"teastore-db\" rollout to finish: 0 of 1 updated replicas are available...\ndeployment \"teastore-db\" successfully rolled out\ndeployment \"teastore-image\" successfully rolled out\ndeployment \"teastore-persistence\" successfully rolled out\ndeployment \"teastore-recommender\" successfully rolled out\ndeployment \"teastore-registry\" successfully rolled out\ndeployment \"teastore-webui\" successfully rolled out\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T01:56:23.075130+00:00",
+  "durationSeconds": 22.625
+}

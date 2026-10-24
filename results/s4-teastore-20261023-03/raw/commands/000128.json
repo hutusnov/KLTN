@@ -1,0 +1,23 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "get",
+    "replicaset",
+    "npg-witness-8b859bd76",
+    "-n",
+    "kltn-s4-teastore",
+    "-o",
+    "json"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-23T02:23:27.860063+00:00",
+  "stdout": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"ReplicaSet\",\n    \"metadata\": {\n        \"annotations\": {\n            \"deployment.kubernetes.io/desired-replicas\": \"1\",\n            \"deployment.kubernetes.io/max-replicas\": \"2\",\n            \"deployment.kubernetes.io/revision\": \"1\"\n        },\n        \"creationTimestamp\": \"2026-10-23T02:22:51Z\",\n        \"generation\": 1,\n        \"labels\": {\n            \"npg-helper\": \"npg-witness\",\n            \"pod-template-hash\": \"8b859bd76\"\n        },\n        \"name\": \"npg-witness-8b859bd76\",\n        \"namespace\": \"kltn-s4-teastore\",\n        \"ownerReferences\": [\n            {\n                \"apiVersion\": \"apps/v1\",\n                \"blockOwnerDeletion\": true,\n                \"controller\": true,\n                \"kind\": \"Deployment\",\n                \"name\": \"npg-witness\",\n                \"uid\": \"f011660c-5f2e-46f6-a107-aa31d28939bd\"\n            }\n        ],\n        \"resourceVersion\": \"106990\",\n        \"uid\": \"4aed9c3e-d0cd-4a0c-8508-27830b1e10c4\"\n    },\n    \"spec\": {\n        \"replicas\": 1,\n        \"selector\": {\n            \"matchLabels\": {\n                \"npg-helper\": \"npg-witness\",\n                \"pod-template-hash\": \"8b859bd76\"\n            }\n        },\n        \"template\": {\n            \"metadata\": {\n                \"creationTimestamp\": null,\n                \"labels\": {\n                    \"npg-helper\": \"npg-witness\",\n                    \"pod-template-hash\": \"8b859bd76\"\n                }\n            },\n            \"spec\": {\n                \"automountServiceAccountToken\": false,\n                \"containers\": [\n                    {\n                        \"command\": [\n                            \"python3\",\n                            \"-c\",\n                            \"import time;time.sleep(86400)\"\n                        ],\n                        \"image\": \"python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e\",\n                        \"imagePullPolicy\": \"IfNotPresent\",\n                        \"name\": \"npg-witness\",\n                        \"resources\": {\n                            \"limits\": {\n                                \"cpu\": \"100m\",\n                                \"memory\": \"64Mi\"\n                            },\n                            \"requests\": {\n                                \"cpu\": \"5m\",\n                                \"memory\": \"16Mi\"\n                            }\n                        },\n                        \"terminationMessagePath\": \"/dev/termination-log\",\n                        \"terminationMessagePolicy\": \"File\"\n                    }\n                ],\n                \"dnsPolicy\": \"ClusterFirst\",\n                \"restartPolicy\": \"Always\",\n                \"schedulerName\": \"default-scheduler\",\n                \"securityContext\": {},\n                \"terminationGracePeriodSeconds\": 30\n            }\n        }\n    },\n    \"status\": {\n        \"availableReplicas\": 1,\n        \"fullyLabeledReplicas\": 1,\n        \"observedGeneration\": 1,\n        \"readyReplicas\": 1,\n        \"replicas\": 1\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T02:23:27.936047+00:00",
+  "durationSeconds": 0.07800000000861473
+}

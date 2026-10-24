@@ -1,0 +1,23 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "get",
+    "replicaset",
+    "teastore-registry-6d66d6bc8d",
+    "-n",
+    "kltn-s4-teastore",
+    "-o",
+    "json"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-23T01:56:38.814664+00:00",
+  "stdout": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"ReplicaSet\",\n    \"metadata\": {\n        \"annotations\": {\n            \"deployment.kubernetes.io/desired-replicas\": \"1\",\n            \"deployment.kubernetes.io/max-replicas\": \"2\",\n            \"deployment.kubernetes.io/revision\": \"1\"\n        },\n        \"creationTimestamp\": \"2026-10-23T01:56:00Z\",\n        \"generation\": 1,\n        \"labels\": {\n            \"app\": \"teastore\",\n            \"npg-application\": \"teastore\",\n            \"pod-template-hash\": \"6d66d6bc8d\",\n            \"run\": \"teastore-registry\"\n        },\n        \"name\": \"teastore-registry-6d66d6bc8d\",\n        \"namespace\": \"kltn-s4-teastore\",\n        \"ownerReferences\": [\n            {\n                \"apiVersion\": \"apps/v1\",\n                \"blockOwnerDeletion\": true,\n                \"controller\": true,\n                \"kind\": \"Deployment\",\n                \"name\": \"teastore-registry\",\n                \"uid\": \"e21f0133-7f6b-44e5-9d4a-8b85f50b6595\"\n            }\n        ],\n        \"resourceVersion\": \"103215\",\n        \"uid\": \"03f44661-79fa-4c1e-9310-5d0844226fa5\"\n    },\n    \"spec\": {\n        \"replicas\": 1,\n        \"selector\": {\n            \"matchLabels\": {\n                \"app\": \"teastore\",\n                \"pod-template-hash\": \"6d66d6bc8d\",\n                \"run\": \"teastore-registry\"\n            }\n        },\n        \"template\": {\n            \"metadata\": {\n                \"creationTimestamp\": null,\n                \"labels\": {\n                    \"app\": \"teastore\",\n                    \"npg-application\": \"teastore\",\n                    \"pod-template-hash\": \"6d66d6bc8d\",\n                    \"run\": \"teastore-registry\"\n                }\n            },\n            \"spec\": {\n                \"containers\": [\n                    {\n                        \"env\": [\n                            {\n                                \"name\": \"CATALINA_OPTS\",\n                                \"value\": \"-Xms64m -Xmx256m\"\n                            }\n                        ],\n                        \"image\": \"descartesresearch/teastore-registry:1.4.2@sha256:25000aa7fb7c1798febd464805d363a402cfe4a26877eb4d50874689efcc3e2f\",\n                        \"imagePullPolicy\": \"IfNotPresent\",\n                        \"name\": \"teastore-registry\",\n                        \"ports\": [\n                            {\n                                \"containerPort\": 8080,\n                                \"protocol\": \"TCP\"\n                            }\n                        ],\n                        \"readinessProbe\": {\n                            \"failureThreshold\": 12,\n                            \"periodSeconds\": 5,\n                            \"successThreshold\": 1,\n                            \"tcpSocket\": {\n                                \"port\": 8080\n                            },\n                            \"timeoutSeconds\": 2\n                        },\n                        \"resources\": {\n                            \"limits\": {\n                                \"cpu\": \"1\",\n                                \"memory\": \"768Mi\"\n                            },\n                            \"requests\": {\n                                \"cpu\": \"50m\",\n                                \"memory\": \"256Mi\"\n                            }\n                        },\n                        \"terminationMessagePath\": \"/dev/termination-log\",\n                        \"terminationMessagePolicy\": \"File\"\n                    }\n                ],\n                \"dnsPolicy\": \"ClusterFirst\",\n                \"restartPolicy\": \"Always\",\n                \"schedulerName\": \"default-scheduler\",\n                \"securityContext\": {},\n                \"terminationGracePeriodSeconds\": 30\n            }\n        }\n    },\n    \"status\": {\n        \"availableReplicas\": 1,\n        \"fullyLabeledReplicas\": 1,\n        \"observedGeneration\": 1,\n        \"readyReplicas\": 1,\n        \"replicas\": 1\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T01:56:38.904654+00:00",
+  "durationSeconds": 0.09400000001187436
+}

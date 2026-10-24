@@ -1,0 +1,242 @@
+[
+  {
+    "id": "peer-mismatch",
+    "operator": "M08",
+    "mutation": {
+      "resource": "NetworkPolicy/kltn-s4-online-boutique/app-adservice",
+      "path": [
+        "spec",
+        "ingress",
+        0,
+        "from"
+      ],
+      "action": "replace",
+      "before": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "nonexistent"
+            }
+          }
+        }
+      ]
+    },
+    "baselineSha256": "bb60afa505c80a6d67debe06e9b69a4d4f96f749ba013125be643346ceb92140",
+    "afterSha256": "b9c4729327fda637059488f3983ac07f756ba6e8beaa5bfa769111952154ab52",
+    "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+    "expected": {
+      "apiValid": true,
+      "labels": {
+        "r001": "match",
+        "r002": "match",
+        "r003": "match",
+        "r004": "match",
+        "r005": "match",
+        "r006": "match",
+        "r007": "match",
+        "r008": "under-permission",
+        "r009": "match",
+        "r010": "match",
+        "r011": "match",
+        "r012": "match",
+        "r013": "match",
+        "r014": "match",
+        "r015": "match",
+        "r016": "match",
+        "r017": "match",
+        "r018": "match",
+        "r019": "match",
+        "r020": "match",
+        "r021": "match",
+        "r022": "match",
+        "r023": "match",
+        "r024": "match",
+        "r025": "match",
+        "r026": "match",
+        "r027": "match"
+      },
+      "affectedRelationIds": [
+        "r008"
+      ]
+    },
+    "review": {
+      "decision": "pending",
+      "evaluationEligible": false,
+      "reviewers": []
+    },
+    "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review."
+  },
+  {
+    "id": "extra-peer",
+    "operator": "M05",
+    "mutation": {
+      "resource": "NetworkPolicy/kltn-s4-online-boutique/app-adservice",
+      "path": [
+        "spec",
+        "ingress",
+        0,
+        "from"
+      ],
+      "action": "replace",
+      "before": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        },
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-helper": "npg-outsider"
+            }
+          }
+        }
+      ]
+    },
+    "baselineSha256": "bb60afa505c80a6d67debe06e9b69a4d4f96f749ba013125be643346ceb92140",
+    "afterSha256": "e7d33529f664c44a21c0274448bd1359e32f674f7536f615dfa2542b4ad898bf",
+    "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+    "expected": {
+      "apiValid": true,
+      "labels": {
+        "r001": "match",
+        "r002": "match",
+        "r003": "match",
+        "r004": "match",
+        "r005": "match",
+        "r006": "match",
+        "r007": "match",
+        "r008": "match",
+        "r009": "match",
+        "r010": "match",
+        "r011": "match",
+        "r012": "match",
+        "r013": "match",
+        "r014": "match",
+        "r015": "match",
+        "r016": "match",
+        "r017": "over-permission",
+        "r018": "match",
+        "r019": "match",
+        "r020": "match",
+        "r021": "match",
+        "r022": "match",
+        "r023": "match",
+        "r024": "match",
+        "r025": "match",
+        "r026": "match",
+        "r027": "match"
+      },
+      "affectedRelationIds": [
+        "r017"
+      ]
+    },
+    "review": {
+      "decision": "pending",
+      "evaluationEligible": false,
+      "reviewers": []
+    },
+    "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review."
+  },
+  {
+    "id": "equivalent-peer",
+    "operator": "C04-style",
+    "mutation": {
+      "resource": "NetworkPolicy/kltn-s4-online-boutique/app-adservice",
+      "path": [
+        "spec",
+        "ingress",
+        0,
+        "from"
+      ],
+      "action": "replace",
+      "before": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        },
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        }
+      ]
+    },
+    "baselineSha256": "bb60afa505c80a6d67debe06e9b69a4d4f96f749ba013125be643346ceb92140",
+    "afterSha256": "66306b1c27084ab75d02938db1cd1673011632f4bf94c5946dcc44e2752637a2",
+    "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+    "expected": {
+      "apiValid": true,
+      "labels": {
+        "r001": "match",
+        "r002": "match",
+        "r003": "match",
+        "r004": "match",
+        "r005": "match",
+        "r006": "match",
+        "r007": "match",
+        "r008": "match",
+        "r009": "match",
+        "r010": "match",
+        "r011": "match",
+        "r012": "match",
+        "r013": "match",
+        "r014": "match",
+        "r015": "match",
+        "r016": "match",
+        "r017": "match",
+        "r018": "match",
+        "r019": "match",
+        "r020": "match",
+        "r021": "match",
+        "r022": "match",
+        "r023": "match",
+        "r024": "match",
+        "r025": "match",
+        "r026": "match",
+        "r027": "match"
+      },
+      "affectedRelationIds": []
+    },
+    "review": {
+      "decision": "pending",
+      "evaluationEligible": false,
+      "reviewers": []
+    },
+    "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review."
+  }
+]

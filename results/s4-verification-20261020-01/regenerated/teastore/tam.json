@@ -1,0 +1,268 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "TargetAccessMatrix",
+  "metadata": {
+    "name": "teastore",
+    "revision": "s4-candidate-1"
+  },
+  "workloads": [
+    {
+      "id": "teastore-auth",
+      "kind": "Deployment",
+      "name": "teastore-auth",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "app": "teastore",
+        "run": "teastore-auth"
+      }
+    },
+    {
+      "id": "teastore-db",
+      "kind": "Deployment",
+      "name": "teastore-db",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "app": "teastore",
+        "run": "teastore-db"
+      }
+    },
+    {
+      "id": "teastore-image",
+      "kind": "Deployment",
+      "name": "teastore-image",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "app": "teastore",
+        "run": "teastore-image"
+      }
+    },
+    {
+      "id": "teastore-persistence",
+      "kind": "Deployment",
+      "name": "teastore-persistence",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "app": "teastore",
+        "run": "teastore-persistence"
+      }
+    },
+    {
+      "id": "teastore-recommender",
+      "kind": "Deployment",
+      "name": "teastore-recommender",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "app": "teastore",
+        "run": "teastore-recommender"
+      }
+    },
+    {
+      "id": "teastore-registry",
+      "kind": "Deployment",
+      "name": "teastore-registry",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "app": "teastore",
+        "run": "teastore-registry"
+      }
+    },
+    {
+      "id": "teastore-webui",
+      "kind": "Deployment",
+      "name": "teastore-webui",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "app": "teastore",
+        "run": "teastore-webui"
+      }
+    },
+    {
+      "id": "npg-witness",
+      "kind": "Deployment",
+      "name": "npg-witness",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "npg-helper": "npg-witness"
+      }
+    },
+    {
+      "id": "npg-outsider",
+      "kind": "Deployment",
+      "name": "npg-outsider",
+      "namespace": "kltn-s4-teastore",
+      "matchLabels": {
+        "npg-helper": "npg-outsider"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source": "teastore-auth",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r001"
+    },
+    {
+      "source": "teastore-auth",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r002"
+    },
+    {
+      "source": "teastore-image",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r003"
+    },
+    {
+      "source": "teastore-image",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r004"
+    },
+    {
+      "source": "teastore-persistence",
+      "destination": "teastore-db",
+      "port": 3306,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r005"
+    },
+    {
+      "source": "teastore-persistence",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r006"
+    },
+    {
+      "source": "teastore-recommender",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r007"
+    },
+    {
+      "source": "teastore-recommender",
+      "destination": "teastore-recommender",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r008"
+    },
+    {
+      "source": "teastore-recommender",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r009"
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-auth",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r010"
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-image",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r011"
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r012"
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-recommender",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r013"
+    },
+    {
+      "source": "teastore-webui",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r014"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "teastore-auth",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r015"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "teastore-db",
+      "port": 3306,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r016"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "teastore-image",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r017"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "teastore-persistence",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r018"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "teastore-recommender",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r019"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "teastore-registry",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r020"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "teastore-webui",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r021"
+    }
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "ObservedAccessMatrix",
+  "metadata": {
+    "runId": "run-1c305892c6c64b239929308200fff28b",
+    "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c"
+  },
+  "strategy": "full-matrix",
+  "config": {
+    "attempts": 1,
+    "timeoutSeconds": 1,
+    "retryIntervalSeconds": 0.2,
+    "settleSeconds": 0
+  },
+  "plan": [
+    {
+      "id": "probe-1",
+      "relationId": "r001",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "15cab144-4946-4c0e-8491-4925caa356c3",
+        "ip": "10.244.0.126",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "5b659cf586",
+          "run": "teastore-auth"
+        },
+        "pod": "npg-1c305892c6c6-0"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "0181bf69-8e3a-4bc2-89dd-ca6e8a20babd",
+        "ip": "10.244.0.235",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "754b95647c",
+          "run": "teastore-persistence"
+        },
+        "pod": "teastore-persistence-754b95647c-zzkjd"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-2",
+      "relationId": "r002",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "15cab144-4946-4c0e-8491-4925caa356c3",
+        "ip": "10.244.0.126",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "5b659cf586",
+          "run": "teastore-auth"
+        },
+        "pod": "npg-1c305892c6c6-0"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "1fda37cd-e70c-4dc7-aa9e-f42708db1568",
+        "ip": "10.244.0.95",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "7596f58cb9",
+          "run": "teastore-registry"
+        },
+        "pod": "teastore-registry-7596f58cb9-qdkpb"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-3",
+      "relationId": "r003",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "cc8f8aee-a992-4e92-9f79-635ca516af79",
+        "ip": "10.244.0.107",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "58fdcb6f44",
+          "run": "teastore-image"
+        },
+        "pod": "npg-1c305892c6c6-1"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "0181bf69-8e3a-4bc2-89dd-ca6e8a20babd",
+        "ip": "10.244.0.235",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "754b95647c",
+          "run": "teastore-persistence"
+        },
+        "pod": "teastore-persistence-754b95647c-zzkjd"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-4",
+      "relationId": "r004",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "cc8f8aee-a992-4e92-9f79-635ca516af79",
+        "ip": "10.244.0.107",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "58fdcb6f44",
+          "run": "teastore-image"
+        },
+        "pod": "npg-1c305892c6c6-1"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "1fda37cd-e70c-4dc7-aa9e-f42708db1568",
+        "ip": "10.244.0.95",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "7596f58cb9",
+          "run": "teastore-registry"
+        },
+        "pod": "teastore-registry-7596f58cb9-qdkpb"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-5",
+      "relationId": "r005",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "6818601b-2920-4dbd-919e-6dc9e73ed8e0",
+        "ip": "10.244.0.246",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "754b95647c",
+          "run": "teastore-persistence"
+        },
+        "pod": "npg-1c305892c6c6-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "bb6af852-aacf-4e8a-a54c-718036b18fb4",
+        "ip": "10.244.0.1",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "6fcfdc4fbc",
+          "run": "teastore-db"
+        },
+        "pod": "teastore-db-6fcfdc4fbc-vhn76"
+      },
+      "port": 3306,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-6",
+      "relationId": "r006",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "6818601b-2920-4dbd-919e-6dc9e73ed8e0",
+        "ip": "10.244.0.246",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "754b95647c",
+          "run": "teastore-persistence"
+        },
+        "pod": "npg-1c305892c6c6-2"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "1fda37cd-e70c-4dc7-aa9e-f42708db1568",
+        "ip": "10.244.0.95",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "7596f58cb9",
+          "run": "teastore-registry"
+        },
+        "pod": "teastore-registry-7596f58cb9-qdkpb"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-7",
+      "relationId": "r007",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "87f7db9e-9c55-47e7-852c-986331ba9dbc",
+        "ip": "10.244.0.99",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "8686964bf4",
+          "run": "teastore-recommender"
+        },
+        "pod": "npg-1c305892c6c6-3"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "0181bf69-8e3a-4bc2-89dd-ca6e8a20babd",
+        "ip": "10.244.0.235",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "754b95647c",
+          "run": "teastore-persistence"
+        },
+        "pod": "teastore-persistence-754b95647c-zzkjd"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-8",
+      "relationId": "r008",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "87f7db9e-9c55-47e7-852c-986331ba9dbc",
+        "ip": "10.244.0.99",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "8686964bf4",
+          "run": "teastore-recommender"
+        },
+        "pod": "npg-1c305892c6c6-3"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "17320ff1-4cfe-49b2-bba8-57978337e14b",
+        "ip": "10.244.0.167",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "8686964bf4",
+          "run": "teastore-recommender"
+        },
+        "pod": "teastore-recommender-8686964bf4-lvf4x"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-9",
+      "relationId": "r009",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "87f7db9e-9c55-47e7-852c-986331ba9dbc",
+        "ip": "10.244.0.99",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "8686964bf4",
+          "run": "teastore-recommender"
+        },
+        "pod": "npg-1c305892c6c6-3"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "1fda37cd-e70c-4dc7-aa9e-f42708db1568",
+        "ip": "10.244.0.95",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "7596f58cb9",
+          "run": "teastore-registry"
+        },
+        "pod": "teastore-registry-7596f58cb9-qdkpb"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-10",
+      "relationId": "r010",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "efb8284b-ad8c-4f4e-b172-1372badf8078",
+        "ip": "10.244.0.168",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "578bd49566",
+          "run": "teastore-webui"
+        },
+        "pod": "npg-1c305892c6c6-4"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "94676904-8394-4b4e-9b8a-18066b418f56",
+        "ip": "10.244.0.230",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "5b659cf586",
+          "run": "teastore-auth"
+        },
+        "pod": "teastore-auth-5b659cf586-sd49p"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-11",
+      "relationId": "r011",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "efb8284b-ad8c-4f4e-b172-1372badf8078",
+        "ip": "10.244.0.168",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "578bd49566",
+          "run": "teastore-webui"
+        },
+        "pod": "npg-1c305892c6c6-4"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "d3e3dfb9-a989-48a6-8063-8ffff001318b",
+        "ip": "10.244.0.21",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "58fdcb6f44",
+          "run": "teastore-image"
+        },
+        "pod": "teastore-image-58fdcb6f44-cjhjh"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-12",
+      "relationId": "r012",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "efb8284b-ad8c-4f4e-b172-1372badf8078",
+        "ip": "10.244.0.168",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "578bd49566",
+          "run": "teastore-webui"
+        },
+        "pod": "npg-1c305892c6c6-4"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "0181bf69-8e3a-4bc2-89dd-ca6e8a20babd",
+        "ip": "10.244.0.235",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "754b95647c",
+          "run": "teastore-persistence"
+        },
+        "pod": "teastore-persistence-754b95647c-zzkjd"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-13",
+      "relationId": "r013",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "efb8284b-ad8c-4f4e-b172-1372badf8078",
+        "ip": "10.244.0.168",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "578bd49566",
+          "run": "teastore-webui"
+        },
+        "pod": "npg-1c305892c6c6-4"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "17320ff1-4cfe-49b2-bba8-57978337e14b",
+        "ip": "10.244.0.167",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "8686964bf4",
+          "run": "teastore-recommender"
+        },
+        "pod": "teastore-recommender-8686964bf4-lvf4x"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-14",
+      "relationId": "r014",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "efb8284b-ad8c-4f4e-b172-1372badf8078",
+        "ip": "10.244.0.168",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "578bd49566",
+          "run": "teastore-webui"
+        },
+        "pod": "npg-1c305892c6c6-4"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "1fda37cd-e70c-4dc7-aa9e-f42708db1568",
+        "ip": "10.244.0.95",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "7596f58cb9",
+          "run": "teastore-registry"
+        },
+        "pod": "teastore-registry-7596f58cb9-qdkpb"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-15",
+      "relationId": "r015",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "3185af87-e023-4ac9-932a-3850920ad83c",
+        "ip": "10.244.0.173",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-1c305892c6c6-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "94676904-8394-4b4e-9b8a-18066b418f56",
+        "ip": "10.244.0.230",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "5b659cf586",
+          "run": "teastore-auth"
+        },
+        "pod": "teastore-auth-5b659cf586-sd49p"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-16",
+      "relationId": "r016",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "3185af87-e023-4ac9-932a-3850920ad83c",
+        "ip": "10.244.0.173",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-1c305892c6c6-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "bb6af852-aacf-4e8a-a54c-718036b18fb4",
+        "ip": "10.244.0.1",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "6fcfdc4fbc",
+          "run": "teastore-db"
+        },
+        "pod": "teastore-db-6fcfdc4fbc-vhn76"
+      },
+      "port": 3306,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-17",
+      "relationId": "r017",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "3185af87-e023-4ac9-932a-3850920ad83c",
+        "ip": "10.244.0.173",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-1c305892c6c6-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "d3e3dfb9-a989-48a6-8063-8ffff001318b",
+        "ip": "10.244.0.21",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "58fdcb6f44",
+          "run": "teastore-image"
+        },
+        "pod": "teastore-image-58fdcb6f44-cjhjh"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-18",
+      "relationId": "r018",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "3185af87-e023-4ac9-932a-3850920ad83c",
+        "ip": "10.244.0.173",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-1c305892c6c6-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "0181bf69-8e3a-4bc2-89dd-ca6e8a20babd",
+        "ip": "10.244.0.235",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "754b95647c",
+          "run": "teastore-persistence"
+        },
+        "pod": "teastore-persistence-754b95647c-zzkjd"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-19",
+      "relationId": "r019",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "3185af87-e023-4ac9-932a-3850920ad83c",
+        "ip": "10.244.0.173",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-1c305892c6c6-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "17320ff1-4cfe-49b2-bba8-57978337e14b",
+        "ip": "10.244.0.167",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "8686964bf4",
+          "run": "teastore-recommender"
+        },
+        "pod": "teastore-recommender-8686964bf4-lvf4x"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-20",
+      "relationId": "r020",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "3185af87-e023-4ac9-932a-3850920ad83c",
+        "ip": "10.244.0.173",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-1c305892c6c6-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "1fda37cd-e70c-4dc7-aa9e-f42708db1568",
+        "ip": "10.244.0.95",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "7596f58cb9",
+          "run": "teastore-registry"
+        },
+        "pod": "teastore-registry-7596f58cb9-qdkpb"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-21",
+      "relationId": "r021",
+      "source": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "3185af87-e023-4ac9-932a-3850920ad83c",
+        "ip": "10.244.0.173",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "npg-helper": "npg-outsider",
+          "pod-template-hash": "b88785484"
+        },
+        "pod": "npg-1c305892c6c6-6"
+      },
+      "destination": {
+        "namespace": "kltn-s4-teastore",
+        "uid": "dd906c13-59a8-420d-bdfa-c56dc64c5961",
+        "ip": "10.244.0.70",
+        "node": "netpolguard-control-plane",
+        "labels": {
+          "app": "teastore",
+          "npg-application": "teastore",
+          "pod-template-hash": "578bd49566",
+          "run": "teastore-webui"
+        },
+        "pod": "teastore-webui-578bd49566-g29mm"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    }
+  ],
+  "attempts": [
+    {
+      "probeId": "probe-1",
+      "number": 1,
+      "startedAt": "2026-10-23T01:52:40.791722+00:00",
+      "finishedAt": "2026-10-23T01:52:40.792513+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-2",
+      "number": 1,
+      "startedAt": "2026-10-23T01:52:43.283843+00:00",
+      "finishedAt": "2026-10-23T01:52:43.284144+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-3",
+      "number": 1,
+      "startedAt": "2026-10-23T01:52:45.791880+00:00",
+      "finishedAt": "2026-10-23T01:52:45.792118+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-4",
+      "number": 1,
+      "startedAt": "2026-10-23T01:52:48.254948+00:00",
+      "finishedAt": "2026-10-23T01:52:48.255421+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-5",
+      "number": 1,
+      "startedAt": "2026-10-23T01:52:50.711763+00:00",
+      "finishedAt": "2026-10-23T01:52:50.712249+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-6",
+      "number": 1,
+      "startedAt": "2026-10-23T01:52:53.052783+00:00",
+      "finishedAt": "2026-10-23T01:52:53.053324+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-7",
+      "number": 1,
+      "startedAt": "2026-10-23T01:52:55.475737+00:00",
+      "finishedAt": "2026-10-23T01:52:55.476148+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-8",
+      "number": 1,
+      "startedAt": "2026-10-23T01:52:57.904430+00:00",
+      "finishedAt": "2026-10-23T01:52:57.904812+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-9",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:00.247143+00:00",
+      "finishedAt": "2026-10-23T01:53:00.247406+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-10",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:02.987511+00:00",
+      "finishedAt": "2026-10-23T01:53:02.987895+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-11",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:05.736651+00:00",
+      "finishedAt": "2026-10-23T01:53:05.737006+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-12",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:08.289820+00:00",
+      "finishedAt": "2026-10-23T01:53:08.290137+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-13",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:10.659953+00:00",
+      "finishedAt": "2026-10-23T01:53:10.660269+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-14",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:13.052455+00:00",
+      "finishedAt": "2026-10-23T01:53:13.052755+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-15",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:15.442723+00:00",
+      "finishedAt": "2026-10-23T01:53:16.443394+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-16",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:19.061909+00:00",
+      "finishedAt": "2026-10-23T01:53:20.063123+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-17",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:22.685539+00:00",
+      "finishedAt": "2026-10-23T01:53:23.686658+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": false
+      }
+    },
+    {
+      "probeId": "probe-18",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:26.453769+00:00",
+      "finishedAt": "2026-10-23T01:53:27.455101+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-19",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:30.146973+00:00",
+      "finishedAt": "2026-10-23T01:53:31.148330+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-20",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:34.322153+00:00",
+      "finishedAt": "2026-10-23T01:53:35.323455+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-21",
+      "number": 1,
+      "startedAt": "2026-10-23T01:53:38.017218+00:00",
+      "finishedAt": "2026-10-23T01:53:39.017973+00:00",
+      "outcome": "timeout",
+      "reason": "timeout",
+      "checks": {
+        "workloadsReady": false,
+        "policySettled": false,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    }
+  ]
+}

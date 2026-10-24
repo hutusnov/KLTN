@@ -1,0 +1,21 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    "C:\\Users\\Admin\\Desktop\\KLTN\\.kube\\netpolguard.config",
+    "delete",
+    "namespace",
+    "kltn-s4-teastore",
+    "--wait=true",
+    "--timeout=120s"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-23T01:54:07.965749+00:00",
+  "stdout": "namespace \"kltn-s4-teastore\" deleted\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T01:54:51.473023+00:00",
+  "durationSeconds": 43.5
+}

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    ".kube/netpolguard.config",
+    "get",
+    "ciliumnetworkpolicies",
+    "-A",
+    "-o",
+    "json"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T02:13:16.564400+00:00",
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"items\": [],\n    \"kind\": \"List\",\n    \"metadata\": {\n        \"resourceVersion\": \"\"\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T02:13:16.659944+00:00",
+  "durationSeconds": 0.09399999998277053
+}

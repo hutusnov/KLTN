@@ -1,0 +1,22 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    "C:\\Users\\Admin\\Desktop\\KLTN\\.kube\\netpolguard.config",
+    "get",
+    "namespace",
+    "--field-selector",
+    "metadata.name=kltn-s4-online-boutique",
+    "-o",
+    "json"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T01:58:13.169767+00:00",
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"items\": [\n        {\n            \"apiVersion\": \"v1\",\n            \"kind\": \"Namespace\",\n            \"metadata\": {\n                \"annotations\": {\n                    \"netpolguard.io/experiment-run\": \"5fe9ee42629d401494b6ae62a1fffb89\"\n                },\n                \"creationTimestamp\": \"2026-10-20T01:45:37Z\",\n                \"deletionTimestamp\": \"2026-10-20T01:57:32Z\",\n                \"labels\": {\n                    \"kubernetes.io/metadata.name\": \"kltn-s4-online-boutique\"\n                },\n                \"name\": \"kltn-s4-online-boutique\",\n                \"resourceVersion\": \"87014\",\n                \"uid\": \"a7fae0e0-8843-41b7-bb93-7e2241f55357\"\n            },\n            \"spec\": {\n                \"finalizers\": [\n                    \"kubernetes\"\n                ]\n            },\n            \"status\": {\n                \"conditions\": [\n                    {\n                        \"lastTransitionTime\": \"2026-10-20T01:57:37Z\",\n                        \"message\": \"All resources successfully discovered\",\n                        \"reason\": \"ResourcesDiscovered\",\n                        \"status\": \"False\",\n                        \"type\": \"NamespaceDeletionDiscoveryFailure\"\n                    },\n                    {\n                        \"lastTransitionTime\": \"2026-10-20T01:57:37Z\",\n                        \"message\": \"All legacy kube types successfully parsed\",\n                        \"reason\": \"ParsedGroupVersions\",\n                        \"status\": \"False\",\n                        \"type\": \"NamespaceDeletionGroupVersionParsingFailure\"\n                    },\n                    {\n                        \"lastTransitionTime\": \"2026-10-20T01:57:37Z\",\n                        \"message\": \"All content successfully deleted, may be waiting on finalization\",\n                        \"reason\": \"ContentDeleted\",\n                        \"status\": \"False\",\n                        \"type\": \"NamespaceDeletionContentFailure\"\n                    },\n                    {\n                        \"lastTransitionTime\": \"2026-10-20T01:57:37Z\",\n                        \"message\": \"All content successfully removed\",\n                        \"reason\": \"ContentRemoved\",\n                        \"status\": \"False\",\n                        \"type\": \"NamespaceContentRemaining\"\n                    },\n                    {\n                        \"lastTransitionTime\": \"2026-10-20T01:57:37Z\",\n                        \"message\": \"All content-preserving finalizers finished\",\n                        \"reason\": \"ContentHasNoFinalizers\",\n                        \"status\": \"False\",\n                        \"type\": \"NamespaceFinalizersRemaining\"\n                    }\n                ],\n                \"phase\": \"Terminating\"\n            }\n        }\n    ],\n    \"kind\": \"List\",\n    \"metadata\": {\n        \"resourceVersion\": \"\"\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T01:58:13.302974+00:00",
+  "durationSeconds": 0.125
+}

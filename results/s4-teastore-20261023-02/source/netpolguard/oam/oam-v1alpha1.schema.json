@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NetPolGuard OAM v1alpha1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "strategy",
+    "config",
+    "plan",
+    "attempts"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "netpolguard/v1alpha1"
+    },
+    "kind": {
+      "const": "ObservedAccessMatrix"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "tamSha256"
+      ],
+      "properties": {
+        "runId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+        },
+        "tamSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+        }
+      }
+    },
+    "strategy": {
+      "enum": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempts",
+        "timeoutSeconds",
+        "retryIntervalSeconds",
+        "settleSeconds"
+      ],
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "timeoutSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "retryIntervalSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "settleSeconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "relationId",
+          "source",
+          "destination",
+          "port",
+          "protocol"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "relationId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "source": {
+            "$ref": "#/$defs/identity"
+          },
+          "destination": {
+            "$ref": "#/$defs/identity"
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "protocol": {
+            "enum": [
+              "TCP",
+              "UDP"
+            ]
+          }
+        }
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "probeId",
+          "number",
+          "startedAt",
+          "finishedAt",
+          "outcome",
+          "reason",
+          "checks"
+        ],
+        "properties": {
+          "probeId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "startedAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?(Z|[+-]\\d{2}:\\d{2})$(?![\\s\\S])"
+          },
+          "finishedAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?(Z|[+-]\\d{2}:\\d{2})$(?![\\s\\S])"
+          },
+          "outcome": {
+            "enum": [
+              "connected",
+              "response",
+              "timeout",
+              "refused",
+              "error"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "checks": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "workloadsReady",
+              "listenerVerified",
+              "controlsHealthy",
+              "policySettled"
+            ],
+            "properties": {
+              "workloadsReady": {
+                "type": "boolean"
+              },
+              "listenerVerified": {
+                "type": "boolean"
+              },
+              "controlsHealthy": {
+                "type": "boolean"
+              },
+              "policySettled": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "pod",
+        "uid",
+        "ip",
+        "node",
+        "labels"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "pod": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "ip": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "node": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -11,10 +11,14 @@ Prototype nghiên cứu kiểm thử hồi quy NetworkPolicy theo ý định k�
 - Job 3.3: [taxonomy và mutation operators](docs/mutation-operators.md), bộ ca có guard và expected drift.
 - Job 3.4: [ground-truth mutation cases](docs/ground-truth-cases.md), kiểm chứng nhãn và quy tắc chấm điểm.
 - Job 4.1 (phạm vi offline): `run-offline` dùng chung CLI với `probe`; [hướng dẫn](docs/offline-orchestration.md).
+- Job 4.3: [ứng dụng benchmark và baseline](docs/benchmark-applications.md), bundle TeaStore/Online Boutique/Train Ticket có source và image lock.
+- Job 4.4: [mutation injector và experiment runner](docs/mutation-experiment-runner.md), đo bằng TAM/OAM chính, reset có guard, raw/summary tách riêng.
 
 Tuần 3–4: bắt đầu tại [bộ hồ sơ Sprint 2](docs/sprint-2/README.md). Mỗi mục 2.1–2.5 có tổng hợp kiến thức, nội dung thực hiện, kết quả và giới hạn riêng.
 
 Tuần 5–6: [bộ hồ sơ Sprint 3](docs/sprint-3/README.md) liên kết mục 3.1–3.4, corpus mutation và bằng chứng kiểm tra. Corpus hiện hành nằm ở `benchmarks/mutations/v2`; nhãn chưa qua review độc lập vẫn được giữ ở trạng thái pending.
+
+Tuần 7–8: [bộ hồ sơ Sprint 4](docs/sprint-4/README.md) ghi trạng thái từng ứng dụng và bằng chứng mới. Source pinning, unit test và API dry-run không thay thế baseline OAM khớp TAM; Train Ticket cần testbed đủ tài nguyên trước khi được công nhận.
 
 Đã hợp nhất probe Pod chuyên dụng và Cilium readiness barrier vào `src/netpolguard/runtime`, nối với TAM/OAM v1alpha1 qua lệnh `probe`. Fixture lab nằm ở `examples/runtime`, kịch bản chạy ở `scripts/run_s2_lab.py`. Kết quả lab nhỏ không thay thế benchmark hay chứng minh độ chính xác tổng quát.
 

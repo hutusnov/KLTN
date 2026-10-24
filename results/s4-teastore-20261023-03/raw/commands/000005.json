@@ -1,0 +1,21 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    "C:\\Users\\Admin\\Desktop\\KLTN\\.kube\\netpolguard.config",
+    "create",
+    "-f",
+    "-",
+    "-o",
+    "json"
+  ],
+  "stdin": "{\"apiVersion\": \"v1\", \"kind\": \"Namespace\", \"metadata\": {\"name\": \"kltn-s4-teastore\", \"annotations\": {\"netpolguard.io/experiment-run\": \"db7cd163c6254ee589087a12df50d57e\"}}}",
+  "startedAt": "2026-10-23T02:22:50.528000+00:00",
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Namespace\",\n    \"metadata\": {\n        \"annotations\": {\n            \"netpolguard.io/experiment-run\": \"db7cd163c6254ee589087a12df50d57e\"\n        },\n        \"creationTimestamp\": \"2026-10-23T02:22:50Z\",\n        \"labels\": {\n            \"kubernetes.io/metadata.name\": \"kltn-s4-teastore\"\n        },\n        \"name\": \"kltn-s4-teastore\",\n        \"resourceVersion\": \"106740\",\n        \"uid\": \"e982353a-19e4-40a4-b94d-a48fef99a487\"\n    },\n    \"spec\": {\n        \"finalizers\": [\n            \"kubernetes\"\n        ]\n    },\n    \"status\": {\n        \"phase\": \"Active\"\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-23T02:22:50.640309+00:00",
+  "durationSeconds": 0.10899999999674037
+}

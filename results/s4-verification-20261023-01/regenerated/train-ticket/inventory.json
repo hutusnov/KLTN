@@ -1,0 +1,4358 @@
+{
+  "deployments": [
+    {
+      "name": "rabbitmq",
+      "selector": {
+        "matchLabels": {
+          "app": "rabbitmq"
+        }
+      },
+      "containers": [
+        {
+          "name": "rabbitmq",
+          "image": "rabbitmq:3.8.34@sha256:5e859a09297ff0532312d5a95d4cf87b524991b265df0b7e3111be0db1391360",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 5672
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "200Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 5672
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-admin-basic-info-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-admin-basic-info-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-admin-basic-info-service",
+          "image": "codewisdom/ts-admin-basic-info-service:0.2.0@sha256:e88f8ffd9c0af2ccf9350359f46560c29bf60fb91c51391dd1b3db323dce63e5",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18767
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18767
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-admin-order-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-admin-order-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-admin-order-service",
+          "image": "codewisdom/ts-admin-order-service:0.2.0@sha256:5d3ae4a5c9e0eb9fc1942fd98f72b528c76e7ea06baa346315bb37e34596cc32",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16112
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16112
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-admin-route-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-admin-route-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-admin-route-service",
+          "image": "codewisdom/ts-admin-route-service:0.2.0@sha256:5168a26c75250ccd451ff162497bd58a6beb9926f24ee2a41b8ce5a43cfc656d",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16113
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16113
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-admin-travel-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-admin-travel-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-admin-travel-service",
+          "image": "codewisdom/ts-admin-travel-service:0.2.0@sha256:72ba51cd13a80222ec7e1cd73e362c8daef863fba4e7ec982d4848cea16a99f6",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16114
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16114
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-admin-user-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-admin-user-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-admin-user-service",
+          "image": "codewisdom/ts-admin-user-service:0.2.0@sha256:897e9a43f40f0829d6539c326778ef5a04bae227e47e2015e8073cf2bc46972f",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16115
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16115
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-assurance-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-assurance-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-assurance-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-assurance-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-assurance-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-assurance-service",
+          "image": "codewisdom/ts-assurance-service:0.2.0@sha256:e4b372ab756b05242a75fedf274078b660c4669929d4f8dc2be4a4fd716398fa",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18888
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18888
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-auth-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-auth-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-auth-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-auth-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-auth-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-auth-service",
+          "image": "codewisdom/ts-auth-service:0.2.0@sha256:f7287c148d06059fd839193d52cf0876cd7c8c85934408e0d9ce45a525ac6170",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12340
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12340
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-avatar-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-avatar-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-avatar-service",
+          "image": "codewisdom/ts-avatar-service:0.2.0@sha256:5451d53601b5138f4cf0ec0216bced7f4f5e2ea44bfef010f1d5146069a7c9b8",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 17001
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "200Mi"
+            },
+            "limits": {
+              "cpu": "200m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 17001
+            },
+            "initialDelaySeconds": 160,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-basic-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-basic-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-basic-service",
+          "image": "codewisdom/ts-basic-service:0.2.0@sha256:5d9c0dd7bf47e8575e8d9b456cc6576abac836d62c69ab1989f97bdcc716b102",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 15680
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 15680
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-cancel-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-cancel-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-cancel-service",
+          "image": "codewisdom/ts-cancel-service:0.2.0@sha256:cb7af64f6d3db594c4bd471ac2838bc28c0e3a931b07e282cbe0966daac487ac",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18885
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18885
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-config-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-config-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-config-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-config-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-config-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-config-service",
+          "image": "codewisdom/ts-config-service:0.2.0@sha256:ef4d97356de59ef1ef0a857fd2ad6019d0f3eb41930ffe2d622efe13356d7513",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 15679
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 15679
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-consign-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-consign-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-consign-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-consign-price-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-consign-price-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-consign-price-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-consign-price-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-consign-price-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-consign-price-service",
+          "image": "codewisdom/ts-consign-price-service:0.2.0@sha256:f649b8c3f32e4cc6a8bc24530b58947936e471fe07fae5b5326d7f0c8facb76a",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16110
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16110
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-consign-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-consign-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-consign-service",
+          "image": "codewisdom/ts-consign-service:0.2.0@sha256:63d854fcf4db806d7bb19e7860730821c99ffc6eb33ed1a3de70480ed4c07731",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16111
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16111
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-contacts-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-contacts-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-contacts-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-contacts-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-contacts-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-contacts-service",
+          "image": "codewisdom/ts-contacts-service:0.2.0@sha256:e4266b118fa9fabe2df09cc4a2e3dcc0b28f83fd1f0067f46bc81261655ef701",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12347
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12347
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-delivery-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-delivery-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-delivery-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-delivery-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-delivery-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-delivery-service",
+          "image": "codewisdom/ts-delivery-service:0.2.0@sha256:bbaf69648d053f9ddae0a68ad0e4f03cf3fad89fad033355734f5b8fc602abe3",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            },
+            {
+              "name": "rabbitmq_host",
+              "value": "rabbitmq"
+            },
+            {
+              "name": "rabbitmq_port",
+              "value": "5672"
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18808
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18808
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-execute-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-execute-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-execute-service",
+          "image": "codewisdom/ts-execute-service:0.2.0@sha256:a078a1e56d09c0e5a3f4fefb0a6e4dee04aec2a810535aa573324cb3d926c904",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12386
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12386
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-food-map-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-food-map-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-food-map-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-food-map-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-food-map-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-food-map-service",
+          "image": "codewisdom/ts-food-map-service:0.2.0@sha256:eeab37b6e9402e12ed16b8879df62af6d64aa0b75e0a8bf98d83ac9c574c3d94",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18855
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18855
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-food-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-food-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-food-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-food-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-food-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-food-service",
+          "image": "codewisdom/ts-food-service:0.2.0@sha256:5f7b28d82c480eb9184e464da7ab87b334f732d79f043475670e2f1bdce9eb2b",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            },
+            {
+              "name": "rabbitmq_host",
+              "value": "rabbitmq"
+            },
+            {
+              "name": "rabbitmq_port",
+              "value": "5672"
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18856
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18856
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-inside-payment-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-inside-payment-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-inside-payment-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-inside-payment-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-inside-payment-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-inside-payment-service",
+          "image": "codewisdom/ts-inside-payment-service:0.2.0@sha256:0d50c1ebd6d68f72095a55f79fb1916fc0753dd7aa83dc292b2fa0bc1348f9e4",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18673
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18673
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-news-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-news-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-news-service",
+          "image": "codewisdom/ts-news-service:0.2.0@sha256:c92d6ec3cf9df30a98e75cb066edf1812189ed27b4ff91ae652f2196071279cb",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12862
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12862
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-notification-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-notification-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-notification-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-notification-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-notification-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-notification-service",
+          "image": "codewisdom/ts-notification-service:0.2.0@sha256:7ebbfec85a0d6f20ee03a59d4b8b9181448aa5cc2287ba8bbc079d927ff89b78",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            },
+            {
+              "name": "email_address",
+              "value": "trainticket_notify@163.com"
+            },
+            {
+              "name": "email_password",
+              "value": "GZKSCXHBOLKMCLDQ"
+            },
+            {
+              "name": "rabbitmq_host",
+              "value": "rabbitmq"
+            },
+            {
+              "name": "rabbitmq_port",
+              "value": "5672"
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 17853
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 17853
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-order-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-order-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-order-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-order-other-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-order-other-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-order-other-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-order-other-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-order-other-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-order-other-service",
+          "image": "codewisdom/ts-order-other-service:0.2.0@sha256:4306fe9da9e5494fa34afcb63a83db4d2c60da139187aa18eb09e5e3b33484d8",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12032
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12032
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-order-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-order-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-order-service",
+          "image": "codewisdom/ts-order-service:0.2.0@sha256:bd587e0bccb9d589f8e7474435857f4c730c1c4a1ff84483526b03086cdfd7e5",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12031
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12031
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-payment-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-payment-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-payment-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-payment-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-payment-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-payment-service",
+          "image": "codewisdom/ts-payment-service:0.2.0@sha256:29ad2bb77da66ff01546a0d5b61f147171c9888b61c2773a6e091d746ff22d5c",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 19001
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 19001
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-preserve-other-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-preserve-other-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-preserve-other-service",
+          "image": "codewisdom/ts-preserve-other-service:0.2.0@sha256:f5ecb74ad4e33278de07f23c48338eeb782abb0517f38758c5d95bf04fd43754",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            },
+            {
+              "name": "rabbitmq_host",
+              "value": "rabbitmq"
+            },
+            {
+              "name": "rabbitmq_port",
+              "value": "5672"
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 14569
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 14569
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-preserve-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-preserve-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-preserve-service",
+          "image": "codewisdom/ts-preserve-service:0.2.0@sha256:822075c882aaa960f879e65008ef5bc13de78e4ee04bc2f9066f9f3615d6d362",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            },
+            {
+              "name": "rabbitmq_host",
+              "value": "rabbitmq"
+            },
+            {
+              "name": "rabbitmq_port",
+              "value": "5672"
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 14568
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 14568
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-price-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-price-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-price-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-price-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-price-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-price-service",
+          "image": "codewisdom/ts-price-service:0.2.0@sha256:5a77b41ee671501f664b88cafb10c1332ade4aba5354ad6dabe2ce0f4dbdbf42",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16579
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16579
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-rebook-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-rebook-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-rebook-service",
+          "image": "codewisdom/ts-rebook-service:0.2.0@sha256:4ba1df5437d638808aaccf4a73b7b78a0c4c551fdd2cc8b357a4e17f58217b06",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18886
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18886
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-route-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-route-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-route-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-route-plan-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-route-plan-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-route-plan-service",
+          "image": "codewisdom/ts-route-plan-service:0.2.0@sha256:66d4dbf681b3784d5e2e12b44920c70988ba6205f9b253b5ffff03b1924c2da3",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 14578
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 14578
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-route-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-route-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-route-service",
+          "image": "codewisdom/ts-route-service:0.2.0@sha256:fc5947172659ad347c6ed56e1b825ee58cb6221aa9ab34b77eb727e232dbbbd5",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 11178
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 11178
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-seat-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-seat-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-seat-service",
+          "image": "codewisdom/ts-seat-service:0.2.0@sha256:36f3a6e292fff895c2b451329691633b2e2d65a1b0c1a4376befdb94f3480db6",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 18898
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 18898
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-security-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-security-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-security-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-security-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-security-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-security-service",
+          "image": "codewisdom/ts-security-service:0.2.0@sha256:16c371ffc9c54a5998f5791758feb1ec9f52306ca1af2d6960eca0477fef8782",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 11188
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 11188
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-station-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-station-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-station-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-station-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-station-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-station-service",
+          "image": "codewisdom/ts-station-service:0.2.0@sha256:1e9ea348b30926c3a31dde87f063a4325f854b123e70c307abe33ea17137f0ea",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12345
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12345
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-ticket-office-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-ticket-office-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-ticket-office-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-ticket-office-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-ticket-office-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-ticket-office-service",
+          "image": "codewisdom/ts-ticket-office-service:0.2.0@sha256:991a4dac9249b48e88a22170ac90b4f0fdd9f6d90b92fca14166310412033ef2",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16108
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16108
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-ticketinfo-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-ticketinfo-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-ticketinfo-service",
+          "image": "codewisdom/ts-ticketinfo-service:0.2.0@sha256:7a682378d1f75f519af25f2004b3fac0bb3cd3768fd23a0b64fc7554e36f7054",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 15681
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 15681
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-train-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-train-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-train-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-train-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-train-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-train-service",
+          "image": "codewisdom/ts-train-service:0.2.0@sha256:5b49d42e8daf389d4f0a787f76f7c424a9aa698a4d711704589b74e84fac54c1",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 14567
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 14567
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-travel-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-travel-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-travel-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-travel-plan-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-travel-plan-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-travel-plan-service",
+          "image": "codewisdom/ts-travel-plan-service:0.2.0@sha256:5dd0b0508abd10bcf6a19b9838d115e8aeb18c1e0a097b9bbd042c2d76445223",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 14322
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 14322
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-travel-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-travel-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-travel-service",
+          "image": "codewisdom/ts-travel-service:0.2.0@sha256:81f47ad871ecfc821bd743519204d12f9792d5a32436b0610128625a673100be",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12346
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12346
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-travel2-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-travel2-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-travel2-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-travel2-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-travel2-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-travel2-service",
+          "image": "codewisdom/ts-travel2-service:0.2.0@sha256:9eb7040808b28fd06db29eb868693156502db4a6ca60caf79d02083e99429e25",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16346
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16346
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-ui-dashboard",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-ui-dashboard"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-ui-dashboard",
+          "image": "codewisdom/ts-ui-dashboard:0.2.0@sha256:a254319b93237c24b5654a39ff508c2d8601792f2620ace564e0cec8e02f9a3f",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 8080
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 8080
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-user-mongo",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-user-mongo"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-user-mongo",
+          "image": "mongo:4.0.28@sha256:4ca81c89ad08f4cfa9906005126112bffe8fb363800466ef5e50f6238f6f6af1",
+          "imagePullPolicy": "IfNotPresent",
+          "ports": [
+            {
+              "containerPort": 27017
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 27017
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-user-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-user-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-user-service",
+          "image": "codewisdom/ts-user-service:0.2.0@sha256:0b2da091156d2351b4c5096e500a811d11194b266dfcfd01c8918f479a3bb0c2",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 12342
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 12342
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-verification-code-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-verification-code-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-verification-code-service",
+          "image": "codewisdom/ts-verification-code-service:0.2.0@sha256:0205442c3e329358cbd2b53f457c88b19f540c8c4520a039d2907d6b09f626df",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 15678
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 15678
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-voucher-mysql",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-voucher-mysql"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-voucher-mysql",
+          "image": "mysql:5.6.35@sha256:c2f3286842500ac9e4f81b638f6c488314d7a81784bc7fd1ba806816d70abb55",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "MYSQL_ROOT_PASSWORD",
+              "value": "root"
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 3306
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "100Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 3306
+            },
+            "periodSeconds": 5,
+            "timeoutSeconds": 2,
+            "failureThreshold": 12
+          }
+        }
+      ],
+      "replicas": 1
+    },
+    {
+      "name": "ts-voucher-service",
+      "selector": {
+        "matchLabels": {
+          "app": "ts-voucher-service"
+        }
+      },
+      "containers": [
+        {
+          "name": "ts-voucher-service",
+          "image": "codewisdom/ts-voucher-service:0.2.0@sha256:9be19a194f4b9951bf51fc707a2d3064de86700145ff707112d631b20801f1cd",
+          "imagePullPolicy": "IfNotPresent",
+          "env": [
+            {
+              "name": "NODE_IP",
+              "valueFrom": {
+                "fieldRef": {
+                  "fieldPath": "status.hostIP"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 16101
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "100Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "500Mi"
+            }
+          },
+          "readinessProbe": {
+            "tcpSocket": {
+              "port": 16101
+            },
+            "initialDelaySeconds": 60,
+            "periodSeconds": 10,
+            "timeoutSeconds": 5
+          }
+        }
+      ],
+      "replicas": 1
+    }
+  ],
+  "services": [
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-notification-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-notification-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-delivery-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-delivery-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "rabbitmq",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 5672
+          }
+        ],
+        "selector": {
+          "app": "rabbitmq"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-user-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-user-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-auth-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-auth-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-route-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-route-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-contacts-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-contacts-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-order-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-order-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-order-other-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-order-other-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-config-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-config-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-station-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-station-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-train-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-train-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-travel-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-travel-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-travel2-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-travel2-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-price-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-price-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-security-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-security-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-inside-payment-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-inside-payment-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-payment-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-payment-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-assurance-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-assurance-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-ticket-office-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-ticket-office-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-voucher-mysql",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 3306
+          }
+        ],
+        "selector": {
+          "app": "ts-voucher-mysql"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-food-map-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-food-map-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-consign-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-consign-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-consign-price-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-consign-price-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-food-mongo",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 27017
+          }
+        ],
+        "selector": {
+          "app": "ts-food-mongo"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-admin-basic-info-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18767
+          }
+        ],
+        "selector": {
+          "app": "ts-admin-basic-info-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-delivery-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18808
+          }
+        ],
+        "selector": {
+          "app": "ts-delivery-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-admin-order-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16112
+          }
+        ],
+        "selector": {
+          "app": "ts-admin-order-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-admin-route-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16113
+          }
+        ],
+        "selector": {
+          "app": "ts-admin-route-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-admin-travel-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16114
+          }
+        ],
+        "selector": {
+          "app": "ts-admin-travel-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-admin-user-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16115
+          }
+        ],
+        "selector": {
+          "app": "ts-admin-user-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-assurance-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18888
+          }
+        ],
+        "selector": {
+          "app": "ts-assurance-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-basic-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 15680
+          }
+        ],
+        "selector": {
+          "app": "ts-basic-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-cancel-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18885
+          }
+        ],
+        "selector": {
+          "app": "ts-cancel-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-config-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 15679
+          }
+        ],
+        "selector": {
+          "app": "ts-config-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-consign-price-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16110
+          }
+        ],
+        "selector": {
+          "app": "ts-consign-price-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-consign-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16111
+          }
+        ],
+        "selector": {
+          "app": "ts-consign-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-contacts-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 12347
+          }
+        ],
+        "selector": {
+          "app": "ts-contacts-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-execute-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 12386
+          }
+        ],
+        "selector": {
+          "app": "ts-execute-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-food-map-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18855
+          }
+        ],
+        "selector": {
+          "app": "ts-food-map-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-food-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18856
+          }
+        ],
+        "selector": {
+          "app": "ts-food-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-inside-payment-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18673
+          }
+        ],
+        "selector": {
+          "app": "ts-inside-payment-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-user-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 12342
+          }
+        ],
+        "selector": {
+          "app": "ts-user-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-notification-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 17853
+          }
+        ],
+        "selector": {
+          "app": "ts-notification-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-news-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 12862
+          }
+        ],
+        "selector": {
+          "app": "ts-news-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-order-other-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 12032
+          }
+        ],
+        "selector": {
+          "app": "ts-order-other-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-order-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 12031
+          }
+        ],
+        "selector": {
+          "app": "ts-order-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-payment-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 19001
+          }
+        ],
+        "selector": {
+          "app": "ts-payment-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-preserve-other-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 14569
+          }
+        ],
+        "selector": {
+          "app": "ts-preserve-other-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-preserve-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 14568
+          }
+        ],
+        "selector": {
+          "app": "ts-preserve-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-price-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16579
+          }
+        ],
+        "selector": {
+          "app": "ts-price-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-rebook-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18886
+          }
+        ],
+        "selector": {
+          "app": "ts-rebook-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-route-plan-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 14578
+          }
+        ],
+        "selector": {
+          "app": "ts-route-plan-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-route-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 11178
+          }
+        ],
+        "selector": {
+          "app": "ts-route-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-seat-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 18898
+          }
+        ],
+        "selector": {
+          "app": "ts-seat-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-security-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 11188
+          }
+        ],
+        "selector": {
+          "app": "ts-security-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-auth-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "ports": [
+          {
+            "name": "http",
+            "port": 12340
+          }
+        ],
+        "selector": {
+          "app": "ts-auth-service"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-station-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 12345
+          }
+        ],
+        "selector": {
+          "app": "ts-station-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-ticket-office-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16108
+          }
+        ],
+        "selector": {
+          "app": "ts-ticket-office-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-ticketinfo-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 15681
+          }
+        ],
+        "selector": {
+          "app": "ts-ticketinfo-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-train-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 14567
+          }
+        ],
+        "selector": {
+          "app": "ts-train-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-travel2-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16346
+          }
+        ],
+        "selector": {
+          "app": "ts-travel2-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-travel-plan-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 14322
+          }
+        ],
+        "selector": {
+          "app": "ts-travel-plan-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-travel-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 12346
+          }
+        ],
+        "selector": {
+          "app": "ts-travel-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-verification-code-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 15678
+          }
+        ],
+        "selector": {
+          "app": "ts-verification-code-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-voucher-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 16101
+          }
+        ],
+        "selector": {
+          "app": "ts-voucher-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-avatar-service",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "ports": [
+          {
+            "name": "http",
+            "port": 17001
+          }
+        ],
+        "selector": {
+          "app": "ts-avatar-service"
+        },
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ts-ui-dashboard",
+        "namespace": "kltn-s4-train-ticket"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "ports": [
+          {
+            "name": "http",
+            "port": 8080
+          }
+        ],
+        "selector": {
+          "app": "ts-ui-dashboard"
+        }
+      }
+    }
+  ],
+  "podInventory": "Collected live per run; controller template is not an observed Pod."
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "netpolguard-control-plane",
+    "crictl",
+    "--runtime-endpoint",
+    "unix:///run/containerd/containerd.sock",
+    "pull",
+    "descartesresearch/teastore-webui:1.4.2@sha256:d0e490bd025167fefaf84d43f978c3c6d14fad9bf3cba9bc49ef902a0d106078"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T02:07:29.843852+00:00",
+  "stdout": "Image is up to date for sha256:7605cf5a4ab7053e5eda3821553466b63ac004bf7d8f28a8acd45ffb30e9e605\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T02:07:38.654173+00:00",
+  "durationSeconds": 8.813000000023749
+}

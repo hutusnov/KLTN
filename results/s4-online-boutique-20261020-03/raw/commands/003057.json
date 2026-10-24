@@ -1,0 +1,21 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    "C:\\Users\\Admin\\Desktop\\KLTN\\.kube\\netpolguard.config",
+    "get",
+    "namespace",
+    "kltn-s4-online-boutique",
+    "-o",
+    "json"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T02:13:08.635704+00:00",
+  "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Namespace\",\n    \"metadata\": {\n        \"annotations\": {\n            \"netpolguard.io/experiment-run\": \"1e7cb3b626b04f3cbfb4011eed82d93b\"\n        },\n        \"creationTimestamp\": \"2026-10-20T01:58:32Z\",\n        \"labels\": {\n            \"kubernetes.io/metadata.name\": \"kltn-s4-online-boutique\"\n        },\n        \"name\": \"kltn-s4-online-boutique\",\n        \"resourceVersion\": \"87488\",\n        \"uid\": \"225148a1-5661-459a-b231-0a3a8678f66d\"\n    },\n    \"spec\": {\n        \"finalizers\": [\n            \"kubernetes\"\n        ]\n    },\n    \"status\": {\n        \"phase\": \"Active\"\n    }\n}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T02:13:08.773684+00:00",
+  "durationSeconds": 0.14100000000325963
+}

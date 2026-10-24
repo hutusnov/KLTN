@@ -1,0 +1,22 @@
+{
+  "command": [
+    "kubectl",
+    "--context",
+    "kind-netpolguard",
+    "--kubeconfig",
+    "C:\\Users\\Admin\\Desktop\\KLTN\\.kube\\netpolguard.config",
+    "rollout",
+    "status",
+    "deployment",
+    "-n",
+    "kltn-s4-online-boutique",
+    "--timeout=420s"
+  ],
+  "stdin": null,
+  "startedAt": "2026-10-20T01:45:40.674027+00:00",
+  "stdout": "Waiting for deployment \"adservice\" rollout to finish: 0 of 1 updated replicas are available...\ndeployment \"adservice\" successfully rolled out\ndeployment \"cartservice\" successfully rolled out\ndeployment \"checkoutservice\" successfully rolled out\ndeployment \"currencyservice\" successfully rolled out\ndeployment \"emailservice\" successfully rolled out\ndeployment \"frontend\" successfully rolled out\ndeployment \"loadgenerator\" successfully rolled out\ndeployment \"npg-outsider\" successfully rolled out\ndeployment \"npg-sentinel\" successfully rolled out\ndeployment \"npg-witness\" successfully rolled out\ndeployment \"paymentservice\" successfully rolled out\ndeployment \"productcatalogservice\" successfully rolled out\ndeployment \"recommendationservice\" successfully rolled out\ndeployment \"redis-cart\" successfully rolled out\ndeployment \"shippingservice\" successfully rolled out\n",
+  "stderr": "",
+  "exitCode": 0,
+  "finishedAt": "2026-10-20T01:46:15.169422+00:00",
+  "durationSeconds": 34.5
+}

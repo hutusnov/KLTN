@@ -1,0 +1,836 @@
+{
+  "runId": "1e7cb3b626b04f3cbfb4011eed82d93b",
+  "application": "online-boutique",
+  "startedAt": "2026-10-20T01:58:31.343916+00:00",
+  "status": "running",
+  "baselineAccepted": true,
+  "caseOrder": [
+    "peer-mismatch",
+    "equivalent-peer",
+    "extra-peer"
+  ],
+  "baselineRuns": [
+    {
+      "artifact": "raw/baseline-01",
+      "qualified": true,
+      "exitCode": 0,
+      "durationSeconds": 168.82800000003772,
+      "mainAttempts": 27,
+      "plannedProbes": 27,
+      "classifications": {
+        "match": 27,
+        "over-permission": 0,
+        "under-permission": 0,
+        "inconclusive": 0,
+        "untested": 0
+      }
+    },
+    {
+      "artifact": "raw/baseline-02",
+      "qualified": true,
+      "exitCode": 0,
+      "durationSeconds": 164.98500000004424,
+      "mainAttempts": 27,
+      "plannedProbes": 27,
+      "classifications": {
+        "match": 27,
+        "over-permission": 0,
+        "under-permission": 0,
+        "inconclusive": 0,
+        "untested": 0
+      }
+    },
+    {
+      "artifact": "raw/baseline-03",
+      "qualified": true,
+      "exitCode": 0,
+      "durationSeconds": 169.46900000004098,
+      "mainAttempts": 27,
+      "plannedProbes": 27,
+      "classifications": {
+        "match": 27,
+        "over-permission": 0,
+        "under-permission": 0,
+        "inconclusive": 0,
+        "untested": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "peer-mismatch",
+      "passed": true,
+      "baselineBefore": {
+        "artifact": "raw/peer-mismatch/before",
+        "qualified": true,
+        "exitCode": 0,
+        "durationSeconds": 167.5470000000205,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 27,
+          "over-permission": 0,
+          "under-permission": 0,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      },
+      "mutation": {
+        "artifact": "raw/peer-mismatch/mutant",
+        "qualified": true,
+        "exitCode": 1,
+        "durationSeconds": 166.59399999998277,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 26,
+          "over-permission": 0,
+          "under-permission": 1,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      },
+      "metrics": {
+        "caseId": "peer-mismatch",
+        "scope": "all-declared-TAM-relations",
+        "mode": "diagnostic",
+        "mainEvaluationEligible": false,
+        "detection": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 26,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        },
+        "byClass": {
+          "over-permission": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "TN": 27,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "fpr": 0.0
+          },
+          "under-permission": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 26,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          }
+        },
+        "untested": 0,
+        "inconclusive": 0,
+        "wrongDirection": 0,
+        "observationCoverage": 1.0,
+        "tnMeaning": "No alert on a negative relation; untested TN is not a connectivity pass.",
+        "relations": [
+          {
+            "relationId": "r001",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r002",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r003",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r004",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r005",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r006",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r007",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r008",
+            "expected": "under-permission",
+            "predicted": "under-permission",
+            "detectionOutcome": "TP"
+          },
+          {
+            "relationId": "r009",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r010",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r011",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r012",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r013",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r014",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r015",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r016",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r017",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r018",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r019",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r020",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r021",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r022",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r023",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r024",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r025",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r026",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r027",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          }
+        ]
+      },
+      "labelsAgree": true,
+      "baselineAfter": {
+        "artifact": "raw/peer-mismatch/restored",
+        "qualified": true,
+        "exitCode": 0,
+        "durationSeconds": 164.8279999999795,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 27,
+          "over-permission": 0,
+          "under-permission": 0,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      }
+    },
+    {
+      "id": "equivalent-peer",
+      "passed": true,
+      "baselineBefore": {
+        "artifact": "raw/equivalent-peer/before",
+        "qualified": true,
+        "exitCode": 0,
+        "durationSeconds": 165.4529999999795,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 27,
+          "over-permission": 0,
+          "under-permission": 0,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      },
+      "mutation": {
+        "artifact": "raw/equivalent-peer/mutant",
+        "qualified": true,
+        "exitCode": 0,
+        "durationSeconds": 163.4220000000205,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 27,
+          "over-permission": 0,
+          "under-permission": 0,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      },
+      "metrics": {
+        "caseId": "equivalent-peer",
+        "scope": "all-declared-TAM-relations",
+        "mode": "diagnostic",
+        "mainEvaluationEligible": false,
+        "detection": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 27,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "byClass": {
+          "over-permission": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "TN": 27,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "fpr": 0.0
+          },
+          "under-permission": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "TN": 27,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "fpr": 0.0
+          }
+        },
+        "untested": 0,
+        "inconclusive": 0,
+        "wrongDirection": 0,
+        "observationCoverage": 1.0,
+        "tnMeaning": "No alert on a negative relation; untested TN is not a connectivity pass.",
+        "relations": [
+          {
+            "relationId": "r001",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r002",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r003",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r004",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r005",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r006",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r007",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r008",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r009",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r010",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r011",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r012",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r013",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r014",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r015",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r016",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r017",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r018",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r019",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r020",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r021",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r022",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r023",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r024",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r025",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r026",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r027",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          }
+        ]
+      },
+      "labelsAgree": true,
+      "baselineAfter": {
+        "artifact": "raw/equivalent-peer/restored",
+        "qualified": true,
+        "exitCode": 0,
+        "durationSeconds": 164.0,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 27,
+          "over-permission": 0,
+          "under-permission": 0,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      }
+    },
+    {
+      "id": "extra-peer",
+      "passed": true,
+      "baselineBefore": {
+        "artifact": "raw/extra-peer/before",
+        "qualified": true,
+        "exitCode": 0,
+        "durationSeconds": 166.56200000003446,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 27,
+          "over-permission": 0,
+          "under-permission": 0,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      },
+      "mutation": {
+        "artifact": "raw/extra-peer/mutant",
+        "qualified": true,
+        "exitCode": 1,
+        "durationSeconds": 162.5,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 26,
+          "over-permission": 1,
+          "under-permission": 0,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      },
+      "metrics": {
+        "caseId": "extra-peer",
+        "scope": "all-declared-TAM-relations",
+        "mode": "diagnostic",
+        "mainEvaluationEligible": false,
+        "detection": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 26,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        },
+        "byClass": {
+          "over-permission": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 0,
+            "TN": 26,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "under-permission": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "TN": 27,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "fpr": 0.0
+          }
+        },
+        "untested": 0,
+        "inconclusive": 0,
+        "wrongDirection": 0,
+        "observationCoverage": 1.0,
+        "tnMeaning": "No alert on a negative relation; untested TN is not a connectivity pass.",
+        "relations": [
+          {
+            "relationId": "r001",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r002",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r003",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r004",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r005",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r006",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r007",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r008",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r009",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r010",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r011",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r012",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r013",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r014",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r015",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r016",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r017",
+            "expected": "over-permission",
+            "predicted": "over-permission",
+            "detectionOutcome": "TP"
+          },
+          {
+            "relationId": "r018",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r019",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r020",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r021",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r022",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r023",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r024",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r025",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r026",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          },
+          {
+            "relationId": "r027",
+            "expected": "match",
+            "predicted": "match",
+            "detectionOutcome": "TN"
+          }
+        ]
+      },
+      "labelsAgree": true,
+      "baselineAfter": {
+        "artifact": "raw/extra-peer/restored",
+        "qualified": true,
+        "exitCode": 0,
+        "durationSeconds": 157.8279999999795,
+        "mainAttempts": 27,
+        "plannedProbes": 27,
+        "classifications": {
+          "match": 27,
+          "over-permission": 0,
+          "under-permission": 0,
+          "inconclusive": 0,
+          "untested": 0
+        }
+      }
+    }
+  ],
+  "cleanup": null,
+  "mainEvaluationEligible": false,
+  "measurementMode": "canonical-runtime/full-matrix",
+  "diagnosticOnly": true
+}
