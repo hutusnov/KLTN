@@ -18,6 +18,8 @@ Vai trò AWS phải tin cậy provider `token.actions.githubusercontent.com`, au
 
 ## Chạy và nghiệm thu
 
+Kiểm tra API GitHub ngày 12/11/2026 xác nhận repo dùng `use_immutable_subject=true`, prefix `repo:hutusnov@165801069/KLTN@1401921051`. Với Environment `aws-lab`, subject cần đối chiếu trong trust policy là `repo:hutusnov@165801069/KLTN@1401921051:environment:aws-lab`, không dùng mẫu chỉ chứa tên repo ở trên. Không chuyển về subject cũ hoặc mở wildcard để né kiểm tra danh tính.
+
 1. Đưa workflow lên nhánh mặc định qua quy trình review của nhóm.
 2. Mở Actions → Check AWS connection → Run workflow.
 3. Duyệt Environment nếu có yêu cầu.
@@ -28,6 +30,8 @@ Workflow chỉ chạy thủ công, thời gian tối đa 5 phút, một lượt 
 ## Trạng thái và giới hạn
 
 Đã chuẩn bị mã workflow; chưa xác nhận Environment/role đã tồn tại và chưa có lượt Actions thực tế. Action ghim SHA `ff717079ee2060e4bcee96c4779b553acc87447c`, đối chiếu trực tiếp nhãn `v4` từ repo upstream ngày 12/11/2026. Không coi workflow này là hoàn thành CI gate của NetPolGuard.
+
+Cập nhật 12/11/2026: Environment và ba biến đã xác nhận đúng; workflow đã có trên main. Lượt `43133049532` đạt bước cấu hình nhưng AWS từ chối `sts:AssumeRoleWithWebIdentity`; chưa kết luận kết nối thành công. Đã bỏ input `allowed-account-ids` không được revision action v4 này hỗ trợ; vẫn chặn project/vùng sai trước đăng nhập và xác minh lại bằng STS sau đăng nhập. Cần đối chiếu trust policy AWS với subject thực tế rồi chạy lại.
 
 ## Tham khảo
 
