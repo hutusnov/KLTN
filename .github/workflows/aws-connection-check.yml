@@ -1,0 +1,64 @@
+name: Check AWS connection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: netpolguard-aws-connection-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: aws-lab
+    env:
+      AWS_PROJECT_ID: ${{ vars.AWS_PROJECT_ID }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      AWS_PAGER: ""
+    steps:
+      - name: Validate configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$AWS_PROJECT_ID" != "121378765151" ]]; then
+            echo "::error::AWS_PROJECT_ID must identify the team project."
+            exit 1
+          fi
+          if [[ "$AWS_REGION" != "ap-southeast-2" ]]; then
+            echo "::error::AWS_REGION must be ap-southeast-2."
+            exit 1
+          fi
+          if [[ ! "$AWS_ROLE_ARN" =~ ^arn:aws:iam::121378765151:role/.+ ]]; then
+            echo "::error::Configure AWS_ROLE_ARN for the team project in aws-lab."
+            exit 1
+          fi
+
+      - name: Authenticate to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          allowed-account-ids: "121378765151"
+          role-session-name: netpolguard-check-${{ github.run_id }}
+          role-duration-seconds: 900
+          retry-max-attempts: 3
+          unset-current-credentials: true
+
+      - name: Verify project identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual_project="$(aws sts get-caller-identity --query Account --output text)"
+          if [[ "$actual_project" != "$AWS_PROJECT_ID" ]]; then
+            echo "::error::Connected to an unexpected AWS project."
+            exit 1
+          fi
+          printf 'Connected to project: %s\n' "$actual_project"
+          printf 'AWS connection verified for project `%s` in `%s`. No lab resources were created.\n' \
+            "$actual_project" "$AWS_REGION" >> "$GITHUB_STEP_SUMMARY"
