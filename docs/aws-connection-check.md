@@ -27,7 +27,7 @@ Workflow chỉ chạy thủ công, thời gian tối đa 5 phút, một lượt 
 
 ## Trạng thái và giới hạn
 
-Đã chuẩn bị mã workflow; chưa xác nhận Environment/role đã tồn tại và chưa có lượt Actions thực tế. Action đang dùng nhãn `v4`; cần xác minh và ghim commit SHA trước khi mở rộng thành workflow cấp phát tài nguyên. Kết nối GitHub không khả dụng trong lượt chuẩn bị nên chưa xác minh được SHA upstream. Không coi workflow này là hoàn thành CI gate của NetPolGuard.
+Đã chuẩn bị mã workflow; chưa xác nhận Environment/role đã tồn tại và chưa có lượt Actions thực tế. Action ghim SHA `ff717079ee2060e4bcee96c4779b553acc87447c`, đối chiếu trực tiếp nhãn `v4` từ repo upstream ngày 12/11/2026. Không coi workflow này là hoàn thành CI gate của NetPolGuard.
 
 ## Tham khảo
 
