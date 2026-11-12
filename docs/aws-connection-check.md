@@ -14,11 +14,11 @@ Trong repo `hutusnov/KLTN`, tạo Environment `aws-lab` với các biến:
 | AWS_REGION | ap-southeast-2 |
 | AWS_ROLE_ARN | ARN vai trò OIDC của project mới, sao chép từ AWS |
 
-Vai trò AWS phải tin cậy provider `token.actions.githubusercontent.com`, audience `sts.amazonaws.com`, subject `repo:hutusnov/KLTN:environment:aws-lab` (với định dạng subject mặc định). Nếu repo đã tùy chỉnh subject, phải đối chiếu cấu hình thực tế trước khi sửa trust policy. Giới hạn các nhánh được triển khai vào Environment; dùng phê duyệt nếu gói GitHub hỗ trợ. Không lưu Access Key dài hạn trong repo hoặc GitHub Secrets.
+Vai trò AWS phải tin cậy provider `token.actions.githubusercontent.com`, audience `sts.amazonaws.com`, subject `repo:hutusnov@165801069/KLTN@1401921051:environment:aws-lab` đã xác nhận qua cấu hình GitHub của repo. Giới hạn các nhánh được triển khai vào Environment; dùng phê duyệt nếu gói GitHub hỗ trợ. Không lưu Access Key dài hạn trong repo hoặc GitHub Secrets.
 
 ## Chạy và nghiệm thu
 
-Kiểm tra API GitHub ngày 12/11/2026 xác nhận repo dùng `use_immutable_subject=true`, prefix `repo:hutusnov@165801069/KLTN@1401921051`. Với Environment `aws-lab`, subject cần đối chiếu trong trust policy là `repo:hutusnov@165801069/KLTN@1401921051:environment:aws-lab`, không dùng mẫu chỉ chứa tên repo ở trên. Không chuyển về subject cũ hoặc mở wildcard để né kiểm tra danh tính.
+Kiểm tra API GitHub ngày 12/11/2026 xác nhận repo dùng `use_immutable_subject=true`, prefix `repo:hutusnov@165801069/KLTN@1401921051`. Với Environment `aws-lab`, subject cần đối chiếu trong trust policy là `repo:hutusnov@165801069/KLTN@1401921051:environment:aws-lab`, không dùng mẫu chỉ chứa tên repo. Không chuyển về subject cũ hoặc mở wildcard để né kiểm tra danh tính.
 
 1. Đưa workflow lên nhánh mặc định qua quy trình review của nhóm.
 2. Mở Actions → Check AWS connection → Run workflow.
@@ -29,11 +29,10 @@ Workflow chỉ chạy thủ công, thời gian tối đa 5 phút, một lượt 
 
 ## Trạng thái và giới hạn
 
-Đã chuẩn bị mã workflow; chưa xác nhận Environment/role đã tồn tại và chưa có lượt Actions thực tế. Action ghim SHA `ff717079ee2060e4bcee96c4779b553acc87447c`, đối chiếu trực tiếp nhãn `v4` từ repo upstream ngày 12/11/2026. Không coi workflow này là hoàn thành CI gate của NetPolGuard.
+Action ghim SHA `ff717079ee2060e4bcee96c4779b553acc87447c`, đối chiếu trực tiếp nhãn `v4` từ repo upstream. Workflow đã có trên main; Environment và ba biến đã xác nhận đúng.
 
-Cập nhật 12/11/2026: Environment và ba biến đã xác nhận đúng; workflow đã có trên main. Lượt `43133049532` đạt bước cấu hình nhưng AWS từ chối `sts:AssumeRoleWithWebIdentity`; chưa kết luận kết nối thành công. Đã bỏ input `allowed-account-ids` không được revision action v4 này hỗ trợ; vẫn chặn project/vùng sai trước đăng nhập và xác minh lại bằng STS sau đăng nhập. Cần đối chiếu trust policy AWS với subject thực tế rồi chạy lại.
+Lượt đầu `43133049532` đạt bước cấu hình nhưng AWS từ chối `sts:AssumeRoleWithWebIdentity`. Đã sửa trust policy từ subject chỉ có tên sang subject có ID đúng với repo; giữ nguyên provider và audience. Đã bỏ input `allowed-account-ids` không được revision action v4 này hỗ trợ; vẫn chặn project/vùng sai trước đăng nhập và xác minh lại bằng STS sau đăng nhập.
 
-## Tham khảo
+Ngày 12/11/2026, [lượt 43201766886](https://github.com/hutusnov/KLTN/actions/runs/43201766886) trên commit `2a04e850ca4d1c878dedc202453b9cba4ffad0bc` hoàn tất thành công: Validate configuration, Authenticate to AWS và Verify project identity đều đạt. Không tạo tài nguyên lab.
 
-- https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws
-- https://github.com/aws-actions/configure-aws-credentials
+Kết quả này xác nhận kết nối GitHub–AWS, chưa chứng minh quyền tạo/xóa lab hoặc hoàn thành CI gate NetPolGuard. Bước tiếp theo là chuẩn bị quyền giới hạn và workflow chạy kiểm thử, xuất artifact, thu hồi tài nguyên.
