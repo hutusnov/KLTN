@@ -1,0 +1,69 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import aws_ci_lab as lab
+
+
+class AwsCiLabTests(unittest.TestCase):
+    def test_launch_is_bounded_and_has_recovery_tags(self):
+        request = lab.launch_request({'image': 'ami-test', 'subnet': 'subnet-test', 'securityGroup': 'sg-test'},
+                                     '123-1', '#!/bin/bash\ntrue')
+        self.assertEqual((request['MinCount'], request['MaxCount']), (1, 1))
+        self.assertEqual(request['InstanceInitiatedShutdownBehavior'], 'stop')
+        self.assertTrue(request['BlockDeviceMappings'][0]['Ebs']['Encrypted'])
+        self.assertEqual(request['MetadataOptions']['HttpTokens'], 'required')
+        self.assertEqual(len(request['TagSpecifications']), 2)
+        with self.assertRaises(ValueError):
+            lab.launch_request({}, '../bad', '')
+
+    def test_wrong_project_cannot_mutate(self):
+        with patch.object(lab.subprocess, 'run') as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = '{"Account":"092787234893"}'
+            with self.assertRaises(RuntimeError):
+                lab.aws('ec2', 'terminate-instances', {}, mutate=True)
+            self.assertEqual(run.call_count, 1)
+            self.assertIn('get-caller-identity', run.call_args.args[0])
+
+    def test_refuse_existing_lab_before_launch(self):
+        with patch.object(lab, 'instances', return_value=[{'InstanceId': 'i-existing'}]), \
+             patch.object(lab, 'aws') as aws:
+            with tempfile.TemporaryDirectory() as directory, self.assertRaises(RuntimeError):
+                lab.provision(Path(directory), '123-1')
+            aws.assert_not_called()
+
+    def test_no_artifact_means_stop_even_with_local_export(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            (out / 'export-verified.json').write_text('{}')
+            instance = {'InstanceId': 'i-lab', 'State': {'Name': 'running'},
+                        'Tags': [{'Key': k, 'Value': v} for k, v in {**lab.TAGS, 'Run': '123-1'}.items()]}
+            stopped = {**instance, 'State': {'Name': 'stopped'}}
+            with patch.object(lab, 'instances', side_effect=[[instance], [stopped]]), \
+                 patch.object(lab, 'aws') as aws:
+                self.assertEqual(lab.cleanup(out, '123-1', ''), 1)
+                self.assertEqual(aws.call_args.args[1], 'stop-instances')
+
+    def test_artifact_and_verified_export_allow_termination(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            (out / 'export-verified.json').write_text('{}')
+            instance = {'InstanceId': 'i-lab', 'State': {'Name': 'running'},
+                        'Tags': [{'Key': k, 'Value': v} for k, v in {**lab.TAGS, 'Run': '123-1'}.items()]}
+            terminated = {**instance, 'State': {'Name': 'terminated'}}
+            with patch.object(lab, 'instances', side_effect=[[instance], [terminated]]), \
+                 patch.object(lab, 'aws') as aws:
+                self.assertEqual(lab.cleanup(out, '123-1', '456'), 0)
+                self.assertEqual(aws.call_args.args[1], 'terminate-instances')
+                self.assertTrue(json.loads((out / 'cleanup.json').read_text())['exported'])
+
+    def test_foreign_instance_is_never_stopped(self):
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(lab, 'instances', return_value=[{'Tags': []}]), \
+             patch.object(lab, 'aws') as aws:
+            with self.assertRaises(RuntimeError):
+                lab.cleanup(Path(directory), '123-1', '456')
+            aws.assert_not_called()

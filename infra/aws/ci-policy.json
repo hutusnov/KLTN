@@ -1,0 +1,129 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LaunchNetworkAndImage",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": [
+        "arn:aws:ec2:ap-southeast-2::image/ami-01e91e94accc42eec",
+        "arn:aws:ec2:ap-southeast-2:121378765151:subnet/subnet-0fbb36ee1e7cc3207",
+        "arn:aws:ec2:ap-southeast-2:121378765151:security-group/sg-017132890fc35a01a",
+        "arn:aws:ec2:ap-southeast-2:121378765151:network-interface/*"
+      ]
+    },
+    {
+      "Sid": "LaunchSmallTaggedInstance",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:ap-southeast-2:121378765151:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Project": "NetPolGuard",
+          "aws:RequestTag/Environment": "github-ci",
+          "ec2:InstanceType": "m7i-flex.large",
+          "ec2:MetadataHttpTokens": "required"
+        },
+        "Null": {
+          "aws:RequestTag/Run": "false"
+        }
+      }
+    },
+    {
+      "Sid": "LaunchSmallEncryptedVolume",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:ap-southeast-2:121378765151:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Project": "NetPolGuard",
+          "aws:RequestTag/Environment": "github-ci",
+          "ec2:VolumeType": "gp3"
+        },
+        "Bool": {
+          "ec2:Encrypted": "true"
+        },
+        "NumericLessThanEquals": {
+          "ec2:VolumeSize": "30"
+        },
+        "Null": {
+          "aws:RequestTag/Run": "false"
+        }
+      }
+    },
+    {
+      "Sid": "TagOnlyAtLaunch",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": [
+        "arn:aws:ec2:ap-southeast-2:121378765151:instance/*",
+        "arn:aws:ec2:ap-southeast-2:121378765151:volume/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": "RunInstances"
+        }
+      }
+    },
+    {
+      "Sid": "ManageOnlyCiLab",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:StopInstances",
+        "ec2:TerminateInstances"
+      ],
+      "Resource": "arn:aws:ec2:ap-southeast-2:121378765151:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "NetPolGuard",
+          "ec2:ResourceTag/Environment": "github-ci"
+        }
+      }
+    },
+    {
+      "Sid": "ReadLabState",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeVolumes",
+        "ssm:DescribeInstanceInformation",
+        "ssm:GetCommandInvocation"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-southeast-2"
+        }
+      }
+    },
+    {
+      "Sid": "ShellDocument",
+      "Effect": "Allow",
+      "Action": "ssm:SendCommand",
+      "Resource": "arn:aws:ssm:ap-southeast-2::document/AWS-RunShellScript"
+    },
+    {
+      "Sid": "CommandsOnlyOnCiLab",
+      "Effect": "Allow",
+      "Action": "ssm:SendCommand",
+      "Resource": "arn:aws:ec2:ap-southeast-2:121378765151:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ssm:resourceTag/Project": "NetPolGuard",
+          "ssm:resourceTag/Environment": "github-ci"
+        }
+      }
+    },
+    {
+      "Sid": "PassOnlyLabRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::121378765151:role/NetPolGuardCiInstanceRole",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "ec2.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

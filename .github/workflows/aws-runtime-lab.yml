@@ -1,0 +1,62 @@
+name: AWS runtime lab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: netpolguard-aws-runtime-lab
+  cancel-in-progress: false
+
+jobs:
+  runtime:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    environment: aws-lab
+    env:
+      AWS_REGION: ap-southeast-2
+      AWS_PAGER: ''
+      LAB_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate to team project
+        uses: aws-actions/configure-aws-credentials@ff717079ee2060e4bcee96c4779b553acc87447c # v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-southeast-2
+          role-session-name: netpolguard-lab-${{ github.run_id }}
+          role-duration-seconds: 3600
+          retry-max-attempts: 3
+          unset-current-credentials: true
+      - name: Create lab and run regression cases
+        id: runtime
+        run: python scripts/aws_ci_lab.py run --run "$LAB_RUN" --output ci-evidence
+      - name: Save evidence before cleanup
+        id: evidence
+        if: always() && steps.runtime.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: aws-lab-${{ env.LAB_RUN }}
+          path: ci-evidence/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Terminate exported lab or stop for recovery
+        if: always() && steps.runtime.outcome != 'skipped'
+        env:
+          ARTIFACT_ID: ${{ steps.evidence.outputs.artifact-id }}
+        run: python scripts/aws_ci_lab.py cleanup --run "$LAB_RUN" --output ci-evidence --artifact-id "$ARTIFACT_ID"
+      - name: Save cleanup receipt
+        if: always() && steps.runtime.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: aws-cleanup-${{ env.LAB_RUN }}
+          path: ci-evidence/cleanup.json
+          if-no-files-found: error
+          retention-days: 30
