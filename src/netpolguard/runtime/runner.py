@@ -132,16 +132,18 @@ def identity(pod):
     return {**{k: deepcopy(pod[k]) for k in ('namespace', 'uid', 'ip', 'node', 'labels')}, 'pod': pod['name']}
 
 
-def to_oam(tam, evidence, config):
+def to_oam(tam, evidence, config, *, relation_ids=None, strategy="full-matrix"):
     """Build plan from inventory, not successful samples; unknown checks stay false."""
     oam = {'apiVersion': tam['apiVersion'], 'kind': 'ObservedAccessMatrix',
            'metadata': {'runId': 'run-' + evidence['runId'], 'tamSha256': tam_digest(tam)},
-           'strategy': 'full-matrix', 'config': config, 'plan': [], 'attempts': []}
+           'strategy': strategy, 'config': config, 'plan': [], 'attempts': []}
     sources, targets = evidence.get('sourceInventory', {}), evidence.get('originalInventory', {})
     samples = evidence.get('samples', [])
     ready = evidence.get('inventoryStable') is True and not evidence.get('stabilityError')
     settled = bool(evidence.get('barrierBefore')) and evidence.get('barrierBefore') == evidence.get('barrierAfter') and ready
     for r in tam['relations']:
+        if relation_ids is not None and r['id'] not in relation_ids:
+            continue
         for source in sources.get(r['source'], []):
             for dest in targets.get(r['destination'], []):
                 pid = 'probe-' + str(len(oam['plan']) + 1)
@@ -170,26 +172,40 @@ def to_oam(tam, evidence, config):
     return oam
 
 
-def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interval=2, trial_interval=1, evidence=None):
+def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interval=2, trial_interval=1, evidence=None, relation_ids=None, strategy="full-matrix"):
     require(type(attempts) is int and 1 <= attempts <= 5, 'Runtime supports attempts 1..5')
     require(0 < timeout <= 30 and 0 < wait_timeout <= 1800 and 0 < interval <= 30
             and 0 <= trial_interval <= 30, 'Unsupported timeout/retry settings')
     legacy, selected = backend_tam(tam)
+    require(strategy in ('full-matrix', 'change-aware'), 'Unsupported strategy')
+    all_ids = {r['id'] for r in tam['relations']}
+    require(relation_ids is None or isinstance(relation_ids, (list, tuple, set)), 'Invalid relation selection')
+    require(relation_ids is None or all(isinstance(x, str) for x in relation_ids), 'Invalid relation ID')
+    chosen = all_ids if relation_ids is None else set(relation_ids)
+    require(chosen <= all_ids, 'Unknown selected relation')
+    require(strategy != 'full-matrix' or chosen == all_ids, 'Full-matrix must select all relations')
+    flows = {Flow(r['source'], r['destination'], r['port'], r['protocol'])
+             for r in tam['relations'] if r['id'] in chosen}
+    selected = {f: value for f, value in selected.items() if f in flows}
     evidence = evidence if evidence is not None else {}
+    evidence['selection'] = {'strategy': strategy, 'relationIds': sorted(chosen), 'tamSha256': tam_digest(tam)}
     evidence['effectiveConfig'] = {'attempts': attempts, 'timeoutSeconds': timeout,
         'retryIntervalSeconds': trial_interval, 'settleSeconds': 0,
         'readinessTimeoutSeconds': wait_timeout, 'readinessPollSeconds': interval}
     # Dedicated backend validates its bounds before any Kubernetes mutation.
     try:
-        dedicated_probe(legacy, client, context, attempts=attempts, timeout=timeout,
-                        wait_timeout=wait_timeout, interval=interval, trial_interval=trial_interval,
-                        selected=selected, evidence=evidence)
+        if selected:
+            dedicated_probe(legacy, client, context, attempts=attempts, timeout=timeout,
+                            wait_timeout=wait_timeout, interval=interval, trial_interval=trial_interval,
+                            selected=selected, evidence=evidence)
+        else:
+            evidence.update(status='not-run', reason='empty-logical-plan')
     except ValidationError as exc:
         evidence.update(status='failed', error=str(exc))
     evidence.setdefault('runId', uuid.uuid4().hex)
     evidence['sourceControls'] = deepcopy(getattr(client, 'controls', []))
     config = {k: evidence['effectiveConfig'][k] for k in ('attempts', 'timeoutSeconds', 'retryIntervalSeconds', 'settleSeconds')}
-    oam = to_oam(tam, evidence, config)
+    oam = to_oam(tam, evidence, config, relation_ids=chosen, strategy=strategy)
     report = compare(tam, oam)
     # Connectivity result remains byte-for-byte replayable via compare().
     # Lifecycle failure changes only the process/orchestration outcome.

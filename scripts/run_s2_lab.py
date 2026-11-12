@@ -1,4 +1,4 @@
-"""Run three real cluster cases, preserve failures, restore fixture baseline."""
+"""Run real cluster cases with explicit readiness and fail-closed acceptance."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -8,46 +8,113 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-parser = argparse.ArgumentParser()
-parser.add_argument('--context', required=True)
-parser.add_argument('--kubeconfig', required=True)
-parser.add_argument('--output', required=True)
-args = parser.parse_args()
-out = Path(args.output).resolve()
-out.mkdir(parents=True, exist_ok=False)
-kube = ['kubectl', '--kubeconfig', args.kubeconfig, '--context', args.context]
-records = []
+EXPECTED = {
+    "baseline": {"frontend-to-api": "match", "outsider-to-api": "match", "control-to-api": "match"},
+    "blocked": {"frontend-to-api": "under-permission", "outsider-to-api": "match", "control-to-api": "match"},
+    "open": {"frontend-to-api": "match", "outsider-to-api": "over-permission", "control-to-api": "match"},
+}
 
-def execute(command, name, timeout=300):
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding='utf-8', timeout=timeout)
-    (out / (name + '.txt')).write_text(result.stdout + result.stderr, encoding='utf-8')
-    records.append({'step': name, 'exitCode': result.returncode})
-    return result.returncode
 
-checks = []
-try:
-    for name, command in [('versions', kube + ['version', '-o', 'json']),
-                          ('nodes', kube + ['get', 'nodes', '-o', 'json']),
-                          ('cilium', kube + ['get', 'daemonset', 'cilium', '-n', 'kube-system', '-o', 'json'])]:
-        if execute(command, name):
-            raise RuntimeError(name + ' failed')
-    if execute(kube + ['apply', '-f', 'examples/runtime/app.yaml'], 'apply-app'):
-        raise RuntimeError('Fixture apply failed')
-    if execute(kube + ['apply', '-f', 'examples/runtime/controls-app.yaml'], 'apply-controls'):
-        raise RuntimeError('Control fixture apply failed')
-    if execute(kube + ['rollout', 'status', 'deployment', '-n', 'kltn-s2', '--timeout=180s'], 'readiness'):
-        raise RuntimeError('Workloads not ready')
-    for case, expected in [('baseline', 0), ('blocked', 1), ('open', 1)]:
-        if execute(kube + ['apply', '-f', 'examples/runtime/' + case + '.yaml'], 'apply-' + case):
-            raise RuntimeError('Policy apply failed')
-        code = execute([sys.executable, '-m', 'netpolguard', 'probe', '--tam', 'examples/runtime/tam.yaml',
-                        '--context', args.context, '--kubeconfig', args.kubeconfig, '--controls', 'examples/runtime/controls.json', '--output', str(out / case),
-                        '--timeout', '1.5', '--attempts', '3', '--trial-interval', '0.2'], 'probe-' + case, 600)
-        checks.append({'case': case, 'expectedExitCode': expected, 'actualExitCode': code, 'passed': code == expected})
-finally:
-    execute(kube + ['apply', '-f', 'examples/runtime/baseline.yaml'], 'restore-baseline')
-    execute(kube + ['get', 'pods', '-n', 'kltn-s2', '-o', 'json'], 'pods-after')
-    (out / 'verification.json').write_text(json.dumps({'timeUTC': datetime.now(timezone.utc).isoformat(),
-        'python': platform.python_version(), 'context': args.context, 'steps': records, 'checks': checks}, indent=2), encoding='utf-8')
-print(json.dumps(checks, indent=2))
-sys.exit(0 if len(checks) == 3 and all(c['passed'] for c in checks) else 1)
+def assess_case(case, code, path):
+    expected_code = 0 if case == "baseline" else 1
+    check = {"case": case, "expectedExitCode": expected_code, "actualExitCode": code, "passed": False}
+    try:
+        report = json.loads(Path(path).read_text(encoding="utf-8"))
+        relations = report["relations"]
+        actual = {r["relationId"]: r["classification"] for r in relations}
+        summary = report["summary"]
+        check.update(summary=summary, classifications=actual)
+        check["passed"] = (code == expected_code == report["exitCode"]
+            and report.get("executionMode") == "runtime" and report.get("runtimeExecuted") is True
+            and report.get("runtimeStatus") == "complete"
+            and report.get("orchestration", {}).get("exitCode") == expected_code
+            and len(relations) == len(actual) == 3 and actual == EXPECTED[case]
+            and summary["totalRelations"] == summary["fullyObservedRelations"] == 3
+            and summary["untested"] == summary["inconclusive"] == 0
+            and all(summary[label] == list(actual.values()).count(label)
+                    for label in ("match", "under-permission", "over-permission")))
+    except (OSError, ValueError, KeyError, TypeError):
+        check["error"] = "Missing or invalid case report"
+    return check
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--context", required=True)
+    parser.add_argument("--kubeconfig", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args(argv)
+    if not args.context.strip():
+        parser.error("context must be non-empty")
+    out = Path(args.output).resolve()
+    try:
+        out.mkdir(parents=True, exist_ok=False)
+    except OSError:
+        print("Output must be a writable new directory", file=sys.stderr)
+        return 2
+    kube = ["kubectl", "--kubeconfig", args.kubeconfig, "--context", args.context, "--request-timeout=30s"]
+    records, checks = [], []
+    started = datetime.now(timezone.utc).isoformat()
+    failure = None
+    touched = False
+    restored = False
+
+    def execute(command, name, timeout=300):
+        entry = {"step": name, "startedAt": datetime.now(timezone.utc).isoformat()}
+        try:
+            response = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                                      encoding="utf-8", timeout=timeout)
+            code, stdout, stderr = response.returncode, response.stdout, response.stderr
+        except subprocess.TimeoutExpired as exc:
+            code, stdout, stderr = 124, exc.stdout or "", exc.stderr or ""
+            entry["error"] = "timeout"
+        except OSError as exc:
+            code, stdout, stderr = 127, "", str(exc)
+            entry["error"] = "command-unavailable"
+        def decode(value):
+            return value.decode("utf-8", errors="replace") if isinstance(value, bytes) else value
+        (out / (name + ".txt")).write_text(decode(stdout) + decode(stderr), encoding="utf-8")
+        entry.update(exitCode=code, finishedAt=datetime.now(timezone.utc).isoformat())
+        records.append(entry)
+        return code
+
+    try:
+        if execute([sys.executable, "-m", "netpolguard.runtime.preflight", "--context", args.context,
+                    "--kubeconfig", args.kubeconfig, "--output", str(out / "preflight")], "preflight", 100):
+            raise RuntimeError("Infrastructure preflight failed; fixtures were not changed")
+        touched = True  # An unsuccessful apply may still have changed some resources.
+        for filename in ("app.yaml", "controls-app.yaml"):
+            if execute(kube + ["apply", "-f", "examples/runtime/" + filename], "apply-" + filename):
+                raise RuntimeError("Fixture apply failed")
+        if execute(kube + ["rollout", "status", "deployment", "-n", "kltn-s2", "--timeout=180s"], "readiness"):
+            raise RuntimeError("Workloads not ready")
+        for case in EXPECTED:
+            if execute(kube + ["apply", "-f", "examples/runtime/" + case + ".yaml"], "apply-" + case):
+                raise RuntimeError("Policy apply failed")
+            code = execute([sys.executable, "-m", "netpolguard", "probe", "--tam", "examples/runtime/tam.yaml",
+                "--context", args.context, "--kubeconfig", args.kubeconfig, "--controls", "examples/runtime/controls.json",
+                "--output", str(out / case), "--timeout", "1.5", "--attempts", "3", "--trial-interval", "0.2"],
+                "probe-" + case, 600)
+            checks.append(assess_case(case, code, out / case / "report.json"))
+            if not checks[-1]["passed"]:
+                raise RuntimeError("Unexpected result for " + case)
+    except (RuntimeError, OSError) as exc:
+        failure = str(exc)
+    finally:
+        if touched:
+            restored = execute(kube + ["apply", "-f", "examples/runtime/baseline.yaml"], "restore-baseline") == 0
+            if not restored and failure is None:
+                failure = "Baseline restoration failed"
+            execute(kube + ["get", "pods", "-n", "kltn-s2", "-o", "json"], "pods-after")
+        passed = failure is None and restored and len(checks) == 3 and all(c["passed"] for c in checks)
+        report = {"startedAt": started, "timeUTC": datetime.now(timezone.utc).isoformat(),
+                  "python": platform.python_version(), "context": args.context, "steps": records, "checks": checks,
+                  "baselineRestoreSucceeded": restored, "restoredBaselineProbed": False,
+                  "failure": failure, "passed": passed, "exitCode": 0 if passed else 1}
+        (out / "verification.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return report["exitCode"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
