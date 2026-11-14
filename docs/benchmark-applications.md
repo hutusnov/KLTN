@@ -1,5 +1,7 @@
 # Job 4.3 — Chuẩn bị ứng dụng benchmark và baseline kết nối
 
+> Phạm vi xuất bản 14/11/2026: chỉ cập nhật tài liệu. Code bổ sung, cấu hình và bằng chứng mới vẫn ở workspace local; các tham chiếu ghi “local” chưa có trên GitHub. Lệnh tái lập dùng bản code tương ứng đã lưu tại workspace, không mặc định chạy được chỉ với bản `main` hiện có.
+
 Ngày thực hiện: 20–23/10/2026. Sprint tuần 7–8. Phạm vi: TeaStore, Online Boutique và Train Ticket theo sheet của sprint; đây là phạm vi hiện hành, khác danh sách ứng dụng trong một số bản đề cương trước đó.
 
 ## Yêu cầu và vị trí trong nghiên cứu
@@ -91,6 +93,8 @@ Kết quả mới và trạng thái từng ứng dụng được cập nhật t�
 - [`s4-train-ticket-20261020-01/preflight-resources.json`](../results/s4-train-ticket-20261020-01/preflight-resources.json): cần thêm 8.680 MiB kể cả probe/headroom, trong khi cụm có 7.590,18 MiB allocatable và đã request 2.050 MiB. Tổng Pod dự kiến 143 vượt capacity 110. Lượt chạy dừng trước triển khai, `baselineAccepted=false`.
 
 ## Giới hạn và công việc còn lại
+
+Bổ sung ngày 27/10: đã tạo [hồ sơ rà soát TAM và nhãn cho cả ba ứng dụng](sprint-4/ra-soat-tam-va-nhan.md), kèm source/config, hash và hai bộ biểu mẫu trống. Chưa có reviewer hoàn tất; việc chuẩn bị hồ sơ không đổi trạng thái baseline hoặc điều kiện đánh giá chính thức.
 
 1. Train Ticket chưa có baseline runtime đạt trên lab hiện tại. Cần testbed đủ RAM và Pod capacity; không giảm còn vài service rồi báo là đã xác nhận toàn bộ ứng dụng.
 2. Source/config extraction chưa bao phủ dependency dựng động. Hai tham chiếu Mongo dạng `${mongohost:...}` của Train Ticket được giải theo giá trị mặc định vì manifest cố định không có override; dẫn chứng giữ cả biểu thức gốc và lý do giải giá trị. Online Boutique có địa chỉ shopping assistant không có workload trong release được chọn, được giữ ở `unresolved` trong `connectivity.json`, không tự gán deny.

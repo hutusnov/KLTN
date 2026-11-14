@@ -1,6 +1,10 @@
 # Job 3.2 — Probe Planner và dependency graph
 
+> Phạm vi xuất bản 14/11/2026: chỉ cập nhật tài liệu. Code bổ sung, cấu hình và bằng chứng mới vẫn ở workspace local; các tham chiếu ghi “local” chưa có trên GitHub. Lệnh tái lập dùng bản code tương ứng đã lưu tại workspace, không mặc định chạy được chỉ với bản `main` hiện có.
+
 Ngày: 08/10/2026. Sprint tuần 5–6.
+
+Cập nhật 14/11/2026: Planner đã được tích hợp vào CLI/runtime trên `main`; experiment runner hỗ trợ hai chiến lược trong bản bổ sung local, chưa được xuất bản cùng đợt docs này. Những mô tả “chưa tích hợp” bên dưới phản ánh thời điểm viết ban đầu. [Kết quả Sprint 6](sprint-6/README.md) ghi nhận sáu cặp ca thực nghiệm; heuristic chọn toàn bộ relation trong các ca này nên số probe giảm 0%. Demo tĩnh không thay thế kết quả runtime. Xem [hồ sơ đồng bộ](sprint-6/cap-nhat-main-20261114.md).
 
 Tích hợp fixture tuần 5–6: [bộ mutation](mutation-operators.md) và [ground-truth cases](ground-truth-cases.md) dùng nguyên TAM v1alpha1 và manifest trước/sau. Kết quả đối chiếu từng kế hoạch được dẫn tại [hồ sơ Sprint 3](sprint-3/README.md); kiểm tra tĩnh không thay thế kết quả chạy detector.
 

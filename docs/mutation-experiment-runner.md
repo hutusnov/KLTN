@@ -1,5 +1,7 @@
 # Job 4.4 — Mutation injector và experiment runner
 
+> Phạm vi xuất bản 14/11/2026: chỉ cập nhật tài liệu. Code bổ sung, cấu hình và bằng chứng mới vẫn ở workspace local; các tham chiếu ghi “local” chưa có trên GitHub. Lệnh tái lập dùng bản code tương ứng đã lưu tại workspace, không mặc định chạy được chỉ với bản `main` hiện có.
+
 Ngày thực hiện: 20–23/10/2026. Sprint tuần 7–8. Phạm vi: tự động điều phối baseline, mutation policy, phép đo NetPolGuard, khôi phục và lưu bằng chứng có thể tái lập.
 
 ## Yêu cầu và vị trí trong nghiên cứu
@@ -31,7 +33,7 @@ Thời gian thực nghiệm bao gồm điều phối Kubernetes, tạo/xóa prob
 Luồng thực hiện:
 
 1. Kiểm tra hash bundle, schema TAM, namespace và phạm vi tài nguyên. Biên dịch mutant trong bộ nhớ bằng resource/path/old-value guard; không đổi TAM.
-2. Tạo output mới, đóng băng input và source code, lưu cấu hình seed/thứ tự ca. Kiểm tra phiên bản cụm, memory request và Pod capacity.
+2. Tạo output mới, đóng băng input và source code, lưu cấu hình seed/thứ tự ca. Dùng `runtime.preflight.assess` kiểm tra phiên bản cụm, Node Ready và DaemonSet Cilium đã hội tụ trước khi tạo namespace; sau đó kiểm tra memory request và Pod capacity. Kết quả thu thập thành công được lưu tại `preflight-infrastructure.json`; lỗi truy vấn được ghi trong raw command và làm lượt chạy bị chặn. Kiểm tra hạ tầng không thay thế phép đo enforcement.
 3. Tạo namespace mới có run ID; lưu UID. API dry-run manifest rồi triển khai app, baseline và control policy. Đợi rollout và lưu inventory thực.
 4. Đo baseline ba lần. Chỉ tiếp tục mutation khi mỗi lần có OAM hợp lệ, đủ relation, khớp TAM và lifecycle probe hoàn tất.
 5. Trước từng ca, đo baseline lại; đối chiếu live policy với snapshot dự kiến, API dry-run mutant, áp thay đổi và readback policy.
@@ -116,6 +118,8 @@ Thực nghiệm Train Ticket [`s4-train-ticket-20261020-01`](../results/s4-train
 [TeaStore lần 03](../results/s4-teastore-20261023-03/summary/summary.json) chạy đầy đủ ngày 23/10 với 12 lượt đo, 252 main attempts và 1.260 control. `peer-mismatch` tạo đúng một under-permission tại r010; `extra-peer` tạo đúng một over-permission tại r015; `equivalent-peer` giữ 21/21 match. Ba lần khôi phục đều về 21/21 match, không có inconclusive/untested và cleanup thành công. [Audit](../results/s4-teastore-mutation-acceptance-20261023-01/acceptance.json) xác nhận hash, replay và lifecycle. Đây là bằng chứng tích hợp runner trên ứng dụng thứ hai, không mở rộng kết luận sang Train Ticket hoặc độ chính xác chính thức của RQ1.
 
 ## Giới hạn và công việc còn lại
+
+Bổ sung ngày 27/10: [gói review độc lập](sprint-4/ra-soat-tam-va-nhan.md) tách patch/snapshot khỏi nhãn ứng viên và đầu ra detector. Có 9 ca ứng dụng để rà soát; tất cả vẫn pending. Kiểm tra phần mềm mới đạt 150 test và 62 kiểm tra tĩnh; chưa chạy thêm runtime vì API lab hiện không kết nối được.
 
 - Cần testbed đủ tài nguyên để chạy Train Ticket đầy đủ và xác nhận baseline trước mutation.
 - Chưa có review độc lập cho TAM/nhãn ứng dụng; metric hiện là kiểm tra diagnostic, không phải kết quả độ chính xác chính thức của luận văn.

@@ -1,17 +1,20 @@
 # Sprint tuần 7–8 — Ứng dụng benchmark và experiment runner
 
-Ngày cập nhật: 23/10/2026. Phạm vi theo sheet: mục 4.3 và 4.4. Hợp đồng dữ liệu: TAM/OAM `netpolguard/v1alpha1`.
+> Phạm vi xuất bản 14/11/2026: chỉ cập nhật tài liệu. Code bổ sung, cấu hình và bằng chứng mới vẫn ở workspace local; các tham chiếu ghi “local” chưa có trên GitHub. Lệnh tái lập dùng bản code tương ứng đã lưu tại workspace, không mặc định chạy được chỉ với bản `main` hiện có.
+
+Ngày cập nhật: 27/10/2026. Phạm vi theo sheet: mục 4.3 và 4.4. Hợp đồng dữ liệu: TAM/OAM `netpolguard/v1alpha1`.
 
 ## Tài liệu theo mục
 
 - [Job 4.3 — Chuẩn bị TeaStore, Online Boutique và Train Ticket](../benchmark-applications.md).
 - [Job 4.4 — Mutation injector và experiment runner](../mutation-experiment-runner.md).
+- [Bổ sung 27/10 — Hồ sơ rà soát TAM và nhãn độc lập](ra-soat-tam-va-nhan.md).
 
 ## Trạng thái kiểm chứng
 
 Code, bundle ba ứng dụng và tài liệu đã được chuẩn bị. Chưa công nhận toàn bộ mục 4.3 hoàn tất: Train Ticket bị chặn tài nguyên trước triển khai, chưa có OAM baseline.
 
-| Mục theo sheet | Trạng thái bàn giao ngày 23/10 |
+| Mục theo sheet | Trạng thái hiện tại |
 |---|---|
 | 4.3 — Ba ứng dụng benchmark | TeaStore và Online Boutique đã xác nhận baseline; Train Ticket có bundle đầy đủ nhưng **Blocked** ở runtime. Mục 4.3 chưa đủ điều kiện Completed toàn bộ. |
 | 4.4 — Injector và experiment runner | Đã hiện thực và kiểm chứng end-to-end ba ca trên mỗi ứng dụng Online Boutique và TeaStore; raw, metric, reset và cleanup có bằng chứng. Chưa chạy mutation trên Train Ticket hay so sánh change-aware. |
@@ -30,6 +33,9 @@ Code, bundle ba ứng dụng và tài liệu đã được chuẩn bị. Chưa c
 | [TeaStore lần 03](../../results/s4-teastore-20261023-03/summary/summary.json) | Passed; ba ca mutation và restore đúng nhãn | 12 lượt đo, 252 main attempts và 1.260 control; cleanup thành công |
 | [Audit mutation TeaStore](../../results/s4-teastore-mutation-acceptance-20261023-01/acceptance.json) | Passed | Hash, TAM bất biến, OAM replay, metric và lifecycle nhất quán |
 | [Kiểm tra trước khi đẩy main ngày 24/10](../../results/s4-prepush-verification-20261024-01/verification.json) | 62 kiểm tra đạt; 147 unit test | Kiểm tra phần mềm và tái sinh bundle; không phải lượt đo Kubernetes mới |
+| Gói review ngày 27/10 — `results/s4-review-packet-20261027-01/packet.json` (local) | 3 ứng dụng, 9 ca, 6 mẫu trống | Chuẩn bị review; chưa có nhãn được chấp nhận độc lập |
+| Kiểm chứng ngày 27/10 — `results/s4-verification-20261027-01/verification.json` (local) | 62 kiểm tra và 150 unit test đạt | Bổ sung kiểm tra tách nhãn, giữ input và phát hiện thay đổi artifact |
+| Truy cập lab ngày 27/10 — `results/s4-readiness-20261027-01/check.json` (local) | API local không kết nối được | Không có phép đo runtime hoặc số liệu tài nguyên mới |
 
 ## Online Boutique — thực nghiệm ngày 20/10/2026
 
