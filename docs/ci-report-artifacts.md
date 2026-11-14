@@ -49,6 +49,14 @@ gửi gói tin. Thời gian bộ kiểm thử không bao gồm khởi tạo và 
   bằng chứng runtime thật ngày 12/11, không sửa raw.
 - [Lượt AWS gốc](https://github.com/hutusnov/KLTN/actions/runs/43217015148): cả ba ca
   đạt kỳ vọng; 616,869 giây cho bộ kiểm thử, mỗi ca 6 probe / 18 lần thử.
+- [Lượt tạo báo cáo trên Actions](https://github.com/hutusnov/KLTN/actions/runs/43562402677)
+  ngày 14/11 thành công; artifact `ci-report-43562402677` đã tải về và kiểm tra:
+  `renderMode=historical-replay`, `suiteAccepted=true`, thời gian 616,869 giây.
+- [Bộ kiểm thử trên Linux](https://github.com/hutusnov/KLTN/actions/runs/43562380918)
+  thành công ở commit `ec70399455a57b1c6a71da70a61f55d2f8c50af8`.
+
+Job 5.2 hoàn tất trong phạm vi báo cáo bộ ca CI hiện tại. Sheet đã cập nhật riêng
+hai dòng của Tú: 5.2 Completed, 5.1 In progress; không thay đổi phần việc của Việt.
 
 ## Giới hạn và việc còn lại
 
