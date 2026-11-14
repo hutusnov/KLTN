@@ -34,7 +34,8 @@ tương tác Kubernetes trong bộ kiểm thử này được mô phỏng. Đây
 thực nghiệm mới trên AWS và không chứng minh khả năng thực thi NetworkPolicy.
 
 Kiểm tra đăng nhập AWS là workflow riêng (`aws-connection-check.yml`). Quy trình
-tự cấp EC2, chạy Kubernetes/Cilium, xuất bằng chứng rồi thu hồi lab chưa hoàn tất.
+tự cấp EC2, chạy Kubernetes/Cilium, xuất bằng chứng rồi thu hồi lab đã chạy thành công
+ngày 12/11/2026; xem [kết quả AWS](aws-runtime-ci.md).
 Chưa thể coi sprint CI/CD hoàn thành chỉ từ kết quả bộ kiểm thử Python.
 
 ## Tham chiếu trong kho mã

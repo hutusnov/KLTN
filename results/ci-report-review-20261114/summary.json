@@ -1,0 +1,112 @@
+{
+  "renderMode": "historical-replay",
+  "suiteAccepted": true,
+  "source": {
+    "sha256": "2ae67185268fbd125d7c25a446620267130e1e42c5c2e3fff4951e79bc1beefc",
+    "commit": "8a9f118af7ebf514218868906276da5724bb7631",
+    "run": "43217015148"
+  },
+  "export": {
+    "sha256": "a3dfd276e26f5b9200e28377894f18759330ff0446a1a6e1af33af5e5c5d32ed",
+    "chunks": 9,
+    "bytes": 98008
+  },
+  "durationSeconds": 616.869,
+  "baselineRestored": true,
+  "restoredBaselineProbed": false,
+  "failure": null,
+  "cases": [
+    {
+      "case": "baseline",
+      "accepted": true,
+      "error": null,
+      "exitCode": 0,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 3,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "durationSeconds": 203.415,
+      "deviations": []
+    },
+    {
+      "case": "blocked",
+      "accepted": true,
+      "error": null,
+      "exitCode": 1,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 2,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "durationSeconds": 204.393,
+      "deviations": [
+        {
+          "relationId": "frontend-to-api",
+          "source": "frontend",
+          "destination": "api",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "classification": "under-permission",
+          "observed": [
+            "deny"
+          ],
+          "reasons": [
+            "controlled_tcp_timeout"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "open",
+      "accepted": true,
+      "error": null,
+      "exitCode": 1,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 2,
+        "over-permission": 1,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "durationSeconds": 194.347,
+      "deviations": [
+        {
+          "relationId": "outsider-to-api",
+          "source": "outsider",
+          "destination": "api",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "classification": "over-permission",
+          "observed": [
+            "allow"
+          ],
+          "reasons": [
+            "consistent_success"
+          ]
+        }
+      ]
+    }
+  ]
+}

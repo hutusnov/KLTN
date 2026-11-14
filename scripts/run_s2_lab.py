@@ -33,7 +33,7 @@ def assess_case(case, code, path):
             and summary["untested"] == summary["inconclusive"] == 0
             and all(summary[label] == list(actual.values()).count(label)
                     for label in ("match", "under-permission", "over-permission")))
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         check["error"] = "Missing or invalid case report"
     return check
 

@@ -38,6 +38,9 @@ jobs:
       - name: Create lab and run regression cases
         id: runtime
         run: python scripts/aws_ci_lab.py run --run "$LAB_RUN" --output ci-evidence
+      - name: Summarize observed results
+        if: always() && steps.runtime.outcome != 'skipped'
+        run: python scripts/render_ci_summary.py --evidence ci-evidence --output ci-evidence/reviewer-summary --mode runtime
       - name: Save evidence before cleanup
         id: evidence
         if: always() && steps.runtime.outcome != 'skipped'
@@ -53,6 +56,7 @@ jobs:
           ARTIFACT_ID: ${{ steps.evidence.outputs.artifact-id }}
         run: python scripts/aws_ci_lab.py cleanup --run "$LAB_RUN" --output ci-evidence --artifact-id "$ARTIFACT_ID"
       - name: Save cleanup receipt
+        id: cleanup_artifact
         if: always() && steps.runtime.outcome != 'skipped'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -60,3 +64,10 @@ jobs:
           path: ci-evidence/cleanup.json
           if-no-files-found: error
           retention-days: 30
+      - name: Link retained evidence
+        if: always() && steps.runtime.outcome != 'skipped'
+        env:
+          EVIDENCE_URL: ${{ steps.evidence.outputs.artifact-url }}
+          CLEANUP_URL: ${{ steps.cleanup_artifact.outputs.artifact-url }}
+        run: |
+          printf '\n## Artifact\n\n- [Bằng chứng và báo cáo](%s)\n- [Biên nhận thu hồi lab](%s)\n' "$EVIDENCE_URL" "$CLEANUP_URL" >> "$GITHUB_STEP_SUMMARY"

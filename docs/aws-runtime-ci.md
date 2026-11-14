@@ -62,7 +62,23 @@ Vai trò IAM, instance profile và nhóm bảo mật dùng lại giữa các lư
 170 kiểm thử cục bộ đạt trước lượt chạy thật đầu tiên. Các kiểm thử vòng đời AWS
 dùng mô phỏng để xác nhận chặn sai project, chặn lab trùng, điều kiện giữ/xóa máy.
 AWS IAM Access Analyzer kiểm tra chính sách và trả `findings: []`.
-Kết quả này chưa thay thế lượt GitHub Actions thực tế.
+Lượt thực tế ngày 12/11/2026: [GitHub Actions 43217015148](https://github.com/hutusnov/KLTN/actions/runs/43217015148)
+thành công ở commit `8a9f118af7ebf514218868906276da5724bb7631`.
+Cả ba ca đạt kỳ vọng; mỗi ca có 3 quan hệ được quan sát đầy đủ, 6 probe và 18 lần thử.
+Không có quan hệ chưa kiểm tra hoặc chưa kết luận. Thời gian bộ kiểm thử là 616,869 giây,
+không tính khởi tạo EC2/cụm và xuất artifact.
+
+[Biên bản kết quả](../results/aws-ci-20261112-43217015148/verification.json),
+[biên nhận thu hồi](../results/aws-ci-20261112-43217015148/cleanup.json) và
+[kiểm tra AWS độc lập](../results/aws-ci-20261112-43217015148/cleanup-independent-check.json)
+được giữ trong kho mã. EC2 `i-0d820f2c3f2be74e0` đã terminate và ổ
+`vol-0416d0efd675b42e1` đã biến mất. Không còn lab CI hoạt động tại thời điểm kiểm tra.
+Bản xuất đầy đủ và mã nguồn được tải về thư mục `results/aws-ci-20261112-43217015148/`
+trong workspace chính; SHA-256 bản xuất là
+`a3dfd276e26f5b9200e28377894f18759330ff0446a1a6e1af33af5e5c5d32ed`.
+
+Giới hạn: mới chạy thủ công trên `main`, chưa nghiệm thu workflow dựng lab theo Pull Request.
+Chính sách nền đã áp lại thành công nhưng chưa thăm dò lần nữa sau khôi phục.
 
 ## Tài liệu tham khảo
 

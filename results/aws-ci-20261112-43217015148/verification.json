@@ -1,0 +1,156 @@
+{
+  "startedAt": "2026-11-12T12:24:42.340598+00:00",
+  "timeUTC": "2026-11-12T12:34:59.209131+00:00",
+  "python": "3.12.3",
+  "context": "kind-netpolguard-aws",
+  "steps": [
+    {
+      "step": "preflight",
+      "startedAt": "2026-11-12T12:24:42.340644+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:24:42.516214+00:00"
+    },
+    {
+      "step": "apply-app.yaml",
+      "startedAt": "2026-11-12T12:24:42.516231+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:24:42.939568+00:00"
+    },
+    {
+      "step": "apply-controls-app.yaml",
+      "startedAt": "2026-11-12T12:24:42.939595+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:24:43.253328+00:00"
+    },
+    {
+      "step": "readiness",
+      "startedAt": "2026-11-12T12:24:43.253355+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:24:56.702099+00:00"
+    },
+    {
+      "step": "apply-baseline",
+      "startedAt": "2026-11-12T12:24:56.702126+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:24:56.762945+00:00"
+    },
+    {
+      "step": "probe-baseline",
+      "startedAt": "2026-11-12T12:24:56.762983+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:28:20.178388+00:00"
+    },
+    {
+      "step": "apply-blocked",
+      "startedAt": "2026-11-12T12:28:20.178614+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:28:20.256820+00:00"
+    },
+    {
+      "step": "probe-blocked",
+      "startedAt": "2026-11-12T12:28:20.256892+00:00",
+      "exitCode": 1,
+      "finishedAt": "2026-11-12T12:31:44.649623+00:00"
+    },
+    {
+      "step": "apply-open",
+      "startedAt": "2026-11-12T12:31:44.649833+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:31:44.727222+00:00"
+    },
+    {
+      "step": "probe-open",
+      "startedAt": "2026-11-12T12:31:44.727258+00:00",
+      "exitCode": 1,
+      "finishedAt": "2026-11-12T12:34:59.073866+00:00"
+    },
+    {
+      "step": "restore-baseline",
+      "startedAt": "2026-11-12T12:34:59.074074+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:34:59.155102+00:00"
+    },
+    {
+      "step": "pods-after",
+      "startedAt": "2026-11-12T12:34:59.155124+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-11-12T12:34:59.209100+00:00"
+    }
+  ],
+  "checks": [
+    {
+      "case": "baseline",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "passed": true,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 3,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "classifications": {
+        "control-to-api": "match",
+        "frontend-to-api": "match",
+        "outsider-to-api": "match"
+      }
+    },
+    {
+      "case": "blocked",
+      "expectedExitCode": 1,
+      "actualExitCode": 1,
+      "passed": true,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 2,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "classifications": {
+        "control-to-api": "match",
+        "frontend-to-api": "under-permission",
+        "outsider-to-api": "match"
+      }
+    },
+    {
+      "case": "open",
+      "expectedExitCode": 1,
+      "actualExitCode": 1,
+      "passed": true,
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 2,
+        "over-permission": 1,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "classifications": {
+        "control-to-api": "match",
+        "frontend-to-api": "match",
+        "outsider-to-api": "over-permission"
+      }
+    }
+  ],
+  "baselineRestoreSucceeded": true,
+  "restoredBaselineProbed": false,
+  "failure": null,
+  "passed": true,
+  "exitCode": 0
+}
