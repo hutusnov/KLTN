@@ -135,14 +135,19 @@ def wait_ready(instance_id):
     raise TimeoutError('Bootstrap deadline exceeded')
 
 
-def upload_source(instance_id, out):
+def upload_source(instance_id, out, source_ref='HEAD'):
     archive = out / 'source.tar.gz'
-    subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(archive), 'HEAD',
+    commit = subprocess.check_output(['git', 'rev-parse', source_ref + '^{commit}'], cwd=ROOT, text=True).strip()
+    subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(archive), commit,
                     'src', 'scripts', 'examples/runtime', 'pyproject.toml', 'requirements.lock'],
                    cwd=ROOT, check=True, timeout=60)
     raw = archive.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    write(out / 'source.json', {'sha256': digest, 'commit': os.environ.get('GITHUB_SHA'),
+    gate_runner = (ROOT / 'scripts/run_s2_lab.py').read_bytes()
+    (out / 'gate-runner.py').write_bytes(gate_runner)
+    write(out / 'source.json', {'sha256': digest, 'commit': commit,
+                              'controllerCommit': os.environ.get('GITHUB_SHA'),
+                              'gateRunnerSha256': hashlib.sha256(gate_runner).hexdigest(),
                               'run': os.environ.get('GITHUB_RUN_ID')})
     remote(instance_id, f'mkdir -p {REMOTE}/upload {REMOTE}/source')
     encoded = base64.b64encode(raw).decode()
@@ -151,6 +156,9 @@ def upload_source(instance_id, out):
     remote(instance_id, f"set -e; cat {REMOTE}/upload/* | base64 -d > {REMOTE}/source.tar.gz; "
            f"echo '{digest}  {REMOTE}/source.tar.gz' | sha256sum -c -; "
            f"tar -xzf {REMOTE}/source.tar.gz -C {REMOTE}/source")
+    # Use reviewed orchestration from the controller, never a PR-supplied gate script.
+    encoded_runner = base64.b64encode(gate_runner).decode()
+    remote(instance_id, f"printf '%s' '{encoded_runner}' | base64 -d > {REMOTE}/source/scripts/run_s2_lab.py")
 
 
 def execute_lab(instance_id):
@@ -202,14 +210,16 @@ print(json.dumps(dict(sha256=hashlib.sha256(raw).hexdigest(),chunks=(len(data)+1
     write(out / 'export-verified.json', meta)
 
 
-def run_lab(out, run):
+def run_lab(out, run, source_ref='HEAD', pr_metadata=None):
     out.mkdir(parents=True, exist_ok=False)
+    if pr_metadata:
+        write(out / 'pr-source.json', json.loads(Path(pr_metadata).read_text(encoding='utf-8')))
     instance_id = None
     success = False
     try:
         instance_id = provision(out, run)
         wait_ready(instance_id)
-        upload_source(instance_id, out)
+        upload_source(instance_id, out, source_ref)
         result = execute_lab(instance_id)
         write(out / 'ssm-runtime.json', result)
         success = result['Status'] == 'Success'
@@ -274,15 +284,19 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--artifact-id', default='')
+    parser.add_argument('--source-ref', default='HEAD')
+    parser.add_argument('--pr-metadata')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+-[0-9]+', args.run):
         parser.error('Invalid run identifier')
+    if args.source_ref != 'HEAD' and not re.fullmatch(r'[0-9a-f]{40}', args.source_ref):
+        parser.error('Source must be HEAD or a complete commit SHA')
     out = Path(args.output).resolve()
     identity = aws('sts', 'get-caller-identity')
     if identity['Account'] != PROJECT:
         raise RuntimeError('Wrong AWS project')
     if args.action == 'run':
-        return run_lab(out, args.run)
+        return run_lab(out, args.run, args.source_ref, args.pr_metadata)
     return cleanup(out, args.run, args.artifact_id)
 
 
