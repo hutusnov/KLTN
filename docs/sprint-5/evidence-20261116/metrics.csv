@@ -1,0 +1,13 @@
+﻿dimension,group,relations,TP,FP,FN,TN,precision,recall,f1,fpr,coverage,untested,inconclusive,wrongDirection
+application,"{""application"": ""online-boutique""}",81,2,0,0,79,1.0,1.0,1.0,0.0,1.0,0,0,0
+application,"{""application"": ""teastore""}",63,2,0,0,61,1.0,1.0,1.0,0.0,1.0,0,0,0
+mutationCategory,"{""mutationCategory"": ""C04-style""}",48,0,0,0,48,,,,0.0,1.0,0,0,0
+mutationCategory,"{""mutationCategory"": ""M05""}",48,2,0,0,46,1.0,1.0,1.0,0.0,1.0,0,0,0
+mutationCategory,"{""mutationCategory"": ""M08""}",48,2,0,0,46,1.0,1.0,1.0,0.0,1.0,0,0,0
+strategy,"{""strategy"": ""full-matrix""}",144,4,0,0,140,1.0,1.0,1.0,0.0,1.0,0,0,0
+application+mutationCategory+strategy,"{""application"": ""online-boutique"", ""mutationCategory"": ""C04-style"", ""strategy"": ""full-matrix""}",27,0,0,0,27,,,,0.0,1.0,0,0,0
+application+mutationCategory+strategy,"{""application"": ""online-boutique"", ""mutationCategory"": ""M05"", ""strategy"": ""full-matrix""}",27,1,0,0,26,1.0,1.0,1.0,0.0,1.0,0,0,0
+application+mutationCategory+strategy,"{""application"": ""online-boutique"", ""mutationCategory"": ""M08"", ""strategy"": ""full-matrix""}",27,1,0,0,26,1.0,1.0,1.0,0.0,1.0,0,0,0
+application+mutationCategory+strategy,"{""application"": ""teastore"", ""mutationCategory"": ""C04-style"", ""strategy"": ""full-matrix""}",21,0,0,0,21,,,,0.0,1.0,0,0,0
+application+mutationCategory+strategy,"{""application"": ""teastore"", ""mutationCategory"": ""M05"", ""strategy"": ""full-matrix""}",21,1,0,0,20,1.0,1.0,1.0,0.0,1.0,0,0,0
+application+mutationCategory+strategy,"{""application"": ""teastore"", ""mutationCategory"": ""M08"", ""strategy"": ""full-matrix""}",21,1,0,0,20,1.0,1.0,1.0,0.0,1.0,0,0,0

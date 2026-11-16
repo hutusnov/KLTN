@@ -4,6 +4,23 @@
 
 ## Yêu cầu và phạm vi
 
+### Đối chiếu mục 5.3 ngày 16/11/2026
+
+Benchmark sơ bộ đã được thực thi trên hai baseline được xác nhận: TeaStore và Online Boutique, ba ca mỗi ứng dụng. Đã lưu nhãn trước phép đo, OAM/report, bằng chứng khôi phục, confusion matrix theo nhóm mutation và trạng thái các lượt được chấm. **Mục 5.3 hoàn thành trong phạm vi benchmark sơ bộ full-matrix hai ứng dụng**; không đồng nghĩa hoàn thành đánh giá chính thức với nhãn đã duyệt hoặc bao phủ toàn bộ taxonomy.
+
+Lần rà soát 16/11 kiểm tra hash artifact và replay comparator trên hai lượt ngày 11/11, không tạo phép đo Kubernetes mới. Kết quả giữ nguyên sáu ca được chấm, 144 cặp ca–relation, không có ca bị loại trong cohort này. [Bản trích kết quả và provenance](sprint-5/evidence-20261116/audit-summary.json), [bảng metric](sprint-5/evidence-20261116/metrics.csv) và [confusion matrix theo mutation](sprint-5/evidence-20261116/confusion-by-mutation.svg) được xuất bản trong `docs`; raw runtime và mã tổng hợp bổ sung vẫn ở local. Bản trích hỗ trợ đọc kết quả, không thay thế raw khi tái kiểm chứng độc lập.
+
+| Ứng dụng | Thời gian runtime ngày 11/11 (UTC) | Baseline ban đầu | Ca yêu cầu / được chấm | Khôi phục và cleanup |
+|---|---|---|---:|---|
+| TeaStore | 14:22:01–14:44:49 | 3 lần, mỗi lần 21/21 match | 3 / 3 | Đạt |
+| Online Boutique | 14:51:57–15:20:05 | 3 lần, mỗi lần 27/27 match | 3 / 3 | Đạt |
+
+### Tương thích với báo cáo CI và điều phối
+
+[Báo cáo CI mục 5.2](ci-report-artifacts.md) biểu diễn quan hệ sai lệch, thời gian, mã thoát và artifact của bộ ca CI. Benchmark sử dụng cùng TAM/OAM, vocabulary phân loại và bằng chứng runtime, nhưng đánh giá theo cặp ca–relation và nhóm mutation. Bộ ba ca CI trên AWS không được nhập vào cohort ứng dụng để tăng kích thước mẫu. Một ca có drift dự kiến có thể được benchmark chấp nhận dù CLI báo sai lệch; điều này không chuyển mã thoát drift thành CI pass cho một thay đổi policy thông thường.
+
+Việc xuất summary hoặc đọc lại artifact không tạo lượt runtime mới, không nghiệm thu workflow Pull Request của mục 5.1 và không sửa logic CI hiện có. Các relation ngoài TAM không được bổ sung làm mẫu âm; relation không đo vẫn giữ trạng thái thiếu dữ liệu theo hợp đồng [Planner/runtime](runtime-planner-integration.md).
+
 Chạy các mutation đại diện trên baseline đã xác minh, đối chiếu kết quả phát hiện với nhãn dự kiến và lưu confusion matrix theo nhóm mutation. Hợp đồng đầu vào/đầu ra là TAM/OAM `netpolguard/v1alpha1`. Đây là benchmark sơ bộ của tuần 9–10, chưa phải đánh giá RQ1 chính thức.
 
 Kế hoạch cố định — `benchmarks/preliminary/s5-plan.json` (local) chọn TeaStore và Online Boutique, chiến lược `full-matrix`, ba ca trên mỗi ứng dụng, seed `20261111`, ba baseline ban đầu, một attempt trên mỗi endpoint và probe CPU limit `1000m`. Không thay đổi kế hoạch chỉ vì một kết quả không khớp nhãn. Train Ticket chưa nằm trong cohort thực thi mới do giới hạn tài nguyên đã ghi nhận ở tuần 7–8.

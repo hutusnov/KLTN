@@ -4,6 +4,15 @@
 
 ## Phạm vi theo sheet
 
+Cập nhật 16/11/2026: hai mục 5.3 và 5.4 đã có sản phẩm đáp ứng phạm vi benchmark và số liệu **sơ bộ** trên hai ứng dụng. Đã kiểm tra lại hash/replay của hai lượt 11/11; kết quả không đổi. [Bộ bảng, hình và bản trích audit đã xuất bản](evidence-20261116/README.md) cho phép đọc trực tiếp trên GitHub. Các đoạn nói “local” bên dưới chỉ vị trí hồ sơ đầy đủ; raw và mã bổ sung vẫn chưa xuất bản. Không phát sinh phép đo runtime mới ngày 16/11.
+
+| Mục | File gắn vào sheet | Trạng thái trong phạm vi sơ bộ |
+|---|---|---|
+| 5.3 — Chạy mutation benchmark sơ bộ | [preliminary-mutation-benchmark.md](../preliminary-mutation-benchmark.md) | Hoàn thành sáu ca full-matrix trên hai baseline đã xác nhận |
+| 5.4 — Tính Precision, Recall, F1 và FPR | [benchmark-metrics.md](../benchmark-metrics.md) | Hoàn thành bảng, confusion matrix, biểu đồ và phân tích giới hạn |
+
+Nhãn chưa được review độc lập nên cả hai mục chưa cung cấp kết quả accuracy chính thức. Không thay đổi trạng thái công việc CI gate hoặc báo cáo CI của mục 5.1/5.2.
+
 - [5.3 — Chạy mutation benchmark sơ bộ](../preliminary-mutation-benchmark.md).
 - [5.4 — Tính Precision, Recall, F1 và FPR](../benchmark-metrics.md).
 

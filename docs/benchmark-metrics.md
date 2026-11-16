@@ -4,6 +4,36 @@
 
 ## Yêu cầu
 
+### Đối chiếu mục 5.4 ngày 16/11/2026
+
+Đã hiện thực phép tính Precision, Recall, F1, FPR, coverage và confusion matrix; có phân nhóm theo ứng dụng, mutation category, strategy và tổ hợp ba chiều. Đã xuất bảng, biểu đồ và danh sách lỗi/loại trừ. **Mục 5.4 hoàn thành ở mức số liệu sơ bộ**; toàn bộ kết quả vẫn mang `mainEvaluationEligible=false` do nhãn chưa được duyệt độc lập. Cohort tuần 9–10 chỉ có `full-matrix`; không tạo hàng change-aware không có dữ liệu.
+
+Rà soát ngày 16/11 tái kiểm tra hash và replay OAM từ runtime ngày 11/11. Micro và các nhóm metric khớp bản tổng hợp gốc; 9 unit test chuyên biệt của bộ tổng hợp đạt, gồm nhãn bất đồng vẫn được chấm, missed positive, sai hướng, dữ liệu thiếu, hash sai và attrition. Đây là kiểm tra phần mềm/phân tích lại, không phải lượt runtime mới hoặc review độc lập nhãn. Log runtime không bị thay đổi.
+
+Các sản phẩm có thể đọc trực tiếp trên GitHub:
+
+- [Bảng metric theo ứng dụng, mutation và strategy](sprint-5/evidence-20261116/metrics.csv).
+- [Bản trích confusion matrix, run ID, thời gian và SHA-256](sprint-5/evidence-20261116/audit-summary.json).
+- [Danh sách FP/FN/sai hướng](sprint-5/evidence-20261116/errors.csv) và [ca bị loại](sprint-5/evidence-20261116/attrition.csv): chỉ có header trong cohort này, không phải file bị thiếu.
+- [Confusion matrix theo nhóm mutation](sprint-5/evidence-20261116/confusion-by-mutation.svg) và [biểu đồ metric theo ứng dụng](sprint-5/evidence-20261116/metrics-by-application.svg).
+
+Các bảng và hình là bản sao byte-identical của sản phẩm đã đóng băng ngày 11/11; bản audit 16/11 ghi nguồn và hash để truy vết. Raw và mã analyzer bổ sung chưa xuất bản theo phạm vi chỉ cập nhật docs. Các file trong `docs` không đủ để tự chạy lại toàn bộ kiểm chứng hash/OAM nếu thiếu raw local.
+
+![Metric sơ bộ theo ứng dụng; nhãn chưa được duyệt độc lập](sprint-5/evidence-20261116/metrics-by-application.svg)
+
+### Kết quả cohort ngày 11/11 đã kiểm tra lại
+
+| Nhóm mutation | Ca | Cặp ca–relation | TP | FP | FN | TN | Precision | Recall | F1 | FPR |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| M08 — peer mismatch | 2 | 48 | 2 | 0 | 0 | 46 | 1 | 1 | 1 | 0 |
+| M05 — thêm peer | 2 | 48 | 2 | 0 | 0 | 46 | 1 | 1 | 1 | 0 |
+| C04-style — tương đương | 2 | 48 | 0 | 0 | 0 | 48 | N/A | N/A | N/A | 0 |
+| Micro | 6 | 144 | 4 | 0 | 0 | 140 | 1 | 1 | 1 | 0 |
+
+Coverage bằng 1; không có relation untested/inconclusive hoặc sai hướng trong sáu ca được chấm. Chỉ có bốn relation dương; không diễn giải Precision/Recall/F1 bằng 1 thành độ chính xác 100% cho mọi loại lỗi. Không cộng các lần đọc lại dữ liệu vào cỡ mẫu thực nghiệm.
+
+Kết quả này bổ sung phần accuracy sơ bộ cho [báo cáo CI](ci-report-artifacts.md), không thay thế mã thoát hay điều kiện nghiệm thu CI. Thời gian điều phối, số probe, số attempt và cỡ mẫu ca–relation là các đại lượng khác nhau, không dùng thay thế lẫn nhau.
+
 Tổng hợp số liệu theo ứng dụng, nhóm mutation và chiến lược probe; lưu bảng, biểu đồ và các trường hợp false positive/false negative để phân tích. Kết quả sơ bộ phải truy ngược được tới ca, relation, OAM và report. Nhãn chưa duyệt không được trình bày như ground truth chính thức.
 
 ## Cơ sở và quy ước tính

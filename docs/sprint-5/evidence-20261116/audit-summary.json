@@ -1,0 +1,1178 @@
+{
+  "exportedAt": "2026-11-16T13:13:33.791240+00:00",
+  "evidenceUse": "historical-reanalysis",
+  "runtimeExecutedByThisExport": false,
+  "runtimeDate": "2026-11-11",
+  "mode": "preliminary-diagnostic",
+  "mainEvaluationEligible": false,
+  "independentReview": "pending",
+  "runs": [
+    {
+      "path": "results/s5-teastore-20261111-01",
+      "runId": "0fb8616c0f1c4c7190d718eac8092d57",
+      "application": "teastore",
+      "startedAt": "2026-11-11T14:22:01.647381+00:00",
+      "finishedAt": "2026-11-11T14:44:49.789890+00:00",
+      "status": "passed",
+      "baselineVerified": true,
+      "cleanupPassed": true,
+      "artifactManifestSha256": "cd87e9671328383029ad70edb203a93d49af76ab5f7c20ca4ef33d87d50a5aab",
+      "requestedCases": 3,
+      "scoredCases": 3,
+      "excludedCases": 0
+    },
+    {
+      "path": "results/s5-online-boutique-20261111-01",
+      "runId": "27dbf1c39c5841b2b7f85757cf3c90b2",
+      "application": "online-boutique",
+      "startedAt": "2026-11-11T14:51:57.062251+00:00",
+      "finishedAt": "2026-11-11T15:20:05.785784+00:00",
+      "status": "passed",
+      "baselineVerified": true,
+      "cleanupPassed": true,
+      "artifactManifestSha256": "091c903d3f1acc46573a212e8f510659d996921a4ac44c62ea2ce71dbe66ee81",
+      "requestedCases": 3,
+      "scoredCases": 3,
+      "excludedCases": 0
+    }
+  ],
+  "micro": {
+    "relations": 144,
+    "caseRuns": 6,
+    "uniqueCases": 6,
+    "detection": {
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "TN": 140,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "observedOnlyDetection": {
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "TN": 140,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "observedRelations": 144,
+    "coverage": 1.0,
+    "untested": 0,
+    "inconclusive": 0,
+    "wrongDirection": 0,
+    "confusionMatrix": {
+      "match": {
+        "match": 140,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "over-permission": {
+        "match": 0,
+        "over-permission": 2,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "under-permission": {
+        "match": 0,
+        "over-permission": 0,
+        "under-permission": 2,
+        "untested": 0,
+        "inconclusive": 0
+      }
+    },
+    "byDirection": {
+      "over-permission": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 142,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "under-permission": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 142,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "positiveCaseRuns": 4,
+    "anyAffectedDetected": 4,
+    "allAffectedDetected": 4,
+    "caseHitRate": 1.0,
+    "allAffectedHitRate": 1.0
+  },
+  "groups": [
+    {
+      "dimension": "application",
+      "group": {
+        "application": "online-boutique"
+      },
+      "relations": 81,
+      "caseRuns": 3,
+      "uniqueCases": 3,
+      "detection": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 79,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 79,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 81,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 79,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 1,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 1,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 2,
+      "anyAffectedDetected": 2,
+      "allAffectedDetected": 2,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    },
+    {
+      "dimension": "application",
+      "group": {
+        "application": "teastore"
+      },
+      "relations": 63,
+      "caseRuns": 3,
+      "uniqueCases": 3,
+      "detection": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 61,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 61,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 63,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 61,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 1,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 1,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 62,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 62,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 2,
+      "anyAffectedDetected": 2,
+      "allAffectedDetected": 2,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    },
+    {
+      "dimension": "mutationCategory",
+      "group": {
+        "mutationCategory": "C04-style"
+      },
+      "relations": 48,
+      "caseRuns": 2,
+      "uniqueCases": 2,
+      "detection": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 48,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 48,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0
+      },
+      "observedRelations": 48,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 48,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 48,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 48,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 0,
+      "anyAffectedDetected": 0,
+      "allAffectedDetected": 0,
+      "caseHitRate": null,
+      "allAffectedHitRate": null
+    },
+    {
+      "dimension": "mutationCategory",
+      "group": {
+        "mutationCategory": "M05"
+      },
+      "relations": 48,
+      "caseRuns": 2,
+      "uniqueCases": 2,
+      "detection": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 46,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 46,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 48,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 46,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 2,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 46,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 48,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 2,
+      "anyAffectedDetected": 2,
+      "allAffectedDetected": 2,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    },
+    {
+      "dimension": "mutationCategory",
+      "group": {
+        "mutationCategory": "M08"
+      },
+      "relations": 48,
+      "caseRuns": 2,
+      "uniqueCases": 2,
+      "detection": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 46,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 46,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 48,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 46,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 2,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 48,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 46,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 2,
+      "anyAffectedDetected": 2,
+      "allAffectedDetected": 2,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    },
+    {
+      "dimension": "strategy",
+      "group": {
+        "strategy": "full-matrix"
+      },
+      "relations": 144,
+      "caseRuns": 6,
+      "uniqueCases": 6,
+      "detection": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 0,
+        "TN": 140,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 0,
+        "TN": 140,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 144,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 140,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 2,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 2,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 142,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 142,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 4,
+      "anyAffectedDetected": 4,
+      "allAffectedDetected": 4,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    },
+    {
+      "dimension": "application+mutationCategory+strategy",
+      "group": {
+        "application": "online-boutique",
+        "mutationCategory": "C04-style",
+        "strategy": "full-matrix"
+      },
+      "relations": 27,
+      "caseRuns": 1,
+      "uniqueCases": 1,
+      "detection": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 27,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 27,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0
+      },
+      "observedRelations": 27,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 27,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 27,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 27,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 0,
+      "anyAffectedDetected": 0,
+      "allAffectedDetected": 0,
+      "caseHitRate": null,
+      "allAffectedHitRate": null
+    },
+    {
+      "dimension": "application+mutationCategory+strategy",
+      "group": {
+        "application": "online-boutique",
+        "mutationCategory": "M05",
+        "strategy": "full-matrix"
+      },
+      "relations": 27,
+      "caseRuns": 1,
+      "uniqueCases": 1,
+      "detection": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 26,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 26,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 27,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 26,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 1,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 26,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 27,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 1,
+      "anyAffectedDetected": 1,
+      "allAffectedDetected": 1,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    },
+    {
+      "dimension": "application+mutationCategory+strategy",
+      "group": {
+        "application": "online-boutique",
+        "mutationCategory": "M08",
+        "strategy": "full-matrix"
+      },
+      "relations": 27,
+      "caseRuns": 1,
+      "uniqueCases": 1,
+      "detection": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 26,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 26,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 27,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 26,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 1,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 27,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 26,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 1,
+      "anyAffectedDetected": 1,
+      "allAffectedDetected": 1,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    },
+    {
+      "dimension": "application+mutationCategory+strategy",
+      "group": {
+        "application": "teastore",
+        "mutationCategory": "C04-style",
+        "strategy": "full-matrix"
+      },
+      "relations": 21,
+      "caseRuns": 1,
+      "uniqueCases": 1,
+      "detection": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 21,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 21,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0
+      },
+      "observedRelations": 21,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 21,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 21,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 21,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 0,
+      "anyAffectedDetected": 0,
+      "allAffectedDetected": 0,
+      "caseHitRate": null,
+      "allAffectedHitRate": null
+    },
+    {
+      "dimension": "application+mutationCategory+strategy",
+      "group": {
+        "application": "teastore",
+        "mutationCategory": "M05",
+        "strategy": "full-matrix"
+      },
+      "relations": 21,
+      "caseRuns": 1,
+      "uniqueCases": 1,
+      "detection": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 21,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 20,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 1,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 21,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 1,
+      "anyAffectedDetected": 1,
+      "allAffectedDetected": 1,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    },
+    {
+      "dimension": "application+mutationCategory+strategy",
+      "group": {
+        "application": "teastore",
+        "mutationCategory": "M08",
+        "strategy": "full-matrix"
+      },
+      "relations": 21,
+      "caseRuns": 1,
+      "uniqueCases": 1,
+      "detection": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedOnlyDetection": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "observedRelations": 21,
+      "coverage": 1.0,
+      "untested": 0,
+      "inconclusive": 0,
+      "wrongDirection": 0,
+      "confusionMatrix": {
+        "match": {
+          "match": 20,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "over-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "under-permission": {
+          "match": 0,
+          "over-permission": 0,
+          "under-permission": 1,
+          "untested": 0,
+          "inconclusive": 0
+        }
+      },
+      "byDirection": {
+        "over-permission": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 21,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0
+        },
+        "under-permission": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0
+        }
+      },
+      "positiveCaseRuns": 1,
+      "anyAffectedDetected": 1,
+      "allAffectedDetected": 1,
+      "caseHitRate": 1.0,
+      "allAffectedHitRate": 1.0
+    }
+  ],
+  "attrition": [],
+  "reviewSummarySha256": "655336ea2572ceab19d83386959b2bb8038b02f23924414358c4438836c71813",
+  "originalSummarySha256": "d54d78635f15b19e0610379c12b3e0f16815a793808f37cf91d6f0edb44c2db4",
+  "reviewAnalyzerSourceSha256": "53e798112bac44c2374b5b1f34bbc206a3d457533a21c1a6dcfe0be072d7d024",
+  "reviewMetricsEqualOriginal": true,
+  "files": [
+    {
+      "file": "metrics.csv",
+      "source": "results/s5-preliminary-metrics-20261111-01/metrics.csv",
+      "sha256": "b7c71ffc857c4bd02c62d7e9df64d4a0915706ecc03e25e283510d01771fdedd"
+    },
+    {
+      "file": "errors.csv",
+      "source": "results/s5-preliminary-metrics-20261111-01/errors.csv",
+      "sha256": "5fd98214f7be768604207e731c565eaff2e855bb7369035743e602969daaef45"
+    },
+    {
+      "file": "attrition.csv",
+      "source": "results/s5-preliminary-metrics-20261111-01/attrition.csv",
+      "sha256": "923310d9b0fbc0f0c5612518f973974ab01dbeaf7098f27b07fcd29e562b96f6"
+    },
+    {
+      "file": "confusion-by-mutation.svg",
+      "source": "results/s5-preliminary-charts-20261111-01/confusion-by-mutation.svg",
+      "sha256": "b10a316e7103744ddd405f9d82c39059b15cea784c9a2afabf3741011f3c64f9"
+    },
+    {
+      "file": "metrics-by-application.svg",
+      "source": "results/s5-preliminary-charts-20261111-01/metrics-by-application.svg",
+      "sha256": "08bc1eaf99c74b39708b8535a848e536e59c963f5992280a99f7c2785da99269"
+    }
+  ],
+  "limits": [
+    "Raw runtime and analyzer additions remain local.",
+    "This documentation extract does not replace full raw evidence.",
+    "Six application-specific cases; only four positive relations."
+  ]
+}
