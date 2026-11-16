@@ -6,6 +6,12 @@ Ngày thực hiện: 20–23/10/2026. Sprint tuần 7–8. Phạm vi: tự độ
 
 ## Yêu cầu và vị trí trong nghiên cứu
 
+### Đối chiếu yêu cầu mục 4.4 ngày 16/11/2026
+
+Pipeline đã được hiện thực và kiểm chứng end-to-end trên TeaStore và Online Boutique: kiểm tra baseline, áp mutation có guard, chạy bộ đo, đối chiếu, khôi phục có phép đo xác nhận và lưu raw riêng với summary. Mỗi ứng dụng đã chạy ba ca tích hợp (thiếu quyền, thừa quyền, tương đương); các hồ sơ và audit lịch sử được dẫn ở phần kết quả. Do đó, phần xây dựng injector/runner của mục 4.4 có bằng chứng hoàn thành trong phạm vi hai ứng dụng này.
+
+Giới hạn nghiệm thu không thay đổi: chưa có lượt Train Ticket đầy đủ; nhãn ứng dụng chưa được review độc lập; kết quả diagnostic không phải accuracy chính thức. Điều kiện hoàn thành cả sprint trên ba ứng dụng vẫn phụ thuộc mục 4.3. Tài liệu này phân biệt phiên bản runner trong source snapshot của từng lượt với phần mở rộng local sau sprint, tránh suy rằng mọi tính năng mới đều có trong bản GitHub đã công bố.
+
 Mục 4.4 yêu cầu tự động áp mutation, reset baseline, chạy NetPolGuard và thu output/metric. Raw evidence phải tách khỏi summary. Thành công của `kubectl apply` không được dùng làm tiêu chí kết luận mutation có tác động hay baseline đã khôi phục.
 
 Runner sử dụng bundle của [Job 4.3](benchmark-applications.md) và tái sử dụng injector có guard, vocabulary phân loại cùng hàm scoring của [Job 3.3](mutation-operators.md) và [Job 3.4](ground-truth-cases.md). Nó bổ sung lifecycle thực nghiệm; không thay thế TAM/OAM, comparator hay CLI điều phối chính.
@@ -30,7 +36,7 @@ Thời gian thực nghiệm bao gồm điều phối Kubernetes, tạo/xóa prob
 | Unit test và fault injection trong test | [`tests/test_experiments.py`](../tests/test_experiments.py) |
 | Kiểm chứng tĩnh và tái sinh | [`scripts/verify_s4.py`](../scripts/verify_s4.py) |
 
-Luồng thực hiện:
+Luồng thực hiện (bước kiểm tra `runtime.preflight.assess` là phần mở rộng local ngày 14/11; các lượt tháng 10 dùng kiểm tra tài nguyên và readiness của phiên bản đã đóng băng trong `source/`):
 
 1. Kiểm tra hash bundle, schema TAM, namespace và phạm vi tài nguyên. Biên dịch mutant trong bộ nhớ bằng resource/path/old-value guard; không đổi TAM.
 2. Tạo output mới, đóng băng input và source code, lưu cấu hình seed/thứ tự ca. Dùng `runtime.preflight.assess` kiểm tra phiên bản cụm, Node Ready và DaemonSet Cilium đã hội tụ trước khi tạo namespace; sau đó kiểm tra memory request và Pod capacity. Kết quả thu thập thành công được lưu tại `preflight-infrastructure.json`; lỗi truy vấn được ghi trong raw command và làm lượt chạy bị chặn. Kiểm tra hạ tầng không thay thế phép đo enforcement.
@@ -53,7 +59,7 @@ Ba case cho mỗi bundle là peer mismatch gây under-permission, thêm outsider
 
 Runner gọi `netpolguard.runtime.runner.run` với TAM gốc và cấu hình controls. OAM dùng `netpolguard/v1alpha1`, digest TAM gốc và strategy `full-matrix`. Báo cáo được replay bằng comparator để kiểm tra nhất quán. Thiếu dữ liệu, relation `untested`/`inconclusive`, khác biệt digest hoặc cleanup probe lỗi đều không đủ điều kiện công nhận baseline.
 
-Nhánh runtime-orchestration bổ sung lựa chọn relation vẫn tương thích với lời gọi full-matrix mặc định. Bộ test overlay đã kiểm tra giao diện này; chưa gộp nhánh và chưa chạy cohort change-aware trong runner. Chưa có kết quả recall/cost full-matrix so với change-aware, cũng chưa tái sử dụng baseline để biến relation chưa đo thành pass.
+Tích hợp CLI/Planner/runtime đã có trên `main`, theo [hồ sơ tích hợp](runtime-planner-integration.md) cập nhật ngày 15/11. Các lượt Sprint 4 trong tài liệu này dùng full-matrix. Thực nghiệm change-aware giai đoạn sau được trình bày riêng tại [đánh giá trên hai ứng dụng](detection-accuracy-two-apps.md): bằng chứng mới còn ở local, gồm `results/s6-teastore-change-aware-20261112-02` và `results/s6-online-boutique-change-aware-20261112-01`. Trong tập ba ca tích hợp mỗi ứng dụng, Planner chọn toàn bộ relation nên mức giảm số probe là 0%; chưa có cơ sở kết luận lợi ích hiệu năng. Không tái sử dụng baseline để tự đổi relation chưa đo thành pass.
 
 Với ba case hiện có của mỗi ứng dụng, Planner tĩnh mở phạm vi tới toàn namespace và chọn toàn bộ relation TAM. Đây là kiểm tra tương thích và tính bảo thủ của lựa chọn, không có bằng chứng giảm số probe từ tập ca này.
 
@@ -119,11 +125,13 @@ Thực nghiệm Train Ticket [`s4-train-ticket-20261020-01`](../results/s4-train
 
 ## Giới hạn và công việc còn lại
 
-Bổ sung ngày 27/10: [gói review độc lập](sprint-4/ra-soat-tam-va-nhan.md) tách patch/snapshot khỏi nhãn ứng viên và đầu ra detector. Có 9 ca ứng dụng để rà soát; tất cả vẫn pending. Kiểm tra phần mềm mới đạt 150 test và 62 kiểm tra tĩnh; chưa chạy thêm runtime vì API lab hiện không kết nối được.
+Bổ sung ngày 27/10: [gói review độc lập](sprint-4/ra-soat-tam-va-nhan.md) tách patch/snapshot khỏi nhãn ứng viên và đầu ra detector. Có 9 ca ứng dụng để rà soát; tất cả vẫn pending. Hồ sơ kiểm tra tại thời điểm đó ghi 150 test và 62 kiểm tra tĩnh; API lab không kết nối được trong lần kiểm tra ngày 27/10. Đây là giới hạn của lần kiểm tra lịch sử, không mô tả trạng thái lab ở mọi thời điểm sau đó.
+
+Ngày 16/11, kiểm tra lại workspace đạt 210 unit test và hợp đồng Planner trên 23 ca hợp lệ của corpus Sprint 3 (`results/s3-review-20261116-01`, local). Số test này thuộc workspace có phần mở rộng local, không được gán cho bản `main` chỉ cập nhật tài liệu; không có phép đo runtime mới trong lần rà soát bốn mục.
 
 - Cần testbed đủ tài nguyên để chạy Train Ticket đầy đủ và xác nhận baseline trước mutation.
 - Chưa có review độc lập cho TAM/nhãn ứng dụng; metric hiện là kiểm tra diagnostic, không phải kết quả độ chính xác chính thức của luận văn.
-- Chỉ full-matrix runtime; snapshot before/after và compatibility với Planner đã có, nhưng chưa chạy thử nghiệm đối chứng change-aware.
+- Bằng chứng Sprint 4 chỉ xét full-matrix. Kết quả change-aware ở giai đoạn sau có phạm vi và hồ sơ riêng như phần hợp đồng tích hợp; không phải phép so sánh hiệu năng ghép cặp/ngẫu nhiên và không mở rộng hỗ trợ backend sang toàn bộ taxonomy.
 - Chưa thu CPU/RAM sử dụng qua Metrics API; cụm local chưa cung cấp API này. Inventory/resource request và wall-clock không phải CPU profiling.
 - Guard kiểm tra trạng thái trước và sau thao tác nhưng không phải distributed transaction chống một controller bên ngoài cùng lúc sửa policy. Cần dùng namespace/testbed thực nghiệm độc quyền.
 - Không bắt được mọi tình huống tiến trình bị kill cưỡng bức hay máy mất điện. Khi đó raw còn lại và ownership marker phục vụ điều tra; không tự công nhận cleanup hay baseline.

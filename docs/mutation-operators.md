@@ -4,6 +4,14 @@ Ngày thực hiện: 14/10/2026. Sprint tuần 5–6. Phạm vi: hiện thực b
 
 ## Yêu cầu và vị trí trong nghiên cứu
 
+### Đối chiếu yêu cầu mục 3.3 ngày 16/11/2026
+
+Phần thiết kế và hiện thực operator đã đáp ứng phạm vi mục 3.3: taxonomy bao phủ các nhóm lỗi trong sheet; mỗi ca có điều kiện áp dụng, phép sửa có guard và expected drift theo relation. Corpus gồm 25 ca: 20 ca thay đổi quyền, 3 ca tương đương trên TAM và 2 ca API-invalid. Việc hoàn thành thiết kế operator không đồng nghĩa bộ nhãn đã được nghiệm thu độc lập hoặc detector đã đạt độ chính xác chính thức.
+
+Kiểm tra lại trên workspace ngày 16/11 xác nhận corpus khớp bộ sinh, reference model đạt và 23 kế hoạch cho các ca API-valid không bỏ sót affected relation dự kiến. Hồ sơ mới: `results/s3-review-20261116-01/verification.json`, `planner-compatibility.json`, `tests.txt`, `file-hashes.json` (local, chưa xuất bản trong đợt cập nhật chỉ tài liệu). Đây là kiểm tra tĩnh và unit test, không phải phép đo Kubernetes mới. Bằng chứng runtime lịch sử được giữ riêng ở phần kết quả.
+
+Đối chiếu với [hợp đồng tích hợp Planner/runtime](runtime-planner-integration.md): nhãn mutation không truyền vào Planner; TAM gốc không bị cắt theo tập relation được chọn; quan hệ chưa đo không trở thành match. Khả năng biểu diễn operator trong corpus không mở rộng tập con NetworkPolicy mà backend runtime hỗ trợ.
+
 Mục 3.3 yêu cầu phân loại lỗi selector, namespace, cổng/giao thức, rule thiếu/thừa và policyTypes/default-deny. Mỗi phép biến đổi phải có expected drift rõ ràng; thay đổi văn bản manifest không tự chứng minh rằng quyền kết nối thay đổi.
 
 Luồng dữ liệu được giữ nhất quán với các mô-đun hiện có:

@@ -6,6 +6,19 @@ Ngày thực hiện: 20–23/10/2026. Sprint tuần 7–8. Phạm vi: TeaStore, 
 
 ## Yêu cầu và vị trí trong nghiên cứu
 
+### Đối chiếu yêu cầu mục 4.3 ngày 16/11/2026
+
+| Điều kiện nghiệm thu | TeaStore | Online Boutique | Train Ticket |
+|---|---|---|---|
+| Khóa source/image, inventory và connectivity | Có bundle | Có bundle | Có bundle |
+| TAM và baseline policy | 21 relation | 27 relation | 216 relation |
+| Ba phép đo baseline đủ relation, OAM khớp TAM | Đạt trong hồ sơ 23/10 | Đạt trong hồ sơ 20/10 | Chưa đo đạt |
+| Chấp nhận baseline runtime | Có, trong phạm vi TCP/Pod IP | Có, trong phạm vi TCP/Pod IP | Bị chặn tài nguyên |
+
+Mục 4.3 **chưa hoàn tất cho cả ba ứng dụng**; trạng thái phù hợp là `In progress`. Hai baseline được xác nhận không được dùng thay cho baseline Train Ticket. Việc khóa phiên bản và kiểm tra cấu trúc bundle cũng không chứng minh ứng dụng đã chạy thành công.
+
+Kiểm tra tài nguyên chỉ đọc ngày 15/11 trên lab local ghi nhận 7.590,1875 MiB allocatable, 2.050 MiB đã được request và nhu cầu bổ sung 8.712 MiB gồm ứng dụng, probe và headroom. Tổng Pod dự kiến là 145, vượt capacity 110. Hồ sơ: `results/train-ticket-capacity-20261115-01/capacity.json` (local, chưa xuất bản). Đây là trạng thái cụm mới, khác hồ sơ 20/10 bên dưới; không phải thực nghiệm kết nối mới và không sửa số liệu lịch sử. Cần testbed đủ tài nguyên, sau đó triển khai đầy đủ và đo baseline ba lần trước khi nghiệm thu.
+
 Mục 4.3 yêu cầu cố định phiên bản ứng dụng, lập inventory Service/Pod/container/connectivity, xây TAM và baseline NetworkPolicy. Một manifest triển khai thành công chưa đủ chứng minh baseline đúng. Điều kiện xác nhận bằng phép đo là OAM hợp lệ, bao phủ toàn bộ quan hệ khai báo và khớp TAM; lỗi readiness, listener, policy revision hoặc thiếu mẫu không được coi là pass.
 
 Ứng dụng benchmark tạo môi trường có kiến trúc và listener thực để kiểm tra detector. Nó khác micro-fixture của [Job 3.4](ground-truth-cases.md): micro-fixture giúp cô lập ngữ nghĩa mutation, còn ứng dụng bổ sung vấn đề ánh xạ Service, trạng thái workload, thời gian khởi động và khả năng tái lập image.

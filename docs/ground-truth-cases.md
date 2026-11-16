@@ -4,6 +4,14 @@ Ngày thực hiện: 14/10/2026. Sprint tuần 5–6. Phạm vi: bộ ca có nh�
 
 ## Yêu cầu và câu hỏi nghiên cứu
 
+### Đối chiếu yêu cầu mục 3.4 ngày 16/11/2026
+
+Bộ ca, mapping mutation → expected over/under-permission → affected relation và quy tắc scoring đã được hiện thực. Pilot độc lập ngày 14/10 xác nhận 207/207 nhãn relation của 23 ca API-valid phù hợp với quan sát; hai ca API-invalid được xét riêng. Kết quả này chứng minh tính nhất quán của bộ ca trong fixture đã chọn, không thay thế rà soát nhãn độc lập và không phải điểm accuracy của NetPolGuard.
+
+Trạng thái nghiệm thu được tách thành hai mức: **hoàn thành xây dựng corpus ứng viên**; **chưa hoàn thành phê duyệt ground truth cho đánh giá chính thức** (`independentReview=pending`, `mainEvaluationEligible=false`). Nếu cột trạng thái của sheet biểu diễn cả điều kiện dùng làm chuẩn đánh giá, mục 3.4 cần giữ `In progress` đến khi có hồ sơ review độc lập.
+
+Kiểm tra mới ngày 16/11 tái xác nhận 25 ca khớp bộ sinh và reference model; hợp đồng Planner đạt trên 23 ca API-valid. Bằng chứng local: `results/s3-review-20261116-01/verification.json`, `planner-compatibility.json`, `file-hashes.json` và `tests.txt`. Không chạy lại pilot trong lần rà soát này. Hồ sơ local chưa được đưa lên GitHub trong đợt xuất bản chỉ tài liệu; các liên kết pilot lịch sử ở phần kết quả vẫn là căn cứ runtime công bố.
+
 Mục 3.4 yêu cầu tạo mutation case có nhãn đúng biết trước, ánh xạ mutation tới expected over/under-permission và affected relation, làm cơ sở cho Precision/Recall/F1/FPR.
 
 Câu hỏi của micro-fixture là: với ý định kết nối giữ nguyên và một thay đổi được kiểm soát, những quan hệ nào đổi quyền theo đặc tả, quan hệ nào phải giữ nguyên, và quan sát trên cụm có phù hợp với nhãn đã khai báo không? Nhãn dự kiến không được sinh từ output detector hoặc sửa để làm kết quả đo đẹp hơn.
