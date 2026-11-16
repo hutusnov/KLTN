@@ -4,6 +4,12 @@
 
 ## Yêu cầu và phạm vi
 
+### Trạng thái chuẩn bị ngày 16/11/2026
+
+Mục 6.2 đã có pilot local ngày 11–12/11 và kết quả đối chiếu bên dưới. Chưa có testbed cloud được xác nhận cho đợt mới; không tạo tài nguyên hoặc chạy lại ứng dụng trong lần cập nhật này. [Kế hoạch thực nghiệm cloud](sprint-6/ke-hoach-cloud-6-2.md) quy định cohort, điều kiện môi trường, cùng phiên bản mã cho hai chiến lược, thứ tự chạy, yêu cầu raw và tiêu chí nghiệm thu. Trạng thái hiện tại là **In progress: pilot local có bằng chứng; đợt cloud đang chuẩn bị, chờ testbed và review nhãn**.
+
+Phần thực hiện và số liệu dưới đây mô tả hồ sơ local lịch sử, không phải kết quả cloud tuần 11–12. Phần mở rộng adapter/analyzer vẫn ở local; tích hợp CLI/Planner/runtime chính đã có trên `main` theo [hồ sơ tích hợp](runtime-planner-integration.md). Cần đóng băng gói thực thi đầy đủ trước khi chạy cloud, không suy rằng commit chỉ cập nhật tài liệu đã xuất bản toàn bộ mã benchmark.
+
 Tuần 11–12 yêu cầu chạy mutation benchmark trên hai ứng dụng, phân tích detection accuracy theo lỗi và ứng dụng, tách full-matrix khỏi change-aware. Kết quả cần giữ nguyên hợp đồng TAM/OAM `netpolguard/v1alpha1`, có thể truy ngược tới raw evidence, và phân biệt kết quả chưa quan sát với match.
 
 Phạm vi hiện tại là sáu ca tích hợp, ba ca trên mỗi ứng dụng: M08/peer-mismatch, M05/extra-peer và C04-style/equivalent-peer. Đây là phép kiểm chứng hai chiến lược trên các nhãn dự kiến đang pending; chưa đủ điều kiện công nhận đánh giá accuracy chính thức của toàn taxonomy. Không đưa Train Ticket vào mẫu của mục 6.2 vì sheet chỉ yêu cầu TeaStore và Online Boutique.
