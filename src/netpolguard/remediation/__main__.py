@@ -1,0 +1,59 @@
+import argparse
+import json
+from pathlib import Path
+import yaml
+
+from ..documents import load_document
+from .core import candidate, model_request, propose_rule
+from .verify import verify
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Propose or verify bounded NetworkPolicy remediation')
+    parser.add_argument('action', choices=['rule', 'request', 'import', 'verify'])
+    parser.add_argument('--tam', required=True)
+    parser.add_argument('--oam')
+    parser.add_argument('--policy')
+    parser.add_argument('--relation')
+    parser.add_argument('--response', help='Model response JSON containing explanation and policy')
+    parser.add_argument('--proposal')
+    parser.add_argument('--controls')
+    parser.add_argument('--context')
+    parser.add_argument('--kubeconfig')
+    parser.add_argument('--output', required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.action == 'verify':
+            if not all((args.proposal, args.controls, args.context, args.kubeconfig)):
+                parser.error('verify requires proposal, controls, context and kubeconfig')
+            result = verify(args.proposal, args.tam, args.controls, args.context, args.kubeconfig, args.output)
+            print(json.dumps(result, indent=2))
+            return result['exitCode']
+        if not all((args.oam, args.policy, args.relation)):
+            parser.error('proposal actions require oam, policy and relation')
+        tam, oam, current = map(load_document, (args.tam, args.oam, args.policy))
+        if args.action == 'rule':
+            result = propose_rule(tam, oam, current, args.relation)
+        elif args.action == 'request':
+            result = model_request(tam, oam, current, args.relation)
+        else:
+            if not args.response:
+                parser.error('import requires response JSON')
+            response = load_document(args.response)
+            result = candidate(tam, oam, current, args.relation, response['policy'],
+                               'model-import', response['explanation'])
+        out = Path(args.output)
+        out.mkdir(parents=True, exist_ok=False)
+        name = 'request' if args.action == 'request' else 'proposal'
+        (out / (name + '.json')).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
+        if name == 'proposal':
+            (out / 'candidate.yaml').write_text(yaml.safe_dump(result['after'], sort_keys=False), encoding='utf-8')
+        print(json.dumps({'status': 'prepared', 'runtimeExecuted': False, 'output': str(out)}, indent=2))
+        return 0
+    except (ValueError, OSError, TypeError, KeyError) as exc:
+        print(json.dumps({'status': 'rejected', 'error': str(exc)}))
+        return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
