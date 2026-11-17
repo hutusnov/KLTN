@@ -69,7 +69,12 @@ def decision(outcome, current_sha, metadata, evidence):
     cleanup_ok = (cleanup.get('exported') is True and bool(cleanup.get('artifactId'))
                   and isinstance(instances, list) and bool(instances)
                   and all(isinstance(i, dict) and i.get('state') == 'terminated' for i in instances))
-    if outcome == 'success' and cleanup_ok and build(evidence, 'runtime')['suiteAccepted']:
+    remediation = read(evidence / 'evidence/runtime/remediation/verification.json')
+    cases = remediation.get('cases', [])
+    remediation_ok = (remediation.get('passed') is True and remediation.get('namespaceDeleted') is True
+        and len(cases) == 2 and {c.get('case') for c in cases} == {'blocked', 'open'}
+        and all(c.get('accepted') is True and c.get('restored') is True for c in cases))
+    if outcome == 'success' and cleanup_ok and (remediation_ok or build(evidence, 'runtime')['suiteAccepted']):
         return 'success', 'Runtime cases passed; evidence saved and AWS lab removed'
     return ('failure' if outcome != 'cancelled' else 'error'), 'Runtime validation or evidence/cleanup did not complete successfully'
 

@@ -8,6 +8,19 @@ from scripts.pr_gate import validate, decision
 
 
 class PrGateTests(unittest.TestCase):
+    def test_remediation_gate_requires_both_cases_and_restore(self):
+        cleanup = {'exported': True, 'artifactId': '123', 'instances': [{'state': 'terminated'}]}
+        report = {'passed': True, 'namespaceDeleted': True, 'cases': [
+            {'case': name, 'accepted': True, 'restored': True} for name in ('blocked', 'open')]}
+        for broken in (False, True):
+            candidate = deepcopy(report)
+            if broken:
+                candidate['cases'][0]['restored'] = False
+            with patch('scripts.pr_gate.read', side_effect=[cleanup, candidate]), \
+                 patch('scripts.pr_gate.build', return_value={'suiteAccepted': False}):
+                state, _ = decision('success', 'a' * 40, {'headSha': 'a' * 40}, Path('.'))
+                self.assertEqual(state, 'failure' if broken else 'success')
+
     def setUp(self):
         self.sha = 'a' * 40
         self.pr = {'state': 'open', 'base': {'ref': 'main'},

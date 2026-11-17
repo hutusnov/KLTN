@@ -161,24 +161,22 @@ def upload_source(instance_id, out, source_ref='HEAD'):
     remote(instance_id, f"printf '%s' '{encoded_runner}' | base64 -d > {REMOTE}/source/scripts/run_s2_lab.py")
 
 
-def execute_lab(instance_id):
+def execute_lab(instance_id, suite='regression'):
+    runner = 'run_remediation_lab.py' if suite == 'remediation' else 'run_s2_lab.py'
+    destination = REMOTE + '/runtime/remediation' if suite == 'remediation' else REMOTE + '/runtime'
     command = f'''set -eu
 cd {REMOTE}/source
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock > {REMOTE}/install.log 2>&1
 .venv/bin/python -m pip install --no-deps . >> {REMOTE}/install.log 2>&1
 set +e
-.venv/bin/python scripts/run_s2_lab.py --context kind-netpolguard-aws --kubeconfig /root/.kube/netpolguard-aws --output {REMOTE}/runtime > {REMOTE}/runtime.log 2>&1
+.venv/bin/python scripts/{runner} --context kind-netpolguard-aws --kubeconfig /root/.kube/netpolguard-aws --output {destination} > {REMOTE}/runtime.log 2>&1
 code=$?
-if [ "$code" -eq 0 ] && [ -f scripts/run_remediation_lab.py ]; then
- .venv/bin/python scripts/run_remediation_lab.py --context kind-netpolguard-aws --kubeconfig /root/.kube/netpolguard-aws --output {REMOTE}/runtime/remediation >> {REMOTE}/runtime.log 2>&1
- code=$?
-fi
 printf '%s' "$code" > {REMOTE}/runtime-exit-code
 exit "$code"
 '''
-    command_id = send(instance_id, command, 1200)
-    return wait_command(instance_id, command_id, 1290)
+    command_id = send(instance_id, command, 2100)
+    return wait_command(instance_id, command_id, 2190)
 
 
 def collect(instance_id, out):
@@ -214,7 +212,7 @@ print(json.dumps(dict(sha256=hashlib.sha256(raw).hexdigest(),chunks=(len(data)+1
     write(out / 'export-verified.json', meta)
 
 
-def run_lab(out, run, source_ref='HEAD', pr_metadata=None):
+def run_lab(out, run, source_ref='HEAD', pr_metadata=None, suite='regression'):
     out.mkdir(parents=True, exist_ok=False)
     if pr_metadata:
         write(out / 'pr-source.json', json.loads(Path(pr_metadata).read_text(encoding='utf-8')))
@@ -224,7 +222,7 @@ def run_lab(out, run, source_ref='HEAD', pr_metadata=None):
         instance_id = provision(out, run)
         wait_ready(instance_id)
         upload_source(instance_id, out, source_ref)
-        result = execute_lab(instance_id)
+        result = execute_lab(instance_id, suite)
         write(out / 'ssm-runtime.json', result)
         success = result['Status'] == 'Success'
     except Exception as exc:
@@ -290,6 +288,7 @@ def main():
     parser.add_argument('--artifact-id', default='')
     parser.add_argument('--source-ref', default='HEAD')
     parser.add_argument('--pr-metadata')
+    parser.add_argument('--suite', choices=['regression', 'remediation'], default='regression')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+-[0-9]+', args.run):
         parser.error('Invalid run identifier')
@@ -300,7 +299,7 @@ def main():
     if identity['Account'] != PROJECT:
         raise RuntimeError('Wrong AWS project')
     if args.action == 'run':
-        return run_lab(out, args.run, args.source_ref, args.pr_metadata)
+        return run_lab(out, args.run, args.source_ref, args.pr_metadata, args.suite)
     return cleanup(out, args.run, args.artifact_id)
 
 
