@@ -170,6 +170,10 @@ python3 -m venv .venv
 set +e
 .venv/bin/python scripts/run_s2_lab.py --context kind-netpolguard-aws --kubeconfig /root/.kube/netpolguard-aws --output {REMOTE}/runtime > {REMOTE}/runtime.log 2>&1
 code=$?
+if [ "$code" -eq 0 ] && [ -f scripts/run_remediation_lab.py ]; then
+ .venv/bin/python scripts/run_remediation_lab.py --context kind-netpolguard-aws --kubeconfig /root/.kube/netpolguard-aws --output {REMOTE}/runtime/remediation >> {REMOTE}/runtime.log 2>&1
+ code=$?
+fi
 printf '%s' "$code" > {REMOTE}/runtime-exit-code
 exit "$code"
 '''
