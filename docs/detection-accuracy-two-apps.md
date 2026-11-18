@@ -4,6 +4,10 @@
 
 ## Yêu cầu và phạm vi
 
+### Chuẩn bị bổ sung ngày 18/11/2026
+
+Đã đối chiếu tập mở rộng với `main` tại `222d8218`: 18 ca trên TeaStore/Online Boutique khớp reference model, affected relation nằm trong selection; mọi ca vẫn chọn toàn TAM. Đã tạo gói review với nguồn bất biến, nhãn ứng viên tách riêng và bốn biểu mẫu trống. [Hồ sơ chuẩn bị và giới hạn](sprint-6/chuan-bi-mutation-mo-rong-20261118.md) dẫn tới bản trích hash/kết quả. Đây là kiểm tra offline, không có runtime cloud hoặc reviewer hoàn tất; không thay đổi trạng thái nghiệm thu mục 6.2.
+
 ### Trạng thái chuẩn bị ngày 16/11/2026
 
 Mục 6.2 đã có pilot local ngày 11–12/11 và kết quả đối chiếu bên dưới. Chưa có testbed cloud được xác nhận cho đợt mới; không tạo tài nguyên hoặc chạy lại ứng dụng trong lần cập nhật này. [Kế hoạch thực nghiệm cloud](sprint-6/ke-hoach-cloud-6-2.md) quy định cohort, điều kiện môi trường, cùng phiên bản mã cho hai chiến lược, thứ tự chạy, yêu cầu raw và tiêu chí nghiệm thu. Trạng thái hiện tại là **In progress: pilot local có bằng chứng; đợt cloud đang chuẩn bị, chờ testbed và review nhãn**.
