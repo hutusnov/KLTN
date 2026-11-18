@@ -1,0 +1,181 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
+
+from netpolguard.documents import load_document
+from netpolguard.remediation.core import candidate, digest, policy, propose_rule, validate_proposal
+from netpolguard.remediation.verify import verify, verdict
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class RemediationTests(unittest.TestCase):
+    def setUp(self):
+        self.tam = load_document(ROOT / 'examples/runtime/tam.yaml')
+        self.base = load_document(ROOT / 'examples/runtime/baseline.yaml')
+        self.target = {'relationId': 'frontend-to-api', 'source': 'frontend', 'destination': 'api',
+                       'port': 8080, 'protocol': 'TCP', 'classification': 'under-permission'}
+
+    def context(self, tam, oam, current, relation):
+        return {}, policy(current), self.target
+
+    def test_rule_adds_only_exact_grant(self):
+        current = load_document(ROOT / 'examples/runtime/blocked.yaml')
+        original = deepcopy(current)
+        with patch('netpolguard.remediation.core.context', side_effect=self.context):
+            p = propose_rule(self.tam, {}, current, 'frontend-to-api')
+        self.assertEqual(current, original)
+        self.assertEqual(p['verificationStatus'], 'not-run')
+        self.assertEqual(p['after']['spec']['ingress'][-1], {
+            'from': [{'podSelector': {'matchLabels': {'app': 'frontend'}}}],
+            'ports': [{'port': 8080, 'protocol': 'TCP'}]})
+        validate_proposal(p, self.tam)
+
+    def test_removing_last_peer_removes_rule_not_allow_all(self):
+        current = deepcopy(self.base)
+        current['spec']['ingress'][0]['from'] = [{'podSelector': {'matchLabels': {'app': 'outsider'}}}]
+        self.target.update(source='outsider', relationId='outsider-to-api', classification='over-permission')
+        with patch('netpolguard.remediation.core.context', side_effect=self.context):
+            p = propose_rule(self.tam, {}, current, 'outsider-to-api')
+        self.assertEqual(p['after']['spec']['ingress'], [])
+
+    def test_existing_allow_does_not_generate_duplicate_grant(self):
+        with patch('netpolguard.remediation.core.context', side_effect=self.context), self.assertRaises(ValueError):
+            propose_rule(self.tam, {}, self.base, 'frontend-to-api')
+
+    def test_reject_multiport_removal(self):
+        self.target.update(classification='over-permission')
+        current = deepcopy(self.base)
+        current['spec']['ingress'][0]['ports'].append({'port': 443})
+        with patch('netpolguard.remediation.core.context', side_effect=self.context), self.assertRaises(ValueError):
+            propose_rule(self.tam, {}, current, 'frontend-to-api')
+
+    def test_scope_and_hash_tampering_are_rejected(self):
+        current = load_document(ROOT / 'examples/runtime/blocked.yaml')
+        with patch('netpolguard.remediation.core.context', side_effect=self.context):
+            p = propose_rule(self.tam, {}, current, 'frontend-to-api')
+            changed = deepcopy(p['after'])
+            changed['metadata']['namespace'] = 'default'
+            with self.assertRaises(ValueError):
+                candidate(self.tam, {}, current, 'frontend-to-api', changed, 'model-import', 'fix')
+        p['after']['spec']['ingress'] = []
+        with self.assertRaises(ValueError):
+            validate_proposal(p, self.tam)
+
+    def test_broad_or_nonpolicy_model_output_is_rejected(self):
+        for mutate in ('kind', 'selector', 'peers'):
+            p = deepcopy(self.base)
+            if mutate == 'kind': p['kind'] = 'ClusterRole'
+            if mutate == 'selector': p['spec']['podSelector'] = {}
+            if mutate == 'peers': p['spec']['ingress'][0]['from'] = []
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                policy(p)
+
+    def test_wrong_namespace_cannot_execute_kubectl(self):
+        current = load_document(ROOT / 'examples/runtime/blocked.yaml')
+        with patch('netpolguard.remediation.core.context', side_effect=self.context):
+            p = propose_rule(self.tam, {}, current, 'frontend-to-api')
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'proposal.json'
+            path.write_text(json.dumps(p))
+            with patch('netpolguard.remediation.verify.subprocess.run') as run, self.assertRaises(ValueError):
+                verify(path, ROOT / 'examples/runtime/tam.yaml', ROOT / 'examples/runtime/controls.json',
+                       'wrong-cluster', 'config', Path(directory) / 'out')
+            run.assert_not_called()
+
+    def test_target_fixed_but_new_drift_is_not_accepted(self):
+        def report(labels):
+            return {'executionMode': 'runtime', 'runtimeExecuted': True, 'runtimeStatus': 'complete',
+                    'exitCode': 1, 'orchestration': {'exitCode': 1}, 'strategy': 'full-matrix',
+                    'summary': {'totalRelations': 2, 'fullyObservedRelations': 2, 'untested': 0, 'inconclusive': 0},
+                    'relations': [{'relationId': k, 'classification': v} for k, v in labels.items()]}
+        before = report({'target': 'under-permission', 'other': 'match'})
+        after = report({'target': 'match', 'other': 'over-permission'})
+        result = verdict(before, after, 'target')
+        self.assertTrue(result['targetFixed'])
+        self.assertEqual(result['newDrift'], ['other'])
+        self.assertFalse(result['allIntentRestored'])
+        after['summary']['inconclusive'] = 1
+        self.assertFalse(verdict(before, after, 'target')['completeEvidence'])
+
+    def exercise_verifier(self, restore_fails=False, after_fails=False, marked=True):
+        ns = 'npg-remediation-test'
+        tam = deepcopy(self.tam)
+        for workload in tam['workloads']:
+            workload['namespace'] = ns
+        current = load_document(ROOT / 'examples/runtime/blocked.yaml')
+        current['metadata']['namespace'] = ns
+        with patch('netpolguard.remediation.core.context', side_effect=self.context):
+            proposal = propose_rule(tam, {}, current, 'frontend-to-api')
+        state = deepcopy(current)
+        state['metadata'].update(uid='unique-policy', resourceVersion='1')
+        mutations = []
+
+        def execute(args, **kwargs):
+            nonlocal state
+            if 'probe' in args:
+                path = Path(args[args.index('--output') + 1])
+                if after_fails and path.name == 'after':
+                    return SimpleNamespace(returncode=3, stdout='', stderr='probe infrastructure failure')
+                path.mkdir()
+                labels = {r['id']: 'match' for r in tam['relations']}
+                if path.name == 'before': labels['frontend-to-api'] = 'under-permission'
+                code = 1 if path.name == 'before' else 0
+                report = {'exitCode': code, 'executionMode': 'runtime', 'runtimeExecuted': True,
+                    'runtimeStatus': 'complete', 'orchestration': {'exitCode': code}, 'strategy': 'full-matrix',
+                    'summary': {'totalRelations': 3, 'fullyObservedRelations': 3, 'untested': 0, 'inconclusive': 0},
+                    'relations': [{'relationId': k, 'classification': v} for k, v in labels.items()]}
+                (path / 'report.json').write_text(json.dumps(report))
+                return SimpleNamespace(returncode=code, stdout='', stderr='')
+            if 'namespace' in args:
+                value = {'metadata': {'labels': {'netpolguard.io/purpose': 'remediation-sandbox' if marked else 'other'}}}
+            elif 'replace' in args:
+                value = json.loads(kwargs['input'])
+                if '--dry-run=server' not in args:
+                    if restore_fails and len(mutations) == 1:
+                        return SimpleNamespace(returncode=1, stdout='', stderr='restore failed')
+                    mutations.append(deepcopy(value))
+                    self.assertEqual(value['metadata']['resourceVersion'], state['metadata']['resourceVersion'])
+                    state = deepcopy(value)
+                    state['metadata']['resourceVersion'] = str(int(state['metadata']['resourceVersion']) + 1)
+            elif 'api-ingress' in args:
+                value = deepcopy(state)
+            else:
+                value = {'items': [deepcopy(state)]}
+            return SimpleNamespace(returncode=0, stdout=json.dumps(value), stderr='')
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, value in [('tam', tam), ('proposal', proposal), ('controls', {'sentinel': {'namespace': ns}})]:
+                (root / (name + '.json')).write_text(json.dumps(value))
+            with patch('netpolguard.remediation.verify.subprocess.run', side_effect=execute):
+                result = verify(root / 'proposal.json', root / 'tam.json', root / 'controls.json',
+                                'lab', 'lab-config', root / 'result')
+            self.assertTrue((root / 'result/verification.json').exists())
+        return result, mutations
+
+    def test_verifier_restores_original_after_success(self):
+        result, changes = self.exercise_verifier()
+        self.assertTrue(result['accepted'])
+        self.assertTrue(result['humanReviewRequired'])
+        self.assertEqual(len(changes), 2)
+
+    def test_verifier_restores_after_probe_failure(self):
+        result, changes = self.exercise_verifier(after_fails=True)
+        self.assertFalse(result['accepted'])
+        self.assertTrue(result['restored'])
+        self.assertEqual(len(changes), 2)
+
+    def test_restore_failure_blocks_acceptance(self):
+        result, _ = self.exercise_verifier(restore_fails=True)
+        self.assertFalse(result['accepted'])
+        self.assertIn('restoreError', result)
+
+    def test_unmarked_namespace_cannot_be_changed(self):
+        result, changes = self.exercise_verifier(marked=False)
+        self.assertFalse(result['accepted'])
+        self.assertEqual(changes, [])

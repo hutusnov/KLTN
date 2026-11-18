@@ -8,6 +8,16 @@ from scripts import aws_ci_lab as lab
 
 
 class AwsCiLabTests(unittest.TestCase):
+    def test_remediation_suite_runs_once_with_bounded_deadline(self):
+        with patch.object(lab, 'send', return_value='command') as send, \
+             patch.object(lab, 'wait_command', return_value={'Status': 'Success'}) as wait:
+            lab.execute_lab('i-test', 'remediation')
+            command = send.call_args.args[1]
+            self.assertIn('scripts/run_remediation_lab.py', command)
+            self.assertNotIn('scripts/run_s2_lab.py', command)
+            self.assertEqual(send.call_args.args[2], 2100)
+            wait.assert_called_once_with('i-test', 'command', 2190)
+
     def test_launch_is_bounded_and_has_recovery_tags(self):
         request = lab.launch_request({'image': 'ami-test', 'subnet': 'subnet-test', 'securityGroup': 'sg-test'},
                                      '123-1', '#!/bin/bash\ntrue')

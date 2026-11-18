@@ -1,0 +1,136 @@
+"""Verify one proposal only in an explicitly marked, existing disposable namespace."""
+from copy import deepcopy
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from ..documents import load_document
+from .core import require, policy, digest, validate_proposal
+
+
+def qualified(report):
+    summary = report.get('summary', {})
+    return (report.get('executionMode') == 'runtime' and report.get('runtimeExecuted') is True
+            and report.get('runtimeStatus') == 'complete'
+            and report.get('orchestration', {}).get('exitCode') == report.get('exitCode')
+            and summary.get('totalRelations', 0) > 0
+            and summary.get('fullyObservedRelations') == summary.get('totalRelations')
+            and summary.get('untested') == summary.get('inconclusive') == 0
+            and report.get('strategy') == 'full-matrix')
+
+
+def verdict(before, after, target):
+    previous = {r['relationId']: r['classification'] for r in before.get('relations', [])}
+    current = {r['relationId']: r['classification'] for r in after.get('relations', [])}
+    return {'targetFixed': current.get(target) == 'match',
+            'newDrift': sorted(k for k, v in previous.items() if v == 'match' and current.get(k) != 'match'),
+            'allIntentRestored': bool(current) and set(previous) == set(current) and
+                                all(v == 'match' for v in current.values()),
+            'completeEvidence': qualified(before) and qualified(after)}
+
+
+def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
+    proposal, tam, controls = map(load_document, (proposal_path, tam_path, controls_path))
+    before_policy, after_policy = validate_proposal(proposal, tam)
+    ns = before_policy['metadata']['namespace']
+    require(ns.startswith('npg-remediation-'), 'Only npg-remediation-* namespaces are permitted')
+    require(context.strip() and kubeconfig.strip(), 'Explicit lab context and kubeconfig required')
+    require({w['namespace'] for w in tam['workloads']} == {ns}, 'All TAM workloads must stay in sandbox')
+    require(controls.get('sentinel', {}).get('namespace') == ns, 'Controls must stay in sandbox')
+    out = Path(output).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    def save(name, value):
+        (out / (name + '.json')).write_text(json.dumps(value, indent=2), encoding='utf-8')
+    save('proposal', proposal)
+    save('tam', tam)
+    save('controls', controls)
+    prefix = ['kubectl', '--context', context, '--kubeconfig', kubeconfig, '--request-timeout=30s']
+    commands = []
+    result = {'status': 'failed', 'accepted': False, 'humanReviewRequired': True,
+              'startedAt': datetime.now(timezone.utc).isoformat(), 'context': context,
+              'namespace': ns, 'targetRelationId': proposal['targetRelationId'],
+              'candidateSha256': proposal['afterSha256'], 'apiAccepted': False,
+              'restored': False, 'restoredStateProbed': False}
+    touched, original = False, None
+
+    def execute(args, name, document=None, timeout=90, allow_drift=False):
+        try:
+            response = subprocess.run(args, input=json.dumps(document) if document else None,
+                capture_output=True, text=True, encoding='utf-8', timeout=timeout)
+            code, stdout, stderr = response.returncode, response.stdout, response.stderr
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            code, stdout, stderr = 124, '', str(exc)
+        (out / (name + '.txt')).write_text(stdout + '\n' + stderr, encoding='utf-8')
+        commands.append({'step': name, 'exitCode': code})
+        require(code in ((0, 1) if allow_drift else (0,)), name + ' failed')
+        return stdout
+
+    def live(name):
+        return json.loads(execute(prefix + ['get', 'networkpolicy', before_policy['metadata']['name'],
+                                          '-n', ns, '-o', 'json'], name))
+
+    def probe(name):
+        execute([sys.executable, '-m', 'netpolguard', 'probe', '--tam', str(out / 'tam.json'),
+                 '--controls', str(out / 'controls.json'), '--context', context, '--kubeconfig', kubeconfig,
+                 '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3'],
+                'probe-' + name, timeout=900, allow_drift=True)
+        report = load_document(out / name / 'report.json')
+        require(qualified(report), 'Incomplete runtime evidence: ' + name)
+        return report
+
+    def other_policies(name):
+        data = json.loads(execute(prefix + ['get', 'networkpolicy', '-n', ns, '-o', 'json'], name))
+        return {p['metadata']['name']: digest(p['spec']) for p in data['items']
+                if p['metadata']['name'] != before_policy['metadata']['name']}
+
+    try:
+        namespace = json.loads(execute(prefix + ['get', 'namespace', ns, '-o', 'json'], 'namespace'))
+        require(namespace.get('metadata', {}).get('labels', {}).get('netpolguard.io/purpose') == 'remediation-sandbox',
+                'Namespace is not explicitly marked for remediation')
+        original = live('original-policy')
+        require(digest(policy(original)) == proposal['beforeSha256'], 'Live policy differs from proposal input')
+        save('original-policy', original)
+        other_before = other_policies('other-policies-before')
+        old_report = probe('before')
+        target = proposal['targetRelationId']
+        require(any(r['relationId'] == target and r['classification'] == proposal['targetClassification']
+                    for r in old_report['relations']), 'Target drift was not reproduced')
+        current = live('pre-apply-policy')
+        require(current['metadata']['resourceVersion'] == original['metadata']['resourceVersion'],
+                'Policy changed during initial measurement')
+        replacement = deepcopy(original)
+        replacement['spec'] = after_policy['spec']
+        execute(prefix + ['replace', '--dry-run=server', '-f', '-', '-o', 'json'], 'api-validation', replacement)
+        result['apiAccepted'] = True
+        touched = True
+        execute(prefix + ['replace', '-f', '-', '-o', 'json'], 'apply-candidate', replacement)
+        new_report = probe('after')
+        require(digest(policy(live('post-probe-policy'))) == proposal['afterSha256'], 'Candidate changed during measurement')
+        require(other_policies('other-policies-after') == other_before, 'Other policies changed during verification')
+        result.update(verdict(old_report, new_report, target))
+        result['accepted'] = (result['completeEvidence'] and result['targetFixed'] and
+                              not result['newDrift'] and result['allIntentRestored'])
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        result['error'] = str(exc)
+    finally:
+        if touched and original:
+            try:
+                current = live('pre-restore-policy')
+                require(current['metadata']['uid'] == original['metadata']['uid'], 'Policy was recreated; refusing overwrite')
+                current_digest = digest(policy(current))
+                require(current_digest in (proposal['afterSha256'], proposal['beforeSha256']),
+                        'Concurrent policy edit; refusing overwrite')
+                if current_digest != proposal['beforeSha256']:
+                    restore = deepcopy(original)
+                    restore['metadata']['resourceVersion'] = current['metadata']['resourceVersion']
+                    execute(prefix + ['replace', '-f', '-', '-o', 'json'], 'restore-original', restore)
+                result['restored'] = digest(policy(live('restored-policy'))) == proposal['beforeSha256']
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                result['restoreError'] = str(exc)
+        result['accepted'] = result['accepted'] and result['restored']
+        result.update(status='verified-suggestion' if result['accepted'] else 'failed', commands=commands,
+                      finishedAt=datetime.now(timezone.utc).isoformat(), exitCode=0 if result['accepted'] else 1)
+        save('verification', result)
+    return result
