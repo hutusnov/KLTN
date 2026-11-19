@@ -9,6 +9,7 @@ from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHand
 import yaml
 
 from .core import candidate, model_request, require
+from .screen import lost_declared_grants
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -92,6 +93,12 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
         save('response', content)
         require(isinstance(content, dict), 'Expected response object')
         proposal = candidate(tam, oam, current, relation, content['policy'], 'model-import', content['explanation'])
+        lost = lost_declared_grants(tam, proposal['before'], proposal['after'])
+        save('screening', {'lostDeclaredAllowGrants': lost, 'runtimeExecuted': False,
+                           'scope': 'one-policy-declared-labels', 'conservative': True})
+        if lost:
+            save('rejected-candidate', proposal)
+        require(not lost, 'Candidate removes existing grants for declared allow relations: ' + ', '.join(lost))
         proposal['provenance'] = {'provider': 'ollama-local', 'model': model, 'digest': result['modelDigest']}
         save('proposal', proposal)
         (out / 'candidate.yaml').write_text(yaml.safe_dump(proposal['after'], sort_keys=False), encoding='utf-8')

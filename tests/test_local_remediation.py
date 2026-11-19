@@ -47,8 +47,9 @@ class LocalRemediationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, \
              patch('netpolguard.remediation.local.model_request', return_value={'tam': {}}), \
              patch('netpolguard.remediation.local.exchange', side_effect=replies) as exchange, \
-             patch('netpolguard.remediation.local.candidate', return_value={'after': {'kind': 'NetworkPolicy'}},
-                   side_effect=rejection):
+             patch('netpolguard.remediation.local.candidate', return_value={'before': {}, 'after': {'kind': 'NetworkPolicy'}},
+                   side_effect=rejection), \
+             patch('netpolguard.remediation.local.lost_declared_grants', return_value=[]):
             dest = Path(temp) / 'run'
             result = generate({}, {}, {}, 'target', 'test:1b', 'http://127.0.0.1:11439', dest)
             saved = {p.name: p.read_text() for p in dest.iterdir()}
