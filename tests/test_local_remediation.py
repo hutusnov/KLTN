@@ -47,6 +47,7 @@ class LocalRemediationTests(unittest.TestCase):
                    {'version': 'test'}, response]
         with tempfile.TemporaryDirectory() as temp, \
              patch('netpolguard.remediation.local.model_request', return_value={'tam': {}}), \
+             patch('netpolguard.remediation.local.response_schema', return_value={}), \
              patch('netpolguard.remediation.local.exchange', side_effect=replies) as exchange, \
              patch('netpolguard.remediation.local.candidate', return_value={'before': {}, 'after': {'kind': 'NetworkPolicy'}},
                    side_effect=rejection), \
@@ -100,4 +101,26 @@ class LocalRemediationTests(unittest.TestCase):
         result, saved, _ = self.exercise(response, rejection=ValueError('Scope changed'))
         self.assertEqual(result['error'], 'Scope changed')
         self.assertIn('response.json', saved)
+        self.assertNotIn('proposal.json', saved)
+
+    def test_output_contract_preserves_identity_but_not_a_fixed_answer(self):
+        from copy import deepcopy
+        from jsonschema import validate, ValidationError
+        from netpolguard.documents import load_document
+        from netpolguard.remediation.local import response_schema
+        policy = load_document(Path(__file__).resolve().parents[1] / 'examples/runtime/baseline.yaml')
+        schema = response_schema(policy)
+        response = {'explanation': 'fix', 'policy': deepcopy(policy)}
+        validate(response, schema)
+        response['policy']['spec']['ingress'] = []
+        validate(response, schema)  # Valid structure can still have wrong connectivity.
+        response['policy']['metadata']['namespace'] = 'production'
+        with self.assertRaises(ValidationError):
+            validate(response, schema)
+
+    def test_excessive_explanation_is_not_accepted(self):
+        response = {'done': True, 'done_reason': 'stop', 'message': {'content': json.dumps({
+            'explanation': 'x' * 601, 'policy': {}})}}
+        result, saved, _ = self.exercise(response)
+        self.assertEqual(result['status'], 'failed')
         self.assertNotIn('proposal.json', saved)

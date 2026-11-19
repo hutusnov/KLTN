@@ -8,7 +8,7 @@ from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHand
 
 import yaml
 
-from .core import candidate, model_request, require
+from .core import candidate, model_request, require, policy
 from .screen import lost_declared_grants, unwanted_declared_grants
 
 
@@ -36,6 +36,30 @@ def exchange(endpoint, path, payload=None, timeout=300):
     return json.loads(raw)
 
 
+def response_schema(current):
+    current = policy(current)
+    selector = {'type': 'object', 'required': ['matchLabels'], 'additionalProperties': False,
+                'properties': {'matchLabels': {'type': 'object', 'minProperties': 1,
+                                               'additionalProperties': {'type': 'string', 'maxLength': 63}}}}
+    peer = {'type': 'object', 'required': ['podSelector'], 'additionalProperties': False,
+            'properties': {'podSelector': selector}}
+    port = {'type': 'object', 'required': ['port', 'protocol'], 'additionalProperties': False,
+            'properties': {'port': {'type': 'integer', 'minimum': 1, 'maximum': 65535},
+                           'protocol': {'enum': ['TCP', 'UDP']}}}
+    rule = {'type': 'object', 'required': ['from', 'ports'], 'additionalProperties': False,
+            'properties': {'from': {'type': 'array', 'minItems': 1, 'maxItems': 16, 'items': peer},
+                           'ports': {'type': 'array', 'minItems': 1, 'maxItems': 16, 'items': port}}}
+    spec = {'type': 'object', 'required': ['podSelector', 'policyTypes', 'ingress'], 'additionalProperties': False,
+            'properties': {'podSelector': {'const': current['spec']['podSelector']},
+                           'policyTypes': {'const': ['Ingress']},
+                           'ingress': {'type': 'array', 'maxItems': 16, 'items': rule}}}
+    document = {'type': 'object', 'required': ['apiVersion', 'kind', 'metadata', 'spec'], 'additionalProperties': False,
+                'properties': {'apiVersion': {'const': 'networking.k8s.io/v1'}, 'kind': {'const': 'NetworkPolicy'},
+                               'metadata': {'const': current['metadata']}, 'spec': spec}}
+    return {'type': 'object', 'required': ['explanation', 'policy'], 'additionalProperties': False,
+            'properties': {'explanation': {'type': 'string', 'minLength': 1, 'maxLength': 600}, 'policy': document}}
+
+
 def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, max_tokens=2048, context_tokens=4096):
     endpoint = endpoint_url(endpoint)
     require(isinstance(model, str) and model.strip(), 'Explicit model required')
@@ -54,7 +78,7 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
               'totalCostUsd': None, 'retryCount': 0,
               'responseComplete': None, 'responseJsonValid': None, 'policyValid': None,
               'preservationScreenPassed': None, 'kubernetesAccepted': None,
-              'targetFixed': None, 'noNewDrift': None}
+              'targetFixed': None, 'noNewDrift': None, 'responseContract': 'bounded-policy-v2'}
     save('request', request)
     started = time.monotonic()
     try:
@@ -71,8 +95,7 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
         require(not info.get('remote_host') and not info.get('remote_model'), 'Remote models are forbidden')
         save('model-info', info)
         save('server-version', exchange(endpoint, '/api/version', timeout=timeout))
-        schema = {'type': 'object', 'required': ['explanation', 'policy'], 'additionalProperties': False,
-                  'properties': {'explanation': {'type': 'string'}, 'policy': {'type': 'object'}}}
+        schema = response_schema(current)
         payload = {'model': model, 'stream': False, 'keep_alive': 0, 'format': schema,
                    'options': {'temperature': 0, 'seed': 42, 'num_ctx': context_tokens, 'num_predict': max_tokens},
                    'messages': [
@@ -101,6 +124,8 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
         save('response', content)
         require(isinstance(content, dict), 'Expected response object')
         result['responseJsonValid'] = True
+        require(isinstance(content.get('explanation'), str) and len(content['explanation']) <= 600,
+                'Explanation must be a brief string of at most 600 characters')
         result['policyValid'] = False
         proposal = candidate(tam, oam, current, relation, content['policy'], 'model-import', content['explanation'])
         result['policyValid'] = True
