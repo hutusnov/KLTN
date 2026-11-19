@@ -36,10 +36,11 @@ def exchange(endpoint, path, payload=None, timeout=300):
     return json.loads(raw)
 
 
-def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, max_tokens=2048):
+def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, max_tokens=2048, context_tokens=4096):
     endpoint = endpoint_url(endpoint)
     require(isinstance(model, str) and model.strip(), 'Explicit model required')
     require(1 <= timeout <= 900 and 128 <= max_tokens <= 4096, 'Invalid inference limits')
+    require(context_tokens in (4096, 8192) and max_tokens < context_tokens, 'Invalid context budget')
     request = model_request(tam, oam, current, relation)
     require(len(json.dumps(request)) <= 24000, 'Input exceeds bounded local pilot size')
     out = Path(output)
@@ -73,7 +74,7 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
         schema = {'type': 'object', 'required': ['explanation', 'policy'], 'additionalProperties': False,
                   'properties': {'explanation': {'type': 'string'}, 'policy': {'type': 'object'}}}
         payload = {'model': model, 'stream': False, 'keep_alive': 0, 'format': schema,
-                   'options': {'temperature': 0, 'seed': 42, 'num_ctx': 8192, 'num_predict': max_tokens},
+                   'options': {'temperature': 0, 'seed': 42, 'num_ctx': context_tokens, 'num_predict': max_tokens},
                    'messages': [
                        {'role': 'system', 'content': 'Propose one minimal replacement Kubernetes NetworkPolicy. '
                         'Return a JSON object with explanation and policy. policy must contain apiVersion, kind, '

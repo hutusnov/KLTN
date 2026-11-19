@@ -15,6 +15,7 @@ def main(argv=None):
     parser.add_argument('--endpoint', default='http://127.0.0.1:11439')
     parser.add_argument('--model-timeout', type=int, default=300)
     parser.add_argument('--max-tokens', type=int, default=2048)
+    parser.add_argument('--context-tokens', type=int, choices=[4096, 8192], default=4096)
     parser.add_argument('--tam', required=True)
     parser.add_argument('--oam')
     parser.add_argument('--policy')
@@ -49,7 +50,7 @@ def main(argv=None):
         if args.action == 'local' or fallback_reason:
             from .local import generate
             result = generate(tam, oam, current, args.relation, args.model, args.endpoint,
-                              args.output, args.model_timeout, args.max_tokens)
+                              args.output, args.model_timeout, args.max_tokens, args.context_tokens)
             (Path(args.output) / 'selection.json').write_text(json.dumps({
                 'selected': 'local-model', 'fallbackReason': fallback_reason}, indent=2), encoding='utf-8')
             print(json.dumps(result, indent=2))

@@ -19,6 +19,7 @@ def main():
     p.add_argument('--output', required=True)
     p.add_argument('--model', required=True)
     p.add_argument('--endpoint', default='http://127.0.0.1:11439')
+    p.add_argument('--context-tokens', type=int, choices=[4096, 8192], default=4096)
     args = p.parse_args()
     endpoint = endpoint_url(args.endpoint)
     inputs, out = Path(args.inputs).resolve(), Path(args.output).resolve()
@@ -60,7 +61,7 @@ def main():
             seconds = time.monotonic() - start
             save(case['id'] + '-rule', {'proposal': rule, 'wallSeconds': seconds, 'runtimeExecuted': False})
             result = generate(tam, oam, policy, case['targetRelationId'], args.model, endpoint,
-                              out / (case['id'] + '-local'))
+                              out / (case['id'] + '-local'), context_tokens=args.context_tokens)
             results.append({'case': case['id'], 'ruleWallSeconds': seconds, 'local': result})
     finally:
         stop.set()

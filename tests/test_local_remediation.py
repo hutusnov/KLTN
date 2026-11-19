@@ -72,6 +72,7 @@ class LocalRemediationTests(unittest.TestCase):
         payload = calls[-1].args[2]
         self.assertEqual(payload['keep_alive'], 0)
         self.assertEqual(payload['options']['num_predict'], 2048)
+        self.assertEqual(payload['options']['num_ctx'], 4096)
         self.assertNotIn('tools', payload)
 
     def test_truncated_or_invalid_output_is_preserved_and_rejected(self):
