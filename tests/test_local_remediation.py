@@ -40,9 +40,10 @@ class LocalRemediationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             NoRedirect().redirect_request(None, None, 302, '', {}, 'https://remote.example')
 
-    def exercise(self, response, remote=False, rejection=None):
+    def exercise(self, response, remote=False, rejection=None, thinking=False):
         replies = [{'models': [{'name': 'test:1b', 'digest': 'sha256:test'}]},
-                   {'remote_host': 'example.com'} if remote else {'details': {'family': 'test'}},
+                   {'remote_host': 'example.com'} if remote else {'details': {'family': 'test'},
+                                                                 'capabilities': ['thinking'] if thinking else []},
                    {'version': 'test'}, response]
         with tempfile.TemporaryDirectory() as temp, \
              patch('netpolguard.remediation.local.model_request', return_value={'tam': {}}), \
@@ -81,6 +82,12 @@ class LocalRemediationTests(unittest.TestCase):
         result, _, calls = self.exercise({}, remote=True)
         self.assertFalse(result['modelInvoked'])
         self.assertEqual(len(calls), 2)
+
+    def test_thinking_model_uses_explicit_bounded_non_thinking_mode(self):
+        response = {'done': True, 'done_reason': 'stop',
+                    'message': {'content': '{"explanation":"fix","policy":{}}'}}
+        _, _, calls = self.exercise(response, thinking=True)
+        self.assertIs(calls[-1].args[2]['think'], False)
 
     def test_policy_validator_rejection_is_recorded(self):
         response = {'done': True, 'done_reason': 'stop',
