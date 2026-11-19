@@ -50,7 +50,10 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
               'humanReviewRequired': True, 'provider': 'ollama-local', 'requestedModel': model,
               'startedAt': datetime.now(timezone.utc).isoformat(),
               'apiFeeUsd': 0, 'electricityCostUsd': None, 'hardwareCostUsd': None,
-              'totalCostUsd': None, 'retryCount': 0}
+              'totalCostUsd': None, 'retryCount': 0,
+              'responseComplete': None, 'responseJsonValid': None, 'policyValid': None,
+              'preservationScreenPassed': None, 'kubernetesAccepted': None,
+              'targetFixed': None, 'noNewDrift': None}
     save('request', request)
     started = time.monotonic()
     try:
@@ -90,12 +93,18 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
         result['modelInvoked'] = response.get('done') is True and isinstance(response.get('message'), dict)
         result['usage'] = {k: response.get(k) for k in ('prompt_eval_count', 'eval_count',
                           'total_duration', 'load_duration', 'prompt_eval_duration', 'eval_duration')}
-        require(response.get('done') is True and response.get('done_reason') == 'stop', 'Incomplete model output')
+        result['responseComplete'] = response.get('done') is True and response.get('done_reason') == 'stop'
+        require(result['responseComplete'], 'Incomplete model output')
+        result['responseJsonValid'] = False
         content = json.loads(response['message']['content'])
         save('response', content)
         require(isinstance(content, dict), 'Expected response object')
+        result['responseJsonValid'] = True
+        result['policyValid'] = False
         proposal = candidate(tam, oam, current, relation, content['policy'], 'model-import', content['explanation'])
+        result['policyValid'] = True
         lost = lost_declared_grants(tam, proposal['before'], proposal['after'])
+        result['preservationScreenPassed'] = not lost
         save('screening', {'lostDeclaredAllowGrants': lost, 'runtimeExecuted': False,
                            'scope': 'one-policy-declared-labels', 'conservative': True})
         if lost:
