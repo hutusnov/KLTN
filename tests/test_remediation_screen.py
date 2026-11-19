@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 from netpolguard.documents import load_document
-from netpolguard.remediation.screen import lost_declared_grants
+from netpolguard.remediation.screen import lost_declared_grants, unwanted_declared_grants
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,3 +33,7 @@ class PreservationScreenTests(unittest.TestCase):
         after = deepcopy(self.base)
         after['spec']['ingress'].reverse()
         self.assertEqual(lost_declared_grants(self.tam, self.base, after), [])
+
+    def test_adding_a_deny_source_as_an_allow_peer_is_flagged(self):
+        self.assertEqual(unwanted_declared_grants(self.tam, self.open), ['outsider-to-api'])
+        self.assertEqual(unwanted_declared_grants(self.tam, self.base), [])

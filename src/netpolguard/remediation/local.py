@@ -9,7 +9,7 @@ from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHand
 import yaml
 
 from .core import candidate, model_request, require
-from .screen import lost_declared_grants
+from .screen import lost_declared_grants, unwanted_declared_grants
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -105,12 +105,14 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
         proposal = candidate(tam, oam, current, relation, content['policy'], 'model-import', content['explanation'])
         result['policyValid'] = True
         lost = lost_declared_grants(tam, proposal['before'], proposal['after'])
-        result['preservationScreenPassed'] = not lost
-        save('screening', {'lostDeclaredAllowGrants': lost, 'runtimeExecuted': False,
+        unwanted = unwanted_declared_grants(tam, proposal['after'])
+        result['preservationScreenPassed'] = not lost and not unwanted
+        save('screening', {'lostDeclaredAllowGrants': lost, 'declaredDenyRelationsGranted': unwanted, 'runtimeExecuted': False,
                            'scope': 'one-policy-declared-labels', 'conservative': True})
-        if lost:
+        if lost or unwanted:
             save('rejected-candidate', proposal)
         require(not lost, 'Candidate removes existing grants for declared allow relations: ' + ', '.join(lost))
+        require(not unwanted, 'Candidate grants ingress for declared deny relations: ' + ', '.join(unwanted))
         proposal['provenance'] = {'provider': 'ollama-local', 'model': model, 'digest': result['modelDigest']}
         save('proposal', proposal)
         (out / 'candidate.yaml').write_text(yaml.safe_dump(proposal['after'], sort_keys=False), encoding='utf-8')
