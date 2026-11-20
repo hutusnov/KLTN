@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "netpolguard/remediation-v1alpha1",
+  "method": "model-import",
+  "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+  "oamSha256": "0c82cbbca9d5ca474d680179d8d8b7f4235cf9930402a3a7f35c685fb54722bf",
+  "beforeSha256": "a172edc329716e297e0e6272255aaad79e8226d9cda4b6d17db7c15de96e495f",
+  "afterSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+  "targetRelationId": "outsider-to-api",
+  "targetClassification": "over-permission",
+  "before": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "api-ingress",
+      "namespace": "npg-remediation-runtime"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "api"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "control"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "outsider"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "api-ingress",
+      "namespace": "npg-remediation-runtime"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "api"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "control"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "explanation": "The current policy allows traffic from frontend, control, and outsider to api on port 8080. The target relation 'outsider-to-api' expects a deny, but the current policy grants it. To fix this without adding empty peers (which would deny traffic), we remove the 'outsider' peer from the ingress rule. This preserves the allow relations for frontend and control while explicitly denying outsider traffic by removing their grant. The policy identity remains intact as we only adjust the peers list to match the TAM's expected deny relation.",
+  "verificationStatus": "not-run",
+  "humanReviewRequired": true,
+  "provenance": {
+    "provider": "ollama-local",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  }
+}

@@ -6,7 +6,7 @@ on:
       suite:
         description: Runtime suite to execute
         type: choice
-        options: [regression, remediation]
+        options: [regression, remediation, remediation-model]
         default: regression
       pr_number:
         description: Optional same-repository PR number (leave empty for main smoke test)
@@ -68,7 +68,7 @@ jobs:
           if [[ -f pr-source.json ]]; then args+=(--pr-metadata pr-source.json); fi
           python scripts/aws_ci_lab.py run --run "$LAB_RUN" --output ci-evidence --source-ref "$SOURCE_REF" --suite '${{ inputs.suite || 'regression' }}' "${args[@]}"
       - name: Summarize observed results
-        if: always() && steps.runtime.outcome != 'skipped' && inputs.suite != 'remediation'
+        if: always() && steps.runtime.outcome != 'skipped' && !startsWith(inputs.suite, 'remediation')
         run: python scripts/render_ci_summary.py --evidence ci-evidence --output ci-evidence/reviewer-summary --mode runtime
       - name: Save evidence before cleanup
         id: evidence

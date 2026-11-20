@@ -162,15 +162,16 @@ def upload_source(instance_id, out, source_ref='HEAD'):
 
 
 def execute_lab(instance_id, suite='regression'):
-    runner = 'run_remediation_lab.py' if suite == 'remediation' else 'run_s2_lab.py'
-    destination = REMOTE + '/runtime/remediation' if suite == 'remediation' else REMOTE + '/runtime'
+    runner = 'run_remediation_lab.py' if suite.startswith('remediation') else 'run_s2_lab.py'
+    destination = REMOTE + '/runtime/remediation' if suite.startswith('remediation') else REMOTE + '/runtime'
+    extra = ' --proposals examples/runtime/model-proposals' if suite == 'remediation-model' else ''
     command = f'''set -eu
 cd {REMOTE}/source
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock > {REMOTE}/install.log 2>&1
 .venv/bin/python -m pip install --no-deps . >> {REMOTE}/install.log 2>&1
 set +e
-.venv/bin/python scripts/{runner} --context kind-netpolguard-aws --kubeconfig /root/.kube/netpolguard-aws --output {destination} > {REMOTE}/runtime.log 2>&1
+.venv/bin/python scripts/{runner} --context kind-netpolguard-aws --kubeconfig /root/.kube/netpolguard-aws --output {destination}{extra} > {REMOTE}/runtime.log 2>&1
 code=$?
 printf '%s' "$code" > {REMOTE}/runtime-exit-code
 exit "$code"
@@ -288,7 +289,7 @@ def main():
     parser.add_argument('--artifact-id', default='')
     parser.add_argument('--source-ref', default='HEAD')
     parser.add_argument('--pr-metadata')
-    parser.add_argument('--suite', choices=['regression', 'remediation'], default='regression')
+    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model'], default='regression')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+-[0-9]+', args.run):
         parser.error('Invalid run identifier')

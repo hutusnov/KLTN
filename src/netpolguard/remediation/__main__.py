@@ -10,7 +10,12 @@ from .verify import verify
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Propose or verify bounded NetworkPolicy remediation')
-    parser.add_argument('action', choices=['rule', 'request', 'import', 'verify'])
+    parser.add_argument('action', choices=['rule', 'request', 'import', 'verify', 'local', 'auto'])
+    parser.add_argument('--model')
+    parser.add_argument('--endpoint', default='http://127.0.0.1:11439')
+    parser.add_argument('--model-timeout', type=int, default=300)
+    parser.add_argument('--max-tokens', type=int, default=2048)
+    parser.add_argument('--context-tokens', type=int, choices=[4096, 8192], default=4096)
     parser.add_argument('--tam', required=True)
     parser.add_argument('--oam')
     parser.add_argument('--policy')
@@ -32,8 +37,28 @@ def main(argv=None):
         if not all((args.oam, args.policy, args.relation)):
             parser.error('proposal actions require oam, policy and relation')
         tam, oam, current = map(load_document, (args.tam, args.oam, args.policy))
+        fallback_reason = None
+        if args.action == 'auto':
+            from .core import context
+            context(tam, oam, current, args.relation)
+            try:
+                result = propose_rule(tam, oam, current, args.relation)
+            except ValueError as exc:
+                fallback_reason = str(exc)
+                if not args.model:
+                    raise ValueError('Manual review required; no supported rule and no local model configured: ' + fallback_reason)
+        if args.action == 'local' or fallback_reason:
+            from .local import generate
+            result = generate(tam, oam, current, args.relation, args.model, args.endpoint,
+                              args.output, args.model_timeout, args.max_tokens, args.context_tokens)
+            (Path(args.output) / 'selection.json').write_text(json.dumps({
+                'selected': 'local-model', 'fallbackReason': fallback_reason}, indent=2), encoding='utf-8')
+            print(json.dumps(result, indent=2))
+            return 0 if result['status'] == 'prepared-unverified' else 2
         if args.action == 'rule':
             result = propose_rule(tam, oam, current, args.relation)
+        elif args.action == 'auto':
+            pass
         elif args.action == 'request':
             result = model_request(tam, oam, current, args.relation)
         else:
