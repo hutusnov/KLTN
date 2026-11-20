@@ -4,14 +4,40 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 
-from run_s2_lab import assess_case
+try:
+    from scripts.run_s2_lab import assess_case
+except ModuleNotFoundError:
+    from run_s2_lab import assess_case
+
+
+def copy_reviewed_proposal(root, case, relation, destination, tam_path):
+    from netpolguard.documents import load_document
+    from netpolguard.remediation.core import validate_proposal, policy, digest, require
+    folder = Path(root) / case
+    proposal = load_document(folder / 'proposal.json')
+    _, after = validate_proposal(proposal, load_document(tam_path))
+    require(proposal['targetRelationId'] == relation, 'Wrong target relation')
+    generation = load_document(folder / 'generation.json')
+    provenance = proposal.get('provenance', {})
+    require(proposal['method'] == 'model-import' and provenance.get('provider') == 'ollama-local'
+            and generation.get('status') == 'prepared-unverified' and generation.get('modelInvoked') is True
+            and generation.get('requestedModel') == provenance.get('model')
+            and generation.get('modelDigest') == provenance.get('digest'), 'Invalid model provenance')
+    raw = load_document(folder / 'raw-response.json')
+    response = json.loads(raw['message']['content'])
+    require(digest(policy(response['policy'])) == digest(after), 'Proposal differs from model response')
+    destination.mkdir(parents=True, exist_ok=False)
+    for name in ('proposal.json', 'generation.json', 'raw-response.json', 'inference-request.json'):
+        shutil.copyfile(folder / name, destination / name)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('context', 'kubeconfig', 'output'):
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--proposals', help='Reviewed frozen model proposals; no model is called in this lab')
     args = parser.parse_args()
     out = Path(args.output).resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -35,16 +61,19 @@ def main():
                    '--controls', str(fixture / 'controls.json')]
         for case, relation in (('blocked', 'frontend-to-api'), ('open', 'outsider-to-api')):
             run(kube + ['apply', '-f', str(fixture / (case + '.yaml'))], 'apply-' + case)
-            observed = out / (case + '-observed')
-            code = run([sys.executable, '-m', 'netpolguard', 'probe'] + common + runtime +
-                       ['--strategy', 'full-matrix', '--attempts', '3', '--output', str(observed)],
-                       'observe-' + case, (1,))
-            if not assess_case(case, code, observed / 'report.json')['passed']:
-                raise RuntimeError('Unexpected initial drift: ' + case)
             proposal = out / (case + '-proposal')
-            run([sys.executable, '-m', 'netpolguard.remediation', 'rule'] + common +
-                ['--oam', str(observed / 'oam.json'), '--policy', str(fixture / (case + '.yaml')),
-                 '--relation', relation, '--output', str(proposal)], 'propose-' + case)
+            if args.proposals:
+                copy_reviewed_proposal(args.proposals, case, relation, proposal, fixture / 'tam.yaml')
+            else:
+                observed = out / (case + '-observed')
+                code = run([sys.executable, '-m', 'netpolguard', 'probe'] + common + runtime +
+                           ['--strategy', 'full-matrix', '--attempts', '3', '--output', str(observed)],
+                           'observe-' + case, (1,))
+                if not assess_case(case, code, observed / 'report.json')['passed']:
+                    raise RuntimeError('Unexpected initial drift: ' + case)
+                run([sys.executable, '-m', 'netpolguard.remediation', 'rule'] + common +
+                    ['--oam', str(observed / 'oam.json'), '--policy', str(fixture / (case + '.yaml')),
+                     '--relation', relation, '--output', str(proposal)], 'propose-' + case)
             verified = out / (case + '-verified')
             run([sys.executable, '-m', 'netpolguard.remediation', 'verify'] + common + runtime +
                 ['--proposal', str(proposal / 'proposal.json'), '--output', str(verified)], 'verify-' + case)

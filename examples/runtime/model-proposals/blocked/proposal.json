@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "netpolguard/remediation-v1alpha1",
+  "method": "model-import",
+  "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+  "oamSha256": "a66032fdb8ecb7e84291f7c49cceb72d79025f68e3dd17b21483195f822cbbdc",
+  "beforeSha256": "7394368c46acdc10aa54f3ac0565084d793648643f17c46bec0781799e487d19",
+  "afterSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+  "targetRelationId": "frontend-to-api",
+  "targetClassification": "under-permission",
+  "before": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "api-ingress",
+      "namespace": "npg-remediation-runtime"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "api"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "control"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "api-ingress",
+      "namespace": "npg-remediation-runtime"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "api"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "control"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "explanation": "The current policy only allows traffic from 'control' pods to the 'api' service on port 8080. However, the Target Access Matrix (TAM) requires that 'frontend' and 'control' pods have allow access to 'api' on port 8080, while 'outsider' pods should be denied. The current policy does not include any rules for 'frontend' or 'outsider' pods, so they are implicitly denied (as per policy semantics). Since the policy must explicitly allow 'frontend' and 'control' and deny 'outsider', we need to add an ingress rule for 'frontend' and remove the 'control' rule (since the policy already allows 'control'",
+  "verificationStatus": "not-run",
+  "humanReviewRequired": true,
+  "provenance": {
+    "provider": "ollama-local",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  }
+}
