@@ -162,8 +162,13 @@ def upload_source(instance_id, out, source_ref='HEAD'):
 
 
 def execute_lab(instance_id, suite='regression'):
+    if suite not in ('regression', 'remediation', 'remediation-model', 'remediation-multiport'):
+        raise ValueError('Unknown runtime suite')
     runner = 'run_remediation_lab.py' if suite.startswith('remediation') else 'run_s2_lab.py'
     destination = REMOTE + '/runtime/remediation' if suite.startswith('remediation') else REMOTE + '/runtime'
+    if suite == 'remediation-multiport':
+        runner = 'run_multiport_lab.py'
+        destination = REMOTE + '/runtime/remediation-multiport'
     extra = ' --proposals examples/runtime/model-proposals' if suite == 'remediation-model' else ''
     command = f'''set -eu
 cd {REMOTE}/source
@@ -289,7 +294,7 @@ def main():
     parser.add_argument('--artifact-id', default='')
     parser.add_argument('--source-ref', default='HEAD')
     parser.add_argument('--pr-metadata')
-    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model'], default='regression')
+    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model', 'remediation-multiport'], default='regression')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+-[0-9]+', args.run):
         parser.error('Invalid run identifier')

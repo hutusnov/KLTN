@@ -6,7 +6,7 @@ on:
       suite:
         description: Runtime suite to execute
         type: choice
-        options: [regression, remediation, remediation-model]
+        options: [regression, remediation, remediation-model, remediation-multiport]
         default: regression
       pr_number:
         description: Optional same-repository PR number (leave empty for main smoke test)

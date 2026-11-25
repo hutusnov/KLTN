@@ -8,6 +8,42 @@ from netpolguard.remediation.local import endpoint_url, generate, NoRedirect
 
 
 class LocalRemediationTests(unittest.TestCase):
+    def test_auto_without_configured_model_stops_for_manual_review(self):
+        from netpolguard.remediation.__main__ import main
+        with tempfile.TemporaryDirectory() as temp, \
+             patch('netpolguard.remediation.__main__.load_document', return_value={}), \
+             patch('netpolguard.remediation.core.context'), \
+             patch('netpolguard.remediation.__main__.propose_rule', side_effect=ValueError('Unsupported repair')), \
+             patch('netpolguard.remediation.local.generate') as model:
+            dest = Path(temp) / 'result'
+            code = main(['auto', '--tam', 'tam', '--oam', 'oam', '--policy', 'policy',
+                         '--relation', 'target', '--output', str(dest)])
+            self.assertEqual(code, 2)
+            model.assert_not_called()
+            self.assertFalse(dest.exists())
+
+    def test_auto_fallback_preserves_failure_and_unverified_status(self):
+        from netpolguard.remediation.__main__ import main
+        for status, expected_code in [('failed', 2), ('prepared-unverified', 0)]:
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as temp, \
+                 patch('netpolguard.remediation.__main__.load_document', return_value={}), \
+                 patch('netpolguard.remediation.core.context'), \
+                 patch('netpolguard.remediation.__main__.propose_rule', side_effect=ValueError('Unsupported repair')), \
+                 patch('netpolguard.remediation.local.generate') as model, \
+                 patch('netpolguard.remediation.__main__.verify') as verify:
+                dest = Path(temp) / 'result'
+                def generate_result(*args):
+                    Path(args[6]).mkdir()
+                    return {'status': status, 'runtimeExecuted': False}
+                model.side_effect = generate_result
+                code = main(['auto', '--tam', 'tam', '--oam', 'oam', '--policy', 'policy',
+                             '--relation', 'target', '--model', 'test:1b', '--output', str(dest)])
+                self.assertEqual(code, expected_code)
+                model.assert_called_once()
+                verify.assert_not_called()
+                selection = json.loads((dest / 'selection.json').read_text())
+                self.assertEqual(selection, {'selected': 'local-model', 'fallbackReason': 'Unsupported repair'})
+
     def test_auto_prefers_rule_without_calling_model(self):
         from netpolguard.remediation.__main__ import main
         with tempfile.TemporaryDirectory() as temp, \
@@ -20,6 +56,9 @@ class LocalRemediationTests(unittest.TestCase):
             self.assertEqual(code, 0)
             rule.assert_called_once()
             model.assert_not_called()
+            selection = json.loads((Path(temp) / 'result' / 'selection.json').read_text())
+            self.assertEqual(selection['selected'], 'rule')
+            self.assertFalse(selection['modelInvoked'])
 
     def test_auto_rejects_invalid_context_before_fallback(self):
         from netpolguard.remediation.__main__ import main
@@ -88,6 +127,16 @@ class LocalRemediationTests(unittest.TestCase):
         result, _, calls = self.exercise({}, remote=True)
         self.assertFalse(result['modelInvoked'])
         self.assertEqual(len(calls), 2)
+        self.assertFalse(result['inferenceRequested'])
+
+    def test_timeout_after_request_does_not_claim_no_inference(self):
+        result, saved, calls = self.exercise(TimeoutError('response timeout'))
+        self.assertEqual(result['status'], 'failed')
+        self.assertTrue(result['inferenceRequested'])
+        self.assertIsNone(result['modelInvoked'])
+        self.assertNotIn('usage', result)
+        self.assertIn('generation.json', saved)
+        self.assertEqual(calls[-1].args[1], '/api/chat')
 
     def test_thinking_model_uses_explicit_bounded_non_thinking_mode(self):
         response = {'done': True, 'done_reason': 'stop',

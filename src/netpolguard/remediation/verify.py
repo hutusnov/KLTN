@@ -74,7 +74,8 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
     def probe(name):
         execute([sys.executable, '-m', 'netpolguard', 'probe', '--tam', str(out / 'tam.json'),
                  '--controls', str(out / 'controls.json'), '--context', context, '--kubeconfig', kubeconfig,
-                 '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3'],
+                 '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3',
+                 '--allowed-namespaces', ns],
                 'probe-' + name, timeout=900, allow_drift=True)
         report = load_document(out / name / 'report.json')
         require(qualified(report), 'Incomplete runtime evidence: ' + name)

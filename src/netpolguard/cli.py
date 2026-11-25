@@ -34,6 +34,12 @@ def main(argv=None) -> int:
     runtime.add_argument('--wait-timeout', type=float, default=180)
     runtime.add_argument('--interval', type=float, default=2)
     runtime.add_argument('--trial-interval', type=float, default=1)
+    runtime.add_argument('--allowed-namespaces', nargs='+', help='Explicit namespace allowlist for TAM workloads')
+    runtime.add_argument('--max-probe-pods', type=int, default=100)
+    runtime.add_argument('--max-total-attempts', type=int, default=60000,
+                         help='Limit TAM plus control socket attempts; excludes management traffic')
+    runtime.add_argument('--max-measurement-attempts', type=int, default=10000,
+                         help='Limit resolved TAM connection attempts, excluding control traffic')
     change = subparsers.add_parser("analyze-changes", help="Compare rendered manifest snapshots offline")
     change.add_argument("--before", nargs="+", required=True)
     change.add_argument("--after", nargs="+", required=True)
@@ -100,7 +106,10 @@ def main(argv=None) -> int:
             oam, report, evidence = run(tam, client, args.context, attempts=args.attempts,
                 timeout=args.timeout, wait_timeout=args.wait_timeout,
                 interval=args.interval, trial_interval=args.trial_interval, evidence=evidence,
-                relation_ids=[r['relationId'] for r in logical_plan['selectedRelations']], strategy=args.strategy)
+                relation_ids=[r['relationId'] for r in logical_plan['selectedRelations']], strategy=args.strategy,
+                allowed_namespaces=args.allowed_namespaces, max_probe_pods=args.max_probe_pods,
+                max_measurement_attempts=args.max_measurement_attempts,
+                max_total_attempts=args.max_total_attempts)
             for name, value in [('tam', tam), ('oam', oam), ('report', report), ('evidence', evidence)]:
                 (output / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
             (output / 'report.md').write_text(render_markdown(report), encoding='utf-8')

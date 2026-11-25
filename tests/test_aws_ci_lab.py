@@ -8,6 +8,22 @@ from scripts import aws_ci_lab as lab
 
 
 class AwsCiLabTests(unittest.TestCase):
+    def test_multiport_suite_uses_separate_runner_and_evidence(self):
+        with patch.object(lab, 'send', return_value='command') as send, \
+             patch.object(lab, 'wait_command', return_value={'Status': 'Success'}):
+            lab.execute_lab('i-test', 'remediation-multiport')
+            command = send.call_args.args[1]
+            self.assertIn('scripts/run_multiport_lab.py', command)
+            self.assertIn('--output /opt/netpolguard-lab/runtime/remediation-multiport', command)
+            self.assertNotIn('--proposals', command)
+            send.assert_called_once()
+
+    def test_unknown_suite_never_sends_command(self):
+        with patch.object(lab, 'send') as send:
+            with self.assertRaises(ValueError):
+                lab.execute_lab('i-test', 'unknown')
+            send.assert_not_called()
+
     def test_remediation_suite_runs_once_with_bounded_deadline(self):
         with patch.object(lab, 'send', return_value='command') as send, \
              patch.object(lab, 'wait_command', return_value={'Status': 'Success'}) as wait:

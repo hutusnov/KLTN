@@ -103,7 +103,12 @@ def propose_rule(tam, oam, current, relation_id):
         for rule in rules:
             relevant = any(p['port'] == port['port'] and p.get('protocol', 'TCP') == port['protocol'] for p in rule['ports'])
             if relevant and peer in rule['from']:
-                require(len(rule['ports']) == 1, 'Removing a multi-port grant requires a separate rule')
+                other_ports = [p for p in rule['ports'] if not (
+                    p['port'] == port['port'] and p.get('protocol', 'TCP') == port['protocol'])]
+                if other_ports:
+                    keep.append({'from': deepcopy(rule['from']), 'ports': other_ports})
+                rule['ports'] = [p for p in rule['ports'] if
+                                 p['port'] == port['port'] and p.get('protocol', 'TCP') == port['protocol']]
                 rule['from'] = [p for p in rule['from'] if p != peer]
                 changed = True
                 # An empty from list is allow-all, so remove the rule itself instead.

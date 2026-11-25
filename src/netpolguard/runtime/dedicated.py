@@ -10,6 +10,7 @@ import uuid
 
 from .core import ValidationError, plan, require
 from .probe import probe
+from .safety import assess, validate_scope
 
 IMAGE = "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e"
 MARKER = "netpolguard.io/probe-run"
@@ -186,7 +187,9 @@ def probe_record(raw):
 
 
 def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout=180, interval=2,
-                    trial_interval=1, selected=None, analysis=None, evidence=None):
+                    trial_interval=1, selected=None, analysis=None, evidence=None,
+                    allowed_namespaces=None, max_probe_pods=100, max_measurement_attempts=10000,
+                    max_total_attempts=60000):
     evidence = evidence if evidence is not None else {}
     run_started = time.monotonic()
     evidence.update(mode="dedicated", runId=uuid.uuid4().hex, waits=[], cleanup=[], sourceMapping=[], status="preparing")
@@ -199,8 +202,16 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
         expected = selected
     created = []
     try:
+        validate_scope(tam, allowed_namespaces, getattr(client, 'control_config', None))
         inventory = wait_for(lambda: workload_inventory(client, tam), wait_timeout, interval, evidence["waits"], "workload-readiness")
         evidence["originalInventory"] = inventory
+        control_sources = [w['id'] for w in tam['workloads']
+                           if hasattr(client, 'requires_control_source') and client.requires_control_source(w['id'])]
+        evidence['safetyBudget'] = assess(tam, inventory, expected, attempts, control_sources,
+            allowed_namespaces=allowed_namespaces, max_probe_pods=max_probe_pods,
+            max_attempts=max_measurement_attempts, max_total_attempts=max_total_attempts,
+            controls_enabled=bool(getattr(client, 'control_config', None)))
+        require(evidence['safetyBudget']['accepted'], 'Resolved measurement plan exceeds safety budget')
         frozen = snapshot(client)
         for policy in frozen["policies"]:
             translate(policy)  # Reject unsupported constructs before creating Pods.

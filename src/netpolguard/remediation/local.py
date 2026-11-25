@@ -71,7 +71,7 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
     out.mkdir(parents=True, exist_ok=False)
     def save(name, data):
         (out / (name + '.json')).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
-    result = {'status': 'failed', 'modelInvoked': False, 'runtimeExecuted': False,
+    result = {'status': 'failed', 'modelInvoked': False, 'inferenceRequested': False, 'runtimeExecuted': False,
               'humanReviewRequired': True, 'provider': 'ollama-local', 'requestedModel': model,
               'startedAt': datetime.now(timezone.utc).isoformat(),
               'apiFeeUsd': 0, 'electricityCostUsd': None, 'hardwareCostUsd': None,
@@ -111,10 +111,12 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
             payload['think'] = False
         save('inference-request', payload)
         result['inferenceRequested'] = True
+        # A failed HTTP exchange cannot prove whether the server executed inference.
+        result['modelInvoked'] = None
         response = exchange(endpoint, '/api/chat', payload, timeout)
         save('raw-response', response)
         require(isinstance(response, dict), 'Invalid inference response')
-        result['modelInvoked'] = response.get('done') is True and isinstance(response.get('message'), dict)
+        result['modelInvoked'] = True if isinstance(response.get('message'), dict) else None
         result['usage'] = {k: response.get(k) for k in ('prompt_eval_count', 'eval_count',
                           'total_duration', 'load_duration', 'prompt_eval_duration', 'eval_duration')}
         result['responseComplete'] = response.get('done') is True and response.get('done_reason') == 'stop'

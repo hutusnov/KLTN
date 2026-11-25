@@ -73,6 +73,9 @@ def main(argv=None):
         (out / (name + '.json')).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
         if name == 'proposal':
             (out / 'candidate.yaml').write_text(yaml.safe_dump(result['after'], sort_keys=False), encoding='utf-8')
+        if args.action in ('auto', 'rule'):
+            (out / 'selection.json').write_text(json.dumps({
+                'selected': 'rule', 'fallbackReason': None, 'modelInvoked': False}, indent=2), encoding='utf-8')
         print(json.dumps({'status': 'prepared', 'runtimeExecuted': False, 'output': str(out)}, indent=2))
         return 0
     except (ValueError, OSError, TypeError, KeyError) as exc:
