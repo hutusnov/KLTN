@@ -8,6 +8,8 @@ Cập nhật 14/11: đã đồng bộ `main` tại `17e254f8` và tích hợp pr
 
 ## Kế hoạch và trạng thái
 
+Ngày 18/11 đã bổ sung [rà soát 18 ca mở rộng và gói review nhãn](chuan-bi-mutation-mo-rong-20261118.md), đối chiếu với `main` mới `222d8218`. Kết quả chỉ là chuẩn bị tĩnh; chưa chạy cloud. Planner vẫn chọn toàn TAM, nhãn chưa được duyệt và mục 6.2 tiếp tục `In progress`.
+
 Cập nhật 16/11: đã bổ sung [kế hoạch chuẩn bị cloud cho mục 6.2](ke-hoach-cloud-6-2.md). Chưa xác nhận testbed cloud dành cho đợt này; không tạo tài nguyên hoặc phát sinh phép đo mới. Mục 6.2 giữ **In progress**, với pilot local đã có và đợt cloud chờ môi trường/gói thực thi/review nhãn. Các bảng bên dưới là hồ sơ local lịch sử. File gắn vào sheet: [detection-accuracy-two-apps.md](../detection-accuracy-two-apps.md).
 
 Kế hoạch cố định — `benchmarks/preliminary/s6-plan.json` (local) đối chiếu full-matrix S5 với các lượt change-aware mới, cùng frozen case và cấu hình probe. Nhãn vẫn pending; không đủ điều kiện báo cáo accuracy chính thức.

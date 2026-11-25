@@ -1,0 +1,294 @@
+{
+  "date": "2026-11-18",
+  "scope": "Static preparation for job 6.2; no Kubernetes or cloud invocation",
+  "mainCommit": "222d82181e07a4175926eea70f9feabfaa977217",
+  "runtimeExecuted": false,
+  "mainEvaluationEligible": false,
+  "independentReview": "pending",
+  "staticChecks": [
+    {
+      "application": "online-boutique",
+      "caseId": "peer-mismatch",
+      "operator": "M08",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r008"
+      ],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "online-boutique",
+      "caseId": "extra-peer",
+      "operator": "M05",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r017"
+      ],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "online-boutique",
+      "caseId": "equivalent-peer",
+      "operator": "C04-style",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "online-boutique",
+      "caseId": "port-mismatch",
+      "operator": "M14",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r008"
+      ],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "online-boutique",
+      "caseId": "protocol-mismatch",
+      "operator": "M18",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r008"
+      ],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "online-boutique",
+      "caseId": "missing-rule",
+      "operator": "EXT02",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r008"
+      ],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "online-boutique",
+      "caseId": "extra-open-rule",
+      "operator": "EXT03",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r017"
+      ],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "online-boutique",
+      "caseId": "target-mismatch",
+      "operator": "M01",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r008"
+      ],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "online-boutique",
+      "caseId": "missing-app-policy",
+      "operator": "M22",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r008"
+      ],
+      "selectedRelations": 27,
+      "totalRelations": 27
+    },
+    {
+      "application": "teastore",
+      "caseId": "peer-mismatch",
+      "operator": "M08",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r010"
+      ],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    },
+    {
+      "application": "teastore",
+      "caseId": "extra-peer",
+      "operator": "M05",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r015"
+      ],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    },
+    {
+      "application": "teastore",
+      "caseId": "equivalent-peer",
+      "operator": "C04-style",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    },
+    {
+      "application": "teastore",
+      "caseId": "port-mismatch",
+      "operator": "M14",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r010"
+      ],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    },
+    {
+      "application": "teastore",
+      "caseId": "protocol-mismatch",
+      "operator": "M18",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r010"
+      ],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    },
+    {
+      "application": "teastore",
+      "caseId": "missing-rule",
+      "operator": "EXT02",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r010"
+      ],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    },
+    {
+      "application": "teastore",
+      "caseId": "extra-open-rule",
+      "operator": "EXT03",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r015"
+      ],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    },
+    {
+      "application": "teastore",
+      "caseId": "target-mismatch",
+      "operator": "M01",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r010"
+      ],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    },
+    {
+      "application": "teastore",
+      "caseId": "missing-app-policy",
+      "operator": "M22",
+      "referenceLabelsAgree": true,
+      "affectedCovered": true,
+      "affectedRelationIds": [
+        "r010"
+      ],
+      "selectedRelations": 21,
+      "totalRelations": 21
+    }
+  ],
+  "allSelectedWholeTam": true,
+  "reviewPacket": {
+    "localPath": "results/s6-extended-review-packet-20261118-01",
+    "applications": [
+      {
+        "application": "online-boutique",
+        "cases": 9,
+        "relationsPerCase": 27,
+        "inputHashesSha256": "2c0e0c1dc54cbcaa433bd89ce8d9b8139eb01114b1987059503abc2e2f64a2b0"
+      },
+      {
+        "application": "teastore",
+        "cases": 9,
+        "relationsPerCase": 21,
+        "inputHashesSha256": "8bb0502579933f16f5d28308efe0a54a55372eff8ff9b6a59686eb8d81f0d6c3"
+      }
+    ],
+    "blankForms": 4,
+    "reviewPerformed": false,
+    "artifactManifestSha256": "3095f8bb9c74f32d027bfaa2e38c50341cce9b303159dec9b914a7b194393612"
+  },
+  "staticVerificationSha256": "4c8cd765c6d842115e41835b3280707fd246de8362b12caf217be0dfd56de991",
+  "latestMainSourceHashes": {
+    "src/netpolguard/__init__.py": "c814a53d9dc369bf42ea42eb48cf2e84debf41b18ec77da91c08eec80c861baa",
+    "src/netpolguard/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/netpolguard/change_analyzer/__init__.py": "c2ff57861c9802b37ea6439ee7a58c1e71026b926f5f19f126716cbcc68a9ed3",
+    "src/netpolguard/change_analyzer/analysis.py": "93a956d706858c7dcb7a35869605b56a59692f899cfc3d09d2351b470a89a6f8",
+    "src/netpolguard/cli.py": "0634b596678ab79bf39206caad9b7f7ad45e97c8c4ecc5f0c981bf8717ee81d2",
+    "src/netpolguard/diff/__init__.py": "515e6ddd8c0e1e9d5c9ba434b631018c23cc1c1362e118e3926559d6a6e217df",
+    "src/netpolguard/diff/comparison.py": "6022fc3318887f45f0e435707f7ea93dada529a4eae47649a3208fae77aa4d3c",
+    "src/netpolguard/documents.py": "0419d822595c44d07b6e580cf0e85253cefffe5c3a6cf29cf3504b8091977c61",
+    "src/netpolguard/experiments/__init__.py": "33b3a6131e75cefe2b02027a0c9370451184808a192d2e6595cf630a9d70bdac",
+    "src/netpolguard/experiments/runner.py": "2e2d47c23fb7e29d510269d6039187b3f6d82a2216cdd4fc67c9a929385bbf4e",
+    "src/netpolguard/mutations/__init__.py": "e2edbf5b1fbc0e9088c7ba4118c626d5b3f539b209ea8fc067642daeb13240a3",
+    "src/netpolguard/mutations/corpus.py": "554d4842c64245d56704ef6eaa5a4f2e2ca4d1735c8d7374bd7395fba5c9f95d",
+    "src/netpolguard/mutations/model.py": "3d5cf9e6f943c0c5e2a81715fa223c7eedbc3e2ae487b260dd331420def7d7a3",
+    "src/netpolguard/mutations/scoring.py": "0bcddac1d423d53e3ae8f1c00b0d182800e5b05d75ceb48f12063b4ccb9a7da7",
+    "src/netpolguard/oam/__init__.py": "30147e69cfd1df75e1ece1613eefa086d68f98d2264422ebfc37b0f98edb26e6",
+    "src/netpolguard/oam/validation.py": "cbd1ab7d23289f1fbd2e4797b63709943c2e791936dbb6264c0215c809c697b4",
+    "src/netpolguard/orchestration/__init__.py": "29f48a37e699e05719085f11930a8e8d6473a1d14d4455fe27bbbe9007835c0e",
+    "src/netpolguard/orchestration/offline.py": "1225cdbf3df3d8ecac2d0e89e686900a42fd638e6bac38cfe9379e1b373b07c5",
+    "src/netpolguard/probe_planner/__init__.py": "a138acf40968e145b0285b8a78ceb6a888723a5e897138a2c8e8a4703b4bb789",
+    "src/netpolguard/probe_planner/planning.py": "d49fc2645cb9834256bb0619101f8dba472a4c3035ca454f64e33750d319bb61",
+    "src/netpolguard/remediation/__init__.py": "086ea96eec2e9933617ddc156a5da1bd01c9300abfbf74e5de8acca863ef33fa",
+    "src/netpolguard/remediation/__main__.py": "a3d2c9231179af075871b9192a645072a7ae76b5ce02f62741734ac7ddd1f4ab",
+    "src/netpolguard/remediation/core.py": "2ab3e6aec7834c8e56f19acba3bcf8c02709d3dc2f437ad53e81b946edc0fee8",
+    "src/netpolguard/remediation/verify.py": "17ed1cb663229fb03b44c7718cfe15668b50d2eae4cd2b0320b06539f9eefab1",
+    "src/netpolguard/runtime/__init__.py": "ac32df459cb2fdb198f991208fcab1e9f8be372effef0a362c2fa462f11d2f2e",
+    "src/netpolguard/runtime/controls.py": "f3f8f16d18d304154d7c9266342c3196f2fcafa6ba460f785fa6992f4f56ad8a",
+    "src/netpolguard/runtime/core.py": "8be57b0a8d763e2d21b6415dd740f28e31d22bfbca86183fc552ae56be5b7902",
+    "src/netpolguard/runtime/dedicated.py": "6b77b5354a389b7beb42855fc1bd2a595ec1d3ee08bef5f9541273b43d60e421",
+    "src/netpolguard/runtime/preflight.py": "e775abbd63498cc6fc62c32f0e549be053a291378f8afd2807a0b5aa92802f0a",
+    "src/netpolguard/runtime/probe.py": "94c8ae84f44da14f6eec69d5a6fb691722eb25e3b73087d552f246621070f1cd",
+    "src/netpolguard/runtime/runner.py": "04fc462bde56144bb7ac9196e7e959e190a98ccc9fe891c3990107e0ddff492e",
+    "src/netpolguard/tam/__init__.py": "4893e25f609a1b3d2087543c8984f1531833e759bf854e0a094a50f531b669c3",
+    "src/netpolguard/tam/validation.py": "6defacce832f8aacfe455cf8f741069851c4cf4080aa7737a74132dfd7803176"
+  },
+  "bundleManifestHashes": {
+    "teastore": "837dd070846f7ce434496bd57dfe94b43b10b19ebd06813886236171f331eaf0",
+    "online-boutique": "a7fae5ffa2d010dc2058c1a5f23d06f7b9e861fb1ec7ece013793a561a190d0e"
+  },
+  "localPreparationSourceHashes": {
+    "scripts/verify_extended_cases.py": "e491f1ea8c8b5d17c1ed2001a3ef405126ffa3ec09c5a53e1ae7d5e6b1f26599",
+    "src/netpolguard/experiments/extended_cases.py": "2d6d37b8837a5488ac12137cb0c74edda9038465a81f86873ec20fd405db0888",
+    "src/netpolguard/experiments/review.py": "10e017b3c3f50e311a25c5874c145e9ba6ab673e14a45ea9806877318aced6d9",
+    "tmp/prepare_s6_review_20261118.py": "990a0f118f6fdd26e23b25966bf10905eb493ec0745117e93b390af56878276a"
+  },
+  "limits": [
+    "Reference-model agreement is not independent human review.",
+    "Static Planner coverage is not runtime detection recall.",
+    "Full review packet and extended bundles remain local."
+  ]
+}
