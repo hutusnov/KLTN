@@ -139,7 +139,9 @@ def upload_source(instance_id, out, source_ref='HEAD'):
     archive = out / 'source.tar.gz'
     commit = subprocess.check_output(['git', 'rev-parse', source_ref + '^{commit}'], cwd=ROOT, text=True).strip()
     subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(archive), commit,
-                    'src', 'scripts', 'examples/runtime', 'pyproject.toml', 'requirements.lock'],
+                    'src', 'scripts', 'examples/runtime',
+                    'experiments/configs/remediation-multiport-development',
+                    'pyproject.toml', 'requirements.lock'],
                    cwd=ROOT, check=True, timeout=60)
     raw = archive.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
