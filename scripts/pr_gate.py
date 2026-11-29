@@ -74,7 +74,25 @@ def decision(outcome, current_sha, metadata, evidence):
     remediation_ok = (remediation.get('passed') is True and remediation.get('namespaceDeleted') is True
         and len(cases) == 2 and {c.get('case') for c in cases} == {'blocked', 'open'}
         and all(c.get('accepted') is True and c.get('restored') is True for c in cases))
-    if outcome == 'success' and cleanup_ok and (remediation_ok or build(evidence, 'runtime')['suiteAccepted']):
+    multiport = evidence / 'evidence/runtime/remediation-multiport'
+    multiport_ok = False
+    if multiport.is_dir():
+        try:
+            from scripts.run_multiport_lab import assess
+        except ModuleNotFoundError:
+            from run_multiport_lab import assess
+        suite = read(multiport / 'verification.json')
+        verified = read(multiport / 'verified/verification.json')
+        multiport_ok = (suite.get('passed') is True and suite.get('baselineVerified') is True
+            and suite.get('namespaceDeleted') is True
+            and all(verified.get(key) is True for key in
+                    ('accepted', 'restored', 'apiAccepted', 'targetFixed', 'allIntentRestored', 'completeEvidence'))
+            and verified.get('newDrift') == []
+            and assess(read(multiport / 'baseline/report.json'))
+            and assess(read(multiport / 'fault/report.json'), True)
+            and assess(read(multiport / 'verified/before/report.json'), True)
+            and assess(read(multiport / 'verified/after/report.json')))
+    if outcome == 'success' and cleanup_ok and (multiport_ok or remediation_ok or build(evidence, 'runtime')['suiteAccepted']):
         return 'success', 'Runtime cases passed; evidence saved and AWS lab removed'
     return ('failure' if outcome != 'cancelled' else 'error'), 'Runtime validation or evidence/cleanup did not complete successfully'
 
