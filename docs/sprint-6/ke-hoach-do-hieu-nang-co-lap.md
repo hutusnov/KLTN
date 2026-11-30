@@ -1,0 +1,45 @@
+# Mục 6.1 — Chuẩn bị phép đo hiệu năng có lặp
+
+## Yêu cầu
+
+Đo chi phí full-matrix và change-aware trên cùng ứng dụng, phiên bản, TAM và thay đổi chính sách. Phải báo cáo số quan hệ được chọn, số cặp Pod thực đo, số lần kết nối và thời gian; đặt mức giảm chi phí cạnh khả năng phát hiện lỗi. Đây là thiết kế chuẩn bị, chưa phải kết quả thực nghiệm.
+
+## Hiện trạng đã đối chiếu
+
+- CLI `probe` và `src/netpolguard/runtime/runner.py` có hai chiến lược; quan hệ không được chọn không được coi là match.
+- `scripts/run_s4_experiment.py` hỗ trợ lặp baseline, không có tùy chọn chiến lược hoặc chạy ghép cặp. Lặp baseline không phải lặp phép so sánh mutant giữa hai chiến lược.
+- Tài liệu cũ dẫn tới `run_s6*.py`, `summarize_s6.py` và `verify_extended_cases.py` dạng local. Rà soát tên file trong workspace ngày 30/11/2026 chưa tìm thấy các script này. Cần khôi phục hoặc bổ sung giao diện điều phối trên runner hiện có trước khi chạy.
+- Ca remediation hai cổng đã có bằng chứng AWS, nhưng không so sánh hai chiến lược, không đo lặp và không phải ứng dụng benchmark. Không sử dụng số đo đó thay kết quả mục 6.1.
+
+## Thiết kế pilot đề xuất
+
+Chọn một ứng dụng TeaStore với bundle đã khóa để kiểm tra khả năng vận hành trước. Sau đó mở rộng Online Boutique và các mức quy mô đã nêu trong đề cương; pilot một ứng dụng không hoàn tất RQ2.
+
+Mỗi cặp gồm full-matrix và change-aware trên cùng mutant. Chuẩn bị sáu cặp đo, thứ tự cân bằng ba cặp full→change và ba cặp change→full, xáo trộn bằng seed cố định trước khi chạy. Một cặp làm nóng tách riêng khỏi sáu cặp đo. Sáu cặp chỉ phục vụ pilot và ước lượng độ biến thiên, không đủ để khẳng định p95 ổn định.
+
+Trước mỗi lượt chiến lược: phục hồi baseline, kiểm tra full-matrix khớp TAM rồi áp dụng đúng mutant. Sau lượt: phục hồi và kiểm tra baseline lại. Ghi riêng thời gian triển khai, chờ sẵn sàng/chính sách, lập kế hoạch, thăm dò và dọn; không trộn thời gian dựng EC2 vào thời gian probe.
+
+Giữ nguyên số bản sao, image digest, node/CNI, timeout, attempts và giới hạn tài nguyên giữa hai chiến lược. Không thêm hoặc chọn lại mutation chỉ vì nó tạo số liệu giảm probe. Chốt input hash, thứ tự, seed và commit trong manifest trước lượt đầu.
+
+## Đầu ra và quy tắc phân tích
+
+- Mỗi lượt có thư mục mới chứa cấu hình, inventory thực tế, logical-plan, OAM, report, dấu thời gian và mã thoát.
+- Ghép cặp chỉ khi hash input và môi trường phù hợp; lượt thiếu bằng chứng được ghi vào bảng hao hụt, không gán thời gian bằng 0.
+- Báo cáo từng cặp và median/IQR; mức giảm bằng `(full − change) / full`, mẫu số bằng 0 là không xác định. Không gọi mức giảm âm là tiết kiệm.
+- CPU/RAM phải có số đo giám sát thực tế, không dùng requests/limits làm mức tiêu thụ. Chưa có bộ thu thì ghi thiếu dữ liệu; không ước đoán.
+- Báo cáo recall cần nhãn đã được kiểm tra độc lập. Khi còn pending, chỉ công bố diagnostic và số đo chi phí, không nghiệm thu accuracy.
+- Nếu change-aware vẫn chọn toàn TAM, giữ kết quả giảm bằng 0; không chỉnh thuật toán sau khi xem kết quả của cohort rồi tính chung.
+
+## Công việc tiếp theo và điều kiện chạy
+
+1. Kiểm tra bundle, xác định ca và bổ sung điều phối hai chiến lược trên `experiments.runner`, giữ cơ chế baseline/reset hiện có.
+2. Thêm kiểm thử thứ tự, hash ghép cặp, lỗi thiếu quan sát và lưu lượt bị ngắt.
+3. Chốt manifest bất biến và dự toán thời gian từ pilot trước khi tạo tài nguyên. Không đưa cả sáu cặp vào workflow 55 phút nếu dự toán vượt giới hạn.
+4. Chạy lab theo yêu cầu; xuất raw và xác nhận thu hồi EC2/EBS. Cụm CI một node chỉ hỗ trợ pilot, không thay cụm đánh giá nhiều node theo đề cương.
+
+## Nguồn đối chiếu trong dự án
+
+- `docs/runtime-planner-integration.md`: hợp đồng chọn quan hệ và runtime.
+- `docs/sprint-6/ke-hoach-cloud-6-2.md`: điều kiện môi trường và nhãn.
+- `docs/ket-qua-hai-cong-45544745976.md`: giới hạn bằng chứng remediation.
+- `scripts/run_s4_experiment.py`, `src/netpolguard/experiments/runner.py`: điểm tích hợp cần bổ sung.
