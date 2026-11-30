@@ -56,6 +56,8 @@ Mỗi lượt chiến lược hiện tái triển khai ứng dụng và đo ba b
 
 ## Nguồn đối chiếu trong dự án
 
+Đã thêm lựa chọn AWS `teastore-calibration`: đo đúng một baseline, không mutation và không công bố PR gate đạt. Để trống `pr_number`. Runner dành cho Linux/context lab tạm, phát timeout sau 30 phút để chuyển sang xử lý lỗi và dọn namespace; workflow vẫn giữ xuất bằng chứng và dọn EC2/EBS. Thời gian dọn nằm ngoài ngân sách tín hiệu này. Một mẫu hợp lệ được ghi `calibrationAccepted=true`, nhưng `benchmarkAccepted=false` và trạng thái Experiment vẫn `incomplete` vì chưa đủ ba baseline. Chưa chạy lượt hiệu chuẩn; các kiểm thử hiện tại chỉ kiểm tra điều phối và điều kiện chấp nhận.
+
 Bộ tổng hợp bước đầu: `scripts/summarize_paired_experiment.py --input THU_MUC_PILOT --output TEP_JSON_MOI`. Kiểm tra hash đầu vào/mã nguồn và từng tệp quan sát bắt buộc, đối chiếu lại TAM/OAM, kiểm tra ba baseline và các cửa sổ trước/sau, loại lượt làm nóng, ghi từng cặp bị loại. Số probe và attempts trong summary phải trùng OAM. Kết quả là diagnostic; chưa xác nhận tính tương đương môi trường máy chủ, chưa có thống kê CPU/RAM. Thời gian lấy từ đồng hồ của runner, không được suy từ thời gian kết nối TCP.
 
 Runner đã bổ sung `controller-resources.json` cho từng cửa sổ, kể cả khi lỗi: CPU user/system của riêng tiến trình điều phối và RSS tại đầu/cuối trên Linux procfs. RSS không phải giá trị đỉnh; không hỗ trợ hoặc đọc lỗi thì lưu null kèm lý do. Không bao gồm tiến trình kubectl, Pod thăm dò, ứng dụng hoặc dịch vụ cụm. Chưa có số đo tài nguyên từ lượt benchmark thực; bộ tổng hợp chưa dùng các giá trị này để kết luận tiết kiệm tài nguyên toàn hệ thống. Kiểm thử bộ thu và runner: 23 kiểm thử đạt.

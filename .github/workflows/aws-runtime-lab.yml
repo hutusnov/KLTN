@@ -6,7 +6,7 @@ on:
       suite:
         description: Runtime suite to execute
         type: choice
-        options: [regression, remediation, remediation-model, remediation-multiport]
+        options: [regression, remediation, remediation-model, remediation-multiport, teastore-calibration]
         default: regression
       pr_number:
         description: Optional same-repository PR number (leave empty for main smoke test)
@@ -38,13 +38,18 @@ jobs:
       AWS_PAGER: ''
       LAB_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
+      - name: Reject calibration as a PR acceptance gate
+        if: inputs.suite == 'teastore-calibration' && inputs.pr_number != ''
+        run: |
+          echo 'Calibration is diagnostic only; leave pr_number empty.'
+          exit 1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Validate and freeze PR source
         id: prepare
-        if: inputs.pr_number != ''
+        if: inputs.pr_number != '' && inputs.suite != 'teastore-calibration'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ inputs.pr_number }}
@@ -68,7 +73,7 @@ jobs:
           if [[ -f pr-source.json ]]; then args+=(--pr-metadata pr-source.json); fi
           python scripts/aws_ci_lab.py run --run "$LAB_RUN" --output ci-evidence --source-ref "$SOURCE_REF" --suite '${{ inputs.suite || 'regression' }}' "${args[@]}"
       - name: Summarize observed results
-        if: always() && steps.runtime.outcome != 'skipped' && !startsWith(inputs.suite, 'remediation')
+        if: always() && steps.runtime.outcome != 'skipped' && !startsWith(inputs.suite, 'remediation') && inputs.suite != 'teastore-calibration'
         run: python scripts/render_ci_summary.py --evidence ci-evidence --output ci-evidence/reviewer-summary --mode runtime
       - name: Save evidence before cleanup
         id: evidence
