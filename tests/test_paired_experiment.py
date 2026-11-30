@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -10,6 +11,22 @@ BUNDLE = ROOT / 'benchmarks/applications/online-boutique/generated'
 
 
 class PairedExperimentTests(unittest.TestCase):
+    def test_pair_selection_preserves_full_schedule_and_does_not_claim_full_pilot(self):
+        with tempfile.TemporaryDirectory() as temp, patch('scripts.run_paired_experiment.Experiment') as runtime:
+            runtime.return_value.execute.return_value = {'status': 'passed', 'cleanup': {'passed': True},
+                'baselineAccepted': True, 'cases': [{'id': 'peer-mismatch',
+                'baselineBefore': {'qualified': True}, 'baselineAfter': {'qualified': True},
+                'mutation': {'selectedMeasurementComplete': True}}]}
+            out = Path(temp) / 'pilot'
+            result = pilot(BUNDLE, out, 'peer-mismatch', pairs=6, seed=42, pair_index=2,
+                           execute=True, context='test', kubeconfig='unused')
+            self.assertEqual(runtime.call_count, 2)
+            self.assertEqual(result['status'], 'measured-pair-diagnostic')
+            manifest = json.loads((out / 'manifest.json').read_text())
+            self.assertEqual(manifest['schedule'], schedule(6, 42))
+            self.assertEqual(manifest['executionPairs'], [2])
+            self.assertEqual([call.kwargs['strategy'] for call in runtime.call_args_list], schedule(6, 42)[2]['strategies'])
+
     def test_balanced_repeatable_order_and_separate_warmup(self):
         rows = schedule(6, 42)
         self.assertEqual(rows, schedule(6, 42))

@@ -33,12 +33,15 @@ def safe_to_continue(result, case):
             and result.get('status') in ('passed', 'incomplete'))
 
 
-def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubeconfig=None, execute=False):
+def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubeconfig=None, execute=False, pair_index=None):
     bundle, output = Path(bundle).resolve(), Path(output).resolve()
     data = validate_bundle(bundle)
     if case not in {c['id'] for c in data['cases']}:
         raise ValueError('Unknown mutation case')
     order = schedule(pairs, seed)
+    if pair_index is not None and (type(pair_index) is not int or not 0 <= pair_index <= pairs):
+        raise ValueError('Pair index must identify a pair in the frozen schedule (0 is warmup)')
+    execution_order = order if pair_index is None else [order[pair_index]]
     if execute and (not context or not kubeconfig):
         raise ValueError('Explicit context and kubeconfig required')
     output.mkdir(parents=True, exist_ok=False)
@@ -46,15 +49,19 @@ def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubecon
     shutil.copytree(bundle, frozen)
     source = Path(__file__).resolve().parents[1] / 'src/netpolguard'
     manifest = {'createdAt': now(), 'case': case, 'seed': seed, 'schedule': order,
+                'executionPairs': [p['pair'] for p in execution_order],
                 'bundleHashes': hashes(frozen), 'sourceHashes': hashes(source),
                 'baselineRepeats': 3, 'attempts': 1, 'probeCpuLimit': '1000m',
                 'context': context, 'mainEvaluationEligible': False}
+    definition = {k: v for k, v in manifest.items() if k not in ('createdAt', 'executionPairs', 'context')}
+    manifest['definitionSha256'] = hashlib.sha256(json.dumps(definition, sort_keys=True,
+                                                            separators=(',', ':')).encode()).hexdigest()
     save(output / 'manifest.json', manifest)
     if not execute:
         return {'status': 'prepared', 'runtimeExecuted': False}
     results = {'status': 'running', 'startedAt': now(), 'runs': [], 'mainEvaluationEligible': False}
     try:
-        for pair in order:
+        for pair in execution_order:
             for strategy in pair['strategies']:
                 if hashes(frozen) != manifest['bundleHashes'] or hashes(source) != manifest['sourceHashes']:
                     raise ValueError('Frozen inputs or source changed; stop pilot')
@@ -68,7 +75,7 @@ def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubecon
                 save(output / 'progress.json', results)
                 if not safe_to_continue(result, case):
                     raise ValueError('Measurement, baseline restoration or cleanup failed; no next run')
-        results['status'] = 'measured-diagnostic'
+        results['status'] = 'measured-diagnostic' if pair_index is None else 'measured-pair-diagnostic'
     except (Exception, KeyboardInterrupt) as exc:
         results.update(status='incomplete', error=type(exc).__name__ + ': ' + str(exc))
     finally:
@@ -83,10 +90,11 @@ if __name__ == '__main__':
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--pairs', type=int, default=6)
     parser.add_argument('--seed', type=int, default=20261130)
+    parser.add_argument('--pair-index', type=int, help='Execute one scheduled pair; 0 is warmup, original order is preserved')
     parser.add_argument('--context')
     parser.add_argument('--kubeconfig')
     parser.add_argument('--execute', action='store_true')
     args = vars(parser.parse_args())
     result = pilot(**args)
     print(json.dumps(result, indent=2))
-    raise SystemExit(0 if result['status'] in ('prepared', 'measured-diagnostic') else 3)
+    raise SystemExit(0 if result['status'] in ('prepared', 'measured-diagnostic', 'measured-pair-diagnostic') else 3)
