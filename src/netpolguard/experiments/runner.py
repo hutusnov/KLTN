@@ -22,6 +22,7 @@ from netpolguard.runtime.core import ValidationError, require
 from netpolguard.runtime.dedicated import translate
 from netpolguard.runtime.runner import RuntimeClient, run
 from netpolguard.probe_planner import build_plan
+from netpolguard.experiments.resources import snapshot as resource_snapshot, interval as resource_interval
 
 
 def now():
@@ -280,6 +281,7 @@ class Experiment:
         tam = self.data['tam']
         evidence = {}
         started = time.monotonic()
+        resource_start = resource_snapshot()
         try:
             strategy = 'full-matrix' if baseline else self.strategy
             logical = build_plan(tam, strategy, before, after, tam, self.ns)
@@ -302,6 +304,7 @@ class Experiment:
                       'classifications': {label: sum(r['classification'] == label for r in report['relations']) for label in ('match', 'over-permission', 'under-permission', 'inconclusive', 'untested')}}
             return result, report
         finally:
+            save(dest / 'controller-resources.json', resource_interval(resource_start, resource_snapshot()))
             save(dest / 'evidence.json', evidence)
 
     def execute(self):
