@@ -32,6 +32,23 @@ Giữ nguyên số bản sao, image digest, node/CNI, timeout, attempts và gi�
 
 ## Công việc tiếp theo và điều kiện chạy
 
+### Cập nhật hiện thực ngày 30/11/2026
+
+Đã bổ sung `--strategy` vào runner hiện có và `scripts/run_paired_experiment.py` để điều phối thứ tự cân bằng. Baseline trước/sau vẫn full-matrix. Kết quả lưu riêng `selectedMeasurementComplete` (đủ phạm vi chọn) và `qualified` (đủ toàn TAM); giá trị đầu không thay cho giá trị sau hoặc quyết định CI. Cặp có dữ liệu hợp lệ nhưng bỏ sót quan hệ vẫn phải giữ sai lệch phát hiện trong phân tích.
+
+Chuẩn bị cấu hình, không truy cập Kubernetes:
+
+```powershell
+$env:PYTHONPATH = 'src'
+python scripts/run_paired_experiment.py --bundle benchmarks/applications/teastore/generated --case peer-mismatch --output results/paired-teastore-NEW
+```
+
+Lượt kiểm tra chuẩn bị đã lưu tại `results/paired-teastore-preparation-20261130-01`: manifest gồm seed, thứ tự, hash bundle/mã nguồn, một cặp làm nóng và sáu cặp đo. Chưa có OAM mới. Toàn bộ 244 kiểm thử trong workspace đạt; đây là kiểm thử phần mềm, không phải số ca thực nghiệm.
+
+Chỉ khi đã xác định đúng cụm thử nghiệm mới thêm `--execute --context TEN_CONTEXT --kubeconfig DUONG_DAN` và dùng output mới. Runner tạo manifest mới trước khi chạy, kiểm tra hash trước từng lượt, dừng nếu đo/khôi phục/dọn namespace không đạt. Runner này không quản lý vòng đời EC2; người điều phối phải bảo đảm xuất bằng chứng và thu hồi hạ tầng riêng.
+
+Mỗi lượt chiến lược hiện tái triển khai ứng dụng và đo ba baseline đầu, baseline trước mutant, mutant, baseline phục hồi: sáu cửa sổ đo. Mặc định 14 lượt chiến lược tương ứng 84 cửa sổ, trong đó hai lượt làm nóng có 12 cửa sổ. Chưa có dự toán thời gian đủ tin cậy để đưa toàn đợt vào workflow 55 phút. Chưa có bộ tổng hợp ghép cặp hoặc số đo CPU/RAM; chưa đánh dấu mục 6.1 hoàn tất.
+
 1. Kiểm tra bundle, xác định ca và bổ sung điều phối hai chiến lược trên `experiments.runner`, giữ cơ chế baseline/reset hiện có.
 2. Thêm kiểm thử thứ tự, hash ghép cặp, lỗi thiếu quan sát và lưu lượt bị ngắt.
 3. Chốt manifest bất biến và dự toán thời gian từ pilot trước khi tạo tài nguyên. Không đưa cả sáu cặp vào workflow 55 phút nếu dự toán vượt giới hạn.

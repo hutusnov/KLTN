@@ -1,0 +1,92 @@
+"""Freeze a balanced diagnostic pilot; execute only with an explicit lab context."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import random
+import shutil
+
+from netpolguard.experiments.runner import Experiment, now, save, validate_bundle
+
+
+def schedule(pairs, seed):
+    if type(pairs) is not int or pairs < 2 or pairs % 2:
+        raise ValueError('Use an even number of measured pairs, at least two')
+    orders = [('full-matrix', 'change-aware'), ('change-aware', 'full-matrix')] * (pairs // 2)
+    random.Random(seed).shuffle(orders)
+    return [{'pair': index, 'warmup': index == 0, 'strategies': list(order)}
+            for index, order in enumerate([('full-matrix', 'change-aware')] + orders)]
+
+
+def hashes(root):
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(root.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
+
+
+def safe_to_continue(result, case):
+    rows = result.get('cases', [])
+    return (result.get('cleanup', {}).get('passed') is True
+            and result.get('baselineAccepted') is True and len(rows) == 1 and rows[0].get('id') == case
+            and rows[0].get('baselineBefore', {}).get('qualified') is True
+            and rows[0].get('baselineAfter', {}).get('qualified') is True
+            and rows[0].get('mutation', {}).get('selectedMeasurementComplete') is True
+            and result.get('status') in ('passed', 'incomplete'))
+
+
+def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubeconfig=None, execute=False):
+    bundle, output = Path(bundle).resolve(), Path(output).resolve()
+    data = validate_bundle(bundle)
+    if case not in {c['id'] for c in data['cases']}:
+        raise ValueError('Unknown mutation case')
+    order = schedule(pairs, seed)
+    if execute and (not context or not kubeconfig):
+        raise ValueError('Explicit context and kubeconfig required')
+    output.mkdir(parents=True, exist_ok=False)
+    frozen = output / 'bundle'
+    shutil.copytree(bundle, frozen)
+    source = Path(__file__).resolve().parents[1] / 'src/netpolguard'
+    manifest = {'createdAt': now(), 'case': case, 'seed': seed, 'schedule': order,
+                'bundleHashes': hashes(frozen), 'sourceHashes': hashes(source),
+                'baselineRepeats': 3, 'attempts': 1, 'probeCpuLimit': '1000m',
+                'context': context, 'mainEvaluationEligible': False}
+    save(output / 'manifest.json', manifest)
+    if not execute:
+        return {'status': 'prepared', 'runtimeExecuted': False}
+    results = {'status': 'running', 'startedAt': now(), 'runs': [], 'mainEvaluationEligible': False}
+    try:
+        for pair in order:
+            for strategy in pair['strategies']:
+                if hashes(frozen) != manifest['bundleHashes'] or hashes(source) != manifest['sourceHashes']:
+                    raise ValueError('Frozen inputs or source changed; stop pilot')
+                folder = output / ('pair-%02d' % pair['pair']) / strategy
+                result = Experiment(frozen, folder, context, kubeconfig, repeats=3, attempts=1,
+                                    seed=seed, cases=[case], wait_timeout=600,
+                                    probe_cpu_limit='1000m', strategy=strategy).execute()
+                results['runs'].append({'pair': pair['pair'], 'warmup': pair['warmup'],
+                    'strategy': strategy, 'artifact': folder.relative_to(output).as_posix(),
+                    'status': result['status'], 'measurementUsable': safe_to_continue(result, case)})
+                save(output / 'progress.json', results)
+                if not safe_to_continue(result, case):
+                    raise ValueError('Measurement, baseline restoration or cleanup failed; no next run')
+        results['status'] = 'measured-diagnostic'
+    except (Exception, KeyboardInterrupt) as exc:
+        results.update(status='incomplete', error=type(exc).__name__ + ': ' + str(exc))
+    finally:
+        results['finishedAt'] = now()
+        save(output / 'pilot.json', results)
+    return results
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('bundle', 'output', 'case'):
+        parser.add_argument('--' + name, required=True)
+    parser.add_argument('--pairs', type=int, default=6)
+    parser.add_argument('--seed', type=int, default=20261130)
+    parser.add_argument('--context')
+    parser.add_argument('--kubeconfig')
+    parser.add_argument('--execute', action='store_true')
+    args = vars(parser.parse_args())
+    result = pilot(**args)
+    print(json.dumps(result, indent=2))
+    raise SystemExit(0 if result['status'] in ('prepared', 'measured-diagnostic') else 3)
