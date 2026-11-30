@@ -6,8 +6,13 @@ on:
       suite:
         description: Runtime suite to execute
         type: choice
-        options: [regression, remediation, remediation-model, remediation-multiport, teastore-calibration]
+        options: [regression, remediation, remediation-model, remediation-multiport, teastore-calibration, teastore-pair]
         default: regression
+      pair_index:
+        description: TeaStore scheduled pair (0 is warmup)
+        type: choice
+        options: ['0', '1', '2', '3', '4', '5', '6']
+        default: '0'
       pr_number:
         description: Optional same-repository PR number (leave empty for main smoke test)
         required: false
@@ -36,10 +41,11 @@ jobs:
     env:
       AWS_REGION: ap-southeast-2
       AWS_PAGER: ''
+      NPG_PAIR_INDEX: ${{ inputs.pair_index || '0' }}
       LAB_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Reject calibration as a PR acceptance gate
-        if: inputs.suite == 'teastore-calibration' && inputs.pr_number != ''
+        if: startsWith(inputs.suite, 'teastore-') && inputs.pr_number != ''
         run: |
           echo 'Calibration is diagnostic only; leave pr_number empty.'
           exit 1
@@ -49,7 +55,7 @@ jobs:
           python-version: '3.12'
       - name: Validate and freeze PR source
         id: prepare
-        if: inputs.pr_number != '' && inputs.suite != 'teastore-calibration'
+        if: inputs.pr_number != '' && !startsWith(inputs.suite, 'teastore-')
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ inputs.pr_number }}
@@ -73,7 +79,7 @@ jobs:
           if [[ -f pr-source.json ]]; then args+=(--pr-metadata pr-source.json); fi
           python scripts/aws_ci_lab.py run --run "$LAB_RUN" --output ci-evidence --source-ref "$SOURCE_REF" --suite '${{ inputs.suite || 'regression' }}' "${args[@]}"
       - name: Summarize observed results
-        if: always() && steps.runtime.outcome != 'skipped' && !startsWith(inputs.suite, 'remediation') && inputs.suite != 'teastore-calibration'
+        if: always() && steps.runtime.outcome != 'skipped' && !startsWith(inputs.suite, 'remediation') && !startsWith(inputs.suite, 'teastore-')
         run: python scripts/render_ci_summary.py --evidence ci-evidence --output ci-evidence/reviewer-summary --mode runtime
       - name: Save evidence before cleanup
         id: evidence

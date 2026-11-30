@@ -166,8 +166,15 @@ def upload_source(instance_id, out, source_ref='HEAD'):
     remote(instance_id, f"printf '%s' '{encoded_runner}' | base64 -d > {REMOTE}/source/scripts/run_s2_lab.py")
 
 
+def pair_index():
+    value = os.environ.get('NPG_PAIR_INDEX', '0')
+    if not re.fullmatch('[0-6]', value):
+        raise ValueError('Pair index must be 0..6')
+    return value
+
+
 def execute_lab(instance_id, suite='regression'):
-    if suite not in ('regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration'):
+    if suite not in ('regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair'):
         raise ValueError('Unknown runtime suite')
     runner = 'run_remediation_lab.py' if suite.startswith('remediation') else 'run_s2_lab.py'
     destination = REMOTE + '/runtime/remediation' if suite.startswith('remediation') else REMOTE + '/runtime'
@@ -178,6 +185,10 @@ def execute_lab(instance_id, suite='regression'):
         runner = 'run_teastore_calibration.py'
         destination = REMOTE + '/runtime/teastore-calibration'
     extra = ' --proposals examples/runtime/model-proposals' if suite == 'remediation-model' else ''
+    if suite == 'teastore-pair':
+        runner = 'run_teastore_pair.py'
+        destination = REMOTE + '/runtime/teastore-pair'
+        extra = ' --pair-index ' + pair_index()
     command = f'''set -eu
 cd {REMOTE}/source
 python3 -m venv .venv
@@ -227,6 +238,8 @@ print(json.dumps(dict(sha256=hashlib.sha256(raw).hexdigest(),chunks=(len(data)+1
 
 
 def run_lab(out, run, source_ref='HEAD', pr_metadata=None, suite='regression'):
+    if suite == 'teastore-pair':
+        pair_index()  # Validate before creating any resource.
     out.mkdir(parents=True, exist_ok=False)
     if pr_metadata:
         write(out / 'pr-source.json', json.loads(Path(pr_metadata).read_text(encoding='utf-8')))
@@ -302,7 +315,7 @@ def main():
     parser.add_argument('--artifact-id', default='')
     parser.add_argument('--source-ref', default='HEAD')
     parser.add_argument('--pr-metadata')
-    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration'], default='regression')
+    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair'], default='regression')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+-[0-9]+', args.run):
         parser.error('Invalid run identifier')
