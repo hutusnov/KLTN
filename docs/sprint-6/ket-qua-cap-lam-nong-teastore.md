@@ -23,4 +23,10 @@ Khi tái kiểm tra bằng bộ tổng hợp, kiểm tra hash tệp trong lượ
 
 ## Thu hồi tài nguyên
 
+### Đối chiếu bổ sung về mã nguồn
+
+Đã so toàn bộ danh sách và SHA-256 của hai snapshot với manifest: mỗi lượt có 39 tệp khớp, không có tệp khác nội dung hoặc dư. Bốn tệp thiếu là `desktop.ini`, `diff/desktop.ini`, `oam/desktop.ini`, `tam/desktop.ini`. Đây là khác biệt giữa cây checkout và package được cài, không phải bằng chứng thay đổi mã thực thi. Raw manifest vẫn giữ nguyên; bộ tổng hợp nghiêm ngặt vẫn từ chối manifest cũ thay vì tự bỏ qua tệp.
+
+Runner cho lượt tiếp theo đã đổi sang lấy hash từ vị trí module `netpolguard.experiments.runner` thực sự được nạp, cùng nguồn với snapshot do Experiment lưu. Manifest mới ghi `sourceOrigin=imported-netpolguard-package`. Thay đổi này tạo định nghĩa thí nghiệm mới, không trộn với các shard theo định nghĩa cũ. Kiểm thử đã xác nhận cả trường hợp package cài khác vị trí checkout. Lượt cũ vẫn là warmup, không chuyển thành dữ liệu chính thức sau đối chiếu.
+
 Biên nhận `cleanup/cleanup.json`: exported true, EC2 `i-0cecf1a53b8ca189b` terminated, EBS `vol-0c3347d10d4e71305`; bước cleanup đã kiểm tra EBS không còn trước khi thành công. Quyền nhánh tạm đã gỡ, môi trường chỉ còn main. Không tự chạy lại hoặc chạy cặp chính thức khi vấn đề provenance chưa được xử lý.

@@ -7,6 +7,7 @@ import random
 import shutil
 
 from netpolguard.experiments.runner import Experiment, now, save, validate_bundle
+from netpolguard.experiments import runner as experiment_runtime
 
 
 def schedule(pairs, seed):
@@ -47,10 +48,12 @@ def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubecon
     output.mkdir(parents=True, exist_ok=False)
     frozen = output / 'bundle'
     shutil.copytree(bundle, frozen)
-    source = Path(__file__).resolve().parents[1] / 'src/netpolguard'
+    # Match the package actually imported and copied by Experiment, including wheel installs.
+    source = Path(experiment_runtime.__file__).resolve().parents[1]
     manifest = {'createdAt': now(), 'case': case, 'seed': seed, 'schedule': order,
                 'executionPairs': [p['pair'] for p in execution_order],
                 'bundleHashes': hashes(frozen), 'sourceHashes': hashes(source),
+                'sourceOrigin': 'imported-netpolguard-package',
                 'baselineRepeats': 3, 'attempts': 1, 'probeCpuLimit': '1000m',
                 'context': context, 'mainEvaluationEligible': False}
     definition = {k: v for k, v in manifest.items() if k not in ('createdAt', 'executionPairs', 'context')}

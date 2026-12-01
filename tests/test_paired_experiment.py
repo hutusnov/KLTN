@@ -11,6 +11,19 @@ BUNDLE = ROOT / 'benchmarks/applications/online-boutique/generated'
 
 
 class PairedExperimentTests(unittest.TestCase):
+    def test_manifest_fingerprints_imported_package_not_checkout(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            installed = root / 'installed/netpolguard'
+            (installed / 'experiments').mkdir(parents=True)
+            module = installed / 'experiments/runner.py'
+            module.write_text('# installed runtime marker')
+            with patch('scripts.run_paired_experiment.experiment_runtime.__file__', str(module)):
+                pilot(BUNDLE, root / 'output', 'peer-mismatch', pairs=2)
+            manifest = json.loads((root / 'output/manifest.json').read_text())
+            self.assertEqual(set(manifest['sourceHashes']), {'experiments/runner.py'})
+            self.assertEqual(manifest['sourceOrigin'], 'imported-netpolguard-package')
+
     def test_pair_selection_preserves_full_schedule_and_does_not_claim_full_pilot(self):
         with tempfile.TemporaryDirectory() as temp, patch('scripts.run_paired_experiment.Experiment') as runtime:
             runtime.return_value.execute.return_value = {'status': 'passed', 'cleanup': {'passed': True},
