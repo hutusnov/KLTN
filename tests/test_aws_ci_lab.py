@@ -8,6 +8,22 @@ from scripts import aws_ci_lab as lab
 
 
 class AwsCiLabTests(unittest.TestCase):
+    def test_recovery_only_starts_owned_lab_and_exports(self):
+        instance = {'InstanceId': 'i-retained', 'State': {'Name': 'stopped'},
+                    'Tags': [{'Key': k, 'Value': v} for k, v in {**lab.TAGS, 'Run': '123-1'}.items()]}
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(lab, 'instances', return_value=[instance]), \
+             patch.object(lab, 'aws', side_effect=[{}, {'InstanceInformationList': [{'PingStatus': 'Online'}]}]) as aws, \
+             patch.object(lab, 'collect') as collect:
+            out = Path(tmp) / 'new'
+            self.assertEqual(lab.recover_lab(out, '123-1'), 0)
+            aws.assert_any_call('ec2', 'start-instances', {'InstanceIds': ['i-retained']}, mutate=True)
+            collect.assert_called_once_with('i-retained', out)
+        with patch.object(lab, 'instances', return_value=[dict(instance, Tags=[])]), patch.object(lab, 'aws') as aws:
+            with self.assertRaises(RuntimeError):
+                lab.recover_lab(Path('unused'), '123-1')
+            aws.assert_not_called()
+
     def test_multiport_suite_uses_separate_runner_and_evidence(self):
         with patch.object(lab, 'send', return_value='command') as send, \
              patch.object(lab, 'wait_command', return_value={'Status': 'Success'}):

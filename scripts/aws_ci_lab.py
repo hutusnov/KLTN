@@ -1,5 +1,6 @@
 """Bounded EC2 lab lifecycle via AWS CLI; preserve evidence before termination."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import base64
 from datetime import datetime, timezone
 import hashlib
@@ -227,7 +228,8 @@ print(json.dumps(dict(sha256=hashlib.sha256(raw).hexdigest(),chunks=(len(data)+1
     meta = json.loads(remote(instance_id, f"printf '%s' '{encoded}' | base64 -d | python3"))
     if not 0 < meta['chunks'] <= 1000:
         raise RuntimeError('Unexpected export size')
-    parts = [remote(instance_id, f'cat {REMOTE}/chunks/{i}') for i in range(meta['chunks'])]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        parts = list(pool.map(lambda i: remote(instance_id, f'cat {REMOTE}/chunks/{i}'), range(meta['chunks'])))
     raw = base64.b64decode(''.join(parts), validate=True)
     if hashlib.sha256(raw).hexdigest() != meta['sha256'] or len(raw) != meta['bytes']:
         raise RuntimeError('Export checksum/size mismatch')
@@ -235,6 +237,28 @@ print(json.dumps(dict(sha256=hashlib.sha256(raw).hexdigest(),chunks=(len(data)+1
     with tarfile.open(fileobj=io.BytesIO(raw), mode='r:gz') as tar:
         tar.extractall(out / 'evidence', filter='data')
     write(out / 'export-verified.json', meta)
+
+
+def recover_lab(out, run):
+    found = [i for i in instances(filters(run)) if i['State']['Name'] not in ('terminated', 'shutting-down')]
+    if len(found) != 1 or not owned(found[0], run):
+        raise RuntimeError('Recovery requires exactly one tagged lab')
+    instance = found[0]
+    if instance['State']['Name'] not in ('stopped', 'running'):
+        raise RuntimeError('Lab is not ready for recovery')
+    out.mkdir(parents=True, exist_ok=False)
+    write(out / 'recovery-source.json', {'run': run, 'instanceId': instance['InstanceId'], 'purpose': 'export-only'})
+    if instance['State']['Name'] == 'stopped':
+        aws('ec2', 'start-instances', {'InstanceIds': [instance['InstanceId']]}, mutate=True)
+    deadline = time.monotonic() + 600
+    while time.monotonic() < deadline:
+        nodes = aws('ssm', 'describe-instance-information', {
+            'Filters': [{'Key': 'InstanceIds', 'Values': [instance['InstanceId']]}]})['InstanceInformationList']
+        if nodes and nodes[0]['PingStatus'] == 'Online':
+            collect(instance['InstanceId'], out)
+            return 0
+        time.sleep(10)
+    raise TimeoutError('Recovery SSM readiness deadline exceeded')
 
 
 def run_lab(out, run, source_ref='HEAD', pr_metadata=None, suite='regression'):
@@ -309,7 +333,7 @@ def cleanup(out, run, artifact_id):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['run', 'cleanup'])
+    parser.add_argument('action', choices=['run', 'cleanup', 'recover'])
     parser.add_argument('--run', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--artifact-id', default='')
@@ -327,6 +351,8 @@ def main():
         raise RuntimeError('Wrong AWS project')
     if args.action == 'run':
         return run_lab(out, args.run, args.source_ref, args.pr_metadata, args.suite)
+    if args.action == 'recover':
+        return recover_lab(out, args.run)
     return cleanup(out, args.run, args.artifact_id)
 
 
