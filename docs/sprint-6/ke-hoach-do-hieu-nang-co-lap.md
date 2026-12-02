@@ -1,5 +1,11 @@
 # Mục 6.1 — Chuẩn bị phép đo hiệu năng có lặp
 
+## Trạng thái thực hiện và cách đọc tài liệu
+
+Các mục thiết kế và ghi chép hiện thực bên dưới giữ bối cảnh chuẩn bị ban đầu. Hiện đã có [lượt hiệu chuẩn TeaStore](ket-qua-hieu-chuan-teastore.md) với 21/21 quan hệ khớp và [cặp làm nóng](ket-qua-cap-lam-nong-teastore.md). Cặp làm nóng không được đưa vào thống kê chính thức. Cặp đo số 1 đã [phục hồi dữ liệu và kiểm tra bằng bộ tổng hợp](phuc-hoi-cap-1-teastore.md), được chấp nhận ở mức chẩn đoán; cả hai chiến lược dùng 21 probe. Vì vậy mục này chưa hoàn tất sáu cặp đo, chưa xác nhận ưu thế hiệu năng hoặc độ chính xác của change-aware.
+
+Số đo CPU/RSS tiến trình điều phối đã có trong lượt hiệu chuẩn; chúng không đại diện tài nguyên toàn cụm. Các câu “chưa chạy” trong ghi chép chuẩn bị dưới đây mô tả thời điểm chuẩn bị, không thay thế các báo cáo kết quả được dẫn ở trên.
+
 ## Yêu cầu
 
 Đo chi phí full-matrix và change-aware trên cùng ứng dụng, phiên bản, TAM và thay đổi chính sách. Phải báo cáo số quan hệ được chọn, số cặp Pod thực đo, số lần kết nối và thời gian; đặt mức giảm chi phí cạnh khả năng phát hiện lỗi. Đây là thiết kế chuẩn bị, chưa phải kết quả thực nghiệm.

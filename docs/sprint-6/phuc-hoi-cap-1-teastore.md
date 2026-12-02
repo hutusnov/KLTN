@@ -1,5 +1,17 @@
 # Phục hồi bằng chứng cặp 1 TeaStore
 
+## Kết quả phục hồi
+
+Đã phục hồi đầy đủ gói dữ liệu vào `results/teastore-pair-1-recovery-20261203-01/`. Gói nén 6.189.605 byte khớp SHA-256 `5dd4213d058280c7bbe11933a6f9c77ffbaaad306d2e6f697e3bf3e6e0e973cd`; biên nhận là `export-verified.json`. Bản sao gói nén cùng biên nhận được giữ ở `D:/STUDY/KLTN/results/teastore-pair-1-recovery-20261203-archive/`. Không sửa dữ liệu của lượt gốc.
+
+Bộ `scripts/summarize_paired_experiment.py` đã kiểm tra hash, nguồn mã, các baseline và đối chiếu lại TAM/OAM. `paired-summary.json` chấp nhận cặp 1 ở mức `diagnostic-summary`; các cặp 2–6 chưa có dữ liệu. Cả hai chiến lược dùng 21 probe và 21 attempts. Thời gian cửa sổ mutant: full-matrix 99,794896 giây, change-aware 98,768358 giây; giảm thời gian quan sát 1,028648%, giảm probe 0%. Đây là một cặp, không phải bằng chứng ưu thế hiệu năng có ý nghĩa thống kê. `mainEvaluationEligible=false`; chưa nghiệm thu nhãn hoặc tính tương đương môi trường cho đánh giá chính thức.
+
+Đã thu hồi EC2 `i-0a3898a367a57b1c1` và EBS `vol-0dd9b1afc059e33d6`. `cleanup-observation-01.json` xác nhận máy terminated và danh sách volume còn lại rỗng lúc 02:10 ngày 03/12/2026 (UTC+7). Lần này phục hồi bằng AWS CLI của thành viên dự án, lưu hai bản local đã kiểm tra trước khi terminate; không giả lập artifact GitHub hoặc đổi trạng thái cancelled của workflow gốc.
+
+Trong phục hồi, máy tự dừng sau lần bật đầu. Bản ghi EC2 nêu `Client.InstanceInitiatedShutdown`; bootstrap có timer dừng theo hạn cố định với `Persistent=true`. Sau lần bật thứ hai, SSM Online và xuất được dữ liệu. Đã đặt thêm lịch dừng dự phòng 60 phút; máy được terminate trước hạn đó. Cần xử lý trường hợp timer cũ khi cải tiến quy trình phục hồi tự động.
+
+## Lịch sử sự cố trước phục hồi
+
 Lượt đo `46608652426` kết thúc cancelled sau khi vượt thời gian workflow; log ghi tạo lab lúc 08:37 UTC và hủy thao tác lúc 09:32 UTC ngày 01/12/2026. Không có export-verified, nên cleanup dừng máy để giữ dữ liệu, không xóa EBS.
 
 ## Trạng thái được xác nhận
