@@ -55,13 +55,36 @@ Trong lượt xác minh bản vá, phải phân biệt cấu hình nền đúng 
 
 Hai ca bản vá mô hình đã qua xác minh nhưng lượt này không cung cấp riêng một pha chấp nhận baseline cho ứng dụng benchmark. Không dùng tên baseline.yaml để suy ra rằng đã hoàn thành toàn bộ quy trình nghiệm thu nền của ba ứng dụng nghiên cứu.
 
-## Ca nhiều cổng đang chuẩn bị
+## Ca nhiều cổng đã kiểm thử trong lab
 
 Giữ số replica như trên, thay API bằng chương trình TCP lắng nghe cả 8080 và 9090 trong một container; readiness kiểm tra cả hai cổng. TAM có 6 quan hệ: frontend/control được phép ở cả hai cổng; outsider bị cấm ở 8080 nhưng được phép ở 9090. Cấu hình lỗi mở cả hai cổng cho cả ba nguồn.
 
 Dự kiến mỗi pha có 6 quan hệ × 2 Pod API × 3 lần thử = 36 lần thử TAM. Đây là số tính từ thiết kế, chưa phải số liệu đo. Có thể có tối đa 5 lần đối chứng đi kèm mỗi lần thử TAM theo cơ chế hiện tại; không cộng các con số này vào kết quả thực nghiệm trước khi thu bằng chứng thực.
 
-Bộ tạo: scripts/prepare_multiport_fixture.py. Trình chạy: scripts/run_multiport_lab.py. Bộ đầu vào đã tạo: results/multiport-fixture-20261124-01. Chưa triển khai cụm, baselineVerified=false. Trình chạy mới cần kiểm thử điều phối và tích hợp vào lifecycle lab trước khi dùng cho lượt AWS mới.
+Bộ tạo: scripts/prepare_multiport_fixture.py. Trình chạy: scripts/run_multiport_lab.py. Bộ đầu vào: results/multiport-fixture-20261124-01. Trạng thái chuẩn bị trong bộ đầu vào không phải kết quả chạy thực.
+
+Lượt AWS `45544745976` đã chạy ca này: `results/multiport-runtime-45544745976/lab/evidence/runtime/remediation-multiport/verification.json` ghi `baselineVerified=true`, `passed=true` và `namespaceDeleted=true`. Bản vá theo quy tắc sửa quyền truy cập TCP/8080 của outsider, giữ quyền TCP/9090; xem [báo cáo hai cổng](ket-qua-hai-cong-45544745976.md). Kết quả chỉ áp dụng cho ca phát triển này, không chứng minh hiệu quả trên mọi ứng dụng.
+
+## TeaStore: bước đầu trên ứng dụng benchmark
+
+Đã triển khai cấu hình TeaStore đã khóa phiên bản trong lượt `46428386992`: bảy Deployment ứng dụng và ba Deployment phục vụ kiểm thử, mỗi Deployment một bản sao. TAM gồm 21 quan hệ TCP/3306 và TCP/8080. Số bản sao này là cấu hình thử nghiệm, không phải quy mô mặc định của dự án gốc; chưa gồm Pod hệ thống và Pod thăm dò tạm thời.
+
+| Deployment | Số bản sao cấu hình | Cổng TCP |
+|---|---:|---|
+| teastore-db | 1 | 3306 |
+| teastore-registry | 1 | 8080 |
+| teastore-persistence | 1 | 8080 |
+| teastore-auth | 1 | 8080 |
+| teastore-image | 1 | 8080 |
+| teastore-recommender | 1 | 8080 |
+| teastore-webui | 1 | 8080 |
+| npg-witness | 1 | Không mở cổng; nguồn đối chứng được phép |
+| npg-outsider | 1 | Không mở cổng; nguồn ngoài phạm vi được phép |
+| npg-sentinel | 1 | 8090, 8091; phục vụ đối chứng |
+
+Nguồn cấu hình lịch sử: thư mục `inputs/` trong gói hiệu chuẩn, đặc biệt `app.json` và `profile.json`. Các ảnh TeaStore dùng phiên bản 1.4.2 kèm digest. Cổng sentinel được xác định từ chương trình trong container, không suy từ trường `containerPort`. Chính sách nền cho phép nội bộ rộng trên các cổng dịch vụ đã khai báo, không phải chính sách nghiệp vụ tối thiểu quyền. Cấu hình có bổ sung readiness TCP, giới hạn heap Java và đổi Service webui sang ClusterIP; readiness TCP không xác nhận giao dịch nghiệp vụ của TeaStore hoạt động đầy đủ.
+
+Biên nhận `results/teastore-calibration-46428386992/lab/evidence/runtime/teastore-calibration/calibration.json` xác nhận 21/21 quan hệ khớp, cửa sổ đo kéo dài 109,156 giây và namespace đã được xóa. Đây là một lần hiệu chuẩn (`calibrationAccepted=true`), chưa đủ nghiệm thu benchmark (`benchmarkAccepted=false`). Không suy ra độ chính xác phát hiện lỗi hoặc mức tăng tốc từ lượt này. Chi tiết tài nguyên và giới hạn phép đo: [hiệu chuẩn TeaStore](sprint-6/ket-qua-hieu-chuan-teastore.md).
 
 ## Điều kiện để kết luận đã kiểm thử thực
 
