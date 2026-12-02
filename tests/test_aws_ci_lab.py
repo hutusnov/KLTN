@@ -12,17 +12,41 @@ class AwsCiLabTests(unittest.TestCase):
         instance = {'InstanceId': 'i-retained', 'State': {'Name': 'stopped'},
                     'Tags': [{'Key': k, 'Value': v} for k, v in {**lab.TAGS, 'Run': '123-1'}.items()]}
         with tempfile.TemporaryDirectory() as tmp, \
-             patch.object(lab, 'instances', return_value=[instance]), \
+             patch.object(lab, 'instances', side_effect=[[instance], [{**instance, 'State': {'Name': 'running'}}]]), \
              patch.object(lab, 'aws', side_effect=[{}, {'InstanceInformationList': [{'PingStatus': 'Online'}]}]) as aws, \
+             patch.object(lab, 'remote', return_value='scheduled') as remote, \
              patch.object(lab, 'collect') as collect:
             out = Path(tmp) / 'new'
             self.assertEqual(lab.recover_lab(out, '123-1'), 0)
             aws.assert_any_call('ec2', 'start-instances', {'InstanceIds': ['i-retained']}, mutate=True)
             collect.assert_called_once_with('i-retained', out)
+            self.assertIn('shutdown -h +60', remote.call_args.args[1])
         with patch.object(lab, 'instances', return_value=[dict(instance, Tags=[])]), patch.object(lab, 'aws') as aws:
             with self.assertRaises(RuntimeError):
                 lab.recover_lab(Path('unused'), '123-1')
             aws.assert_not_called()
+
+    def test_recovery_retries_instance_shutdown_only_once(self):
+        instance = {'InstanceId': 'i-retained', 'State': {'Name': 'stopped'},
+                    'StateReason': {'Code': 'Client.InstanceInitiatedShutdown'},
+                    'Tags': [{'Key': k, 'Value': v} for k, v in {**lab.TAGS, 'Run': '123-1'}.items()]}
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(lab, 'instances', return_value=[instance]), patch.object(lab, 'aws') as aws:
+                with patch.object(lab.time, 'sleep'), patch.object(lab, 'collect') as collect:
+                    with self.assertRaisesRegex(RuntimeError, 'refusing repeated'):
+                        lab.recover_lab(Path(tmp) / 'new', '123-1')
+                    self.assertEqual(aws.call_count, 2)
+                    collect.assert_not_called()
+
+    def test_recovery_does_not_restart_unexplained_stop(self):
+        instance = {'InstanceId': 'i-retained', 'State': {'Name': 'running'},
+                    'Tags': [{'Key': k, 'Value': v} for k, v in {**lab.TAGS, 'Run': '123-1'}.items()]}
+        stopped = {**instance, 'State': {'Name': 'stopped'}}
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(lab, 'instances', side_effect=[[instance], [stopped]]), patch.object(lab, 'aws') as aws:
+                with self.assertRaisesRegex(RuntimeError, 'unexplained'):
+                    lab.recover_lab(Path(tmp) / 'new', '123-1')
+                aws.assert_not_called()
 
     def test_multiport_suite_uses_separate_runner_and_evidence(self):
         with patch.object(lab, 'send', return_value='command') as send, \

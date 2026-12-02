@@ -251,10 +251,32 @@ def recover_lab(out, run):
     if instance['State']['Name'] == 'stopped':
         aws('ec2', 'start-instances', {'InstanceIds': [instance['InstanceId']]}, mutate=True)
     deadline = time.monotonic() + 600
+    restarted_after_shutdown = False
     while time.monotonic() < deadline:
+        current = instances([{'Name': 'instance-id', 'Values': [instance['InstanceId']]}])
+        if len(current) != 1 or not owned(current[0], run):
+            raise RuntimeError('Recovery instance ownership changed')
+        state = current[0]['State']['Name']
+        if state == 'stopped':
+            reason = current[0].get('StateReason', {}).get('Code')
+            if reason != 'Client.InstanceInitiatedShutdown' or restarted_after_shutdown:
+                raise RuntimeError('Recovery lab stopped; refusing repeated or unexplained restart')
+            aws('ec2', 'start-instances', {'InstanceIds': [instance['InstanceId']]}, mutate=True)
+            restarted_after_shutdown = True
+            write(out / 'recovery-restart.json', {'reason': reason, 'instanceId': instance['InstanceId']})
+        elif state in ('terminated', 'shutting-down'):
+            raise RuntimeError('Recovery lab was terminated')
+        if state != 'running':
+            time.sleep(10)
+            continue
         nodes = aws('ssm', 'describe-instance-information', {
             'Filters': [{'Key': 'InstanceIds', 'Values': [instance['InstanceId']]}]})['InstanceInformationList']
         if nodes and nodes[0]['PingStatus'] == 'Online':
+            # An expired persistent bootstrap timer may already have fired at boot.
+            # Bound this export-only session without restarting the experiment.
+            scheduled = remote(instance['InstanceId'],
+                'shutdown -h +60 "NetPolGuard evidence recovery deadline" 2>&1')
+            write(out / 'recovery-deadline.json', {'scheduledStop': scheduled})
             collect(instance['InstanceId'], out)
             return 0
         time.sleep(10)

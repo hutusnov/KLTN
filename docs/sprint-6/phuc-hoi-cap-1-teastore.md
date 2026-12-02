@@ -12,6 +12,8 @@ Trong phục hồi, máy tự dừng sau lần bật đầu. Bản ghi EC2 nêu 
 
 ## Lịch sử sự cố trước phục hồi
 
+Mã phục hồi đã bổ sung kiểm tra lại tag chủ sở hữu trong lúc chờ, chỉ thử bật lại thêm một lần khi lý do là `Client.InstanceInitiatedShutdown`, từ chối dừng không rõ nguyên nhân hoặc dừng lặp lại. Khi máy running và SSM Online, đặt lịch dừng sau 60 phút trước khi xuất dữ liệu. 12 kiểm thử vòng đời lab đạt; đây là kiểm thử cục bộ, chưa phải lượt xác minh thay đổi này trên AWS. Cơ chế xuất vẫn kiểm tra SHA-256/size, không bỏ điều kiện giữ dữ liệu khi xuất thất bại.
+
 Lượt đo `46608652426` kết thúc cancelled sau khi vượt thời gian workflow; log ghi tạo lab lúc 08:37 UTC và hủy thao tác lúc 09:32 UTC ngày 01/12/2026. Không có export-verified, nên cleanup dừng máy để giữ dữ liệu, không xóa EBS.
 
 ## Trạng thái được xác nhận
