@@ -21,6 +21,8 @@ Số đo CPU/RSS tiến trình điều phối đã có trong lượt hiệu chu�
 
 ### Kiểm soát môi trường cho lượt tiếp theo
 
+Bootstrap lab đã chuyển hai lệnh APT sang cùng snapshot Ubuntu `20261203T000000Z`, ghi mốc trong `bootstrap/ubuntu-snapshot.txt` của gói bằng chứng. Endpoint `noble/InRelease` trả HTTP 200 khi kiểm tra; đây chưa phải bằng chứng cài gói thành công trên EC2. Cơ chế và cú pháp dựa trên [Ubuntu Snapshot Service](https://snapshot.ubuntu.com/) và [hướng dẫn Ubuntu Server](https://ubuntu.com/server/docs/how-to/software/snapshot-service/). Giữ kiểm tra chữ ký kho gói, không tự quay về kho mới nhất nếu snapshot lỗi. AMI, phần mềm có sẵn trên AMI và cập nhật nền vẫn cần đối chiếu; không gọi đây là bảo đảm toàn bộ môi trường bất biến. Lượt AWS kế tiếp phải kiểm tra bản dựng Python với khóa hiện có trước phép đo.
+
 Bộ tổng hợp cũng đối chiếu `environment.json` đã được kiểm tra hash với `environmentLock` của manifest. Nếu thiếu tệp trong danh sách hash hoặc phiên bản thực tế khác khóa, cặp bị loại và ghi lý do. Kiểm thử bao phủ cả trường hợp khớp, thiếu hash và khác bản dựng; không chỉ tin vào kiểm tra trước khi chạy.
 
 `run_teastore_pair.py` dùng `scripts/teastore-runtime-lock.json`, lấy bản dựng Python và phiên bản PyYAML/jsonschema từ bằng chứng cặp 2. `run_paired_experiment.py --environment-lock FILE` kiểm tra khớp trước khi tạo thư mục thí nghiệm hoặc gọi triển khai; khác phiên bản thì từ chối chạy. Cấu hình môi trường nằm trong hash định nghĩa thí nghiệm, vì vậy đây là định nghĩa mới, không ghép với các cặp cũ. 13 kiểm thử ghép cặp/tổng hợp đạt, gồm từ chối phiên bản khác và kiểm tra hash định nghĩa thay đổi.

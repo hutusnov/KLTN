@@ -29,8 +29,12 @@ WantedBy=timers.target
 EOF
 systemctl daemon-reload
 systemctl enable --now netpolguard-stop.timer
-apt-get update
-apt-get install -y --no-install-recommends ca-certificates curl docker.io python3-venv
+# Freeze package resolution for this diagnostic cohort; keep signature checks enabled.
+# https://snapshot.ubuntu.com/ documents --snapshot on Ubuntu 24.04 apt-get.
+snapshot_id=20261203T000000Z
+printf '%s\n' "$snapshot_id" > /var/log/netpolguard/ubuntu-snapshot.txt
+apt-get update --snapshot "$snapshot_id"
+apt-get install --snapshot "$snapshot_id" -y --no-install-recommends ca-certificates curl docker.io python3-venv
 systemctl enable --now docker
 cd /opt/netpolguard-lab
 
