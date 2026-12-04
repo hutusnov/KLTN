@@ -17,6 +17,34 @@ def definition(manifest):
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+def runtime_environment_review(sources):
+    records, missing = [], []
+    for root, manifest in sources:
+        for pair in manifest['executionPairs']:
+            for strategy in ('full-matrix', 'change-aware'):
+                folder = root / ('pair-%02d' % pair) / strategy
+                path = folder / 'environment.json'
+                checksums = folder / 'artifact-hashes.json'
+                label = {'pair': pair, 'strategy': strategy, 'source': str(path)}
+                if not path.is_file() or not checksums.is_file():
+                    missing.append(label)
+                    continue
+                raw = path.read_bytes()
+                digest = hashlib.sha256(raw).hexdigest()
+                if json.loads(checksums.read_text()).get('environment.json') != digest:
+                    raise ValueError('Runtime environment checksum mismatch: ' + str(path))
+                environment = json.loads(raw)
+                if not isinstance(environment, dict) or not all(
+                        key in environment for key in ('python', 'platform', 'packages', 'runtimeApi', 'contract')):
+                    raise ValueError('Incomplete runtime environment: ' + str(path))
+                records.append(dict(label, sha256=digest, environment=environment))
+    same = bool(records) and not missing and all(
+        row['environment'] == records[0]['environment'] for row in records)
+    return {'status': 'incomplete' if missing or not records else 'matching-records' if same else 'different-records',
+            'records': records, 'missing': missing, 'equivalenceProven': False,
+            'scope': 'Python runtime and libraries only; excludes host contention and cluster configuration'}
+
+
 def merge(inputs, output):
     output = Path(output).resolve()
     sources, assigned = [], set()
@@ -43,6 +71,7 @@ def merge(inputs, output):
         sources.append((root, manifest))
     if not sources:
         raise ValueError('No evidence inputs')
+    environment_review = runtime_environment_review(sources)
     output.mkdir(parents=True, exist_ok=False)
     shutil.copytree(sources[0][0] / 'bundle', output / 'bundle')
     combined = dict(sources[0][1], executionPairs=sorted(assigned), context=None)
@@ -61,6 +90,7 @@ def merge(inputs, output):
             if (root / name).is_file():
                 shutil.copyfile(root / name, receipts / name)
     receipt = {'definitionSha256': expected, 'sources': provenance,
+               'runtimeEnvironmentReview': environment_review,
                'environmentEquivalenceVerified': False, 'runtimeExecutedByMerge': False}
     (output / 'merge.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     return receipt

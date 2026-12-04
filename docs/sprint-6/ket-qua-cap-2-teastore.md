@@ -31,4 +31,8 @@ python scripts/summarize_paired_experiment.py --input results/teastore-pair-2-47
 
 ## Thu hồi
 
+## Kiểm tra tự động môi trường khi ghép
+
+`scripts/merge_paired_evidence.py` đã bổ sung `runtimeEnvironmentReview` vào biên nhận ghép. Bộ kiểm tra yêu cầu hash của `environment.json` khớp, phân biệt thiếu bản ghi, bản ghi giống nhau và khác nhau; ngay cả bản ghi giống nhau cũng không chứng minh môi trường toàn cụm tương đương. Hai kiểm thử bao phủ dữ liệu thiếu, phiên bản khác và tệp bị thay đổi đã đạt. Áp dụng lên hai cặp thật trong `results/teastore-pairs-1-2-runtime-review-20261204-01.json` trả `different-records`, bốn bản ghi, không thiếu tệp. Bản tổng hợp hai cặp lưu ở `results/teastore-pairs-1-2-summary-20261204-01.json`; không sửa biên nhận ghép cũ để giả nhận chức năng mới đã chạy trước đó.
+
 `cleanup/cleanup.json` ghi `exported=true`, máy `i-0bb135bd001ae1e41` terminated và EBS `vol-0b18c2b85cb69727b`. Mã cleanup của lượt chạy chỉ trả thành công sau khi kiểm tra volume không còn. Quyền triển khai tạm của nhánh đã được gỡ sau tải bằng chứng. Phiên AWS local hết hạn khi hậu kiểm; kết luận thu hồi dựa trên biên nhận và bước cleanup, không phải một truy vấn EC2 local mới.

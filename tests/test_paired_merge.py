@@ -1,16 +1,42 @@
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
 
 from scripts.run_paired_experiment import pilot
-from scripts.merge_paired_evidence import merge
+from scripts.merge_paired_evidence import merge, runtime_environment_review
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / 'benchmarks/applications/teastore/generated'
 
 
 class MergeTests(unittest.TestCase):
+    def test_environment_review_detects_versions_missing_and_tampering(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sources = [(root, {'executionPairs': [1]})]
+            self.assertEqual(runtime_environment_review(sources)['status'], 'incomplete')
+            env = {'python': '3.12-build-a', 'platform': 'linux', 'packages': {},
+                   'runtimeApi': 'runner', 'contract': 'v1alpha1'}
+            def write(strategy, value):
+                folder = root / 'pair-01' / strategy
+                folder.mkdir(parents=True, exist_ok=True)
+                raw = json.dumps(value).encode()
+                (folder / 'environment.json').write_bytes(raw)
+                (folder / 'artifact-hashes.json').write_text(json.dumps(
+                    {'environment.json': hashlib.sha256(raw).hexdigest()}))
+            for strategy in ('full-matrix', 'change-aware'):
+                write(strategy, env)
+            report = runtime_environment_review(sources)
+            self.assertEqual(report['status'], 'matching-records')
+            self.assertFalse(report['equivalenceProven'])
+            write('change-aware', dict(env, python='3.12-build-b'))
+            self.assertEqual(runtime_environment_review(sources)['status'], 'different-records')
+            (root / 'pair-01/change-aware/environment.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                runtime_environment_review(sources)
+
     def test_distinct_pairs_preserve_sources_and_reject_duplicates(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
