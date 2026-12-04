@@ -37,6 +37,13 @@ def measurement(folder, manifest, strategy):
     verify_hashes(folder, checksums)
     verify_hashes(folder / 'inputs', manifest['bundleHashes'])
     verify_hashes(folder / 'source/netpolguard', manifest['sourceHashes'])
+    if 'environmentLock' in manifest:
+        expected = manifest['environmentLock']
+        if not isinstance(expected, dict) or set(expected) != {'python', 'platform', 'packages'}:
+            raise ValueError('Invalid environment lock')
+        observed = checked_read(folder / 'environment.json')
+        if {key: observed.get(key) for key in expected} != expected:
+            raise ValueError('Recorded runtime differs from environment lock')
     result = checked_read(folder / 'summary/summary.json')
     config = checked_read(folder / 'configuration.json')
     if config['strategy'] != strategy or config['attempts'] != manifest['attempts']:

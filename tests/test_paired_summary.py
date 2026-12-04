@@ -46,6 +46,18 @@ class PairedSummaryTests(unittest.TestCase):
                          for p in folder.rglob('*') if p.is_file()}
             write('artifact-hashes.json', checksums)
             self.assertEqual(measurement(folder, manifest, 'full-matrix')['durationSeconds'], 1)
+            environment = {'python': 'build-a', 'platform': 'linux', 'packages': {'PyYAML': '6.0.3'}}
+            manifest['environmentLock'] = environment
+            write('environment.json', environment)
+            with self.assertRaisesRegex(ValueError, 'absent from hash'):
+                measurement(folder, manifest, 'full-matrix')
+            checksums['environment.json'] = hashlib.sha256((folder / 'environment.json').read_bytes()).hexdigest()
+            write('artifact-hashes.json', checksums)
+            self.assertEqual(measurement(folder, manifest, 'full-matrix')['durationSeconds'], 1)
+            manifest['environmentLock'] = dict(environment, python='build-b')
+            with self.assertRaisesRegex(ValueError, 'differs from environment lock'):
+                measurement(folder, manifest, 'full-matrix')
+            manifest['environmentLock'] = environment
             del checksums['raw/window-5/oam.json']
             write('artifact-hashes.json', checksums)
             with self.assertRaisesRegex(ValueError, 'absent from hash'):

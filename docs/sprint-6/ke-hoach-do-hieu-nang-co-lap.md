@@ -21,6 +21,8 @@ Số đo CPU/RSS tiến trình điều phối đã có trong lượt hiệu chu�
 
 ### Kiểm soát môi trường cho lượt tiếp theo
 
+Bộ tổng hợp cũng đối chiếu `environment.json` đã được kiểm tra hash với `environmentLock` của manifest. Nếu thiếu tệp trong danh sách hash hoặc phiên bản thực tế khác khóa, cặp bị loại và ghi lý do. Kiểm thử bao phủ cả trường hợp khớp, thiếu hash và khác bản dựng; không chỉ tin vào kiểm tra trước khi chạy.
+
 `run_teastore_pair.py` dùng `scripts/teastore-runtime-lock.json`, lấy bản dựng Python và phiên bản PyYAML/jsonschema từ bằng chứng cặp 2. `run_paired_experiment.py --environment-lock FILE` kiểm tra khớp trước khi tạo thư mục thí nghiệm hoặc gọi triển khai; khác phiên bản thì từ chối chạy. Cấu hình môi trường nằm trong hash định nghĩa thí nghiệm, vì vậy đây là định nghĩa mới, không ghép với các cặp cũ. 13 kiểm thử ghép cặp/tổng hợp đạt, gồm từ chối phiên bản khác và kiểm tra hash định nghĩa thay đổi.
 
 Đây là điều kiện kiểm tra, không phải cơ chế cài lại phiên bản yêu cầu: chưa khóa toàn bộ gói hệ điều hành, kernel hoặc mức tranh chấp máy chủ. Chưa chạy AWS với điều kiện mới; nếu kho gói cung cấp bản dựng khác thì lượt phải dừng, không tự cập nhật tệp khóa để vượt kiểm tra. Để đánh giá trong môi trường cố định, vẫn cần ảnh máy hoặc nguồn gói được cố định và lưu bằng chứng của cohort mới.
