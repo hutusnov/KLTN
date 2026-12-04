@@ -22,6 +22,8 @@ Mức giảm probe bằng 0%; mức giảm thời gian quan sát là 0,963232%. 
 
 Tái kiểm tra cặp 2:
 
+Hậu kiểm môi trường trong `results/teastore-pairs-1-2-environment-20261204-01.json` phát hiện khác biệt thật giữa hai lượt: gói Python 3.12 đổi từ `3.12.3-1ubuntu0.17` sang `3.12.3-1ubuntu0.18`; libexpat1 đổi từ `2.6.1-2ubuntu0.6` sang `2.6.1-2ubuntu0.8`. Kubernetes v1.33.0, Cilium 1.18.3, containerd 2.0.2 và dung lượng nút ghi nhận giống nhau. Mỗi cặp có cùng môi trường Python giữa hai chiến lược, nhưng hai cặp không phải các lần lặp trong môi trường phần mềm hoàn toàn đồng nhất. Không dùng bản ghép để khẳng định tăng tốc của một môi trường cố định. Cần cố định bộ gói hệ điều hành/môi trường thực thi cho cohort tiếp theo và tách nó khỏi hai cặp chẩn đoán này.
+
 ```powershell
 $env:PYTHONPATH = 'src'
 python scripts/summarize_paired_experiment.py --input results/teastore-pair-2-47183358379/lab/evidence/runtime/teastore-pair --output results/teastore-pair-2-summary-NEW.json
