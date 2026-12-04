@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import random
 import shutil
+import sys
+import importlib.metadata
 
 from netpolguard.experiments.runner import Experiment, now, save, validate_bundle
 from netpolguard.experiments import runner as experiment_runtime
@@ -34,7 +36,7 @@ def safe_to_continue(result, case):
             and result.get('status') in ('passed', 'incomplete'))
 
 
-def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubeconfig=None, execute=False, pair_index=None):
+def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubeconfig=None, execute=False, pair_index=None, environment_lock=None):
     bundle, output = Path(bundle).resolve(), Path(output).resolve()
     data = validate_bundle(bundle)
     if case not in {c['id'] for c in data['cases']}:
@@ -45,6 +47,15 @@ def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubecon
     execution_order = order if pair_index is None else [order[pair_index]]
     if execute and (not context or not kubeconfig):
         raise ValueError('Explicit context and kubeconfig required')
+    expected_environment = None
+    if environment_lock is not None:
+        expected_environment = json.loads(Path(environment_lock).read_text(encoding='utf-8'))
+        observed = {'python': sys.version, 'platform': sys.platform,
+                    'packages': {name: importlib.metadata.version(name) for name in ('PyYAML', 'jsonschema')}}
+        if set(expected_environment) != set(observed):
+            raise ValueError('Environment lock must specify python, platform and packages')
+        if execute and expected_environment != observed:
+            raise ValueError('Runtime differs from environment lock; no experiment started')
     output.mkdir(parents=True, exist_ok=False)
     frozen = output / 'bundle'
     shutil.copytree(bundle, frozen)
@@ -56,6 +67,8 @@ def pilot(bundle, output, case, *, pairs=6, seed=20261130, context=None, kubecon
                 'sourceOrigin': 'imported-netpolguard-package',
                 'baselineRepeats': 3, 'attempts': 1, 'probeCpuLimit': '1000m',
                 'context': context, 'mainEvaluationEligible': False}
+    if expected_environment is not None:
+        manifest['environmentLock'] = expected_environment
     definition = {k: v for k, v in manifest.items() if k not in ('createdAt', 'executionPairs', 'context')}
     manifest['definitionSha256'] = hashlib.sha256(json.dumps(definition, sort_keys=True,
                                                             separators=(',', ':')).encode()).hexdigest()
@@ -97,6 +110,7 @@ if __name__ == '__main__':
     parser.add_argument('--context')
     parser.add_argument('--kubeconfig')
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--environment-lock')
     args = vars(parser.parse_args())
     result = pilot(**args)
     print(json.dumps(result, indent=2))

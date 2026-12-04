@@ -24,7 +24,8 @@ def main():
     try:
         result = pilot(Path(__file__).resolve().parents[1] / 'benchmarks/applications/teastore/generated',
             args.output, 'peer-mismatch', context=args.context, kubeconfig=args.kubeconfig,
-            execute=True, pair_index=args.pair_index)
+            execute=True, pair_index=args.pair_index,
+            environment_lock=Path(__file__).with_name('teastore-runtime-lock.json'))
     finally:
         signal.alarm(0)
         signal.signal(signal.SIGALRM, previous)

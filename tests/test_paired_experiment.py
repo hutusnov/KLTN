@@ -11,6 +11,26 @@ BUNDLE = ROOT / 'benchmarks/applications/online-boutique/generated'
 
 
 class PairedExperimentTests(unittest.TestCase):
+    def test_environment_lock_blocks_execution_and_changes_definition(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            lock = root / 'environment.json'
+            expected = {'python': 'different-build', 'platform': 'linux',
+                        'packages': {'PyYAML': '6.0.3', 'jsonschema': '4.25.1'}}
+            lock.write_text(json.dumps(expected))
+            with patch('scripts.run_paired_experiment.Experiment') as experiment:
+                with self.assertRaisesRegex(ValueError, 'Runtime differs'):
+                    pilot(BUNDLE, root / 'blocked', 'peer-mismatch', execute=True,
+                          context='lab', kubeconfig='config', environment_lock=lock)
+                experiment.assert_not_called()
+                self.assertFalse((root / 'blocked').exists())
+            pilot(BUNDLE, root / 'prepared', 'peer-mismatch', environment_lock=lock)
+            manifest = json.loads((root / 'prepared/manifest.json').read_text())
+            self.assertEqual(manifest['environmentLock'], expected)
+            pilot(BUNDLE, root / 'old', 'peer-mismatch')
+            old = json.loads((root / 'old/manifest.json').read_text())
+            self.assertNotEqual(manifest['definitionSha256'], old['definitionSha256'])
+
     def test_manifest_fingerprints_imported_package_not_checkout(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

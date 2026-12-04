@@ -19,6 +19,12 @@ Số đo CPU/RSS tiến trình điều phối đã có trong lượt hiệu chu�
 
 ## Thiết kế pilot đề xuất
 
+### Kiểm soát môi trường cho lượt tiếp theo
+
+`run_teastore_pair.py` dùng `scripts/teastore-runtime-lock.json`, lấy bản dựng Python và phiên bản PyYAML/jsonschema từ bằng chứng cặp 2. `run_paired_experiment.py --environment-lock FILE` kiểm tra khớp trước khi tạo thư mục thí nghiệm hoặc gọi triển khai; khác phiên bản thì từ chối chạy. Cấu hình môi trường nằm trong hash định nghĩa thí nghiệm, vì vậy đây là định nghĩa mới, không ghép với các cặp cũ. 13 kiểm thử ghép cặp/tổng hợp đạt, gồm từ chối phiên bản khác và kiểm tra hash định nghĩa thay đổi.
+
+Đây là điều kiện kiểm tra, không phải cơ chế cài lại phiên bản yêu cầu: chưa khóa toàn bộ gói hệ điều hành, kernel hoặc mức tranh chấp máy chủ. Chưa chạy AWS với điều kiện mới; nếu kho gói cung cấp bản dựng khác thì lượt phải dừng, không tự cập nhật tệp khóa để vượt kiểm tra. Để đánh giá trong môi trường cố định, vẫn cần ảnh máy hoặc nguồn gói được cố định và lưu bằng chứng của cohort mới.
+
 Chọn một ứng dụng TeaStore với bundle đã khóa để kiểm tra khả năng vận hành trước. Sau đó mở rộng Online Boutique và các mức quy mô đã nêu trong đề cương; pilot một ứng dụng không hoàn tất RQ2.
 
 Mỗi cặp gồm full-matrix và change-aware trên cùng mutant. Chuẩn bị sáu cặp đo, thứ tự cân bằng ba cặp full→change và ba cặp change→full, xáo trộn bằng seed cố định trước khi chạy. Một cặp làm nóng tách riêng khỏi sáu cặp đo. Sáu cặp chỉ phục vụ pilot và ước lượng độ biến thiên, không đủ để khẳng định p95 ổn định.
