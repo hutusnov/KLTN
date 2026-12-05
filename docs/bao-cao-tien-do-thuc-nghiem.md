@@ -22,11 +22,17 @@ Chưa hoàn thành đánh giá hiệu năng có lặp trong môi trường mới
 
 ### Hạ tầng lab
 
+Thông số chi tiết và nguồn đối chiếu: [phụ lục cấu hình đầy đủ TeaStore](thong-so-day-du-teastore.md), gồm topology, phiên bản, từng Deployment/Service, replica, cổng, tài nguyên, readiness, ảnh container, cấu hình thăm dò và lịch đo.
+
 Các lượt TeaStore dùng EC2 tạm loại `m7i-flex.large`, 2 vCPU, RAM danh nghĩa 8 GiB, ổ gốc gp3 30 GiB. Trên máy chạy kind với **một nút control-plane**, Kubernetes **v1.33.0**, Cilium **1.18.3**. Đây là lab nhỏ trên AWS thay thế tạm NC Cloud, chưa phải cụm đánh giá 1 control-plane + 3 worker trong đề cương.
 
 Máy chỉ bật cho lượt đo, xuất bằng chứng trước khi thu hồi. Các lượt đã báo cáo hoàn tất có biên nhận thu hồi; riêng lượt đang chạy chưa được tính là đã dọn.
 
 ### Ứng dụng và cổng
+
+**TeaStore: 10 Deployment, mỗi Deployment 1 replica = 10 Pod nền** (7 ứng dụng + 3 đối chứng). Bằng chứng cửa sổ mutant của lượt làm nóng xác nhận **7 Pod thăm dò**; tổng khi cùng tồn tại là **17 Pod trong namespace**, chưa cộng Pod hệ thống. Cụm có **1 control-plane, 0 worker riêng**; control-plane cũng chạy ứng dụng. Quan sát 3 Pod thăm dò trong lúc lượt mới đang tạo/xóa Pod không phải tổng số Pod của toàn cửa sổ đo.
+
+**Ca khắc phục hai cổng: 5 Deployment, 6 Pod nền** (frontend/control/outsider mỗi loại 1, API 2, sentinel 1), thêm 3 Pod thăm dò, tổng 9 Pod trong namespace khi cùng tồn tại, chưa gồm Pod hệ thống. Không trộn quy mô ca này với TeaStore.
 
 | Bộ thử | Thành phần và bản sao | Cổng/phạm vi |
 |---|---|---|
