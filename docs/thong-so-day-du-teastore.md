@@ -16,6 +16,7 @@ Cập nhật 06/12/2026. Nguồn chính: gói bằng chứng đã hậu kiểm c
 | CPU / RAM nút báo cáo | 2 CPU / 7962844 KiB (khoảng 7,59 GiB); capacity và allocatable bằng nhau trong bản ghi |
 | Sức chứa Pod khai báo | 110; đây là giới hạn nút, không phải số Pod đang chạy |
 | Pod CIDR | 10.244.0.0/16 |
+| Service CIDR | 10.96.0.0/16; đọc tham số API server của lab cặp 2 ngày 06/12/2026 |
 | CNI | Cilium 1.18.3; tắt CNI mặc định của kind |
 | Cilium | ipam.mode=kubernetes; kubeProxyReplacement=false; operator.replicas=1 |
 | Quan sát mạng | Hubble và Hubble Relay bật |
@@ -23,7 +24,7 @@ Cập nhật 06/12/2026. Nguồn chính: gói bằng chứng đã hậu kiểm c
 | Chờ cài Cilium / chờ nút | 10 phút / 180 giây |
 | Giới hạn vòng đời | Workflow 55 phút; phép đo cặp 30 phút; hẹn dừng EC2 90 phút từ bootstrap |
 
-Cấu hình 1 nút này chưa thay thế cụm 1 control-plane + 3 worker của đề cương. CPU/RAM của nút không phải phần tài nguyên dành riêng cho ứng dụng. Service CIDR, MTU, số Pod hệ thống thực tế và tài nguyên tiêu thụ toàn cụm chưa được tổng hợp trong gói này.
+Cấu hình 1 nút này chưa thay thế cụm 1 control-plane + 3 worker của đề cương. CPU/RAM của nút không phải phần tài nguyên dành riêng cho ứng dụng. MTU và tài nguyên tiêu thụ toàn cụm chưa được tổng hợp trong gói này. Service CIDR và số Pod hệ thống được bổ sung bằng quan sát trực tiếp lab cặp 2, ghi riêng dưới đây.
 
 ## 2. Số Pod và số bản sao
 
