@@ -27,6 +27,10 @@ Cấu hình 1 nút này chưa thay thế cụm 1 control-plane + 3 worker của 
 
 ## 2. Số Pod và số bản sao
 
+Kiểm kê bổ sung trên lab cặp 2 (`47551567089`) lúc 01:10 ngày 06/12/2026 (UTC+7): **12 Pod hệ thống**, gồm 11 trong kube-system và 1 local-path-provisioner trong local-path-storage, tất cả có phase Running. Chi tiết: Cilium 1, Cilium Envoy 1, Cilium Operator 1, CoreDNS 2, etcd 1, Hubble Relay 1, API server 1, controller-manager 1, kube-proxy 1, scheduler 1, local-path-provisioner 1. Đây là số Pod quan sát, không đồng nhất replica của Deployment với DaemonSet hoặc static Pod. Nguồn: `results/teastore-pair-2-system-inventory-20261206-01.json`.
+
+Nếu 10 Pod nền và 7 Pod thăm dò cùng tồn tại với 12 Pod hệ thống này, tổng là **29 Pod**. Đây là tổng suy từ các nhóm thành phần, chưa phải ảnh chụp đồng thời 29 Pod của cặp 2; không dùng làm số Pod cực đại đã đo. Bằng chứng hệ thống bổ sung thuộc cặp 2, không gán ngược cho lượt làm nóng.
+
 **10 Deployment × 1 replica = 10 Pod nền**, gồm 7 Pod TeaStore và 3 Pod đối chứng. `live-inventory.json` xác nhận 10 Pod, 10 Deployment, 7 Service và 7 EndpointSlice trong namespace.
 
 **7 Pod thăm dò** được ghi trong `safetyBudget.probePods` và `sourceMapping` của cửa sổ mutant full-matrix: mô phỏng auth, image, persistence, recommender, webui, witness và outsider. Tổng theo cấu hình khi các Pod cùng tồn tại là **17 Pod trong namespace**, chưa gồm Pod hệ thống. Không lấy ảnh chụp giữa quá trình tạo/xóa Pod làm tổng của cả phép đo; không cộng dồn Pod các cửa sổ.
