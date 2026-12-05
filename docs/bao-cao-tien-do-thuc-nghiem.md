@@ -81,6 +81,8 @@ Nguồn: [ca hai cổng](ket-qua-hai-cong-45544745976.md), [hiệu chuẩn](spri
 
 Tại lần kiểm tra cập nhật này, [lượt 47471042379](https://github.com/hutusnov/KLTN/actions/runs/47471042379) đang chạy cặp số 1 của môi trường mới. Chưa ghi nhận kết quả hoặc thu hồi của lượt này là hoàn tất.
 
+Quan sát trực tiếp lúc khoảng 10:14 ngày 05/12/2026 (UTC+7): ba báo cáo `pair-01/change-aware/raw/baseline-01..03/report.json` đều ghi 21/21 quan hệ khớp, không có quan hệ chưa kiểm tra hoặc chưa thể kết luận. Các cửa sổ nền này dùng full-matrix dù nằm trong lượt chiến lược change-aware. Đây là kết quả trung gian đọc trên máy lab; cần xuất gói, kiểm tra hash và hậu kiểm toàn cặp trước khi chấp nhận. Không dùng ba baseline này thay ba cặp so sánh chiến lược.
+
 Cần hoàn thành sáu cặp đo theo định nghĩa mới, kiểm tra môi trường và báo cáo độ biến thiên; duyệt nhãn lỗi độc lập; mở rộng ứng dụng/quy mô theo kế hoạch. Phần khắc phục cần thêm ca ngoài tập phát triển và đối chiếu quy tắc với mô hình. Chi phí tiền, tài nguyên toàn cụm và hiệu quả vận hành doanh nghiệp chưa được đo đầy đủ.
 
 ## 7. Đoạn có thể dùng khi báo cáo miệng
