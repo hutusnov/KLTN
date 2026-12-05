@@ -1,0 +1,92 @@
+# Báo cáo tiến độ thực nghiệm NetPolGuard
+
+Bản tạm cập nhật ngày 05/12/2026. Đây là đầu mối để đọc và trình bày tiến độ; các báo cáo chi tiết và dữ liệu gốc được dẫn ở cuối từng phần. Chỉ ghi hoàn tất khi có kết quả đã kiểm tra. Lượt đang chạy không được tính là kết quả đạt.
+
+## 1. Đã làm đến đâu?
+
+NetPolGuard đã chạy thăm dò kết nối thật trên Kubernetes/Cilium trong lab AWS, tạo kết quả quan sát và so sánh với yêu cầu kết nối. Đã xác minh khắc phục theo quy tắc trên ca nhiều cổng; hồ sơ mô hình cục bộ cũng có hai ca phát triển đã được xác minh runtime. Đã triển khai TeaStore và thực hiện hiệu chuẩn, hai cặp đo chẩn đoán và một cặp làm nóng với môi trường mới được kiểm soát phiên bản.
+
+Chưa hoàn thành đánh giá hiệu năng có lặp trong môi trường mới hoặc đánh giá độ chính xác với nhãn được duyệt độc lập. Chưa đủ bằng chứng kết luận change-aware nhanh hơn đáng kể, mô hình tốt hơn quy tắc, hoặc hiệu quả chi phí trong doanh nghiệp.
+
+| Phần việc | Trạng thái có bằng chứng | Giới hạn |
+|---|---|---|
+| Luồng TAM → thăm dò → OAM → phân loại | Đã chạy trong lab thực | Không phải thử nghiệm trên hệ thống sản xuất |
+| Khắc phục theo quy tắc, bảo toàn quyền ở cổng khác | Đã xác minh ca TCP/8080 và TCP/9090 | Một ca phát triển, không phải tỷ lệ thành công tổng quát |
+| Mô hình cục bộ đề xuất bản vá | Có hai ca phát triển đã qua xác minh runtime | Không phải tập kiểm tra độc lập; chưa huấn luyện mô hình riêng |
+| Nền TeaStore | Hiệu chuẩn 21/21 quan hệ khớp; các cặp đo có baseline trước/sau | TAM là tập kết nối khai báo, không bao phủ toàn bộ nghiệp vụ |
+| So sánh full-matrix/change-aware | Hai cặp chẩn đoán cũ đã hậu kiểm | Có khác biệt gói hệ điều hành giữa hai lượt |
+| Môi trường mới | Snapshot Ubuntu + khóa Python đã qua lượt làm nóng | Còn phải đối chiếu môi trường của các lượt đo tiếp theo |
+| Kiểm thử phần mềm | 262 kiểm thử cục bộ đạt tại commit `c0666218` | Không đồng nghĩa 262 ca thực nghiệm; thay đổi snapshot sau đó được kiểm tra Bash và chạy lab |
+
+## 2. Thử trên nền nào, cấu hình bao nhiêu?
+
+### Hạ tầng lab
+
+Các lượt TeaStore dùng EC2 tạm loại `m7i-flex.large`, 2 vCPU, RAM danh nghĩa 8 GiB, ổ gốc gp3 30 GiB. Trên máy chạy kind với **một nút control-plane**, Kubernetes **v1.33.0**, Cilium **1.18.3**. Đây là lab nhỏ trên AWS thay thế tạm NC Cloud, chưa phải cụm đánh giá 1 control-plane + 3 worker trong đề cương.
+
+Máy chỉ bật cho lượt đo, xuất bằng chứng trước khi thu hồi. Các lượt đã báo cáo hoàn tất có biên nhận thu hồi; riêng lượt đang chạy chưa được tính là đã dọn.
+
+### Ứng dụng và cổng
+
+| Bộ thử | Thành phần và bản sao | Cổng/phạm vi |
+|---|---|---|
+| Ca khắc phục hai cổng | frontend, control, outsider: mỗi thành phần 1 bản sao; API: 2; sentinel: 1 | API TCP/8080, TCP/9090; 6 quan hệ TAM |
+| TeaStore 1.4.2, ảnh kèm digest | 7 Deployment ứng dụng, mỗi thành phần 1 bản sao; thêm witness, outsider, sentinel, mỗi thành phần 1 | DB TCP/3306; registry, persistence, auth, image, recommender, webui TCP/8080; 21 quan hệ TAM |
+| Đối chứng TeaStore | Sentinel cho phép kiểm tra đường được phép và đường bị chặn | TCP/8090 và TCP/8091, tách khỏi 21 quan hệ ứng dụng |
+
+Số Pod trên chưa cộng Pod hệ thống và Pod thăm dò tạm thời. Số bản sao là cấu hình thử nghiệm của nhóm, không phải quy mô mặc định hoặc sản xuất của ứng dụng gốc. Chi tiết từng thành phần: [cấu hình nền](cau-hinh-nen-thu-nghiem.md).
+
+## 3. Dựa vào đâu để nói đúng hoặc sai?
+
+**TAM là yêu cầu mong đợi:** mỗi quan hệ khai báo nguồn, đích, cổng, giao thức và cho phép/từ chối. NetPolGuard đo kết nối thực để tạo OAM. Kỳ vọng từ chối mà kết nối được là thừa quyền; kỳ vọng cho phép mà bị chặn là thiếu quyền. Chỉ phân loại khi đủ bằng chứng; lỗi hạ tầng hoặc thiếu quan sát không được coi là khớp.
+
+**Baseline là cấu hình nền dùng làm mốc:** triển khai ứng dụng, áp dụng chính sách nền, đo toàn TAM. Trong phép đo ghép cặp, mỗi lượt chiến lược đo ba baseline đầu, kiểm tra trước gây lỗi, đo cấu hình lỗi, rồi khôi phục và kiểm tra lại. Vì vậy một cặp có hai lượt chiến lược, mỗi lượt sáu cửa sổ đo. Lượt hiệu chuẩn riêng chỉ có một baseline, không tự thay thế quy trình này.
+
+**Ground truth là nhãn lỗi dự kiến được khai báo trước phép đo:** ca TeaStore hiện dùng `peer-mismatch` (M08), đổi bộ chọn nguồn của chính sách ingress tới auth từ nhãn ứng dụng hợp lệ sang `nonexistent`. Nhãn dự kiến là thiếu quyền ở `r010`: webui → auth, TCP/8080; 20 quan hệ còn lại khớp. Nhãn nằm trong `benchmarks/applications/teastore/generated/cases.json`, không lấy đầu ra full-matrix để tạo nhãn cho change-aware. Tuy nhiên trạng thái duyệt độc lập vẫn `pending`, nên chưa dùng để công bố precision/recall/F1 chính thức.
+
+Chính sách nền TeaStore cho phép nội bộ rộng trên các cổng khai báo; không khẳng định đó là chính sách nghiệp vụ tối thiểu quyền. Đã thêm readiness TCP và điều chỉnh heap Java, Service webui thành ClusterIP; chưa chứng minh đầy đủ giao dịch nghiệp vụ chỉ từ readiness TCP.
+
+## 4. Thông số phép đo TeaStore
+
+| Thông số | Giá trị |
+|---|---|
+| Timeout kết nối | 1 giây |
+| Lần thử mỗi cặp đầu cuối | 1 |
+| Khoảng giữa lần thử | 0,2 giây |
+| Chờ sẵn sàng tối đa | 600 giây |
+| Baseline đầu mỗi lượt | 3 lần, luôn full-matrix |
+| Seed điều phối | 20261130 |
+| Giới hạn CPU Pod thăm dò | 1000m; đây là giới hạn, không phải CPU tiêu thụ |
+| Môi trường mới | Snapshot Ubuntu `20261203T000000Z`; Python 3.12.3 bản dựng 25/11/2026; PyYAML 6.0.3; jsonschema 4.25.1 |
+
+Lưu cấu hình, hash đầu vào/mã nguồn, kết quả từng lần thử và biên nhận thu hồi. CPU/RAM đo riêng tiến trình điều phối; chưa gồm kubectl, Pod ứng dụng/thăm dò hoặc toàn cụm.
+
+## 5. Kết quả đã kiểm tra
+
+| Phần hoàn tất | Kết quả | Có thể kết luận gì? |
+|---|---|---|
+| Khắc phục hai cổng | Baseline khớp; lỗi mở quyền outsider ở 8080; bản vá quy tắc được API chấp nhận, sửa lỗi, không thêm sai lệch; 9090 giữ quyền hợp lệ | Luồng sửa và kiểm chứng hoạt động trên ca này |
+| Hiệu chuẩn TeaStore | 21/21 quan hệ khớp; 109,156 giây cho cửa sổ baseline | Triển khai và đo được ứng dụng TeaStore trong lab |
+| Cặp chẩn đoán cũ 1 | Full/change: 99,795 / 98,768 giây; mỗi bên 21 probe | Không giảm probe; một cặp không chứng minh tăng tốc |
+| Cặp chẩn đoán cũ 2 | Full/change: 98,822 / 97,870 giây; mỗi bên 21 probe | Cùng giới hạn; không trộn với môi trường mới |
+| Làm nóng môi trường mới | Full/change: 96,816 / 95,953 giây; mỗi bên 21 probe; môi trường khớp khóa | Đã kiểm chứng cách dựng và chạy với điều kiện mới; loại khỏi thống kê chính thức |
+
+Thời gian trong bảng là cửa sổ đo, **không phải tổng thời gian thuê máy**, thời gian tạo bản vá hay CPU time. Không dùng các con số này để suy phí AWS.
+
+Lượt làm nóng mới ghi RSS tiến trình điều phối khoảng 33,1–33,4 MiB ở các thời điểm đầu/cuối; CPU user/system lần lượt 0,46/0,11 giây (full) và 0,50/0,09 giây (change). Đây không phải RAM đỉnh hoặc tài nguyên toàn hệ thống.
+
+Nguồn: [ca hai cổng](ket-qua-hai-cong-45544745976.md), [hiệu chuẩn](sprint-6/ket-qua-hieu-chuan-teastore.md), [cặp cũ 1](sprint-6/phuc-hoi-cap-1-teastore.md), [cặp cũ 2](sprint-6/ket-qua-cap-2-teastore.md), [làm nóng mới](sprint-6/ket-qua-lam-nong-moi-truong-khoa.md). Hồ sơ khắc phục cục bộ: [thiết kế và chi phí](khac-phuc-cuc-bo-va-chi-phi.md).
+
+## 6. Đang làm và còn thiếu
+
+Tại lần kiểm tra cập nhật này, [lượt 47471042379](https://github.com/hutusnov/KLTN/actions/runs/47471042379) đang chạy cặp số 1 của môi trường mới. Chưa ghi nhận kết quả hoặc thu hồi của lượt này là hoàn tất.
+
+Cần hoàn thành sáu cặp đo theo định nghĩa mới, kiểm tra môi trường và báo cáo độ biến thiên; duyệt nhãn lỗi độc lập; mở rộng ứng dụng/quy mô theo kế hoạch. Phần khắc phục cần thêm ca ngoài tập phát triển và đối chiếu quy tắc với mô hình. Chi phí tiền, tài nguyên toàn cụm và hiệu quả vận hành doanh nghiệp chưa được đo đầy đủ.
+
+## 7. Đoạn có thể dùng khi báo cáo miệng
+
+“Nhóm đã chạy được NetPolGuard trên Kubernetes/Cilium thật trong lab AWS, kiểm tra kết nối theo ma trận yêu cầu và xác minh bản vá trên một ca nhiều cổng. Với TeaStore gồm bảy dịch vụ ứng dụng và ba thành phần kiểm thử, mỗi thành phần một bản sao, nhóm đã kiểm tra 21 quan hệ TCP qua cổng 3306 và 8080. Các lượt đo hiện tại chưa giảm số probe khi dùng chiến lược chọn theo thay đổi, nên chưa kết luận có lợi ích hiệu năng. Nhóm đã xử lý khác biệt phiên bản môi trường bằng snapshot kho gói và kiểm tra khóa Python; lượt làm nóng đã đạt, còn các cặp đo tiếp theo và duyệt nhãn độc lập để hoàn thiện đánh giá.”
+
+## Quy tắc cập nhật báo cáo
+
+Sau mỗi phần hoàn tất, cập nhật một dòng trạng thái, bảng kết quả và liên kết bằng chứng ở đây; ghi rõ ứng dụng/cấu hình, oracle và nhãn dự kiến, thông số chạy, giới hạn kết luận và tình trạng thu hồi. Giữ báo cáo chi tiết riêng và không sửa dữ liệu gốc. Phân biệt hoàn tất triển khai, kiểm thử phần mềm, phép đo runtime và đánh giá nghiên cứu.

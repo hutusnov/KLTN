@@ -17,6 +17,15 @@ Dữ liệu tại `results/teastore-locked-warmup-47402106454/`. Gói xuất kh�
 
 ## Tái kiểm tra
 
+### Tài nguyên tiến trình điều phối tại cửa sổ mutant
+
+| Chiến lược | CPU user (giây) | CPU system (giây) | RSS đầu (MiB) | RSS cuối (MiB) |
+|---|---:|---:|---:|---:|
+| full-matrix | 0,46 | 0,11 | 33,137 | 33,156 |
+| change-aware | 0,50 | 0,09 | 33,270 | 33,383 |
+
+Đọc từ `pair-00/<strategy>/raw/peer-mismatch/mutant/controller-resources.json`, đã đối chiếu hash với `artifact-hashes.json` của từng lượt. RSS quy đổi từ byte bằng cách chia 1.048.576. Chỉ đo tiến trình điều phối, không gồm kubectl, Pod hoặc toàn cụm; hai điểm RSS không phải đỉnh. Không suy kết quả chi phí tài nguyên từ chênh lệch của lượt làm nóng.
+
 Đọc manifest tại `lab/evidence/runtime/teastore-pair/manifest.json`, gọi `measurement` trong `scripts/summarize_paired_experiment.py` với đường dẫn tuyệt đối tới từng thư mục `pair-00/full-matrix` và `pair-00/change-aware`. Hàm `summarize` chủ động bỏ cặp làm nóng nên không dùng số cặp được tổng hợp để nghiệm thu lượt này. Giữ nguyên `mainEvaluationEligible=false`.
 
 ## Thu hồi và công việc còn lại
