@@ -24,6 +24,8 @@ Giảm probe bằng 0%; chênh lệch thời gian khoảng 0,222% trong cặp n�
 
 Bộ tổng hợp kiểm tra hash, mã nguồn, cấu hình môi trường khóa và các cửa sổ baseline/TAM/OAM; chấp nhận cặp 1 ở mức `diagnostic-summary`. Cặp 2–6 chưa có trong gói, không phải năm lượt thất bại. `mainEvaluationEligible=false` được giữ nguyên.
 
+Đối chiếu bổ sung giữa lượt làm nóng và cặp 1: bốn bản ghi `environment.json` (hai chiến lược mỗi lượt) đều khớp, không thiếu bản ghi và đã kiểm tra hash. Biên nhận: `results/teastore-locked-environment-review-20261206-01.json`, trạng thái `matching-records`. Phạm vi chỉ gồm Python, thư viện và hợp đồng runtime; không chứng minh mức tranh chấp máy chủ hay toàn bộ cấu hình cụm tương đương.
+
 ## Bằng chứng và thu hồi
 
 - Thư mục: `results/teastore-locked-pair-1-47471042379/`.
