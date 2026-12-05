@@ -2,6 +2,8 @@
 
 ## Trạng thái thực hiện và cách đọc tài liệu
 
+Cập nhật ngày 05/12/2026: xem [báo cáo tiến độ tổng hợp](../bao-cao-tien-do-thuc-nghiem.md) để đọc trạng thái hiện tại. Hai cặp đo cũ đã hậu kiểm nhưng khác bản dựng Python/gói hệ điều hành, nên chỉ giữ làm chẩn đoán. Môi trường dùng snapshot Ubuntu và khóa phiên bản đã [hoàn tất lượt làm nóng 47402106454](ket-qua-lam-nong-moi-truong-khoa.md): 21 probe ở mỗi chiến lược, thời gian lần lượt 96,816 và 95,953 giây. Lượt này xác nhận bootstrap snapshot chạy được trên EC2 và phiên bản Python khớp khóa; không chứng minh toàn bộ môi trường bất biến. Cặp đo đầu tiên theo định nghĩa mới, lượt `47471042379`, đang chạy tại thời điểm cập nhật; chưa có kết quả được chấp nhận. Không ghép cặp cũ vào định nghĩa mới và không tính làm nóng vào sáu cặp đo.
+
 Các mục thiết kế và ghi chép hiện thực bên dưới giữ bối cảnh chuẩn bị ban đầu. Hiện đã có [lượt hiệu chuẩn TeaStore](ket-qua-hieu-chuan-teastore.md) với 21/21 quan hệ khớp và [cặp làm nóng](ket-qua-cap-lam-nong-teastore.md). Cặp làm nóng không được đưa vào thống kê chính thức. Cặp đo số 1 đã [phục hồi dữ liệu và kiểm tra bằng bộ tổng hợp](phuc-hoi-cap-1-teastore.md), được chấp nhận ở mức chẩn đoán; cả hai chiến lược dùng 21 probe. Vì vậy mục này chưa hoàn tất sáu cặp đo, chưa xác nhận ưu thế hiệu năng hoặc độ chính xác của change-aware.
 
 Số đo CPU/RSS tiến trình điều phối đã có trong lượt hiệu chuẩn; chúng không đại diện tài nguyên toàn cụm. Các câu “chưa chạy” trong ghi chép chuẩn bị dưới đây mô tả thời điểm chuẩn bị, không thay thế các báo cáo kết quả được dẫn ở trên.
@@ -10,7 +12,7 @@ Số đo CPU/RSS tiến trình điều phối đã có trong lượt hiệu chu�
 
 Đo chi phí full-matrix và change-aware trên cùng ứng dụng, phiên bản, TAM và thay đổi chính sách. Phải báo cáo số quan hệ được chọn, số cặp Pod thực đo, số lần kết nối và thời gian; đặt mức giảm chi phí cạnh khả năng phát hiện lỗi. Đây là thiết kế chuẩn bị, chưa phải kết quả thực nghiệm.
 
-## Hiện trạng đã đối chiếu
+## Hiện trạng khi chuẩn bị ngày 30/11/2026
 
 - CLI `probe` và `src/netpolguard/runtime/runner.py` có hai chiến lược; quan hệ không được chọn không được coi là match.
 - `scripts/run_s4_experiment.py` hỗ trợ lặp baseline, không có tùy chọn chiến lược hoặc chạy ghép cặp. Lặp baseline không phải lặp phép so sánh mutant giữa hai chiến lược.
