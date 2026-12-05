@@ -36,3 +36,5 @@ Bộ tổng hợp kiểm tra hash, mã nguồn, cấu hình môi trường khóa
 - Đã gỡ quyền triển khai nhánh tạm; môi trường aws-lab chỉ còn chính sách nhánh main.
 
 Còn năm cặp đo theo định nghĩa mới, đối chiếu môi trường giữa các lượt và duyệt nhãn độc lập. Kết quả này đánh giá phép thử hồi quy, chưa phải kết quả huấn luyện hoặc đánh giá bản vá mô hình trên TeaStore.
+
+Sau đăng nhập lại ngày 06/12/2026, truy vấn EC2 trực tiếp cho ID máy và ổ đĩa trên đều trả danh sách rỗng, bổ sung kiểm tra độc lập cho biên nhận workflow. Lưu tại `cleanup-observation-20261206.json` trong thư mục kết quả. Cặp 2 đã khởi chạy riêng ở lượt `47551567089`; chưa tính là kết quả hoàn tất.
