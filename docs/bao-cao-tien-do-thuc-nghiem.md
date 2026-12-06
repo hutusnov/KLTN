@@ -85,6 +85,8 @@ Nguồn: [ca hai cổng](ket-qua-hai-cong-45544745976.md), [hiệu chuẩn](spri
 
 ## 6. Đang làm và còn thiếu
 
+Đã hậu kiểm thêm [cặp 2 môi trường khóa](sprint-6/ket-qua-cap-2-moi-truong-khoa.md): full/change 99,599/99,805 giây, 21 probe mỗi bên, cùng phát hiện 1 thiếu quyền. Change-aware chậm hơn 0,207% ở cặp này; chưa có bằng chứng tăng tốc. Tổng hiện có **2/6 cặp đo mới**, còn 4 cặp. Gói dữ liệu và biên nhận cleanup đã tải, quyền triển khai nhánh tạm đã gỡ. Sáu bản ghi môi trường của làm nóng và cặp 1–2 khớp trong phạm vi Python/thư viện.
+
 Cập nhật 06/12/2026: [lượt 47471042379](https://github.com/hutusnov/KLTN/actions/runs/47471042379) đã kết thúc thành công và qua hậu kiểm cặp 1. Hai chiến lược đều phát hiện 1 thiếu quyền, 20 quan hệ khớp, dùng 21 probe; thời gian full/change là 96,827/96,612 giây. Không giảm probe; chưa kết luận tăng tốc từ một cặp. Đã tải dữ liệu, đối chiếu hash và đọc biên nhận thu hồi EC2/EBS; đã gỡ quyền nhánh tạm. Xem [báo cáo cặp 1 mới](sprint-6/ket-qua-cap-1-moi-truong-khoa.md). Còn năm cặp đo trong kế hoạch mới; phiên AWS CLI hết hạn, chưa kiểm kê độc lập lại tài nguyên.
 
 Quan sát trực tiếp lúc khoảng 10:14 ngày 05/12/2026 (UTC+7): ba báo cáo `pair-01/change-aware/raw/baseline-01..03/report.json` đều ghi 21/21 quan hệ khớp, không có quan hệ chưa kiểm tra hoặc chưa thể kết luận. Các cửa sổ nền này dùng full-matrix dù nằm trong lượt chiến lược change-aware. Đây là kết quả trung gian đọc trên máy lab; cần xuất gói, kiểm tra hash và hậu kiểm toàn cặp trước khi chấp nhận. Không dùng ba baseline này thay ba cặp so sánh chiến lược.
