@@ -1,0 +1,123 @@
+# Nhật ký lệnh và thao tác thực nghiệm
+
+## Cách đọc
+
+Thư mục thực hiện: `D:\STUDY\KLTN\tmp\reconcile-main`, nhánh `feature/remediation-multiport`. Nhật ký này tổng hợp lại các thao tác đã quan sát trong phiên làm việc; không phải bản ghi shell đầy đủ từ đầu dự án. Không suy rằng mọi lệnh hướng dẫn trong tài liệu khác đều đã được chạy.
+
+Không lưu token GitHub, khóa AWS, URL đăng nhập tạm hoặc kubeconfig. `$headers` trong ví dụ REST là biến xác thực đã có trong phiên, cố ý không ghi giá trị. Lệnh tạo lab có tính phí: các đoạn bên dưới ghi lịch sử, không phải yêu cầu chạy lại toàn bộ.
+
+## 1. Script nào làm việc gì?
+
+| Tệp trong repo | Vai trò | Bằng chứng sử dụng |
+|---|---|---|
+| `.github/workflows/aws-runtime-lab.yml` | Nhận suite/pair_index, xác thực AWS, điều phối lab, tải artifact và cleanup | Các lượt trong bảng dưới |
+| `scripts/aws_ci_lab.py` | Tạo EC2, chuyển mã nguồn, gọi SSM, xuất dữ liệu và quản lý thu hồi | Workflow và cleanup.json |
+| `infra/aws/bootstrap-lab.sh` | Cài gói từ snapshot, dựng kind/Kubernetes/Cilium | bootstrap.log, nodes.json, ubuntu-snapshot.txt |
+| `scripts/run_teastore_pair.py` | Chạy đúng một cặp theo lịch; giới hạn đo 30 phút | pilot.json, manifest.json |
+| `scripts/run_paired_experiment.py` | Khóa đầu vào, lịch chiến lược, điều phối baseline/lỗi/khôi phục | manifest.json, progress.json |
+| `scripts/summarize_paired_experiment.py` | Hậu kiểm hash, môi trường, baseline, TAM/OAM; tổng hợp số đo | paired-summary.json |
+| `scripts/merge_paired_evidence.py` → `runtime_environment_review` | So sánh bản ghi môi trường sau kiểm tra hash | environment-review.json; không đồng nghĩa đã ghép toàn bộ dữ liệu |
+
+## 2. Các lượt đã khởi chạy
+
+Tất cả dùng workflow `aws-runtime-lab.yml`, suite `teastore-pair`; để trống `pr_number`, `expected_head_sha`, `recovery_run`. Không dùng kết quả diagnostic làm PR gate.
+
+| pair_index | GitHub run | Commit nguồn thực nghiệm | Trạng thái đã kiểm tra |
+|---:|---|---|---|
+| 0 | 47402106454 | 770a4cc55fc0b0c8d28d7bf1cd8a7bab08a50a87 | Làm nóng, loại khỏi thống kê |
+| 1 | 47471042379 | e1bfde9f3d367f3aa6e3bd75be3263e8cf33ee23 | Đã hậu kiểm, cleanup thành công |
+| 2 | 47551567089 | a8eeae98ed9251c7a702c7f523e5dce29a559769 | Đã hậu kiểm, cleanup thành công |
+| 3 | 47651770782 | 553e57ede86001c07044388e3ad790e468887080 | Đã hậu kiểm, cleanup thành công |
+| 4 | 47855627374 | 93a1c1b334ff4d7360b2a96efe16d6163411d3ed | Đang chạy tại lần kiểm tra gần nhất; chưa có kết quả cuối |
+
+Lệnh REST đã dùng để khởi chạy cặp 4 (biến xác thực được lược bỏ):
+
+```powershell
+Invoke-RestMethod -Method Post -Headers $headers -ContentType 'application/json' `
+  -Uri 'https://api.github.com/repos/hutusnov/KLTN/actions/workflows/aws-runtime-lab.yml/dispatches' `
+  -Body '{"ref":"feature/remediation-multiport","inputs":{"suite":"teastore-pair","pair_index":"4","pr_number":"","expected_head_sha":"","recovery_run":""}}'
+```
+
+Các lượt trước dùng cùng cấu trúc, thay pair_index theo bảng. Lịch trong manifest quyết định thứ tự hai chiến lược, không chọn lại thứ tự sau khi thấy kết quả.
+
+## 3. Đăng nhập, xác minh và kiểm kê AWS đã thực hiện
+
+```powershell
+aws login --profile netpolguard-team
+aws sts get-caller-identity --profile netpolguard-team --region ap-southeast-2 --output json
+```
+
+Chỉ tiếp tục khi project là `121378765151`. Phiên hết hạn được đăng nhập lại; không đổi sang profile cũ. Sau khi AWS MCP khả dụng, kiểm kê chuyển sang API qua MCP, ví dụ đã chạy:
+
+```python
+identity = await call_boto3(service_name='sts', operation_name='GetCallerIdentity',
+                          region_name='ap-southeast-2')
+assert identity['Account'] == '121378765151'
+r = await call_boto3(service_name='ec2', operation_name='DescribeInstances',
+    region_name='ap-southeast-2', params={'Filters': [
+        {'Name': 'tag:Project', 'Values': ['NetPolGuard']},
+        {'Name': 'tag:Environment', 'Values': ['github-ci']},
+        {'Name': 'instance-state-name', 'Values': ['pending','running','stopping','stopped']}]})
+```
+
+Trước cặp 4, kết quả kiểm kê lab là rỗng; DescribeVolumes lọc `vol-0c0926f650d67ec97` cũng rỗng. Cặp 4 sau đó có máy `i-052dcdb8d44621760` Running. Đây là phạm vi lab gắn tag, không phải tuyên bố toàn project không phát sinh chi phí.
+
+## 4. Theo dõi và tải bằng chứng đã thực hiện
+
+Các REST endpoint đã gọi bằng GET:
+
+```text
+/repos/hutusnov/KLTN/actions/runs/{run_id}
+/repos/hutusnov/KLTN/actions/runs/{run_id}/jobs
+/repos/hutusnov/KLTN/actions/runs/{run_id}/artifacts
+/repos/hutusnov/KLTN/actions/artifacts/{artifact_id}/zip
+```
+
+ZIP được tải bằng `Invoke-WebRequest`, giải nén bằng `Expand-Archive` vào thư mục kết quả mới. Không ghi đè raw. Các artifact cặp 3: lab `15990575233`, cleanup `15989488991`.
+
+Các lệnh đọc trên EC2 qua SSM đã dùng trong quá trình theo dõi:
+
+```bash
+cat /opt/netpolguard-lab/bootstrap-status
+tail -n 4 /var/log/netpolguard/bootstrap.log
+tail -n 8 /opt/netpolguard-lab/runtime.log
+kubectl --kubeconfig /root/.kube/netpolguard-aws get pods -n kltn-s4-teastore --no-headers
+pgrep -af run_teastore_pair.py
+```
+
+Đã đọc thêm `manifest.json`, `progress.json`, `pilot.json` và các `raw/**/report.json` bằng Python, chỉ in hash định nghĩa, cặp được chọn và summary. Inventory Pod hệ thống cặp 2 được lưu tại `results/teastore-pair-2-system-inventory-20261206-01.json`. Lần đầu tải JSON đầy đủ qua SSM bị cắt đầu ra, parse thất bại; lần sau rút gọn trên máy từ xa trước khi trả về, không sửa dữ liệu phép đo.
+
+## 5. Hậu kiểm cặp 1–3 đã thực hiện
+
+Đường dẫn Python đã dùng:
+`C:\Users\CHT\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\netpolguard-test-env\Scripts\python.exe`.
+
+Ví dụ lệnh đã chạy cho cặp 3:
+
+```powershell
+$env:PYTHONPATH = 'src'
+& 'C:\Users\CHT\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\netpolguard-test-env\Scripts\python.exe' `
+  scripts/summarize_paired_experiment.py `
+  --input results/teastore-locked-pair-3-47651770782/lab/evidence/runtime/teastore-pair `
+  --output results/teastore-locked-pair-3-47651770782/paired-summary.json
+```
+
+Cặp 1–2 chạy cùng script với thư mục tương ứng. Script mở output bằng chế độ tạo mới: chạy lại cần tên output mới. Không xóa báo cáo cũ để vượt điều kiện này.
+
+| Cặp | Thư mục trong results | Full / change (giây) | Probe mỗi bên |
+|---:|---|---:|---:|
+| 1 | teastore-locked-pair-1-47471042379 | 96,826562 / 96,611629 | 21 |
+| 2 | teastore-locked-pair-2-47551567089 | 99,599205 / 99,805475 | 21 |
+| 3 | teastore-locked-pair-3-47651770782 | 102,865027 / 102,589850 | 21 |
+
+Đã tính SHA-256 `lab/evidence.tar.gz` bằng hashlib/Get-FileHash và so với `export-verified.json`; các gói khớp. Đã gọi `runtime_environment_review` cho làm nóng và cặp 1–3: 8 bản ghi khớp, không thiếu; biên nhận ở thư mục cặp 3. Không suy tính tương đương tài nguyên máy chủ từ việc Python/thư viện khớp.
+
+## 6. Thu hồi và quyền nhánh
+
+Workflow xuất artifact trước cleanup; đọc `cleanup/cleanup.json` và trạng thái bước cleanup để xác nhận. Cặp 1–3 đã có biên nhận exported=true và terminated. Kiểm kê độc lập cặp 3 trước cặp 4 xác nhận ổ đĩa không còn.
+
+Đã tạo/xóa deployment branch policy qua REST `/environments/aws-lab/deployment-branch-policies`: cặp 1 `69585801`, cặp 2 `69662789`, cặp 3 `69744996` đã xóa. Cặp 4 dùng `69900667`, đang giữ trong thời gian lượt chạy; phải gỡ sau khi xử lý kết quả và cleanup. Chính sách nhánh main không bị xóa.
+
+## 7. Quy tắc ghi từ các bước tiếp theo
+
+Sau mỗi phần việc, bổ sung: mục đích → lệnh/script và tham số → trạng thái trả về → đường dẫn bằng chứng → giới hạn kết luận. Lỗi và lần thử lại cũng phải ghi khi ảnh hưởng kết quả. Chỉ ghi thao tác thực sự đã làm; lệnh đề xuất chưa chạy phải được đánh dấu rõ. Không cần ghi riêng từng lần polling không thay đổi trạng thái.

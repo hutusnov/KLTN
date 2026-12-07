@@ -1,5 +1,7 @@
 # Báo cáo tiến độ thực nghiệm NetPolGuard
 
+Tra cứu thao tác thực tế: [nhật ký lệnh và script](nhat-ky-lenh-thuc-nghiem.md), gồm tham số các lượt chạy, hậu kiểm, tải bằng chứng và thu hồi lab.
+
 Bản tạm cập nhật ngày 05/12/2026. Đây là đầu mối để đọc và trình bày tiến độ; các báo cáo chi tiết và dữ liệu gốc được dẫn ở cuối từng phần. Chỉ ghi hoàn tất khi có kết quả đã kiểm tra. Lượt đang chạy không được tính là kết quả đạt.
 
 ## 1. Đã làm đến đâu?
