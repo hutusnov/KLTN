@@ -85,6 +85,8 @@ Nguồn: [ca hai cổng](ket-qua-hai-cong-45544745976.md), [hiệu chuẩn](spri
 
 ## 6. Đang làm và còn thiếu
 
+Cập nhật 07/12/2026: đã hậu kiểm [cặp 3](sprint-6/ket-qua-cap-3-moi-truong-khoa.md), nâng lên **3/6 cặp đo mới**. Full/change 102,865/102,590 giây, cùng 21 probe và 1 thiếu quyền. Tám bản ghi môi trường Python/thư viện của làm nóng và ba cặp khớp; chưa kết luận tăng tốc. Dữ liệu đã tải và kiểm tra hash; workflow xác nhận cleanup, quyền nhánh tạm đã gỡ. Các số lượng “còn thiếu” trong cập nhật trước dưới đây là trạng thái lịch sử.
+
 Đã hậu kiểm thêm [cặp 2 môi trường khóa](sprint-6/ket-qua-cap-2-moi-truong-khoa.md): full/change 99,599/99,805 giây, 21 probe mỗi bên, cùng phát hiện 1 thiếu quyền. Change-aware chậm hơn 0,207% ở cặp này; chưa có bằng chứng tăng tốc. Tổng hiện có **2/6 cặp đo mới**, còn 4 cặp. Gói dữ liệu và biên nhận cleanup đã tải, quyền triển khai nhánh tạm đã gỡ. Sáu bản ghi môi trường của làm nóng và cặp 1–2 khớp trong phạm vi Python/thư viện.
 
 Cập nhật 06/12/2026: [lượt 47471042379](https://github.com/hutusnov/KLTN/actions/runs/47471042379) đã kết thúc thành công và qua hậu kiểm cặp 1. Hai chiến lược đều phát hiện 1 thiếu quyền, 20 quan hệ khớp, dùng 21 probe; thời gian full/change là 96,827/96,612 giây. Không giảm probe; chưa kết luận tăng tốc từ một cặp. Đã tải dữ liệu, đối chiếu hash và đọc biên nhận thu hồi EC2/EBS; đã gỡ quyền nhánh tạm. Xem [báo cáo cặp 1 mới](sprint-6/ket-qua-cap-1-moi-truong-khoa.md). Còn năm cặp đo trong kế hoạch mới; phiên AWS CLI hết hạn, chưa kiểm kê độc lập lại tài nguyên.
