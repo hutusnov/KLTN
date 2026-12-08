@@ -2,6 +2,8 @@
 
 Tra cứu thao tác thực tế: [nhật ký lệnh và script](nhat-ky-lenh-thuc-nghiem.md), gồm tham số các lượt chạy, hậu kiểm, tải bằng chứng và thu hồi lab.
 
+Bảng đối chiếu hiện tại: [tổng hợp tạm bốn cặp TeaStore](sprint-6/tong-hop-tam-bon-cap-teastore.md). Bộ ghép đã qua hậu kiểm; còn thiếu cặp 5–6, chưa có kết luận ưu thế hiệu năng.
+
 Bản tạm cập nhật ngày 08/12/2026. Đây là đầu mối để đọc và trình bày tiến độ; các báo cáo chi tiết và dữ liệu gốc được dẫn ở cuối từng phần. Chỉ ghi hoàn tất khi có kết quả đã kiểm tra. Lượt đang chạy không được tính là kết quả đạt.
 
 ## 1. Đã làm đến đâu?

@@ -161,3 +161,25 @@ python scripts/summarize_paired_experiment.py `
 Đã GET rồi DELETE `/repos/hutusnov/KLTN/environments/aws-lab/deployment-branch-policies/69900667`, chỉ xóa sau khi tên trả về đúng `feature/remediation-multiport`. Biên nhận cleanup ghi exported=true và terminated. Kiểm kê độc lập thử gọi STS/DescribeInstances/DescribeVolumes qua công cụ AWS trả lỗi `Unknown tool`, lặp lại vẫn lỗi; chưa có kết quả độc lập để khẳng định ổ đĩa đã biến mất. Không dùng lỗi công cụ để kết luận lab còn chạy hoặc khởi chạy lại lab.
 
 Kết quả chi tiết: [báo cáo cặp 4](sprint-6/ket-qua-cap-4-moi-truong-khoa.md). Đã sửa phần mở đầu báo cáo tổng hợp từ số liệu cũ sang 4/6 cặp hậu kiểm. `git diff --check` không báo lỗi khoảng trắng; không chạy lại kiểm thử phần mềm vì lần này chỉ cập nhật tài liệu.
+
+## 10. Ghép bằng chứng cục bộ ngày 08/12/2026
+
+Kiểm tra lại công cụ AWS tìm tài liệu vẫn trả `Unknown tool`; chưa mở lab cặp 5. Đã chạy lệnh ghép sau bằng Python ở mục 5, mã thoát 0:
+
+```powershell
+$env:PYTHONPATH = 'src'
+python scripts/merge_paired_evidence.py `
+  --input results/teastore-locked-warmup-47402106454/lab/evidence/runtime/teastore-pair `
+  --input results/teastore-locked-pair-1-47471042379/lab/evidence/runtime/teastore-pair `
+  --input results/teastore-locked-pair-2-47551567089/lab/evidence/runtime/teastore-pair `
+  --input results/teastore-locked-pair-3-47651770782/lab/evidence/runtime/teastore-pair `
+  --input results/teastore-locked-pair-4-47855627374/lab/evidence/runtime/teastore-pair `
+  --output results/teastore-locked-pairs-1-4-merged-20261208-01
+python scripts/summarize_paired_experiment.py `
+  --input results/teastore-locked-pairs-1-4-merged-20261208-01 `
+  --output results/teastore-locked-pairs-1-4-summary-20261208-01.json
+```
+
+Lệnh tổng hợp thứ hai kiểm tra lại hash và quan sát từng cửa sổ; không tạo phép đo mới. Bộ ghép lưu `merge.json` và các `source-receipts`, dữ liệu gốc không bị ghi đè. Bảng đọc nhanh: [tổng hợp tạm bốn cặp](sprint-6/tong-hop-tam-bon-cap-teastore.md).
+
+Lệnh tổng hợp đã kết thúc mã 0: chấp nhận các cặp 1–4, chỉ thiếu 5–6; mainEvaluationEligible=false. Trung vị mức giảm thời gian theo cặp 0,24474518004153345%, giảm probe/lần thử 0%. Đây là hậu kiểm dữ liệu đã có, không tăng số lần thực nghiệm.
