@@ -42,3 +42,20 @@ python -m unittest tests.test_teastore_remediation_fixture -v
 Lệnh chuẩn bị kết thúc mã 0; hai kiểm thử đạt. Công cụ kiểm tra hash và cấu trúc nguồn, giữ nguyên spec workload (ảnh, bản sao, cổng và tài nguyên), đổi namespace trong bản sao, cập nhật hash TAM/baseline/mutation và tạo `namespace.json` mang nhãn sandbox. Biên nhận `preparation.json` lưu hash nguồn/đích, runtimeExecuted=false, baselineAccepted=false, requiresFreshObservation=true. Nhãn độc lập của ca lỗi vẫn pending. Không chép OAM hoặc bản vá cũ sang bộ mới.
 
 Đây là fixture phục vụ khắc phục, **không phải bundle đầu vào của runner hiệu năng S4**: runner đó vẫn chỉ chấp nhận namespace `kltn-s4-*`. Cần bộ điều phối xác minh riêng; chưa triển khai fixture này lên Kubernetes và chưa thay đổi điều kiện an toàn của runner hiện có.
+
+## Bộ điều phối xác minh đã hiện thực, chưa chạy trên cụm
+
+`scripts/run_teastore_remediation.py` nhận bundle nguồn, context/kubeconfig, một ca `peer-mismatch` hoặc `extra-peer` và thư mục đầu ra mới. Script chỉ cho phép context `kind-netpolguard-aws`; tạo namespace sandbox ngẫu nhiên và giữ UID để chỉ dọn namespace do lượt chạy tạo. Luồng gồm chuẩn bị fixture → triển khai → chờ sẵn sàng → kiểm tra baseline đủ toàn TAM → gây lỗi và so khớp nhãn dự kiến → tạo bản vá từ OAM mới → gọi bộ xác minh hiện có → thu hồi namespace. Kết quả chỉ đạt khi xác minh và cleanup cùng thành công.
+
+Lệnh sau là **hướng dẫn chưa chạy**, chỉ dùng trên lab riêng sau khi các phép đo hiện tại kết thúc:
+
+```bash
+python scripts/run_teastore_remediation.py \
+  --bundle benchmarks/applications/teastore/generated \
+  --context kind-netpolguard-aws --kubeconfig /root/.kube/netpolguard-aws \
+  --case peer-mismatch --output /opt/netpolguard-lab/runtime/teastore-remediation-NEW
+```
+
+Script lưu argv, mã thoát, thời gian từng bước, stdout/stderr, inventory Pod/Deployment/Service, node và thành phần kube-system. Thời gian bước không phải CPU/RAM toàn cụm; kết quả thăm dò vẫn lưu số đo tiến trình điều phối theo cơ chế hiện có. Không gọi mô hình nếu bộ quy tắc không xử lý được; giữ thất bại để đánh giá thay vì tự đổi ca.
+
+Đã chạy `python -m unittest tests.test_teastore_remediation_fixture tests.test_teastore_remediation_runner -q`: 5 kiểm thử đạt. Bao gồm từ chối context ngoài lab, không áp dụng/xóa tài nguyên khi tạo namespace thất bại, từ chối kết quả thiếu quan sát, trùng quan hệ hoặc sai loại lỗi. Đây là kiểm thử cục bộ; chưa có bằng chứng runner mới chạy thành công trên Kubernetes, chưa thêm suite vào workflow AWS.
