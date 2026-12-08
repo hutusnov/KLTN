@@ -197,3 +197,5 @@ Chẩn đoán khởi động kết nối xác định refresh token AWS hết h�
 ## 12. Chuẩn bị khắc phục TeaStore trong lúc chờ cặp 5
 
 Đã chạy `results/teastore-remediation-preparation-20261208-01/prepare.py`, sau đó CLI `netpolguard.remediation auto` và `request`, cùng TAM/OAM thực cặp 4 và chính sách lỗi tái tạo đã kiểm tra hash. Cả ba mã thoát 0. Đường dẫn, tham số đầy đủ và kết quả ở [chuẩn bị khắc phục TeaStore](sprint-6/chuan-bi-khac-phuc-teastore.md). Đã lưu script, stdout, exit code, hash đầu vào, bản vá và yêu cầu mô hình. Không gọi mô hình hoặc Kubernetes; không can thiệp lab đang đo.
+
+Tiếp theo đã chạy `scripts/prepare_teastore_remediation.py` từ bundle đóng băng cặp 4, namespace `npg-remediation-teastore`, đầu ra `results/teastore-remediation-sandbox-20261208-01`; mã thoát 0. `python -m unittest tests.test_teastore_remediation_fixture -v`: 2 kiểm thử đạt. Lệnh đầy đủ được lưu trong cùng báo cáo chuẩn bị; đây là tạo fixture cục bộ, không phải kết quả xác minh runtime.

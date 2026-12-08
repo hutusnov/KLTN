@@ -25,3 +25,20 @@ Các lệnh kết thúc mã 0. `rule-first/selection.json` ghi selected=rule, mo
 Bản vá giữ verificationStatus=not-run, humanReviewRequired=true. Cần triển khai đúng nền TeaStore vào môi trường riêng, tái hiện lỗi, kiểm tra Kubernetes chấp nhận bản vá, chạy full-matrix đủ 21 quan hệ, xác nhận mục tiêu được sửa và không có sai lệch mới, rồi khôi phục/dọn môi trường. Không áp dụng bản vá vào lab cặp 5 đang đo hiệu năng vì sẽ làm thay đổi phép đo đã khóa.
 
 Điều kiện kỹ thuật đã đối chiếu trong `src/netpolguard/remediation/verify.py`: namespace phải có tiền tố `npg-remediation-` và nhãn `netpolguard.io/purpose=remediation-sandbox`; tất cả workload TAM và sentinel phải cùng namespace đó. Bộ đầu vào hiện tại thuộc `kltn-s4-teastore`, vì vậy **chưa thể đưa trực tiếp vào lệnh verify**. Không sửa tên namespace trong bản vá rồi giữ hash cũ. Lượt xác minh tiếp theo phải tạo bộ TeaStore sandbox riêng, thu OAM mới tại đó và tạo lại đề xuất gắn đúng TAM/chính sách. Giữ bộ dữ liệu hiệu năng và bản đề xuất từ cặp 4 làm nguồn tham chiếu, không ghi đè.
+
+## Bộ sandbox đã chuẩn bị
+
+Đã bổ sung `scripts/prepare_teastore_remediation.py` và chạy:
+
+```powershell
+$env:PYTHONPATH = 'src'
+python scripts/prepare_teastore_remediation.py `
+  --bundle results/teastore-locked-pair-4-47855627374/lab/evidence/runtime/teastore-pair/bundle `
+  --namespace npg-remediation-teastore `
+  --output results/teastore-remediation-sandbox-20261208-01
+python -m unittest tests.test_teastore_remediation_fixture -v
+```
+
+Lệnh chuẩn bị kết thúc mã 0; hai kiểm thử đạt. Công cụ kiểm tra hash và cấu trúc nguồn, giữ nguyên spec workload (ảnh, bản sao, cổng và tài nguyên), đổi namespace trong bản sao, cập nhật hash TAM/baseline/mutation và tạo `namespace.json` mang nhãn sandbox. Biên nhận `preparation.json` lưu hash nguồn/đích, runtimeExecuted=false, baselineAccepted=false, requiresFreshObservation=true. Nhãn độc lập của ca lỗi vẫn pending. Không chép OAM hoặc bản vá cũ sang bộ mới.
+
+Đây là fixture phục vụ khắc phục, **không phải bundle đầu vào của runner hiệu năng S4**: runner đó vẫn chỉ chấp nhận namespace `kltn-s4-*`. Cần bộ điều phối xác minh riêng; chưa triển khai fixture này lên Kubernetes và chưa thay đổi điều kiện an toàn của runner hiện có.
