@@ -4,13 +4,26 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from statistics import median
+from statistics import median, quantiles
 
 from netpolguard.experiments.runner import qualified_result
 
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def distribution(values):
+    """Descriptive inclusive quartiles; no tail or inferential estimate."""
+    values = list(values)
+    if any(type(v) not in (int, float) or not math.isfinite(v) for v in values):
+        raise ValueError('Distribution requires finite numeric observations')
+    quartiles = quantiles(values, n=4, method='inclusive') if len(values) >= 2 else None
+    return {'count': len(values), 'median': median(values) if values else None,
+            'q1': quartiles[0] if quartiles else None,
+            'q3': quartiles[2] if quartiles else None,
+            'iqr': quartiles[2] - quartiles[0] if quartiles else None,
+            'quartileMethod': 'inclusive-linear-interpolation', 'inferentialClaim': False}
 
 
 def contained(root, relative):
@@ -100,6 +113,12 @@ def summarize(root):
             excluded.append({'pair': pair['pair'], 'reason': str(exc)})
     return {'status': 'diagnostic-summary' if paired else 'no-complete-pairs',
             'pairs': paired, 'excluded': excluded, 'warmupExcluded': True,
+            'descriptiveCosts': {strategy: {key: distribution(p['costs'][strategy][key] for p in paired)
+                for key in ('durationSeconds', 'plannedProbes', 'mainAttempts')}
+                for strategy in ('full-matrix', 'change-aware')},
+            'descriptiveReductionPercent': {key: distribution(p['reductionPercent'][key]
+                for p in paired if p['reductionPercent'][key] is not None)
+                for key in ('durationSeconds', 'plannedProbes', 'mainAttempts')},
             'mainEvaluationEligible': False, 'resourceConsumption': None,
             'limitations': ['No CPU/RAM observations inferred from requests or limits.',
                             'Input integrity is checked; host equivalence still needs environment review.'],

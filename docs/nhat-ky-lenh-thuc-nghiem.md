@@ -1,5 +1,9 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Bổ sung thống kê mô tả sau hậu kiểm
+
+Đã bổ sung count/median/Q1/Q3/IQR vào `scripts/summarize_paired_experiment.py`, dùng tứ phân vị inclusive, không suy ý nghĩa thống kê. Đã chạy `python -m unittest tests.test_paired_distribution tests.test_paired_summary -q`: 7 kiểm thử đạt. Chưa ghi đè các summary đã lưu; bộ tổng hợp sáu cặp sẽ ghi tệp mới sau khi cặp 6 qua hậu kiểm. Không sửa mã thăm dò hoặc định nghĩa thực nghiệm.
+
 ## Tích hợp suite khắc phục TeaStore — kiểm thử cục bộ
 
 Đã thêm `teastore-remediation-under` và `teastore-remediation-over`, chưa dispatch. Chạy `python -m unittest tests.test_aws_ci_lab tests.test_teastore_remediation_fixture tests.test_teastore_remediation_runner -q`: 18 kiểm thử đạt; `python -m unittest tests.test_calibration -q`: 3 đạt. Dùng PyYAML đọc workflow và xác nhận cả hai lựa chọn suite có trong workflow_dispatch. Đây là kiểm thử giả lập, không gọi AWS. Chi tiết tại báo cáo chuẩn bị khắc phục TeaStore.

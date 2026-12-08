@@ -2,7 +2,7 @@
 
 ## Trạng thái thực hiện và cách đọc tài liệu
 
-Cập nhật ngày 05/12/2026: xem [báo cáo tiến độ tổng hợp](../bao-cao-tien-do-thuc-nghiem.md) để đọc trạng thái hiện tại. Hai cặp đo cũ đã hậu kiểm nhưng khác bản dựng Python/gói hệ điều hành, nên chỉ giữ làm chẩn đoán. Môi trường dùng snapshot Ubuntu và khóa phiên bản đã [hoàn tất lượt làm nóng 47402106454](ket-qua-lam-nong-moi-truong-khoa.md): 21 probe ở mỗi chiến lược, thời gian lần lượt 96,816 và 95,953 giây. Lượt này xác nhận bootstrap snapshot chạy được trên EC2 và phiên bản Python khớp khóa; không chứng minh toàn bộ môi trường bất biến. Cặp đo đầu tiên theo định nghĩa mới, lượt `47471042379`, đang chạy tại thời điểm cập nhật; chưa có kết quả được chấp nhận. Không ghép cặp cũ vào định nghĩa mới và không tính làm nóng vào sáu cặp đo.
+Cập nhật ngày 08/12/2026: đã hậu kiểm 5/6 cặp theo môi trường khóa phiên bản; cặp 6 đang chạy, chưa được tính hoàn tất. Xem [báo cáo cặp 5](ket-qua-cap-5-moi-truong-khoa.md) và [tiến độ tổng hợp](../bao-cao-tien-do-thuc-nghiem.md). Lượt làm nóng bị loại khỏi thống kê; hai cặp cũ khác môi trường được giữ riêng. Chưa kết luận ưu thế hiệu năng hoặc nghiệm thu độ chính xác khi nhãn độc lập còn pending.
 
 Các mục thiết kế và ghi chép hiện thực bên dưới giữ bối cảnh chuẩn bị ban đầu. Hiện đã có [lượt hiệu chuẩn TeaStore](ket-qua-hieu-chuan-teastore.md) với 21/21 quan hệ khớp và [cặp làm nóng](ket-qua-cap-lam-nong-teastore.md). Cặp làm nóng không được đưa vào thống kê chính thức. Cặp đo số 1 đã [phục hồi dữ liệu và kiểm tra bằng bộ tổng hợp](phuc-hoi-cap-1-teastore.md), được chấp nhận ở mức chẩn đoán; cả hai chiến lược dùng 21 probe. Vì vậy mục này chưa hoàn tất sáu cặp đo, chưa xác nhận ưu thế hiệu năng hoặc độ chính xác của change-aware.
 
@@ -90,3 +90,8 @@ Kiểm thử bộ tổng hợp dùng các bản sao dữ liệu lịch sử tron
 - `docs/sprint-6/ke-hoach-cloud-6-2.md`: điều kiện môi trường và nhãn.
 - `docs/ket-qua-hai-cong-45544745976.md`: giới hạn bằng chứng remediation.
 - `scripts/run_s4_experiment.py`, `src/netpolguard/experiments/runner.py`: điểm tích hợp cần bổ sung.
+
+
+### Quy ước thống kê mô tả
+
+Bộ tổng hợp ghi count, median, Q1, Q3 và IQR cho chi phí từng chiến lược và mức giảm theo cặp. Tứ phân vị dùng nội suy tuyến tính inclusive (`statistics.quantiles`, method=inclusive); IQR=Q3−Q1. Với ít hơn hai quan sát, Q1/Q3/IQR để null; không gán dữ liệu thiếu bằng 0. Đây là thống kê mô tả, không phải kiểm định ý nghĩa thống kê hoặc ước lượng p95. Chỉ đưa các cặp qua hậu kiểm vào tính toán; không thay đổi định nghĩa phép đo đang chạy.
