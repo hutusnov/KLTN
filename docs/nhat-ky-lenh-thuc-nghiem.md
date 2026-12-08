@@ -1,5 +1,11 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Kiểm thử cục bộ trước lượt khắc phục TeaStore — 08/12/2026
+
+Tại commit `ca7cc7c67258f90f9556db5ebd06f45c7fcd1c5c`, đã đặt `PYTHONPATH=src` và chạy `python -m unittest discover -s tests -v` bằng môi trường Python ở mục 5. Kết quả: **271 kiểm thử đạt**, 12,017 giây, mã thoát 0. Toàn bộ đầu ra lưu tại `results/local-tests-before-teastore-remediation-20261208-01.txt`. Đây là kiểm thử cục bộ; không thay thế xác minh bản vá trên Kubernetes. Những dòng JSON báo rejected/failed trong đầu ra thuộc các ca kiểm thử từ chối có chủ đích; kết luận của unittest là `OK`.
+
+Trong cùng thời gian, đã xác minh STS đúng project và tag máy cặp 6 trước khi gửi lệnh chỉ đọc qua SSM (`9bfd2454-3f9a-4bfc-b8ec-c96e18d78927`). Lệnh đọc `pair-06/full-matrix/raw/**/report.json`, `progress.json`, `pilot.json` dưới `/opt/netpolguard-lab/runtime/teastore-pair`: ba baseline full-matrix đều khớp 21/21; change-aware đã passed; toàn lượt vẫn running. Chưa coi cặp 6 hoàn tất hoặc lab đã thu hồi.
+
 ## Bổ sung thống kê mô tả sau hậu kiểm
 
 Đã bổ sung count/median/Q1/Q3/IQR vào `scripts/summarize_paired_experiment.py`, dùng tứ phân vị inclusive, không suy ý nghĩa thống kê. Đã chạy `python -m unittest tests.test_paired_distribution tests.test_paired_summary -q`: 7 kiểm thử đạt. Chưa ghi đè các summary đã lưu; bộ tổng hợp sáu cặp sẽ ghi tệp mới sau khi cặp 6 qua hậu kiểm. Không sửa mã thăm dò hoặc định nghĩa thực nghiệm.
