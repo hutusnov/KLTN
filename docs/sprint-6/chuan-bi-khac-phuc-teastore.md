@@ -59,3 +59,9 @@ python scripts/run_teastore_remediation.py \
 Script lưu argv, mã thoát, thời gian từng bước, stdout/stderr, inventory Pod/Deployment/Service, node và thành phần kube-system. Thời gian bước không phải CPU/RAM toàn cụm; kết quả thăm dò vẫn lưu số đo tiến trình điều phối theo cơ chế hiện có. Không gọi mô hình nếu bộ quy tắc không xử lý được; giữ thất bại để đánh giá thay vì tự đổi ca.
 
 Đã chạy `python -m unittest tests.test_teastore_remediation_fixture tests.test_teastore_remediation_runner -q`: 5 kiểm thử đạt. Bao gồm từ chối context ngoài lab, không áp dụng/xóa tài nguyên khi tạo namespace thất bại, từ chối kết quả thiếu quan sát, trùng quan hệ hoặc sai loại lỗi. Đây là kiểm thử cục bộ; chưa có bằng chứng runner mới chạy thành công trên Kubernetes, chưa thêm suite vào workflow AWS.
+
+### Tích hợp workflow sau bước kiểm thử runner
+
+Đã thêm hai lựa chọn `teastore-remediation-under` (peer-mismatch) và `teastore-remediation-over` (extra-peer) vào workflow AWS. Mỗi lựa chọn chạy một ca, dùng runner mới, thư mục bằng chứng riêng, giới hạn lệnh SSM 2.100 giây và luồng xuất dữ liệu/cleanup hiện có. Hai suite có tiền tố teastore- nên vẫn bị chặn dùng làm PR gate bởi điều kiện workflow hiện tại. Không gọi mô hình, không tự merge bản vá.
+
+Đã chạy nhóm kiểm thử điều phối AWS cùng fixture/runner TeaStore: 18 kiểm thử đạt. Đã kiểm tra riêng các suite hiệu chuẩn/cặp đo và đọc cấu trúc YAML workflow. Các kiểm thử dùng giả lập subprocess/API, không tạo tài nguyên AWS. **Chưa dispatch hai suite mới**; chờ cặp 6 xuất dữ liệu và thu hồi rồi mới thử trên lab riêng. Bản ghi kiểm thử dừng lab trong stdout là trường hợp kiểm thử cleanup, không phải thao tác dừng lab cặp 6.

@@ -64,6 +64,22 @@ class AwsCiLabTests(unittest.TestCase):
                 lab.execute_lab('i-test', 'unknown')
             send.assert_not_called()
 
+    def test_teastore_remediation_cases_use_isolated_evidence_and_bounded_execution(self):
+        for suite, case in [('teastore-remediation-under', 'peer-mismatch'),
+                            ('teastore-remediation-over', 'extra-peer')]:
+            with self.subTest(suite=suite), patch.object(lab, 'send', return_value='command') as send, \
+                 patch.object(lab, 'wait_command', return_value={'Status': 'Success'}) as wait:
+                lab.execute_lab('i-test', suite)
+                command = send.call_args.args[1]
+                self.assertIn('scripts/run_teastore_remediation.py', command)
+                self.assertIn('--output /opt/netpolguard-lab/runtime/' + suite, command)
+                self.assertIn('--bundle benchmarks/applications/teastore/generated --case ' + case, command)
+                self.assertNotIn('--proposals', command)
+                self.assertNotIn('--model', command)
+                self.assertEqual(send.call_args.args[2], 2100)
+                send.assert_called_once()
+                wait.assert_called_once_with('i-test', 'command', 2190)
+
     def test_remediation_suite_runs_once_with_bounded_deadline(self):
         with patch.object(lab, 'send', return_value='command') as send, \
              patch.object(lab, 'wait_command', return_value={'Status': 'Success'}) as wait:

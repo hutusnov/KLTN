@@ -175,7 +175,7 @@ def pair_index():
 
 
 def execute_lab(instance_id, suite='regression'):
-    if suite not in ('regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair'):
+    if suite not in ('regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair', 'teastore-remediation-under', 'teastore-remediation-over'):
         raise ValueError('Unknown runtime suite')
     runner = 'run_remediation_lab.py' if suite.startswith('remediation') else 'run_s2_lab.py'
     destination = REMOTE + '/runtime/remediation' if suite.startswith('remediation') else REMOTE + '/runtime'
@@ -190,6 +190,11 @@ def execute_lab(instance_id, suite='regression'):
         runner = 'run_teastore_pair.py'
         destination = REMOTE + '/runtime/teastore-pair'
         extra = ' --pair-index ' + pair_index()
+    if suite in ('teastore-remediation-under', 'teastore-remediation-over'):
+        runner = 'run_teastore_remediation.py'
+        destination = REMOTE + '/runtime/' + suite
+        case = 'peer-mismatch' if suite.endswith('-under') else 'extra-peer'
+        extra = ' --bundle benchmarks/applications/teastore/generated --case ' + case
     command = f'''set -eu
 cd {REMOTE}/source
 python3 -m venv .venv
@@ -361,7 +366,7 @@ def main():
     parser.add_argument('--artifact-id', default='')
     parser.add_argument('--source-ref', default='HEAD')
     parser.add_argument('--pr-metadata')
-    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair'], default='regression')
+    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair', 'teastore-remediation-under', 'teastore-remediation-over'], default='regression')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+-[0-9]+', args.run):
         parser.error('Invalid run identifier')

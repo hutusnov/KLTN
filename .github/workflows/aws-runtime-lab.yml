@@ -10,7 +10,7 @@ on:
       suite:
         description: Runtime suite to execute
         type: choice
-        options: [regression, remediation, remediation-model, remediation-multiport, teastore-calibration, teastore-pair]
+        options: [regression, remediation, remediation-model, remediation-multiport, teastore-calibration, teastore-pair, teastore-remediation-under, teastore-remediation-over]
         default: regression
       pair_index:
         description: TeaStore scheduled pair (0 is warmup)

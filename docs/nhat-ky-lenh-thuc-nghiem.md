@@ -1,5 +1,17 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Tích hợp suite khắc phục TeaStore — kiểm thử cục bộ
+
+Đã thêm `teastore-remediation-under` và `teastore-remediation-over`, chưa dispatch. Chạy `python -m unittest tests.test_aws_ci_lab tests.test_teastore_remediation_fixture tests.test_teastore_remediation_runner -q`: 18 kiểm thử đạt; `python -m unittest tests.test_calibration -q`: 3 đạt. Dùng PyYAML đọc workflow và xác nhận cả hai lựa chọn suite có trong workflow_dispatch. Đây là kiểm thử giả lập, không gọi AWS. Chi tiết tại báo cáo chuẩn bị khắc phục TeaStore.
+
+Kiểm kê cặp 6 xác nhận máy `i-0f0c8713532ad49b6` running, ổ `vol-0d609ee682e2f2172`, DeleteOnTermination=true; chưa có biên nhận cleanup ở thời điểm ghi. Không mở lab xác minh bản vá song song với lượt đo.
+
+## Khởi chạy cặp 6 — 08/12/2026
+
+Sau khi hậu kiểm và thu hồi cặp 5, đã gọi STS xác nhận project `121378765151`, kiểm kê EC2 theo tag lab CI không có máy pending/running/stopping/stopped. GET các lượt workflow gần nhất đều completed; diff mã đo/src/bundle/bootstrap/requirements so với nguồn cặp 5 không có thay đổi.
+
+Đã tạo quyền nhánh tạm `70060746`, POST dispatch một lần với ref=feature/remediation-multiport, suite=teastore-pair, pair_index=6, các trường PR/recovery để trống. Lượt `48097466022`, nguồn `b7174887f2fb6d8188db04a79710b3748de8caa6`, đã xác nhận in_progress. Chưa có kết quả hoặc cleanup; phải hậu kiểm artifact, thu hồi lab và gỡ quyền tạm sau lượt này.
+
 ## Hậu kiểm cặp 5 — 08/12/2026
 
 GET workflow `48036023099`: completed/success. Đã tải artifact lab `16160650552`, cleanup `16159907154` bằng REST như mục 4 và giải nén vào `results/teastore-locked-pair-5-48036023099`. `Get-FileHash .../lab/evidence.tar.gz -Algorithm SHA256` khớp biên nhận.
