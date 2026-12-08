@@ -183,3 +183,17 @@ python scripts/summarize_paired_experiment.py `
 Lệnh tổng hợp thứ hai kiểm tra lại hash và quan sát từng cửa sổ; không tạo phép đo mới. Bộ ghép lưu `merge.json` và các `source-receipts`, dữ liệu gốc không bị ghi đè. Bảng đọc nhanh: [tổng hợp tạm bốn cặp](sprint-6/tong-hop-tam-bon-cap-teastore.md).
 
 Lệnh tổng hợp đã kết thúc mã 0: chấp nhận các cặp 1–4, chỉ thiếu 5–6; mainEvaluationEligible=false. Trung vị mức giảm thời gian theo cặp 0,24474518004153345%, giảm probe/lần thử 0%. Đây là hậu kiểm dữ liệu đã có, không tăng số lần thực nghiệm.
+
+## 11. Kết nối lại và khởi chạy cặp 5 ngày 08/12/2026
+
+Chẩn đoán khởi động kết nối xác định refresh token AWS hết hạn. Đã đăng nhập lại bằng `aws login --profile netpolguard-team`, xác nhận STS thuộc project `121378765151`. Sau khi nạp lại công cụ, đã gọi STS, DescribeInstances với tag Project=NetPolGuard, Environment=github-ci và trạng thái pending/running/stopping/stopped: không có lab. DescribeVolumes lọc volume-id `vol-0f51ffe67e54eefbd` trả danh sách rỗng, bổ sung kiểm kê độc lập cho cleanup cặp 4.
+
+Đã kiểm tra các lượt workflow trước đều completed, chỉ còn quyền môi trường của main. `git diff 93a1c1b334ff4d7360b2a96efe16d6163411d3ed HEAD --stat -- src scripts infra benchmarks .github` không có thay đổi mã thực nghiệm.
+
+Đã POST quyền nhánh tạm `feature/remediation-multiport`, nhận ID `70016063`; sau đó POST dispatch workflow với suite=teastore-pair, pair_index=5, ref=feature/remediation-multiport; pr_number/expected_head_sha/recovery_run để trống như mục 2. Chỉ gửi một lần. Lượt mới `48036023099`, nguồn `2a84dd8cec1e1d6a59d9b5cf39b88e142969182b`, đã xác nhận in_progress. Chưa có kết quả cuối; phải xuất bằng chứng, hậu kiểm, xác nhận cleanup và gỡ quyền nhánh tạm sau lượt này.
+
+Đã kiểm kê máy cặp 5: `i-0d8d02677c3bb5f90`, ổ `vol-062db53a14acce478`, DeleteOnTermination=true. Máy running khi kiểm tra; không coi cấu hình tự xóa là bằng chứng đã thu hồi.
+
+## 12. Chuẩn bị khắc phục TeaStore trong lúc chờ cặp 5
+
+Đã chạy `results/teastore-remediation-preparation-20261208-01/prepare.py`, sau đó CLI `netpolguard.remediation auto` và `request`, cùng TAM/OAM thực cặp 4 và chính sách lỗi tái tạo đã kiểm tra hash. Cả ba mã thoát 0. Đường dẫn, tham số đầy đủ và kết quả ở [chuẩn bị khắc phục TeaStore](sprint-6/chuan-bi-khac-phuc-teastore.md). Đã lưu script, stdout, exit code, hash đầu vào, bản vá và yêu cầu mô hình. Không gọi mô hình hoặc Kubernetes; không can thiệp lab đang đo.
