@@ -28,7 +28,7 @@ Tất cả dùng workflow `aws-runtime-lab.yml`, suite `teastore-pair`; để tr
 | 1 | 47471042379 | e1bfde9f3d367f3aa6e3bd75be3263e8cf33ee23 | Đã hậu kiểm, cleanup thành công |
 | 2 | 47551567089 | a8eeae98ed9251c7a702c7f523e5dce29a559769 | Đã hậu kiểm, cleanup thành công |
 | 3 | 47651770782 | 553e57ede86001c07044388e3ad790e468887080 | Đã hậu kiểm, cleanup thành công |
-| 4 | 47855627374 | 93a1c1b334ff4d7360b2a96efe16d6163411d3ed | Đang chạy tại lần kiểm tra gần nhất; chưa có kết quả cuối |
+| 4 | 47855627374 | 93a1c1b334ff4d7360b2a96efe16d6163411d3ed | Đã hậu kiểm, cleanup workflow thành công; xem mục 9 |
 
 Lệnh REST đã dùng để khởi chạy cặp 4 (biến xác thực được lược bỏ):
 
@@ -121,3 +121,43 @@ Workflow xuất artifact trước cleanup; đọc `cleanup/cleanup.json` và tr�
 ## 7. Quy tắc ghi từ các bước tiếp theo
 
 Sau mỗi phần việc, bổ sung: mục đích → lệnh/script và tham số → trạng thái trả về → đường dẫn bằng chứng → giới hạn kết luận. Lỗi và lần thử lại cũng phải ghi khi ảnh hưởng kết quả. Chỉ ghi thao tác thực sự đã làm; lệnh đề xuất chưa chạy phải được đánh dấu rõ. Không cần ghi riêng từng lần polling không thay đổi trạng thái.
+
+## 8. Quan sát cặp 4 lúc 16:02 UTC ngày 07/12/2026
+
+Mục đích: kiểm tra phép đo change-aware và kết quả khôi phục trên máy lab. Lệnh đọc qua SSM `5e4b9b40-f96e-4523-bece-5b648784766a` trả về `Success`:
+
+```python
+import pathlib, json, datetime
+print(datetime.datetime.now(datetime.timezone.utc).isoformat())
+r = pathlib.Path('/opt/netpolguard-lab/runtime/teastore-pair')
+for p in sorted(r.glob('pair-04/change-aware/raw/**/report.json')):
+    d = json.loads(p.read_text())
+    print(str(p.relative_to(r)), d.get('summary'))
+for n in ['progress.json', 'pilot.json']:
+    p = r / n
+    if p.exists():
+        print(n, p.read_text())
+```
+
+Bản ghi nguyên lệnh và đầu ra đã lưu tại `results/pair-4-observation-5e4b9b40.json`. Ba lượt baseline, lượt trước gây lỗi và lượt khôi phục đều có 21/21 quan hệ khớp. Lượt gây lỗi có 20 khớp, 1 thiếu quyền, không có quan hệ thiếu dữ liệu hoặc chưa kết luận. `pilot.json` ghi cả hai chiến lược passed, measurementUsable=true; mainEvaluationEligible=false.
+
+Đây là quan sát trực tiếp, chưa thay thế hậu kiểm artifact: lần GET GitHub tiếp theo vẫn trả `in_progress`, chưa có artifact. Chưa xác nhận xuất dữ liệu và thu hồi cặp 4; không ghi cặp này hoàn tất hoặc tuyên bố đã dọn lab.
+
+## 9. Hậu kiểm cặp 4 ngày 08/12/2026
+
+Trạng thái mục 8 là lịch sử. Lần kiểm tra sau xác nhận workflow completed/success, có artifact lab `16079654126` và cleanup `16078594132`. Đã tải ZIP qua các endpoint mục 4 và giải nén vào thư mục mới `results/teastore-locked-pair-4-47855627374/{lab,cleanup}` bằng `Expand-Archive`. `Get-FileHash results/teastore-locked-pair-4-47855627374/lab/evidence.tar.gz -Algorithm SHA256` khớp `export-verified.json` (6.185.203 byte, 516 phần chuyển qua SSM).
+
+Lệnh hậu kiểm đã chạy, mã thoát 0 (Python dùng đường dẫn đầy đủ tại mục 5):
+
+```powershell
+$env:PYTHONPATH = 'src'
+python scripts/summarize_paired_experiment.py `
+  --input results/teastore-locked-pair-4-47855627374/lab/evidence/runtime/teastore-pair `
+  --output results/teastore-locked-pair-4-47855627374/paired-summary.json
+```
+
+Đã gọi `runtime_environment_review` với các đường dẫn tuyệt đối tới artifact làm nóng và cặp 1–4, cùng manifest tương ứng. Kết quả `matching-records`, 10 bản ghi, không thiếu; lưu mới thành `environment-review.json` trong thư mục cặp 4. Đã đọc `controller-resources.json`, `report.json` và `pilot.json` để đối chiếu chi phí, kết nối và thời điểm; không chạy lại thực nghiệm.
+
+Đã GET rồi DELETE `/repos/hutusnov/KLTN/environments/aws-lab/deployment-branch-policies/69900667`, chỉ xóa sau khi tên trả về đúng `feature/remediation-multiport`. Biên nhận cleanup ghi exported=true và terminated. Kiểm kê độc lập thử gọi STS/DescribeInstances/DescribeVolumes qua công cụ AWS trả lỗi `Unknown tool`, lặp lại vẫn lỗi; chưa có kết quả độc lập để khẳng định ổ đĩa đã biến mất. Không dùng lỗi công cụ để kết luận lab còn chạy hoặc khởi chạy lại lab.
+
+Kết quả chi tiết: [báo cáo cặp 4](sprint-6/ket-qua-cap-4-moi-truong-khoa.md). Đã sửa phần mở đầu báo cáo tổng hợp từ số liệu cũ sang 4/6 cặp hậu kiểm. `git diff --check` không báo lỗi khoảng trắng; không chạy lại kiểm thử phần mềm vì lần này chỉ cập nhật tài liệu.
