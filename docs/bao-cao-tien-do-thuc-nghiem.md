@@ -1,5 +1,7 @@
 # Báo cáo tiến độ thực nghiệm NetPolGuard
 
+Trạng thái mới nhất: đã hậu kiểm **5/6 cặp đo** theo môi trường khóa phiên bản; xem [kết quả cặp 5](sprint-6/ket-qua-cap-5-moi-truong-khoa.md). Cặp 5 đã xuất bằng chứng và xác nhận thu hồi độc lập. Bảng bốn cặp bên dưới là mốc tổng hợp trước đó; chưa cập nhật thống kê toàn cohort khi còn thiếu cặp 6.
+
 Tra cứu thao tác thực tế: [nhật ký lệnh và script](nhat-ky-lenh-thuc-nghiem.md), gồm tham số các lượt chạy, hậu kiểm, tải bằng chứng và thu hồi lab.
 
 Bảng đối chiếu hiện tại: [tổng hợp tạm bốn cặp TeaStore](sprint-6/tong-hop-tam-bon-cap-teastore.md). Bộ ghép đã qua hậu kiểm; còn thiếu cặp 5–6, chưa có kết luận ưu thế hiệu năng.

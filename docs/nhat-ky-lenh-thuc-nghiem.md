@@ -1,5 +1,13 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Hậu kiểm cặp 5 — 08/12/2026
+
+GET workflow `48036023099`: completed/success. Đã tải artifact lab `16160650552`, cleanup `16159907154` bằng REST như mục 4 và giải nén vào `results/teastore-locked-pair-5-48036023099`. `Get-FileHash .../lab/evidence.tar.gz -Algorithm SHA256` khớp biên nhận.
+
+Đã chạy `python scripts/summarize_paired_experiment.py --input results/teastore-locked-pair-5-48036023099/lab/evidence/runtime/teastore-pair --output results/teastore-locked-pair-5-48036023099/paired-summary.json` với PYTHONPATH=src và Python ở mục 5: mã thoát 0, chấp nhận cặp 5. `runtime_environment_review` trên làm nóng và cặp 1–5: 12 bản ghi khớp, không thiếu; lưu `environment-review.json`. Đã đọc controller-resources.json và report.json từng chiến lược, không lấy requests/limits làm tiêu thụ.
+
+STS xác nhận project đúng; DescribeInstances/DescribeVolumes trả rỗng cho máy/ổ cặp 5. Lần xử lý đầu giả định Reservations có phần tử nên phát sinh IndexError; đã sửa phần đọc danh sách và gọi lại, kết quả lưu `cleanup-independent.json`. Đây là lỗi xử lý kết quả kiểm kê, không phải lỗi thực nghiệm. Đã GET xác minh tên rồi DELETE quyền nhánh tạm `70016063`. Báo cáo: [cặp 5](sprint-6/ket-qua-cap-5-moi-truong-khoa.md).
+
 ## Cách đọc
 
 Thư mục thực hiện: `D:\STUDY\KLTN\tmp\reconcile-main`, nhánh `feature/remediation-multiport`. Nhật ký này tổng hợp lại các thao tác đã quan sát trong phiên làm việc; không phải bản ghi shell đầy đủ từ đầu dự án. Không suy rằng mọi lệnh hướng dẫn trong tài liệu khác đều đã được chạy.
