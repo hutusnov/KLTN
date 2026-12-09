@@ -1,5 +1,15 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Hậu kiểm cặp 6 và gộp sáu cặp — 09/12/2026
+
+GET workflow `48097466022`: completed/success. Đã tải artifact lab `16188350593` và cleanup `16187971429`, giải nén vào `results/teastore-locked-pair-6-48097466022`. `Get-FileHash .../lab/evidence.tar.gz -Algorithm SHA256` khớp biên nhận. GET xác minh tên quyền nhánh tạm `70060746`, sau đó DELETE quyền này thành công.
+
+Với `PYTHONPATH=src` và Python ở mục 5, đã chạy `python scripts/summarize_paired_experiment.py --input results/teastore-locked-pair-6-48097466022/lab/evidence/runtime/teastore-pair --output results/teastore-locked-pair-6-48097466022/paired-summary.json`: mã thoát 0, chấp nhận cặp 6.
+
+Đã chạy `scripts/merge_paired_evidence.py` với bảy tham số `--input` lần lượt trỏ tới `lab/evidence/runtime/teastore-pair` của các thư mục làm nóng `47402106454`, cặp 1 `47471042379`, cặp 2 `47551567089`, cặp 3 `47651770782`, cặp 4 `47855627374`, cặp 5 `48036023099`, cặp 6 `48097466022` (tiền tố `results/teastore-locked-warmup-` hoặc `results/teastore-locked-pair-N-`). `--output results/teastore-locked-pairs-1-6-merged-20261209-01`: mã thoát 0, 14 bản ghi môi trường khớp. Không ghi đè nguồn.
+
+Đã khởi chạy `python scripts/summarize_paired_experiment.py --input results/teastore-locked-pairs-1-6-merged-20261209-01 --output results/teastore-locked-pairs-1-6-summary-20261209-01.json`; đang xử lý tại thời điểm ghi. Báo cáo riêng: [cặp 6](sprint-6/ket-qua-cap-6-moi-truong-khoa.md). Biên nhận workflow xác nhận terminated, nhưng kiểm kê AWS độc lập chưa thực hiện được do MCP trả `Unknown tool`.
+
 ## Kiểm thử cục bộ trước lượt khắc phục TeaStore — 08/12/2026
 
 Tại commit `ca7cc7c67258f90f9556db5ebd06f45c7fcd1c5c`, đã đặt `PYTHONPATH=src` và chạy `python -m unittest discover -s tests -v` bằng môi trường Python ở mục 5. Kết quả: **271 kiểm thử đạt**, 12,017 giây, mã thoát 0. Toàn bộ đầu ra lưu tại `results/local-tests-before-teastore-remediation-20261208-01.txt`. Đây là kiểm thử cục bộ; không thay thế xác minh bản vá trên Kubernetes. Những dòng JSON báo rejected/failed trong đầu ra thuộc các ca kiểm thử từ chối có chủ đích; kết luận của unittest là `OK`.
