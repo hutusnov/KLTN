@@ -1,16 +1,16 @@
 # Báo cáo tiến độ thực nghiệm NetPolGuard
 
-Trạng thái mới nhất: đã hậu kiểm **5/6 cặp đo** theo môi trường khóa phiên bản; xem [kết quả cặp 5](sprint-6/ket-qua-cap-5-moi-truong-khoa.md). Cặp 5 đã xuất bằng chứng và xác nhận thu hồi độc lập. Bảng bốn cặp bên dưới là mốc tổng hợp trước đó; chưa cập nhật thống kê toàn cohort khi còn thiếu cặp 6.
+Trạng thái mới nhất: đã hậu kiểm riêng **6/6 cặp đo** theo môi trường khóa phiên bản; xem [kết quả cặp 6](sprint-6/ket-qua-cap-6-moi-truong-khoa.md). Cặp 6 đã xuất bằng chứng, mã băm khớp, biên nhận workflow ghi máy terminated; kiểm kê AWS độc lập còn chờ kết nối MCP. Bộ tổng hợp sáu cặp đang kiểm tra dữ liệu thô, chưa công bố thống kê toàn bộ.
 
 Tra cứu thao tác thực tế: [nhật ký lệnh và script](nhat-ky-lenh-thuc-nghiem.md), gồm tham số các lượt chạy, hậu kiểm, tải bằng chứng và thu hồi lab.
 
-Bảng đối chiếu ở mốc bốn cặp: [tổng hợp tạm bốn cặp TeaStore](sprint-6/tong-hop-tam-bon-cap-teastore.md). Bộ ghép này đã qua hậu kiểm, nhưng chưa chứa cặp 5 đã hoàn tất sau đó. Cặp 6 đang chạy; chưa có kết luận ưu thế hiệu năng.
+Bảng đối chiếu ở mốc bốn cặp: [tổng hợp tạm bốn cặp TeaStore](sprint-6/tong-hop-tam-bon-cap-teastore.md). Đây là mốc lịch sử, chưa chứa cặp 5 và 6 đã hoàn tất sau đó; không dùng bảng này làm thống kê toàn bộ sáu cặp.
 
-Bản tạm cập nhật ngày 08/12/2026. Đây là đầu mối để đọc và trình bày tiến độ; các báo cáo chi tiết và dữ liệu gốc được dẫn ở cuối từng phần. Chỉ ghi hoàn tất khi có kết quả đã kiểm tra. Lượt đang chạy không được tính là kết quả đạt.
+Bản tạm cập nhật ngày 09/12/2026. Đây là đầu mối để đọc và trình bày tiến độ; các báo cáo chi tiết và dữ liệu gốc được dẫn ở cuối từng phần. Chỉ ghi hoàn tất khi có kết quả đã kiểm tra. Lượt đang chạy không được tính là kết quả đạt.
 
 ## 1. Đã làm đến đâu?
 
-NetPolGuard đã chạy thăm dò kết nối thật trên Kubernetes/Cilium trong lab AWS, tạo kết quả quan sát và so sánh với yêu cầu kết nối. Đã xác minh khắc phục theo quy tắc trên ca nhiều cổng; hồ sơ mô hình cục bộ cũng có hai ca phát triển đã được xác minh runtime. Với TeaStore, đã hậu kiểm năm trong sáu cặp đo theo môi trường khóa phiên bản, ngoài một cặp làm nóng không tính vào thống kê. Hai cặp chẩn đoán cũ khác môi trường được lưu riêng. Cặp 5 đã hậu kiểm, xuất bằng chứng và xác nhận thu hồi độc lập; cặp 6 đang chạy. Hai suite xác minh bản vá TeaStore đã qua kiểm thử cục bộ nhưng chưa chạy trên cụm.
+NetPolGuard đã chạy thăm dò kết nối thật trên Kubernetes/Cilium trong lab AWS, tạo kết quả quan sát và so sánh với yêu cầu kết nối. Đã xác minh khắc phục theo quy tắc trên ca nhiều cổng; hồ sơ mô hình cục bộ cũng có hai ca phát triển đã được xác minh runtime. Với TeaStore, đã hậu kiểm riêng sáu cặp đo theo môi trường khóa phiên bản, ngoài một cặp làm nóng không tính vào thống kê. Hai cặp chẩn đoán cũ khác môi trường được lưu riêng. Cặp 6 có biên nhận thu hồi của workflow, chưa kiểm kê độc lập. Hai bộ kiểm thử xác minh bản vá TeaStore đã qua kiểm thử cục bộ nhưng chưa chạy trên cụm.
 
 Chưa hoàn thành đánh giá hiệu năng có lặp trong môi trường mới hoặc đánh giá độ chính xác với nhãn được duyệt độc lập. Chưa đủ bằng chứng kết luận change-aware nhanh hơn đáng kể, mô hình tốt hơn quy tắc, hoặc hiệu quả chi phí trong doanh nghiệp.
 
@@ -20,9 +20,9 @@ Chưa hoàn thành đánh giá hiệu năng có lặp trong môi trường mới
 | Khắc phục theo quy tắc, bảo toàn quyền ở cổng khác | Đã xác minh ca TCP/8080 và TCP/9090 | Một ca phát triển, không phải tỷ lệ thành công tổng quát |
 | Mô hình cục bộ đề xuất bản vá | Có hai ca phát triển đã qua xác minh runtime | Không phải tập kiểm tra độc lập; chưa huấn luyện mô hình riêng |
 | Nền TeaStore | Hiệu chuẩn 21/21 quan hệ khớp; các cặp đo có baseline trước/sau | TAM là tập kết nối khai báo, không bao phủ toàn bộ nghiệp vụ |
-| So sánh full-matrix/change-aware | Năm cặp mới đã hậu kiểm; mỗi chiến lược đều dùng 21 probe | Chưa giảm số probe; chưa hoàn tất sáu cặp. Hai cặp cũ khác môi trường không tính chung |
-| Môi trường mới | Snapshot Ubuntu + khóa Python; mười hai bản ghi của làm nóng và cặp 1–5 khớp | Chưa chứng minh toàn bộ máy chủ tương đương; tiếp tục kiểm tra từng lượt |
-| Kiểm thử phần mềm | 262 kiểm thử cục bộ đạt tại commit `c0666218` | Không đồng nghĩa 262 ca thực nghiệm; thay đổi snapshot sau đó được kiểm tra Bash và chạy lab |
+| So sánh full-matrix/change-aware | Sáu cặp mới đã hậu kiểm riêng; mỗi chiến lược đều dùng 21 probe | Chưa giảm số probe; bộ tổng hợp đang xử lý. Hai cặp cũ khác môi trường không tính chung |
+| Môi trường mới | Snapshot Ubuntu + khóa Python; 14 bản ghi của làm nóng và cặp 1–6 khớp | Chưa chứng minh toàn bộ máy chủ tương đương |
+| Kiểm thử phần mềm | 271 kiểm thử cục bộ đạt tại commit `ca7cc7c6` | Không đồng nghĩa 271 ca thực nghiệm trên cụm; đầu ra lưu trong results |
 
 ## 2. Thử trên nền nào, cấu hình bao nhiêu?
 
