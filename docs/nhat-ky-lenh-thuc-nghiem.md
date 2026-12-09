@@ -1,5 +1,11 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Khởi chạy xác minh khắc phục thiếu quyền TeaStore — 09/12/2026
+
+Sau đăng nhập lại, STS xác nhận project `121378765151`. DescribeInstances theo tag Project=NetPolGuard, Environment=github-ci trả rỗng; DescribeVolumes lọc ổ cặp 6 trả rỗng lúc 01:06:45 UTC. Biên nhận độc lập lưu `results/teastore-locked-pair-6-48097466022/cleanup-independent.json`; điểm chờ kiểm kê cặp 6 đã được giải quyết.
+
+GET mười lượt workflow gần nhất đều completed; quyền triển khai chỉ còn main. Đã tạo quyền nhánh tạm `70123542`, dispatch đúng một lần với ref=feature/remediation-multiport, suite=teastore-remediation-under, pair_index=0, các trường PR/recovery để trống. Lượt [48202052495](https://github.com/hutusnov/KLTN/actions/runs/48202052495), nguồn `ac91b4c15f8725688372c651d02485cc5a2c2db9`, đã xác nhận in_progress. Chưa có kết quả khắc phục; phải tải bằng chứng, kiểm tra cleanup và gỡ quyền tạm sau lượt này. Không chạy mô hình hoặc tự động hợp nhất bản vá.
+
 ## Hoàn tất bộ tổng hợp sáu cặp
 
 Tiến trình tổng hợp đã kết thúc mã 0; `results/teastore-locked-pairs-1-6-summary-20261209-01.json` chấp nhận đủ sáu cặp, `excluded=[]`, loại lượt làm nóng. Đã đọc thống kê count/median/Q1/Q3/IQR và ghi [báo cáo tổng hợp](sprint-6/tong-hop-sau-cap-teastore.md). Không chạy lại phép đo. Kiểm tra kết nối MCP riêng chỉ gọi initialize/tools-list, không thao tác AWS; chưa nhận được danh sách công cụ sử dụng được.
