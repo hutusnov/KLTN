@@ -19,4 +19,4 @@ Dữ liệu tại `results/teastore-locked-pair-6-48097466022/`; `paired-summary
 
 Biên nhận cleanup ghi exported=true và EC2 `i-0f0c8713532ad49b6` terminated, kèm ổ `vol-0d609ee682e2f2172`. Quyền nhánh tạm `70060746` đã gỡ sau khi xác minh tên nhánh. Chưa kiểm kê EC2/EBS độc lập sau cleanup vì AWS MCP trả lỗi công cụ không tồn tại; không suy toàn project không còn chi phí.
 
-Đã hậu kiểm riêng đủ 6/6 cặp. Bộ gộp mới `results/teastore-locked-pairs-1-6-merged-20261209-01/merge.json` giữ nguyên định nghĩa `984aabf326902373eb9efaab4de915c4c6c7e1f4648509896720a084f02bcba3`, có 14 bản ghi Python/thư viện khớp, không thiếu. Điều này không chứng minh mọi điều kiện máy chủ tương đương. Thống kê toàn bộ đang xử lý; lượt xác minh khắc phục TeaStore vẫn chưa chạy.
+Đã hậu kiểm riêng đủ 6/6 cặp. Bộ gộp mới `results/teastore-locked-pairs-1-6-merged-20261209-01/merge.json` giữ nguyên định nghĩa `984aabf326902373eb9efaab4de915c4c6c7e1f4648509896720a084f02bcba3`, có 14 bản ghi Python/thư viện khớp, không thiếu. Điều này không chứng minh mọi điều kiện máy chủ tương đương. Đã hoàn tất [thống kê sáu cặp](tong-hop-sau-cap-teastore.md); lượt xác minh khắc phục TeaStore vẫn chưa chạy.

@@ -2,7 +2,7 @@
 
 ## Trạng thái thực hiện và cách đọc tài liệu
 
-Cập nhật ngày 08/12/2026: đã hậu kiểm 5/6 cặp theo môi trường khóa phiên bản; cặp 6 đang chạy, chưa được tính hoàn tất. Xem [báo cáo cặp 5](ket-qua-cap-5-moi-truong-khoa.md) và [tiến độ tổng hợp](../bao-cao-tien-do-thuc-nghiem.md). Lượt làm nóng bị loại khỏi thống kê; hai cặp cũ khác môi trường được giữ riêng. Chưa kết luận ưu thế hiệu năng hoặc nghiệm thu độ chính xác khi nhãn độc lập còn pending.
+Cập nhật ngày 09/12/2026: đã hậu kiểm và tổng hợp đủ 6/6 cặp theo môi trường khóa phiên bản; xem [báo cáo sáu cặp](tong-hop-sau-cap-teastore.md). Lượt làm nóng bị loại khỏi thống kê; hai cặp cũ khác môi trường được giữ riêng. Chưa kết luận ưu thế hiệu năng hoặc nghiệm thu độ chính xác khi nhãn độc lập còn pending.
 
 Các mục thiết kế và ghi chép hiện thực bên dưới giữ bối cảnh chuẩn bị ban đầu. Hiện đã có [lượt hiệu chuẩn TeaStore](ket-qua-hieu-chuan-teastore.md) với 21/21 quan hệ khớp và [cặp làm nóng](ket-qua-cap-lam-nong-teastore.md). Cặp làm nóng không được đưa vào thống kê chính thức. Cặp đo số 1 đã [phục hồi dữ liệu và kiểm tra bằng bộ tổng hợp](phuc-hoi-cap-1-teastore.md), được chấp nhận ở mức chẩn đoán; cả hai chiến lược dùng 21 probe. Vì vậy mục này chưa hoàn tất sáu cặp đo, chưa xác nhận ưu thế hiệu năng hoặc độ chính xác của change-aware.
 
