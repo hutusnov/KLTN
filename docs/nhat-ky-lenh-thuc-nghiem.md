@@ -1,5 +1,9 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Hoàn tất bộ tổng hợp sáu cặp
+
+Tiến trình tổng hợp đã kết thúc mã 0; `results/teastore-locked-pairs-1-6-summary-20261209-01.json` chấp nhận đủ sáu cặp, `excluded=[]`, loại lượt làm nóng. Đã đọc thống kê count/median/Q1/Q3/IQR và ghi [báo cáo tổng hợp](sprint-6/tong-hop-sau-cap-teastore.md). Không chạy lại phép đo. Kiểm tra kết nối MCP riêng chỉ gọi initialize/tools-list, không thao tác AWS; chưa nhận được danh sách công cụ sử dụng được.
+
 ## Hậu kiểm cặp 6 và gộp sáu cặp — 09/12/2026
 
 GET workflow `48097466022`: completed/success. Đã tải artifact lab `16188350593` và cleanup `16187971429`, giải nén vào `results/teastore-locked-pair-6-48097466022`. `Get-FileHash .../lab/evidence.tar.gz -Algorithm SHA256` khớp biên nhận. GET xác minh tên quyền nhánh tạm `70060746`, sau đó DELETE quyền này thành công.

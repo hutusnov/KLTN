@@ -1,5 +1,7 @@
 # Báo cáo tiến độ thực nghiệm NetPolGuard
 
+**Kết quả tổng hợp mới nhất:** [sáu cặp TeaStore](sprint-6/tong-hop-sau-cap-teastore.md) đã xử lý xong, cả sáu cặp được chấp nhận, loại lượt làm nóng. Trung vị thời gian full-matrix/change-aware: 97,371/96,190 giây; trung vị mức giảm trong từng cặp: 0,648%; cả hai vẫn dùng 21 probe. Chưa có bằng chứng tăng tốc đáng kể. Thông tin “đang tổng hợp” bên dưới mô tả mốc trước khi hậu kiểm toàn bộ hoàn tất.
+
 Trạng thái mới nhất: đã hậu kiểm riêng **6/6 cặp đo** theo môi trường khóa phiên bản; xem [kết quả cặp 6](sprint-6/ket-qua-cap-6-moi-truong-khoa.md). Cặp 6 đã xuất bằng chứng, mã băm khớp, biên nhận workflow ghi máy terminated; kiểm kê AWS độc lập còn chờ kết nối MCP. Bộ tổng hợp sáu cặp đang kiểm tra dữ liệu thô, chưa công bố thống kê toàn bộ.
 
 Tra cứu thao tác thực tế: [nhật ký lệnh và script](nhat-ky-lenh-thuc-nghiem.md), gồm tham số các lượt chạy, hậu kiểm, tải bằng chứng và thu hồi lab.
