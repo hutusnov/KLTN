@@ -1,5 +1,18 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Tổng hợp tự động bằng chứng khắc phục TeaStore
+
+Thêm `scripts/summarize_teastore_remediation.py`, chỉ đọc dữ liệu thô và ghi tệp dẫn xuất mới (từ chối ghi đè). Script ghi số Pod quan sát tách biệt số replica mong muốn/sẵn sàng; lấy cổng, ảnh, requests/limits, phiên bản nút và thống kê bốn pha. Lưu mã băm nguồn; verdict trong dữ liệu chỉ được chép lại, không tự chứng nhận kết quả khắc phục.
+
+Đã chạy với `PYTHONPATH=src`:
+
+```powershell
+python -m unittest tests.test_teastore_remediation_summary -q
+python scripts/summarize_teastore_remediation.py --input results/teastore-remediation-under-48202052495/lab/evidence/runtime/teastore-remediation-under --output results/teastore-remediation-under-48202052495/descriptive-summary-20261210.json
+```
+
+Hai kiểm thử đạt; lệnh tổng hợp mã thoát 0. Hậu kiểm tệp kết quả: nền 21 khớp, lỗi 20 khớp/1 thiếu quyền, mỗi pha 63 lần thử; thiếu cả báo cáo trước/sau bản vá nên `allFourRuntimeReportsQualified=false`, verdict runner/verifier null. Inventory có 10 Pod trong namespace, chưa có số Pod toàn cụm. Đây là xử lý lại bằng chứng cũ, không tăng số ca thực nghiệm.
+
 ## Bổ sung số đo cho các lượt khắc phục tiếp theo
 
 Runner TeaStore ghi chênh lệch bộ đếm `os.times().children_user/children_system` trước/sau từng lệnh vào `commands[].childProcessResources`. Phạm vi là CPU của tiến trình con đã được hệ điều hành thu hồi; gồm công cụ cục bộ của lệnh nhưng không gồm Pod từ xa, tiến trình cha hoặc toàn máy. Khi một nhánh tiến trình còn chạy, số đo này không bao phủ nhánh đó. Chưa đo RAM; nền tảng ngoài Linux ghi unavailable/null, không ghi số 0 giả. Bổ sung `kubectl ... get pods -A -o json` sau khi ứng dụng sẵn sàng, trước thăm dò, để ghi số Pod toàn cụm ở đúng một thời điểm; đây không phải số Pod cực đại.

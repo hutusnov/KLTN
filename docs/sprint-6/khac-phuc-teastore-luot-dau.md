@@ -22,4 +22,6 @@ Probe mặc định giới hạn CPU 100m; cohort hiệu năng trước dùng 10
 
 Dữ liệu: `results/teastore-remediation-under-48202052495/`. Artifact lab `16238499472`, cleanup `16238704270`; SHA-256 gói xuất `9db873177babd145804700f53199a0b4f9d41a8c928bae9f81d70b6c350b54f7` khớp biên nhận. Có cấu hình nút/cụm, inventory ứng dụng, đầu vào, báo cáo nền/lỗi và đề xuất. Không ghi đè dữ liệu lượt này.
 
+Bản tổng hợp dẫn xuất: `descriptive-summary-20261210.json` trong thư mục trên, tạo bằng `scripts/summarize_teastore_remediation.py`. Script ghi mã băm từng tệp đã đọc, 10 Pod ứng dụng/đối chứng tại thời điểm kiểm kê, replica và cổng từng thành phần, kết quả và thời gian hai pha; các pha xác minh thiếu dữ liệu giữ null. Không có ảnh chụp Pod toàn cụm của lượt này nên không suy số đó từ replica hoặc từ lượt khác. Bản tổng hợp không thay thế bộ xác minh bản vá.
+
 Biên nhận cleanup: exported=true, EC2 `i-06d2f5ad78f64a022` terminated, ổ `vol-00c0e51a73730f01b`. Quyền nhánh tạm `70123542` đã gỡ sau khi kiểm tra đúng tên. Hậu kiểm độc lập bằng AWS CLI ngày 10/12/2026 không còn tìm thấy máy và ổ này; xem `results/teastore-remediation-under-48202052495/cleanup-independent-20261210-02.json`. Kết luận chỉ áp dụng cho tài nguyên của lượt này, không phải toàn bộ chi phí project.
