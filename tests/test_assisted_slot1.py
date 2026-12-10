@@ -11,6 +11,19 @@ spec.loader.exec_module(module)
 
 
 class AssistedSlotTests(unittest.TestCase):
+    def test_second_slot_stays_unsigned_and_non_independent(self):
+        packet = ROOT / 'results/extended-v2-review-20261210-01'
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / 'slot2'
+            module.complete(packet, output, slot='slot-2')
+            form = json.loads((output / 'teastore.json').read_text(encoding='utf-8'))
+            self.assertEqual(form['reviewSlot'], 'slot-2')
+            self.assertIsNone(form['reviewer'])
+            self.assertFalse(form['evaluationEligible'])
+            self.assertEqual(form['reviewMode'], 'assisted-non-independent-draft')
+            with self.assertRaises(ValueError):
+                module.complete(packet, Path(temp) / 'invalid', slot='../slot-1')
+
     def test_complete_answers_do_not_claim_independent_approval(self):
         packet = ROOT / 'results/extended-v2-review-20261210-01'
         before = (packet / 'forms/slot-1/teastore.json').read_bytes()

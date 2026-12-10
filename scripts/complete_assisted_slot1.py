@@ -34,7 +34,9 @@ def save(path, value):
         stream.write('\n')
 
 
-def complete(packet, output):
+def complete(packet, output, *, slot='slot-1'):
+    if slot not in ('slot-1', 'slot-2'):
+        raise ValueError('Unknown review slot')
     # Verify the packet bytes before deriving answers from snapshots.
     for name, expected in read(packet / 'artifact-hashes.json').items():
         if hashlib.sha256((packet / name).read_bytes()).hexdigest() != expected:
@@ -43,13 +45,13 @@ def complete(packet, output):
     summary = []
     for app in ('teastore', 'online-boutique'):
         inputs = packet / 'inputs' / app
-        form = read(packet / 'forms/slot-1' / (app + '.json'))
+        form = read(packet / 'forms' / slot / (app + '.json'))
         if hashlib.sha256((inputs / 'input-hashes.json').read_bytes()).hexdigest() != form['inputManifestSha256']:
             raise ValueError('Form/input mismatch')
         data = {name: read(inputs / (name + '.json')) for name in ('app', 'baseline', 'control-policies', 'tam')}
         data['profile'] = {'namespace': data['tam']['workloads'][0]['namespace']}
         baseline = model.reference_labels(data, data['baseline']['items'])
-        form.update(reviewMode='assisted-non-independent-draft', reviewer=None, reviewedAt=None,
+        form.update(reviewMode='assisted-non-independent-draft', reviewSlot=slot, reviewer=None, reviewedAt=None,
                     preparedAt=datetime.now(timezone.utc).isoformat(),
                     humanConfirmationRequired=True,
                     priorExposureToCandidateLabels='Đã xem nhãn ứng viên và lời giải mẫu; bản điền có hỗ trợ, không phải rà soát mù.',
@@ -74,7 +76,7 @@ def complete(packet, output):
                             'affected': affected, **counts,
                             'candidateAgreement': labels == candidate[case['caseId']]['expected']['labels']})
         save(output / (app + '.json'), form)
-    save(output / 'summary.json', {'reviewMode': 'assisted-non-independent-draft', 'runtimeExecuted': False,
+    save(output / 'summary.json', {'reviewMode': 'assisted-non-independent-draft', 'reviewSlot': slot, 'runtimeExecuted': False,
                                   'humanReviewerCount': 0, 'evaluationEligible': False, 'cases': summary})
     return summary
 
@@ -84,7 +86,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--packet', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--slot', choices=('slot-1', 'slot-2'), default='slot-1')
     args = parser.parse_args()
-    rows = complete(args.packet, args.output)
+    rows = complete(args.packet, args.output, slot=args.slot)
     print(json.dumps({'cases': len(rows), 'candidateAgreement': sum(r['candidateAgreement'] for r in rows),
                       'humanReviewerCount': 0, 'runtimeExecuted': False}))
