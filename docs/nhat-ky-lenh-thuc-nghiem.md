@@ -1,5 +1,11 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Bổ sung số đo cho các lượt khắc phục tiếp theo
+
+Runner TeaStore ghi chênh lệch bộ đếm `os.times().children_user/children_system` trước/sau từng lệnh vào `commands[].childProcessResources`. Phạm vi là CPU của tiến trình con đã được hệ điều hành thu hồi; gồm công cụ cục bộ của lệnh nhưng không gồm Pod từ xa, tiến trình cha hoặc toàn máy. Khi một nhánh tiến trình còn chạy, số đo này không bao phủ nhánh đó. Chưa đo RAM; nền tảng ngoài Linux ghi unavailable/null, không ghi số 0 giả. Bổ sung `kubectl ... get pods -A -o json` sau khi ứng dụng sẵn sàng, trước thăm dò, để ghi số Pod toàn cụm ở đúng một thời điểm; đây không phải số Pod cực đại.
+
+Đã chạy `python -m unittest tests.test_teastore_remediation_runner tests.test_aws_ci_lab -q` với `PYTHONPATH=src`: 18 kiểm thử đạt. Có ca kiểm tra chênh lệch CPU theo từng lệnh khi thất bại và trường hợp không hỗ trợ đo. Các dòng từ chối context/dừng lab là đầu ra kiểm thử giả lập, không phải thao tác lên lab thật. Thay đổi này không có trong nguồn `1760e910` của lượt đang chạy `48472572632`, không bổ sung ngược số đo cho dữ liệu cũ.
+
 ## Khởi chạy lại ca thiếu quyền — 10/12/2026
 
 Sau `aws login --profile netpolguard-team`, STS xác nhận project `121378765151`. Trước dispatch, kiểm kê không có lab CI đang tồn tại; không khởi động lại lượt thất bại. GET các lượt workflow xác nhận không có lượt đang chạy, tạo quyền môi trường tạm `70298693` cho `feature/remediation-multiport`, POST dispatch đúng một lần với suite=teastore-remediation-under, pair_index=0, các trường PR/recovery trống. Lượt `48472572632` chạy nguồn `1760e9106bf750e46209d1cfd8926a906412385e`.

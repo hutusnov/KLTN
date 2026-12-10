@@ -51,7 +51,11 @@ class TeaStoreRemediationRunnerTests(unittest.TestCase):
                 self.assertIn('create', command)
                 return SimpleNamespace(returncode=1, stdout='', stderr='already exists')
 
-            with patch('scripts.run_teastore_remediation.subprocess.run', side_effect=execute):
+            counters = [SimpleNamespace(children_user=u, children_system=s)
+                        for u, s in [(10, 2), (12, 3), (12, 3), (12.5, 3.25)]]
+            with patch('scripts.run_teastore_remediation.subprocess.run', side_effect=execute), \
+                 patch('scripts.run_teastore_remediation.sys.platform', 'linux'), \
+                 patch('scripts.run_teastore_remediation.os.times', side_effect=counters):
                 code = main(['--context', 'kind-netpolguard-aws', '--kubeconfig', 'test-only',
                              '--bundle', str(SOURCE), '--case', 'peer-mismatch', '--output', str(out)])
             result = json.loads((out / 'verification.json').read_text())
@@ -59,3 +63,25 @@ class TeaStoreRemediationRunnerTests(unittest.TestCase):
             self.assertFalse(result['passed'])
             self.assertFalse(result['namespaceDeleted'])
             self.assertFalse(any('delete' in c or 'apply' in c for c in commands))
+            first, failed = result['commands']
+            self.assertEqual(first['childProcessResources']['cpuUserSeconds'], 2)
+            self.assertEqual(failed['childProcessResources']['cpuUserSeconds'], 0.5)
+            self.assertEqual(failed['childProcessResources']['cpuSystemSeconds'], 0.25)
+            self.assertEqual(failed['childProcessResources']['scope'], 'reaped-child-processes')
+            self.assertFalse(failed['childProcessResources']['memoryMeasured'])
+            progress = json.loads((out / 'progress.json').read_text())
+            self.assertEqual(progress['commands'], result['commands'])
+
+    def test_unsupported_platform_does_not_report_zero_cpu(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch('scripts.run_teastore_remediation.sys.platform', 'win32'), \
+             patch('scripts.run_teastore_remediation.os.times') as counters, \
+             patch('scripts.run_teastore_remediation.subprocess.run', side_effect=OSError('unavailable')):
+            out = Path(tmp) / 'run'
+            self.assertEqual(main(['--context', 'kind-netpolguard-aws', '--kubeconfig', 'test-only',
+                                   '--bundle', str(SOURCE), '--case', 'peer-mismatch', '--output', str(out)]), 1)
+            record = json.loads((out / 'verification.json').read_text())['commands'][0]
+            self.assertFalse(record['childProcessResources']['available'])
+            self.assertIsNone(record['childProcessResources']['cpuUserSeconds'])
+            self.assertIsNone(record['childProcessResources']['cpuSystemSeconds'])
+            counters.assert_not_called()

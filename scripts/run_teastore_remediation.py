@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -48,15 +49,28 @@ def main(argv=None):
 
     def run(command, name, allowed=(0,), document=None, timeout=900):
         started = time.monotonic()
+        cpu_start = os.times() if sys.platform.startswith('linux') else None
         try:
             response = subprocess.run(command, input=json.dumps(document) if document else None,
                                       capture_output=True, text=True, timeout=timeout, cwd=root)
             code, stdout, stderr = response.returncode, response.stdout, response.stderr
         except (OSError, subprocess.TimeoutExpired) as exc:
             code, stdout, stderr = 124, '', str(exc)
+        cpu_end = os.times() if cpu_start is not None else None
+        usage = {'scope': 'reaped-child-processes',
+                 'excludes': ['parent runner', 'remote probe Pods', 'application Pods', 'cluster services'],
+                 'cpuUserSeconds': None, 'cpuSystemSeconds': None,
+                 'available': cpu_start is not None,
+                 'memoryMeasured': False}
+        if cpu_start is not None:
+            usage.update(cpuUserSeconds=cpu_end.children_user - cpu_start.children_user,
+                         cpuSystemSeconds=cpu_end.children_system - cpu_start.children_system)
+        else:
+            usage['unavailableReason'] = 'Child CPU accounting is enabled only on Linux'
         (out / (name + '.txt')).write_text(stdout + '\n' + stderr, encoding='utf-8')
         result['commands'].append({'step': name, 'argv': command, 'exitCode': code,
-                                   'elapsedSeconds': time.monotonic() - started, 'timeoutSeconds': timeout})
+                                   'elapsedSeconds': time.monotonic() - started, 'timeoutSeconds': timeout,
+                                   'childProcessResources': usage})
         (out / 'progress.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
         if code not in allowed:
             raise ValueError(name + ' failed')
@@ -92,6 +106,7 @@ def main(argv=None):
             run(kube + ['apply', '-f', str(fixture / (name + '.json'))], 'deploy-' + name)
         run(kube + ['rollout', 'status', 'deployment', '-n', ns, '--timeout=600s'], 'ready')
         run(kube + ['get', 'nodes', '-o', 'json'], 'nodes')
+        run(kube + ['get', 'pods', '-A', '-o', 'json'], 'cluster-pods-before-probing')
         run(kube + ['get', 'daemonsets,deployments', '-n', 'kube-system', '-o', 'json'], 'cluster-components')
         run(kube + ['get', 'pods,deployments,services', '-n', ns, '-o', 'json'], 'inventory')
         probe('baseline', {r['id']: 'match' for r in tam['relations']})
