@@ -141,16 +141,19 @@ def wait_ready(instance_id):
     raise TimeoutError('Bootstrap deadline exceeded')
 
 
-def upload_source(instance_id, out, source_ref='HEAD'):
+def upload_source(instance_id, out, source_ref='HEAD', *, extended_batch=False):
     archive = out / 'source.tar.gz'
     commit = subprocess.check_output(['git', 'rev-parse', source_ref + '^{commit}'], cwd=ROOT, text=True).strip()
+    extra_paths = ['benchmarks/extended-candidates-v2',
+                   'benchmarks/applications/online-boutique/source-lock.json',
+                   'benchmarks/applications/online-boutique/image-lock.json'] if extended_batch else []
     subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(archive), commit,
                     'src', 'scripts', 'examples/runtime',
                     'experiments/configs/remediation-multiport-development',
                     'benchmarks/applications/teastore/generated',
                     'benchmarks/applications/teastore/source-lock.json',
                     'benchmarks/applications/teastore/image-lock.json',
-                    'pyproject.toml', 'requirements.lock'],
+                    'pyproject.toml', 'requirements.lock'] + extra_paths,
                    cwd=ROOT, check=True, timeout=60)
     raw = archive.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -179,8 +182,15 @@ def pair_index():
     return value
 
 
+def batch_parameters():
+    values = (os.environ.get('NPG_BATCH_APP', ''), os.environ.get('NPG_BATCH_STRATEGY', ''), os.environ.get('NPG_BATCH_INDEX', ''))
+    if values[0] not in ('teastore', 'online-boutique') or values[1] not in ('full-matrix', 'change-aware') or values[2] not in ('1', '2', '3'):
+        raise ValueError('Invalid diagnostic batch parameters')
+    return values
+
+
 def execute_lab(instance_id, suite='regression'):
-    if suite not in ('regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair', 'teastore-remediation-under', 'teastore-remediation-over'):
+    if suite not in ('regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair', 'teastore-remediation-under', 'teastore-remediation-over', 'rq-batch'):
         raise ValueError('Unknown runtime suite')
     runner = 'run_remediation_lab.py' if suite.startswith('remediation') else 'run_s2_lab.py'
     destination = REMOTE + '/runtime/remediation' if suite.startswith('remediation') else REMOTE + '/runtime'
@@ -191,6 +201,11 @@ def execute_lab(instance_id, suite='regression'):
         runner = 'run_teastore_calibration.py'
         destination = REMOTE + '/runtime/teastore-calibration'
     extra = ' --proposals examples/runtime/model-proposals' if suite == 'remediation-model' else ''
+    if suite == 'rq-batch':
+        app, strategy, batch = batch_parameters()
+        runner = 'run_extended_batch.py'
+        destination = REMOTE + '/runtime/rq-batch'
+        extra = f' --execute --application {app} --strategy {strategy} --batch {batch}'
     if suite == 'teastore-pair':
         runner = 'run_teastore_pair.py'
         destination = REMOTE + '/runtime/teastore-pair'
@@ -295,6 +310,10 @@ def recover_lab(out, run):
 
 
 def run_lab(out, run, source_ref='HEAD', pr_metadata=None, suite='regression'):
+    if suite == 'rq-batch':
+        batch_parameters()
+        if pr_metadata:
+            raise ValueError('Diagnostic batch cannot publish PR acceptance')
     if suite == 'teastore-pair':
         pair_index()  # Validate before creating any resource.
     out.mkdir(parents=True, exist_ok=False)
@@ -305,7 +324,7 @@ def run_lab(out, run, source_ref='HEAD', pr_metadata=None, suite='regression'):
     try:
         instance_id = provision(out, run, extended_remediation=suite in ('teastore-remediation-under', 'teastore-remediation-over'))
         wait_ready(instance_id)
-        upload_source(instance_id, out, source_ref)
+        upload_source(instance_id, out, source_ref, extended_batch=suite == 'rq-batch')
         result = execute_lab(instance_id, suite)
         write(out / 'ssm-runtime.json', result)
         success = result['Status'] == 'Success'
@@ -372,7 +391,7 @@ def main():
     parser.add_argument('--artifact-id', default='')
     parser.add_argument('--source-ref', default='HEAD')
     parser.add_argument('--pr-metadata')
-    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair', 'teastore-remediation-under', 'teastore-remediation-over'], default='regression')
+    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair', 'teastore-remediation-under', 'teastore-remediation-over', 'rq-batch'], default='regression')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+-[0-9]+', args.run):
         parser.error('Invalid run identifier')

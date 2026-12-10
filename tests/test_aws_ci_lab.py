@@ -8,6 +8,26 @@ from scripts import aws_ci_lab as lab
 
 
 class AwsCiLabTests(unittest.TestCase):
+    def test_diagnostic_batch_uses_validated_parameters_and_existing_deadline(self):
+        env = {'NPG_BATCH_APP': 'online-boutique', 'NPG_BATCH_STRATEGY': 'change-aware', 'NPG_BATCH_INDEX': '2'}
+        with patch.dict(lab.os.environ, env), patch.object(lab, 'send', return_value='command') as send, \
+                patch.object(lab, 'wait_command', return_value={'Status': 'Success'}) as wait:
+            lab.execute_lab('i-test', 'rq-batch')
+            self.assertIn('scripts/run_extended_batch.py', send.call_args.args[1])
+            self.assertIn('--execute --application online-boutique --strategy change-aware --batch 2', send.call_args.args[1])
+            self.assertEqual(send.call_args.args[2], 2100)
+            wait.assert_called_once_with('i-test', 'command', 2190)
+
+    def test_invalid_batch_or_pr_metadata_refused_before_provision(self):
+        valid = {'NPG_BATCH_APP': 'teastore', 'NPG_BATCH_STRATEGY': 'full-matrix', 'NPG_BATCH_INDEX': '1'}
+        for env, metadata in ((dict(valid, NPG_BATCH_INDEX='1; echo invalid'), None), (valid, 'pr.json')):
+            with tempfile.TemporaryDirectory() as temp, patch.dict(lab.os.environ, env), patch.object(lab, 'provision') as provision:
+                output = Path(temp) / 'new'
+                with self.assertRaises(ValueError):
+                    lab.run_lab(output, '123-1', suite='rq-batch', pr_metadata=metadata)
+                provision.assert_not_called()
+                self.assertFalse(output.exists())
+
     def test_provision_retains_persistent_stop_for_both_runtime_budgets(self):
         import base64
         for extended, minutes in ((False, 90), (True, 120)):
