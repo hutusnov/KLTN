@@ -19,6 +19,19 @@ class DedicatedTests(unittest.TestCase):
             "ingress": [{"from": [{"podSelector": {"matchLabels": {"app": "frontend"}}}],
                          "ports": [{"port": 8080, "protocol": "TCP"}]}]}}
 
+    def test_probe_cpu_configuration_preserves_other_isolation_settings(self):
+        source = {"name": "original", "namespace": "demo", "uid": "u", "node": "node", "labels": {"app": "front"}}
+        raw = {"spec": {"serviceAccountName": "front"}}
+        default = pod_manifest(source, raw, "run", "probe")
+        configured = pod_manifest(source, raw, "run", "probe", cpu_limit="1000m")
+        self.assertEqual(default["spec"]["containers"][0]["resources"]["limits"]["cpu"], "100m")
+        configured["spec"]["containers"][0]["resources"]["limits"]["cpu"] = "100m"
+        self.assertEqual(configured, default)
+        client = unittest.mock.Mock()
+        with self.assertRaisesRegex(ValidationError, "CPU limit"):
+            dedicated_probe({}, client, "lab", probe_cpu_limit="unlimited")
+        client.run.assert_not_called()
+
     def repository(self, policy):
         rule = translate(policy)
         rule["labels"] = [{"key": "io.cilium.k8s.policy.uid", "value": "policy-1"},

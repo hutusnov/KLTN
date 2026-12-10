@@ -29,6 +29,7 @@ def main(argv=None) -> int:
     runtime.add_argument('--baseline-tam')
     runtime.add_argument('--default-namespace', default='default')
     runtime.add_argument('--output', required=True, help='New directory for OAM, report and raw evidence')
+    runtime.add_argument('--probe-cpu-limit', choices=('100m', '500m', '1000m'), default='100m')
     runtime.add_argument('--attempts', type=int, default=3, choices=range(1, 6))
     runtime.add_argument('--timeout', type=float, default=2)
     runtime.add_argument('--wait-timeout', type=float, default=180)
@@ -109,7 +110,7 @@ def main(argv=None) -> int:
                 relation_ids=[r['relationId'] for r in logical_plan['selectedRelations']], strategy=args.strategy,
                 allowed_namespaces=args.allowed_namespaces, max_probe_pods=args.max_probe_pods,
                 max_measurement_attempts=args.max_measurement_attempts,
-                max_total_attempts=args.max_total_attempts)
+                max_total_attempts=args.max_total_attempts, probe_cpu_limit=args.probe_cpu_limit)
             for name, value in [('tam', tam), ('oam', oam), ('report', report), ('evidence', evidence)]:
                 (output / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
             (output / 'report.md').write_text(render_markdown(report), encoding='utf-8')

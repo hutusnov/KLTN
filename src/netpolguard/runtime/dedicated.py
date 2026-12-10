@@ -157,7 +157,8 @@ def barrier(client, frozen, pods):
     return records
 
 
-def pod_manifest(source, raw, run_id, name):
+def pod_manifest(source, raw, run_id, name, *, cpu_limit="100m"):
+    require(cpu_limit in ("100m", "500m", "1000m"), "Unsupported probe CPU limit")
     return {"apiVersion": "v1", "kind": "Pod", "metadata": {
         "name": name, "namespace": source["namespace"], "labels": deepcopy(source["labels"]),
         "annotations": {MARKER: run_id},
@@ -172,7 +173,7 @@ def pod_manifest(source, raw, run_id, name):
                  "securityContext": {"runAsNonRoot": True, "runAsUser": 65532, "seccompProfile": {"type": "RuntimeDefault"}},
                  "containers": [{"name": "probe", "image": IMAGE, "command": ["python3", "-c", "import time; time.sleep(3600)"],
                      "securityContext": {"allowPrivilegeEscalation": False, "readOnlyRootFilesystem": True, "capabilities": {"drop": ["ALL"]}},
-                     "resources": {"requests": {"cpu": "5m", "memory": "16Mi"}, "limits": {"cpu": "100m", "memory": "64Mi"}}}]}}
+                     "resources": {"requests": {"cpu": "5m", "memory": "16Mi"}, "limits": {"cpu": cpu_limit, "memory": "64Mi"}}}]}}
 
 
 def probe_record(raw):
@@ -189,13 +190,15 @@ def probe_record(raw):
 def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout=180, interval=2,
                     trial_interval=1, selected=None, analysis=None, evidence=None,
                     allowed_namespaces=None, max_probe_pods=100, max_measurement_attempts=10000,
-                    max_total_attempts=60000):
+                    max_total_attempts=60000, probe_cpu_limit="100m"):
     evidence = evidence if evidence is not None else {}
     run_started = time.monotonic()
     evidence.update(mode="dedicated", runId=uuid.uuid4().hex, waits=[], cleanup=[], sourceMapping=[], status="preparing")
     evidence["runStartedAt"] = datetime.now(timezone.utc).isoformat()
     require(0 < wait_timeout <= 1800 and 0 < interval <= 30, "Invalid readiness wait settings")
     require(0 < timeout <= 30 and type(attempts) is int and 1 <= attempts <= 5 and 0 <= trial_interval <= 30, "Invalid trial settings")
+    require(probe_cpu_limit in ("100m", "500m", "1000m"), "Unsupported probe CPU limit")
+    evidence["probeResources"] = {"cpuLimit": probe_cpu_limit, "cpuRequest": "5m", "memoryLimit": "64Mi", "memoryRequest": "16Mi"}
     expected = plan(tam)
     if selected is not None:
         require(all(f in expected and expected[f] == v for f, v in selected.items()), "Invalid selected flows")
@@ -236,7 +239,7 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
                             and not raw['spec'].get('initContainers') and not raw['spec'].get('ephemeralContainers'),
                             'Dedicated source with sidecars/init/ephemeral containers is unsupported')
                     name = "npg-" + evidence["runId"][:12] + "-" + str(len(created))
-                    manifest = pod_manifest(source, raw, evidence["runId"], name)
+                    manifest = pod_manifest(source, raw, evidence["runId"], name, cpu_limit=probe_cpu_limit)
                     path = Path(directory) / (name + ".json")
                     path.write_text(json.dumps(manifest), encoding="utf-8")
                     created.append((source["namespace"], name))
