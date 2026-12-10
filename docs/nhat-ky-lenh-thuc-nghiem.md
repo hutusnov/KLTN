@@ -1,5 +1,11 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Đồng bộ thời hạn tầng AWS — 10/12/2026
+
+Hai suite teastore-remediation-under/over dùng trần SSM 5.100 giây (85 phút), chờ kết quả 5.190 giây, workflow 110 phút và timer dừng EC2 sau 120 phút. Các suite còn lại giữ SSM 2.100 giây, workflow 55 phút và timer 90 phút. Trần mới dành chỗ cho hai probe tối đa 900 giây, verifier tối đa 2.100 giây, triển khai và kiểm tra; workflow còn khoảng thời gian cho xuất bằng chứng và cleanup. Không bắt buộc chạy hết trần: workflow vẫn thu hồi ngay sau khi xuất xong. Nếu xuất thất bại, máy dừng giữ EBS để phục hồi; không gọi đó là đã hết chi phí.
+
+Chạy `python -m unittest tests.test_aws_ci_lab tests.test_teastore_remediation_runner -q`: 16 kiểm thử đạt. Chưa triển khai thay đổi hoặc mở lab; AWS MCP không được cung cấp trong phiên hiện tại. Cần hậu kiểm timer và toàn bộ thay đổi trước lần dispatch tiếp theo.
+
 ## Đồng bộ tài nguyên probe và thời hạn xác minh — 10/12/2026
 
 Đã thêm `--probe-cpu-limit` vào CLI thăm dò và xác minh, giữ mặc định chung 100m. Runner TeaStore chọn 1000m và truyền cùng giá trị cho baseline, fault, verify-before và verify-after; vẫn giữ 21 quan hệ, 3 lần thử, timeout kết nối 2 giây. Cấu hình được ghi trong bằng chứng và báo cáo xác minh. Thời hạn lệnh verify ngoài tăng từ 900 lên 2100 giây để chứa hai lượt probe tối đa 900 giây cùng thao tác kiểm tra/phục hồi. Runner ghi `progress.json` sau từng lệnh hoàn tất, gồm argv, thời gian và mã thoát, để lưu tiến độ khi tầng ngoài bị ngắt.

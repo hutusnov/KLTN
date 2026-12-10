@@ -76,9 +76,9 @@ class AwsCiLabTests(unittest.TestCase):
                 self.assertIn('--bundle benchmarks/applications/teastore/generated --case ' + case, command)
                 self.assertNotIn('--proposals', command)
                 self.assertNotIn('--model', command)
-                self.assertEqual(send.call_args.args[2], 2100)
+                self.assertEqual(send.call_args.args[2], 5100)
                 send.assert_called_once()
-                wait.assert_called_once_with('i-test', 'command', 2190)
+                wait.assert_called_once_with('i-test', 'command', 5190)
 
     def test_remediation_suite_runs_once_with_bounded_deadline(self):
         with patch.object(lab, 'send', return_value='command') as send, \

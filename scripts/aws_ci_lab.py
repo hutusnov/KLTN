@@ -75,14 +75,19 @@ def launch_request(config, run, user_data):
                                   for resource in ('instance', 'volume')]}
 
 
-def provision(out, run):
+def provision(out, run, *, extended_remediation=False):
     # Refuse another lab, including stopped machines retaining unexported evidence.
     live = instances(filters() + [{'Name': 'instance-state-name',
                                   'Values': ['pending', 'running', 'stopping', 'stopped']}])
     if live:
         raise RuntimeError('Existing CI lab requires recovery before a new run')
     config = json.loads((ROOT / 'infra/aws/ci-config.json').read_text())
-    request = launch_request(config, run, (ROOT / 'infra/aws/bootstrap-lab.sh').read_text())
+    bootstrap = (ROOT / 'infra/aws/bootstrap-lab.sh').read_text()
+    if extended_remediation:
+        if bootstrap.count("'+90 minutes'") != 1:
+            raise ValueError('Expected bounded shutdown timer is missing')
+        bootstrap = bootstrap.replace("'+90 minutes'", "'+120 minutes'").replace('after 90 minutes', 'after 120 minutes')
+    request = launch_request(config, run, bootstrap)
     write(out / 'launch-request.json', request)
     instance = aws('ec2', 'run-instances', request, mutate=True)['Instances'][0]
     write(out / 'instance.json', instance)
@@ -206,8 +211,9 @@ code=$?
 printf '%s' "$code" > {REMOTE}/runtime-exit-code
 exit "$code"
 '''
-    command_id = send(instance_id, command, 2100)
-    return wait_command(instance_id, command_id, 2190)
+    runtime_limit = 5100 if suite in ('teastore-remediation-under', 'teastore-remediation-over') else 2100
+    command_id = send(instance_id, command, runtime_limit)
+    return wait_command(instance_id, command_id, runtime_limit + 90)
 
 
 def collect(instance_id, out):
@@ -297,7 +303,7 @@ def run_lab(out, run, source_ref='HEAD', pr_metadata=None, suite='regression'):
     instance_id = None
     success = False
     try:
-        instance_id = provision(out, run)
+        instance_id = provision(out, run, extended_remediation=suite in ('teastore-remediation-under', 'teastore-remediation-over'))
         wait_ready(instance_id)
         upload_source(instance_id, out, source_ref)
         result = execute_lab(instance_id, suite)
