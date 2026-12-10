@@ -97,6 +97,19 @@ Nguồn: [ca hai cổng](ket-qua-hai-cong-45544745976.md), [hiệu chuẩn](spri
 
 ## 6. Đang làm và còn thiếu
 
+Đối chiếu trực tiếp Chương 1 của báo cáo Word NT505 đang mở (mục 1.1–1.6) và đề cương ngày 10/12/2026: trọng tâm là đánh giá phát hiện hồi quy và đánh đổi của thăm dò nhận biết thay đổi. Hạ tầng, quản lý chi phí và công cụ thu bằng chứng chỉ phục vụ các phép đo; không coi là hướng nghiên cứu hoặc đóng góp độc lập.
+
+Ưu tiên sau khi kết thúc/thu hồi lượt khắc phục đang chạy:
+
+1. RQ1: hoàn thiện bộ đột biến và rà soát nhãn độc lập; đánh giá theo nhóm lỗi trên các ứng dụng trong phạm vi đã nêu.
+2. RQ2: sáu cặp TeaStore đã hoàn tất nhưng vẫn 21 probe mỗi chiến lược. Cần các ca thay đổi/quy mô theo thiết kế để đánh giá khả năng chọn phạm vi và sai lệch bị bỏ sót; không lặp thêm cùng một ca chỉ để tăng số lượt.
+3. RQ3: kiểm chứng và đối chiếu bản vá mô hình cục bộ với bản vá theo quy tắc trên cùng ca/điều kiện. Quy tắc là phương pháp tham chiếu, không thay thế toàn bộ đánh giá AI. Không mặc định cần huấn luyện mô hình mới, RAG hoặc tác nhân tự vận hành.
+4. Phạm vi ứng dụng vẫn gồm TeaStore, Online Boutique, Train Ticket. Lab AWS một nút chỉ là môi trường thử chức năng/sơ bộ; không tự thay thế đánh giá nhiều nút/quy mô đã ghi trong Chương 1. Thay đổi thiết kế đánh giá chính cần giải trình và thống nhất với giảng viên.
+
+Chương 1 nêu TCP/L3–L4 và Cilium là trọng tâm, UDP khi có phản hồi/đối chứng phù hợp; không mở rộng sang L7, quét toàn mạng, dữ liệu sản xuất hoặc tự động áp dụng bản vá. Chi phí tiền và bài toán vận hành doanh nghiệp không phải câu hỏi nghiên cứu mới. Chưa sửa nội dung hoặc định dạng Word trong đợt rà soát này.
+
+### Các cập nhật lịch sử trước khi đủ sáu cặp
+
 Cập nhật 07/12/2026: đã hậu kiểm [cặp 3](sprint-6/ket-qua-cap-3-moi-truong-khoa.md), nâng lên **3/6 cặp đo mới**. Full/change 102,865/102,590 giây, cùng 21 probe và 1 thiếu quyền. Tám bản ghi môi trường Python/thư viện của làm nóng và ba cặp khớp; chưa kết luận tăng tốc. Dữ liệu đã tải và kiểm tra hash; workflow xác nhận cleanup, quyền nhánh tạm đã gỡ. Các số lượng “còn thiếu” trong cập nhật trước dưới đây là trạng thái lịch sử.
 
 Đã hậu kiểm thêm [cặp 2 môi trường khóa](sprint-6/ket-qua-cap-2-moi-truong-khoa.md): full/change 99,599/99,805 giây, 21 probe mỗi bên, cùng phát hiện 1 thiếu quyền. Change-aware chậm hơn 0,207% ở cặp này; chưa có bằng chứng tăng tốc. Tổng hiện có **2/6 cặp đo mới**, còn 4 cặp. Gói dữ liệu và biên nhận cleanup đã tải, quyền triển khai nhánh tạm đã gỡ. Sáu bản ghi môi trường của làm nóng và cặp 1–2 khớp trong phạm vi Python/thư viện.
@@ -105,11 +118,11 @@ Cập nhật 06/12/2026: [lượt 47471042379](https://github.com/hutusnov/KLTN/
 
 Quan sát trực tiếp lúc khoảng 10:14 ngày 05/12/2026 (UTC+7): ba báo cáo `pair-01/change-aware/raw/baseline-01..03/report.json` đều ghi 21/21 quan hệ khớp, không có quan hệ chưa kiểm tra hoặc chưa thể kết luận. Các cửa sổ nền này dùng full-matrix dù nằm trong lượt chiến lược change-aware. Đây là kết quả trung gian đọc trên máy lab; cần xuất gói, kiểm tra hash và hậu kiểm toàn cặp trước khi chấp nhận. Không dùng ba baseline này thay ba cặp so sánh chiến lược.
 
-Cần hoàn thành sáu cặp đo theo định nghĩa mới, kiểm tra môi trường và báo cáo độ biến thiên; duyệt nhãn lỗi độc lập; mở rộng ứng dụng/quy mô theo kế hoạch. Phần khắc phục cần thêm ca ngoài tập phát triển và đối chiếu quy tắc với mô hình. Chi phí tiền, tài nguyên toàn cụm và hiệu quả vận hành doanh nghiệp chưa được đo đầy đủ.
+Sáu cặp đo đã hoàn tất và báo cáo độ biến thiên ở phần đầu tài liệu; các ghi chú thiếu cặp phía trên chỉ là lịch sử. Phần còn thiếu và thứ tự ưu tiên hiện tại nằm ở đầu mục 6.
 
 ## 7. Đoạn có thể dùng khi báo cáo miệng
 
-“Nhóm đã chạy được NetPolGuard trên Kubernetes/Cilium thật trong lab AWS, kiểm tra kết nối theo ma trận yêu cầu và xác minh bản vá trên một ca nhiều cổng. Với TeaStore gồm bảy dịch vụ ứng dụng và ba thành phần kiểm thử, mỗi thành phần một bản sao, nhóm đã kiểm tra 21 quan hệ TCP qua cổng 3306 và 8080. Các lượt đo hiện tại chưa giảm số probe khi dùng chiến lược chọn theo thay đổi, nên chưa kết luận có lợi ích hiệu năng. Nhóm đã xử lý khác biệt phiên bản môi trường bằng snapshot kho gói và kiểm tra khóa Python; lượt làm nóng đã đạt, còn các cặp đo tiếp theo và duyệt nhãn độc lập để hoàn thiện đánh giá.”
+“Nhóm đã hiện thực và chạy thử luồng kiểm thử hồi quy chính sách mạng trên Kubernetes/Cilium. Với TeaStore, sáu cặp đo cho thấy hai chiến lược đều phát hiện sai lệch trong ca đã chọn, nhưng chưa giảm số phép thăm dò. Kết quả hiện mới là thực nghiệm sơ bộ, chưa thay thế đánh giá độ chính xác trên bộ lỗi có nhãn độc lập và nhiều quy mô. Nhóm đang hoàn thiện phần xác minh bản vá, sau đó ưu tiên bổ sung bằng chứng cho RQ1/RQ2 và đối chiếu khắc phục bằng mô hình với phương pháp theo quy tắc.”
 
 ## Quy tắc cập nhật báo cáo
 
