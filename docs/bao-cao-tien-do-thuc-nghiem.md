@@ -6,6 +6,8 @@ Trạng thái mới nhất: đã hậu kiểm riêng **6/6 cặp đo** theo môi
 
 Khắc phục TeaStore: [lượt đầu](sprint-6/khac-phuc-teastore-luot-dau.md) đo đúng nền và lỗi nhưng hết thời hạn trước khi xác minh bản vá. [Lượt hai](sprint-6/khac-phuc-teastore-luot-hai.md) hết thời hạn dựng cụm khi tải gói Ubuntu, chưa chạy ứng dụng. Máy và ổ của cả hai lượt đã thu hồi; chưa có kết quả khắc phục TeaStore thành công.
 
+[Lượt ba](sprint-6/khac-phuc-teastore-luot-ba.md) đang chạy sau khi giảm chỉ mục phụ phải tải ở bootstrap và bổ sung số đo CPU/kiểm kê Pod. Chưa tính là ca đạt; chưa có biên nhận thu hồi của lượt đang chạy.
+
 Tra cứu thao tác thực tế: [nhật ký lệnh và script](nhat-ky-lenh-thuc-nghiem.md), gồm tham số các lượt chạy, hậu kiểm, tải bằng chứng và thu hồi lab.
 
 Bảng đối chiếu ở mốc bốn cặp: [tổng hợp tạm bốn cặp TeaStore](sprint-6/tong-hop-tam-bon-cap-teastore.md). Đây là mốc lịch sử, chưa chứa cặp 5 và 6 đã hoàn tất sau đó; không dùng bảng này làm thống kê toàn bộ sáu cặp.

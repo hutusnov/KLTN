@@ -1,5 +1,11 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Khởi chạy lượt ba 48559125805
+
+Đã đẩy nguồn `7b9de2cd`, STS đúng project và kiểm kê EC2 theo tag CI không có máy pending/running/stopping/stopped. GET mười lượt workflow gần nhất đều completed, quyền môi trường không còn nhánh tạm; remote branch SHA khớp HEAD. POST quyền nhánh tạm nhận `70359821`, dispatch đúng một lần suite=teastore-remediation-under, pair_index=0, các trường PR/recovery để trống. Yêu cầu lưu `results/teastore-remediation-dispatch-20261210-03.json`.
+
+GET xác nhận lượt `48559125805` in_progress, đúng commit nguồn; DescribeInstances theo tag Run=48559125805-1 xác nhận máy `i-0bfa82a14fdbee644` và ổ `vol-090efd67e7a99e8ec`. Đã lưu script đọc trạng thái/thu artifact theo đúng định danh lượt này, rồi chạy `python results/teastore-remediation-under-48559125805/observe.py`. Không khởi chạy lại lượt cũ; không gọi mô hình. Kết quả và cleanup tiếp tục theo dõi ở [báo cáo lượt ba](sprint-6/khac-phuc-teastore-luot-ba.md).
+
 ## Giảm chỉ mục phụ khi dựng lab
 
 Sau lỗi bootstrap của lượt 48472572632, cập nhật `infra/aws/bootstrap-lab.sh`: tắt tải bản dịch, chỉ mục command-not-found (CNF) và siêu dữ liệu ứng dụng desktop (DEP-11) trong lệnh apt-get update. Giữ snapshot 20261203T000000Z, các kho/chỉ mục Packages, danh sách gói cài, kiểm tra chữ ký và giới hạn dựng cụm 20 phút. Ghi tham số vào bootstrap/apt-index-options.txt để xuất cùng bằng chứng. Tham khảo [apt.conf](https://manpages.debian.org/trixie/apt/apt.conf.5.en.html), phần Languages và IndexTargets.
