@@ -1,5 +1,11 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Đồng bộ tài nguyên probe và thời hạn xác minh — 10/12/2026
+
+Đã thêm `--probe-cpu-limit` vào CLI thăm dò và xác minh, giữ mặc định chung 100m. Runner TeaStore chọn 1000m và truyền cùng giá trị cho baseline, fault, verify-before và verify-after; vẫn giữ 21 quan hệ, 3 lần thử, timeout kết nối 2 giây. Cấu hình được ghi trong bằng chứng và báo cáo xác minh. Thời hạn lệnh verify ngoài tăng từ 900 lên 2100 giây để chứa hai lượt probe tối đa 900 giây cùng thao tác kiểm tra/phục hồi. Runner ghi `progress.json` sau từng lệnh hoàn tất, gồm argv, thời gian và mã thoát, để lưu tiến độ khi tầng ngoài bị ngắt.
+
+Đã chạy `python -m unittest tests.test_runtime_dedicated tests.test_runtime_integration -q`: 32 đạt; sau khi nối verifier, chạy `python -m unittest tests.test_remediation tests.test_teastore_remediation_runner tests.test_runtime_dedicated -q`: 28 đạt. Đây là kiểm thử cục bộ, chưa chứng minh tăng tốc trên cụm. **Chưa chạy lại AWS:** giới hạn SSM/workflow và cơ chế dừng dự phòng còn cần đồng bộ trước lượt tiếp theo.
+
 ## Hậu kiểm lượt khắc phục TeaStore đầu tiên — 10/12/2026
 
 GET run `48202052495`: completed/failure. Tải artifact lab `16238499472`, cleanup `16238704270` bằng REST, Expand-Archive vào thư mục mới `results/teastore-remediation-under-48202052495`; Get-FileHash gói evidence.tar.gz khớp export-verified.json. Đọc ssm-runtime.json xác nhận ExecutionTimedOut sau 35 phút. Đọc report.json của baseline/fault và proposal.json; chưa có verified/verification.json. Lần đọc verification.json ở cấp runner trả file không tồn tại, không coi là lỗi tải gói. GET kiểm tra tên rồi DELETE quyền nhánh `70123542` thành công. [Báo cáo](sprint-6/khac-phuc-teastore-luot-dau.md) ghi rõ phần đã đạt và chưa xác minh. Chưa mở lượt chạy mới.

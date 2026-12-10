@@ -27,6 +27,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('context', 'kubeconfig', 'output', 'bundle'):
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--probe-cpu-limit', choices=('100m', '500m', '1000m'), default='1000m')
     parser.add_argument('--case', required=True, choices=['peer-mismatch', 'extra-peer'])
     args = parser.parse_args(argv)
     if args.context != 'kind-netpolguard-aws':
@@ -41,21 +42,22 @@ def main(argv=None):
     fixture = out / 'fixture'
     kube = ['kubectl', '--context', args.context, '--kubeconfig', args.kubeconfig, '--request-timeout=30s']
     result = {'passed': False, 'case': args.case, 'namespace': ns, 'namespaceDeleted': False,
-              'scope': 'development-case', 'mainEvaluationEligible': False,
+              'probeCpuLimit': args.probe_cpu_limit, 'scope': 'development-case', 'mainEvaluationEligible': False,
               'startedAt': datetime.now(timezone.utc).isoformat(), 'commands': []}
     owner_uid = None
 
-    def run(command, name, allowed=(0,), document=None):
+    def run(command, name, allowed=(0,), document=None, timeout=900):
         started = time.monotonic()
         try:
             response = subprocess.run(command, input=json.dumps(document) if document else None,
-                                      capture_output=True, text=True, timeout=900, cwd=root)
+                                      capture_output=True, text=True, timeout=timeout, cwd=root)
             code, stdout, stderr = response.returncode, response.stdout, response.stderr
         except (OSError, subprocess.TimeoutExpired) as exc:
             code, stdout, stderr = 124, '', str(exc)
         (out / (name + '.txt')).write_text(stdout + '\n' + stderr, encoding='utf-8')
         result['commands'].append({'step': name, 'argv': command, 'exitCode': code,
-                                   'elapsedSeconds': time.monotonic() - started})
+                                   'elapsedSeconds': time.monotonic() - started, 'timeoutSeconds': timeout})
+        (out / 'progress.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
         if code not in allowed:
             raise ValueError(name + ' failed')
         return stdout
@@ -63,7 +65,7 @@ def main(argv=None):
     read = lambda p: json.loads(p.read_text(encoding='utf-8'))
     common = ['--tam', str(fixture / 'tam.json')]
     runtime = ['--controls', str(fixture / 'controls.json'), '--context', args.context,
-               '--kubeconfig', args.kubeconfig]
+               '--kubeconfig', args.kubeconfig, '--probe-cpu-limit', args.probe_cpu_limit]
 
     def probe(name, labels):
         run([sys.executable, '-m', 'netpolguard', 'probe'] + common + runtime +
@@ -100,7 +102,7 @@ def main(argv=None):
             ['--oam', str(out / 'fault/oam.json'), '--policy', str(out / 'fault-policy.json'),
              '--relation', targets[0], '--output', str(out / 'proposal')], 'propose-rule-first')
         run([sys.executable, '-m', 'netpolguard.remediation', 'verify'] + common + runtime +
-            ['--proposal', str(out / 'proposal/proposal.json'), '--output', str(out / 'verified')], 'verify')
+            ['--proposal', str(out / 'proposal/proposal.json'), '--output', str(out / 'verified')], 'verify', timeout=2100)
         verification = read(out / 'verified/verification.json')
         result['passed'] = verification.get('accepted') is True and verification.get('restored') is True
     except (ValueError, OSError, KeyError, StopIteration, subprocess.TimeoutExpired) as exc:

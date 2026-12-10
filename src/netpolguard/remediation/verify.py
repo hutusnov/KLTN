@@ -31,7 +31,8 @@ def verdict(before, after, target):
             'completeEvidence': qualified(before) and qualified(after)}
 
 
-def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
+def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, *, probe_cpu_limit="100m"):
+    require(probe_cpu_limit in ("100m", "500m", "1000m"), "Unsupported probe CPU limit")
     proposal, tam, controls = map(load_document, (proposal_path, tam_path, controls_path))
     before_policy, after_policy = validate_proposal(proposal, tam)
     ns = before_policy['metadata']['namespace']
@@ -52,7 +53,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
               'startedAt': datetime.now(timezone.utc).isoformat(), 'context': context,
               'namespace': ns, 'targetRelationId': proposal['targetRelationId'],
               'candidateSha256': proposal['afterSha256'], 'apiAccepted': False,
-              'restored': False, 'restoredStateProbed': False}
+              'restored': False, 'restoredStateProbed': False, 'probeCpuLimit': probe_cpu_limit}
     touched, original = False, None
 
     def execute(args, name, document=None, timeout=90, allow_drift=False):
@@ -75,7 +76,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
         execute([sys.executable, '-m', 'netpolguard', 'probe', '--tam', str(out / 'tam.json'),
                  '--controls', str(out / 'controls.json'), '--context', context, '--kubeconfig', kubeconfig,
                  '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3',
-                 '--allowed-namespaces', ns],
+                 '--allowed-namespaces', ns, '--probe-cpu-limit', probe_cpu_limit],
                 'probe-' + name, timeout=900, allow_drift=True)
         report = load_document(out / name / 'report.json')
         require(qualified(report), 'Incomplete runtime evidence: ' + name)

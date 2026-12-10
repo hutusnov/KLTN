@@ -128,6 +128,7 @@ class RemediationTests(unittest.TestCase):
         def execute(args, **kwargs):
             nonlocal state
             if 'probe' in args:
+                self.assertEqual(args[args.index('--probe-cpu-limit') + 1], '1000m')
                 path = Path(args[args.index('--output') + 1])
                 if after_fails and path.name == 'after':
                     return SimpleNamespace(returncode=3, stdout='', stderr='probe infrastructure failure')
@@ -164,7 +165,7 @@ class RemediationTests(unittest.TestCase):
                 (root / (name + '.json')).write_text(json.dumps(value))
             with patch('netpolguard.remediation.verify.subprocess.run', side_effect=execute):
                 result = verify(root / 'proposal.json', root / 'tam.json', root / 'controls.json',
-                                'lab', 'lab-config', root / 'result')
+                                'lab', 'lab-config', root / 'result', probe_cpu_limit='1000m')
             self.assertTrue((root / 'result/verification.json').exists())
         return result, mutations
 
