@@ -28,3 +28,7 @@ Các ca nhỏ có lựa chọn thu hẹp cho thấy có đầu vào phù hợp �
 4. Đo hai chiến lược trong cùng điều kiện; báo cáo số probe, thời gian và sai lệch bỏ sót. Không điều chỉnh TAM hoặc nhãn để làm đẹp kết quả.
 
 Lần rà soát này không tạo tài nguyên AWS và không thay đổi nội dung Word.
+
+## Bổ sung sau khi tìm nguồn
+
+Sau `git fetch origin`, lịch sử các nhánh không chứa đường dẫn bộ mở rộng và các script local cũ. Đã tạo [bộ ứng viên v2 mới](../../benchmarks/extended-candidates-v2/README.md) từ bundle hiện có: 18 ca trên TeaStore và Online Boutique, kiểm tra tĩnh nhất quán, hai kiểm thử chuyên biệt đạt. Không gọi đây là phục hồi bằng chứng tháng 11. Các điều kiện rà soát độc lập và runtime vẫn chưa hoàn tất.
