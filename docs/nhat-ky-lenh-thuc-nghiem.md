@@ -324,3 +324,13 @@ Chẩn đoán khởi động kết nối xác định refresh token AWS hết h�
 Tiếp theo đã chạy `scripts/prepare_teastore_remediation.py` từ bundle đóng băng cặp 4, namespace `npg-remediation-teastore`, đầu ra `results/teastore-remediation-sandbox-20261208-01`; mã thoát 0. `python -m unittest tests.test_teastore_remediation_fixture -v`: 2 kiểm thử đạt. Lệnh đầy đủ được lưu trong cùng báo cáo chuẩn bị; đây là tạo fixture cục bộ, không phải kết quả xác minh runtime.
 
 Đã thêm runner `scripts/run_teastore_remediation.py` và chạy `python -m unittest tests.test_teastore_remediation_fixture tests.test_teastore_remediation_runner -v`, rồi `-q` sau khi bổ sung ghi lỗi lệnh và kiểm kê thành phần cụm: 5 kiểm thử đạt mỗi lần. Thông báo context bị từ chối trong đầu ra là ca kiểm thử âm dự kiến, không phải lỗi của phép đo AWS. Runner mới chưa được chạy trên cụm; câu lệnh hướng dẫn trong báo cáo được đánh dấu chưa chạy.
+
+### Hậu kiểm lượt khắc phục TeaStore 48559125805
+
+- Chạy `results/teastore-remediation-under-48559125805/collect.ps1` để tải artifact và đối chiếu mã băm gói bằng chứng.
+- Chạy `python scripts/summarize_teastore_remediation.py --input results/teastore-remediation-under-48559125805/lab/evidence/runtime/teastore-remediation-under --output results/teastore-remediation-under-48559125805/descriptive-summary.json` để tổng hợp bốn pha; không thay đổi dữ liệu gốc.
+- Kiểm tra kết quả xác minh: sửa được r010, sau sửa 21/21 quan hệ khớp; không có sai lệch mới trong TAM. Đây là ca phát triển của phương pháp theo quy tắc.
+- Gỡ quyền nhánh tạm GitHub environment có ID 70359821 sau khi workflow kết thúc.
+- Phiên AWS hết hạn ở lần hậu kiểm đầu. Sau `aws login --profile netpolguard-team`, chạy `aws sts get-caller-identity --profile netpolguard-team --region ap-southeast-2`, xác nhận project 121378765151.
+- Chạy `aws ec2 describe-instances --filters Name=instance-id,Values=i-0bfa82a14fdbee644 --profile netpolguard-team --region ap-southeast-2 --output json` và `aws ec2 describe-volumes --filters Name=volume-id,Values=vol-090efd67e7a99e8ec --profile netpolguard-team --region ap-southeast-2 --output json`. Cả hai không còn tài nguyên đích; biên nhận độc lập tại `results/teastore-remediation-under-48559125805/cleanup-independent.json`.
+- Đối chiếu Chương 1 báo cáo NT505 và đề cương: ưu tiên RQ1/RQ2; RQ3 so sánh mô hình với quy tắc, không mở rộng sang huấn luyện hay vận hành tác nhân tự động. Không chỉnh nội dung hoặc định dạng Word trong lần kiểm tra này.

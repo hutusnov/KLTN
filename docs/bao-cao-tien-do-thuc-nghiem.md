@@ -4,9 +4,9 @@
 
 Trạng thái mới nhất: đã hậu kiểm riêng **6/6 cặp đo** theo môi trường khóa phiên bản; xem [kết quả cặp 6](sprint-6/ket-qua-cap-6-moi-truong-khoa.md). Cặp 6 đã xuất bằng chứng, mã băm khớp; kiểm kê độc lập xác nhận máy và ổ đã thu hồi (`results/teastore-locked-pair-6-48097466022/cleanup-independent.json`). Bộ tổng hợp đã kiểm tra dữ liệu thô và chấp nhận cả sáu cặp.
 
-Khắc phục TeaStore: [lượt đầu](sprint-6/khac-phuc-teastore-luot-dau.md) đo đúng nền và lỗi nhưng hết thời hạn trước khi xác minh bản vá. [Lượt hai](sprint-6/khac-phuc-teastore-luot-hai.md) hết thời hạn dựng cụm khi tải gói Ubuntu, chưa chạy ứng dụng. Máy và ổ của cả hai lượt đã thu hồi; chưa có kết quả khắc phục TeaStore thành công.
+Khắc phục TeaStore: [lượt đầu](sprint-6/khac-phuc-teastore-luot-dau.md) đo đúng nền và lỗi nhưng hết thời hạn trước khi xác minh bản vá. [Lượt hai](sprint-6/khac-phuc-teastore-luot-hai.md) hết thời hạn dựng cụm khi tải gói Ubuntu, chưa chạy ứng dụng. Máy và ổ của cả hai lượt đã thu hồi; hai lượt này chưa xác minh được bản vá.
 
-[Lượt ba](sprint-6/khac-phuc-teastore-luot-ba.md) đang chạy sau khi giảm chỉ mục phụ phải tải ở bootstrap và bổ sung số đo CPU/kiểm kê Pod. Chưa tính là ca đạt; chưa có biên nhận thu hồi của lượt đang chạy.
+[Lượt ba](sprint-6/khac-phuc-teastore-luot-ba.md) đã xác minh bản vá quy tắc cho ca thiếu quyền TeaStore: trước sửa 20 khớp/1 thiếu quyền, sau sửa 21 khớp; không có sai lệch mới trong TAM. Đã xuất bằng chứng và có biên nhận EC2 terminated; kiểm kê EC2/EBS độc lập xác nhận không còn máy và ổ của lượt này. Đây là một ca phát triển, chưa hoàn tất đánh giá RQ3.
 
 Tra cứu thao tác thực tế: [nhật ký lệnh và script](nhat-ky-lenh-thuc-nghiem.md), gồm tham số các lượt chạy, hậu kiểm, tải bằng chứng và thu hồi lab.
 
@@ -16,7 +16,7 @@ Bản tạm cập nhật ngày 10/12/2026. Đây là đầu mối để đọc v
 
 ## 1. Đã làm đến đâu?
 
-NetPolGuard đã chạy thăm dò kết nối thật trên Kubernetes/Cilium trong lab AWS, tạo kết quả quan sát và so sánh với yêu cầu kết nối. Đã xác minh khắc phục theo quy tắc trên ca nhiều cổng; hồ sơ mô hình cục bộ cũng có hai ca phát triển đã được xác minh runtime. Với TeaStore, đã hậu kiểm sáu cặp đo theo môi trường khóa phiên bản, ngoài một cặp làm nóng không tính vào thống kê. Hai cặp chẩn đoán cũ khác môi trường được lưu riêng. Ca khắc phục thiếu quyền TeaStore chưa hoàn tất xác minh sau hai lượt có lỗi thời hạn ở các giai đoạn khác nhau. Ca thừa quyền TeaStore chưa chạy.
+NetPolGuard đã chạy thăm dò kết nối thật trên Kubernetes/Cilium trong lab AWS, tạo kết quả quan sát và so sánh với yêu cầu kết nối. Đã xác minh khắc phục theo quy tắc trên ca nhiều cổng; hồ sơ mô hình cục bộ cũng có hai ca phát triển đã được xác minh runtime. Với TeaStore, đã hậu kiểm sáu cặp đo theo môi trường khóa phiên bản, ngoài một cặp làm nóng không tính vào thống kê. Hai cặp chẩn đoán cũ khác môi trường được lưu riêng. Ca khắc phục thiếu quyền TeaStore đã được xác minh ở lượt ba, sau hai lượt có lỗi thời hạn ở các giai đoạn khác nhau. Ca thừa quyền TeaStore chưa chạy.
 
 Đã hoàn tất phép đo có lặp cho một ca TeaStore; chưa hoàn thành đánh giá trên nhiều ca/quy mô hoặc đánh giá độ chính xác với nhãn được duyệt độc lập. Chưa đủ bằng chứng kết luận change-aware nhanh hơn đáng kể, mô hình tốt hơn quy tắc, hoặc hiệu quả chi phí trong doanh nghiệp.
 
