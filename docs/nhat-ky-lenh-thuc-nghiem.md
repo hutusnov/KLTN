@@ -1,5 +1,9 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Hậu kiểm lượt khắc phục TeaStore đầu tiên — 10/12/2026
+
+GET run `48202052495`: completed/failure. Tải artifact lab `16238499472`, cleanup `16238704270` bằng REST, Expand-Archive vào thư mục mới `results/teastore-remediation-under-48202052495`; Get-FileHash gói evidence.tar.gz khớp export-verified.json. Đọc ssm-runtime.json xác nhận ExecutionTimedOut sau 35 phút. Đọc report.json của baseline/fault và proposal.json; chưa có verified/verification.json. Lần đọc verification.json ở cấp runner trả file không tồn tại, không coi là lỗi tải gói. GET kiểm tra tên rồi DELETE quyền nhánh `70123542` thành công. [Báo cáo](sprint-6/khac-phuc-teastore-luot-dau.md) ghi rõ phần đã đạt và chưa xác minh. Chưa mở lượt chạy mới.
+
 ## Khởi chạy xác minh khắc phục thiếu quyền TeaStore — 09/12/2026
 
 Sau đăng nhập lại, STS xác nhận project `121378765151`. DescribeInstances theo tag Project=NetPolGuard, Environment=github-ci trả rỗng; DescribeVolumes lọc ổ cặp 6 trả rỗng lúc 01:06:45 UTC. Biên nhận độc lập lưu `results/teastore-locked-pair-6-48097466022/cleanup-independent.json`; điểm chờ kiểm kê cặp 6 đã được giải quyết.
