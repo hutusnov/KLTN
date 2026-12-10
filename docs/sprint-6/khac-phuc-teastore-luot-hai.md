@@ -1,6 +1,14 @@
 # Xác minh khắc phục thiếu quyền trên TeaStore — lượt hai
 
-Lượt [48472572632](https://github.com/hutusnov/KLTN/actions/runs/48472572632), nguồn `1760e9106bf750e46209d1cfd8926a906412385e`, nhánh `feature/remediation-multiport`. **Đang chạy, chưa có kết luận bản vá.** Đây là ca phát triển `peer-mismatch`, chưa thuộc bộ đánh giá độc lập.
+Lượt [48472572632](https://github.com/hutusnov/KLTN/actions/runs/48472572632), nguồn `1760e9106bf750e46209d1cfd8926a906412385e`, nhánh `feature/remediation-multiport`. **Thất bại ở bước dựng cụm quá thời hạn, chưa chạy TeaStore hoặc xác minh bản vá.** Đây là ca phát triển dự kiến `peer-mismatch`, chưa thuộc bộ đánh giá độc lập.
+
+## Kết quả thực tế
+
+`lab/failure.json` ghi `Bootstrap deadline exceeded` lúc 04:51:48 UTC ngày 10/12/2026. Bootstrap chưa đạt READY trong giới hạn 20 phút. Nhật ký ghi bước cập nhật chỉ mục Ubuntu tải 80,7 MB trong 13 phút 54 giây, tốc độ trung bình 96,7 kB/s; sau đó còn cần tải 84,2 MB gói cài đặt Docker/Python. Khi xuất bằng chứng, vẫn ở bước tải gói và có các dòng `Ign` rồi tải lại. Chưa đủ dữ liệu quy nguyên nhân sâu hơn cho mạng AWS, kho snapshot hoặc máy chủ nguồn.
+
+Không có OAM/báo cáo runtime của lượt này. Không đánh giá hiệu quả CPU 1000m, thời hạn xác minh mới hoặc chất lượng bản vá từ lượt chưa chạy ứng dụng. Không gộp lượt này vào sáu cặp đo hiệu năng hoặc tính thành một ca bản vá sai.
+
+Artifact lab `16366284019`, cleanup `16367516668`; `collect.ps1` đã tải và kiểm tra gói xuất 2.773 byte, SHA-256 `1d45c2fbcb1182b7af36be99c620447f7f29e7ffbafb36eb1a784343676e0128`. Biên nhận exported=true và EC2 terminated. Kiểm kê độc lập lúc 04:53:22 UTC xác nhận máy terminated, ổ không còn; lưu `cleanup-independent.json`. Quyền nhánh tạm `70298693` đã gỡ sau khi kiểm tra đúng tên. Không giữ lab của lượt này để chờ sửa lỗi.
 
 ## Mục đích và cách kiểm tra
 
@@ -35,4 +43,4 @@ Thư mục `results/teastore-remediation-under-48472572632/` lưu `launch-observ
 python results/teastore-remediation-under-48472572632/observe.py
 ```
 
-Máy của lượt này: `i-080fa9d3b66ce30f8`; ổ: `vol-0cc020c9663a75d42`. Chỉ kết luận thu hồi sau khi có biên nhận xuất bằng chứng, cleanup và kiểm kê độc lập. Việc có hẹn dừng không chứng minh đã xóa ổ hoặc không còn chi phí.
+Máy của lượt này: `i-080fa9d3b66ce30f8`; ổ: `vol-0cc020c9663a75d42`, đã thu hồi theo bằng chứng trên. Script `collect.ps1` lưu trong cùng thư mục kết quả; chỉ tải khi workflow completed, kiểm tra commit nguồn và từ chối ghi đè artifact cũ. Chạy bằng `./results/teastore-remediation-under-48472572632/collect.ps1`. Bước tiếp theo cần giảm tải dữ liệu không cần thiết ở bootstrap hoặc chuẩn bị môi trường tái lập phù hợp; chưa tăng thời hạn hay mở lượt mới.

@@ -1,5 +1,11 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Hậu kiểm và thu hồi lượt 48472572632
+
+Sau khi GET workflow xác nhận completed, đã chạy `./results/teastore-remediation-under-48472572632/collect.ps1`: tải artifact lab `16366284019` và cleanup `16367516668`, kiểm tra đúng commit `1760e910`, giải nén vào thư mục mới và đối chiếu SHA-256/kích thước gói xuất thành công. `failure.json` ghi Bootstrap deadline exceeded; `bootstrap.log` ghi 80,7 MB chỉ mục tải trong 13 phút 54 giây rồi còn tải gói cài đặt. Không có kết quả runtime.
+
+Đã gọi STS đúng project, DescribeInstances lọc instance-id `i-080fa9d3b66ce30f8` trả terminated; DescribeVolumes lọc volume-id `vol-0cc020c9663a75d42` trả `[]`, cùng profile netpolguard-team/vùng ap-southeast-2. Lưu kết quả mới `cleanup-independent.json`. GET xác minh tên rồi DELETE `/repos/hutusnov/KLTN/environments/aws-lab/deployment-branch-policies/70298693`; chỉ gỡ quyền nhánh feature/remediation-multiport, giữ main. [Báo cáo lượt hai](sprint-6/khac-phuc-teastore-luot-hai.md) đã cập nhật thất bại hạ tầng và thu hồi, không tính là bản vá thất bại.
+
 ## Tổng hợp tự động bằng chứng khắc phục TeaStore
 
 Thêm `scripts/summarize_teastore_remediation.py`, chỉ đọc dữ liệu thô và ghi tệp dẫn xuất mới (từ chối ghi đè). Script ghi số Pod quan sát tách biệt số replica mong muốn/sẵn sàng; lấy cổng, ảnh, requests/limits, phiên bản nút và thống kê bốn pha. Lưu mã băm nguồn; verdict trong dữ liệu chỉ được chép lại, không tự chứng nhận kết quả khắc phục.
