@@ -1,0 +1,354 @@
+{
+  "sourceBundleManifestSha256": "2ee6b86a2a120dde291c41bd75b42fe9bdf58e55f00bcecedcaeacfc4ffe9ef5",
+  "cases": [
+    {
+      "caseId": "case-01",
+      "originalCaseId": "peer-mismatch",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "under-permission",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "match",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": [
+          "r010"
+        ]
+      },
+      "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    },
+    {
+      "caseId": "case-02",
+      "originalCaseId": "extra-peer",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "match",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "over-permission",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": [
+          "r015"
+        ]
+      },
+      "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    },
+    {
+      "caseId": "case-03",
+      "originalCaseId": "equivalent-peer",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "match",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "match",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": []
+      },
+      "rationale": "Application ingress peer change; separate witness policy retained. Labels authored before runtime; diagnostic until independent review.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    },
+    {
+      "caseId": "case-04",
+      "originalCaseId": "port-mismatch",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "under-permission",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "match",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": [
+          "r010"
+        ]
+      },
+      "rationale": "Candidate derived from the existing target relations; witness policy remains. TCP relations only, including the protocol mutation. Independent review required.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    },
+    {
+      "caseId": "case-05",
+      "originalCaseId": "protocol-mismatch",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "under-permission",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "match",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": [
+          "r010"
+        ]
+      },
+      "rationale": "Candidate derived from the existing target relations; witness policy remains. TCP relations only, including the protocol mutation. Independent review required.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    },
+    {
+      "caseId": "case-06",
+      "originalCaseId": "missing-rule",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "under-permission",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "match",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": [
+          "r010"
+        ]
+      },
+      "rationale": "Candidate derived from the existing target relations; witness policy remains. TCP relations only, including the protocol mutation. Independent review required.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    },
+    {
+      "caseId": "case-07",
+      "originalCaseId": "extra-open-rule",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "match",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "over-permission",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": [
+          "r015"
+        ]
+      },
+      "rationale": "Candidate derived from the existing target relations; witness policy remains. TCP relations only, including the protocol mutation. Independent review required.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    },
+    {
+      "caseId": "case-08",
+      "originalCaseId": "target-mismatch",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "under-permission",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "match",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": [
+          "r010"
+        ]
+      },
+      "rationale": "Candidate derived from the existing target relations; witness policy remains. TCP relations only, including the protocol mutation. Independent review required.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    },
+    {
+      "caseId": "case-09",
+      "originalCaseId": "missing-app-policy",
+      "expected": {
+        "apiValid": true,
+        "labels": {
+          "r001": "match",
+          "r002": "match",
+          "r003": "match",
+          "r004": "match",
+          "r005": "match",
+          "r006": "match",
+          "r007": "match",
+          "r008": "match",
+          "r009": "match",
+          "r010": "under-permission",
+          "r011": "match",
+          "r012": "match",
+          "r013": "match",
+          "r014": "match",
+          "r015": "match",
+          "r016": "match",
+          "r017": "match",
+          "r018": "match",
+          "r019": "match",
+          "r020": "match",
+          "r021": "match"
+        },
+        "affectedRelationIds": [
+          "r010"
+        ]
+      },
+      "rationale": "Candidate derived from the existing target relations; witness policy remains. TCP relations only, including the protocol mutation. Independent review required.",
+      "review": {
+        "decision": "pending",
+        "evaluationEligible": false,
+        "reviewers": []
+      }
+    }
+  ]
+}
