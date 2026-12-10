@@ -8,6 +8,21 @@ from scripts import aws_ci_lab as lab
 
 
 class AwsCiLabTests(unittest.TestCase):
+    def test_provision_retains_persistent_stop_for_both_runtime_budgets(self):
+        import base64
+        for extended, minutes in ((False, 90), (True, 120)):
+            with self.subTest(extended=extended), tempfile.TemporaryDirectory() as directory:
+                with patch.object(lab, 'instances', return_value=[]), patch.object(
+                        lab, 'aws', return_value={'Instances': [{'InstanceId': 'i-test'}]}) as aws:
+                    lab.provision(Path(directory), '123-1', extended_remediation=extended)
+                request = aws.call_args.args[2]
+                script = base64.b64decode(request['UserData']).decode()
+                self.assertIn("'+%s minutes'" % minutes, script)
+                self.assertIn('Persistent=true', script)
+                self.assertIn('systemctl enable --now netpolguard-stop.timer', script)
+                self.assertEqual(request['InstanceInitiatedShutdownBehavior'], 'stop')
+                self.assertTrue(request['BlockDeviceMappings'][0]['Ebs']['DeleteOnTermination'])
+
     def test_recovery_only_starts_owned_lab_and_exports(self):
         instance = {'InstanceId': 'i-retained', 'State': {'Name': 'stopped'},
                     'Tags': [{'Key': k, 'Value': v} for k, v in {**lab.TAGS, 'Run': '123-1'}.items()]}

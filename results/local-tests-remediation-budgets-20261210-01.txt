@@ -1,0 +1,28 @@
+Lab stopped; retained EBS requires evidence recovery before deletion
+Created i-test
+Created i-test
+Output must be a writable new directory
+usage: python.exe -m unittest [-h] --context CONTEXT --kubeconfig KUBECONFIG
+                              --output OUTPUT --bundle BUNDLE
+                              [--probe-cpu-limit {100m,500m,1000m}] --case
+                              {peer-mismatch,extra-peer}
+python.exe -m unittest: error: Requires the disposable kind-netpolguard-aws context
+----------------------------------------------------------------------
+{
+  "status": "failed",
+  "runtimeExecuted": false
+}
+{
+  "status": "prepared-unverified",
+  "runtimeExecuted": false
+}
+{
+  "status": "prepared",
+  "runtimeExecuted": false,
+  "output": "C:\\Users\\CHT\\AppData\\Local\\Temp\\tmpuc00sa1r\\result"
+}
+{"status": "rejected", "error": "Invalid TAM"}
+{"status": "rejected", "error": "Manual review required; no supported rule and no local model configured: Unsupported repair"}
+Ran 273 tests in 19.650s
+
+OK

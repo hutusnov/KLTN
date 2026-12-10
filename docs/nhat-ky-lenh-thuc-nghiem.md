@@ -1,5 +1,9 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Hồi quy đầy đủ sau sửa thời hạn — 10/12/2026
+
+Chạy `python -m unittest discover -s tests -q` với `PYTHONPATH=src`: 273 kiểm thử đạt, 19,650 giây, mã thoát 0. Đầu ra: `results/local-tests-remediation-budgets-20261210-01.txt`. Kiểm thử mới giải mã UserData thực sự từ yêu cầu provision giả lập, xác nhận timer 90/120 phút, Persistent=true, được bật, shutdown giữ trạng thái stop và ổ tự xóa khi terminate. Không gọi AWS trong kiểm thử. STS qua CLI profile netpolguard-team trả phiên hết hạn; chưa chạy lại lab.
+
 ## Đồng bộ thời hạn tầng AWS — 10/12/2026
 
 Hai suite teastore-remediation-under/over dùng trần SSM 5.100 giây (85 phút), chờ kết quả 5.190 giây, workflow 110 phút và timer dừng EC2 sau 120 phút. Các suite còn lại giữ SSM 2.100 giây, workflow 55 phút và timer 90 phút. Trần mới dành chỗ cho hai probe tối đa 900 giây, verifier tối đa 2.100 giây, triển khai và kiểm tra; workflow còn khoảng thời gian cho xuất bằng chứng và cleanup. Không bắt buộc chạy hết trần: workflow vẫn thu hồi ngay sau khi xuất xong. Nếu xuất thất bại, máy dừng giữ EBS để phục hồi; không gọi đó là đã hết chi phí.
