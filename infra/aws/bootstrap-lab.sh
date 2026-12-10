@@ -33,7 +33,15 @@ systemctl enable --now netpolguard-stop.timer
 # https://snapshot.ubuntu.com/ documents --snapshot on Ubuntu 24.04 apt-get.
 snapshot_id=20261203T000000Z
 printf '%s\n' "$snapshot_id" > /var/log/netpolguard/ubuntu-snapshot.txt
-apt-get update --snapshot "$snapshot_id"
+# This CLI-only lab needs package indexes, not translated descriptions,
+# command-not-found suggestions or desktop application metadata.
+apt_index_options=(
+  -o Acquire::Languages=none
+  -o Acquire::IndexTargets::deb::CNF::DefaultEnabled=false
+  -o Acquire::IndexTargets::deb::DEP-11::DefaultEnabled=false
+)
+printf '%s\n' "${apt_index_options[@]}" > /var/log/netpolguard/apt-index-options.txt
+apt-get "${apt_index_options[@]}" update --snapshot "$snapshot_id"
 apt-get install --snapshot "$snapshot_id" -y --no-install-recommends ca-certificates curl docker.io python3-venv
 systemctl enable --now docker
 cd /opt/netpolguard-lab

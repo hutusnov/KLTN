@@ -1,5 +1,11 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Giảm chỉ mục phụ khi dựng lab
+
+Sau lỗi bootstrap của lượt 48472572632, cập nhật `infra/aws/bootstrap-lab.sh`: tắt tải bản dịch, chỉ mục command-not-found (CNF) và siêu dữ liệu ứng dụng desktop (DEP-11) trong lệnh apt-get update. Giữ snapshot 20261203T000000Z, các kho/chỉ mục Packages, danh sách gói cài, kiểm tra chữ ký và giới hạn dựng cụm 20 phút. Ghi tham số vào bootstrap/apt-index-options.txt để xuất cùng bằng chứng. Tham khảo [apt.conf](https://manpages.debian.org/trixie/apt/apt.conf.5.en.html), phần Languages và IndexTargets.
+
+Đã kiểm tra cú pháp bằng bash -n trong WSL. Lệnh thử định dạng indextargets ban đầu bị shell hiểu ký hiệu định dạng như lệnh; không tải/cài gói. Thay bằng script gọi subprocess với danh sách đối số, không qua shell: `python results/bootstrap-index-check-20261210/check.py`. Kết quả trên Ubuntu 22.04 cục bộ: 44 chỉ mục còn 14, toàn bộ 14 URI Packages giữ nguyên, chỉ còn loại Packages. Script chỉ đọc cấu hình/cache, không chạy update/install. Đây chưa chứng minh tốc độ hoặc lựa chọn chỉ mục của Ubuntu 24.04 trên AWS; cần kiểm tra nhật ký lượt thực mới. `python -m unittest tests.test_aws_ci_lab -q`: 14 kiểm thử đạt. Không đổi hoặc gộp lại cohort sáu cặp đã hoàn tất.
+
 ## Hậu kiểm và thu hồi lượt 48472572632
 
 Sau khi GET workflow xác nhận completed, đã chạy `./results/teastore-remediation-under-48472572632/collect.ps1`: tải artifact lab `16366284019` và cleanup `16367516668`, kiểm tra đúng commit `1760e910`, giải nén vào thư mục mới và đối chiếu SHA-256/kích thước gói xuất thành công. `failure.json` ghi Bootstrap deadline exceeded; `bootstrap.log` ghi 80,7 MB chỉ mục tải trong 13 phút 54 giây rồi còn tải gói cài đặt. Không có kết quả runtime.
