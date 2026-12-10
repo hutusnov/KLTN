@@ -2,17 +2,19 @@
 
 **Kết quả tổng hợp mới nhất:** [sáu cặp TeaStore](sprint-6/tong-hop-sau-cap-teastore.md) đã xử lý xong, cả sáu cặp được chấp nhận, loại lượt làm nóng. Trung vị thời gian full-matrix/change-aware: 97,371/96,190 giây; trung vị mức giảm trong từng cặp: 0,648%; cả hai vẫn dùng 21 probe. Chưa có bằng chứng tăng tốc đáng kể.
 
-Trạng thái mới nhất: đã hậu kiểm riêng **6/6 cặp đo** theo môi trường khóa phiên bản; xem [kết quả cặp 6](sprint-6/ket-qua-cap-6-moi-truong-khoa.md). Cặp 6 đã xuất bằng chứng, mã băm khớp, biên nhận workflow ghi máy terminated; kiểm kê AWS độc lập còn chờ kết nối MCP. Bộ tổng hợp đã kiểm tra dữ liệu thô và chấp nhận cả sáu cặp; xem thống kê ở liên kết phía trên.
+Trạng thái mới nhất: đã hậu kiểm riêng **6/6 cặp đo** theo môi trường khóa phiên bản; xem [kết quả cặp 6](sprint-6/ket-qua-cap-6-moi-truong-khoa.md). Cặp 6 đã xuất bằng chứng, mã băm khớp; kiểm kê độc lập xác nhận máy và ổ đã thu hồi (`results/teastore-locked-pair-6-48097466022/cleanup-independent.json`). Bộ tổng hợp đã kiểm tra dữ liệu thô và chấp nhận cả sáu cặp.
+
+Khắc phục TeaStore: [lượt đầu](sprint-6/khac-phuc-teastore-luot-dau.md) đo đúng nền và lỗi nhưng hết thời hạn trước khi xác minh bản vá; máy và ổ đã thu hồi. [Lượt hai](sprint-6/khac-phuc-teastore-luot-hai.md) đang chạy với cấu hình CPU và thời hạn đồng bộ, chưa tính là khắc phục thành công.
 
 Tra cứu thao tác thực tế: [nhật ký lệnh và script](nhat-ky-lenh-thuc-nghiem.md), gồm tham số các lượt chạy, hậu kiểm, tải bằng chứng và thu hồi lab.
 
 Bảng đối chiếu ở mốc bốn cặp: [tổng hợp tạm bốn cặp TeaStore](sprint-6/tong-hop-tam-bon-cap-teastore.md). Đây là mốc lịch sử, chưa chứa cặp 5 và 6 đã hoàn tất sau đó; không dùng bảng này làm thống kê toàn bộ sáu cặp.
 
-Bản tạm cập nhật ngày 09/12/2026. Đây là đầu mối để đọc và trình bày tiến độ; các báo cáo chi tiết và dữ liệu gốc được dẫn ở cuối từng phần. Chỉ ghi hoàn tất khi có kết quả đã kiểm tra. Lượt đang chạy không được tính là kết quả đạt.
+Bản tạm cập nhật ngày 10/12/2026. Đây là đầu mối để đọc và trình bày tiến độ; các báo cáo chi tiết và dữ liệu gốc được dẫn ở cuối từng phần. Chỉ ghi hoàn tất khi có kết quả đã kiểm tra. Lượt đang chạy không được tính là kết quả đạt.
 
 ## 1. Đã làm đến đâu?
 
-NetPolGuard đã chạy thăm dò kết nối thật trên Kubernetes/Cilium trong lab AWS, tạo kết quả quan sát và so sánh với yêu cầu kết nối. Đã xác minh khắc phục theo quy tắc trên ca nhiều cổng; hồ sơ mô hình cục bộ cũng có hai ca phát triển đã được xác minh runtime. Với TeaStore, đã hậu kiểm riêng sáu cặp đo theo môi trường khóa phiên bản, ngoài một cặp làm nóng không tính vào thống kê. Hai cặp chẩn đoán cũ khác môi trường được lưu riêng. Cặp 6 có biên nhận thu hồi của workflow, chưa kiểm kê độc lập. Hai bộ kiểm thử xác minh bản vá TeaStore đã qua kiểm thử cục bộ nhưng chưa chạy trên cụm.
+NetPolGuard đã chạy thăm dò kết nối thật trên Kubernetes/Cilium trong lab AWS, tạo kết quả quan sát và so sánh với yêu cầu kết nối. Đã xác minh khắc phục theo quy tắc trên ca nhiều cổng; hồ sơ mô hình cục bộ cũng có hai ca phát triển đã được xác minh runtime. Với TeaStore, đã hậu kiểm sáu cặp đo theo môi trường khóa phiên bản, ngoài một cặp làm nóng không tính vào thống kê. Hai cặp chẩn đoán cũ khác môi trường được lưu riêng. Ca khắc phục thiếu quyền TeaStore đã chạy nhưng lượt đầu hết thời hạn; đang chạy lại. Ca thừa quyền TeaStore chưa chạy.
 
 Đã hoàn tất phép đo có lặp cho một ca TeaStore; chưa hoàn thành đánh giá trên nhiều ca/quy mô hoặc đánh giá độ chính xác với nhãn được duyệt độc lập. Chưa đủ bằng chứng kết luận change-aware nhanh hơn đáng kể, mô hình tốt hơn quy tắc, hoặc hiệu quả chi phí trong doanh nghiệp.
 
@@ -24,7 +26,7 @@ NetPolGuard đã chạy thăm dò kết nối thật trên Kubernetes/Cilium tro
 | Nền TeaStore | Hiệu chuẩn 21/21 quan hệ khớp; các cặp đo có baseline trước/sau | TAM là tập kết nối khai báo, không bao phủ toàn bộ nghiệp vụ |
 | So sánh full-matrix/change-aware | Sáu cặp mới đã hậu kiểm riêng; mỗi chiến lược đều dùng 21 probe | Chưa giảm số probe; trung vị mức giảm thời gian theo cặp là 0,648%. Hai cặp cũ khác môi trường không tính chung |
 | Môi trường mới | Snapshot Ubuntu + khóa Python; 14 bản ghi của làm nóng và cặp 1–6 khớp | Chưa chứng minh toàn bộ máy chủ tương đương |
-| Kiểm thử phần mềm | 271 kiểm thử cục bộ đạt tại commit `ca7cc7c6` | Không đồng nghĩa 271 ca thực nghiệm trên cụm; đầu ra lưu trong results |
+| Kiểm thử phần mềm | 273 kiểm thử cục bộ đạt; mã đã đẩy tại `1760e910` | Không đồng nghĩa 273 ca thực nghiệm trên cụm; đầu ra `results/local-tests-remediation-budgets-20261210-01.txt` |
 
 ## 2. Thử trên nền nào, cấu hình bao nhiêu?
 

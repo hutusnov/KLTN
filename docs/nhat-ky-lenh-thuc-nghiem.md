@@ -1,5 +1,21 @@
 # Nhật ký lệnh và thao tác thực nghiệm
 
+## Khởi chạy lại ca thiếu quyền — 10/12/2026
+
+Sau `aws login --profile netpolguard-team`, STS xác nhận project `121378765151`. Trước dispatch, kiểm kê không có lab CI đang tồn tại; không khởi động lại lượt thất bại. GET các lượt workflow xác nhận không có lượt đang chạy, tạo quyền môi trường tạm `70298693` cho `feature/remediation-multiport`, POST dispatch đúng một lần với suite=teastore-remediation-under, pair_index=0, các trường PR/recovery trống. Lượt `48472572632` chạy nguồn `1760e9106bf750e46209d1cfd8926a906412385e`.
+
+Kiểm tra sau dispatch xác nhận máy `i-080fa9d3b66ce30f8`, ổ `vol-0cc020c9663a75d42`, tag Run=48472572632-1. Script quan sát đã chạy: `python results/teastore-remediation-under-48472572632/observe.py`; mỗi lần ghi file mới theo CommandId, chỉ đọc trạng thái. Chi tiết cấu hình và tiến độ tại [báo cáo lượt hai](sprint-6/khac-phuc-teastore-luot-hai.md).
+
+Đã chạy các lệnh hậu kiểm độc lập sau với cùng profile/vùng:
+
+```powershell
+aws sts get-caller-identity --profile netpolguard-team --region ap-southeast-2
+aws ec2 describe-instances --profile netpolguard-team --region ap-southeast-2 --filters Name=instance-id,Values=i-06d2f5ad78f64a022 --query 'Reservations[].Instances[].{Id:InstanceId,State:State.Name}' --output json
+aws ec2 describe-volumes --profile netpolguard-team --region ap-southeast-2 --filters Name=volume-id,Values=vol-00c0e51a73730f01b --query 'Volumes[].{Id:VolumeId,State:State}' --output json
+```
+
+Hai truy vấn tài nguyên trả `[]`, xác nhận máy/ổ lượt đầu không còn. Bản ghi `cleanup-independent-20261210.json` đã chuyển danh sách rỗng thành null do PowerShell; giữ nguyên và lưu lần kiểm tra mới `cleanup-independent-20261210-02.json` với cả raw JSON và mảng đúng. Không dùng null thay cho kết quả truy vấn.
+
 ## Hồi quy đầy đủ sau sửa thời hạn — 10/12/2026
 
 Chạy `python -m unittest discover -s tests -q` với `PYTHONPATH=src`: 273 kiểm thử đạt, 19,650 giây, mã thoát 0. Đầu ra: `results/local-tests-remediation-budgets-20261210-01.txt`. Kiểm thử mới giải mã UserData thực sự từ yêu cầu provision giả lập, xác nhận timer 90/120 phút, Persistent=true, được bật, shutdown giữ trạng thái stop và ổ tự xóa khi terminate. Không gọi AWS trong kiểm thử. STS qua CLI profile netpolguard-team trả phiên hết hạn; chưa chạy lại lab.

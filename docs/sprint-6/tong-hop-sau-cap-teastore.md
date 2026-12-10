@@ -27,6 +27,6 @@ Có 14 bản ghi Python/thư viện khớp của lượt làm nóng và sáu c�
 - Bộ ghép: `results/teastore-locked-pairs-1-6-merged-20261209-01/`; `merge.json` giữ nguồn và mã băm, kiểm tra 14 bản ghi môi trường.
 - Kết quả: `results/teastore-locked-pairs-1-6-summary-20261209-01.json`; `excluded=[]`, `warmupExcluded=true`.
 - Lệnh đã chạy: `python scripts/summarize_paired_experiment.py --input results/teastore-locked-pairs-1-6-merged-20261209-01 --output results/teastore-locked-pairs-1-6-summary-20261209-01.json`, với `PYTHONPATH=src`; mã thoát 0. Khi tái lập phải chọn tên đầu ra mới.
-- Các lượt có biên nhận xuất bằng chứng và thu hồi. Riêng cặp 6: workflow xác nhận terminated, chưa kiểm kê EC2/EBS độc lập do AWS MCP lỗi. Không suy toàn project không còn chi phí.
+- Các lượt có biên nhận xuất bằng chứng và thu hồi. Cặp 6 đã được kiểm kê EC2/EBS độc lập, kết quả không còn máy/ổ; xem `results/teastore-locked-pair-6-48097466022/cleanup-independent.json`. Không suy toàn project không còn chi phí.
 
-Bước tiếp theo là xác minh bản vá TeaStore theo quy tắc trên cụm tạm, dùng quan sát mới trong namespace cô lập, kiểm tra sửa đúng lỗi và không phát sinh sai lệch khác. Bộ chuẩn bị và kiểm thử cục bộ đã có; chưa báo thành công runtime khi chưa chạy.
+Bước tiếp theo là xác minh bản vá TeaStore theo quy tắc trên cụm tạm, dùng quan sát mới trong namespace cô lập, kiểm tra sửa đúng lỗi và không phát sinh sai lệch khác. [Lượt đầu](khac-phuc-teastore-luot-dau.md) hết thời hạn trước khi hoàn tất xác minh; [lượt hai](khac-phuc-teastore-luot-hai.md) ghi tiến độ mới. Chưa báo khắc phục thành công khi thiếu bằng chứng trước/sau.
