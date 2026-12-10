@@ -334,3 +334,11 @@ Tiếp theo đã chạy `scripts/prepare_teastore_remediation.py` từ bundle đ
 - Phiên AWS hết hạn ở lần hậu kiểm đầu. Sau `aws login --profile netpolguard-team`, chạy `aws sts get-caller-identity --profile netpolguard-team --region ap-southeast-2`, xác nhận project 121378765151.
 - Chạy `aws ec2 describe-instances --filters Name=instance-id,Values=i-0bfa82a14fdbee644 --profile netpolguard-team --region ap-southeast-2 --output json` và `aws ec2 describe-volumes --filters Name=volume-id,Values=vol-090efd67e7a99e8ec --profile netpolguard-team --region ap-southeast-2 --output json`. Cả hai không còn tài nguyên đích; biên nhận độc lập tại `results/teastore-remediation-under-48559125805/cleanup-independent.json`.
 - Đối chiếu Chương 1 báo cáo NT505 và đề cương: ưu tiên RQ1/RQ2; RQ3 so sánh mô hình với quy tắc, không mở rộng sang huấn luyện hay vận hành tác nhân tự động. Không chỉnh nội dung hoặc định dạng Word trong lần kiểm tra này.
+
+### Gói rà soát nhãn bộ mở rộng v2
+
+- Tạo bundle mới bằng `python scripts/prepare_extended_candidates.py --source benchmarks/applications/teastore/generated --output benchmarks/extended-candidates-v2/teastore` và lệnh tương ứng cho `online-boutique`; không khôi phục hoặc thay thế bằng chứng tháng 11.
+- Chạy `python -m unittest discover -s tests -p test_extended_candidates.py -v`: hai kiểm thử đạt.
+- Chạy `python -m unittest discover -s tests -p test_candidate_review.py -v`: kiểm thử tách nhãn, phiếu trống, mã băm và chống ghi đè đạt.
+- Chạy `python scripts/prepare_candidate_review.py --source benchmarks/extended-candidates-v2 --output results/extended-v2-review-20261210-01`. Dùng `PYTHONPATH=src` trong các lệnh Python.
+- Gói gồm 18 cấu hình sau biến đổi, đầu vào của hai ứng dụng, bốn phiếu trống (hai người × hai ứng dụng), bảng nhãn riêng và mã băm. Chưa có người rà soát hoặc quyết định chấp nhận. Không gọi AWS/Kubernetes.

@@ -32,3 +32,7 @@ Lần rà soát này không tạo tài nguyên AWS và không thay đổi nội 
 ## Bổ sung sau khi tìm nguồn
 
 Sau `git fetch origin`, lịch sử các nhánh không chứa đường dẫn bộ mở rộng và các script local cũ. Đã tạo [bộ ứng viên v2 mới](../../benchmarks/extended-candidates-v2/README.md) từ bundle hiện có: 18 ca trên TeaStore và Online Boutique, kiểm tra tĩnh nhất quán, hai kiểm thử chuyên biệt đạt. Không gọi đây là phục hồi bằng chứng tháng 11. Các điều kiện rà soát độc lập và runtime vẫn chưa hoàn tất.
+
+## Gói rà soát đã xuất
+
+Gói local: `results/extended-v2-review-20261210-01/README.md`. Chỉ gửi `inputs/` và một slot phiếu cho mỗi người; giữ bảng nhãn riêng. Có 18 cấu hình sau biến đổi và bốn phiếu trống. Script `scripts/prepare_candidate_review.py` tái tạo gói trong thư mục mới; kiểm thử `tests/test_candidate_review.py` kiểm tra không lộ nhãn sai lệch trong đầu vào, phiếu chưa trả lời và mã băm đúng. Chưa có phản hồi độc lập; trạng thái đánh giá chính vẫn chưa đủ điều kiện.
