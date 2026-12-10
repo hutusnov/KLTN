@@ -1,0 +1,174 @@
+{
+  "runs": [
+    {
+      "index": 1,
+      "application": "teastore",
+      "batch": 1,
+      "strategy": "full-matrix",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "89a1c36e353f19a870521c30af34a0854e80ccc21f293ab3fcc864cdb4c0b330",
+      "caseOrder": [
+        "equivalent-peer",
+        "peer-mismatch",
+        "extra-peer"
+      ]
+    },
+    {
+      "index": 2,
+      "application": "teastore",
+      "batch": 1,
+      "strategy": "change-aware",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "89a1c36e353f19a870521c30af34a0854e80ccc21f293ab3fcc864cdb4c0b330",
+      "caseOrder": [
+        "equivalent-peer",
+        "peer-mismatch",
+        "extra-peer"
+      ]
+    },
+    {
+      "index": 3,
+      "application": "online-boutique",
+      "batch": 1,
+      "strategy": "change-aware",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "c9c7aee4107beb037c3a24cb0ac6db10877f31bc4e9a0de8782e165643e7d527",
+      "caseOrder": [
+        "equivalent-peer",
+        "peer-mismatch",
+        "extra-peer"
+      ]
+    },
+    {
+      "index": 4,
+      "application": "online-boutique",
+      "batch": 1,
+      "strategy": "full-matrix",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "c9c7aee4107beb037c3a24cb0ac6db10877f31bc4e9a0de8782e165643e7d527",
+      "caseOrder": [
+        "equivalent-peer",
+        "peer-mismatch",
+        "extra-peer"
+      ]
+    },
+    {
+      "index": 5,
+      "application": "teastore",
+      "batch": 2,
+      "strategy": "change-aware",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "655e4f75d805c4115cc106c657fd8558c1e3f3bf020d07b06e79576310a76939",
+      "caseOrder": [
+        "missing-rule",
+        "port-mismatch",
+        "protocol-mismatch"
+      ]
+    },
+    {
+      "index": 6,
+      "application": "teastore",
+      "batch": 2,
+      "strategy": "full-matrix",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "655e4f75d805c4115cc106c657fd8558c1e3f3bf020d07b06e79576310a76939",
+      "caseOrder": [
+        "missing-rule",
+        "port-mismatch",
+        "protocol-mismatch"
+      ]
+    },
+    {
+      "index": 7,
+      "application": "online-boutique",
+      "batch": 2,
+      "strategy": "full-matrix",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "552dcd3600883463f34c5ec11ad380b72b7b510ce868e527a1499904fb49031f",
+      "caseOrder": [
+        "missing-rule",
+        "port-mismatch",
+        "protocol-mismatch"
+      ]
+    },
+    {
+      "index": 8,
+      "application": "online-boutique",
+      "batch": 2,
+      "strategy": "change-aware",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "552dcd3600883463f34c5ec11ad380b72b7b510ce868e527a1499904fb49031f",
+      "caseOrder": [
+        "missing-rule",
+        "port-mismatch",
+        "protocol-mismatch"
+      ]
+    },
+    {
+      "index": 9,
+      "application": "teastore",
+      "batch": 3,
+      "strategy": "full-matrix",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "59239d793f109286e380bce1e374e2839938cd8a0e49fe9ebd799e501fb832aa",
+      "caseOrder": [
+        "missing-app-policy",
+        "extra-open-rule",
+        "target-mismatch"
+      ]
+    },
+    {
+      "index": 10,
+      "application": "teastore",
+      "batch": 3,
+      "strategy": "change-aware",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "59239d793f109286e380bce1e374e2839938cd8a0e49fe9ebd799e501fb832aa",
+      "caseOrder": [
+        "missing-app-policy",
+        "extra-open-rule",
+        "target-mismatch"
+      ]
+    },
+    {
+      "index": 11,
+      "application": "online-boutique",
+      "batch": 3,
+      "strategy": "change-aware",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "c1a7170fcd30de89e320b9fcf3595152d3c6ff9aa6bcf7e31d1c468e8c54de50",
+      "caseOrder": [
+        "missing-app-policy",
+        "extra-open-rule",
+        "target-mismatch"
+      ]
+    },
+    {
+      "index": 12,
+      "application": "online-boutique",
+      "batch": 3,
+      "strategy": "full-matrix",
+      "status": "prepared",
+      "runtimeExecuted": false,
+      "comparisonDefinitionSha256": "c1a7170fcd30de89e320b9fcf3595152d3c6ff9aa6bcf7e31d1c468e8c54de50",
+      "caseOrder": [
+        "missing-app-policy",
+        "extra-open-rule",
+        "target-mismatch"
+      ]
+    }
+  ],
+  "runtimeExecuted": false,
+  "mainEvaluationEligible": false
+}
