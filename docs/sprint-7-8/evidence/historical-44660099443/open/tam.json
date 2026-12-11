@@ -1,0 +1,72 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "TargetAccessMatrix",
+  "metadata": {
+    "name": "s2-lab",
+    "revision": "1"
+  },
+  "workloads": [
+    {
+      "id": "frontend",
+      "namespace": "npg-remediation-runtime",
+      "kind": "Deployment",
+      "name": "frontend",
+      "matchLabels": {
+        "app": "frontend"
+      }
+    },
+    {
+      "id": "outsider",
+      "namespace": "npg-remediation-runtime",
+      "kind": "Deployment",
+      "name": "outsider",
+      "matchLabels": {
+        "app": "outsider"
+      }
+    },
+    {
+      "id": "control",
+      "namespace": "npg-remediation-runtime",
+      "kind": "Deployment",
+      "name": "control",
+      "matchLabels": {
+        "app": "control"
+      }
+    },
+    {
+      "id": "api",
+      "namespace": "npg-remediation-runtime",
+      "kind": "Deployment",
+      "name": "api",
+      "matchLabels": {
+        "app": "api"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "frontend-to-api",
+      "source": "frontend",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow"
+    },
+    {
+      "id": "outsider-to-api",
+      "source": "outsider",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny"
+    },
+    {
+      "id": "control-to-api",
+      "source": "control",
+      "destination": "api",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow"
+    }
+  ]
+}

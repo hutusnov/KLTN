@@ -1,0 +1,90 @@
+{
+  "createdAt": "2026-12-11T16:23:48.564710+00:00",
+  "runtimeExecuted": false,
+  "scope": "artifact-consistency-audit",
+  "manifestSha256": "ebab3e09e64e8f1f23250956006bc57222706a157d83a35d15944441ff3610cf",
+  "rows": [
+    {
+      "id": "historical-blocked",
+      "caseId": "blocked",
+      "method": "model-import",
+      "evidenceKind": "historical-development",
+      "independentReview": false,
+      "status": "accepted-artifacts",
+      "checks": {
+        "proposalValid": true,
+        "methodMatches": true,
+        "candidateBound": true,
+        "targetBound": true,
+        "beforeComplete": true,
+        "afterComplete": true,
+        "driftReproduced": true,
+        "targetFixed": true,
+        "noNewDrift": true,
+        "allIntentRestored": true,
+        "apiAccepted": true,
+        "configurationRestored": true,
+        "verifierAccepted": true,
+        "verifierComplete": true,
+        "humanGate": true
+      },
+      "errors": [],
+      "hashes": {
+        "tam.json": "a9eea3d8c256d7a61d6ecc212d8fea5845e18453ff6dcb20b6c7ff7965e77730",
+        "proposal.json": "b5d93ac92970d67b98092a85ceb5549ce669ae932d389c20139d1edfa825a19b",
+        "verification.json": "3e4c65c57190aefd25841dc889519a2721b19817b29b146cea9055997a585b11",
+        "before/report.json": "01def6013ba9ff2464bd912915f6cfb07fa6fb9e54f959a4aafe276b2a6eb1b3",
+        "after/report.json": "f89d6652f366735b6671acba6157d7a1cb3fda7f0070c9c15aba36c4543dc688"
+      },
+      "mainEligible": false,
+      "restoredStateProbed": false
+    },
+    {
+      "id": "historical-open",
+      "caseId": "open",
+      "method": "model-import",
+      "evidenceKind": "historical-development",
+      "independentReview": false,
+      "status": "accepted-artifacts",
+      "checks": {
+        "proposalValid": true,
+        "methodMatches": true,
+        "candidateBound": true,
+        "targetBound": true,
+        "beforeComplete": true,
+        "afterComplete": true,
+        "driftReproduced": true,
+        "targetFixed": true,
+        "noNewDrift": true,
+        "allIntentRestored": true,
+        "apiAccepted": true,
+        "configurationRestored": true,
+        "verifierAccepted": true,
+        "verifierComplete": true,
+        "humanGate": true
+      },
+      "errors": [],
+      "hashes": {
+        "tam.json": "a9eea3d8c256d7a61d6ecc212d8fea5845e18453ff6dcb20b6c7ff7965e77730",
+        "proposal.json": "105ca3db5e28424eefa9a5777768478a8b16f36c7554bc2f479c01ef23769adc",
+        "verification.json": "bed178e5ef47c99113f84284da559a0c63e0f86bb252c4ebe0fc514bf15b696f",
+        "before/report.json": "2b45398cab2f57e03047959f10c3d938d0838b59a0ace9af763d37c9cef3e04d",
+        "after/report.json": "9ac5402807e2f100ac2807ef71bd95cc548e9e243688632f89e24f08f531f3df"
+      },
+      "mainEligible": false,
+      "restoredStateProbed": false
+    }
+  ],
+  "metrics": {
+    "model-import": {
+      "records": 2,
+      "statuses": {
+        "accepted-artifacts": 2
+      },
+      "mainEvaluable": 0,
+      "mainAccepted": 0,
+      "conditionalAcceptedRate": null,
+      "note": "Conditional on supplied review and complete files; not end-to-end success rate."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "observedAt": "2026-12-11T16:19:02.322515+00:00",
+  "readOnly": true,
+  "records": [
+    {
+      "name": "aws-identity",
+      "command": [
+        "aws",
+        "sts",
+        "get-caller-identity",
+        "--profile",
+        "thesis-admin",
+        "--no-cli-pager",
+        "--cli-connect-timeout",
+        "5",
+        "--cli-read-timeout",
+        "5"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "aws-project-instances",
+      "command": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--profile",
+        "thesis-admin",
+        "--region",
+        "ap-southeast-2",
+        "--filters",
+        "Name=tag:Project,Values=NetPolGuard",
+        "Name=instance-state-name,Values=pending,running,stopping,stopped",
+        "--query",
+        "Reservations[].Instances[].{InstanceId:InstanceId,State:State.Name,Type:InstanceType}",
+        "--no-cli-pager",
+        "--cli-connect-timeout",
+        "5",
+        "--cli-read-timeout",
+        "5"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "kubernetes",
+      "command": [
+        "kubectl",
+        "--request-timeout=5s",
+        "get",
+        "nodes"
+      ],
+      "exitCode": 1
+    }
+  ]
+}

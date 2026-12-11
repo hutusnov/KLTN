@@ -1,0 +1,192 @@
+{
+  "scope": "historical-summary-reanalysis-not-raw-reverification",
+  "runtimeExecuted": false,
+  "source": "results/teastore-remediation-under-48559125805/descriptive-summary.json",
+  "sha256": "86e73e2eab8b90c90d73c500a85471168b65151dc1d7623881fdc5419532e86a",
+  "reportedAccepted": true,
+  "phases": {
+    "baseline": {
+      "reportAvailable": true,
+      "qualifiedRuntimeReport": true,
+      "summary": {
+        "totalRelations": 21,
+        "fullyObservedRelations": 21,
+        "coverage": 1.0,
+        "plannedProbes": 21,
+        "attemptCount": 63,
+        "match": 21,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "effectiveConfig": {
+        "attempts": 3,
+        "timeoutSeconds": 2,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 180,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "probeDurationSeconds": 307.553,
+      "totalDurationSeconds": 355.435
+    },
+    "fault": {
+      "reportAvailable": true,
+      "qualifiedRuntimeReport": true,
+      "summary": {
+        "totalRelations": 21,
+        "fullyObservedRelations": 21,
+        "coverage": 1.0,
+        "plannedProbes": 21,
+        "attemptCount": 63,
+        "match": 20,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "effectiveConfig": {
+        "attempts": 3,
+        "timeoutSeconds": 2,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 180,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "probeDurationSeconds": 304.368,
+      "totalDurationSeconds": 337.654
+    },
+    "verified/before": {
+      "reportAvailable": true,
+      "qualifiedRuntimeReport": true,
+      "summary": {
+        "totalRelations": 21,
+        "fullyObservedRelations": 21,
+        "coverage": 1.0,
+        "plannedProbes": 21,
+        "attemptCount": 63,
+        "match": 20,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "effectiveConfig": {
+        "attempts": 3,
+        "timeoutSeconds": 2,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 180,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "probeDurationSeconds": 301.688,
+      "totalDurationSeconds": 335.335
+    },
+    "verified/after": {
+      "reportAvailable": true,
+      "qualifiedRuntimeReport": true,
+      "summary": {
+        "totalRelations": 21,
+        "fullyObservedRelations": 21,
+        "coverage": 1.0,
+        "plannedProbes": 21,
+        "attemptCount": 63,
+        "match": 21,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "effectiveConfig": {
+        "attempts": 3,
+        "timeoutSeconds": 2,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 180,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "probeDurationSeconds": 294.682,
+      "totalDurationSeconds": 329.094
+    }
+  },
+  "verifier": {
+    "status": "verified-suggestion",
+    "accepted": true,
+    "humanReviewRequired": true,
+    "startedAt": "2026-12-10T14:06:41.753361+00:00",
+    "context": "kind-netpolguard-aws",
+    "namespace": "npg-remediation-ts-07e165ffb9b4",
+    "targetRelationId": "r010",
+    "candidateSha256": "54aec8f03419fc5977491cb17b6fbca607d9fea8f66440480eb0351fbcbf57ba",
+    "apiAccepted": true,
+    "restored": true,
+    "restoredStateProbed": false,
+    "probeCpuLimit": "1000m",
+    "targetFixed": true,
+    "newDrift": [],
+    "allIntentRestored": true,
+    "completeEvidence": true,
+    "commands": [
+      {
+        "step": "namespace",
+        "exitCode": 0
+      },
+      {
+        "step": "original-policy",
+        "exitCode": 0
+      },
+      {
+        "step": "other-policies-before",
+        "exitCode": 0
+      },
+      {
+        "step": "probe-before",
+        "exitCode": 1
+      },
+      {
+        "step": "pre-apply-policy",
+        "exitCode": 0
+      },
+      {
+        "step": "api-validation",
+        "exitCode": 0
+      },
+      {
+        "step": "apply-candidate",
+        "exitCode": 0
+      },
+      {
+        "step": "probe-after",
+        "exitCode": 0
+      },
+      {
+        "step": "post-probe-policy",
+        "exitCode": 0
+      },
+      {
+        "step": "other-policies-after",
+        "exitCode": 0
+      },
+      {
+        "step": "pre-restore-policy",
+        "exitCode": 0
+      },
+      {
+        "step": "restore-original",
+        "exitCode": 0
+      },
+      {
+        "step": "restored-policy",
+        "exitCode": 0
+      }
+    ],
+    "finishedAt": "2026-12-10T14:17:47.181434+00:00",
+    "exitCode": 0
+  },
+  "mainEvaluationEligible": false
+}

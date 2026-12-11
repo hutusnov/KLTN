@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "417010c3e1aa5a4041c2be4b2c5146eff8e63bec",
+  "runtimeExecuted": false,
+  "scope": "local-unit-tests",
+  "runs": [
+    {
+      "name": "upstream-tests",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "startedAt": "2026-12-11T16:18:17.677817+00:00",
+      "finishedAt": "2026-12-11T16:18:27.837367+00:00",
+      "exitCode": 1,
+      "logSha256": "595d0f85c713725864a8317ba1df0544264595784e1daf29af8c231db241145d"
+    },
+    {
+      "name": "research-tests",
+      "command": [
+        "C:\\Users\\Admin\\Desktop\\KLTN\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/sprint-7-8/tools",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "startedAt": "2026-12-11T16:18:27.837367+00:00",
+      "finishedAt": "2026-12-11T16:18:28.330699+00:00",
+      "exitCode": 0,
+      "logSha256": "5174db66a26e824b6c39f3a9b18bf6686d3b5e4e7a23d13706a6131f8f0720fc"
+    }
+  ]
+}

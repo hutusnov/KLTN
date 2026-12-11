@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "research-remediation-cohort-v1",
+  "createdAt": "2026-12-11T16:19:02.326703+00:00",
+  "sourceCommit": "417010c3e1aa5a4041c2be4b2c5146eff8e63bec",
+  "status": "candidate-not-frozen",
+  "cases": [
+    {
+      "id": "teastore-peer-mismatch",
+      "application": "teastore",
+      "mutation": "peer-mismatch",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "under-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "teastore-port-mismatch",
+      "application": "teastore",
+      "mutation": "port-mismatch",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "under-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "teastore-protocol-mismatch",
+      "application": "teastore",
+      "mutation": "protocol-mismatch",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "under-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "teastore-missing-rule",
+      "application": "teastore",
+      "mutation": "missing-rule",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "under-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "teastore-extra-peer",
+      "application": "teastore",
+      "mutation": "extra-peer",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "over-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "teastore-extra-open-rule",
+      "application": "teastore",
+      "mutation": "extra-open-rule",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "over-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "online-boutique-peer-mismatch",
+      "application": "online-boutique",
+      "mutation": "peer-mismatch",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "under-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "online-boutique-port-mismatch",
+      "application": "online-boutique",
+      "mutation": "port-mismatch",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "under-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "online-boutique-protocol-mismatch",
+      "application": "online-boutique",
+      "mutation": "protocol-mismatch",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "under-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "online-boutique-missing-rule",
+      "application": "online-boutique",
+      "mutation": "missing-rule",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "under-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "online-boutique-extra-peer",
+      "application": "online-boutique",
+      "mutation": "extra-peer",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "over-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    },
+    {
+      "id": "online-boutique-extra-open-rule",
+      "application": "online-boutique",
+      "mutation": "extra-open-rule",
+      "reviewStatus": "pending-independent-review",
+      "baselineVerified": false,
+      "split": "diagnostic-candidate",
+      "expectedDirectionCandidate": "over-permission",
+      "ruleApplicability": "must-check-policy-scope",
+      "runtimeExecuted": false
+    }
+  ],
+  "attempts": [
+    {
+      "id": "teastore-peer-mismatch-rule-based",
+      "caseId": "teastore-peer-mismatch",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-peer-mismatch/rule-based/verified"
+    },
+    {
+      "id": "teastore-peer-mismatch-model-import",
+      "caseId": "teastore-peer-mismatch",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-peer-mismatch/model-import/verified"
+    },
+    {
+      "id": "teastore-port-mismatch-rule-based",
+      "caseId": "teastore-port-mismatch",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-port-mismatch/rule-based/verified"
+    },
+    {
+      "id": "teastore-port-mismatch-model-import",
+      "caseId": "teastore-port-mismatch",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-port-mismatch/model-import/verified"
+    },
+    {
+      "id": "teastore-protocol-mismatch-rule-based",
+      "caseId": "teastore-protocol-mismatch",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-protocol-mismatch/rule-based/verified"
+    },
+    {
+      "id": "teastore-protocol-mismatch-model-import",
+      "caseId": "teastore-protocol-mismatch",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-protocol-mismatch/model-import/verified"
+    },
+    {
+      "id": "teastore-missing-rule-rule-based",
+      "caseId": "teastore-missing-rule",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-missing-rule/rule-based/verified"
+    },
+    {
+      "id": "teastore-missing-rule-model-import",
+      "caseId": "teastore-missing-rule",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-missing-rule/model-import/verified"
+    },
+    {
+      "id": "teastore-extra-peer-rule-based",
+      "caseId": "teastore-extra-peer",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-extra-peer/rule-based/verified"
+    },
+    {
+      "id": "teastore-extra-peer-model-import",
+      "caseId": "teastore-extra-peer",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-extra-peer/model-import/verified"
+    },
+    {
+      "id": "teastore-extra-open-rule-rule-based",
+      "caseId": "teastore-extra-open-rule",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-extra-open-rule/rule-based/verified"
+    },
+    {
+      "id": "teastore-extra-open-rule-model-import",
+      "caseId": "teastore-extra-open-rule",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/teastore-extra-open-rule/model-import/verified"
+    },
+    {
+      "id": "online-boutique-peer-mismatch-rule-based",
+      "caseId": "online-boutique-peer-mismatch",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-peer-mismatch/rule-based/verified"
+    },
+    {
+      "id": "online-boutique-peer-mismatch-model-import",
+      "caseId": "online-boutique-peer-mismatch",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-peer-mismatch/model-import/verified"
+    },
+    {
+      "id": "online-boutique-port-mismatch-rule-based",
+      "caseId": "online-boutique-port-mismatch",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-port-mismatch/rule-based/verified"
+    },
+    {
+      "id": "online-boutique-port-mismatch-model-import",
+      "caseId": "online-boutique-port-mismatch",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-port-mismatch/model-import/verified"
+    },
+    {
+      "id": "online-boutique-protocol-mismatch-rule-based",
+      "caseId": "online-boutique-protocol-mismatch",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-protocol-mismatch/rule-based/verified"
+    },
+    {
+      "id": "online-boutique-protocol-mismatch-model-import",
+      "caseId": "online-boutique-protocol-mismatch",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-protocol-mismatch/model-import/verified"
+    },
+    {
+      "id": "online-boutique-missing-rule-rule-based",
+      "caseId": "online-boutique-missing-rule",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-missing-rule/rule-based/verified"
+    },
+    {
+      "id": "online-boutique-missing-rule-model-import",
+      "caseId": "online-boutique-missing-rule",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-missing-rule/model-import/verified"
+    },
+    {
+      "id": "online-boutique-extra-peer-rule-based",
+      "caseId": "online-boutique-extra-peer",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-extra-peer/rule-based/verified"
+    },
+    {
+      "id": "online-boutique-extra-peer-model-import",
+      "caseId": "online-boutique-extra-peer",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-extra-peer/model-import/verified"
+    },
+    {
+      "id": "online-boutique-extra-open-rule-rule-based",
+      "caseId": "online-boutique-extra-open-rule",
+      "method": "rule-based",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-extra-open-rule/rule-based/verified"
+    },
+    {
+      "id": "online-boutique-extra-open-rule-model-import",
+      "caseId": "online-boutique-extra-open-rule",
+      "method": "model-import",
+      "evidenceKind": "planned",
+      "independentReview": false,
+      "verificationDir": "results/s7-s8-unexecuted/online-boutique-extra-open-rule/model-import/verified"
+    }
+  ]
+}

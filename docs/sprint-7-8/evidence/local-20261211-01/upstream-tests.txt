@@ -1,0 +1,62 @@
+Lab stopped; retained EBS requires evidence recovery before deletion
+Created i-test
+Created i-test
+{
+  "status": "failed",
+  "runtimeExecuted": false
+}
+{
+  "status": "prepared-unverified",
+  "runtimeExecuted": false
+}
+{
+  "status": "prepared",
+  "runtimeExecuted": false,
+  "output": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpfqo0lsbh\\result"
+}
+{"status": "rejected", "error": "Invalid TAM"}
+{"status": "rejected", "error": "Manual review required; no supported rule and no local model configured: Unsupported repair"}
+Summary written; reported verdicts are not a new runtime result.
+Output must be a writable new directory
+usage: python.exe -m unittest [-h] --context CONTEXT --kubeconfig KUBECONFIG
+                              --output OUTPUT --bundle BUNDLE
+                              [--probe-cpu-limit {100m,500m,1000m}] --case
+                              {peer-mismatch,extra-peer}
+python.exe -m unittest: error: Requires the disposable kind-netpolguard-aws context
+======================================================================
+FAIL: test_first_success_has_no_retry (test_bootstrap_package_retry.PackageRetryTests.test_first_success_has_no_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\KLTN\tmp\viet-s7-s8-20261211\tests\test_bootstrap_package_retry.py", line 46, in test_first_success_has_no_retry
+    self.assertIn('RESULT 0 1', self.run_shell(0))
+                                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\KLTN\tmp\viet-s7-s8-20261211\tests\test_bootstrap_package_retry.py", line 42, in run_shell
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 4294967295 != 0 : b''
+
+======================================================================
+FAIL: test_persistent_failure_stops_after_two_attempts (test_bootstrap_package_retry.PackageRetryTests.test_persistent_failure_stops_after_two_attempts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\KLTN\tmp\viet-s7-s8-20261211\tests\test_bootstrap_package_retry.py", line 52, in test_persistent_failure_stops_after_two_attempts
+    self.assertIn('RESULT 100 2', self.run_shell(5))
+                                  ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\KLTN\tmp\viet-s7-s8-20261211\tests\test_bootstrap_package_retry.py", line 42, in run_shell
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 4294967295 != 0 : b''
+
+======================================================================
+FAIL: test_transient_failure_retries_same_snapshot (test_bootstrap_package_retry.PackageRetryTests.test_transient_failure_retries_same_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\KLTN\tmp\viet-s7-s8-20261211\tests\test_bootstrap_package_retry.py", line 49, in test_transient_failure_retries_same_snapshot
+    self.assertIn('RESULT 0 2', self.run_shell(1))
+                                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\KLTN\tmp\viet-s7-s8-20261211\tests\test_bootstrap_package_retry.py", line 42, in run_shell
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 4294967295 != 0 : b''
+
+----------------------------------------------------------------------
+Ran 281 tests in 8.450s
+
+FAILED (failures=3)

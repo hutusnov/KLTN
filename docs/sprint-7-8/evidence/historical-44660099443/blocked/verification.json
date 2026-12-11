@@ -1,0 +1,73 @@
+{
+  "status": "verified-suggestion",
+  "accepted": true,
+  "humanReviewRequired": true,
+  "startedAt": "2026-11-20T02:24:28.337784+00:00",
+  "context": "kind-netpolguard-aws",
+  "namespace": "npg-remediation-runtime",
+  "targetRelationId": "frontend-to-api",
+  "candidateSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+  "apiAccepted": true,
+  "restored": true,
+  "restoredStateProbed": false,
+  "targetFixed": true,
+  "newDrift": [],
+  "allIntentRestored": true,
+  "completeEvidence": true,
+  "commands": [
+    {
+      "step": "namespace",
+      "exitCode": 0
+    },
+    {
+      "step": "original-policy",
+      "exitCode": 0
+    },
+    {
+      "step": "other-policies-before",
+      "exitCode": 0
+    },
+    {
+      "step": "probe-before",
+      "exitCode": 1
+    },
+    {
+      "step": "pre-apply-policy",
+      "exitCode": 0
+    },
+    {
+      "step": "api-validation",
+      "exitCode": 0
+    },
+    {
+      "step": "apply-candidate",
+      "exitCode": 0
+    },
+    {
+      "step": "probe-after",
+      "exitCode": 0
+    },
+    {
+      "step": "post-probe-policy",
+      "exitCode": 0
+    },
+    {
+      "step": "other-policies-after",
+      "exitCode": 0
+    },
+    {
+      "step": "pre-restore-policy",
+      "exitCode": 0
+    },
+    {
+      "step": "restore-original",
+      "exitCode": 0
+    },
+    {
+      "step": "restored-policy",
+      "exitCode": 0
+    }
+  ],
+  "finishedAt": "2026-11-20T02:31:46.168037+00:00",
+  "exitCode": 0
+}

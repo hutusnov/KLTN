@@ -1,0 +1,439 @@
+{
+  "apiVersion": "netpolguard/v1alpha1",
+  "kind": "ObservedAccessMatrix",
+  "metadata": {
+    "runId": "run-2f1d4d3b350e4364a1e290d363e34f90",
+    "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6"
+  },
+  "strategy": "full-matrix",
+  "config": {
+    "attempts": 3,
+    "timeoutSeconds": 2,
+    "retryIntervalSeconds": 1,
+    "settleSeconds": 0
+  },
+  "plan": [
+    {
+      "id": "probe-1",
+      "relationId": "frontend-to-api",
+      "source": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "a93e8b67-89d7-4d4a-9464-c52dbd781506",
+        "ip": "10.244.0.236",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "pod": "npg-2f1d4d3b350e-0"
+      },
+      "destination": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "5b77c674-7005-409e-a1fd-d323b6299cb2",
+        "ip": "10.244.0.37",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "pod": "api-cf8c7c784-2gmnj"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-2",
+      "relationId": "frontend-to-api",
+      "source": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "a93e8b67-89d7-4d4a-9464-c52dbd781506",
+        "ip": "10.244.0.236",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "frontend",
+          "pod-template-hash": "88df58fdc"
+        },
+        "pod": "npg-2f1d4d3b350e-0"
+      },
+      "destination": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "a090019c-14d0-460b-990f-149e3f7a2a5f",
+        "ip": "10.244.0.111",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "pod": "api-cf8c7c784-72q98"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-3",
+      "relationId": "outsider-to-api",
+      "source": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "35f1c3fb-4c5c-400e-9e19-a8b97d1ff3b1",
+        "ip": "10.244.0.28",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "pod": "npg-2f1d4d3b350e-1"
+      },
+      "destination": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "5b77c674-7005-409e-a1fd-d323b6299cb2",
+        "ip": "10.244.0.37",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "pod": "api-cf8c7c784-2gmnj"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-4",
+      "relationId": "outsider-to-api",
+      "source": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "35f1c3fb-4c5c-400e-9e19-a8b97d1ff3b1",
+        "ip": "10.244.0.28",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "outsider",
+          "pod-template-hash": "7db4ddf5d4"
+        },
+        "pod": "npg-2f1d4d3b350e-1"
+      },
+      "destination": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "a090019c-14d0-460b-990f-149e3f7a2a5f",
+        "ip": "10.244.0.111",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "pod": "api-cf8c7c784-72q98"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-5",
+      "relationId": "control-to-api",
+      "source": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "1a2cf494-23ba-491c-8b6d-b139060da203",
+        "ip": "10.244.0.5",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "pod": "npg-2f1d4d3b350e-2"
+      },
+      "destination": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "5b77c674-7005-409e-a1fd-d323b6299cb2",
+        "ip": "10.244.0.37",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "pod": "api-cf8c7c784-2gmnj"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "id": "probe-6",
+      "relationId": "control-to-api",
+      "source": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "1a2cf494-23ba-491c-8b6d-b139060da203",
+        "ip": "10.244.0.5",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "control",
+          "pod-template-hash": "58667d6578"
+        },
+        "pod": "npg-2f1d4d3b350e-2"
+      },
+      "destination": {
+        "namespace": "npg-remediation-runtime",
+        "uid": "a090019c-14d0-460b-990f-149e3f7a2a5f",
+        "ip": "10.244.0.111",
+        "node": "netpolguard-aws-control-plane",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "cf8c7c784"
+        },
+        "pod": "api-cf8c7c784-72q98"
+      },
+      "port": 8080,
+      "protocol": "TCP"
+    }
+  ],
+  "attempts": [
+    {
+      "probeId": "probe-1",
+      "number": 1,
+      "startedAt": "2026-11-20T02:32:00.086820+00:00",
+      "finishedAt": "2026-11-20T02:32:00.087023+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-1",
+      "number": 2,
+      "startedAt": "2026-11-20T02:32:09.287101+00:00",
+      "finishedAt": "2026-11-20T02:32:09.287330+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-1",
+      "number": 3,
+      "startedAt": "2026-11-20T02:32:18.891021+00:00",
+      "finishedAt": "2026-11-20T02:32:18.891247+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-2",
+      "number": 1,
+      "startedAt": "2026-11-20T02:32:27.291654+00:00",
+      "finishedAt": "2026-11-20T02:32:27.291866+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-2",
+      "number": 2,
+      "startedAt": "2026-11-20T02:32:36.792029+00:00",
+      "finishedAt": "2026-11-20T02:32:36.792235+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-2",
+      "number": 3,
+      "startedAt": "2026-11-20T02:32:46.490369+00:00",
+      "finishedAt": "2026-11-20T02:32:46.490591+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-3",
+      "number": 1,
+      "startedAt": "2026-11-20T02:32:55.222929+00:00",
+      "finishedAt": "2026-11-20T02:32:55.313263+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-3",
+      "number": 2,
+      "startedAt": "2026-11-20T02:33:04.914367+00:00",
+      "finishedAt": "2026-11-20T02:33:04.914770+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-3",
+      "number": 3,
+      "startedAt": "2026-11-20T02:33:13.514425+00:00",
+      "finishedAt": "2026-11-20T02:33:13.514888+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-4",
+      "number": 1,
+      "startedAt": "2026-11-20T02:33:21.522893+00:00",
+      "finishedAt": "2026-11-20T02:33:21.613246+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-4",
+      "number": 2,
+      "startedAt": "2026-11-20T02:33:30.516245+00:00",
+      "finishedAt": "2026-11-20T02:33:30.516481+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-4",
+      "number": 3,
+      "startedAt": "2026-11-20T02:33:40.096543+00:00",
+      "finishedAt": "2026-11-20T02:33:40.096756+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-5",
+      "number": 1,
+      "startedAt": "2026-11-20T02:33:50.095053+00:00",
+      "finishedAt": "2026-11-20T02:33:50.095446+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-5",
+      "number": 2,
+      "startedAt": "2026-11-20T02:34:03.704113+00:00",
+      "finishedAt": "2026-11-20T02:34:03.794027+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-5",
+      "number": 3,
+      "startedAt": "2026-11-20T02:34:17.000909+00:00",
+      "finishedAt": "2026-11-20T02:34:17.001359+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-6",
+      "number": 1,
+      "startedAt": "2026-11-20T02:34:29.498367+00:00",
+      "finishedAt": "2026-11-20T02:34:29.498586+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-6",
+      "number": 2,
+      "startedAt": "2026-11-20T02:34:42.301773+00:00",
+      "finishedAt": "2026-11-20T02:34:42.301973+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    },
+    {
+      "probeId": "probe-6",
+      "number": 3,
+      "startedAt": "2026-11-20T02:34:55.499565+00:00",
+      "finishedAt": "2026-11-20T02:34:55.499784+00:00",
+      "outcome": "connected",
+      "reason": "connected",
+      "checks": {
+        "workloadsReady": true,
+        "policySettled": true,
+        "controlsHealthy": true,
+        "listenerVerified": true
+      }
+    }
+  ]
+}

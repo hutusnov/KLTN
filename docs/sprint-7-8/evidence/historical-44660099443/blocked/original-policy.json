@@ -1,0 +1,44 @@
+{
+  "apiVersion": "networking.k8s.io/v1",
+  "kind": "NetworkPolicy",
+  "metadata": {
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"api-ingress\",\"namespace\":\"npg-remediation-runtime\"},\"spec\":{\"ingress\":[{\"from\":[{\"podSelector\":{\"matchLabels\":{\"app\":\"control\"}}}],\"ports\":[{\"port\":8080,\"protocol\":\"TCP\"}]}],\"podSelector\":{\"matchLabels\":{\"app\":\"api\"}},\"policyTypes\":[\"Ingress\"]}}\n"
+    },
+    "creationTimestamp": "2026-11-20T02:24:28Z",
+    "generation": 1,
+    "name": "api-ingress",
+    "namespace": "npg-remediation-runtime",
+    "resourceVersion": "1002",
+    "uid": "e06c3f18-ef2e-4d1b-bd20-479c119f8f4f"
+  },
+  "spec": {
+    "ingress": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "app": "control"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "podSelector": {
+      "matchLabels": {
+        "app": "api"
+      }
+    },
+    "policyTypes": [
+      "Ingress"
+    ]
+  }
+}
