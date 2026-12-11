@@ -28,3 +28,9 @@ Không dùng lỗi này làm false negative của NetPolGuard. Không thay snaps
 ## Tiếp theo
 
 Hoàn tất kiểm kê độc lập EC2/EBS; kiểm tra tải gói từ cùng snapshot và khả năng thử lại có giới hạn. Sau đó chạy lại đúng TeaStore/lô 1/full-matrix trước khi chuyển chiến lược. Không mở đồng thời nhiều lab và không cộng lượt lỗi bootstrap vào các phép đo đã hoàn tất.
+
+## Sửa bước cài gói sau lỗi tải
+
+Bootstrap được bổ sung tối đa hai lần cài cùng tập gói từ snapshot cũ, dùng chung ngân sách 600 giây (timeout có tối đa 10 giây để kết thúc tiến trình), nghỉ 5 giây trước lần hai. Giữ cache APT đã tải và kiểm tra chữ ký; không chuyển sang kho không khóa phiên bản. Thời hạn dựng cụm và vòng đời lab hiện có không được tăng.
+
+Ba kiểm thử shell dùng lệnh giả xác nhận: thành công ngay không retry, lỗi lần đầu thử lại đúng snapshot, lỗi liên tục dừng sau lần hai. Không cài gói thật trong kiểm thử. Kiểm tra cú pháp Bash đã thực hiện với LF; phiên bản làm việc Windows ban đầu có CRLF gây lỗi kiểm tra shell và đã được chuẩn hóa. Chưa có bằng chứng lần thử lại trên AWS thành công; đăng nhập còn chờ.
