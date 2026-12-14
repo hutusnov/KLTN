@@ -1,0 +1,37 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: kltn-eks-viet-e0-20261214
+  region: ap-southeast-2
+  version: "1.35"
+  tags: &tags
+    Project: NetPolGuard
+    Environment: eks-viet
+    Owner: quoc-viet
+    Run: e0-20261214
+availabilityZones: [ap-southeast-2a, ap-southeast-2b]
+vpc:
+  cidr: 10.87.0.0/16
+  nat:
+    gateway: Disable
+  clusterEndpoints:
+    publicAccess: true
+    privateAccess: true
+  publicAccessCIDRs: ["192.0.2.1/32"] # replace with approved operator IP before provisioning
+addons:
+  - name: vpc-cni
+    configurationValues: '{"enableNetworkPolicy":"false"}'
+  - name: kube-proxy
+  - name: coredns
+managedNodeGroups:
+  - name: viet-lab
+    instanceType: m6i.xlarge
+    amiFamily: AmazonLinux2023
+    minSize: 1
+    maxSize: 1
+    desiredCapacity: 1
+    privateNetworking: false
+    volumeSize: 40
+    volumeType: gp3
+    volumeEncrypted: true
+    tags: *tags
