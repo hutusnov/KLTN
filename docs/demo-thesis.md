@@ -1,0 +1,48 @@
+# Demo NetPolGuard trong 5 phút
+
+Trên máy trình bày Windows, mở Demo.cmd trong thư mục NetPolGuard-Demo. Nhấn Enter sau từng phần. Chạy nhanh một ca trong PowerShell bằng `.\Demo.cmd --case blocked` hoặc `.\Demo.cmd --case open`. Không cần Internet, GPU hay tài khoản đám mây khi đã có môi trường Python.
+
+## 0:00–1:00 | Bài toán
+
+“Hệ thống có ba nguồn gọi đến dịch vụ api trên cổng TCP 8080. Theo yêu cầu của nhóm phát triển, frontend và control được phép kết nối, còn outsider phải bị chặn. Sau khi sửa chính sách mạng, làm sao biết ba yêu cầu này vẫn đúng?”
+
+Mở `data/rule/blocked-verified/tam.json`, xem relations. Giải thích TAM là yêu cầu do người phát triển khai báo. Mở `before/oam.json` cùng thư mục, xem plan và attempts. OAM ghi các lần kết nối thực tế. Hôm nay chương trình đọc lại kết quả đã đo, không gửi gói tin mới.
+
+## 1:00–2:00 | Phát hiện thiếu quyền
+
+Chạy Demo.cmd. Chỉ vào dòng frontend. TAM yêu cầu cho phép nhưng phép đo cho thấy bị chặn. Hai dòng còn lại khớp. Ba quan hệ tương ứng sáu cặp Pod, mỗi cặp thử ba lần nên có 18 lần thử. Mã so sánh 1 báo có sai lệch. Nếu thiếu bằng chứng thì không được tự kết luận là chặn.
+
+## 2:00–3:00 | Kiểm chứng bản vá
+
+Nhấn Enter. Mỗi cặp ngoặc vuông là một quy tắc cho phép nguồn đi tới api. Phương pháp theo quy tắc giữ control và bổ sung frontend. Qwen3 4B gộp hai nguồn. Mở `data/model/blocked-verified/proposal.json` để xem before và after nếu cần. Đề xuất quy tắc được tạo lại trên máy, đề xuất của mô hình đã lưu từ lần chạy trước.
+
+Nhấn Enter. Hai lượt kiểm chứng trên Kubernetes đều cho 3/3 quan hệ khớp sau sửa. Mã so sánh 0 chỉ áp dụng trong TAM này. Mô hình không quyết định CI. Bản vá cần người duyệt.
+
+## 3:00–4:00 | Phát hiện thừa quyền
+
+Chuyển sang ca open. Nguồn outsider kết nối được dù TAM yêu cầu chặn. Cả hai phương pháp đều bỏ outsider, giữ frontend và control. Kết quả được tính từ OAM sau sửa của từng phương pháp. Đây là hai ca phát triển, chưa thể kết luận mô hình tốt hơn phương pháp theo quy tắc.
+
+## 4:00–5:00 | Chi phí kiểm thử
+
+Phần 4 dùng ví dụ giả lập khác. Khi bỏ chính sách chiều vào của alpha, S1 chọn cả chín quan hệ cùng không gian tên. S2 chọn bốn quan hệ có đích alpha. Năm quan hệ còn lại chưa được kiểm tra. Chưa có số đo thời gian của S2.
+
+Phần 5 tính lại từ 180 cặp EC2. Mỗi cặp chạy toàn ma trận và S1 trên cùng thay đổi. Có 18 ca, năm vòng, hai quy mô. S1 bỏ qua ứng dụng ở không gian tên còn lại nên tổng số lần thử giảm một nửa. Trung vị mức giảm thời gian theo cặp là 23,71% và 31,73%. Hiệu quả phụ thuộc ứng dụng nào thay đổi. Nhãn vẫn sơ bộ.
+
+## Tạo lại gói
+
+Từ kho mã với Python 3.11 trở lên, cài các phụ thuộc theo pyproject.toml. Cần hai thư mục dữ liệu gốc tham chiếu trong docs/experiments/rq3-history.md. Đầu ra phải là thư mục mới. Gói chứa thông tin định danh Pod trong lab, chỉ dùng cho trình bày nội bộ.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m scripts.package_thesis_demo ../../KLTN/results/remediation-runtime-20261117-44039653230/aws-lab-44039653230-1/evidence/runtime/remediation ../../aws-lab-44660099443-1/evidence/runtime/remediation ../../NetPolGuard-Demo
+~~~
+
+Trên máy khác, từ thư mục gói đã giải nén, chuẩn bị một lần trước buổi demo. Bước cài phụ thuộc cần Internet nếu chưa có bộ cài cục bộ.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install jsonschema==4.25.1 PyYAML==6.0.3
+.\Demo.cmd --case both
+~~~
+
+Có thể đặt NPG_PYTHON trỏ tới trình thông dịch đã cài đủ phụ thuộc. Riêng phần lập kế hoạch và thống kê có thể chạy từ kho mã với PYTHONPATH=src bằng `python -m scripts.demo_thesis --case plans`, không cần các OAM gốc.

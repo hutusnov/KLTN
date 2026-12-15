@@ -1,0 +1,23 @@
+from contextlib import redirect_stdout
+from io import StringIO
+import unittest
+
+from scripts.demo_thesis import ROOT, grants, read, selection, totals
+
+
+class DemoTests(unittest.TestCase):
+    def test_policy_display_keeps_individual_rules(self):
+        p = read(ROOT / "examples/runtime/model-proposals/blocked/proposal.json")
+        self.assertEqual(grants(p["before"]), "[control] -> api:8080/TCP")
+        self.assertEqual(grants(p["after"]), "[frontend, control] -> api:8080/TCP")
+        p["after"]["spec"]["ingress"][0]["from"][0]["namespaceSelector"] = {}
+        with self.assertRaises(ValueError):
+            grants(p["after"])
+
+    def test_demo_distinguishes_plans_from_measurements(self):
+        out = StringIO()
+        with redirect_stdout(out):
+            selection()
+            totals()
+        for expected in ("9/9", "4/9", "23.71%", "31.73%", "Chưa đo thời gian S2"):
+            self.assertIn(expected, out.getvalue())

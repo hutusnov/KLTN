@@ -1,0 +1,137 @@
+"""Offline thesis demonstration. Read archived observations, never contact a cluster."""
+import argparse
+import csv
+from pathlib import Path
+from statistics import median
+
+from netpolguard.diff import compare
+from netpolguard.probe_planner import build_plan
+from netpolguard.remediation.core import digest, propose_rule, validate_proposal
+from scripts.rq2_synthetic import scenarios
+from scripts.score_single_node import read, check
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs/experiments"
+CASES = ("blocked", "open")
+LABELS = {"under-permission": "THIẾU QUYỀN", "over-permission": "THỪA QUYỀN", "match": "khớp"}
+
+
+def measured(folder, case, method):
+    rows = read(DOCS / "rq3-history.json")["runs"]
+    row = next(x for x in rows if (x["case"], x["method"]) == (case, method))
+    tam = read(folder / "tam.json")
+    q = read(folder / "proposal.json")
+    old, new = validate_proposal(q, tam)
+    check(q["method"] == method and all(q[k] == v for k, v in row["bindings"].items()), case)
+    check({q["targetRelationId"]: q["targetClassification"]} == row["target"], case)
+    result = {}
+    for stage in ("before", "after"):
+        oam = read(folder / stage / "oam.json")
+        check(digest(oam) == row["observations"][stage]["oamSha256"], (case, stage, "OAM"))
+        report = compare(tam, oam)
+        check(report["exitCode"] == int(stage == "before"), stage)
+        check(report["summary"]["fullyObservedRelations"] == len(tam["relations"]), stage)
+        actual = {r["relationId"]: r["classification"] for r in report["relations"]
+                  if r["classification"] != "match"}
+        check(actual == (row["target"] if stage == "before" else {}), stage)
+        result[stage] = report
+    check(row["apiAccepted"] and row["fixed"] and not row["newDrift"], case)
+    return tam, old, new, result
+
+
+def grants(policy):
+    spec = policy["spec"]
+    check(spec["podSelector"] == {"matchLabels": {"app": "api"}} and
+          spec["policyTypes"] == ["Ingress"], "Unexpected destination")
+    groups = []
+    for rule in spec["ingress"]:
+        check(set(rule) == {"from", "ports"} and rule["ports"] == [{"port": 8080, "protocol": "TCP"}],
+              "Unexpected rule")
+        names = []
+        for peer in rule["from"]:
+            name = peer["podSelector"]["matchLabels"]["app"]
+            check(peer == {"podSelector": {"matchLabels": {"app": name}}}, "Unexpected selector")
+            names.append(name)
+        groups.append("[" + ", ".join(names) + "]")
+    return " + ".join(groups) + " -> api:8080/TCP"
+
+
+def example(data, case, pause=False):
+    root = data / "rule" / (case + "-verified")
+    tam, old, new, result = measured(root, case, "rule-based")
+    mt, mo, candidate, saved = measured(data / "model" / (case + "-verified"), case, "model-import")
+    check(tam == mt and old == mo, case)
+    before = result["before"]
+    print(f"\n1. {case} | So sánh TAM với kết nối TCP đã ghi trên Kubernetes")
+    for r in before["relations"]:
+        seen = {p["observed"] for p in r["probes"]}
+        check(len(seen) == 1, r["relationId"])
+        print(f"  {r['source']:9} -> {r['destination']}:{r['port']}  "
+              f"mong đợi {r['expected']:5} | quan sát {seen.pop():5} | {LABELS[r['classification']]}")
+    s = before["summary"]
+    print(f"  {s['totalRelations']} quan hệ, {s['plannedProbes']} cặp Pod, "
+          f"{s['attemptCount']} lần thử. Mã so sánh trước sửa = {before['exitCode']}")
+    if pause:
+        input("Enter để xem bản vá... ")
+    target = next(r for r in before["relations"] if r["classification"] != "match")
+    rule = propose_rule(tam, read(root / "before/oam.json"), old, target["relationId"])
+    check(rule["after"] == new, "Rule does not reproduce the measured policy")
+    print("\n2. Đề xuất theo quy tắc vừa tạo trùng với chính sách đã xác minh")
+    for name, policy in (("Lỗi", old), ("Quy tắc", new), ("Qwen3 4B đã lưu", candidate)):
+        print(f"  {name:17} {grants(policy)}")
+    if pause:
+        input("Enter để xem kết quả sau sửa... ")
+    print("\n3. Tính lại từ hai lượt đo sau sửa riêng biệt")
+    for label, report in (("Quy tắc", result["after"]), ("Qwen3 4B", saved["after"])):
+        print(f"  {label}: {report['summary']['match']}/{len(tam['relations'])} khớp, "
+              f"mã so sánh = {report['exitCode']}")
+    print("  Hai ca phát triển. Cần người duyệt bản vá. Không tự áp dụng.")
+
+
+def selection():
+    case, tam, old, new = next(scenarios(False))
+    check(case == "remove", case)
+    print("\n4. Ví dụ giả lập riêng | Xóa chính sách chiều vào của alpha")
+    for name, rule in (("S1", "namespace-endpoints-v1"), ("S2", "relation-endpoints-v1")):
+        plan = build_plan(tam, "change-aware", old, new, tam, selection_rule=rule)
+        print(f"  {name}: chọn {len(plan['selectedRelations'])}/{len(tam['relations'])}, "
+              f"chưa thử {len(plan['omittedRelationIds'])} quan hệ ngoài kế hoạch")
+        if name == "S2":
+            print(" ", ", ".join(r["relationId"] for r in plan["selectedRelations"]))
+    print("  Đây chỉ là kế hoạch. Không có kết quả kết nối từ ví dụ này.")
+
+
+def totals():
+    print("\n5. RQ2 | 180 cặp EC2 đo toàn ma trận và S1, nhãn sơ bộ")
+    with (DOCS / "ec2-180/pairs.csv").open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    check(len(rows) == len({(r["profile"], r["round"], r["application"], r["case"]) for r in rows}) == 180,
+          "Pair count")
+    for profile, label in (("small", "Nhỏ"), ("medium", "Vừa")):
+        group = [r for r in rows if r["profile"] == profile]
+        check(len(group) == 90, profile)
+        full, reduced = [sum(int(r[m + "_attempts"]) for r in group) for m in ("full", "change")]
+        pct = median(100 * (1 - float(r["change_seconds"]) / float(r["full_seconds"])) for r in group)
+        print(f"  {label}: {len(group)} cặp, {full} -> {reduced} lần thử chính, "
+              f"trung vị giảm thời gian theo cặp {pct:.2f}%")
+    print("  S1 bỏ qua ứng dụng ở không gian tên khác. Chưa đo thời gian S2.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=ROOT / "data")
+    parser.add_argument("--case", choices=(*CASES, "both", "plans"), default="blocked")
+    parser.add_argument("--pause", action="store_true")
+    args = parser.parse_args()
+    print("NETPOLGUARD | Phát lại ngoại tuyến. Không gọi dịch vụ, không sửa cụm.")
+    if args.case != "plans":
+        for case in CASES if args.case == "both" else [args.case]:
+            example(args.data, case, args.pause)
+            if args.pause:
+                input("Enter để tiếp tục... ")
+    selection()
+    totals()
+
+
+if __name__ == "__main__":
+    main()
