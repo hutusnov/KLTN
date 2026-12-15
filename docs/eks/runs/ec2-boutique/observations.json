@@ -1,0 +1,574 @@
+{
+  "block": "rq-scale-small-20261212-01",
+  "inputs": {
+    "app.json": "6322349c79069538c0b6e9ae85743721c2d40c621c065fdd31cb78db5f822ae6",
+    "baseline.json": "c2ea09fa385f75f09329e5e84747619c520e95d92da0d57f2ba26ff6acc057ee",
+    "control-policies.json": "708aa8115ec1a5f68815124f4dd7530de83d8cd492706319c92ea39bfb504574",
+    "controls.json": "1564152017c62e018ec5084bbade7c0f95e95c986580d2ec07650bc5cc3b0a18",
+    "tam.json": "885941cedc293c8e6c8ef0accc0dd531990c2d8878554554b6ef1b083a54e266"
+  },
+  "tam": [
+    {
+      "source": "cartservice",
+      "destination": "redis-cart",
+      "port": 6379,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r001"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "cartservice",
+      "port": 7070,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r002"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "currencyservice",
+      "port": 7000,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r003"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "emailservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r004"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "paymentservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r005"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r006"
+    },
+    {
+      "source": "checkoutservice",
+      "destination": "shippingservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r007"
+    },
+    {
+      "source": "frontend",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r008"
+    },
+    {
+      "source": "frontend",
+      "destination": "cartservice",
+      "port": 7070,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r009"
+    },
+    {
+      "source": "frontend",
+      "destination": "checkoutservice",
+      "port": 5050,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r010"
+    },
+    {
+      "source": "frontend",
+      "destination": "currencyservice",
+      "port": 7000,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r011"
+    },
+    {
+      "source": "frontend",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r012"
+    },
+    {
+      "source": "frontend",
+      "destination": "recommendationservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r013"
+    },
+    {
+      "source": "frontend",
+      "destination": "shippingservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r014"
+    },
+    {
+      "source": "loadgenerator",
+      "destination": "frontend",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r015"
+    },
+    {
+      "source": "recommendationservice",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "allow",
+      "id": "r016"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r017"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "cartservice",
+      "port": 7070,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r018"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "checkoutservice",
+      "port": 5050,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r019"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "currencyservice",
+      "port": 7000,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r020"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "emailservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r021"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "frontend",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r022"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "paymentservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r023"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "productcatalogservice",
+      "port": 3550,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r024"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "recommendationservice",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r025"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "redis-cart",
+      "port": 6379,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r026"
+    },
+    {
+      "source": "npg-outsider",
+      "destination": "shippingservice",
+      "port": 50051,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r027"
+    }
+  ],
+  "cases": {
+    "extra-peer": {
+      "from": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        },
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-helper": "npg-outsider"
+            }
+          }
+        }
+      ],
+      "baselineBefore": {
+        "path": "case05/restored",
+        "sha256": "2f4ddcaf5aefee7f4ed7241a262829f57132c400c988927f874695d9e8554ff8",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "allow",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "deny",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      },
+      "mutation": {
+        "path": "case06/full-matrix",
+        "sha256": "86123fa6682202e7d4513c75a92f0f2551e4c6e53640b4c0cc906a850f7eca58",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "allow",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "allow",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      },
+      "baselineAfter": {
+        "path": "case06/restored",
+        "sha256": "569e77021191ad98b4fec0bd0f42fe13585497ebf35aba63a5077bf93edecd07",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "allow",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "deny",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      }
+    },
+    "peer-mismatch": {
+      "from": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "nonexistent"
+            }
+          }
+        }
+      ],
+      "baselineBefore": {
+        "path": "case06/restored",
+        "sha256": "569e77021191ad98b4fec0bd0f42fe13585497ebf35aba63a5077bf93edecd07",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "allow",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "deny",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      },
+      "mutation": {
+        "path": "case07/full-matrix",
+        "sha256": "d742a5d9e6b3adede7fd97c7d75ecbfd6a4c389169b873543c634638202b6f15",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "deny",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "deny",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      },
+      "baselineAfter": {
+        "path": "case07/restored",
+        "sha256": "1147636385cc4e760886529f0ad97240bb82d59397d14f5a0e27a68b7c3c270c",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "allow",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "deny",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      }
+    },
+    "equivalent-peer": {
+      "from": [
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        },
+        {
+          "podSelector": {
+            "matchLabels": {
+              "npg-application": "online-boutique"
+            }
+          }
+        }
+      ],
+      "baselineBefore": {
+        "path": "case16/restored",
+        "sha256": "827dec65b68e539e477d39b72e4f55681548301db2ece191363aafb97ec3c9cc",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "allow",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "deny",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      },
+      "mutation": {
+        "path": "case17/full-matrix",
+        "sha256": "76348f9d68e6123f5ac0a64b8f243c348b355bf977ba63225c504112c9d373dd",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "allow",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "deny",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      },
+      "baselineAfter": {
+        "path": "case17/restored",
+        "sha256": "bab7f7e85fae430bdbef66548f7c7b06ca30e36cab9f1243bf54dad94ac027ca",
+        "observed": {
+          "r001": "allow",
+          "r002": "allow",
+          "r003": "allow",
+          "r004": "allow",
+          "r005": "allow",
+          "r006": "allow",
+          "r007": "allow",
+          "r008": "allow",
+          "r009": "allow",
+          "r010": "allow",
+          "r011": "allow",
+          "r012": "allow",
+          "r013": "allow",
+          "r014": "allow",
+          "r015": "allow",
+          "r016": "allow",
+          "r017": "deny",
+          "r018": "deny",
+          "r019": "deny",
+          "r020": "deny",
+          "r021": "deny",
+          "r022": "deny",
+          "r023": "deny",
+          "r024": "deny",
+          "r025": "deny",
+          "r026": "deny",
+          "r027": "deny"
+        }
+      }
+    }
+  }
+}
