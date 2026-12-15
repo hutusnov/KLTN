@@ -62,3 +62,5 @@ Kế hoạch mẫu/lặp giữ tại bản chi tiết §8: tách pilot và đán
 - Rủi ro chính: TAM thiếu/sai; nhãn vòng tròn; probe khác nguồn thật; nhiễu hội tụ; mutation chưa đại diện lỗi thực tế; giới hạn một CNI/cụm; khác biệt ứng dụng bị nhầm với ảnh hưởng quy mô.
 
 Mỗi run lưu timestamp, commit, phiên bản/cấu hình, TAM/policy/mutation, chiến lược, timeout/retry, raw samples/OAM/report và log. Không ghi đè raw; kết quả tổng hợp phải tạo lại được. Chỉ đánh giá chính khi E0 đạt, baseline/ground truth được review và tập ca/cấu hình đã đóng băng.
+
+[Đối chiếu hướng nghiên cứu, bằng chứng và điều kiện kết luận](dinh-huong-va-bang-chung.md)

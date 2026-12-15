@@ -1,0 +1,456 @@
+[
+  {
+    "case": "remove",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 4,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "modeledDrift": [
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "overlap",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 4,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "modeledDrift": [],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "retarget",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 8,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81"
+    ],
+    "modeledDrift": [
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "many-targets",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 8,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81"
+    ],
+    "modeledDrift": [
+      "client-alpha-81",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "egress",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 5,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "other"
+    ],
+    "modeledDrift": [
+      "client-alpha-80",
+      "client-beta-80",
+      "other"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "combined",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 7,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "modeledDrift": [
+      "client-alpha-80",
+      "client-beta-80",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "peer-namespace",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 4,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "modeledDrift": [
+      "client-alpha-80"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "namespace-label",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 9,
+    "fallback": "non-policy-change",
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "modeledDrift": [
+      "client-alpha-80",
+      "client-beta-80"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "pod-label",
+    "split": false,
+    "full": 9,
+    "namespace": 9,
+    "relation": 9,
+    "fallback": "non-policy-change",
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "modeledDrift": [],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "unchanged",
+    "split": false,
+    "full": 9,
+    "namespace": 0,
+    "relation": 0,
+    "fallback": null,
+    "selected": [],
+    "modeledDrift": [],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "remove",
+    "split": true,
+    "full": 9,
+    "namespace": 8,
+    "relation": 4,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "modeledDrift": [
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "overlap",
+    "split": true,
+    "full": 9,
+    "namespace": 8,
+    "relation": 4,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "modeledDrift": [],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "retarget",
+    "split": true,
+    "full": 9,
+    "namespace": 8,
+    "relation": 8,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81"
+    ],
+    "modeledDrift": [
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "many-targets",
+    "split": true,
+    "full": 9,
+    "namespace": 8,
+    "relation": 8,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81"
+    ],
+    "modeledDrift": [
+      "client-alpha-81",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "egress",
+    "split": true,
+    "full": 9,
+    "namespace": 9,
+    "relation": 5,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "other"
+    ],
+    "modeledDrift": [
+      "client-alpha-80",
+      "client-beta-80",
+      "other"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "combined",
+    "split": true,
+    "full": 9,
+    "namespace": 9,
+    "relation": 7,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "modeledDrift": [
+      "client-alpha-80",
+      "client-beta-80",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "peer-namespace",
+    "split": true,
+    "full": 9,
+    "namespace": 8,
+    "relation": 4,
+    "fallback": null,
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "modeledDrift": [
+      "client-alpha-80"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "namespace-label",
+    "split": true,
+    "full": 9,
+    "namespace": 9,
+    "relation": 9,
+    "fallback": "non-policy-change",
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "modeledDrift": [
+      "client-alpha-80",
+      "client-beta-80"
+    ],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "pod-label",
+    "split": true,
+    "full": 9,
+    "namespace": 9,
+    "relation": 9,
+    "fallback": "non-policy-change",
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "client-beta-80",
+      "client-beta-81",
+      "guest-alpha-80",
+      "guest-alpha-81",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "modeledDrift": [],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  },
+  {
+    "case": "unchanged",
+    "split": true,
+    "full": 9,
+    "namespace": 0,
+    "relation": 0,
+    "fallback": null,
+    "selected": [],
+    "modeledDrift": [],
+    "omittedS1": [],
+    "omittedS2": [],
+    "runtimeExecuted": false
+  }
+]
