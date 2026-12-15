@@ -1,8 +1,10 @@
 # Kiểm chứng NetPolGuard trên Amazon EKS
 
-**Phụ trách:** Quốc Việt. **Đối chiếu kết quả:** Hữu Tú. **Trạng thái:** kế hoạch, chưa triển khai EKS.
+**Kết quả ngày 15/12/2026** · Sáu ca full-matrix khớp kỳ vọng trên TeaStore và Online Boutique. Đã thu hồi cụm. Nhãn đang chờ rà soát độc lập.
 
-Mục tiêu là kiểm tra liệu NetPolGuard có tái hiện được các sai lệch đã biết trên Kubernetes do AWS quản lý. Tú tiếp tục đo RQ1/RQ2 trên cụm đơn nút hiện có. Việt làm độc lập trên EKS. Kết quả EKS là bằng chứng bổ sung về khả năng triển khai, không cộng vào 180 cặp đo hoặc dùng để kết luận nền tảng nào nhanh hơn.
+[Báo cáo thực nghiệm](runs/e1-20261214144050.md) · [Bản Word](runs/KLTN-Kiem-chung-EKS.docx) · [Hướng dẫn tái lập](reproduce-120.md) · [Kiểm kê sau thu hồi](runs/e1-20261214144050-cleanup.json)
+
+Kết quả kiểm chứng khả năng triển khai trên EKS được phân tích riêng với 180 cặp EC2/kind. Phần dưới lưu kế hoạch ban đầu và tiêu chí nghiệm thu.
 
 ## Bắt đầu từ đây
 

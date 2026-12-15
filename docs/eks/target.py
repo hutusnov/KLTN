@@ -46,3 +46,30 @@ if __name__ == '__main__':
         or entry['cluster'].get('insecure-skip-tls-verify')):
         raise ValueError('Wrong context, endpoint or certificate')
     print('Target matches. Check RBAC and controls before E2.')
+
+def verified_client(root):
+    """Require the original cluster CA and DNS identity, even via SSM."""
+    import os
+    from urllib.parse import urlparse
+    from netpolguard.runtime.probe import Kubectl
+    profile = os.environ["AWS_PROFILE"]
+    cluster = check(profile, "kltn-eks-viet-" + root.name)
+    path = Path(os.environ["KUBECONFIG"])
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if cluster["tags"].get("Run") != root.name or config["current-context"] != cluster["arn"]:
+        raise ValueError("Wrong run or context")
+    if any(len(config[k]) != 1 for k in ("clusters", "contexts", "users")):
+        raise ValueError("Use a dedicated config")
+    entry = config["clusters"][0]["cluster"]
+    api = cluster["endpoint"]
+    if entry.get("insecure-skip-tls-verify") or entry.get("certificate-authority-data") != cluster["certificateAuthority"]["data"]:
+        raise ValueError("Unverified API certificate")
+    if entry["server"] != api and not (
+        entry["server"] == "https://127.0.0.1:18443" and
+        entry.get("tls-server-name") == urlparse(api).hostname
+    ):
+        raise ValueError("Unexpected server")
+    auth = config["users"][0]["user"]["exec"]
+    if auth["command"] != "aws" or {"name":"AWS_PROFILE","value":profile} not in auth.get("env", []):
+        raise ValueError("Wrong AWS profile")
+    return Kubectl(cluster["arn"],path)
