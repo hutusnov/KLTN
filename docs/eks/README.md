@@ -1,25 +1,23 @@
 # Kiểm chứng NetPolGuard trên Amazon EKS
 
-**Phụ trách:** Quốc Việt. **Đối chiếu kết quả:** Hữu Tú. **Trạng thái:** kế hoạch, chưa triển khai EKS.
+**Kết quả ngày 15/12/2026** · Sáu ca full-matrix khớp kỳ vọng trên TeaStore và Online Boutique. Đã thu hồi cụm. Nhãn đang chờ rà soát độc lập.
 
-Mục tiêu là kiểm tra liệu NetPolGuard có tái hiện được các sai lệch đã biết trên Kubernetes do AWS quản lý. Tú tiếp tục đo RQ1/RQ2 trên cụm đơn nút hiện có. Việt làm độc lập trên EKS. Kết quả EKS là bằng chứng bổ sung về khả năng triển khai, không cộng vào 180 cặp đo hoặc dùng để kết luận nền tảng nào nhanh hơn.
+[Báo cáo thực nghiệm](runs/e1-20261214144050.md) · [Hướng dẫn tái lập](reproduce-120.md) · [Kiểm kê sau thu hồi](runs/e1-20261214144050-cleanup.json)
 
-## Bắt đầu từ đây
+Kết quả kiểm chứng khả năng triển khai trên EKS được phân tích riêng với 180 cặp EC2/kind. Phần dưới lưu kế hoạch ban đầu và tiêu chí nghiệm thu.
 
-Nhánh bàn giao dựa trên `main` tại `4043415fffd23215731f7d4bf563a1e4a34d280e`. Tạo nhánh làm việc riêng trong bản sao sạch.
+## Đọc và kiểm tra kết quả
+
+Đối chiếu [sáu ca](cases.csv) với [TeaStore](runs/e1-20261214144050-teastore-5.json) và [Online Boutique](runs/e1-20261214144050-online-boutique-1.json). Mỗi ứng dụng có ba lần đo nền và chín lần đo trước, trong và sau thay đổi. Tổng cộng 24 ma trận gồm 576 phép thử chính và 2.880 phép đối chứng. Chỉ sáu ma trận tại thời điểm thay đổi được dùng để đánh giá sáu ca.
+
+Từ gốc kho mã, sau khi cài các phụ thuộc ở E0, chạy lệnh sau để kiểm tra ngoại tuyến.
 
 ```powershell
-git fetch origin feature/eks-validation-plan
-git switch -c feature/eks-validation origin/feature/eks-validation-plan
-git rev-parse HEAD
-git status --short
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_eks*.py"
 ```
 
-Đọc [quy ước](../../AGENTS.md), [sáu ca dự kiến](cases.csv) và [phiếu ghi kết quả](run-template.md). Bắt đầu với E0. Không cần quyền AWS để làm bước này.
-
-**Nội dung giao việc có thể sao chép**
-
-> Đọc docs/eks/README.md. Thực hiện E0 trên nhánh feature/eks-validation. Tạo docs/eks/readiness.md, chuẩn bị cấu hình hạ tầng tái lập được, dự toán và cách dọn tài nguyên, bổ sung kiểm thử ngoại tuyến. Dừng trước thao tác tính phí cho đến khi nhóm chốt ngân sách và quyền. Sau khi đủ điều kiện, thực hiện E1–E3 lần lượt. Mỗi lần chạy dùng thư mục mới và báo rõ bước nào có bằng chứng. Không thay đổi máy đo của Tú, không dùng thông tin đăng nhập của người khác, không sửa nhãn để khớp kết quả.
+[Bài kiểm tra bằng chứng](../../tests/test_eks_evidence.py) đối chiếu mã băm đầu vào, nhãn dự kiến, số lần thử, kết quả khôi phục và biên bản thu hồi đã lưu. Để kiểm tra từng quan sát phải có hai gói riêng cùng tệp SHA-256. Dùng [audit.py](audit.py) theo hướng dẫn tái lập và so sánh JSON mới với hai bản đã công bố. Không ghi đè tệp gốc.
 
 ## E0 — Chuẩn bị ngoại tuyến
 
@@ -46,31 +44,7 @@ $env:PYTHONPATH = "src"
 
 ## E2 — Kiểm tra nền và sáu ca chẩn đoán
 
-[Trình chạy](../../src/netpolguard/experiments/runner.py) trên nhánh này dùng toàn ma trận và tự quản lý vòng đời vùng tên. Kiểm tra vùng tên đích chưa tồn tại. Không chạy trên cụm dùng chung hoặc môi trường sản xuất. Dùng định danh mới cho mỗi lượt. Đoạn sau là mẫu cho PowerShell sau E1, không phải bộ lệnh đã chạy trên EKS.
-
-```powershell
-$ErrorActionPreference = "Stop"
-$env:PYTHONPATH = "src"
-$py = ".\.venv\Scripts\python.exe"
-$cfg = $env:KLTN_EKS_KUBECONFIG
-$ctx = $env:KLTN_EKS_CONTEXT
-if (!$cfg -or !$ctx -or !$env:AWS_PROFILE) { throw "Thiếu cấu hình EKS riêng" }
-$project = aws sts get-caller-identity --profile $env:AWS_PROFILE --region ap-southeast-2 --query Account --output text
-if ($LASTEXITCODE -or $project -ne "121378765151") { throw "Sai project" }
-if ($ctx -notmatch '^arn:aws:eks:ap-southeast-2:121378765151:cluster/kltn-eks-viet-[a-z0-9-]+$') { throw "Sai context lab" }
-$endpoint = aws eks describe-cluster --name ($ctx.Split('/')[-1]) --profile $env:AWS_PROFILE --region ap-southeast-2 --query cluster.endpoint --output text
-if ($LASTEXITCODE -or !$endpoint) { throw "Không xác minh được EKS" }
-$server = kubectl --kubeconfig $cfg --context $ctx config view --minify -o jsonpath='{.clusters[0].cluster.server}'
-if ($LASTEXITCODE -or $server -ne $endpoint) { throw "Sai API server" }
-$run = "results/eks/" + [DateTime]::UtcNow.ToString("yyyyMMddTHHmmssZ")
-New-Item -ItemType Directory -Path $run | Out-Null
-& $py -m netpolguard.runtime.preflight --context $ctx --kubeconfig $cfg --output "$run/preflight"
-if ($LASTEXITCODE) { throw "Dừng tại E1" }
-foreach ($app in @("teastore","online-boutique")) {
-    & $py scripts/run_s4_experiment.py --bundle "benchmarks/applications/$app/generated" --output "$run/$app" --context $ctx --kubeconfig $cfg --baseline-repeats 3 --attempts 1 --wait-timeout 240 --probe-cpu-limit 1000m --seed 20261020
-    if ($LASTEXITCODE) { throw "Dừng để kiểm tra bằng chứng và dọn tài nguyên" }
-}
-```
+Dùng [quy trình Cilium 1.20.5](reproduce-120.md) với [mã điều phối trong Pod](in_pod.py) và [bộ đối chiếu](run_120.py). Lệnh chạy trực tiếp trình thử nghiệm chung ở E0 chỉ để xem trợ giúp. Không dùng lệnh đó thay cho quy trình EKS. Chỉ chạy trên cụm riêng đã xác minh. Lưu [phiếu kết quả](run-template.md) theo mã lượt mới.
 
 Trước khi siết chính sách, xác nhận ứng dụng sẵn sàng và kết nối cần thiết thông suốt. Ba lần toàn ma trận tại nền phải khớp với TAM. Sau đó mỗi ca chỉ thay đổi một chính sách, ghi OAM, so với nhãn trước khi chạy, khôi phục và kiểm tra lại. Nếu nền sai, thiếu quan sát, dọn dẹp lỗi hoặc sai định danh, dừng và lưu bằng chứng. Kiểm tra lại cả quan hệ ngoài danh sách dự kiến bị ảnh hưởng.
 
