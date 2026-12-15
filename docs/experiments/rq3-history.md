@@ -1,0 +1,53 @@
+# RQ3 – Đối chiếu bản vá với kết nối quan sát trên Kubernetes
+
+Trong hai ca phát triển có cùng TAM và cùng chính sách lỗi, cả phương pháp theo quy tắc và Qwen3 4B đều có bản vá được Kubernetes tiếp nhận, sửa đúng sai lệch và giữ nguyên kết quả mong đợi của các quan hệ còn lại. Hai ca ứng dụng lớn hơn mới có bằng chứng theo quy tắc trong bộ dữ liệu này.
+
+## Kết quả từng lượt
+
+| Ca và phương pháp | Trước sửa | Sau sửa | Tạo đề xuất (giây) | Xác minh (giây) |
+|---|---|---:|---:|---:|
+| blocked, quy tắc | frontend-to-api thiếu quyền | 3/3 khớp | — | 495,166 |
+| blocked, Qwen3 4B | frontend-to-api thiếu quyền | 3/3 khớp | 19,968 | 437,830 |
+| open, quy tắc | outsider-to-api thừa quyền | 3/3 khớp | — | 468,102 |
+| open, Qwen3 4B | outsider-to-api thừa quyền | 3/3 khớp | 18,281 | 416,664 |
+| TeaStore, quy tắc | r010 thiếu quyền | 21/21 khớp | — | 950,538 |
+| Online Boutique, quy tắc | r017 thừa quyền | 27/27 khớp | — | 1.212,295 |
+
+Dấu gạch ngang chỉ thời gian chưa thu thập. Thời gian tạo lấy từ wallSeconds trong nhật ký sinh đề xuất. Thời gian xác minh tính từ startedAt đến finishedAt của quy trình kiểm chứng, gồm cả các bước thăm dò và khôi phục. Hai đợt chạy quy tắc và mô hình diễn ra khác ngày. Không dùng chênh lệch thời gian này để kết luận phương pháp nào nhanh hơn. Mô hình chạy cục bộ, phí gọi dịch vụ ghi nhận bằng 0. Tổng chi phí điện, phần cứng và hạ tầng chưa được xác định.
+
+## Diễn giải
+
+- Trong ca blocked, phương pháp theo quy tắc giữ quyền của control và thêm quy tắc cho frontend. Mô hình gộp hai nguồn trong một quy tắc cùng cổng TCP 8080. Phần giải thích của mô hình có đoạn đề nghị bỏ quy tắc cho control nhưng bản vá vẫn cho phép nguồn này. Vì vậy cần đánh giá riêng chất lượng lời giải thích và hiệu quả bản vá.
+- Trong ca open, hai chính sách sau sửa trùng nhau theo mã băm nội dung. Hai lượt kiểm chứng của một ca không làm tăng số tình huống lỗi độc lập.
+- Trên hai ca nhỏ, mỗi lần đo toàn ma trận gồm 3 quan hệ, 6 cặp Pod và 18 lần thử. Sau xác minh, chính sách lỗi ban đầu được khôi phục và đối chiếu nội dung. Chưa đo lại kết nối sau khôi phục.
+- Với TeaStore và Online Boutique, sau khi hoàn tác bản vá, phép đo tái hiện đúng lỗi cũ. Khi trả ứng dụng về cấu hình nền, toàn bộ 21 và 27 quan hệ tương ứng đều khớp. Phạm vi xác minh từng bản vá chỉ bao gồm TAM của ứng dụng đang xét.
+
+**Giới hạn.** Sáu lượt trên là các bản vá đã được đưa tới bước xác minh. Dữ liệu không bao gồm toàn bộ các lần sinh bị loại trước bước đó. Không tính tỷ lệ thành công đầu cuối từ sáu lượt này. Mô hình dùng OAM trước sửa của lượt xác minh quy tắc, còn quy tắc dùng OAM thu từ bước quan sát trước đó. Hai OAM cùng thể hiện một sai lệch nhưng khác lần đo. Chưa có so sánh độc lập trên các đầu vào chưa dùng khi phát triển.
+
+## Demo và tái lập
+
+[Xem kết quả tính lại](rq3-history.json) và [chương trình đối chiếu](../../scripts/audit_remediation_history.py). Lệnh sau đọc tệp tổng hợp, không cần kết nối cụm.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+$r = Get-Content docs/experiments/rq3-history.json -Raw | ConvertFrom-Json
+$r.runs | Format-Table case,method,relations,apiAccepted,fixed,rollbackProbed,verificationSeconds
+$r.runs[1].observations | ConvertTo-Json -Depth 5
+$r.identicalPolicyByCase
+python -m unittest discover -s tests -p test_remediation_history.py
+~~~
+
+Khi demo, chọn ca blocked và chỉ ra một quan hệ thiếu quyền trước sửa, ba quan hệ khớp sau sửa. Tiếp theo, mở observations của lượt thứ năm để phân biệt restored (trả về chính sách lỗi) với clean (trả về cấu hình nền). Quyết định áp dụng vẫn cần con người xem xét.
+
+Để tái lập từ dữ liệu thô, chạy tại thư mục gốc kho mã, thay đường dẫn theo vị trí lưu ba bộ dữ liệu. Chương trình chỉ đọc tệp gốc và từ chối ghi đè tệp đích.
+
+~~~powershell
+python -m scripts.audit_remediation_history ../../KLTN/results/remediation-runtime-20261117-44039653230/aws-lab-44039653230-1/evidence/runtime/remediation ../../aws-lab-44660099443-1/evidence/runtime/remediation ../reconcile-main/results/shared-remediation-20261212-02/combined/output rq3-history-local.json
+Compare-Object (Get-Content docs/experiments/rq3-history.json) (Get-Content rq3-history-local.json) -SyncWindow 0
+~~~
+
+Chương trình kiểm tra liên kết giữa TAM, OAM và bản vá, tạo lại đề xuất theo quy tắc, so sánh nội dung phản hồi mô hình với chính sách được kiểm chứng, kiểm tra nhật ký API và tính lại phân loại từ OAM. Đầu ra mô hình lưu dưới dạng đối tượng JSON. Chưa có phép đo riêng về tỷ lệ sinh văn bản YAML hợp lệ ngay lần đầu.
+
+## Phép so sánh còn thiếu
+
+Chọn trước tập ca độc lập, cố định phiên bản mô hình và mẫu yêu cầu, đưa cùng bộ TAM, OAM và chính sách lỗi cho hai phương pháp. Lưu cả trường hợp từ chối, lỗi cú pháp và quá thời hạn. Tính tỷ lệ bản vá xác minh thành công trên toàn bộ ca giao cho mỗi phương pháp. Báo riêng số qua từng bước kiểm tra cú pháp, API, sửa đúng mục tiêu và không phát sinh sai lệch. Kiểm chứng từng đề xuất trong môi trường cô lập, thăm dò lại sau hoàn tác và không tự hợp nhất bản vá.
