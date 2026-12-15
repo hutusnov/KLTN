@@ -2,8 +2,6 @@
 
 Ngày 14/12/2026 · Nhánh feature/eks-validation · [Phiếu E0](runs/e0-20261214.md)
 
-> Tài liệu ghi nhận thời điểm chuẩn bị E0. Xem [kết quả E1–E3 và chi phí thực nghiệm](runs/e1-20261214144050.md).
-
 ## Yêu cầu và kết quả
 
 Kiểm tra khả năng tái hiện sáu ca full-matrix của [bảng đối chiếu](cases.csv) trên EKS độc lập. Không gộp với 180 cặp EC2/kind. Đã kiểm tra ngoại tuyến hai gói gốc, giữ nguyên SHA-256, nhãn pending và evaluationEligible=false. Chưa đo EKS. E1 đang chờ xác nhận danh tính và ngân sách. Kết quả STS của thesis-admin khác tài khoản được giao, default báo InvalidClientTokenId. Không dùng profile của dự án khác. Kết quả liệt kê cụm từ tài khoản khác không cho biết tình trạng cụm KLTN.
