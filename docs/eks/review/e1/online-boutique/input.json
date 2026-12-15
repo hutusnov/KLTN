@@ -1,0 +1,889 @@
+{
+  "baseline": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-adservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 9555,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "adservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-cartservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 7070,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "cartservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-checkoutservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 5050,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "checkoutservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-currencyservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 7000,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "currencyservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-emailservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "emailservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-frontend",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "frontend"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-paymentservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 50051,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "paymentservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-productcatalogservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 3550,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "productcatalogservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-recommendationservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "recommendationservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-redis-cart",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 6379,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "redis-cart"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-shippingservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "online-boutique"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 50051,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "shippingservice"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    }
+  ],
+  "controls": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "npg-witness-access",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-helper": "npg-witness"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "npg-application": "online-boutique"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "npg-sentinel-ingress",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "ports": [
+              {
+                "port": 8090,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "npg-helper": "npg-sentinel"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    }
+  ],
+  "deploymentPodLabels": {
+    "adservice": {
+      "app": "adservice",
+      "npg-application": "online-boutique"
+    },
+    "cartservice": {
+      "app": "cartservice",
+      "npg-application": "online-boutique"
+    },
+    "checkoutservice": {
+      "app": "checkoutservice",
+      "npg-application": "online-boutique"
+    },
+    "currencyservice": {
+      "app": "currencyservice",
+      "npg-application": "online-boutique"
+    },
+    "emailservice": {
+      "app": "emailservice",
+      "npg-application": "online-boutique"
+    },
+    "frontend": {
+      "app": "frontend",
+      "npg-application": "online-boutique"
+    },
+    "loadgenerator": {
+      "app": "loadgenerator",
+      "npg-application": "online-boutique"
+    },
+    "npg-outsider": {
+      "npg-helper": "npg-outsider"
+    },
+    "npg-sentinel": {
+      "npg-helper": "npg-sentinel"
+    },
+    "npg-witness": {
+      "npg-helper": "npg-witness"
+    },
+    "paymentservice": {
+      "app": "paymentservice",
+      "npg-application": "online-boutique"
+    },
+    "productcatalogservice": {
+      "app": "productcatalogservice",
+      "npg-application": "online-boutique"
+    },
+    "recommendationservice": {
+      "app": "recommendationservice",
+      "npg-application": "online-boutique"
+    },
+    "redis-cart": {
+      "app": "redis-cart",
+      "npg-application": "online-boutique"
+    },
+    "shippingservice": {
+      "app": "shippingservice",
+      "npg-application": "online-boutique"
+    }
+  },
+  "namespace": "kltn-s4-online-boutique",
+  "namespaceLabels": {
+    "kubernetes.io/metadata.name": "kltn-s4-online-boutique"
+  },
+  "tam": {
+    "apiVersion": "netpolguard/v1alpha1",
+    "kind": "TargetAccessMatrix",
+    "metadata": {
+      "name": "online-boutique",
+      "revision": "s4-candidate-1"
+    },
+    "relations": [
+      {
+        "destination": "redis-cart",
+        "expected": "allow",
+        "id": "r001",
+        "port": 6379,
+        "protocol": "TCP",
+        "source": "cartservice"
+      },
+      {
+        "destination": "cartservice",
+        "expected": "allow",
+        "id": "r002",
+        "port": 7070,
+        "protocol": "TCP",
+        "source": "checkoutservice"
+      },
+      {
+        "destination": "currencyservice",
+        "expected": "allow",
+        "id": "r003",
+        "port": 7000,
+        "protocol": "TCP",
+        "source": "checkoutservice"
+      },
+      {
+        "destination": "emailservice",
+        "expected": "allow",
+        "id": "r004",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "checkoutservice"
+      },
+      {
+        "destination": "paymentservice",
+        "expected": "allow",
+        "id": "r005",
+        "port": 50051,
+        "protocol": "TCP",
+        "source": "checkoutservice"
+      },
+      {
+        "destination": "productcatalogservice",
+        "expected": "allow",
+        "id": "r006",
+        "port": 3550,
+        "protocol": "TCP",
+        "source": "checkoutservice"
+      },
+      {
+        "destination": "shippingservice",
+        "expected": "allow",
+        "id": "r007",
+        "port": 50051,
+        "protocol": "TCP",
+        "source": "checkoutservice"
+      },
+      {
+        "destination": "adservice",
+        "expected": "allow",
+        "id": "r008",
+        "port": 9555,
+        "protocol": "TCP",
+        "source": "frontend"
+      },
+      {
+        "destination": "cartservice",
+        "expected": "allow",
+        "id": "r009",
+        "port": 7070,
+        "protocol": "TCP",
+        "source": "frontend"
+      },
+      {
+        "destination": "checkoutservice",
+        "expected": "allow",
+        "id": "r010",
+        "port": 5050,
+        "protocol": "TCP",
+        "source": "frontend"
+      },
+      {
+        "destination": "currencyservice",
+        "expected": "allow",
+        "id": "r011",
+        "port": 7000,
+        "protocol": "TCP",
+        "source": "frontend"
+      },
+      {
+        "destination": "productcatalogservice",
+        "expected": "allow",
+        "id": "r012",
+        "port": 3550,
+        "protocol": "TCP",
+        "source": "frontend"
+      },
+      {
+        "destination": "recommendationservice",
+        "expected": "allow",
+        "id": "r013",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "frontend"
+      },
+      {
+        "destination": "shippingservice",
+        "expected": "allow",
+        "id": "r014",
+        "port": 50051,
+        "protocol": "TCP",
+        "source": "frontend"
+      },
+      {
+        "destination": "frontend",
+        "expected": "allow",
+        "id": "r015",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "loadgenerator"
+      },
+      {
+        "destination": "productcatalogservice",
+        "expected": "allow",
+        "id": "r016",
+        "port": 3550,
+        "protocol": "TCP",
+        "source": "recommendationservice"
+      },
+      {
+        "destination": "adservice",
+        "expected": "deny",
+        "id": "r017",
+        "port": 9555,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "cartservice",
+        "expected": "deny",
+        "id": "r018",
+        "port": 7070,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "checkoutservice",
+        "expected": "deny",
+        "id": "r019",
+        "port": 5050,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "currencyservice",
+        "expected": "deny",
+        "id": "r020",
+        "port": 7000,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "emailservice",
+        "expected": "deny",
+        "id": "r021",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "frontend",
+        "expected": "deny",
+        "id": "r022",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "paymentservice",
+        "expected": "deny",
+        "id": "r023",
+        "port": 50051,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "productcatalogservice",
+        "expected": "deny",
+        "id": "r024",
+        "port": 3550,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "recommendationservice",
+        "expected": "deny",
+        "id": "r025",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "redis-cart",
+        "expected": "deny",
+        "id": "r026",
+        "port": 6379,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "shippingservice",
+        "expected": "deny",
+        "id": "r027",
+        "port": 50051,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      }
+    ],
+    "workloads": [
+      {
+        "id": "adservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "adservice"
+        },
+        "name": "adservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "cartservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "cartservice"
+        },
+        "name": "cartservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "checkoutservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "checkoutservice"
+        },
+        "name": "checkoutservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "currencyservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "currencyservice"
+        },
+        "name": "currencyservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "emailservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "emailservice"
+        },
+        "name": "emailservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "frontend",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "frontend"
+        },
+        "name": "frontend",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "loadgenerator",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "loadgenerator"
+        },
+        "name": "loadgenerator",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "paymentservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "paymentservice"
+        },
+        "name": "paymentservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "productcatalogservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "productcatalogservice"
+        },
+        "name": "productcatalogservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "recommendationservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "recommendationservice"
+        },
+        "name": "recommendationservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "redis-cart",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "redis-cart"
+        },
+        "name": "redis-cart",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "shippingservice",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "shippingservice"
+        },
+        "name": "shippingservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "npg-witness",
+        "kind": "Deployment",
+        "matchLabels": {
+          "npg-helper": "npg-witness"
+        },
+        "name": "npg-witness",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      {
+        "id": "npg-outsider",
+        "kind": "Deployment",
+        "matchLabels": {
+          "npg-helper": "npg-outsider"
+        },
+        "name": "npg-outsider",
+        "namespace": "kltn-s4-online-boutique"
+      }
+    ]
+  }
+}
