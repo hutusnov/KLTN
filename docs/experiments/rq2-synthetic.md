@@ -36,3 +36,26 @@ python -m unittest discover -s tests -p 'test_rq2_synthetic.py'
 ~~~
 
 Dùng tệp đầu ra mới. [Định hướng nghiên cứu](../../research-design/dinh-huong-va-bang-chung.md) giải thích cách sử dụng kết quả trong khóa luận.
+
+## Minh họa S2 qua dòng lệnh
+
+Chạy từ thư mục gốc của kho mã. Ví dụ tạo dữ liệu giả lập trong thư mục mới, không cần cụm Kubernetes. Hai ảnh cấu hình chỉ chứa các trường cần cho bộ lập kế hoạch. Không triển khai chúng lên cụm.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+$d = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+python -c "import json,sys,pathlib; from scripts.rq2_synthetic import scenarios; p=pathlib.Path(sys.argv[1]); p.mkdir(); case,t,b,a=next(scenarios(False)); print(case); [ (p/(k+'.json')).write_text(json.dumps(v)) for k,v in [('tam',t),('before',b),('after',a)] ]" $d
+foreach ($rule in 'namespace-endpoints-v1','relation-endpoints-v1') {
+    $plan = python -m netpolguard plan-probes --tam "$d/tam.json" --baseline-tam "$d/tam.json" --before "$d/before.json" --after "$d/after.json" --strategy change-aware --selection-rule $rule | ConvertFrom-Json
+    $plan.selectionRule
+    $plan.summary
+    $plan.selectedRelations.relationId
+}
+python -m unittest discover -s tests -p 'test_selector_cli.py'
+~~~
+
+Ca remove xóa chính sách chiều vào của alpha. Bốn thành phần cùng namespace nên S1 chọn cả 9 quan hệ. S2 chọn 4 quan hệ có đích alpha. Trong số đó, mô hình dự kiến 3 quan hệ đổi trạng thái. Quan hệ thứ tư vẫn cần kiểm tra vì thuộc phạm vi tác động. Năm quan hệ còn lại chưa được đo.
+
+Lệnh probe cũng nhận hai tùy chọn --strategy change-aware và --selection-rule relation-endpoints-v1. Nếu bỏ tùy chọn thứ hai, quy tắc vẫn là S1. Chỉ thử S2 khi đã kiểm chứng cấu hình gốc bằng toàn ma trận, các Deployment ổn định và ảnh cấu hình phản ánh đúng nhãn Pod. Khi thiếu TAM gốc, TAM thay đổi hoặc gặp thay đổi ngoài chính sách, kế hoạch chọn toàn bộ quan hệ. Kiểm tra fallbackReason trong logical-plan.json.
+
+Bài kiểm thử thay bộ thăm dò bằng hàm giả lập, xác nhận 4 luồng được chuyển tới hàm và cố ý ngắt trước khi gửi gói tin. Mã thoát 3 trong phép thử này biểu thị thiếu bằng chứng. Để đánh giá RQ2 trên cụm cần thu riêng kết quả toàn ma trận và S2 với cùng cấu hình, đối chiếu từng mã quan hệ và lưu cả những ca không đủ bằng chứng. Không ghép vào 180 cặp EC2 của S1.

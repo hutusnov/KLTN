@@ -1,4 +1,4 @@
-"""Offline experiment only. Require validated manifests and a verified baseline."""
+"""Experimental logical selector. Require validated manifests and a verified baseline."""
 from ..change_analyzer.analysis import _index
 from ..documents import DocumentInputError
 from ..oam import tam_digest
@@ -9,7 +9,7 @@ def _matches(labels, query):
     return all(labels.get(k) == v for k, v in query.items())
 
 
-def plan_relations(tam, before, after, baseline_tam=None):
+def plan_relations(tam, before, after, baseline_tam=None, *, default_namespace="default"):
     """Select incident TAM edges for a set of policy-only edits on fixed Deployments."""
     if validate_tam(tam):
         raise DocumentInputError("Invalid TAM")
@@ -23,7 +23,7 @@ def plan_relations(tam, before, after, baseline_tam=None):
 
     if baseline_tam is None or validate_tam(baseline_tam) or tam_digest(tam) != tam_digest(baseline_tam):
         return result(all_ids, "baseline-missing-or-changed")
-    old, new = (_index(snapshot, "default") for snapshot in (before, after))
+    old, new = (_index(snapshot, default_namespace) for snapshot in (before, after))
     changed = [k for k in sorted(old.keys() | new.keys()) if old.get(k) != new.get(k)]
     if any(k[:2] != ("networking.k8s.io", "NetworkPolicy") for k in changed):
         return result(all_ids, "non-policy-change")
