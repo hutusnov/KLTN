@@ -1,0 +1,100 @@
+"""Compare two sets of human review forms without reading runtime or candidate labels."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+def require(value, name):
+    if not value:
+        raise ValueError(name)
+
+
+def filled(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def load(path):
+    def unique(entries):
+        result = dict(entries)
+        require(len(entries) == len(result), f"Duplicate key in {path}")
+        return result
+    return json.loads(path.read_bytes().decode("utf-8-sig"), object_pairs_hook=unique)
+
+
+def compare(template, left, right):
+    application = template["application"]
+    expected = {c["caseId"]: set(c["independentLabels"]) for c in template["cases"]}
+    forms = []
+    flags = []
+    for f in (left, right):
+        require(f["application"] == application and f["inputManifestSha256"] ==
+                template["inputManifestSha256"], "Wrong input")
+        for k in ("reviewer", "reviewedAt", "baselineReasoning"):
+            require(filled(f[k]), k)
+        require(f["evaluationEligible"] is False, "Eligibility must remain pending")
+        exposure = f["priorExposureToCandidateLabels"]
+        require(isinstance(exposure, bool) or filled(exposure), "Declare prior exposure")
+        if exposure is not False:
+            flags.append("check-exposure")
+        if f["baselineMatchesIntent"] is not True:
+            flags.append("check-baseline")
+        cases = {c["caseId"]: c for c in f["cases"]}
+        require(len(f["cases"]) == len(cases) and cases.keys() == expected.keys(), "Case set")
+        for key, c in cases.items():
+            labels = c["independentLabels"]
+            require(labels.keys() == expected[key] and filled(c["reasoning"]), key)
+            require(type(c["apiValid"]) is bool and filled(c["category"]), key)
+            require(all(v in ("match","over-permission","under-permission",None)
+                        for v in labels.values()), key)
+            if not c["apiValid"]:
+                require(all(v is None for v in labels.values()), key)
+                flags.append(key + "/invalid-api")
+            if c["uncertainties"]:
+                flags.append(key + "/uncertainty")
+        forms.append(cases)
+    require(left["reviewer"].strip().casefold() != right["reviewer"].strip().casefold(),
+            "Same reviewer")
+    issues = []
+    agreed = 0
+    for key in sorted(expected):
+        a, b = (f[key] for f in forms)
+        for field in ("category", "apiValid"):
+            if a[field] != b[field]:
+                flags.append(key + "/" + field)
+        for rid in sorted(expected[key]):
+            x, y = (c["independentLabels"][rid] for c in (a, b))
+            if x is not None and x == y:
+                agreed += 1
+            else:
+                issues.append(dict(case=key, relation=rid, left=x, right=y))
+    return dict(application=application, agreed=agreed, unresolved=issues,
+                flags=sorted(set(flags)), evaluationEligible=False, decision="pending")
+
+
+def review(root, left, right):
+    results = []
+    for app in ("teastore", "online-boutique"):
+        name = app + ".json"
+        template = load(root/"forms"/"slot-1"/name)
+        inputs = root/"inputs"/app
+        manifest = inputs/"input-hashes.json"
+        require(hashlib.sha256(manifest.read_bytes()).hexdigest() == template["inputManifestSha256"], app)
+        for item, sha in load(manifest).items():
+            p = (inputs/item).resolve()
+            require(p.is_relative_to(inputs.resolve()) and hashlib.sha256(p.read_bytes()).hexdigest() == sha, item)
+        forms = [load(d/name) for d in (left, right)]
+        result = compare(template, *forms)
+        result["responseHashes"] = [hashlib.sha256((d/name).read_bytes()).hexdigest() for d in (left,right)]
+        results.append(result)
+    return results
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("root", "left", "right", "output"):
+        parser.add_argument(key, type=Path)
+    args = parser.parse_args()
+    report = review(args.root, args.left, args.right)
+    with args.output.open("x", encoding="utf8") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)

@@ -1,5 +1,7 @@
 # NetPolGuard
 
+[Thực nghiệm EC2 đơn nút – 180 cặp đo RQ1/RQ2](docs/experiments/ec2-180/README.md)
+
 Prototype nghiên cứu kiểm thử hồi quy NetworkPolicy theo ý định kết nối.
 
 - Job 1.1: `literature/related-work-matrix.md`.
