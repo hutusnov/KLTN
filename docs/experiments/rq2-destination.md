@@ -36,3 +36,5 @@ python -m scripts.replay_destination_plans results/rq-scale-verified-180 replay.
 ~~~
 
 Trước khi đo tiếp, nên bổ sung các đích khác, thay đổi đồng thời bộ chọn và nhãn, chính sách chồng lấn và ca liên namespace. Với trường hợp chưa xác định được phạm vi, giữ toàn ma trận. Đo phiên bản mới trong đợt riêng, giữ nguyên đối chứng, cấu hình và thứ tự cân bằng. Báo số sai lệch bị bỏ sót cùng với số lần thử và thời gian thực tế.
+
+[Thử nghiệm S2 trên 16 đích bổ sung](rq2-pilot.md)

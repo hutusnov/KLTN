@@ -52,3 +52,35 @@ class RelationPilot(unittest.TestCase):
             plan = plan_relations(self.tam, before, after, baseline)
             self.assertTrue(plan["fallbackReason"])
             self.assertEqual(set(plan["selected"]), self.all)
+
+    def test_multiple_changes_and_overlapping_destinations(self):
+        policies = read(ROOT/"extended-candidates-v2/teastore/baseline.json")["items"]
+        second = deepcopy(policies[1])
+        duplicate = deepcopy(second)
+        duplicate["metadata"]["name"] = "overlap"
+        result = self.plan([self.p, second], [duplicate])
+        expected = {r["id"] for r in self.tam["relations"]
+                    if r["destination"] in ("teastore-auth", "teastore-db")}
+        self.assertEqual(set(result["selected"]), expected)
+        self.assertIsNone(result["fallbackReason"])
+
+    def test_frozen_comparison(self):
+        import csv
+        from pathlib import Path
+        from scripts.rq2_extended_pilot import generate
+
+        path = Path(__file__).resolve().parents[1]/"docs/experiments/rq2-pilot.csv"
+        with path.open(encoding="utf8") as stream:
+            rows = list(csv.DictReader(stream))
+        for size in ("small", "medium"):
+            actual = list(generate(size))
+            self.assertEqual([{k:str(v) for k,v in row.items()} for row in actual],
+                             [r for r in rows if r["profile"] == size])
+            self.assertEqual(len({r["target"] for r in actual}), 16)
+            self.assertEqual(len({r["afterSha256"] for r in actual}), 48)
+            self.assertFalse(any(r["omitted"] for r in actual))
+            self.assertEqual(sum(bool(r["modeledDrift"]) for r in actual), 31)
+            web = next(r for r in actual if r["target"] == "app-teastore-webui"
+                       and r["mutation"] == "missing-rule")
+            self.assertEqual(web["selected"], "teastore/r021")
+            self.assertFalse(web["modeledDrift"])
