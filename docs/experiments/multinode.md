@@ -56,3 +56,28 @@ python -m scripts.audit_multinode results/topology-run/inputs results/topology-r
 ```
 
 [Bộ kiểm tra](../../scripts/audit_multinode.py) đối chiếu UID từng Pod với nút trong bản ghi Cilium, xác nhận Pod thăm dò ở cùng nút với nguồn và đích đối chứng cùng nút với API. Kiểm tra cả danh tính, phiên bản chính sách, tập kết nối và đối chứng. Kết quả khác dự kiến ở ca lỗi được giữ trong observed với agrees bằng false. Thiếu bằng chứng hoặc khôi phục không đạt làm dừng xác minh. Không dùng thời gian của hai cấu hình để suy ra riêng chi phí truyền liên nút vì vị trí đích, namespace và thời điểm thực thi cùng thay đổi.
+
+## Kiểm tra số lần thử
+
+Mỗi giai đoạn dự kiến có ba lần thử chính. Mỗi lần có ba đối chứng trước và hai đối chứng sau. Hai cấu hình, mỗi cấu hình năm giai đoạn, tương ứng 30 lần thử chính và 150 đối chứng theo kế hoạch. Chương trình tính tổng từ từng giai đoạn đã xác minh. Mỗi Pod thăm dò phải có đúng một bản ghi xóa thành công. Thiếu mẫu, đối chứng không hợp lệ hoặc danh sách Pod thay đổi đều khiến bước đối chiếu thất bại.
+
+Ngày 17/12/2026, nhóm dùng lại [dữ liệu S2 một nút](s2-small-r1/README.md) để kiểm tra riêng hàm đếm. Có 54 lượt ứng dụng thực hiện thăm dò, gồm 36 lượt toàn ma trận và 18 lượt S2. Tổng cộng có 1.566 lần thử chính và 7.830 đối chứng. Bỏ qua các lượt không thăm dò của ứng dụng ngoài phạm vi S2. Phép kiểm tra này không xác nhận vị trí Pod trên nhiều nút.
+
+Sau khi giải nén theo hướng dẫn S2, chạy đoạn Python sau tại thư mục gốc với PYTHONPATH trỏ đến src.
+
+~~~python
+from collections import Counter
+from pathlib import Path
+from scripts.audit_multinode import read, attempt_counts
+
+runs, totals = set(), Counter()
+for path in Path('../verify-s2-1612/out').glob('case*/[fc]*/*/oam.json'):
+    oam = read(path)
+    if not oam['attempts']:
+        continue
+    evidence = read(path.parent / 'evidence.json')
+    assert evidence['runId'] not in runs
+    runs.add(evidence['runId'])
+    totals.update(attempt_counts(evidence, oam))
+print(len(runs), totals)
+~~~

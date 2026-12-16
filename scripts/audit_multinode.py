@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from netpolguard.diff import compare
+from netpolguard.runtime.controls import qualified
 from netpolguard.runtime.runner import to_oam
 from scripts.audit_paired_identity import identity
 from scripts.audit_scale_policies import compare as compare_policy, index
@@ -45,6 +46,20 @@ def placement(evidence, layout, assignments):
     check(seen == nodes.keys(), "Unexpected endpoint set")
 
 
+def attempt_counts(evidence, oam):
+    check(evidence["status"] == "complete" and evidence["inventoryStable"] is True, "Incomplete run")
+    expected = [(p["namespace"], p["name"]) for pods in evidence["sourceInventory"].values() for p in pods]
+    removed = [(p["namespace"], p["name"]) for p in evidence["cleanup"] if p["deleted"] is True]
+    check(expected and len(set(expected)) == len(expected) == len(evidence["cleanup"])
+          and sorted(expected) == sorted(removed), "Incomplete probe cleanup")
+    samples = evidence["samples"]
+    check(len(samples) == len(oam["attempts"]) > 0, "Unexpected raw sample count")
+    check(all(qualified(sample) == (True, True) for sample in samples), "Invalid control evidence")
+    controls = sum(len(sample["controlEvidence"][phase]) for sample in samples for phase in ("before", "after"))
+    check(controls == 5 * len(samples), "Unexpected control count")
+    return {"mainAttempts": len(samples), "controlAttempts": controls}
+
+
 def stage(folder, fixture, layout, config, name):
     state = name if name in EXPECTED else "baseline"
     tam, controls = validate_fixture(fixture, config["expectedNodes"], config["namespace"])
@@ -63,7 +78,7 @@ def stage(folder, fixture, layout, config, name):
           all(saved[k] == result[k] for k in ("relations", "summary", "exitCode"))
           and saved["orchestration"]["exitCode"] == result["exitCode"], folder)
     observed = {r["relationId"]: r["classification"] for r in result["relations"] if r["classification"] != "match"}
-    return {"run": e["runId"], "startedAt": e["runStartedAt"], "config": e["effectiveConfig"],
+    return {**attempt_counts(e, oam), "run": e["runId"], "startedAt": e["runStartedAt"], "config": e["effectiveConfig"],
             "observed": observed, "expected": EXPECTED[state], "agrees": observed == EXPECTED[state]}, (
                 e["originalInventory"], e["controlInventory"])
 
@@ -96,7 +111,8 @@ def audit(fixtures, results):
     check(manifest["same-node"]["expectedNodes"]["frontend"] ==
           manifest["cross-node"]["expectedNodes"]["frontend"], "Source worker changed")
     return {"stages": rows, "allMatched": all(r["agrees"] for stages in rows.values() for r in stages.values()),
-            "mainAttempts": 30, "controlAttempts": 150, "diagnosticOnly": True}
+            **{key: sum(r[key] for stages in rows.values() for r in stages.values())
+               for key in ("mainAttempts", "controlAttempts")}, "diagnosticOnly": True}
 
 
 if __name__ == "__main__":
