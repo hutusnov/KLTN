@@ -1,0 +1,107 @@
+"""Recompute paired S2 results from complete local blocks of one profile."""
+import argparse
+import json
+from pathlib import Path
+from statistics import median
+
+from netpolguard.probe_planner import build_plan
+from scripts.audit_s2_pair import FULL, S2, audit, measure
+from scripts.prepare_s2 import SIZES, prepare, read, check, save
+
+
+def describe(pairs):
+    reductions = [p["timeReductionPct"] for p in pairs]
+    windows = [p["probeWindowReductionPct"][p["app"]] for p in pairs]
+    measured = [x for x in windows if x is not None]
+    total = sum(len(p["referenceDrift"]) for p in pairs)
+    hits = sum(p["selectedDrift"].get(k) == v for p in pairs for k, v in p["referenceDrift"].items())
+    attempts = {s: sum(p["attempts"][s] for p in pairs) for s in (FULL, S2)}
+    return {"pairs": len(pairs), "attempts": attempts,
+            "probeReductionPct": 100 * (1 - attempts[S2] / attempts[FULL]),
+            "medianWallReductionPct": median(reductions),
+            "slowerPairs": sum(x < 0 for x in reductions),
+            "targetWindows": len(measured), "skippedTargetWindows": len(windows) - len(measured),
+            "medianTargetWindowReductionPct": median(measured) if measured else None,
+            "referenceDrifts": total, "directionHits": hits,
+            "sameDirectionRecall": hits / total if total else None,
+            "omittedDrifts": sum(len(p["omittedDrift"]) for p in pairs),
+            "disagreements": sum(len(p["disagreementOnTested"]) for p in pairs),
+            "noReferenceDriftPairs": sum(not p["referenceDrift"] for p in pairs)}
+
+
+def collect(plan, folders):
+    tams = {a: d["tam"] for a, d in plan["inputs"].items()}
+    runs, seen, pairs = set(), set(), []
+    environment = None
+
+    def unique(folder):
+        for app in tams:
+            rid = read(folder / app / "evidence.json")["runId"]
+            check(rid and rid not in runs, "Repeated run ID")
+            runs.add(rid)
+
+    def baseline(folder):
+        unique(folder)
+        for app, tam in tams.items():
+            labels, _, _ = measure(folder / app, tam, build_plan(tam), plan["before"])
+            check(set(labels.values()) == {"match"}, "Unmatched baseline or restoration")
+
+    for root in folders:
+        block = read(root / "block.json")
+        rows = block["rows"]
+        done = read(root / "complete.json")
+        check(rows and done["pairs"] == len(rows) and done["end"] >= block["start"], "Incomplete block")
+        check(read(root / "before.json") == plan["before"], "Baseline changed")
+        nodes = read(root / "nodes.json")["items"]
+        check(len(nodes) == 1, "Expected one node")
+        info = nodes[0]["status"]
+        current = {"git": block["git"], "kubernetes": read(root / "version.json")["serverVersion"]["gitVersion"],
+                   "cilium": read(root / "cilium.json"), "capacity": info["capacity"],
+                   "kubelet": info["nodeInfo"]["kubeletVersion"]}
+        check(all(current.values()) and environment in (None, current), "Mixed or missing environment")
+        environment = current
+        for app, inputs in plan["inputs"].items():
+            for key, value in inputs.items():
+                check(read(root / "inputs" / app / (key + ".json")) == value, "Changed inputs")
+        round_rows = [r for r in plan["schedule"] if r["round"] == rows[0]["round"]]
+        check(any(rows == round_rows[i:i + len(rows)] for i in range(len(round_rows))),
+              "Schedule is not a contiguous block")
+        for i in range(3):
+            baseline(root / f"baseline{i}")
+        for row in rows:
+            slot = row["round"], row["index"]
+            check(row in plan["schedule"] and slot not in seen, "Unexpected or duplicate slot")
+            seen.add(slot)
+            case = plan["cases"][row["key"]]
+            folder = root / ("case%02d" % row["index"])
+            check(read(folder / "order.json") == row and read(folder / "after.json") == case["after"],
+                  "Different order or mutation")
+            for strategy in row["order"]:
+                unique(folder / strategy)
+            baseline(folder / "restored")
+            result = audit(folder, plan["before"], tams)
+            check(result == read(folder / "verified.json") and result["attempts"] == case["plannedAttempts"],
+                  "Pair summary or attempt count mismatch")
+            check(result["order"] == row["order"], "Recomputed order mismatch")
+            pairs.append({**result, **row, "app": case["app"], "block": str(root)})
+    check(pairs, "No evidence")
+    missing = [r for r in plan["schedule"] if (r["round"], r["index"]) not in seen]
+    pairs.sort(key=lambda p: (p["round"], p["index"]))
+    return {"profile": plan["profile"], "environment": environment, "missing": missing,
+            "scheduleComplete": not missing, "overall": describe(pairs),
+            "byApplication": {app: describe(group) for app in tams
+                              if (group := [p for p in pairs if p["app"] == app])},
+            "byFirstStrategy": {s: describe(group) for s in (FULL, S2)
+                                if (group := [p for p in pairs if p["order"][0] == s])},
+            "pairs": pairs}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("profile", choices=SIZES)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("folders", nargs="+", type=Path)
+    args = parser.parse_args()
+    result = collect(prepare(args.profile), args.folders)
+    save(args.output, result)
+    print(json.dumps({"scheduleComplete": result["scheduleComplete"], **result["overall"]}))

@@ -53,3 +53,20 @@ Kiểm tra ngoại tuyến bằng hai lệnh sau. Các thời gian trong bài ki
 python -m unittest discover -s tests -p test_s2_block.py
 python -m unittest discover -s tests -p test_runtime_integration.py
 ~~~
+
+## Tổng hợp nhiều đợt cùng quy mô
+
+Dùng các thư mục gốc của từng đợt đã hoàn thành. Ví dụ dưới đây minh họa hai đợt quy mô nhỏ. Lệnh chỉ đọc bằng chứng tại máy, cần chọn tệp đầu ra mới.
+
+~~~powershell
+$env:PYTHONPATH = "src"
+python -m scripts.summarize_s2 small results/s2-small-summary.json results/s2-small-01 results/s2-small-02
+python -m unittest discover -s tests -p test_summarize_s2.py
+~~~
+
+Lệnh đối chiếu cấu hình đầu vào với kế hoạch được tạo lại, ba lượt nền mỗi đợt, phép sửa, thứ tự, số lần thử, kết quả từng cặp và lượt khôi phục. Nếu thiếu complete.json, trùng mã lần chạy, trùng vị trí trong lịch hoặc khác commit, phiên bản Kubernetes, kubelet, ảnh Cilium hay dung lượng nút, lệnh dừng. Những thông tin này chưa đủ để xác nhận cùng tải nền hoặc cùng loại máy vật lý. Cần giữ nhật ký mọi lần chạy lỗi và báo cáo riêng các lần thử lại. Lệnh chỉ phát hiện trùng trong các thư mục được cung cấp.
+
+- scheduleComplete chỉ xác nhận đủ 90 vị trí của một quy mô. Nếu còn missing, bảng chỉ phản ánh tiến độ. Không chọn bỏ các cặp có thời gian tăng.
+- byApplication phân nhóm theo ứng dụng bị sửa. Số lần thử và thời gian toàn nhánh tính cho cả hai ứng dụng. medianTargetWindowReductionPct chỉ dùng cửa sổ thăm dò của ứng dụng bị sửa. byFirstStrategy giúp so sánh hai thứ tự chạy.
+- sameDirectionRecall lấy tổng số lượt sai lệch trùng quan hệ và chiều chia tổng số lượt sai lệch do toàn ma trận ghi nhận. Khi mẫu số bằng 0, chỉ số để trống (null). Đây là mức phát hiện tương đối cho RQ2. Ca không có sai lệch vẫn được tính khi đánh giá chi phí.
+- omittedDrifts đếm sai lệch thuộc quan hệ bị bỏ qua. disagreements đếm kết luận khác nhau trên quan hệ đã đo, gồm cả khi toàn ma trận ghi nhận khớp nhưng S2 ghi nhận sai lệch. Không cộng hai số này để suy ra số âm tính giả.
