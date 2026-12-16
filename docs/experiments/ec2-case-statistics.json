@@ -1,0 +1,1748 @@
+{
+  "seed": 20261216,
+  "replicates": 2000,
+  "preliminary": true,
+  "uniqueCases": 18,
+  "profiles": {
+    "small": {
+      "teastore": {
+        "nCases": 9,
+        "pairs": 45,
+        "full": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 2120,
+          "fn": 0,
+          "over": 10,
+          "under": 30,
+          "untested": 0,
+          "wrongDirection": 0
+        },
+        "change": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 905,
+          "fn": 0,
+          "over": 10,
+          "under": 30,
+          "untested": 1215,
+          "wrongDirection": 0
+        },
+        "metrics": {
+          "timeReductionPct": {
+            "min": 2.4246671789697305,
+            "q1": 3.4856154019332397,
+            "median": 3.9559481326315926,
+            "q3": 4.363326353463226,
+            "max": 5.29492456102163,
+            "centralPair": [
+              3.9559481326315926
+            ],
+            "bootstrap95": [
+              3.8048567362020447,
+              4.273776054368672
+            ]
+          },
+          "secondsSaved": {
+            "min": 4.639634309995017,
+            "q1": 6.643957385000249,
+            "median": 7.5361469240006045,
+            "q3": 8.402161432997673,
+            "max": 10.267054912001186,
+            "centralPair": [
+              7.5361469240006045
+            ],
+            "bootstrap95": [
+              7.30386631500005,
+              8.199516253000183
+            ]
+          },
+          "attemptReductionPct": {
+            "min": 32.53012048192772,
+            "q1": 32.53012048192772,
+            "median": 32.53012048192772,
+            "q3": 32.53012048192772,
+            "max": 32.53012048192772,
+            "centralPair": [
+              32.53012048192772
+            ],
+            "bootstrap95": null
+          },
+          "windowReductionPct": {
+            "min": 1.9169592131559887,
+            "q1": 2.9277813923227036,
+            "median": 3.491367181581395,
+            "q3": 4.190465215105277,
+            "max": 5.474125037391564,
+            "centralPair": [
+              3.491367181581395
+            ],
+            "bootstrap95": [
+              3.303008895488835,
+              3.960198009900484
+            ]
+          }
+        },
+        "byMutation": {
+          "equivalent-peer": {
+            "full": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 240,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 105,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 3.8048567362020447
+          },
+          "extra-open-rule": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 4.583747803764782
+          },
+          "extra-peer": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 4.554295793705466
+          },
+          "missing-app-policy": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 4.00372261541202
+          },
+          "missing-rule": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 3.898117488400188
+          },
+          "peer-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 3.9559481326315926
+          },
+          "port-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 4.317077535685254
+          },
+          "protocol-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 3.4856154019332397
+          },
+          "target-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 3.7709228554905105
+          }
+        }
+      },
+      "online-boutique": {
+        "nCases": 9,
+        "pairs": 45,
+        "full": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 2120,
+          "fn": 0,
+          "over": 10,
+          "under": 30,
+          "untested": 0,
+          "wrongDirection": 0
+        },
+        "change": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 1175,
+          "fn": 0,
+          "over": 10,
+          "under": 30,
+          "untested": 945,
+          "wrongDirection": 0
+        },
+        "metrics": {
+          "timeReductionPct": {
+            "min": 42.13168090250304,
+            "q1": 42.89477388430879,
+            "median": 43.173836050292216,
+            "q3": 43.534004929254664,
+            "max": 44.56676193723171,
+            "centralPair": [
+              43.173836050292216
+            ],
+            "bootstrap95": [
+              42.9579638722169,
+              43.534004929254664
+            ]
+          },
+          "secondsSaved": {
+            "min": 78.82154409099894,
+            "q1": 80.65837184699922,
+            "median": 81.00059545399563,
+            "q3": 82.58452200500051,
+            "max": 83.87883704600245,
+            "centralPair": [
+              81.00059545399563
+            ],
+            "bootstrap95": [
+              80.83823144748348,
+              81.92749901699972
+            ]
+          },
+          "attemptReductionPct": {
+            "min": 67.46987951807229,
+            "q1": 67.46987951807229,
+            "median": 67.46987951807229,
+            "q3": 67.46987951807229,
+            "max": 67.46987951807229,
+            "centralPair": [
+              67.46987951807229
+            ],
+            "bootstrap95": null
+          },
+          "windowReductionPct": {
+            "min": 45.35428055049405,
+            "q1": 46.11838713774476,
+            "median": 46.40891763205126,
+            "q3": 47.15661194931498,
+            "max": 48.179400368935354,
+            "centralPair": [
+              46.40891763205126
+            ],
+            "bootstrap95": [
+              46.19225121427765,
+              47.15661194931498
+            ]
+          }
+        },
+        "byMutation": {
+          "equivalent-peer": {
+            "full": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 240,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 135,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 43.51310536563806
+          },
+          "extra-open-rule": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 43.94839572592968
+          },
+          "extra-peer": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 44.30673957219765
+          },
+          "missing-app-policy": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 43.253707995354254
+          },
+          "missing-rule": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 42.89477388430879
+          },
+          "peer-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 42.78082939871235
+          },
+          "port-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 42.79035343114972
+          },
+          "protocol-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 42.959278612838006
+          },
+          "target-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 43.16483481638246
+          }
+        }
+      },
+      "all": {
+        "nCases": 18,
+        "pairs": 90,
+        "full": {
+          "tp": 80,
+          "fp": 0,
+          "tn": 4240,
+          "fn": 0,
+          "over": 20,
+          "under": 60,
+          "untested": 0,
+          "wrongDirection": 0
+        },
+        "change": {
+          "tp": 80,
+          "fp": 0,
+          "tn": 2080,
+          "fn": 0,
+          "over": 20,
+          "under": 60,
+          "untested": 2160,
+          "wrongDirection": 0
+        },
+        "metrics": {
+          "timeReductionPct": {
+            "min": 2.4246671789697305,
+            "q1": 3.9678917533266995,
+            "median": 23.713302731762337,
+            "q3": 43.17158574181478,
+            "max": 44.56676193723171,
+            "centralPair": [
+              5.29492456102163,
+              42.13168090250304
+            ],
+            "bootstrap95": [
+              23.652024024640866,
+              23.8320291018149
+            ]
+          },
+          "secondsSaved": {
+            "min": 4.639634309995017,
+            "q1": 7.55264918124999,
+            "median": 44.54429950150006,
+            "q3": 80.9943205552463,
+            "max": 83.87883704600245,
+            "centralPair": [
+              10.267054912001186,
+              78.82154409099894
+            ],
+            "bootstrap95": [
+              44.24719428750177,
+              44.883185799000785
+            ]
+          },
+          "attemptReductionPct": {
+            "min": 32.53012048192772,
+            "q1": 32.53012048192772,
+            "median": 50.0,
+            "q3": 67.46987951807229,
+            "max": 67.46987951807229,
+            "centralPair": [
+              32.53012048192772,
+              67.46987951807229
+            ],
+            "bootstrap95": null
+          },
+          "windowReductionPct": {
+            "min": 1.9169592131559887,
+            "q1": 3.5026567742229147,
+            "median": 25.41420279394281,
+            "q3": 46.40242199868861,
+            "max": 48.179400368935354,
+            "centralPair": [
+              5.474125037391564,
+              45.35428055049405
+            ],
+            "bootstrap95": [
+              25.254802107186748,
+              25.664808919498768
+            ]
+          }
+        },
+        "byMutation": {
+          "equivalent-peer": {
+            "full": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 480,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 240,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 23.626507864627683
+          },
+          "extra-open-rule": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 10,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 10,
+              "under": 0,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 24.17426598554958
+          },
+          "extra-peer": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 10,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 10,
+              "under": 0,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 24.353186038016677
+          },
+          "missing-app-policy": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 23.67006828039157
+          },
+          "missing-rule": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 23.364953746893477
+          },
+          "peer-mismatch": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 23.713302731762337
+          },
+          "port-mismatch": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 23.553051348410637
+          },
+          "protocol-mismatch": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 23.45118010035697
+          },
+          "target-mismatch": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 23.452181605104414
+          }
+        }
+      }
+    },
+    "medium": {
+      "teastore": {
+        "nCases": 9,
+        "pairs": 45,
+        "full": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 2120,
+          "fn": 0,
+          "over": 10,
+          "under": 30,
+          "untested": 0,
+          "wrongDirection": 0
+        },
+        "change": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 905,
+          "fn": 0,
+          "over": 10,
+          "under": 30,
+          "untested": 1215,
+          "wrongDirection": 0
+        },
+        "metrics": {
+          "timeReductionPct": {
+            "min": 0.36891679963435564,
+            "q1": 0.9176217223153316,
+            "median": 1.1376648374308629,
+            "q3": 1.4737647140288024,
+            "max": 2.1309164976161865,
+            "centralPair": [
+              1.1376648374308629
+            ],
+            "bootstrap95": [
+              0.9269981782529135,
+              1.3219184758504476
+            ]
+          },
+          "secondsSaved": {
+            "min": 3.3703703040009714,
+            "q1": 8.427328800999021,
+            "median": 10.473802916996647,
+            "q3": 13.6225013040239,
+            "max": 18.65536963600607,
+            "centralPair": [
+              10.473802916996647
+            ],
+            "bootstrap95": [
+              8.522499965009047,
+              11.560156206996908
+            ]
+          },
+          "attemptReductionPct": {
+            "min": 24.73572938689218,
+            "q1": 24.73572938689218,
+            "median": 24.73572938689218,
+            "q3": 24.73572938689218,
+            "max": 24.73572938689218,
+            "centralPair": [
+              24.73572938689218
+            ],
+            "bootstrap95": null
+          },
+          "windowReductionPct": {
+            "min": 0.22661526677933974,
+            "q1": 0.7442786421588687,
+            "median": 1.0753995307894337,
+            "q3": 1.4522886423676717,
+            "max": 2.080709652059176,
+            "centralPair": [
+              1.0753995307894337
+            ],
+            "bootstrap95": [
+              0.8772906442763517,
+              1.2493418026941039
+            ]
+          }
+        },
+        "byMutation": {
+          "equivalent-peer": {
+            "full": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 240,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 105,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 0.834938193756074
+          },
+          "extra-open-rule": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 1.4051291742562477
+          },
+          "extra-peer": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 1.081248526364209
+          },
+          "missing-app-policy": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 0.9092878487507838
+          },
+          "missing-rule": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 1.1507464929011224
+          },
+          "peer-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 1.249532146411192
+          },
+          "port-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 1.1376648374308629
+          },
+          "protocol-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 1.2304297180630197
+          },
+          "target-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 100,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 135,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 1.1491778878365944
+          }
+        }
+      },
+      "online-boutique": {
+        "nCases": 9,
+        "pairs": 45,
+        "full": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 2120,
+          "fn": 0,
+          "over": 10,
+          "under": 30,
+          "untested": 0,
+          "wrongDirection": 0
+        },
+        "change": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 1175,
+          "fn": 0,
+          "over": 10,
+          "under": 30,
+          "untested": 945,
+          "wrongDirection": 0
+        },
+        "metrics": {
+          "timeReductionPct": {
+            "min": 61.32482066469047,
+            "q1": 61.61207125792508,
+            "median": 61.750385772204396,
+            "q3": 62.02951004709678,
+            "max": 62.784779246944645,
+            "centralPair": [
+              61.750385772204396
+            ],
+            "bootstrap95": [
+              61.6621044887697,
+              62.07252850211595
+            ]
+          },
+          "secondsSaved": {
+            "min": 534.6814913310081,
+            "q1": 540.1240940469997,
+            "median": 543.2667158660042,
+            "q3": 549.0050403730129,
+            "max": 561.044459444005,
+            "centralPair": [
+              543.2667158660042
+            ],
+            "bootstrap95": [
+              541.406952710001,
+              547.242981479998
+            ]
+          },
+          "attemptReductionPct": {
+            "min": 75.26427061310783,
+            "q1": 75.26427061310783,
+            "median": 75.26427061310783,
+            "q3": 75.26427061310783,
+            "max": 75.26427061310783,
+            "centralPair": [
+              75.26427061310783
+            ],
+            "bootstrap95": null
+          },
+          "windowReductionPct": {
+            "min": 63.07141120078246,
+            "q1": 63.36227736488116,
+            "median": 63.52480233433735,
+            "q3": 63.815815312590814,
+            "max": 64.66726412538297,
+            "centralPair": [
+              63.52480233433735
+            ],
+            "bootstrap95": [
+              63.387418967523466,
+              64.00571014230036
+            ]
+          }
+        },
+        "byMutation": {
+          "equivalent-peer": {
+            "full": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 240,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 135,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 61.873614388407084
+          },
+          "extra-open-rule": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 62.44580188968391
+          },
+          "extra-peer": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 5,
+              "under": 0,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 62.34060621749607
+          },
+          "missing-app-policy": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 61.712170193068985
+          },
+          "missing-rule": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 61.57522772401901
+          },
+          "peer-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 61.780217753817155
+          },
+          "port-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 61.61207125792508
+          },
+          "protocol-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 61.6621044887697
+          },
+          "target-mismatch": {
+            "full": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 235,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 130,
+              "fn": 0,
+              "over": 0,
+              "under": 5,
+              "untested": 105,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 61.61305022529498
+          }
+        }
+      },
+      "all": {
+        "nCases": 18,
+        "pairs": 90,
+        "full": {
+          "tp": 80,
+          "fp": 0,
+          "tn": 4240,
+          "fn": 0,
+          "over": 20,
+          "under": 60,
+          "untested": 0,
+          "wrongDirection": 0
+        },
+        "change": {
+          "tp": 80,
+          "fp": 0,
+          "tn": 2080,
+          "fn": 0,
+          "over": 20,
+          "under": 60,
+          "untested": 2160,
+          "wrongDirection": 0
+        },
+        "metrics": {
+          "timeReductionPct": {
+            "min": 0.36891679963435564,
+            "q1": 1.1405431000322959,
+            "median": 31.727868581153327,
+            "q3": 61.74852694991121,
+            "max": 62.784779246944645,
+            "centralPair": [
+              2.1309164976161865,
+              61.32482066469047
+            ],
+            "bootstrap95": [
+              31.61210763827095,
+              31.806150167744217
+            ]
+          },
+          "secondsSaved": {
+            "min": 3.3703703040009714,
+            "q1": 10.482994660496843,
+            "median": 276.6684304835071,
+            "q3": 543.1039500275037,
+            "max": 561.044459444005,
+            "centralPair": [
+              18.65536963600607,
+              534.6814913310081
+            ],
+            "bootstrap95": [
+              276.17200839900033,
+              277.4571117685009
+            ]
+          },
+          "attemptReductionPct": {
+            "min": 24.73572938689218,
+            "q1": 24.73572938689218,
+            "median": 50.0,
+            "q3": 75.26427061310783,
+            "max": 75.26427061310783,
+            "centralPair": [
+              24.73572938689218,
+              75.26427061310783
+            ],
+            "bootstrap95": null
+          },
+          "windowReductionPct": {
+            "min": 0.22661526677933974,
+            "q1": 1.0777663381164122,
+            "median": 32.57606042642082,
+            "q3": 63.52296096110807,
+            "max": 64.66726412538297,
+            "centralPair": [
+              2.080709652059176,
+              63.07141120078246
+            ],
+            "bootstrap95": [
+              32.473692672898366,
+              32.632078510205204
+            ]
+          }
+        },
+        "byMutation": {
+          "equivalent-peer": {
+            "full": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 480,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 240,
+              "fn": 0,
+              "over": 0,
+              "under": 0,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 31.7989349209848
+          },
+          "extra-open-rule": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 10,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 10,
+              "under": 0,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 32.04683637571547
+          },
+          "extra-peer": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 10,
+              "under": 0,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 10,
+              "under": 0,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 32.10172249986607
+          },
+          "missing-app-policy": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 31.72764907945178
+          },
+          "missing-rule": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 31.739378986430463
+          },
+          "peer-mismatch": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 31.364617940081807
+          },
+          "port-mismatch": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 31.496099382899544
+          },
+          "protocol-mismatch": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 31.5389203901209
+          },
+          "target-mismatch": {
+            "full": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 470,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 0,
+              "wrongDirection": 0
+            },
+            "change": {
+              "tp": 10,
+              "fp": 0,
+              "tn": 230,
+              "fn": 0,
+              "over": 0,
+              "under": 10,
+              "untested": 240,
+              "wrongDirection": 0
+            },
+            "medianTimeReductionPct": 31.610079810657965
+          }
+        }
+      }
+    }
+  }
+}
