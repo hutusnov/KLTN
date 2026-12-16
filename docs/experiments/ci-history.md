@@ -31,3 +31,16 @@ python -m unittest discover -s tests -p test_selector_cli.py
 ~~~
 
 Lệnh đối chiếu cần thư mục cục bộ chứa hai phiên đã tải. Các bài kiểm thử dùng tệp trong kho và không gửi trạng thái lên GitHub.
+
+## Lập kế hoạch từ hai phiên bản Git ở máy cục bộ
+
+Chọn hai mã commit SHA-1 đầy đủ đã xác nhận. Mỗi phiên bản cần có TAM và một tệp chứa toàn bộ tài nguyên trong phạm vi đánh giá tại cùng đường dẫn tương ứng. Ví dụ dưới đây dùng biến PowerShell và giả định đã đặt PYTHONPATH trỏ tới src.
+
+~~~powershell
+python scripts/plan_git_change.py --repo $repo --base $base --head $head --tam tam.json --bundle bundle.json --rule relation-endpoints-v1
+python -m unittest discover -s tests -p test_git_plan.py -v
+~~~
+
+Đầu ra ghi hai mã commit, mã đối tượng Git của từng tệp và kế hoạch chọn quan hệ. Khi bỏ tham số --rule, công cụ dùng S1. Người chạy phải kiểm tra phạm vi tệp và quan hệ giữa hai commit. Công cụ so sánh đúng hai phiên bản được chỉ định, chưa tự tìm điểm phân nhánh hoặc phát hiện tài nguyên nằm ngoài tệp đã khai báo.
+
+Trong ca remove với tên đã đổi, S2 chọn 4 quan hệ dù bản làm việc của tệp đã bị thay bằng dữ liệu sai sau khi ghi hai phiên bản. Phép thử cần Git có thông tin tác giả và dùng kho tạm. Kết quả chỉ chứng minh việc đọc đúng đầu vào trong ca này. Chưa chạy thăm dò, chưa gửi trạng thái kiểm tra cho yêu cầu hợp nhất mã.
