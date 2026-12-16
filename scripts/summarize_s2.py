@@ -97,6 +97,32 @@ def collect(plan, folders):
             "pairs": pairs}
 
 
+def order_diagnostic(pairs):
+    """Match identical cases across disjoint round pairs within a collected profile."""
+    slots = {}
+    for pair in pairs:
+        slot = pair["key"], pair["round"]
+        check(slot not in slots and pair["round"] in range(1, 6), "Invalid order slot")
+        check(pair["order"] in ([FULL, S2], [S2, FULL]), "Unexpected strategy order")
+        slots[slot] = pair
+    matched, unmatched = [], []
+    for (key, n), row in sorted(slots.items()):
+        other = n+1 if n % 2 else n-1
+        if (key, other) not in slots:
+            unmatched.append({"case": key, "round": n})
+            continue
+        if n % 2 == 0:
+            continue
+        partner = slots[key, other]
+        check(row["order"] == partner["order"][::-1], "Expected reversed order")
+        values = {r["order"][0]: r["timeReductionPct"] for r in (row, partner)}
+        matched.append({"case": key, "rounds": [n, other], "reductionPctByFirst": values,
+                        "s2FirstMinusFullFirstPp": values[S2] - values[FULL]})
+    differences = [x["s2FirstMinusFullFirstPp"] for x in matched]
+    return {"observations": len(pairs), "matched": matched, "unmatched": unmatched,
+            "medianDifferencePp": median(differences) if differences else None}
+
+
 def published_row(pair):
     windows = pair["probeWindowSeconds"]
     app = pair["app"]
@@ -135,9 +161,12 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("folders", nargs="+", type=Path)
     parser.add_argument("--verify-round", type=Path)
+    parser.add_argument("--order-diagnostic", action="store_true")
     args = parser.parse_args()
     result = collect(prepare(args.profile), args.folders)
     if args.verify_round:
         verify_round(result, args.verify_round)
+    if args.order_diagnostic:
+        result["orderDiagnostic"] = order_diagnostic(result["pairs"])
     save(args.output, result)
     print(json.dumps({"scheduleComplete": result["scheduleComplete"], **result["overall"]}))

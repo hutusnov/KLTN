@@ -87,3 +87,24 @@ $env:PYTHONPATH = 'src'
 python -m unittest discover -s tests -p test_s2_skipped.py
 python -m unittest discover -s tests -p test_runtime_integration.py
 ~~~
+
+## Ghép các vòng và kiểm tra ảnh hưởng của thứ tự chạy
+
+Ngày 17/12/2026, nhóm đối chiếu lịch với [vòng nhỏ đầu tiên](s2-small-r1/README.md). Để ghép tiếp với vòng này, giữ mã chạy 6029999eca6669a81ca7b1d0ac4cebdcf16f0036. Dùng mã phân tích mới trên máy cục bộ. Chương trình tổng hợp đối chiếu mã Git, phiên bản Kubernetes, kubelet, ảnh Cilium, tài nguyên nút và dữ liệu đầu vào giữa các đợt. Nếu điều kiện khác nhau, cần phân tích riêng. Mỗi lần tổng hợp chỉ dùng một quy mô.
+
+| Quy mô | Vòng chưa đo | Cặp | Lần thử chính toàn ma trận dự kiến | Lần thử chính S2 dự kiến |
+|---|---|---:|---:|---:|
+| Nhỏ | 2–5 | 72 | 5.976 | 288 |
+| Vừa | 1–5 | 90 | 42.570 | 2.160 |
+
+Phân tích bổ sung này được đề ra sau khi xem vòng 1. Giữ toàn bộ năm vòng cho chỉ số chính. Trong mỗi quy mô, ghép cùng mã ứng dụng và ca giữa vòng 1–2, rồi 3–4. Mỗi nhóm hai vòng phải đảo thứ tự chiến lược. Lấy mức giảm thời gian khi S2 chạy trước trừ mức giảm khi toàn ma trận chạy trước, tính bằng điểm phần trăm. Nếu đủ lịch, có 36 chênh lệch cho 18 ca ở mỗi quy mô. Báo cáo trung vị của các chênh lệch. Giá trị dương nghĩa là mức giảm thường cao hơn khi S2 chạy trước. Thời điểm đo cũng thay đổi giữa các vòng nên chưa thể quy kết nguyên nhân cho thứ tự.
+
+Vòng 5 và các lượt thiếu đối ứng được liệt kê riêng trong orderDiagnostic.unmatched. Với dữ liệu vòng nhỏ đầu tiên, cả 18 lượt đều chưa ghép được, medianDifferencePp là null. Hai trung vị theo thứ tự ở vòng 1 thuộc các ca khác nhau.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m scripts.summarize_s2 small order-r1.json ../verify-s2-1612/out --verify-round docs/experiments/s2-small-r1 --order-diagnostic
+python -m unittest discover -s tests -p test_s2_order.py
+~~~
+
+Khi có nhiều vòng, truyền lần lượt các thư mục dữ liệu sau đường dẫn tệp kết quả mới và giữ --order-diagnostic. Chỉ dùng --verify-round khi đối chiếu riêng một vòng đã công bố.
