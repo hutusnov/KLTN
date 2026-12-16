@@ -8,6 +8,7 @@ from netpolguard.diff import compare
 from netpolguard.probe_planner import build_plan
 from netpolguard.runtime.runner import to_oam
 from scripts.audit_scale_method import CONFIG
+from scripts.audit_paired_identity import identity
 from scripts.audit_scale_oam import derive
 from scripts.audit_scale_policies import compare as compare_policies, index
 from scripts.score_single_node import check, read, verify_pairs
@@ -47,18 +48,9 @@ def measure(root, tam, plan, policies):
     check(evidence["probeResources"]["cpuLimit"] == CONFIG["probeCpuLimit"], root)
     compare_policies(index(policies), index(evidence["policySnapshot"]["policies"]))
     n = verify_pairs(subset, evidence, oam)
-    check(len(evidence["samples"]) == n and all(
-        len(s["controlEvidence"]["before"]) == 3 and len(s["controlEvidence"]["after"]) == 2
-        for s in evidence["samples"]), root)
-    check(len(evidence["cleanup"]) == sum(map(len, evidence["sourceInventory"].values())), root)
-    check(all(c["deleted"] is True for c in evidence["cleanup"]), root)
-    mapping = {(m["namespace"], m["probeName"]): m["originalUID"] for m in evidence["sourceMapping"]}
-    check(len(mapping) == len(evidence["sourceMapping"]) == len(evidence["cleanup"]), root)
-    for src in {r["source"] for r in subset["relations"]}:
-        copied = [mapping[p["namespace"], p["name"]] for p in evidence["sourceInventory"][src]]
-        check(sorted(copied) == sorted(p["uid"] for p in evidence["originalInventory"][src]),
-              f"Missing or duplicated source replica: {src}")
-    return labels, n, evidence["originalInventory"]
+    _, actual = identity(evidence, subset)
+    check(n == actual, root)
+    return labels, n, {k: evidence[k] for k in ("originalInventory", "controlInventory", "controlConfig", "policySnapshot")}
 
 
 def differences(full, selected):
@@ -96,7 +88,7 @@ def audit(folder, before, tams):
             if strategy == FULL:
                 inventory = original
             elif count:
-                check(inventory == original, f"Pod inventory changed: {app}")
+                check(inventory == original, f"Inventory or policy changed: {app}")
             observations[strategy].update({app + "/" + k: v for k, v in labels.items()})
             attempts[strategy] += count
     check(attempts[FULL] > 0, "No reference measurement")

@@ -77,12 +77,24 @@ class IntegrationTests(unittest.TestCase):
                 e.update(runId=strategy, effectiveConfig=CONFIG, selection={"relationIds": sorted(ids)},
                          planning={"selectionRule": plan["selectionRule"]},
                          probeResources={"cpuLimit": "1000m"}, policySnapshot={"policies": after[-1:]},
-                         cleanup=[{"deleted": True} for _ in sources])
-                e["originalInventory"].update(self.evidence["sourceInventory"])
-                e["sourceMapping"] = [{"namespace": "kltn-s2", "probeName": src, "originalUID": src}
-                                      for src in sources]
+                         controlInventory=[{"uid": "sentinel", "namespace": "kltn-s2", "labels": {"role": "check"}}],
+                         controlConfig={"listenerSource": "control", "sentinel": {"namespace": "kltn-s2",
+                                        "podSelector": {"role": "check"}}, "ports": {"TCP": {"allow": 8090, "deny": 8091}}})
                 e["samples"] = [s for s in e["samples"] if s["source"] in sources and s["attempt"] == 1]
+                sources.add("control")
+                e["cleanup"] = [{"deleted": True, "namespace": "kltn-s2", "name": src} for src in sources]
+                for src, pods in e["sourceInventory"].items():
+                    e["originalInventory"][src] = [dict(pods[0], uid="orig-" + src)]
+                e["sourceMapping"] = [{"namespace": "kltn-s2", "probeName": src, "originalUID": "orig-" + src}
+                                      for src in sorted(sources)]
                 e["sourceInventory"] = {k: v for k, v in e["sourceInventory"].items() if k in sources}
+                for sample in e["samples"]:
+                    for stage in ("before", "after"):
+                        sample["controlEvidence"][stage][0]["sourceUID"] = "control"
+                endpoints = [{"podUID": prefix + src, "identity": i}
+                             for i, src in enumerate(sorted(sources), 1) for prefix in ("", "orig-")]
+                e["barrierBefore"] = [{"endpoints": endpoints}]
+                e["barrierAfter"] = deepcopy(e["barrierBefore"])
                 config = dict(self.config, attempts=1, retryIntervalSeconds=0.2)
                 oam = to_oam(self.tam, e, config, relation_ids=ids, strategy=strategy)
                 report = compare(self.tam, oam)
@@ -98,10 +110,31 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(report["exitCode"], 3)
             self.assertIsNone(result["sameDirectionRecall"])
             self.assertAlmostEqual(result["timeReductionPct"], 20)
+            from scripts.audit_paired_identity import identity
+            subset = dict(self.tam, relations=[r for r in self.tam["relations"] if r["id"] in ids])
+            for field, expected_error in [("namespace", "Original namespace"), ("identity", "Cilium identity"),
+                                          ("sentinel", "Sentinel target"), ("source", "Socket sample"),
+                                          ("cleanup", "Cleanup"), ("listener", "Listener target")]:
+                bad = deepcopy(e)
+                if field == "namespace":
+                    bad["originalInventory"]["api"][0]["namespace"] = "other"
+                elif field == "identity":
+                    for barrier in ("barrierBefore", "barrierAfter"):
+                        bad[barrier][0]["endpoints"][0]["identity"] = 999
+                elif field == "sentinel":
+                    bad["samples"][0]["controlEvidence"]["before"][1]["destinationUID"] = "other"
+                elif field == "source":
+                    bad["samples"][0]["sourcePod"] = "foreign"
+                elif field == "cleanup":
+                    bad["cleanup"][0]["deleted"] = False
+                else:
+                    bad["samples"][0]["controlEvidence"]["after"][0]["port"] = 9090
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, expected_error):
+                    identity(bad, subset)
             original_mapping = deepcopy(e["sourceMapping"])
             e["sourceMapping"][0]["originalUID"] = "wrong"
             save(root / "evidence.json", e)
-            with self.assertRaisesRegex(ValueError, "source replica"):
+            with self.assertRaisesRegex(ValueError, "Wrong original"):
                 audit(*args)
             e["sourceMapping"] = original_mapping
             e["samples"][0]["rawOutcome"] = "timeout"
