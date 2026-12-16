@@ -1,0 +1,82 @@
+"""Replay the current comparator on archived full-matrix OAMs, provisional labels only."""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import json
+from pathlib import Path
+import tarfile
+
+from netpolguard.diff import compare
+from scripts.replay_s2_ec2 import APPS, INPUT, ROOT, check, match_archive, read, records
+
+
+def metrics(c):
+    tp, fp, fn, tn = (c[k] for k in ("tp", "fp", "fn", "tn"))
+    return {**c, "precision": tp / (tp + fp) if tp + fp else None,
+            "recall": tp / (tp + fn) if tp + fn else None,
+            "f1": 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else None,
+            "falsePositiveRate": fp / (fp + tn) if fp + tn else None}
+
+
+def score(expected, actual):
+    check(actual.keys() == expected.keys(), "Incomplete relation set")
+    counts = Counter(dict.fromkeys(("tp", "fp", "fn", "tn", "wrongDirection", "over", "under"), 0))
+    for key, value in actual.items():
+        label = expected[key]
+        for x in (label, value):
+            check(x in ("match", "over-permission", "under-permission"), "Unqualified observation")
+        if value == "match":
+            counts["tn" if label == "match" else "fn"] += 1
+        else:
+            counts["over" if value == "over-permission" else "under"] += 1
+            counts["fp" if label == "match" else "tp"] += 1
+            counts["wrongDirection"] += label != "match" and value != label
+    return counts
+
+
+def replay(source):
+    hashes = {p: read(ROOT / (p + "-archives.json"))["archives"] for p in ("small", "medium")}
+    with (ROOT / "pairs.csv").open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    check(len(rows) == len({(r["block"], r["index"]) for r in rows}) == 180, "Pair count")
+    groups, runs, total = defaultdict(Counter), set(), Counter()
+    for row in rows:
+        app, case, block = row["application"], row["case"], row["block"]
+        folder = source / block
+        name = "case%02d" % int(row["index"])
+        match_archive(folder / "input.tgz", INPUT)
+        with tarfile.open(folder / "input.tgz") as archive:
+            spec, = [x for x in json.load(archive.extractfile(app + "/cases.json")) if x["id"] == case]
+            tams = {a: json.load(archive.extractfile(a + "/tam.json")) for a in APPS}
+        path = folder / name / "data.tar.xz"
+        match_archive(path, hashes[row["profile"]][block][name])
+        saved = records(path, "out/" + name + "/")
+        counts = Counter()
+        for a in APPS:
+            prefix = "full-matrix/" + a + "/"
+            tam, oam = saved[prefix + "tam.json"], saved[prefix + "oam.json"]
+            check(tam == tams[a] and oam["strategy"] == "full-matrix", path)
+            report = compare(tam, oam)
+            check(not report["issues"] and report["summary"]["coverage"] == 1, path)
+            check(report["runId"] not in runs, "Repeated observation")
+            runs.add(report["runId"])
+            expected = (spec["expected"]["labels"] if a == app else
+                        {r["id"]: "match" for r in tam["relations"]})
+            counts.update(score(expected, {r["relationId"]: r["classification"] for r in report["relations"]}))
+        check(all(counts[k] == int(row["full_" + k]) for k in counts), path)
+        counts["pairs"] = 1
+        groups[case].update(counts)
+        total.update(counts)
+    return {"labels": "preliminary", "runtimeExecuted": False, "fullMatrixOams": len(runs),
+            "overall": metrics(total), "byMutation": {k: metrics(v) for k, v in sorted(groups.items())}}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = replay(args.source)
+    with args.output.open("x", encoding="utf8", newline="") as f:
+        json.dump(result, f, indent=2)
+        f.write("\n")

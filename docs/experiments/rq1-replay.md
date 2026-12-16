@@ -1,0 +1,37 @@
+# RQ1 – Đối chiếu theo dạng thay đổi
+
+Ngày 16/12/2026, chạy lại hàm compare của NetPolGuard tại 255c1986 trên 360 OAM toàn ma trận đã lưu trong [180 cặp EC2](ec2-180/README.md). Không thực hiện kết nối mới. Đây là cùng bộ số liệu với kết quả EC2. Bộ thí điểm Hubble 23 ca được [phân tích riêng](s3-replay.md) vì đối chứng lắng nghe cục bộ chưa thay thế được đối chứng mạng độc lập.
+
+## Đơn vị và cách đọc
+
+Mỗi dạng có hai ca, mỗi ứng dụng một ca. Mỗi ca chạy ở hai quy mô, mỗi quy mô năm lượt. Mỗi lượt kiểm tra 21 quan hệ TeaStore và 27 quan hệ Online Boutique. Do đó mỗi dòng gồm 20 × 48 = 960 lượt quan hệ. Nhãn tham chiếu của ứng dụng bị thay đổi lấy từ cases.json trong gói đầu vào. Với ứng dụng còn lại, kỳ vọng là không có sai lệch. Nhãn vẫn sơ bộ, chưa qua hai lượt rà soát độc lập.
+
+| Mã | Thay đổi | Thừa quyền | Thiếu quyền | Khớp |
+|---|---|---:|---:|---:|
+| equivalent-peer | Thay đổi nguồn tương đương trên TAM | 0 | 0 | 960 |
+| extra-open-rule | Thêm quy tắc mở rộng quyền | 20 | 0 | 940 |
+| extra-peer | Thêm nguồn ngoài ứng dụng | 20 | 0 | 940 |
+| missing-app-policy | Xóa chính sách ứng dụng tại đích | 0 | 20 | 940 |
+| missing-rule | Xóa quy tắc cho phép | 0 | 20 | 940 |
+| peer-mismatch | Bộ chọn nguồn không khớp | 0 | 20 | 940 |
+| port-mismatch | Sai cổng | 0 | 20 | 940 |
+| protocol-mismatch | Đổi quy tắc sang UDP, vẫn đo TCP | 0 | 20 | 940 |
+| target-mismatch | Bộ chọn đích không khớp | 0 | 20 | 940 |
+| Tổng | 18 ca, 180 lượt | 40 | 120 | 8.480 |
+
+Hai cấu hình đều giữ chính sách npg-witness-access chọn các Pod ứng dụng. Khi xóa chính sách riêng tại đích, nguồn hợp lệ mất quy tắc cấp quyền và đích vẫn chịu chính sách hỗ trợ. Kết quả thiếu quyền của ca này phụ thuộc vào tập chính sách còn lại. Ca đổi giao thức chỉ đánh giá mất kết nối TCP.
+
+## Chỉ số và giới hạn
+
+Trong [kết quả từng dạng](rq1-replay.json), lớp dương là có sai lệch. Phân loại sai chiều được đếm riêng. Tổng hợp có 160 dương tính đúng, 8.480 âm tính đúng, không có dương tính giả, âm tính giả hoặc sai chiều so với nhãn sơ bộ. Precision, Recall và F1 đều bằng 1 trên tám nhóm có sai lệch. Nhóm equivalent-peer có tỷ lệ dương tính giả bằng 0/960, ba chỉ số còn lại không xác định. Chỉ bốn quan hệ khác nhau từng có sai lệch. Lặp cùng ca không làm tăng số dạng lỗi độc lập. Chưa thể suy rộng sang ứng dụng hoặc chính sách khác.
+
+## Tái lập
+
+Từ gốc kho mã với các gói gốc tại thư mục kết quả, chọn đường dẫn đầu ra mới. Chương trình kiểm tra SHA-256 từng gói, mã phiên quan sát, TAM, độ bao phủ, phân loại và số liệu từng cặp. Nếu có kết quả chưa đủ bằng chứng, chương trình dừng thay vì loại âm thầm.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m scripts.replay_rq1_ec2 ../reconcile-main/results rq1-local.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq1-replay.json rq1-local.json
+python -m unittest discover -s tests -p test_replay_rq1_ec2.py
+~~~
