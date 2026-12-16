@@ -92,6 +92,15 @@ def review(root, left, right, *, e4=False):
             require(all(set(c["independentLabels"]) == ids for c in template["cases"]), app)
             require(set(load(manifest)) == {k + ".json" for k in
                     expected | {"baseline", "tam", "control-policies", "labels"}}, app)
+        else:
+            ids = {r["id"] for r in load(inputs / "tam.json")["relations"]}
+            expected = {f"case-{i:02}" for i in range(1, 10)}
+            require(template["application"] == app and len(template["cases"]) == 9 and
+                    {c["caseId"] for c in template["cases"]} == expected, app)
+            require(len(ids) == {"teastore": 21, "online-boutique": 27}[app] and
+                    all(set(c["independentLabels"]) == ids for c in template["cases"]), app)
+            require(set(load(manifest)) == {k + "/after.json" for k in expected} |
+                    {"app.json", "tam.json", "baseline.json", "controls.json", "control-policies.json"}, app)
         forms = [load(d/name) for d in (left, right)]
         result = compare(template, *forms)
         result["responseHashes"] = [hashlib.sha256((d/name).read_bytes()).hexdigest() for d in (left,right)]
