@@ -1,12 +1,14 @@
 # Thiết kế nghiên cứu NetPolGuard
 
-Cập nhật trình bày: 02/10/2026. Đây là phương pháp và tiêu chí đánh giá, chưa phải kết quả thực nghiệm. [Bản chi tiết](D:/STUDY/KLTN/research-design/research-design-details-2026-09-28.md) giữ quy trình, cỡ mẫu và cách phân tích đã đề xuất; bản rút gọn không thay đổi các quyết định đó.
+Cập nhật trình bày: 02/10/2026. Đây là phương pháp và tiêu chí đánh giá, chưa phải kết quả thực nghiệm. [Bản chi tiết](research-design-details-2026-09-28.md) giữ quy trình, cỡ mẫu và cách phân tích đã đề xuất; bản rút gọn không thay đổi các quyết định đó.
+
+Xem [đối chiếu kế hoạch và bằng chứng thực nghiệm](evidence-scope.md) để phân biệt các ngưỡng ban đầu với kết quả sơ bộ.
 
 ## 1. Bài toán và trọng tâm
 
 **TAM → kiểm tra đầu vào → triển khai/chờ sẵn sàng → thăm dò → OAM → so sánh → báo cáo/CI.** TAM là kỳ vọng do nhà phát triển khai báo; OAM là quan sát. Full-matrix là chiến lược tham chiếu, không phải ground truth.
 
-**Khoảng trống trong các nguồn đã rà soát:** chưa tìm thấy đánh giá trực tiếp việc chọn quan hệ thăm dò từ thay đổi NetworkPolicy/manifest theo TAM ứng dụng, so với full-matrix, đồng thời đo chi phí và khả năng bỏ sót trên mutation có nhãn độc lập. Không khẳng định không tồn tại công trình tương tự. Cơ sở: Kubesonde có kỳ vọng/tái thăm dò [P7, §2.4–2.5, tr. 4]; NPV có cập nhật mô hình [P1, §VI.E, tr. 10]; ATPG giảm probe và nêu giới hạn bỏ sót [P10, §4.1, tr. 5; §7.4, tr. 10; §8.2, tr. 11]. ID và DOI tại [ma trận công trình](D:/STUDY/KLTN/literature/related-work-matrix.md).
+**Khoảng trống trong các nguồn đã rà soát:** chưa tìm thấy đánh giá trực tiếp việc chọn quan hệ thăm dò từ thay đổi NetworkPolicy/manifest theo TAM ứng dụng, so với full-matrix, đồng thời đo chi phí và khả năng bỏ sót trên mutation có nhãn độc lập. Không khẳng định không tồn tại công trình tương tự. Cơ sở: Kubesonde có kỳ vọng/tái thăm dò [P7, §2.4–2.5, tr. 4]; NPV có cập nhật mô hình [P1, §VI.E, tr. 10]; ATPG giảm probe và nêu giới hạn bỏ sót [P10, §4.1, tr. 5; §7.4, tr. 10; §8.2, tr. 11]. ID và DOI tại [ma trận công trình](../literature/related-work-matrix.md).
 
 Đóng góp dự kiến: nguyên mẫu có thể tái lập; bằng chứng đánh đổi chi phí–khả năng phát hiện của heuristic; đánh giá bản vá sau kiểm chứng runtime. Chưa coi các đóng góp này là tính mới đã được chứng minh.
 

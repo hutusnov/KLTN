@@ -42,6 +42,8 @@ Rút gọn ngày 02/10/2026 từ lần rà soát 28/09/2026. Mục tiêu: xác �
 
 Trong các nguồn đã rà soát, chưa tìm thấy đánh giá trực tiếp toàn bộ đánh đổi ở RQ2 trong ngữ cảnh trên. Đây là kết luận giới hạn theo corpus, không phải bằng chứng rằng không tồn tại công trình tương tự. Khác biệt kiến trúc hoặc tích hợp nhiều chức năng không tự chứng minh tính mới.
 
+**Cách diễn giải khi đối chiếu kết quả.** Kubesonde đã hỗ trợ kỳ vọng kết nối và thăm dò lại [P7, §2.4–2.5, tr. 4]. ATPG đã nghiên cứu giảm tập gói kiểm thử [P10, §4.1, tr. 4–5]. Vì vậy, câu hỏi thực nghiệm của nhóm là khi chính sách Kubernetes thay đổi, chọn một phần quan hệ trong TAM tiết kiệm bao nhiêu và bỏ sót sai lệch nào so với kiểm tra toàn TAM bằng cùng bộ thăm dò. [Bảng đối chiếu thiết kế và bằng chứng](../research-design/evidence-scope.md) phân biệt kết quả đã đo với phần còn phải kiểm chứng. Nhóm chưa so sánh hiệu năng trực tiếp với các công trình trên.
+
 ## 4. Thư mục nguồn và giới hạn
 
 | ID | Công trình / nơi công bố / năm | DOI |
@@ -60,4 +62,4 @@ Trong các nguồn đã rà soát, chưa tìm thấy đánh giá trực tiếp t
 
 Trích P4 dùng bản cục bộ 16 trang; bản tác giả P4b có số trang khác. P7 có một trang bìa repository. Kano TNSM 2023 (P8b) chỉ xác minh metadata, không dùng làm bằng chứng tính năng. Không gán kết quả giữa các phiên bản.
 
-[Bằng chứng chi tiết và liên kết PDF](D:/STUDY/KLTN/literature/notes/related-work-evidence-2026-09-28.md) giữ tác giả, phiên bản nguồn, trích dẫn mở rộng, T1–T5 và đặc tả K1. [Nhật ký tìm kiếm](D:/STUDY/KLTN/literature/notes/search-log-2026-09-28.md) ghi truy vấn và giới hạn lựa chọn tài liệu. Các công cụ chưa được chạy lại trong khảo sát này.
+[Bằng chứng chi tiết và liên kết PDF](notes/related-work-evidence-2026-09-28.md) giữ tác giả, phiên bản nguồn, trích dẫn mở rộng, T1–T5 và đặc tả K1. [Nhật ký tìm kiếm](notes/search-log-2026-09-28.md) ghi truy vấn và giới hạn lựa chọn tài liệu. Các công cụ chưa được chạy lại trong khảo sát này.
