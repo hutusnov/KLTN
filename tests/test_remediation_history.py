@@ -38,3 +38,19 @@ class HistoryTests(unittest.TestCase):
     def test_partial_not_accepted(self):
         with self.assertRaisesRegex(ValueError, "Partial matrix"):
             drift({}, {"strategy": "change-aware"})
+
+    def test_rollback_replay_is_subset_of_historical_runs(self):
+        replay = read(Path(__file__).resolve().parents[1] / "docs/experiments/rq3-rollback.json")
+        self.assertFalse(replay["runtimeExecutedByAudit"] or replay["independentEvaluation"])
+        expected = {r["case"]: r for r in self.rows if r["rollbackProbed"]}
+        self.assertEqual(len(replay["runs"]), len(expected))
+        for entry in replay["runs"]:
+            old = expected.pop(entry["application"])
+            self.assertEqual(entry["method"], old["method"])
+            self.assertEqual(entry["target"], old["target"])
+            self.assertTrue(entry["restoredStateMatches"] and entry["allIntentRestored"])
+            self.assertEqual(entry["distinctRuns"], 3)
+            self.assertEqual(entry["newDrift"], [])
+            for stage in ("before", "after", "restored"):
+                self.assertEqual(entry["attempts"][stage], old["observations"][stage]["attempts"])
+        self.assertFalse(expected)

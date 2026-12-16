@@ -68,3 +68,21 @@ Lượt đo bổ sung làm tăng thời gian xác minh. Không so sánh trực t
 $env:PYTHONPATH = 'src'
 python -m unittest discover -s tests -p 'test_*remediation*.py'
 ~~~
+
+### Đối chiếu hồi cứu hai ca có đủ ba lượt đo
+
+Ngày 16/12/2026, nhóm dùng [chương trình phát lại](../../scripts/replay_rollback.py) để kiểm tra hai trong sáu lượt lịch sử theo điều kiện hoàn tác bổ sung ở 29cd07e2. Hai ca đều dùng phương pháp theo quy tắc. Bốn lượt trên bộ thử nhỏ không có phép đo sau hoàn tác nên không được đưa vào đối chiếu này.
+
+| Ứng dụng | Trước sửa | Sau sửa | Sau hoàn tác | Lần thử chính mỗi lượt | Chính sách khác giữ nguyên đặc tả |
+|---|---|---|---|---:|---:|
+| TeaStore | r010 thiếu quyền | 21/21 khớp | r010 thiếu quyền | 63 | 8 |
+| Online Boutique | r017 thừa quyền | 27/27 khớp | r017 thừa quyền | 81 | 12 |
+
+Cả sáu OAM đều được dựng lại từ mẫu gốc và khớp với OAM lưu trữ. Mỗi ứng dụng có ba mã lượt đo riêng. Kết quả sau hoàn tác trùng với trước sửa trên từng quan hệ. Việc lỗi ban đầu xuất hiện trở lại phù hợp với việc trả chính sách về cấu hình lỗi dùng trong thí nghiệm. Phiên bản tài nguyên giữ nguyên trong lượt đo sau hoàn tác. [Tệp tổng hợp](rq3-rollback.json) ghi 432 lần thử chính trên cả ba giai đoạn. Không cộng hai ca này lần nữa vào số bản vá đã xác minh và không dùng chúng để so sánh với mô hình.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m scripts.replay_rollback ../reconcile-main/results/shared-remediation-20261212-02/combined/output rq3-rollback-local.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-rollback.json rq3-rollback-local.json
+python -m unittest discover -s tests -p 'test_*remediation*.py'
+~~~

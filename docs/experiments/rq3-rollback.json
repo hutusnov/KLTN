@@ -1,0 +1,46 @@
+{
+  "runtimeExecutedByAudit": false,
+  "independentEvaluation": false,
+  "runs": [
+    {
+      "application": "teastore",
+      "method": "rule-based",
+      "target": {
+        "r010": "under-permission"
+      },
+      "attempts": {
+        "before": 63,
+        "after": 63,
+        "restored": 63
+      },
+      "relations": 21,
+      "distinctRuns": 3,
+      "unchangedOtherPolicies": 8,
+      "restoredStateMatches": true,
+      "targetFixed": true,
+      "newDrift": [],
+      "allIntentRestored": true,
+      "completeEvidence": true
+    },
+    {
+      "application": "online-boutique",
+      "method": "rule-based",
+      "target": {
+        "r017": "over-permission"
+      },
+      "attempts": {
+        "before": 81,
+        "after": 81,
+        "restored": 81
+      },
+      "relations": 27,
+      "distinctRuns": 3,
+      "unchangedOtherPolicies": 12,
+      "restoredStateMatches": true,
+      "targetFixed": true,
+      "newDrift": [],
+      "allIntentRestored": true,
+      "completeEvidence": true
+    }
+  ]
+}

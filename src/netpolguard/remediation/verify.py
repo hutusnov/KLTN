@@ -21,6 +21,24 @@ def qualified(report):
             and report.get('strategy') == 'full-matrix')
 
 
+def classifications(report):
+    return {r['relationId']: r['classification'] for r in report['relations']}
+
+
+def check_measurement(report, tam, proposal, runs, exit_code, name):
+    relation_ids = {r['id'] for r in tam['relations']}
+    require(qualified(report), 'Incomplete runtime evidence: ' + name)
+    labels = classifications(report)
+    require(report['tamSha256'] == proposal['tamSha256'] and set(labels) == relation_ids
+            and len(report['relations']) == report['summary']['totalRelations'] == len(labels)
+            and set(labels.values()) <= {'match', 'under-permission', 'over-permission'},
+            'Unexpected TAM or relation coverage: ' + name)
+    require(report['runId'] and report['runId'] not in runs, 'Repeated measurement: ' + name)
+    runs.add(report['runId'])
+    require(exit_code == report['exitCode'] == int(any(
+        v != 'match' for v in labels.values())), 'Inconsistent probe status: ' + name)
+
+
 def verdict(before, after, target):
     previous = {r['relationId']: r['classification'] for r in before.get('relations', [])}
     current = {r['relationId']: r['classification'] for r in after.get('relations', [])}
@@ -72,10 +90,6 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                                           '-n', ns, '-o', 'json'], name))
 
     runs = set()
-    relation_ids = {r['id'] for r in tam['relations']}
-
-    def classifications(report):
-        return {r['relationId']: r['classification'] for r in report['relations']}
 
     def probe(name):
         execute([sys.executable, '-m', 'netpolguard', 'probe', '--tam', str(out / 'tam.json'),
@@ -83,16 +97,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                  '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3'],
                 'probe-' + name, timeout=900, allow_drift=True)
         report = load_document(out / name / 'report.json')
-        require(qualified(report), 'Incomplete runtime evidence: ' + name)
-        labels = classifications(report)
-        require(report['tamSha256'] == proposal['tamSha256'] and set(labels) == relation_ids
-                and len(report['relations']) == report['summary']['totalRelations'] == len(labels)
-                and set(labels.values()) <= {'match', 'under-permission', 'over-permission'},
-                'Unexpected TAM or relation coverage: ' + name)
-        require(report['runId'] and report['runId'] not in runs, 'Repeated measurement: ' + name)
-        runs.add(report['runId'])
-        require(commands[-1]['exitCode'] == report['exitCode'] == int(any(
-            v != 'match' for v in labels.values())), 'Inconsistent probe status: ' + name)
+        check_measurement(report, tam, proposal, runs, commands[-1]['exitCode'], name)
         return report
 
     def other_policies(name):
