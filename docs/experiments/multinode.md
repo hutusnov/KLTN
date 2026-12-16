@@ -1,0 +1,58 @@
+# Kiểm tra vị trí Pod trên một cụm nhiều nút
+
+Mục tiêu là kiểm tra cùng một ý định kết nối khi Pod nguồn và đích nằm cùng nút hoặc khác nút trong một cụm Kubernetes. Đây là phép kiểm tra bổ sung cho RQ1, tách khỏi 180 cặp EC2. Hai nút thực thi cần được chỉ định rõ. Phép thử chỉ sử dụng hai nút trong cụm, không đánh giá tải của cả cụm hay liên lạc giữa hai cụm.
+
+| Thành phần | Cùng nút | Khác nút |
+|---|---|---|
+| frontend, outsider, control và ba Pod thăm dò | A | A |
+| API và Pod đối chứng mạng | A | B |
+
+Mỗi cấu hình có không gian tên riêng và năm Deployment, mỗi Deployment có một bản sao. TAM quy định frontend và control được truy cập API qua TCP 8080, outsider bị từ chối. Nguồn control kiểm tra dịch vụ lắng nghe. Đích đối chứng mạng nhận TCP 8090 và chặn TCP 8091.
+
+| Giai đoạn | Dự kiến |
+|---|---|
+| Nền | Khớp 3/3 |
+| blocked | Thiếu quyền frontend tới API |
+| Khôi phục lần 1 | Khớp 3/3 |
+| open | Thừa quyền outsider tới API |
+| Khôi phục lần 2 | Khớp 3/3 |
+
+Mỗi giai đoạn đo toàn bộ ba quan hệ, một lần thử TCP mỗi quan hệ và năm đối chứng mỗi lần thử. Hai cấu hình dự kiến có 30 lần đo chính và 150 phép đối chứng. Thời hạn kết nối hai giây, giới hạn CPU mỗi Pod thăm dò 100m, chờ sẵn sàng tối đa 240 giây và kiểm tra mỗi hai giây. Chưa có kết quả thực thi. Các thử nghiệm mô phỏng chỉ kiểm tra chương trình đọc dữ liệu.
+
+## Chuẩn bị ngoại tuyến
+
+Chạy từ gốc kho mã với môi trường Python của dự án. Thay worker-a và worker-b bằng tên nút thực thi có nhãn kubernetes.io/hostname trùng tên nút. Chọn thư mục mới cho từng lần chạy.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m scripts.prepare_multinode_fixture --worker-a worker-a --worker-b worker-b --output results/topology-inputs
+```
+
+[Chương trình chuẩn bị](../../scripts/prepare_multinode_fixture.py) ghi hai bộ cấu hình và manifest.json. Mô hình tĩnh xét chính sách áp dụng cho Pod theo nhãn. Không suy ra vị trí thực tế hoặc kết quả thăm dò từ nodeSelector.
+
+## Thực thi khi được phép sử dụng cụm cô lập
+
+Dùng cụm thử nghiệm riêng đã cài Cilium. Kiểm tra hai namespace dự kiến chưa tồn tại, tránh sử dụng lại namespace của ứng dụng đang hoạt động. Ví dụ sau tạo tài nguyên, cần thay tên ngữ cảnh và đường dẫn kubeconfig bằng thông tin của lab. Không chạy song song thay đổi chính sách khác. Mỗi lệnh phải thành công trước khi tiếp tục.
+
+```powershell
+$context = "kind-lab"
+$config = "./lab.config"
+foreach ($layout in "same-node","cross-node") {
+    $dir = "results/topology-inputs/$layout"
+    kubectl --context $context --kubeconfig $config create -f "$dir/app.yaml"
+    if ($LASTEXITCODE) { throw "Deployment failed" }
+    kubectl --context $context --kubeconfig $config create -f "$dir/controls-app.yaml" -f "$dir/baseline.yaml"
+    if ($LASTEXITCODE) { throw "Baseline failed" }
+}
+python -m scripts.run_multinode --context $context --kubeconfig $config --worker-a worker-a --worker-b worker-b --output results/topology-run --execute-isolated-lab
+```
+
+[Trình chạy](../../scripts/run_multinode.py) tạo lại đầu vào từ mã đang dùng. Lưu phiên bản mã, cấu hình nút, Cilium, lệnh, thời điểm, mã thoát và dữ liệu đo. Kiểm tra nền trước khi sửa, áp dụng lại chính sách nền sau mỗi ca và thăm dò lại. Nếu tiến trình bị buộc dừng, cần kiểm tra chính sách trước khi chạy tiếp. Trình chạy để lại hai namespace ở trạng thái nền sau khi hoàn tất. Sau khi xuất bằng chứng, thu hồi hai namespace thử nghiệm do đợt này tạo theo quy trình của lab.
+
+## Đối chiếu sau khi xuất dữ liệu
+
+```powershell
+python -m scripts.audit_multinode results/topology-run/inputs results/topology-run results/topology-audit.json
+```
+
+[Bộ kiểm tra](../../scripts/audit_multinode.py) đối chiếu UID từng Pod với nút trong bản ghi Cilium, xác nhận Pod thăm dò ở cùng nút với nguồn và đích đối chứng cùng nút với API. Kiểm tra cả danh tính, phiên bản chính sách, tập kết nối và đối chứng. Kết quả khác dự kiến ở ca lỗi được giữ trong observed với agrees bằng false. Thiếu bằng chứng hoặc khôi phục không đạt làm dừng xác minh. Không dùng thời gian của hai cấu hình để suy ra riêng chi phí truyền liên nút vì vị trí đích, namespace và thời điểm thực thi cùng thay đổi.

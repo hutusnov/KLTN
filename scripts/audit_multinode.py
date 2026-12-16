@@ -1,0 +1,111 @@
+"""Offline verification for direct Pod TCP tests in the same-node and cross-node fixtures."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from netpolguard.diff import compare
+from netpolguard.runtime.runner import to_oam
+from scripts.audit_paired_identity import identity
+from scripts.audit_scale_policies import compare as compare_policy, index
+from scripts.prepare_multinode_fixture import STAGES, EXPECTED, documents, validate_fixture
+from scripts.score_single_node import read, check, verify_pairs
+
+
+def placement(evidence, layout, assignments):
+    source = assignments["frontend"]
+    target = assignments["api"]
+    check(layout in ("same-node", "cross-node") and
+          (source == target) == (layout == "same-node"), "Wrong topology")
+    check(assignments == {"api": target, "npg-sentinel": target,
+                          "frontend": source, "control": source, "outsider": source}, "Unexpected nodes")
+    original, probes = evidence["originalInventory"], evidence["sourceInventory"]
+    check(set(original) == {"frontend", "api", "control", "outsider"}, "Workload inventory")
+    check({k for k, v in probes.items() if v} == {"frontend", "control", "outsider"}, "Probe inventory")
+    records = evidence["barrierBefore"]
+    check(records == evidence["barrierAfter"] and {n["node"] for n in records} == {source, target}
+          and len(records) == len({n["agentUID"] for n in records}) == len({source, target}), "Cilium nodes")
+    nodes = {}
+    for record in records:
+        for ep in record["endpoints"]:
+            uid = ep["podUID"]
+            check(uid not in nodes and ep["revision"] >= record["repositoryRevision"]
+                  and ep["identity"] is not None, "Endpoint state")
+            nodes[uid] = record["node"]
+    seen = set()
+    for inventory in (original, probes, {"npg-sentinel": evidence["controlInventory"]}):
+        for name, pods in inventory.items():
+            if inventory is probes and not pods:
+                continue
+            check(len(pods) == 1, "Replica count")
+            pod = pods[0]
+            check(pod["uid"] not in seen and nodes.get(pod["uid"]) == pod["node"] == assignments[name],
+                  "Pod/node mismatch: " + name)
+            seen.add(pod["uid"])
+    check(seen == nodes.keys(), "Unexpected endpoint set")
+
+
+def stage(folder, fixture, layout, config, name):
+    state = name if name in EXPECTED else "baseline"
+    tam, controls = validate_fixture(fixture, config["expectedNodes"], config["namespace"])
+    check(tam == read(folder / "tam.json"), "Wrong TAM")
+    e, oam, saved = [read(folder / (n + ".json")) for n in ("evidence", "oam", "report")]
+    check(e["controlConfig"] == controls and oam["strategy"] == "full-matrix", folder)
+    placement(e, layout, config["expectedNodes"])
+    check(identity(e, tam) == (3, 3) and verify_pairs(tam, e, oam) == 3, folder)
+    policies = documents(fixture, "controls-app.yaml") + documents(fixture, state + ".yaml")
+    actual = index(e["policySnapshot"]["policies"])
+    compare_policy(index(policies), {k: v for k, v in actual.items() if k[0] == config["namespace"]})
+    check(oam["config"]["attempts"] == 1 and all(e["effectiveConfig"][k] == v for k, v in oam["config"].items()), folder)
+    check(to_oam(tam, e, oam["config"]) == oam, "Raw data mismatch")
+    result = compare(tam, oam)
+    check(not result["issues"] and result["summary"]["fullyObservedRelations"] == 3 and
+          all(saved[k] == result[k] for k in ("relations", "summary", "exitCode"))
+          and saved["orchestration"]["exitCode"] == result["exitCode"], folder)
+    observed = {r["relationId"]: r["classification"] for r in result["relations"] if r["classification"] != "match"}
+    return {"run": e["runId"], "startedAt": e["runStartedAt"], "config": e["effectiveConfig"],
+            "observed": observed, "expected": EXPECTED[state], "agrees": observed == EXPECTED[state]}, (
+                e["originalInventory"], e["controlInventory"])
+
+
+def audit(fixtures, results):
+    manifest = read(fixtures / "manifest.json")
+    rows, seen = {}, set()
+    for layout in ("same-node", "cross-node"):
+        folder = fixtures / layout
+        config = manifest[layout]
+        check(config["namespace"] == "npg-remediation-" + layout and
+              list(STAGES) == config["stages"], "Fixture mismatch")
+        for key in ("app.yaml", "controls-app.yaml", "tam.yaml", "controls.json", "baseline.yaml", "blocked.yaml", "open.yaml"):
+            check(hashlib.sha256((folder / key).read_bytes()).hexdigest() == config["sha256"][key], key)
+        rows[layout] = {}
+        previous = None
+        for name in STAGES:
+            row, inventory = stage(results / layout / name, folder, layout, config, name)
+            check(row["run"] not in seen, "Repeated run")
+            seen.add(row["run"])
+            if previous:
+                check(previous["startedAt"] < row["startedAt"] and initial == inventory, "Stage order or Pod change")
+            else:
+                initial = inventory
+            if name not in ("blocked", "open"):
+                check(row["agrees"], "Unverified baseline or restoration")
+            rows[layout][name] = previous = row
+    ref = rows["same-node"]["baseline"]["config"]
+    check(all(r["config"] == ref for entries in rows.values() for r in entries.values()), "Mixed settings")
+    check(manifest["same-node"]["expectedNodes"]["frontend"] ==
+          manifest["cross-node"]["expectedNodes"]["frontend"], "Source worker changed")
+    return {"stages": rows, "allMatched": all(r["agrees"] for stages in rows.values() for r in stages.values()),
+            "mainAttempts": 30, "controlAttempts": 150, "diagnosticOnly": True}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fixtures", type=Path)
+    parser.add_argument("results", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = audit(args.fixtures, args.results)
+    with args.output.open("x", encoding="utf8") as f:
+        json.dump(result, f, indent=2)
+        f.write("\n")

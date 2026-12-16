@@ -47,6 +47,73 @@ class IntegrationTests(unittest.TestCase):
                 'sampleStartedMonotonic': 100, 'sampleFinishedMonotonic': 101,
                 'before': rows, 'after': after}
 
+    def test_topology_audit_replays_ten_simulated_stages(self):
+        import json
+        import tempfile
+        from scripts.audit_multinode import audit, documents, placement, STAGES
+        from scripts.prepare_multinode_fixture import prepare
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs = root / 'fixtures'
+            plans = prepare(inputs, 'worker-a', 'worker-b')
+            for layout, entry in plans.items():
+                paths = inputs / layout
+                tam, = documents(paths, 'tam.yaml')
+                controls, = documents(paths, 'controls.json')
+                nodes = entry['expectedNodes']
+                ns = entry['namespace']
+                for i, phase in enumerate(STAGES):
+                    folder = root / layout / phase
+                    folder.mkdir(parents=True)
+                    state = 'baseline' if phase.startswith('restored') else phase
+                    e = deepcopy(self.evidence)
+                    config = dict(self.config, attempts=1)
+                    e.update(runId=layout+'-'+phase, runStartedAt=f'2026-10-13T12:0{i}:00Z',
+                             effectiveConfig=config, controlConfig=controls, cleanup=[], sourceMapping=[],
+                             policySnapshot={'policies': [documents(paths, 'controls-app.yaml')[-1],
+                                                          documents(paths, state+'.yaml')[0]]})
+                    e['controlInventory'] = [dict(e['originalInventory']['api'][0], name='npg-sentinel',
+                                                  uid='sentinel', labels={'app': 'npg-sentinel'})]
+                    for src in e['sourceInventory']:
+                        e['originalInventory'][src] = [dict(e['sourceInventory'][src][0], uid='orig-'+src)]
+                        e['sourceMapping'].append(dict(namespace=ns, probeName=src, originalUID='orig-'+src))
+                        e['cleanup'].append(dict(namespace=ns, name=src, deleted=True))
+                    barrier = {n:dict(node=n, agentUID='agent-'+n, repositoryRevision=3, endpoints=[])
+                               for n in nodes.values()}
+                    for group in [*e['sourceInventory'].values(), *e['originalInventory'].values(), e['controlInventory']]:
+                        for pod in group:
+                            node = nodes[pod['name']]
+                            pod.update(namespace=ns, node=node)
+                            barrier[node]['endpoints'].append(dict(podUID=pod['uid'], revision=3, identity=10))
+                    e['barrierBefore'] = e['barrierAfter'] = list(barrier.values())
+                    e['samples'] = [s for s in e['samples'] if s['attempt'] == 1]
+                    for sample in e['samples']:
+                        for stage in ('before', 'after'):
+                            sample['controlEvidence'][stage][0]['sourceUID'] = 'control'
+                        if state == 'blocked' and sample['source'] == 'frontend':
+                            sample['rawOutcome'] = 'timeout'
+                        if state == 'open' and sample['source'] == 'outsider':
+                            sample['rawOutcome'] = 'connected'
+                    oam = to_oam(tam, e, config)
+                    report = compare(tam, oam)
+                    report['orchestration'] = {'exitCode': report['exitCode']}
+                    for name, obj in [('tam', tam), ('evidence', e), ('oam', oam), ('report', report)]:
+                        (folder / (name+'.json')).write_text(json.dumps(obj))
+            self.assertTrue(audit(inputs, root)['allMatched'])
+            for pod in (e['originalInventory']['api'][0], e['sourceInventory']['frontend'][0],
+                        e['controlInventory'][0]):
+                old = pod['node']
+                pod['node'] = 'wrong-node'
+                with self.assertRaisesRegex(ValueError, 'Pod/node'):
+                    placement(e, layout, nodes)
+                pod['node'] = old
+            e['barrierBefore'][0]['endpoints'][0]['revision'] = 2
+            with self.assertRaisesRegex(ValueError, 'Endpoint state'):
+                placement(e, layout, nodes)
+            (inputs / layout / 'blocked.yaml').write_text('changed')
+            with self.assertRaisesRegex(ValueError, 'blocked.yaml'):
+                audit(inputs, root)
+
     def test_s2_audit_recomputes_partial_observations_and_rejects_tampering(self):
         import json
         import tempfile
