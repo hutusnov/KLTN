@@ -18,6 +18,7 @@ from netpolguard.mutations.corpus import apply_mutation, digest, resource_key
 from netpolguard.mutations.scoring import score_case
 from netpolguard.oam import tam_digest, validate_oam
 from netpolguard.tam import validate_tam
+from netpolguard.runtime.controls import validate_controls
 from netpolguard.runtime.core import ValidationError, require
 from netpolguard.runtime.dedicated import translate
 from netpolguard.runtime.runner import RuntimeClient, run
@@ -50,20 +51,51 @@ def pod_request(spec):
     return max(normal, init) + memory_mi(spec.get('overhead', {}).get('memory', 0))
 
 
-def resource_preflight(nodes, pods, app, tam, headroom):
+def full_matrix_demand(app, tam, controls):
+    """Count each source replica once, including the listener control source."""
+    workloads = {w['id']: w for w in tam['workloads']}
+    validate_controls(controls, workloads)
+    deployments = {(d['metadata']['namespace'], d['metadata']['name']): d['spec']
+                   for d in app if d['kind'] == 'Deployment'}
+    counts = {}
+    for wid, w in workloads.items():
+        key = (w['namespace'], w['name'])
+        require(w['kind'] == 'Deployment' and key in deployments, 'Missing Deployment for ' + wid)
+        spec = deployments[key]
+        labels = spec['template']['metadata'].get('labels', {})
+        require(all(labels.get(k) == v for k, v in w['matchLabels'].items()), 'Deployment labels differ: ' + wid)
+        count = spec.get('replicas', 1)
+        require(type(count) is int and count > 0, 'Invalid Deployment replicas: ' + wid)
+        counts[wid] = count
+    sources = {r['source'] for r in tam['relations']} | {controls['listenerSource']}
+    probes = sum(counts[s] for s in sources)
+    pairs = sum(counts[r['source']] * counts[r['destination']] for r in tam['relations'])
+    return probes, pairs
+
+
+def resource_preflight(nodes, pods, app, tam, headroom, *, controls):
     ready = [n for n in nodes['items'] if not n.get('spec', {}).get('unschedulable') and any(c['type'] == 'Ready' and c['status'] == 'True' for c in n['status']['conditions'])]
     active = [p for p in pods['items'] if p.get('status', {}).get('phase') not in ('Succeeded', 'Failed')]
-    required = sum(pod_request(d['spec']['template']['spec']) * d['spec'].get('replicas', 1) for d in app if d['kind'] == 'Deployment')
-    probe_count = len({r['source'] for r in tam['relations']} | {'npg-witness'})
     capacity = sum(memory_mi(n['status']['allocatable']['memory']) for n in ready)
     used = sum(pod_request(p['spec']) for p in active)
     pod_capacity = sum(int(n['status']['allocatable']['pods']) for n in ready)
+    return resource_bound(app, tam, headroom, controls=controls, capacity=capacity, used=used,
+                          existing_pods=len(active), pod_capacity=pod_capacity, ready=bool(ready))
+
+
+def resource_bound(app, tam, headroom, *, controls, capacity, used, existing_pods, pod_capacity, ready):
+    """Aggregate memory and Pod bound shared by live preflight and offline replay."""
+    required = sum(pod_request(d['spec']['template']['spec']) * d['spec'].get('replicas', 1) for d in app if d['kind'] == 'Deployment')
+    probe_count, pairs = full_matrix_demand(app, tam, controls)
     new_pods = sum(d['spec'].get('replicas', 1) for d in app if d['kind'] == 'Deployment') + probe_count
     needed = required + probe_count * 16 + headroom
-    return {'passed': bool(ready) and needed <= capacity - used and len(active) + new_pods <= pod_capacity,
+    return {'passed': ready and needed <= capacity - used and existing_pods + new_pods <= pod_capacity,
             'allocatableMi': capacity, 'existingRequestsMi': used, 'applicationRequestsMi': required,
+            'probePods': probe_count, 'plannedPodPairs': pairs,
+            'podShortfall': max(0, existing_pods + new_pods - pod_capacity),
+            'memoryShortfallMi': max(0, used + needed - capacity),
             'probeRequestsMi': probe_count * 16, 'headroomMi': headroom, 'requiredAdditionalMi': needed,
-            'existingPods': len(active), 'additionalPods': new_pods, 'podCapacity': pod_capacity,
+            'existingPods': existing_pods, 'additionalPods': new_pods, 'podCapacity': pod_capacity,
             'limit': 'Necessary aggregate scheduling bound, not a sufficient multi-node placement or working-set guarantee. Rollout and runtime checks remain required.'}
 
 
@@ -290,7 +322,8 @@ class Experiment:
         try:
             self.kubectl(['version', '-o', 'json'])
             nodes, pods = self.get(['get', 'nodes']), self.get(['get', 'pods', '-A'])
-            resources = resource_preflight(nodes, pods, self.data['app']['items'], self.data['tam'], self.data['profile']['minimumHeadroomMi'])
+            resources = resource_preflight(nodes, pods, self.data['app']['items'], self.data['tam'], self.data['profile']['minimumHeadroomMi'],
+                                           controls=self.data['controls'])
             save(self.out / 'preflight-resources.json', resources)
             require(resources['passed'], 'Insufficient aggregate memory or Pod capacity; application was not deployed')
             require(not self.get(['get', 'namespace', '--field-selector', 'metadata.name=' + self.ns])['items'], 'Namespace already exists; refusing adoption')
