@@ -87,11 +87,21 @@ class RelationPilot(unittest.TestCase):
 
 class TrainTicketScope(unittest.TestCase):
     def test_static_rows_against_tam_by_destination(self):
+        from scripts.rq2_extended_pilot import review_tam
+
+        _, tam, _ = load("train-ticket", 1)
+        self.check_rows(tam, "train-ticket", "static")
+        candidate = review_tam(tam)
+        self.assertEqual(len(tam["relations"]), 216)
+        self.assertEqual(candidate["relations"][:216], tam["relations"])
+        self.assertEqual(len(candidate["relations"]), 225)
+        self.check_rows(candidate, "train-ticket-review", "review")
+
+    def check_rows(self, tam, profile, suffix):
         import csv
         from scripts.rq2_extended_pilot import generate
 
-        _, tam, _ = load("train-ticket", 1)
-        path = ROOT.parent / "docs/experiments/train-ticket-static.csv"
+        path = ROOT.parent / f"docs/experiments/train-ticket-{suffix}.csv"
         with path.open(encoding="utf8", newline="") as stream:
             rows = list(csv.DictReader(stream))
         expected = {"missing-rule": "allow", "extra-peer": "deny", "duplicate-peer": None}
@@ -108,9 +118,22 @@ class TrainTicketScope(unittest.TestCase):
             self.assertEqual(set(row["modeledDrift"].split()), drift)
             self.assertEqual(row["omitted"], "")
             self.assertEqual(int(row["relation"]), len(scope))
-            self.assertEqual(row["full"], "216")
-            self.assertEqual(row["namespace"], "216")
+            self.assertEqual(row["profile"], profile)
+            self.assertEqual(int(row["full"]), len(tam["relations"]))
+            self.assertEqual(row["namespace"], row["full"])
             self.assertEqual(row["runtimeExecuted"], "False")
         self.assertFalse(remaining)
-        for saved, generated in zip(rows[:3], generate("train-ticket")):
+        for saved, generated in zip(rows[:3], generate(profile)):
             self.assertEqual(saved, {k: str(v) for k, v in generated.items()})
+
+    def test_same_mutations_across_revisions(self):
+        import csv
+        rows = []
+        for suffix in ("static", "review"):
+            path = ROOT.parent / f"docs/experiments/train-ticket-{suffix}.csv"
+            with path.open(encoding="utf8", newline="") as stream:
+                rows.append(list(csv.DictReader(stream)))
+        for old, new in zip(*rows, strict=True):
+            for key in ("target", "mutation", "afterSha256"):
+                self.assertEqual(old[key], new[key])
+            self.assertLessEqual(set(old["modeledDrift"].split()), set(new["modeledDrift"].split()))

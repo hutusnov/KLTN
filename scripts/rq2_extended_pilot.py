@@ -34,12 +34,28 @@ def edits(policies):
             yield name, mode, new
 
 
+def review_tam(tam):
+    from netpolguard.tam import validate_tam
+
+    data = read(ROOT.parent / "docs/experiments/train-ticket-review.json")
+    check(data["baseSha256"] == digest(tam), "Unexpected Train Ticket TAM")
+    candidate = deepcopy(tam)
+    candidate["metadata"]["revision"] = "s4-review-225"
+    for entry in data["suggestions"]:
+        candidate["relations"].append(entry["relation"])
+    check(not validate_tam(candidate), "Invalid review TAM")
+    return candidate
+
+
 def generate(profile):
-    apps = ("train-ticket",) if profile == "train-ticket" else APPS
-    sizes = {"small": (2, 1), "medium": (6, 3), "train-ticket": (1,)}[profile]
+    review = profile == "train-ticket-review"
+    apps = ("train-ticket",) if review or profile == "train-ticket" else APPS
+    sizes = {"small": (2, 1), "medium": (6, 3), "train-ticket": (1,)}["train-ticket" if review else profile]
     common, pods, policies, tams, counts = [], [], [], {}, {}
     for app, size in zip(apps, sizes, strict=True):
         manifest, tams[app], _ = load(app, size)
+        if review:
+            tams[app] = review_tam(tams[app])
         folder = (ROOT / "applications/train-ticket/generated" if app == "train-ticket"
                   else ROOT / "extended-candidates-v2" / app)
         common.extend(manifest["items"])
@@ -85,9 +101,13 @@ def generate(profile):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--train-ticket", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--train-ticket", action="store_true")
+    group.add_argument("--train-ticket-review", action="store_true")
     args = parser.parse_args()
     profiles = ("train-ticket",) if args.train_ticket else ("small", "medium")
+    if args.train_ticket_review:
+        profiles = ("train-ticket-review",)
     rows = [row for p in profiles for row in generate(p)]
     with args.output.open("x", encoding="utf8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")

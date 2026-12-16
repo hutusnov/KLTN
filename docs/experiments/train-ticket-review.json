@@ -1,0 +1,115 @@
+{
+  "status": "pending-human-review",
+  "baseSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+  "upstream": "https://github.com/FudanSELab/train-ticket/blob/350f62000e6658e0e543730580c599d8558253e7/",
+  "suggestions": [
+    {
+      "relation": {
+        "id": "r217",
+        "source": "ts-food-service",
+        "destination": "rabbitmq",
+        "port": 5672,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-food-service/src/main/resources/application.yml#L15-L16",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml#L585-L588"
+    },
+    {
+      "relation": {
+        "id": "r218",
+        "source": "ts-notification-service",
+        "destination": "rabbitmq",
+        "port": 5672,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-notification-service/src/main/resources/application.yml#L29-L30",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml#L753-L756"
+    },
+    {
+      "relation": {
+        "id": "r219",
+        "source": "ts-preserve-other-service",
+        "destination": "rabbitmq",
+        "port": 5672,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-preserve-other-service/src/main/resources/application.yml#L18-L19",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml#L917-L920"
+    },
+    {
+      "relation": {
+        "id": "r220",
+        "source": "ts-preserve-service",
+        "destination": "rabbitmq",
+        "port": 5672,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-preserve-service/src/main/resources/application.yml#L18-L19",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml#L961-L964"
+    },
+    {
+      "relation": {
+        "id": "r221",
+        "source": "ts-delivery-service",
+        "destination": "rabbitmq",
+        "port": 5672,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-delivery-service/src/main/resources/application.yml#L13-L14",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml#L1565-L1568"
+    },
+    {
+      "relation": {
+        "id": "r222",
+        "source": "ts-auth-service",
+        "destination": "ts-auth-mongo",
+        "port": 27017,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-auth-service/src/main/resources/application.yaml#L8-L10",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml#L721-L726"
+    },
+    {
+      "relation": {
+        "id": "r223",
+        "source": "ts-user-service",
+        "destination": "ts-user-mongo",
+        "port": 27017,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-user-service/src/main/resources/application.yaml#L9-L11",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml#L710-L715"
+    },
+    {
+      "relation": {
+        "id": "r224",
+        "source": "ts-ticket-office-service",
+        "destination": "ts-ticket-office-mongo",
+        "port": 27017,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-ticket-office-service/bin/db.js#L8",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml#L900-L905"
+    },
+    {
+      "relation": {
+        "id": "r225",
+        "source": "ts-voucher-service",
+        "destination": "ts-voucher-mysql",
+        "port": 3306,
+        "protocol": "TCP",
+        "expected": "allow"
+      },
+      "sourceFile": "ts-voucher-service/server.py#L29-L30",
+      "manifest": "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml#L912-L917"
+    }
+  ]
+}

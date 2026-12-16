@@ -55,3 +55,26 @@ python -m scripts.rq2_extended_pilot --train-ticket train-ticket-check.csv
 git diff --no-index --ignore-cr-at-eol docs/experiments/train-ticket-static.csv train-ticket-check.csv
 python -m unittest discover -s tests -p test_relation_pilot.py
 ~~~
+
+### Độ nhạy theo phạm vi TAM, 16/12/2026 (UTC+7)
+
+Giữ nguyên dữ liệu của commit 5fda6726 và đối chiếu từng cặp theo tên chính sách, phép sửa và SHA-256 của cấu hình sau sửa. Cả 204 cặp trùng khớp. [Danh sách đề nghị](train-ticket-review.json) ghi đường dẫn và dòng trong Train Ticket v0.2.1 tại commit 350f62000e6658e0e543730580c599d8558253e7. Ghép upstream với sourceFile hoặc manifest để tra cứu. Bản s4-review-225 nối thêm r217–r225 trong bộ nhớ, giữ nguyên toàn bộ mã cũ. Các quan hệ này cần người phụ trách xác nhận ý định trước khi sử dụng làm chuẩn.
+
+- r217–r221 từ các dịch vụ food, notification, preserve-other, preserve và delivery đến RabbitMQ qua TCP/5672. Cấu hình Spring tham chiếu hai biến môi trường được gán trong Deployment.
+- r222–r223 từ auth và user đến MongoDB tương ứng qua TCP/27017. Hai tệp application.yaml nằm ngoài điều kiện application.yml của bộ trích xuất cũ.
+- r224 từ ticket-office đến MongoDB theo [chuỗi kết nối](https://github.com/FudanSELab/train-ticket/blob/350f62000e6658e0e543730580c599d8558253e7/ts-ticket-office-service/bin/db.js#L8) và cổng Service 27017. Chuỗi kết nối không ghi cổng, cần kiểm tra khi chạy.
+- r225 từ voucher đến MySQL theo [cấu hình máy chủ và cổng 3306](https://github.com/FudanSELab/train-ticket/blob/350f62000e6658e0e543730580c599d8558253e7/ts-voucher-service/server.py#L29-L30).
+
+| Phiên bản | Đích có nguồn được phép | Ca có sai lệch mô phỏng | Lượt sai lệch | Lượt S2 chọn |
+|---|---:|---:|---:|---:|
+| Gốc | 61/68 | 129/204 | 216 | 648 |
+| [Đề nghị](train-ticket-review.csv) | 66/68 | 134/204 | 225 | 675 |
+
+Năm ca tăng thêm đều là xóa quy tắc. Riêng RabbitMQ đóng góp năm quan hệ trong một ca. Cả hai lần S2 chọn đủ các quan hệ có sai lệch theo mô hình. Chênh lệch đến từ phạm vi TAM, chưa chứng minh thuật toán chính xác hơn. Với ts-delivery-service và ts-ui-dashboard, chưa xác định được nguồn nội bộ cần truy cập từ dữ liệu đã rà. Cần phân biệt kết nối đi tới hàng đợi và truy cập từ bên ngoài với kết nối đến từ một dịch vụ trong TAM.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m scripts.rq2_extended_pilot --train-ticket-review review-local.csv
+git diff --no-index --ignore-cr-at-eol docs/experiments/train-ticket-review.csv review-local.csv
+python -m unittest discover -s tests -p test_relation_pilot.py
+~~~
