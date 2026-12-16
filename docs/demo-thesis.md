@@ -24,7 +24,7 @@ Chuyển sang ca open. Nguồn outsider kết nối được dù TAM yêu cầu 
 
 ## 4:00–5:00 | Chi phí kiểm thử
 
-Phần 4 dùng ví dụ giả lập khác. Khi bỏ chính sách chiều vào của alpha, S1 chọn cả chín quan hệ cùng không gian tên. S2 chọn bốn quan hệ có đích alpha. Năm quan hệ còn lại chưa được kiểm tra. Chưa có số đo thời gian của S2.
+Phần 4 dùng ví dụ giả lập khác. Khi bỏ chính sách chiều vào của alpha, S1 chọn cả chín quan hệ cùng không gian tên. S2 chọn bốn quan hệ có đích alpha. Năm quan hệ còn lại chưa được kiểm tra. Ví dụ giả lập này chỉ minh họa việc chọn quan hệ.
 
 Phần 5 tính lại từ 180 cặp EC2. Mỗi cặp chạy toàn ma trận và S1 trên cùng thay đổi. Có 18 ca, năm vòng, hai quy mô. S1 bỏ qua ứng dụng ở không gian tên còn lại nên tổng số lần thử giảm một nửa. Trung vị mức giảm thời gian theo cặp là 23,71% và 31,73%. Hiệu quả phụ thuộc ứng dụng nào thay đổi. Nhãn vẫn sơ bộ.
 
@@ -54,3 +54,12 @@ Trong gói có data/ec2.json, chạy .\Demo.cmd --case ec2. Để tạo lại g�
 Chọn ca đầu tiên của TeaStore ở quy mô nhỏ, vòng 1, mã case00 trong rq-scale-small-20261212-01. Khi xóa quy tắc cho phép, giao diện web mất kết nối đến dịch vụ xác thực (r010), còn nguồn bên ngoài vẫn bị chặn đúng yêu cầu (r015). Online Boutique khớp cả 27 quan hệ trong lần đo toàn ma trận. S1 chỉ kiểm tra TeaStore. S2 dự kiến chọn hai quan hệ đến dịch vụ xác thực, gồm bốn cặp Pod của r010 và hai cặp của r015. Mỗi cặp thử một lần trong cấu hình này.
 
 Toàn ma trận mất 193,09 giây cho 83 lần thử chính. S1 mất 185,59 giây cho 56 lần. Mức giảm số lần thử là 32,53%, thời gian chỉ giảm 3,88% trong cặp này. Thời gian toàn nhánh còn gồm khởi động, kiểm tra điều kiện, đối chứng và dọn dẹp. Không ngoại suy thời gian S2 từ sáu lần thử dự kiến.
+
+
+## Đợt đo S2 riêng
+
+Khi đóng gói, dùng cả `--ec2 ../reconcile-main/results --s2 ../verify-s2-1612/out`. Giải nén gói mới và chạy `Demo-RQ2.cmd`. Chương trình đối chiếu lại TAM và OAM của hai chiến lược ở ca đầu tiên, rồi hiển thị số liệu của hai đợt riêng biệt.
+
+Cùng lỗi xóa quy tắc ở TeaStore, lần này toàn ma trận mất 197,21 giây cho 83 lần thử và S2 mất 47,17 giây cho 6 lần thử. Cả hai phát hiện r010 thiếu quyền. S2 chỉ kiểm tra r010 và r015, nên chưa kết luận về 46 quan hệ còn lại.
+
+Trong 18 cặp quy mô nhỏ ở vòng đầu, S2 giảm từ 1.494 xuống 72 lần thử chính. Tính mức giảm thời gian trên từng cặp rồi lấy trung vị được 80,57%. Hai chiến lược ghi nhận cùng sai lệch ở 16 ca và cùng không ghi nhận sai lệch ở 2 ca đối chứng. Chưa đủ năm vòng. Không lấy thời gian S1 của đợt trước làm mốc cho S2.

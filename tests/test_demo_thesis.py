@@ -2,7 +2,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import unittest
 
-from scripts.demo_thesis import ROOT, grants, read, selection, totals
+from scripts.demo_thesis import ROOT, grants, read, selection, totals, s2_totals
 
 
 class DemoTests(unittest.TestCase):
@@ -19,7 +19,8 @@ class DemoTests(unittest.TestCase):
         with redirect_stdout(out):
             selection()
             totals()
-        for expected in ("9/9", "4/9", "23.71%", "31.73%", "Chưa đo thời gian S2"):
+            s2_totals()
+        for expected in ("9/9", "4/9", "23.71%", "31.73%", "80.57%", "1494 -> 72", "16 ca", "2 ca đối chứng"):
             self.assertIn(expected, out.getvalue())
 
     def test_ec2_example_uses_one_pinned_pair(self):

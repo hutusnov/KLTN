@@ -142,7 +142,7 @@ def ec2_case(path):
                       f" | kỳ vọng {expected} | {LABELS[r['classification']]}")
     print(f"  Đã đo: toàn ma trận {len(probes)} lần ({float(row['full_seconds']):.2f} giây), "
           f"S1 {row['change_attempts']} lần ({float(row['change_seconds']):.2f} giây).")
-    print(f"  S2 dự kiến {replay['projectedAttempts']} lần cho hai quan hệ trên. Chưa đo thời gian S2.")
+    print(f"  Phát lại kế hoạch S2 trên dữ liệu S1, dự kiến {replay['projectedAttempts']} lần cho hai quan hệ trên.")
     print("  Số lần chỉ tính kết nối chính. Đây là một cặp minh họa, nhãn sơ bộ.")
 
 
@@ -159,7 +159,48 @@ def totals():
         pct = median(100 * (1 - float(r["change_seconds"]) / float(r["full_seconds"])) for r in group)
         print(f"  {label}: {len(group)} cặp, {full} -> {reduced} lần thử chính, "
               f"trung vị giảm thời gian theo cặp {pct:.2f}%")
-    print("  S1 bỏ qua ứng dụng ở không gian tên khác. Chưa đo thời gian S2.")
+    print("  S1 bỏ qua ứng dụng ở không gian tên khác.")
+
+
+def s2_totals():
+    import json
+    with (DOCS / "s2-small-r1/pairs.csv").open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    check([int(r["index"]) for r in rows] == list(range(18)) and
+          len({r["case"] for r in rows}) == 18, "S2 schedule")
+    full, chosen = [sum(int(r[k]) for r in rows) for k in ("fullAttempts", "s2Attempts")]
+    reductions = [100 * (1 - float(r["s2Seconds"]) / float(r["fullSeconds"])) for r in rows]
+    controls = sum(not json.loads(r["referenceDrift"]) for r in rows)
+    check(all(json.loads(r["referenceDrift"]) == json.loads(r["selectedDrift"])
+              and int(r["untestedCount"]) == 46 for r in rows), "S2 drift")
+    print("\nRQ2 | Đợt S2 riêng, quy mô nhỏ, vòng 1/5, nhãn sơ bộ")
+    print(f"  {len(rows)} cặp, {full} -> {chosen} lần thử chính, "
+          f"trung vị giảm thời gian theo cặp {median(reductions):.2f}%")
+    print(f"  {len(rows)-controls} ca phát hiện cùng sai lệch với toàn ma trận, "
+          f"{controls} ca đối chứng. Không gộp với 180 cặp S1.")
+    return rows
+
+
+def s2_case(path):
+    rows = s2_totals()
+    data = read(path)
+    check(data["rows"] == rows and rows[0]["case"] == "teastore/missing-rule", "S2 inputs")
+    for strategy, prefix, skipped in (("full-matrix", "full", 0), ("change-aware", "s2", 46)):
+        observed = {}
+        attempts = 0
+        for app in ("teastore", "online-boutique"):
+            raw = data[strategy][app]
+            result = compare(raw["tam"], raw["oam"])
+            check(not result["issues"] and raw["oam"]["strategy"] == strategy, app)
+            attempts += result["summary"]["attemptCount"]
+            observed.update({app + "/" + r["relationId"]: r["classification"] for r in result["relations"]})
+        check(len(observed) == 48 and observed["teastore/r010"] == "under-permission"
+              and observed["teastore/r015"] == "match" and list(observed.values()).count("match") == 47-skipped
+              and list(observed.values()).count("untested") == skipped
+              and attempts == int(rows[0][prefix + "Attempts"]), "S2 case00")
+        seconds = float(rows[0][prefix + "Seconds"])
+        print(f"  Ca xóa quy tắc TeaStore | {strategy}: {attempts} lần thử, {seconds:.2f} giây")
+    print("  r010 thiếu quyền, r015 khớp. S2 chưa kiểm tra 19 quan hệ TeaStore và 27 Online Boutique.")
 
 
 def main():
@@ -171,6 +212,8 @@ def main():
     print("NETPOLGUARD | Phát lại ngoại tuyến. Không gọi dịch vụ, không sửa cụm.")
     if args.case == 'ec2':
         ec2_case(args.data / 'ec2.json')
+        if (args.data / 's2.json').is_file():
+            s2_case(args.data / 's2.json')
         return
     if args.case != 'plans':
         for case in CASES if args.case == "both" else [args.case]:
@@ -179,6 +222,7 @@ def main():
                 input("Enter để tiếp tục... ")
     selection()
     totals()
+    s2_totals()
 
 
 if __name__ == "__main__":

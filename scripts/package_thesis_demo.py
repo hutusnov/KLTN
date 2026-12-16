@@ -30,7 +30,33 @@ def package_ec2(source, out):
     ec2_case(path)
 
 
-def package(reference, model, out, ec2=None):
+def package_s2(source, out):
+    import json
+    from scripts.demo_thesis import s2_case, s2_totals
+    from scripts.summarize_s2 import collect, prepare, read, check, FULL, S2
+
+    result = collect(prepare("small"), [source])
+    rows = s2_totals()
+    check(len(result["pairs"]) == len(rows), "S2 length")
+    for r, pair in zip(rows, result["pairs"]):
+        check(pair["round"] == 1 and pair["index"] == int(r["index"]) and pair["key"] == r["case"]
+              and pair["order"][0] == r["first"] and len(pair["untested"]) == int(r["untestedCount"])
+              and all(pair[k] == json.loads(r[k]) for k in ("referenceDrift", "selectedDrift"))
+              and all(pair["attempts"][k] == int(r[p + "Attempts"])
+                      and pair["strategyWallSeconds"][k] == float(r[p + "Seconds"])
+                      for k, p in ((FULL, "full"), (S2, "s2"))), "S2 archive")
+    data = {"rows": rows}
+    for strategy in (FULL, S2):
+        data[strategy] = {app: {k: read(source / "case00" / strategy / app / (k + ".json"))
+                                for k in ("tam", "oam")} for app in ("teastore", "online-boutique")}
+    path = out / "data/s2.json"
+    path.write_text(json.dumps(data), encoding="utf8")
+    s2_case(path)
+
+
+def package(reference, model, out, ec2=None, s2=None):
+    if s2 and not ec2:
+        raise ValueError("--s2 requires --ec2")
     out.mkdir()
     for name, src, method in (("rule", reference, "rule-based"), ("model", model, "model-import")):
         for case in CASES:
@@ -41,7 +67,9 @@ def package(reference, model, out, ec2=None):
     if ec2 is not None:
         package_ec2(ec2, out)
         copy(ROOT / 'scripts/Demo-RQ2.cmd', out / 'Demo-RQ2.cmd')
-    for f in ("scripts/demo_thesis.py", "scripts/rq2_synthetic.py", "scripts/score_single_node.py",
+    if s2:
+        package_s2(s2, out)
+    for f in ("docs/experiments/s2-small-r1/pairs.csv", "scripts/demo_thesis.py", "scripts/rq2_synthetic.py", "scripts/score_single_node.py",
               "docs/experiments/ec2-180/pairs.csv", "docs/experiments/rq3-history.json",
               "docs/demo-thesis.md", "scripts/Demo.cmd"):
         copy(ROOT / f, out / ("Demo.cmd" if f.endswith(".cmd") else f))
@@ -58,5 +86,6 @@ if __name__ == "__main__":
     for arg in ("reference", "model", "output"):
         parser.add_argument(arg, type=Path)
     parser.add_argument("--ec2", type=Path)
+    parser.add_argument("--s2", type=Path)
     args = parser.parse_args()
-    package(args.reference, args.model, args.output, args.ec2)
+    package(args.reference, args.model, args.output, args.ec2, args.s2)
