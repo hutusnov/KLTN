@@ -2,6 +2,30 @@
   "labels": "preliminary",
   "runtimeExecuted": false,
   "fullMatrixOams": 360,
+  "repeatAudit": {
+    "byApplicationRole": {
+      "changed": {
+        "units": 432,
+        "unstable": 0,
+        "alwaysCorrect": 432,
+        "match": 416,
+        "over-permission": 4,
+        "under-permission": 12
+      },
+      "other": {
+        "units": 432,
+        "unstable": 0,
+        "alwaysCorrect": 432,
+        "match": 432
+      }
+    },
+    "referenceDriftUnits": {
+      "online-boutique/r017": 2,
+      "online-boutique/r008": 6,
+      "teastore/r015": 2,
+      "teastore/r010": 6
+    }
+  },
   "overall": {
     "tp": 160,
     "fp": 0,

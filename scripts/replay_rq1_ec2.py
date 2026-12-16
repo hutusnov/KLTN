@@ -34,12 +34,30 @@ def score(expected, actual):
     return counts
 
 
+def stability(observations):
+    slots = {(profile, str(i)) for profile in ("small", "medium") for i in range(1, 6)}
+    counts, drift = defaultdict(Counter), Counter()
+    for (changed, case, app, relation), records_by_slot in sorted(observations.items()):
+        check(set(records_by_slot) == slots, "Missing scale or round")
+        labels, values = zip(*records_by_slot.values())
+        check(len(set(labels)) == 1, "Reference changed across repeats")
+        group = counts["changed" if changed == app else "other"]
+        group["units"] += 1
+        group["unstable"] += len(set(values)) > 1
+        group["alwaysCorrect"] += all(v == labels[0] for v in values)
+        group[labels[0]] += 1
+        if labels[0] != "match":
+            drift[app + "/" + relation] += 1
+    return {"byApplicationRole": dict(counts), "referenceDriftUnits": dict(drift)}
+
+
 def replay(source):
     hashes = {p: read(ROOT / (p + "-archives.json"))["archives"] for p in ("small", "medium")}
     with (ROOT / "pairs.csv").open(encoding="utf8") as f:
         rows = list(csv.DictReader(f))
     check(len(rows) == len({(r["block"], r["index"]) for r in rows}) == 180, "Pair count")
     groups, runs, total = defaultdict(Counter), set(), Counter()
+    observations = defaultdict(dict)
     for row in rows:
         app, case, block = row["application"], row["case"], row["block"]
         folder = source / block
@@ -62,12 +80,19 @@ def replay(source):
             runs.add(report["runId"])
             expected = (spec["expected"]["labels"] if a == app else
                         {r["id"]: "match" for r in tam["relations"]})
-            counts.update(score(expected, {r["relationId"]: r["classification"] for r in report["relations"]}))
+            actual = {r["relationId"]: r["classification"] for r in report["relations"]}
+            counts.update(score(expected, actual))
+            for relation, label in expected.items():
+                slots = observations[app, case, a, relation]
+                slot = row["profile"], row["round"]
+                check(slot not in slots, "Duplicate scale and round")
+                slots[slot] = label, actual[relation]
         check(all(counts[k] == int(row["full_" + k]) for k in counts), path)
         counts["pairs"] = 1
         groups[case].update(counts)
         total.update(counts)
     return {"labels": "preliminary", "runtimeExecuted": False, "fullMatrixOams": len(runs),
+            "repeatAudit": stability(observations),
             "overall": metrics(total), "byMutation": {k: metrics(v) for k, v in sorted(groups.items())}}
 
 

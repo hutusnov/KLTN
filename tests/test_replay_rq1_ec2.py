@@ -31,3 +31,17 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(control["falsePositiveRate"], 0)
         for key in ("precision", "recall", "f1"):
             self.assertIsNone(control[key])
+
+    def test_repeats_must_be_complete_and_expose_disagreement(self):
+        from scripts.replay_rq1_ec2 import stability
+        slots = {(p, str(i)): ("match", "match") for p in ("small", "medium") for i in range(1, 6)}
+        records = {("a", "case", "a", "r1"): slots}
+        slots["medium", "5"] = ("match", "under-permission")
+        group = stability(records)["byApplicationRole"]["changed"]
+        self.assertEqual((group["units"], group["unstable"], group["alwaysCorrect"]), (1, 1, 0))
+        slots["medium", "5"] = ("under-permission", "under-permission")
+        with self.assertRaisesRegex(ValueError, "Reference changed"):
+            stability(records)
+        del slots["medium", "5"]
+        with self.assertRaisesRegex(ValueError, "Missing scale"):
+            stability(records)

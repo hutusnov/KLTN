@@ -25,6 +25,17 @@ Hai cấu hình đều giữ chính sách npg-witness-access chọn các Pod ứ
 
 Trong [kết quả từng dạng](rq1-replay.json), lớp dương là có sai lệch. Phân loại sai chiều được đếm riêng. Tổng hợp có 160 dương tính đúng, 8.480 âm tính đúng, không có dương tính giả, âm tính giả hoặc sai chiều so với nhãn sơ bộ. Precision, Recall và F1 đều bằng 1 trên tám nhóm có sai lệch. Nhóm equivalent-peer có tỷ lệ dương tính giả bằng 0/960, ba chỉ số còn lại không xác định. Chỉ bốn quan hệ khác nhau từng có sai lệch. Lặp cùng ca không làm tăng số dạng lỗi độc lập. Chưa thể suy rộng sang ứng dụng hoặc chính sách khác.
 
+## Độ ổn định qua hai quy mô
+
+Ngày 17/12/2026, nhóm đối chiếu lại từng tổ hợp gồm ứng dụng bị sửa, mã ca, ứng dụng được đo và mã quan hệ. Mỗi tổ hợp phải có đủ năm lượt ở quy mô nhỏ và năm lượt ở quy mô vừa, với cùng nhãn tham chiếu. Có 18 × 48 = 864 tổ hợp. Cả 864 đều giữ nguyên kết quả phân loại trong mười lượt và phù hợp với nhãn sơ bộ.
+
+| Phạm vi quan sát | Tổ hợp | Khớp | Thừa quyền | Thiếu quyền |
+|---|---:|---:|---:|---:|
+| Ứng dụng có thay đổi | 432 | 416 | 4 | 12 |
+| Ứng dụng còn lại | 432 | 432 | 0 | 0 |
+
+Như vậy, 160 lượt phát hiện sai lệch xuất phát từ 16 tổ hợp. Mỗi ứng dụng có sáu ca ảnh hưởng đến cùng một quan hệ hợp lệ (TeaStore r010, Online Boutique r008) và hai ca ảnh hưởng đến cùng một quan hệ bị cấm (TeaStore r015, Online Boutique r017). Kết quả cho thấy tính lặp lại trên cấu hình đã đo. Các tổ hợp dùng chung chính sách và đích nên không thể xem là 864 mẫu độc lập. Việc rà soát nhãn tập trung vào 432 tổ hợp của ứng dụng có thay đổi.
+
 ## Tái lập
 
 Từ gốc kho mã với các gói gốc tại thư mục kết quả, chọn đường dẫn đầu ra mới. Chương trình kiểm tra SHA-256 từng gói, mã phiên quan sát, TAM, độ bao phủ, phân loại và số liệu từng cặp. Nếu có kết quả chưa đủ bằng chứng, chương trình dừng thay vì loại âm thầm.
