@@ -1,0 +1,87 @@
+{
+  "scope": "historical-evidence-only",
+  "newWorkflowExecuted": false,
+  "runs": [
+    {
+      "runId": "43217015148",
+      "trigger": "workflow_dispatch",
+      "commit": "8a9f118af7ebf514218868906276da5724bb7631",
+      "started": "2026-11-12T12:20:35Z",
+      "lastUpdateSeconds": 945.0,
+      "suiteSeconds": 616.869,
+      "archiveSha256": "a3dfd276e26f5b9200e28377894f18759330ff0446a1a6e1af33af5e5c5d32ed",
+      "restoredBaselineProbed": false,
+      "cases": {
+        "baseline": {
+          "exitCode": 0,
+          "attempts": 18,
+          "classifications": {
+            "frontend-to-api": "match",
+            "outsider-to-api": "match",
+            "control-to-api": "match"
+          }
+        },
+        "blocked": {
+          "exitCode": 1,
+          "attempts": 18,
+          "classifications": {
+            "frontend-to-api": "under-permission",
+            "outsider-to-api": "match",
+            "control-to-api": "match"
+          }
+        },
+        "open": {
+          "exitCode": 1,
+          "attempts": 18,
+          "classifications": {
+            "frontend-to-api": "match",
+            "outsider-to-api": "over-permission",
+            "control-to-api": "match"
+          }
+        }
+      }
+    },
+    {
+      "runId": "43598058782",
+      "trigger": "workflow_dispatch",
+      "commit": "95da5c7f6ead4ada329e5e83eee6d7b7a6acb2a2",
+      "started": "2026-11-14T13:06:12Z",
+      "lastUpdateSeconds": 907.0,
+      "suiteSeconds": 628.47,
+      "archiveSha256": "9a27f4299edd128c60dd892454b93538fb40cefcda47b3f5fa6c1fa82a7fef81",
+      "restoredBaselineProbed": false,
+      "cases": {
+        "baseline": {
+          "exitCode": 0,
+          "attempts": 18,
+          "classifications": {
+            "frontend-to-api": "match",
+            "outsider-to-api": "match",
+            "control-to-api": "match"
+          }
+        },
+        "blocked": {
+          "exitCode": 1,
+          "attempts": 18,
+          "classifications": {
+            "frontend-to-api": "under-permission",
+            "outsider-to-api": "match",
+            "control-to-api": "match"
+          }
+        },
+        "open": {
+          "exitCode": 1,
+          "attempts": 18,
+          "classifications": {
+            "frontend-to-api": "match",
+            "outsider-to-api": "over-permission",
+            "control-to-api": "match"
+          }
+        }
+      },
+      "prNumber": 2,
+      "historicalStatus": "success",
+      "rejectedSourceRun": 43597964257
+    }
+  ]
+}

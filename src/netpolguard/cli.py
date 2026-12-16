@@ -45,10 +45,6 @@ def main(argv=None) -> int:
     plan.add_argument("--after", nargs="+")
     plan.add_argument("--baseline-tam")
     plan.add_argument("--default-namespace", default="default")
-    for command in (runtime, plan):
-        command.add_argument("--selection-rule", default="namespace-endpoints-v1",
-                             choices=("namespace-endpoints-v1", "relation-endpoints-v1"),
-                             help="Experimental relation selection requires change-aware and fixed Deployments")
     replay = subparsers.add_parser('run-offline', help='Replay supplied OAM; no runtime probing')
     replay.add_argument('--tam', required=True)
     replay.add_argument('--oam', required=True)
@@ -58,6 +54,10 @@ def main(argv=None) -> int:
     replay.add_argument('--after', nargs='+')
     replay.add_argument('--baseline-tam')
     replay.add_argument('--default-namespace', default='default')
+    for command in (runtime, plan, replay):
+        command.add_argument("--selection-rule", default="namespace-endpoints-v1",
+                             choices=("namespace-endpoints-v1", "relation-endpoints-v1"),
+                             help="Experimental relation selection requires change-aware and fixed Deployments")
     for command in ("validate-oam", "diff"):
         sub = subparsers.add_parser(command)
         sub.add_argument("--tam", required=True)
@@ -71,7 +71,7 @@ def main(argv=None) -> int:
                                  load_snapshot(args.before) if args.before else None,
                                  load_snapshot(args.after) if args.after else None,
                                  load_tam(args.baseline_tam) if args.baseline_tam else None,
-                                 args.default_namespace)
+                                 args.default_namespace, selection_rule=args.selection_rule)
         except TamInputError:
             result = {'status': 'invalid', 'exitCode': 2, 'executionMode': 'offline-replay',
                       'runtimeExecuted': False, 'message': 'Invalid input or artifact write failure; partial artifacts retained.'}

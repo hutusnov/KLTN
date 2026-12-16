@@ -65,6 +65,15 @@ class SelectorTests(unittest.TestCase):
                              "--output", str(output)])
             self.assertEqual(code, 3)
             self.assertEqual(json.loads((output / "logical-plan.json").read_text()), plan)
+            with redirect_stdout(io.StringIO()):
+                replay = root / "replay"
+                self.assertEqual(main(["run-offline", *args, "--oam", str(output / "oam.json"),
+                                       "--output-dir", str(replay)]), 3)
+            directory, = replay.iterdir()
+            self.assertEqual(json.loads((directory / "logical-plan.json").read_text()), plan)
+            manifest = json.loads((directory / "run.json").read_text())
+            self.assertEqual(manifest["selectionRule"], S2)
+            self.assertFalse(manifest["runtimeExecuted"])
             backend.assert_called_once()
             flows = backend.call_args.kwargs["selected"]
             self.assertEqual(len(flows), 4)

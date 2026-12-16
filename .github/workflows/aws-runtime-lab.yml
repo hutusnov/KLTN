@@ -48,8 +48,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ inputs.pr_number }}
+          VALIDATION_SUITE: ${{ inputs.suite }}
           EXPECTED_SHA: ${{ inputs.expected_head_sha }}
-        run: python scripts/pr_gate.py prepare --number "$PR_NUMBER" --sha "$EXPECTED_SHA"
+        run: python scripts/pr_gate.py prepare --number "$PR_NUMBER" --sha "$EXPECTED_SHA" --suite "$VALIDATION_SUITE"
       - name: Authenticate to team project
         uses: aws-actions/configure-aws-credentials@ff717079ee2060e4bcee96c4779b553acc87447c # v4
         with:
@@ -101,13 +102,13 @@ jobs:
         run: |
           printf '\n## Artifact\n\n- [Bằng chứng và báo cáo](%s)\n- [Biên nhận thu hồi lab](%s)\n' "$EVIDENCE_URL" "$CLEANUP_URL" >> "$GITHUB_STEP_SUMMARY"
       - name: Publish status on the tested PR commit
-        if: always() && steps.prepare.outcome == 'success'
+        if: always() && steps.prepare.outcome == 'success' && inputs.suite == 'regression'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_OUTCOME: ${{ job.status }}
         run: python scripts/pr_gate.py publish --outcome "$RUN_OUTCOME"
       - name: Save PR status receipt
-        if: always() && steps.prepare.outcome == 'success'
+        if: always() && steps.prepare.outcome == 'success' && inputs.suite == 'regression'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: pr-status-${{ env.LAB_RUN }}

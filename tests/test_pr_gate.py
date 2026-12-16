@@ -1,28 +1,53 @@
 from copy import deepcopy
 from pathlib import Path
+import json
+import os
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.pr_gate import validate, decision
+from scripts.pr_gate import validate, decision, prepare, publish
 
 
 class PrGateTests(unittest.TestCase):
-    def test_remediation_gate_requires_both_cases_and_restore(self):
+    def test_remediation_success_cannot_substitute_for_regression(self):
         cleanup = {'exported': True, 'artifactId': '123', 'instances': [{'state': 'terminated'}]}
-        report = {'passed': True, 'namespaceDeleted': True, 'cases': [
+        result = {'passed': True, 'namespaceDeleted': True, 'cases': [
             {'case': name, 'accepted': True, 'restored': True} for name in ('blocked', 'open')]}
-        for broken in (False, True):
-            candidate = deepcopy(report)
-            if broken:
-                candidate['cases'][0]['restored'] = False
-            with patch('scripts.pr_gate.read', side_effect=[cleanup, candidate]), \
-                 patch('scripts.pr_gate.build', return_value={'suiteAccepted': False}):
-                state, _ = decision('success', 'a' * 40, {'headSha': 'a' * 40}, Path('.'))
-                self.assertEqual(state, 'failure' if broken else 'success')
+        with patch('scripts.pr_gate.read', side_effect=[cleanup, result]), patch(
+                'scripts.pr_gate.build', return_value={'suiteAccepted': False, 'source': {'commit': self.sha}}):
+            state, _ = decision('success', self.sha, self.metadata, Path('.'))
+            self.assertEqual(state, 'failure')
+
+    def test_diagnostics_freeze_source_without_posting_status(self):
+        for suite in ('regression', 'remediation', 'remediation-model'):
+            with self.subTest(suite=suite), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                metadata = root / 'meta.json'
+                env = dict(GITHUB_REPOSITORY='hutusnov/KLTN', GITHUB_SHA='b'*40,
+                           GITHUB_OUTPUT=str(root / 'outputs'))
+                pr = dict(self.pr, base={'ref': 'main', 'sha': 'b'*40}, html_url='example')
+                with patch.dict(os.environ, env), patch('scripts.pr_gate.api', return_value=pr), \
+                     patch('scripts.pr_gate.status') as status, patch('subprocess.run'), \
+                     patch('subprocess.check_output', return_value=self.sha):
+                    prepare(2, self.sha, metadata, suite)
+                    saved = json.loads(metadata.read_bytes())
+                    self.assertEqual(saved['suite'], suite)
+                    self.assertIn('source_ref=' + self.sha, (root / 'outputs').read_text())
+                    if suite == 'regression':
+                        status.assert_called_once()
+                    else:
+                        self.assertEqual(decision('success', self.sha, saved, root)[0], 'error')
+                        with self.assertRaises(ValueError):
+                            publish(metadata, root, 'success')
+                        status.assert_not_called()
+
+    def test_unidentified_suite_cannot_publish(self):
+        self.assertEqual(decision('success', self.sha, {'headSha': self.sha}, Path('.'))[0], 'error')
 
     def setUp(self):
         self.sha = 'a' * 40
+        self.metadata = {'headSha': self.sha, 'suite': 'regression'}
         self.pr = {'state': 'open', 'base': {'ref': 'main'},
                    'head': {'sha': self.sha, 'repo': {'full_name': 'hutusnov/KLTN'}}}
 
@@ -44,18 +69,25 @@ class PrGateTests(unittest.TestCase):
 
     def test_new_commit_is_not_given_old_success(self):
         with tempfile.TemporaryDirectory() as directory:
-            state, _ = decision('success', 'b' * 40, {'headSha': self.sha}, Path(directory))
+            state, _ = decision('success', 'b' * 40, self.metadata, Path(directory))
             self.assertEqual(state, 'error')
+
+    def test_evidence_from_wrong_commit_cannot_pass(self):
+        cleanup = {'exported': True, 'artifactId': '123', 'instances': [{'state': 'terminated'}]}
+        for source in ({}, {'commit': 'b' * 40}):
+            with patch('scripts.pr_gate.read', return_value=cleanup), patch(
+                    'scripts.pr_gate.build', return_value={'suiteAccepted': True, 'source': source}):
+                self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'error')
 
     def test_status_requires_runtime_evidence_and_cleanup(self):
         valid_cleanup = {'exported': True, 'artifactId': '123', 'instances': [{'state': 'terminated'}]}
         with patch('scripts.pr_gate.read', return_value=valid_cleanup), \
-             patch('scripts.pr_gate.build', return_value={'suiteAccepted': True}):
-            self.assertEqual(decision('success', self.sha, {'headSha': self.sha}, Path('.'))[0], 'success')
-            self.assertEqual(decision('failure', self.sha, {'headSha': self.sha}, Path('.'))[0], 'failure')
+             patch('scripts.pr_gate.build', return_value={'suiteAccepted': True, 'source': {'commit': self.sha}}):
+            self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'success')
+            self.assertEqual(decision('failure', self.sha, self.metadata, Path('.'))[0], 'failure')
         with patch('scripts.pr_gate.read', return_value=valid_cleanup), \
-             patch('scripts.pr_gate.build', return_value={'suiteAccepted': False}):
-            self.assertEqual(decision('success', self.sha, {'headSha': self.sha}, Path('.'))[0], 'failure')
+             patch('scripts.pr_gate.build', return_value={'suiteAccepted': False, 'source': {'commit': self.sha}}):
+            self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'failure')
         with patch('scripts.pr_gate.read', return_value={}), \
-             patch('scripts.pr_gate.build', return_value={'suiteAccepted': True}):
-            self.assertEqual(decision('success', self.sha, {'headSha': self.sha}, Path('.'))[0], 'failure')
+             patch('scripts.pr_gate.build', return_value={'suiteAccepted': True, 'source': {'commit': self.sha}}):
+            self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'failure')
