@@ -1,0 +1,218 @@
+{
+  "workflow": "45544745976",
+  "originalWorkflowSucceeded": false,
+  "runtimeRepeatedByAudit": false,
+  "commit": "85aed08c4a97a8322970d6223bf72e4d77b44a29",
+  "nodes": 1,
+  "kubernetes": "v1.33.0",
+  "cilium": "cilium-1.18.3",
+  "multiport": {
+    "baseline": {
+      "startedAt": "2026-11-25T04:13:21.386357+00:00",
+      "config": {
+        "attempts": 3,
+        "timeoutSeconds": 2,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 180,
+        "readinessPollSeconds": 2
+      },
+      "attempts": {
+        "connected": 30,
+        "timeout": 6
+      },
+      "missingPerAttemptControls": 0,
+      "saved": {
+        "control-to-api": "match",
+        "control-to-api-9090": "match",
+        "frontend-to-api": "match",
+        "frontend-to-api-9090": "match",
+        "outsider-to-api": "match",
+        "outsider-to-api-9090": "match"
+      },
+      "recomputed": {
+        "control-to-api": "match",
+        "control-to-api-9090": "match",
+        "frontend-to-api": "match",
+        "frontend-to-api-9090": "match",
+        "outsider-to-api": "match",
+        "outsider-to-api-9090": "match"
+      },
+      "exitCode": 0
+    },
+    "fault": {
+      "startedAt": "2026-11-25T04:20:28.287428+00:00",
+      "config": {
+        "attempts": 3,
+        "timeoutSeconds": 2,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 180,
+        "readinessPollSeconds": 2
+      },
+      "attempts": {
+        "connected": 36
+      },
+      "missingPerAttemptControls": 0,
+      "saved": {
+        "control-to-api": "match",
+        "control-to-api-9090": "match",
+        "frontend-to-api": "match",
+        "frontend-to-api-9090": "match",
+        "outsider-to-api": "over-permission",
+        "outsider-to-api-9090": "match"
+      },
+      "recomputed": {
+        "control-to-api": "match",
+        "control-to-api-9090": "match",
+        "frontend-to-api": "match",
+        "frontend-to-api-9090": "match",
+        "outsider-to-api": "over-permission",
+        "outsider-to-api-9090": "match"
+      },
+      "exitCode": 1
+    },
+    "verified/before": {
+      "startedAt": "2026-11-25T04:27:19.561238+00:00",
+      "config": {
+        "attempts": 3,
+        "timeoutSeconds": 2,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 180,
+        "readinessPollSeconds": 2
+      },
+      "attempts": {
+        "connected": 36
+      },
+      "missingPerAttemptControls": 0,
+      "saved": {
+        "control-to-api": "match",
+        "control-to-api-9090": "match",
+        "frontend-to-api": "match",
+        "frontend-to-api-9090": "match",
+        "outsider-to-api": "over-permission",
+        "outsider-to-api-9090": "match"
+      },
+      "recomputed": {
+        "control-to-api": "match",
+        "control-to-api-9090": "match",
+        "frontend-to-api": "match",
+        "frontend-to-api-9090": "match",
+        "outsider-to-api": "over-permission",
+        "outsider-to-api-9090": "match"
+      },
+      "exitCode": 1
+    },
+    "verified/after": {
+      "startedAt": "2026-11-25T04:34:11.162058+00:00",
+      "config": {
+        "attempts": 3,
+        "timeoutSeconds": 2,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 180,
+        "readinessPollSeconds": 2
+      },
+      "attempts": {
+        "connected": 30,
+        "timeout": 6
+      },
+      "missingPerAttemptControls": 0,
+      "saved": {
+        "control-to-api": "match",
+        "control-to-api-9090": "match",
+        "frontend-to-api": "match",
+        "frontend-to-api-9090": "match",
+        "outsider-to-api": "match",
+        "outsider-to-api-9090": "match"
+      },
+      "recomputed": {
+        "control-to-api": "match",
+        "control-to-api-9090": "match",
+        "frontend-to-api": "match",
+        "frontend-to-api-9090": "match",
+        "outsider-to-api": "match",
+        "outsider-to-api-9090": "match"
+      },
+      "exitCode": 0
+    }
+  },
+  "verification": {
+    "case": "multiport",
+    "method": "rule-based",
+    "startedAt": "2026-11-25T04:27:19.285782+00:00",
+    "verificationSeconds": 831.735,
+    "relations": 6,
+    "observations": {
+      "before": {
+        "oamSha256": "f4c66c550a20b0a65027a34ed15de69e2e14621d6b40476baf88ef2d5ce3e4ff",
+        "attempts": 36,
+        "matches": 5,
+        "drift": {
+          "outsider-to-api": "over-permission"
+        },
+        "config": {
+          "attempts": 3,
+          "timeoutSeconds": 2,
+          "retryIntervalSeconds": 1,
+          "settleSeconds": 0
+        }
+      },
+      "after": {
+        "oamSha256": "a2fd71da5f5a606ffbfd580089d1bc21f326fccf1a7b61014c132aa8ca682990",
+        "attempts": 36,
+        "matches": 6,
+        "drift": {},
+        "config": {
+          "attempts": 3,
+          "timeoutSeconds": 2,
+          "retryIntervalSeconds": 1,
+          "settleSeconds": 0
+        }
+      }
+    },
+    "target": {
+      "outsider-to-api": "over-permission"
+    },
+    "apiAccepted": true,
+    "fixed": true,
+    "newDrift": [],
+    "restoredPolicy": true,
+    "rollbackProbed": false,
+    "humanReviewRequired": true,
+    "bindings": {
+      "beforeSha256": "fa1865df60f8853b99da87a07aaf531a646116a7da8ca5c432dfeb36b569bd55",
+      "afterSha256": "c9c38c9631df32e51434d5be4709c52329cdca4ee80ae1aec8040bf7b28ca34a",
+      "tamSha256": "90115391080a9dc8fa15bc27a5d214671b723c5c0370d40835f56dc530ebf123",
+      "oamSha256": "7371c46092d6af658b898515dbff65123aa1a34a7a3014e46fb861239f156091"
+    }
+  },
+  "legacyUdp": {
+    "startedAt": "2026-10-13T14:22:09.740766+00:00",
+    "config": {
+      "attempts": 3,
+      "timeoutSeconds": 1.5,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 180,
+      "readinessPollSeconds": 2
+    },
+    "attempts": {
+      "response": 6,
+      "timeout": 3
+    },
+    "missingPerAttemptControls": 9,
+    "saved": {
+      "control-to-udp": "match",
+      "frontend-to-udp": "match",
+      "outsider-to-udp": "inconclusive"
+    },
+    "recomputed": {
+      "control-to-udp": "inconclusive",
+      "frontend-to-udp": "inconclusive",
+      "outsider-to-udp": "inconclusive"
+    },
+    "exitCode": 3
+  }
+}
