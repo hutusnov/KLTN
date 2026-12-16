@@ -47,7 +47,24 @@ def review_tam(tam):
     return candidate
 
 
-def generate(profile):
+def paired_edits(policies):
+    edits_by_target = {}
+    for name, mode, snapshot in edits(policies):
+        if mode == "duplicate-peer":
+            continue
+        index, = [i for i, p in enumerate(policies) if p["metadata"]["name"] == name]
+        edits_by_target.setdefault(name, {})[mode] = (index, snapshot[index])
+    for removed, first in edits_by_target.items():
+        for opened, second in edits_by_target.items():
+            if removed == opened:
+                continue
+            changed = list(policies)
+            for i, policy in (first["missing-rule"], second["extra-peer"]):
+                changed[i] = policy
+            yield removed + "+" + opened, "missing-rule+extra-peer", changed
+
+
+def generate(profile, *, paired=False):
     review = profile == "train-ticket-review"
     apps = ("train-ticket",) if review or profile == "train-ticket" else APPS
     sizes = {"small": (2, 1), "medium": (6, 3), "train-ticket": (1,)}["train-ticket" if review else profile]
@@ -72,13 +89,18 @@ def generate(profile):
         baseline = {r["id"]: r["expected"] for r in tam["relations"]}
         check(evaluate(reference + policies, tam) == baseline, app)
 
-    for target, mode, changed in edits(policies):
+    for target, mode, changed in (paired_edits if paired else edits)(policies):
         chosen, drift = set(), set()
         attempts = [0, 0, 0]
         for app, tam in tams.items():
             s1 = build_plan(tam, "change-aware", common+policies, common+changed, tam)
             s2 = plan_relations(tam, common+policies, common+changed, tam)
             check(not s2["fallbackReason"], target)
+            if paired:
+                integrated = build_plan(tam, "change-aware", common+policies, common+changed, tam,
+                                        selection_rule="relation-endpoints-v1")
+                selected = {r["relationId"] for r in integrated["selectedRelations"]}
+                check(not integrated["fallbackReason"] and selected == set(s2["selected"]), target)
             ids = {x["relationId"] for x in s1["selectedRelations"]}
             replicas = {w["id"]: counts[w["namespace"], w["name"]] for w in tam["workloads"]}
             modeled = evaluate(reference+changed, tam)
@@ -104,11 +126,12 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--train-ticket", action="store_true")
     group.add_argument("--train-ticket-review", action="store_true")
+    group.add_argument("--paired", action="store_true")
     args = parser.parse_args()
     profiles = ("train-ticket",) if args.train_ticket else ("small", "medium")
     if args.train_ticket_review:
         profiles = ("train-ticket-review",)
-    rows = [row for p in profiles for row in generate(p)]
+    rows = [row for p in profiles for row in generate(p, paired=args.paired)]
     with args.output.open("x", encoding="utf8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
