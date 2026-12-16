@@ -1,0 +1,299 @@
+{
+  "independentEvaluation": false,
+  "uniquePreparedPolicies": 1,
+  "runtimeExecutedByAudit": false,
+  "responses": 14,
+  "savedYaml": 8,
+  "verifiedLinks": 2,
+  "replayStages": {
+    "rejected": 4,
+    "invalid": 5,
+    "prepared": 5
+  },
+  "rows": [
+    {
+      "trial": "20261119-01",
+      "case": "blocked",
+      "model": "qwen2.5-coder:1.5b",
+      "modelDigest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "prompt": "initial",
+      "context": 8192,
+      "responseDigest": "bddd02209758b1509dd79172286ba9bd8c46ac26ba0d62516411bd943369ebc0",
+      "seconds": 9.687,
+      "originalStatus": "prepared-unverified",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+      "replay": {
+        "stage": "rejected",
+        "lost": [
+          "control-to-api"
+        ],
+        "unwanted": [],
+        "modeledDrift": [
+          "control-to-api"
+        ],
+        "policyDigest": "c992b327e0dbf098f970483d77d260c2e998d51feee8c0c0ab5c42ee6c74500d"
+      }
+    },
+    {
+      "trial": "20261119-01",
+      "case": "open",
+      "model": "qwen2.5-coder:1.5b",
+      "modelDigest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "prompt": "initial",
+      "context": 8192,
+      "responseDigest": "db2f807e90ae7344a404fa051ef81f3ce03ac2ac061d78cb135c32cf481d7afb",
+      "seconds": 9.187,
+      "originalStatus": "prepared-unverified",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "replay": {
+        "stage": "rejected",
+        "lost": [
+          "control-to-api",
+          "frontend-to-api"
+        ],
+        "unwanted": [],
+        "modeledDrift": [
+          "control-to-api",
+          "frontend-to-api"
+        ],
+        "policyDigest": "73f871bec2f0a38da63a885aebd10cc1e70887262f099dd756710c91b22bbd7f"
+      }
+    },
+    {
+      "trial": "20261119-02",
+      "case": "blocked",
+      "model": "qwen2.5-coder:1.5b",
+      "modelDigest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "prompt": "all-relations-v2",
+      "context": 8192,
+      "responseDigest": "dff7ea7cf4cf37b71338722c22e4ddf42ae1be24d32a7076944b4c0c86ee3aa4",
+      "seconds": 8.406,
+      "originalStatus": "failed",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+      "replay": {
+        "stage": "rejected",
+        "lost": [
+          "control-to-api"
+        ],
+        "unwanted": [],
+        "modeledDrift": [
+          "control-to-api"
+        ],
+        "policyDigest": "c992b327e0dbf098f970483d77d260c2e998d51feee8c0c0ab5c42ee6c74500d"
+      }
+    },
+    {
+      "trial": "20261119-02",
+      "case": "open",
+      "model": "qwen2.5-coder:1.5b",
+      "modelDigest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "prompt": "all-relations-v2",
+      "context": 8192,
+      "responseDigest": "b33399025fe4c860129b3d15ca3a744379fee02da2d8c064e101f8ae71de88c0",
+      "seconds": 8.031,
+      "originalStatus": "failed",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "replay": {
+        "stage": "invalid",
+        "error": "Broad or unsupported rule"
+      }
+    },
+    {
+      "trial": "20261119-03",
+      "case": "blocked",
+      "model": "qwen3:4b",
+      "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "prompt": "all-relations-v2",
+      "context": 8192,
+      "responseDigest": "fa411ecc4b603b6b28b889b564c0a05f481bbf63b4e08ad51cc3b1bb8ba0ecf6",
+      "seconds": 78.078,
+      "originalStatus": "failed",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+      "replay": {
+        "stage": "invalid",
+        "error": "Invalid explanation"
+      }
+    },
+    {
+      "trial": "20261119-03",
+      "case": "open",
+      "model": "qwen3:4b",
+      "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "prompt": "all-relations-v2",
+      "context": 8192,
+      "responseDigest": "97cb759aa3887561af320fff1507a976fed02a6ce7fe167e1555cf87ca7cb105",
+      "seconds": 46.516,
+      "originalStatus": "prepared-unverified",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "replay": {
+        "stage": "invalid",
+        "error": "Invalid explanation"
+      }
+    },
+    {
+      "trial": "20261119-04",
+      "case": "blocked",
+      "model": "qwen3:4b",
+      "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "prompt": "all-relations-v2",
+      "context": 4096,
+      "responseDigest": "890243e47b57c6afd3466de09db2f6dbab40311d4d703fe5a6bf195bcba94320",
+      "seconds": 27.641,
+      "originalStatus": "failed",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+      "replay": {
+        "stage": "invalid",
+        "error": "Invalid explanation"
+      }
+    },
+    {
+      "trial": "20261119-04",
+      "case": "open",
+      "model": "qwen3:4b",
+      "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "prompt": "all-relations-v2",
+      "context": 4096,
+      "responseDigest": "29e10feb8ed72b3d00278b8ecf8b724e438720675ac0adf77e7d2f12d126ca20",
+      "seconds": 18.969,
+      "originalStatus": "prepared-unverified",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "replay": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7"
+      }
+    },
+    {
+      "trial": "20261119-05",
+      "case": "blocked",
+      "model": "qwen3:4b",
+      "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "prompt": "ingress-semantics-v3",
+      "context": 4096,
+      "responseDigest": "c1fd337e67e0192c7cc180ccc626bb9e7839a8cadfbf057b2784c28f18fbc432",
+      "seconds": 99.75,
+      "originalStatus": "failed",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+      "replay": {
+        "stage": "invalid",
+        "error": "Invalid explanation"
+      }
+    },
+    {
+      "trial": "20261119-05",
+      "case": "open",
+      "model": "qwen3:4b",
+      "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "prompt": "ingress-semantics-v3",
+      "context": 4096,
+      "responseDigest": "71d5394f0ceb0047ab43206c18934ac325e21e30ba1f04184d6b00a0878d3eb1",
+      "seconds": 18.485,
+      "originalStatus": "prepared-unverified",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "replay": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7"
+      }
+    },
+    {
+      "trial": "20261119-06",
+      "case": "blocked",
+      "model": "qwen3:4b",
+      "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "prompt": "ingress-semantics-v3",
+      "context": 4096,
+      "responseDigest": "c78beb5092b6662974b98ad2a068a3dcb5dc514a37299ca12c526d889d2b15c4",
+      "seconds": 19.968,
+      "originalStatus": "prepared-unverified",
+      "matchesVerifiedRun": true,
+      "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+      "replay": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7"
+      }
+    },
+    {
+      "trial": "20261119-06",
+      "case": "open",
+      "model": "qwen3:4b",
+      "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "prompt": "ingress-semantics-v3",
+      "context": 4096,
+      "responseDigest": "8c7b2111e82c9ac6e9abe4c9698c78852ca13b11d64604cbaf5b9180f24c855e",
+      "seconds": 18.281,
+      "originalStatus": "prepared-unverified",
+      "matchesVerifiedRun": true,
+      "ruleDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "replay": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7"
+      }
+    },
+    {
+      "trial": "20261120-02",
+      "case": "blocked",
+      "model": "qwen2.5-coder:1.5b",
+      "modelDigest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "prompt": "ingress-semantics-v3",
+      "context": 4096,
+      "responseDigest": "4d856b70211da7604c00799f6515bc1143c2465d9f0a3979f9871e4d108d8169",
+      "seconds": 6.781,
+      "originalStatus": "failed",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+      "replay": {
+        "stage": "rejected",
+        "lost": [
+          "control-to-api"
+        ],
+        "unwanted": [],
+        "modeledDrift": [
+          "control-to-api",
+          "frontend-to-api"
+        ],
+        "policyDigest": "73f871bec2f0a38da63a885aebd10cc1e70887262f099dd756710c91b22bbd7f"
+      }
+    },
+    {
+      "trial": "20261120-02",
+      "case": "open",
+      "model": "qwen2.5-coder:1.5b",
+      "modelDigest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "prompt": "ingress-semantics-v3",
+      "context": 4096,
+      "responseDigest": "f5bc5ba4be2ba54c77bff571a1fbf9f96065091f1903e621972a9f63a51b13ae",
+      "seconds": 7.453,
+      "originalStatus": "prepared-unverified",
+      "matchesVerifiedRun": false,
+      "ruleDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "replay": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7"
+      }
+    }
+  ]
+}
