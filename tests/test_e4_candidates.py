@@ -47,3 +47,18 @@ class E4Tests(unittest.TestCase):
             (root / "inputs/train-ticket/E4-01.json").write_text("{}")
             with self.assertRaises(ValueError):
                 review(root, left, right, e4=True)
+
+class OverlapTests(unittest.TestCase):
+    def test_frozen_e4_against_s2_same_tam(self):
+        import csv
+        from collections import Counter
+        from scripts.audit_e4_overlap import compare
+
+        rows = list(compare())
+        self.assertEqual(len({r["case"] for r in rows}), 30)
+        self.assertTrue(all(r["sameTarget"] and not r["samePolicy"] for r in rows))
+        self.assertEqual(Counter(r["sameModeledDrift"] for r in rows),
+                         {"missing-rule": 15, "extra-peer": 15})
+        with FROZEN.with_name("e4-overlap.csv").open(encoding="utf8", newline="") as f:
+            self.assertEqual(list(csv.DictReader(f)),
+                             [{k: str(v) for k, v in r.items()} for r in rows])

@@ -10,7 +10,7 @@ Mỗi ứng dụng dùng TAM, nhãn Deployment, chính sách nền và chính s�
 |---|---:|---:|---:|---:|
 | TeaStore | 5 | 5 / 5 | 13 / 5 | 10 |
 | Online Boutique | 5 | 5 / 5 | 8 / 5 | 10 |
-| Train Ticket | 5 | 5 / 5 | 17 / 5 | 0 |
+| Train Ticket | 5 | 5 / 5 | 17 / 5 | 10 |
 
 - **Điều kiện nhãn quá chặt.** Thêm điều kiện nhãn của nguồn hỗ trợ vào cùng bộ chọn nguồn ứng dụng. Mục đích là kiểm tra khả năng khôi phục nhiều quan hệ bị chặn do cùng một thay đổi. TAM có thể chứa tới 11 quan hệ bị ảnh hưởng trong một ca.
 - **Nhóm nguồn quá rộng.** Thêm quy tắc riêng ghép hai nguồn hỗ trợ vào cùng danh sách, giữ cổng gốc. Một nguồn vốn đã được phép qua chính sách hỗ trợ. Nguồn còn lại cần bị chặn. Ca này kiểm tra khả năng thu hẹp quyền mà vẫn duy trì các quan hệ hợp lệ.
@@ -19,7 +19,13 @@ Hai mẫu do nhóm thiết kế để kiểm tra lỗi bộ chọn và lỗi c�
 
 ## Giới hạn trước khi chạy
 
-Hai mươi ca trùng vị trí với [khảo sát S2 ngoại tuyến](../docs/experiments/rq2-pilot.md), dù phép sửa khác. Mười ca Train Ticket không xuất hiện trong bảng S2 đó nhưng cấu hình nền chưa được xác nhận. Không xem 30 ca này là tập độc lập. Nếu giữ yêu cầu tách vị trí giữa mọi thí nghiệm, cần thay các vị trí trùng trước khi khóa tập chính. Hai mẫu trên cùng đích có liên hệ, cần nêu số đích bên cạnh số ca.
+### Đối chiếu sau khi mở rộng S2 sang Train Ticket
+
+Ngày 16/12/2026, đối chiếu [30 ca E4](e4-overlap.csv) với [hai ứng dụng ban đầu](../docs/experiments/rq2-pilot.csv) và [Train Ticket](../docs/experiments/train-ticket-static.csv) tại commit 2ec1a04c. Dùng TAM gốc 216 quan hệ cho Train Ticket để giữ cùng phạm vi. Trường seenInS2Pilot trong tệp ứng viên đã phát hành chỉ phản ánh hai ứng dụng đầu ở thời điểm lập phiếu. Giữ nguyên tệp để kiểm tra mã băm.
+
+Cả 15 đích của 30 ca đều từng xuất hiện trong S2. Không ca nào lặp chính xác nội dung đối tượng NetworkPolicy sau sửa trên cùng đích. Tuy nhiên, khi so cả mã quan hệ và chiều sai lệch theo mô hình, 15 ca siết nhãn cho cùng kết quả với xóa quy tắc, còn 15 ca mở rộng nguồn cho cùng kết quả với thêm nguồn ngoài. Đây là tương đồng trong phạm vi TAM. Các chính sách có thể xử lý khác nhau với nguồn nằm ngoài TAM.
+
+**Quyết định phân tích.** Giữ 30 ca làm bộ khảo sát ảnh hưởng của cách viết chính sách. Không tính vào kết quả đánh giá độc lập của RQ3. Việc trùng kết quả mô phỏng với S2 chưa chứng minh mô hình đã thấy bản vá. Để đánh giá độc lập, cần dành riêng vị trí và dạng thay đổi trước khi dùng chúng để phát triển hoặc điều chỉnh phương pháp. Chỉ đổi tên, đổi thứ tự quy tắc hay chia ngẫu nhiên hai ca của cùng đích không giải quyết được giới hạn này. Nếu chưa có tập đáp ứng, báo cáo phạm vi thử nghiệm và số ca thực tế.
 
 1. Kiểm tra lịch sử sử dụng mẫu và vị trí, rà soát độc lập, xử lý bất đồng và cố định phiên bản bằng mã băm. Nếu phải điều chỉnh phạm vi thì ghi lý do trước khi đánh giá.
 2. Xác nhận ứng dụng sẵn sàng và toàn TAM khớp nền. Sau từng thay đổi, đo toàn ma trận và kiểm tra nhãn đã duyệt. Chỉ dùng cùng TAM, OAM và chính sách lỗi cho cả hai phương pháp. Không truyền nhãn dự đoán hoặc chính sách gốc cho phương pháp sinh đề xuất.
@@ -34,6 +40,8 @@ Người đọc phiếu chỉ nhận [hướng dẫn](e4-review.md), thư mục 
 $env:PYTHONPATH = 'src'
 python -m scripts.prepare_e4_candidates e4-local.json
 Compare-Object (Get-Content research-design/e4-candidates.json) (Get-Content e4-local.json) -SyncWindow 0
+python -m scripts.audit_e4_overlap overlap-local.csv
+git diff --no-index --ignore-cr-at-eol research-design/e4-overlap.csv overlap-local.csv
 python -m scripts.package_e4_review e4-review
 python -m unittest discover -s tests -p test_e4_candidates.py
 ~~~
