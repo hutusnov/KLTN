@@ -26,5 +26,7 @@ Dùng thư mục đích mới. Gói ZIP chứa thông tin nội bộ của cụm
 ~~~powershell
 $env:PYTHONPATH = 'src'
 python -m scripts.extract_s2 ../../NetPolGuard-S2-small-R1.zip docs/experiments/s2-small-r1/SHA256SUMS ../verify-s2-1612
-python -m scripts.summarize_s2 small ../verify-s2-1612/recomputed.json ../verify-s2-1612/out
+python -m scripts.summarize_s2 small ../verify-s2-1612/recomputed.json ../verify-s2-1612/out --verify-round docs/experiments/s2-small-r1
 ~~~
+
+Tham số `--verify-round` đối chiếu toàn bộ 13 cột của từng cặp và nội dung `summary.json` trước khi lưu kết quả tính lại. Chọn đường dẫn đầu ra mới khi chạy lại.

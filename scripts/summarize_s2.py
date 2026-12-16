@@ -1,5 +1,6 @@
 """Recompute paired S2 results from complete local blocks of one profile."""
 import argparse
+import csv
 import json
 from pathlib import Path
 from statistics import median
@@ -96,12 +97,47 @@ def collect(plan, folders):
             "pairs": pairs}
 
 
+def published_row(pair):
+    windows = pair["probeWindowSeconds"]
+    app = pair["app"]
+    return dict(index=pair["index"], case=pair["key"], first=pair["order"][0],
+                fullAttempts=pair["attempts"][FULL], s2Attempts=pair["attempts"][S2],
+                fullSeconds=pair["strategyWallSeconds"][FULL], s2Seconds=pair["strategyWallSeconds"][S2],
+                reductionPct=pair["timeReductionPct"], fullTargetWindow=windows[FULL][app],
+                s2TargetWindow=windows[S2][app], referenceDrift=json.dumps(pair["referenceDrift"]),
+                selectedDrift=json.dumps(pair["selectedDrift"]), untestedCount=len(pair["untested"]))
+
+
+def verify_round(result, folder):
+    """Compare a single published round with independently audited raw inputs."""
+    pairs = result["pairs"]
+    check([p["index"] for p in pairs] == list(range(18)) and len({p["round"] for p in pairs}) == 1,
+          "Expected one complete round")
+    summary = {k: v for k, v in result.items() if k not in ("pairs", "missing")}
+    summary.update(round=pairs[0]["round"], remaining=len(result["missing"]))
+    check(read(folder / "summary.json") == summary, "S2 summary mismatch")
+    with (folder / "pairs.csv").open(encoding="utf8", newline="") as f:
+        reader = csv.DictReader(f)
+        check(reader.fieldnames == list(published_row(pairs[0])), "S2 CSV header")
+        rows = list(reader)
+    check(len(rows) == len(pairs), "S2 CSV length")
+    for row, pair in zip(rows, pairs):
+        expected = published_row(pair)
+        check(row.keys() == expected.keys(), "Unexpected CSV column")
+        for key, value in expected.items():
+            check(row[key] == ("" if value is None else str(value)), f"S2 {pair['key']} {key}")
+    return rows
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=SIZES)
     parser.add_argument("output", type=Path)
     parser.add_argument("folders", nargs="+", type=Path)
+    parser.add_argument("--verify-round", type=Path)
     args = parser.parse_args()
     result = collect(prepare(args.profile), args.folders)
+    if args.verify_round:
+        verify_round(result, args.verify_round)
     save(args.output, result)
     print(json.dumps({"scheduleComplete": result["scheduleComplete"], **result["overall"]}))

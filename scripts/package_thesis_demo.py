@@ -32,19 +32,11 @@ def package_ec2(source, out):
 
 def package_s2(source, out):
     import json
-    from scripts.demo_thesis import s2_case, s2_totals
-    from scripts.summarize_s2 import collect, prepare, read, check, FULL, S2
+    from scripts.demo_thesis import s2_case, DOCS
+    from scripts.summarize_s2 import collect, prepare, read, verify_round, FULL, S2
 
     result = collect(prepare("small"), [source])
-    rows = s2_totals()
-    check(len(result["pairs"]) == len(rows), "S2 length")
-    for r, pair in zip(rows, result["pairs"]):
-        check(pair["round"] == 1 and pair["index"] == int(r["index"]) and pair["key"] == r["case"]
-              and pair["order"][0] == r["first"] and len(pair["untested"]) == int(r["untestedCount"])
-              and all(pair[k] == json.loads(r[k]) for k in ("referenceDrift", "selectedDrift"))
-              and all(pair["attempts"][k] == int(r[p + "Attempts"])
-                      and pair["strategyWallSeconds"][k] == float(r[p + "Seconds"])
-                      for k, p in ((FULL, "full"), (S2, "s2"))), "S2 archive")
+    rows = verify_round(result, DOCS / "s2-small-r1")
     data = {"rows": rows}
     for strategy in (FULL, S2):
         data[strategy] = {app: {k: read(source / "case00" / strategy / app / (k + ".json"))
