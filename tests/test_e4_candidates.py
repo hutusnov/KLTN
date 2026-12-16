@@ -62,3 +62,20 @@ class OverlapTests(unittest.TestCase):
         with FROZEN.with_name("e4-overlap.csv").open(encoding="utf8", newline="") as f:
             self.assertEqual(list(csv.DictReader(f)),
                              [{k: str(v) for k, v in r.items()} for r in rows])
+
+    def test_location_inventory(self):
+        import csv
+        from scripts.e4_inventory import inventory
+
+        rows = list(inventory())
+        self.assertEqual(len({r["resource"] for r in rows}), 86)
+        self.assertEqual(sum(r["priorS2"] for r in rows), 84)
+        self.assertEqual(sum(r["priorCase"] for r in rows), 3)
+        self.assertEqual(sum(r["priorS2"] and r["priorCase"] for r in rows), 1)
+        self.assertTrue(all(r["priorCase"] or r["priorS2"] for r in rows))
+        self.assertFalse(any(r["eligibleUnseen"] for r in rows))
+        self.assertEqual(sum(r["candidateCount"] for r in rows), 30)
+        self.assertEqual(sum(len(r["multiRelationCases"].split()) for r in rows), 7)
+        with FROZEN.with_name("e4-inventory.csv").open(encoding="utf8", newline="") as f:
+            self.assertEqual(list(csv.DictReader(f)),
+                             [{k: str(v) for k, v in r.items()} for r in rows])

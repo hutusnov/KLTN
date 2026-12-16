@@ -51,3 +51,24 @@ Khi đã nhận hai thư mục trả lời chứa đủ ba tệp JSON mỗi bên
 ~~~powershell
 python -m scripts.compare_scale_reviews --e4 e4-review answers-1 answers-2 e4-comparison.json
 ~~~
+
+## Khả năng tách vị trí trong ba cấu hình nền
+
+Đối chiếu ngày 16/12/2026 trên dữ liệu tại d03a2f60. Đơn vị vị trí là một NetworkPolicy của ứng dụng, xác định bằng không gian tên và tên tài nguyên. Bộ đếm không gồm chính sách của thành phần đối chứng. Cột “ca cũ” chỉ sự hiện diện trong cases.json, kể cả ca chưa đo. Cột S2 chỉ sự hiện diện trong bảng mô phỏng trên TAM gốc.
+
+| Ứng dụng | Chính sách nền | Ca cũ đã dùng vị trí | S2 đã dùng vị trí | Giao hai nhóm | Vị trí chưa dùng |
+|---|---:|---:|---:|---:|---:|
+| TeaStore | 7 | 1 | 6 | 0 | 0 |
+| Online Boutique | 11 | 1 | 10 | 0 | 0 |
+| Train Ticket | 68 | 1 | 68 | 1 | 0 |
+| Tổng | 86 | 3 | 84 | 1 | 0 |
+
+[Bảng từng vị trí](e4-inventory.csv) cho thấy nếu tách vị trí giữa tất cả thí nghiệm thì ngay cả một đích mới cũng không còn trong ba cấu hình này. Kết quả phụ thuộc định nghĩa vị trí. Việc từng được mô phỏng ở S2 không đồng nghĩa đã được dùng để điều chỉnh mô hình RQ3. Cần công bố rõ phạm vi tách dữ liệu trước khi đánh giá. Không thay đổi tiêu chí sau khi xem tỷ lệ sửa thành công.
+
+Trong 30 ca khảo sát, 7 ca có nhiều quan hệ sai lệch dự kiến (3 TeaStore, 2 Online Boutique, 2 Train Ticket). Với mỗi phương pháp, cần báo riêng hai nhóm 7 và 23 ca, đồng thời phân biệt sửa được quan hệ mục tiêu với khôi phục toàn bộ TAM. Các số này chỉ mô tả cấu trúc đầu vào. Chưa có kết quả sinh hay kiểm chứng bản vá cho 30 ca.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m scripts.e4_inventory inventory-local.csv
+git diff --no-index --ignore-cr-at-eol research-design/e4-inventory.csv inventory-local.csv
+~~~
