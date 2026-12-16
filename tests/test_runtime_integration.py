@@ -47,6 +47,80 @@ class IntegrationTests(unittest.TestCase):
                 'sampleStartedMonotonic': 100, 'sampleFinishedMonotonic': 101,
                 'before': rows, 'after': after}
 
+    def test_s2_audit_recomputes_partial_observations_and_rejects_tampering(self):
+        import json
+        import tempfile
+        from scripts.audit_s2_pair import audit, build_plan, CONFIG, FULL, S2, RULE
+
+        before = [{"apiVersion": "apps/v1", "kind": "Deployment",
+                   "metadata": {"namespace": w["namespace"], "name": w["name"]},
+                   "spec": {"template": {"metadata": {"labels": w["matchLabels"]}}}}
+                  for w in self.tam["workloads"]]
+        after = before + [{"apiVersion": "networking.k8s.io/v1", "kind": "NetworkPolicy",
+                           "metadata": {"namespace": "kltn-s2", "name": "example"},
+                           "spec": {"podSelector": {"matchLabels": {"app": "frontend"}},
+                                    "policyTypes": ["Egress"], "egress": [{}]}}]
+        def save(path, obj):
+            path.write_text(json.dumps(obj))
+
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td)
+            save(folder / "after.json", after)
+            for strategy, seconds in ((FULL, 10), (S2, 8)):
+                root = folder / strategy / "example"
+                root.mkdir(parents=True)
+                plan = (build_plan(self.tam) if strategy == FULL else
+                        build_plan(self.tam, S2, before, after, self.tam, selection_rule=RULE))
+                ids = {r["relationId"] for r in plan["selectedRelations"]}
+                sources = {r["source"] for r in self.tam["relations"] if r["id"] in ids}
+                e = deepcopy(self.evidence)
+                e.update(runId=strategy, effectiveConfig=CONFIG, selection={"relationIds": sorted(ids)},
+                         planning={"selectionRule": plan["selectionRule"]},
+                         probeResources={"cpuLimit": "1000m"}, policySnapshot={"policies": after[-1:]},
+                         cleanup=[{"deleted": True} for _ in sources])
+                e["originalInventory"].update(self.evidence["sourceInventory"])
+                e["sourceMapping"] = [{"namespace": "kltn-s2", "probeName": src, "originalUID": src}
+                                      for src in sources]
+                e["samples"] = [s for s in e["samples"] if s["source"] in sources and s["attempt"] == 1]
+                e["sourceInventory"] = {k: v for k, v in e["sourceInventory"].items() if k in sources}
+                config = dict(self.config, attempts=1, retryIntervalSeconds=0.2)
+                oam = to_oam(self.tam, e, config, relation_ids=ids, strategy=strategy)
+                report = compare(self.tam, oam)
+                report["orchestration"] = {"exitCode": report["exitCode"]}
+                for key, obj in [("logical-plan", plan), ("tam", self.tam), ("evidence", e),
+                                 ("oam", oam), ("report", report)]:
+                    save(root / (key + ".json"), obj)
+                save(root.parent / "example.time.json", {"exit": report["exitCode"], "elapsed": seconds-1})
+                save(root.parent / "elapsed.json", {"wallSeconds": seconds})
+            args = folder, before, {"example": self.tam}
+            result = audit(*args)
+            self.assertEqual(result["attempts"], {FULL: 3, S2: 1})
+            self.assertEqual(report["exitCode"], 3)
+            self.assertIsNone(result["sameDirectionRecall"])
+            self.assertAlmostEqual(result["timeReductionPct"], 20)
+            original_mapping = deepcopy(e["sourceMapping"])
+            e["sourceMapping"][0]["originalUID"] = "wrong"
+            save(root / "evidence.json", e)
+            with self.assertRaisesRegex(ValueError, "source replica"):
+                audit(*args)
+            e["sourceMapping"] = original_mapping
+            e["samples"][0]["rawOutcome"] = "timeout"
+            save(root / "evidence.json", e)
+            with self.assertRaisesRegex(ValueError, "Raw evidence"):
+                audit(*args)
+            plan["selectionRule"] = "namespace-endpoints-v1"
+            save(root / "logical-plan.json", plan)
+            with self.assertRaisesRegex(ValueError, "Wrong planner"):
+                audit(*args)
+
+    def test_s2_audit_distinguishes_omitted_from_disagreement(self):
+        from scripts.audit_s2_pair import differences
+        result = differences({"a": "under-permission", "b": "over-permission", "c": "over-permission"},
+                             {"b": "match", "c": "over-permission"})
+        self.assertEqual(result["omittedDrift"], ["a"])
+        self.assertEqual(result["disagreementOnTested"], ["b"])
+        self.assertEqual(result["sameDirectionRecall"], 1/3)
+
     def report(self):
         return compare(self.tam, to_oam(self.tam, self.evidence, self.config))
 

@@ -42,3 +42,15 @@ Compare-Object (Get-Content docs/experiments/rq2-replay.csv) (Get-Content rq2-re
 ~~~
 
 [Chương trình](../../scripts/replay_s2_ec2.py) kiểm tra SHA-256 của đầu vào và từng gói ca, dựng lại đột biến, đối chiếu cấu hình với mã băm trong kế hoạch đã lưu và so sánh chính sách thực tế. S2 chỉ nhận TAM và hai cấu hình. Sau khi chọn, chương trình đối chiếu danh sách cặp Pod, kiểm tra điều kiện thăm dò rồi phân loại từ từng lần kết nối của S0. Khóa ghép gồm ứng dụng và mã quan hệ. Kết quả lưu riêng với runtimeS2=False. Phép kiểm tra CSV không thay thế bước đọc lại gói dữ liệu gốc.
+
+## Kiểm tra từng cặp đo S2 mới
+
+Chạy từ thư mục gốc sau khi đặt `PYTHONPATH=src`. Đầu vào gồm thư mục ca mới và thư mục chứa mỗi TAM tại `<ứng dụng>/tam.json`. Lệnh đọc `before.json` từ thư mục cha của ca, `after.json` trong ca và hai thư mục `full-matrix`, `change-aware`. Mỗi nhánh phải lưu `elapsed.json`, `<ứng dụng>.time.json` và toàn bộ đầu ra của lệnh `probe` cho từng ứng dụng.
+
+```text
+python -m scripts.audit_s2_pair out/case00 inputs
+```
+
+Bộ kiểm tra lập lại kế hoạch, dựng OAM từ mẫu đo, kiểm tra các bản sao nguồn và đích, rồi so sánh từng quan hệ theo ứng dụng. `omittedDrift` liệt kê sai lệch mà S2 không chọn. `disagreementOnTested` liệt kê kết quả khác nhau trên quan hệ đã chọn. `sameDirectionRecall` tính tỷ lệ sai lệch toàn ma trận được S2 phát hiện đúng chiều, để trống khi mẫu số bằng 0. Đây là đối chiếu RQ2, không dùng thay nhãn độc lập RQ1.
+
+Kết quả có mã 3 do chưa thử toàn bộ TAM vẫn có thể chứa phép đo hợp lệ trong phạm vi đã chọn. Không dùng mã này để kết luận CI đạt. Thời gian tính riêng cho hai nhánh, gồm thời gian lập kế hoạch trong lệnh thăm dò, không cộng thời gian triển khai và khôi phục. Chỉ dùng với cấu hình TCP một lần thử đã chốt. Kiểm tra nền, khôi phục, thứ tự và nguồn gốc ca vẫn phải thực hiện ở cấp đợt đo. Không ghép kết quả này với 180 cặp S1 hoặc số ước tính từ phát lại.
