@@ -220,5 +220,5 @@ class ExperimentTests(unittest.TestCase):
             submitted = json.loads(recorder.execute.call_args.kwargs['stdin'])
             self.assertEqual(submitted['metadata'], manifest['metadata'])
             self.assertEqual(submitted['spec']['readinessGates'], manifest['spec']['readinessGates'])
-            self.assertEqual(submitted['spec']['containers'][0]['resources']['limits']['cpu'], '1000m')
+            self.assertEqual(submitted, manifest)
             self.assertEqual(json.loads(path.read_text()), manifest)

@@ -118,6 +118,15 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(report['summary']['over-permission'], 1)
         self.assertLess(report['summary']['coverage'], 1)
 
+    def test_cpu_limit_reaches_backend_and_evidence(self):
+        with patch('netpolguard.runtime.runner.dedicated_probe', side_effect=ValidationError('gate timeout')) as backend:
+            with self.assertRaises(ValidationError):
+                run(self.tam, Mock(), 'test', probe_cpu_limit='0m')
+            backend.assert_not_called()
+            _, _, evidence = run(self.tam, Mock(controls=[]), 'test', probe_cpu_limit='1000m')
+            self.assertEqual(backend.call_args.kwargs['probe_cpu_limit'], '1000m')
+            self.assertEqual(evidence['effectiveConfig']['probeCpuLimit'], '1000m')
+
     def test_gate_failure_yields_empty_plan_no_fake_success(self):
         client = Mock(controls=[])
         with patch('netpolguard.runtime.runner.dedicated_probe', side_effect=ValidationError('gate timeout')):

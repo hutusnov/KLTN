@@ -62,6 +62,13 @@ class DedicatedTests(unittest.TestCase):
     def test_probe_preserves_labels_without_becoming_service_backend(self):
         source = {"name": "original", "namespace": "demo", "uid": "u", "node": "node", "labels": {"app": "front"}}
         manifest = pod_manifest(source, {"spec": {"serviceAccountName": "front"}}, "run", "probe")
+        self.assertEqual(manifest["spec"]["containers"][0]["resources"]["limits"]["cpu"], "100m")
+        for limit in ("500m", "1000m"):
+            sized = pod_manifest(source, {"spec": {"serviceAccountName": "front"}}, "run", "probe", cpu_limit=limit)
+            limits = sized["spec"]["containers"][0]["resources"]["limits"]
+            self.assertEqual(limits["cpu"], limit)
+            limits["cpu"] = "100m"
+            self.assertEqual(sized, manifest)
         self.assertEqual(manifest["metadata"]["labels"], source["labels"])
         self.assertTrue(manifest["metadata"]["ownerReferences"][0]["controller"])
         self.assertFalse(manifest["spec"]["automountServiceAccountToken"])

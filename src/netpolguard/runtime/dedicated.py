@@ -10,6 +10,7 @@ import uuid
 
 from .core import ValidationError, plan, require
 from .probe import probe
+from .safety import assess, validate_scope
 
 IMAGE = "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e"
 MARKER = "netpolguard.io/probe-run"
@@ -156,7 +157,8 @@ def barrier(client, frozen, pods):
     return records
 
 
-def pod_manifest(source, raw, run_id, name):
+def pod_manifest(source, raw, run_id, name, *, cpu_limit="100m"):
+    require(cpu_limit in ("100m", "500m", "1000m"), "Unsupported probe CPU limit")
     return {"apiVersion": "v1", "kind": "Pod", "metadata": {
         "name": name, "namespace": source["namespace"], "labels": deepcopy(source["labels"]),
         "annotations": {MARKER: run_id},
@@ -171,7 +173,7 @@ def pod_manifest(source, raw, run_id, name):
                  "securityContext": {"runAsNonRoot": True, "runAsUser": 65532, "seccompProfile": {"type": "RuntimeDefault"}},
                  "containers": [{"name": "probe", "image": IMAGE, "command": ["python3", "-c", "import time; time.sleep(3600)"],
                      "securityContext": {"allowPrivilegeEscalation": False, "readOnlyRootFilesystem": True, "capabilities": {"drop": ["ALL"]}},
-                     "resources": {"requests": {"cpu": "5m", "memory": "16Mi"}, "limits": {"cpu": "100m", "memory": "64Mi"}}}]}}
+                     "resources": {"requests": {"cpu": "5m", "memory": "16Mi"}, "limits": {"cpu": cpu_limit, "memory": "64Mi"}}}]}}
 
 
 def probe_record(raw):
@@ -186,21 +188,44 @@ def probe_record(raw):
 
 
 def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout=180, interval=2,
-                    trial_interval=1, selected=None, analysis=None, evidence=None):
+                    trial_interval=1, selected=None, analysis=None, evidence=None,
+                    allowed_namespaces=None, max_probe_pods=100, max_measurement_attempts=10000,
+                    max_total_attempts=60000, probe_cpu_limit="100m"):
     evidence = evidence if evidence is not None else {}
     run_started = time.monotonic()
     evidence.update(mode="dedicated", runId=uuid.uuid4().hex, waits=[], cleanup=[], sourceMapping=[], status="preparing")
     evidence["runStartedAt"] = datetime.now(timezone.utc).isoformat()
     require(0 < wait_timeout <= 1800 and 0 < interval <= 30, "Invalid readiness wait settings")
     require(0 < timeout <= 30 and type(attempts) is int and 1 <= attempts <= 5 and 0 <= trial_interval <= 30, "Invalid trial settings")
+    require(probe_cpu_limit in ("100m", "500m", "1000m"), "Unsupported probe CPU limit")
+    evidence["probeResources"] = {"cpuLimit": probe_cpu_limit, "cpuRequest": "5m", "memoryLimit": "64Mi", "memoryRequest": "16Mi"}
     expected = plan(tam)
     if selected is not None:
         require(all(f in expected and expected[f] == v for f, v in selected.items()), "Invalid selected flows")
         expected = selected
+    stages = evidence.setdefault("stageSeconds", {})
+    phase = "workloadReadiness"
+    since = run_started
+
+    def advance(next_phase):
+        nonlocal phase, since
+        now = time.monotonic()
+        stages[phase] = now - since
+        phase, since = next_phase, now
+
     created = []
     try:
+        validate_scope(tam, allowed_namespaces, getattr(client, 'control_config', None))
         inventory = wait_for(lambda: workload_inventory(client, tam), wait_timeout, interval, evidence["waits"], "workload-readiness")
         evidence["originalInventory"] = inventory
+        advance("preflight")
+        control_sources = [w['id'] for w in tam['workloads']
+                           if hasattr(client, 'requires_control_source') and client.requires_control_source(w['id'])]
+        evidence['safetyBudget'] = assess(tam, inventory, expected, attempts, control_sources,
+            allowed_namespaces=allowed_namespaces, max_probe_pods=max_probe_pods,
+            max_attempts=max_measurement_attempts, max_total_attempts=max_total_attempts,
+            controls_enabled=bool(getattr(client, 'control_config', None)))
+        require(evidence['safetyBudget']['accepted'], 'Resolved measurement plan exceeds safety budget')
         frozen = snapshot(client)
         for policy in frozen["policies"]:
             translate(policy)  # Reject unsupported constructs before creating Pods.
@@ -208,6 +233,7 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
         evidence["policySnapshotSha256"] = hashlib.sha256(json.dumps(canonical(frozen), sort_keys=True).encode()).hexdigest()
         services = client.run(["get", "services", "-A", "-o", "json"])["items"]
         sources = {w["id"]: [] for w in tam["workloads"]}
+        advance("createProbePods")
         with tempfile.TemporaryDirectory() as directory:
             for workload in tam["workloads"]:
                 if not any(f.source == workload["id"] for f in expected) and not (
@@ -225,13 +251,14 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
                             and not raw['spec'].get('initContainers') and not raw['spec'].get('ephemeralContainers'),
                             'Dedicated source with sidecars/init/ephemeral containers is unsupported')
                     name = "npg-" + evidence["runId"][:12] + "-" + str(len(created))
-                    manifest = pod_manifest(source, raw, evidence["runId"], name)
+                    manifest = pod_manifest(source, raw, evidence["runId"], name, cpu_limit=probe_cpu_limit)
                     path = Path(directory) / (name + ".json")
                     path.write_text(json.dumps(manifest), encoding="utf-8")
                     created.append((source["namespace"], name))
                     client.run(["create", "-f", str(path), "-o", "json"])
                     sources[workload["id"]].append((source["namespace"], name))
                     evidence["sourceMapping"].append({"originalUID": source["uid"], "namespace": source["namespace"], "probeName": name})
+            advance("probeReadinessAndPolicy")
             def collect():
                 return {key: [probe_record(client.run(["get", "pod", name, "-n", ns, "-o", "json"])) for ns, name in values]
                         for key, values in sources.items()}
@@ -255,8 +282,10 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
                 require(identities[copied["uid"]] is not None and identities[copied["uid"]] == identities[mapping["originalUID"]],
                         "Probe Cilium identity differs from original source")
             require(workload_inventory(client, tam) == inventory, "Workloads changed before measurement")
+            advance("probeWindow")
             oam, measured = probe(tam, client, context, timeout, attempts, "probe", True, selected=expected,
                                   analysis=analysis, sources=ready_sources, trial_interval=trial_interval)
+            advance("stabilityChecks")
             evidence.update(measured)
             evidence["trialIntervalSeconds"] = trial_interval
             try:
@@ -279,6 +308,7 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
         evidence.update(status="failed", error=str(exc))
         raise
     finally:
+        advance("cleanup")
         for ns, name in reversed(created):
             try:
                 owned = client.run(["get", "pods", "-n", ns, "--field-selector", "metadata.name=" + name, "-o", "json"])["items"]
@@ -289,6 +319,7 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
                 evidence["cleanup"].append({"namespace": ns, "name": name, "deleted": True})
             except ValidationError as exc:
                 evidence["cleanup"].append({"namespace": ns, "name": name, "deleted": False, "error": str(exc)})
-        evidence["totalDurationSeconds"] = round(time.monotonic() - run_started, 3)
+        advance(None)
+        evidence["totalDurationSeconds"] = round(since - run_started, 3)
         if any(not c["deleted"] for c in evidence["cleanup"]):
             evidence["status"] = "cleanup-failed"

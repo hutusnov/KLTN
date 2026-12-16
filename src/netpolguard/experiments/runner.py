@@ -197,11 +197,9 @@ class Recorder:
 
 
 class RecordedClient(RuntimeClient):
-    def __init__(self, *args, recorder, probe_cpu_limit='1000m', **kwargs):
+    def __init__(self, *args, recorder, **kwargs):
         super().__init__(*args, **kwargs)
         self.recorder = recorder
-        require(probe_cpu_limit in ('100m', '500m', '1000m'), 'Unsupported probe CPU limit')
-        self.probe_cpu_limit = probe_cpu_limit
 
     def run(self, args, timeout=30, ndjson=False, raw=False):
         stdin = None
@@ -212,7 +210,6 @@ class RecordedClient(RuntimeClient):
             index = args.index('-f') + 1
             manifest = read(Path(args[index]))
             require(manifest['kind'] == 'Pod' and manifest['metadata'].get('annotations', {}).get('netpolguard.io/probe-run'), 'Unexpected runtime create')
-            manifest['spec']['containers'][0]['resources']['limits']['cpu'] = self.probe_cpu_limit
             stdin, args[index] = json.dumps(manifest), '-'
         result = self.recorder.execute(self.prefix + args, timeout=timeout, stdin=stdin)
         if raw:
@@ -303,9 +300,9 @@ class Experiment:
         evidence = {}
         started = time.monotonic()
         try:
-            client = RecordedClient(tam, self.context, self.kubeconfig, controls=self.data['controls'], recorder=self.record, probe_cpu_limit=self.probe_cpu_limit)
+            client = RecordedClient(tam, self.context, self.kubeconfig, controls=self.data['controls'], recorder=self.record)
             oam, report, evidence = run(tam, client, self.context, attempts=self.attempts, timeout=1, wait_timeout=self.wait_timeout,
-                                       interval=2, trial_interval=0.2, evidence=evidence)
+                                       interval=2, trial_interval=0.2, evidence=evidence, probe_cpu_limit=self.probe_cpu_limit)
             for key, value in [('tam', tam), ('oam', oam), ('report', report)]:
                 save(dest / (key + '.json'), value)
             (dest / 'report.md').write_text(render_markdown(report), encoding='utf-8')
