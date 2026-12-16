@@ -27,7 +27,12 @@ def measure(root, tam, plan, policies):
     check(evidence["effectiveConfig"] == CONFIG and
           evidence["selection"]["relationIds"] == sorted(ids), root)
     check(oam["strategy"] == strategy and report["strategy"] == strategy, root)
-    check(evidence["planning"]["selectionRule"] == plan["selectionRule"], root)
+    check(evidence["planning"] == {k: plan[k] for k in ("selectionRule", "manifestDigests", "tamSha256")}
+          and evidence["selection"]["tamSha256"] == plan["tamSha256"]
+          and evidence["selection"]["strategy"] == strategy, "Plan provenance mismatch")
+    check(report.get("executionMode") == "runtime" and report.get("runtimeExecuted") is bool(ids)
+          and report.get("runtimeStatus") == evidence["status"] == report["orchestration"].get("status"),
+          "Runtime report mismatch")
     config = {k: CONFIG[k] for k in ("attempts", "timeoutSeconds", "retryIntervalSeconds", "settleSeconds")}
     check(to_oam(tam, evidence, config, relation_ids=ids, strategy=strategy) == oam,
           f"Raw evidence differs from OAM: {root}")

@@ -70,3 +70,20 @@ Lệnh đối chiếu cấu hình đầu vào với kế hoạch được tạo 
 - byApplication phân nhóm theo ứng dụng bị sửa. Số lần thử và thời gian toàn nhánh tính cho cả hai ứng dụng. medianTargetWindowReductionPct chỉ dùng cửa sổ thăm dò của ứng dụng bị sửa. byFirstStrategy giúp so sánh hai thứ tự chạy.
 - sameDirectionRecall lấy tổng số lượt sai lệch trùng quan hệ và chiều chia tổng số lượt sai lệch do toàn ma trận ghi nhận. Khi mẫu số bằng 0, chỉ số để trống (null). Đây là mức phát hiện tương đối cho RQ2. Ca không có sai lệch vẫn được tính khi đánh giá chi phí.
 - omittedDrifts đếm sai lệch thuộc quan hệ bị bỏ qua. disagreements đếm kết luận khác nhau trên quan hệ đã đo, gồm cả khi toàn ma trận ghi nhận khớp nhưng S2 ghi nhận sai lệch. Không cộng hai số này để suy ra số âm tính giả.
+
+## Kiểm tra ứng dụng nằm ngoài phạm vi thay đổi
+
+Ngày 16/12/2026, dùng lịch và dữ liệu từ 499b7625 cùng phép kiểm tra trong tests/test_s2_skipped.py. Thử 18 thay đổi ở mỗi quy mô, mỗi thay đổi một lần. Chạy hàm xử lý CLI của ứng dụng còn lại ngay trong tiến trình Python, chặn việc tạo tiến trình ngoài và dùng tệp tạm. Không kết nối cụm. Không dùng thời gian của bài thử này trong RQ2.
+
+| Chính sách thay đổi thuộc | Ứng dụng kiểm tra trạng thái | Lượt mỗi quy mô | Quan hệ chưa đo mỗi quy mô |
+|---|---|---:|---:|
+| TeaStore | Online Boutique | 9 | 9 × 27 = 243 |
+| Online Boutique | TeaStore | 9 | 9 × 21 = 189 |
+
+Cả 36 lần gọi đều trả mã 3, không có mẫu kết nối và không ghi nhận sai lệch hay kết quả khớp cho 864 lượt quan hệ ngoài phạm vi. Thử sửa cờ runtimeExecuted thành true hoặc xóa mã băm cấu hình trong bằng chứng khiến bước đối chiếu từ chối. Phép thử kiểm tra trạng thái nhánh bỏ qua. Cần đo trực tiếp nhánh được chọn và đối chiếu toàn ma trận để biết có sai lệch thực tế nào bị bỏ sót.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m unittest discover -s tests -p test_s2_skipped.py
+python -m unittest discover -s tests -p test_runtime_integration.py
+~~~

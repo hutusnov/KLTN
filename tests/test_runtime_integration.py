@@ -142,8 +142,9 @@ class IntegrationTests(unittest.TestCase):
                 ids = {r["relationId"] for r in plan["selectedRelations"]}
                 sources = {r["source"] for r in self.tam["relations"] if r["id"] in ids}
                 e = deepcopy(self.evidence)
-                e.update(runId=strategy, effectiveConfig=CONFIG, selection={"relationIds": sorted(ids)},
-                         planning={"selectionRule": plan["selectionRule"]},
+                e.update(runId=strategy, effectiveConfig=CONFIG, selection={"relationIds": sorted(ids),
+                         "strategy": strategy, "tamSha256": plan["tamSha256"]},
+                         planning={k: plan[k] for k in ("tamSha256", "manifestDigests", "selectionRule")},
                          probeResources={"cpuLimit": "1000m"}, policySnapshot={"policies": after[-1:]},
                          controlInventory=[{"uid": "sentinel", "namespace": "kltn-s2", "labels": {"role": "check"}}],
                          controlConfig={"listenerSource": "control", "sentinel": {"namespace": "kltn-s2",
@@ -166,7 +167,8 @@ class IntegrationTests(unittest.TestCase):
                 config = dict(self.config, attempts=1, retryIntervalSeconds=0.2)
                 oam = to_oam(self.tam, e, config, relation_ids=ids, strategy=strategy)
                 report = compare(self.tam, oam)
-                report["orchestration"] = {"exitCode": report["exitCode"]}
+                report.update(executionMode="runtime", runtimeExecuted=True, runtimeStatus=e["status"])
+                report["orchestration"] = {"exitCode": report["exitCode"], "status": e["status"]}
                 e["stageSeconds"] = {"probeWindow": 4 if strategy == FULL else 5}
                 for key, obj in [("logical-plan", plan), ("tam", self.tam), ("evidence", e),
                                  ("oam", oam), ("report", report)]:
