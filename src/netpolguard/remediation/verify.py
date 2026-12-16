@@ -52,7 +52,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
               'startedAt': datetime.now(timezone.utc).isoformat(), 'context': context,
               'namespace': ns, 'targetRelationId': proposal['targetRelationId'],
               'candidateSha256': proposal['afterSha256'], 'apiAccepted': False,
-              'restored': False, 'restoredStateProbed': False}
+              'restored': False, 'restoredStateProbed': False, 'restoredStateMatches': False}
     touched, original = False, None
 
     def execute(args, name, document=None, timeout=90, allow_drift=False):
@@ -71,6 +71,12 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
         return json.loads(execute(prefix + ['get', 'networkpolicy', before_policy['metadata']['name'],
                                           '-n', ns, '-o', 'json'], name))
 
+    runs = set()
+    relation_ids = {r['id'] for r in tam['relations']}
+
+    def classifications(report):
+        return {r['relationId']: r['classification'] for r in report['relations']}
+
     def probe(name):
         execute([sys.executable, '-m', 'netpolguard', 'probe', '--tam', str(out / 'tam.json'),
                  '--controls', str(out / 'controls.json'), '--context', context, '--kubeconfig', kubeconfig,
@@ -78,6 +84,15 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                 'probe-' + name, timeout=900, allow_drift=True)
         report = load_document(out / name / 'report.json')
         require(qualified(report), 'Incomplete runtime evidence: ' + name)
+        labels = classifications(report)
+        require(report['tamSha256'] == proposal['tamSha256'] and set(labels) == relation_ids
+                and len(report['relations']) == report['summary']['totalRelations'] == len(labels)
+                and set(labels.values()) <= {'match', 'under-permission', 'over-permission'},
+                'Unexpected TAM or relation coverage: ' + name)
+        require(report['runId'] and report['runId'] not in runs, 'Repeated measurement: ' + name)
+        runs.add(report['runId'])
+        require(commands[-1]['exitCode'] == report['exitCode'] == int(any(
+            v != 'match' for v in labels.values())), 'Inconsistent probe status: ' + name)
         return report
 
     def other_policies(name):
@@ -126,10 +141,21 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                     restore = deepcopy(original)
                     restore['metadata']['resourceVersion'] = current['metadata']['resourceVersion']
                     execute(prefix + ['replace', '-f', '-', '-o', 'json'], 'restore-original', restore)
-                result['restored'] = digest(policy(live('restored-policy'))) == proposal['beforeSha256']
+                restored = live('restored-policy')
+                result['restored'] = (restored['metadata']['uid'] == original['metadata']['uid']
+                                      and digest(policy(restored)) == proposal['beforeSha256'])
+                require(result['restored'], 'Original policy not restored')
+                restored_report = probe('restored')
+                result['restoredStateProbed'] = True
+                require(live('post-restore-policy')['metadata']['resourceVersion'] ==
+                        restored['metadata']['resourceVersion'], 'Restored policy changed during measurement')
+                require(other_policies('other-policies-restored') == other_before,
+                        'Other policies changed during restoration')
+                result['restoredStateMatches'] = classifications(restored_report) == classifications(old_report)
+                require(result['restoredStateMatches'], 'Restored connectivity differs from initial state')
             except (ValueError, KeyError, TypeError, OSError) as exc:
                 result['restoreError'] = str(exc)
-        result['accepted'] = result['accepted'] and result['restored']
+        result['accepted'] = result['accepted'] and result['restored'] and result['restoredStateMatches']
         result.update(status='verified-suggestion' if result['accepted'] else 'failed', commands=commands,
                       finishedAt=datetime.now(timezone.utc).isoformat(), exitCode=0 if result['accepted'] else 1)
         save('verification', result)

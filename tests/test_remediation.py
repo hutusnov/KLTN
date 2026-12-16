@@ -122,7 +122,7 @@ class RemediationTests(unittest.TestCase):
         after['summary']['inconclusive'] = 1
         self.assertFalse(verdict(before, after, 'target')['completeEvidence'])
 
-    def exercise_verifier(self, restore_fails=False, after_fails=False, marked=True):
+    def exercise_verifier(self, restore_fails=False, after_fails=False, marked=True, rollback=None):
         ns = 'npg-remediation-test'
         tam = deepcopy(self.tam)
         for workload in tam['workloads']:
@@ -143,12 +143,21 @@ class RemediationTests(unittest.TestCase):
                     return SimpleNamespace(returncode=3, stdout='', stderr='probe infrastructure failure')
                 path.mkdir()
                 labels = {r['id']: 'match' for r in tam['relations']}
-                if path.name == 'before': labels['frontend-to-api'] = 'under-permission'
-                code = 1 if path.name == 'before' else 0
+                restored = path.name == 'restored'
+                if path.name == 'before' or (restored and rollback != 'unexpected-match'):
+                    labels['frontend-to-api'] = 'under-permission'
+                if restored and rollback == 'extra-drift':
+                    labels[next(k for k in labels if k != 'frontend-to-api')] = 'over-permission'
+                code = int('under-permission' in labels.values())
                 report = {'exitCode': code, 'executionMode': 'runtime', 'runtimeExecuted': True,
                     'runtimeStatus': 'complete', 'orchestration': {'exitCode': code}, 'strategy': 'full-matrix',
                     'summary': {'totalRelations': 3, 'fullyObservedRelations': 3, 'untested': 0, 'inconclusive': 0},
                     'relations': [{'relationId': k, 'classification': v} for k, v in labels.items()]}
+                report.update(tamSha256=proposal['tamSha256'], runId=path.name)
+                if restored and rollback == 'reused':
+                    report['runId'] = 'before'
+                if restored and rollback == 'missing':
+                    report['relations'].pop()
                 (path / 'report.json').write_text(json.dumps(report))
                 return SimpleNamespace(returncode=code, stdout='', stderr='')
             if 'namespace' in args:
@@ -183,6 +192,19 @@ class RemediationTests(unittest.TestCase):
         self.assertTrue(result['accepted'])
         self.assertTrue(result['humanReviewRequired'])
         self.assertEqual(len(changes), 2)
+
+        self.assertTrue(result['restoredStateProbed'])
+        self.assertTrue(result['restoredStateMatches'])
+
+    def test_restored_policy_alone_is_insufficient(self):
+        for mode in ('unexpected-match', 'extra-drift', 'reused', 'missing'):
+            with self.subTest(mode=mode):
+                result, changes = self.exercise_verifier(rollback=mode)
+                self.assertEqual(len(changes), 2)
+                self.assertTrue(result['restored'])
+                self.assertFalse(result['restoredStateMatches'])
+                self.assertFalse(result['accepted'])
+                self.assertIn('restoreError', result)
 
     def test_verifier_restores_after_probe_failure(self):
         result, changes = self.exercise_verifier(after_fails=True)

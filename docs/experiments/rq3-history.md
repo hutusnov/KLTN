@@ -51,3 +51,20 @@ Chương trình kiểm tra liên kết giữa TAM, OAM và bản vá, tạo lạ
 ## Phép so sánh còn thiếu
 
 Chọn trước tập ca độc lập, cố định phiên bản mô hình và mẫu yêu cầu, đưa cùng bộ TAM, OAM và chính sách lỗi cho hai phương pháp. Lưu cả trường hợp từ chối, lỗi cú pháp và quá thời hạn. Tính tỷ lệ bản vá xác minh thành công trên toàn bộ ca giao cho mỗi phương pháp. Báo riêng số qua từng bước kiểm tra cú pháp, API, sửa đúng mục tiêu và không phát sinh sai lệch. Kiểm chứng từng đề xuất trong môi trường cô lập, thăm dò lại sau hoàn tác và không tự hợp nhất bản vá.
+
+## Điều kiện hoàn tác cho các lượt xác minh mới
+
+Bộ xác minh trong src/netpolguard/remediation/verify.py thực hiện ba lượt toàn ma trận trong không gian tên thử nghiệm đã đánh dấu. Mỗi lượt phải có mã đo riêng, đúng mã băm TAM, đủ từng quan hệ một lần và mã thoát nhất quán với kết quả phân loại.
+
+1. Trước khi sửa, tái hiện sai lệch mục tiêu.
+2. Sau khi sửa, kiểm tra mục tiêu, các sai lệch mới và toàn bộ TAM. Nếu chỉ sửa được một trong nhiều sai lệch thì chưa đủ để chấp nhận.
+3. Sau khi hoàn tác, kiểm tra định danh và nội dung chính sách ban đầu, đo lại toàn ma trận rồi đối chiếu phân loại từng quan hệ với lượt trước sửa. Sai lệch ban đầu phải xuất hiện lại trong môi trường thử nghiệm. Nếu tất cả quan hệ vẫn khớp sau khi hoàn tác một cấu hình lỗi, cần điều tra nguyên nhân trước khi công nhận kết quả.
+
+Trong verification.json, restored cho biết đã trả lại chính sách, restoredStateProbed cho biết đã có lượt đo sau hoàn tác đủ dữ liệu, restoredStateMatches cho biết kết quả đã trở về trạng thái trước sửa. Cần cả ba điều kiện để chuyển đề xuất đã xác minh cho người duyệt. Trạng thái ban đầu ở đây là cấu hình lỗi dùng thử bản vá. Khi kết thúc thí nghiệm, quy trình quản lý môi trường vẫn phải dọn tài nguyên hoặc khôi phục cấu hình nền sạch.
+
+Lượt đo bổ sung làm tăng thời gian xác minh. Không so sánh trực tiếp tổng thời gian với các phiên chỉ kiểm tra nội dung chính sách sau khi hoàn tác. Sáu lượt lịch sử trong bảng trên giữ nguyên theo bằng chứng đã lưu. Phiên bản mới đã kiểm tra bằng mô phỏng tiến trình trong test_remediation.py, chưa có lần chạy mới trên cụm.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m unittest discover -s tests -p 'test_*remediation*.py'
+~~~
