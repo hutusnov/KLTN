@@ -34,3 +34,24 @@ python -m unittest discover -s tests -p 'test_relation_pilot.py'
 ~~~
 
 Bước kiểm chứng thực thi cần chọn trước các đích có nhiều nguồn, một đối chứng, một trường hợp xóa chính sách và một trường hợp đổi đích. Kiểm tra nền, đối chiếu cả ba chiến lược trên cùng trạng thái và khôi phục sau từng ca. Giữ nguyên TAM khi so sánh, lưu phiên bản riêng nếu bổ sung ý định kết nối.
+
+## Train Ticket, kiểm tra ngoại tuyến ngày 16/12/2026 (UTC+7)
+
+Dữ liệu gốc tại commit 61d91a4a, thư mục benchmarks/applications/train-ticket/generated, TAM s4-candidate-1. Dùng phiên bản chương trình đi cùng [bảng kết quả](train-ticket-static.csv). Mỗi lần chỉ sửa một trong 68 chính sách Ingress, giữ nguyên nhãn, mỗi Deployment một bản sao. Bộ diễn giải tĩnh đã đối chiếu cấu hình nền với 216 quan hệ TAM trước khi sửa. Không có cụm, phiên bản CNI, thời gian chờ hay lần thử lại trong phép tính này.
+
+| Thay đổi | Số ca | Ca có sai lệch theo mô hình | Lượt quan hệ sai lệch | S2 bỏ sót |
+|---|---:|---:|---:|---:|
+| Xóa quy tắc cho phép | 68 | 61 | 148 thiếu quyền | 0 |
+| Thêm nguồn npg-outsider | 68 | 68 | 68 thừa quyền | 0 |
+| Lặp nguồn đã được phép | 68 | 0 | 0 | 0 |
+
+Trong 204 kế hoạch, toàn ma trận và S1 đều chọn 44.064 lượt quan hệ vì ứng dụng nằm trong một không gian tên. S2 chọn 648 lượt, từ 1 đến 12 mỗi ca. Mức giảm 98,53% chỉ phản ánh số lượt dự kiến khi mỗi thay đổi giới hạn ở một đích. Không suy ra mức giảm thời gian hoặc độ chính xác thực thi. Không gộp với 180 cặp EC2.
+
+TAM có 148 quan hệ cho phép đến 61 đích. Cả 68 quan hệ từ chối đều xuất phát từ cùng một nguồn npg-outsider. Bảy đích chỉ được kiểm tra chiều từ chối gồm rabbitmq, ts-auth-mongo, ts-delivery-service, ts-ticket-office-mongo, ts-ui-dashboard, ts-user-mongo và ts-voucher-mysql. Ví dụ, khi xóa quy tắc cho phép vào rabbitmq, r149 vẫn kỳ vọng từ chối TCP/5672 từ npg-outsider. Ngay cả toàn ma trận cũng không kiểm tra được việc một nguồn hợp lệ mất quyền tại đích này. Cần xác minh nhu cầu truy cập của từng nguồn trước khi bổ sung TAM.
+
+~~~powershell
+$env:PYTHONPATH = 'src'
+python -m scripts.rq2_extended_pilot --train-ticket train-ticket-check.csv
+git diff --no-index --ignore-cr-at-eol docs/experiments/train-ticket-static.csv train-ticket-check.csv
+python -m unittest discover -s tests -p test_relation_pilot.py
+~~~

@@ -35,11 +35,13 @@ def edits(policies):
 
 
 def generate(profile):
-    sizes = {"small": (2, 1), "medium": (6, 3)}[profile]
+    apps = ("train-ticket",) if profile == "train-ticket" else APPS
+    sizes = {"small": (2, 1), "medium": (6, 3), "train-ticket": (1,)}[profile]
     common, pods, policies, tams, counts = [], [], [], {}, {}
-    for app, size in zip(APPS, sizes, strict=True):
+    for app, size in zip(apps, sizes, strict=True):
         manifest, tams[app], _ = load(app, size)
-        folder = ROOT / "extended-candidates-v2" / app
+        folder = (ROOT / "applications/train-ticket/generated" if app == "train-ticket"
+                  else ROOT / "extended-candidates-v2" / app)
         common.extend(manifest["items"])
         common.extend(read(folder / "control-policies.json")["items"])
         policies.extend(read(folder / "baseline.json")["items"])
@@ -83,8 +85,11 @@ def generate(profile):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    rows = [row for p in ("small", "medium") for row in generate(p)]
-    with parser.parse_args().output.open("x", encoding="utf8", newline="") as f:
+    parser.add_argument("--train-ticket", action="store_true")
+    args = parser.parse_args()
+    profiles = ("train-ticket",) if args.train_ticket else ("small", "medium")
+    rows = [row for p in profiles for row in generate(p)]
+    with args.output.open("x", encoding="utf8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

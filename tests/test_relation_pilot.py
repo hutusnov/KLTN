@@ -84,3 +84,33 @@ class RelationPilot(unittest.TestCase):
                        and r["mutation"] == "missing-rule")
             self.assertEqual(web["selected"], "teastore/r021")
             self.assertFalse(web["modeledDrift"])
+
+class TrainTicketScope(unittest.TestCase):
+    def test_static_rows_against_tam_by_destination(self):
+        import csv
+        from scripts.rq2_extended_pilot import generate
+
+        _, tam, _ = load("train-ticket", 1)
+        path = ROOT.parent / "docs/experiments/train-ticket-static.csv"
+        with path.open(encoding="utf8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        expected = {"missing-rule": "allow", "extra-peer": "deny", "duplicate-peer": None}
+        remaining = {("app-" + r["destination"], mode)
+                     for r in tam["relations"] for mode in expected}
+        self.assertEqual(len(remaining), 204)
+        for row in rows:
+            target, mode = row["target"], row["mutation"]
+            remaining.remove((target, mode))
+            scope = {"train-ticket/" + r["id"]: r["expected"] for r in tam["relations"]
+                     if "app-" + r["destination"] == target}
+            drift = {key for key, value in scope.items() if value == expected[mode]}
+            self.assertEqual(set(row["selected"].split()), set(scope))
+            self.assertEqual(set(row["modeledDrift"].split()), drift)
+            self.assertEqual(row["omitted"], "")
+            self.assertEqual(int(row["relation"]), len(scope))
+            self.assertEqual(row["full"], "216")
+            self.assertEqual(row["namespace"], "216")
+            self.assertEqual(row["runtimeExecuted"], "False")
+        self.assertFalse(remaining)
+        for saved, generated in zip(rows[:3], generate("train-ticket")):
+            self.assertEqual(saved, {k: str(v) for k, v in generated.items()})
