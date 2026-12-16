@@ -1,0 +1,237 @@
+{
+  "ec2Run": 48738106362,
+  "ec2Commit": "417010c3e1aa5a4041c2be4b2c5146eff8e63bec",
+  "archiveSha256": "9a6cef08408feb2f5a24493f7e6ec509ea56e7e5676800cc44992fcd0e1ae9a4",
+  "e1Summary": "e1-20261214144050-teastore-5.json",
+  "e1RawReplayed": false,
+  "diagnosticOnly": true,
+  "sourceCommit": "14648b79406db9be0cbbbc1620dd6a688b74109c",
+  "commonInputs": [
+    "inputs/app.json",
+    "inputs/baseline.json",
+    "inputs/connectivity.json",
+    "inputs/control-policies.json",
+    "inputs/controls.json",
+    "inputs/inventory.json",
+    "inputs/profile.json",
+    "inputs/tam.json"
+  ],
+  "exactCaseMatches": [
+    "equivalent-peer",
+    "extra-peer",
+    "peer-mismatch"
+  ],
+  "matchedStages": 12,
+  "mainPerEnvironment": 252,
+  "controlsPerEnvironment": 1260,
+  "ec2Stages": [
+    {
+      "artifact": "raw/baseline-01",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "17cddf4086ea443c83b8f6c416204806",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/baseline-02",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "8f488a8ba4624272a414241102317e89",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/baseline-03",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "348a38f607a44304a65bb143b5e2530f",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/equivalent-peer/before",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "d65fd2bfc99c495bbfc7e4f3596d86ee",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/equivalent-peer/mutant",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "e7b58f9db4644b6582fc12fffd1f2ca6",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/equivalent-peer/restored",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "bbaf56fcc4f64b13a7256b9d66d78df1",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/extra-peer/before",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "74caf598c5934f069886addc8e436c34",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/extra-peer/mutant",
+      "drift": {
+        "r015": "over-permission"
+      },
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "377ba206dd47470ea433b09da01c7e5c",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/extra-peer/restored",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "42705e789d764eb8bd77b2306fd567de",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/peer-mismatch/before",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "e28510e0410d47a9896164c3e976413c",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/peer-mismatch/mutant",
+      "drift": {
+        "r010": "under-permission"
+      },
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "1d2b51e6422d440ba38604eb276600be",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    },
+    {
+      "artifact": "raw/peer-mismatch/restored",
+      "drift": {},
+      "main": 21,
+      "controls": 105,
+      "probePods": 7,
+      "runId": "716ea7b1dd2e4676923811dd89dfcca1",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 600,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "100m"
+      }
+    }
+  ]
+}
