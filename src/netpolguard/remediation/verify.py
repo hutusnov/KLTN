@@ -125,9 +125,15 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
         execute(prefix + ['replace', '--dry-run=server', '-f', '-', '-o', 'json'], 'api-validation', replacement)
         result['apiAccepted'] = True
         touched = True
-        execute(prefix + ['replace', '-f', '-', '-o', 'json'], 'apply-candidate', replacement)
+        applied = json.loads(execute(prefix + ['replace', '-f', '-', '-o', 'json'], 'apply-candidate', replacement))
+        require(applied['metadata']['uid'] == original['metadata']['uid']
+                and applied['metadata']['resourceVersion'] and digest(policy(applied)) == proposal['afterSha256'],
+                'Applied policy differs from candidate')
         new_report = probe('after')
-        require(digest(policy(live('post-probe-policy'))) == proposal['afterSha256'], 'Candidate changed during measurement')
+        measured = live('post-probe-policy')
+        require(measured['metadata']['uid'] == applied['metadata']['uid']
+                and measured['metadata']['resourceVersion'] == applied['metadata']['resourceVersion']
+                and digest(policy(measured)) == proposal['afterSha256'], 'Candidate changed during measurement')
         require(other_policies('other-policies-after') == other_before, 'Other policies changed during verification')
         result.update(verdict(old_report, new_report, target))
         result['accepted'] = (result['completeEvidence'] and result['targetFixed'] and
@@ -143,8 +149,9 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                 require(current_digest in (proposal['afterSha256'], proposal['beforeSha256']),
                         'Concurrent policy edit; refusing overwrite')
                 if current_digest != proposal['beforeSha256']:
-                    restore = deepcopy(original)
-                    restore['metadata']['resourceVersion'] = current['metadata']['resourceVersion']
+                    # Keep metadata edits made by other writers while reverting our spec.
+                    restore = deepcopy(current)
+                    restore['spec'] = deepcopy(original['spec'])
                     execute(prefix + ['replace', '-f', '-', '-o', 'json'], 'restore-original', restore)
                 restored = live('restored-policy')
                 result['restored'] = (restored['metadata']['uid'] == original['metadata']['uid']

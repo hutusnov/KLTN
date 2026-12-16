@@ -141,6 +141,13 @@ class RemediationTests(unittest.TestCase):
                 path = Path(args[args.index('--output') + 1])
                 if after_fails and path.name == 'after':
                     return SimpleNamespace(returncode=3, stdout='', stderr='probe infrastructure failure')
+                if path.name == 'after' and rollback in ('annotation', 'recreated', 'changed-spec'):
+                    state['metadata']['resourceVersion'] = '3'
+                    state['metadata']['annotations'] = {'owner': 'lab'}
+                    if rollback == 'recreated':
+                        state['metadata']['uid'] = 'other-uid'
+                    if rollback == 'changed-spec':
+                        state['spec']['ingress'] = []
                 path.mkdir()
                 labels = {r['id']: 'match' for r in tam['relations']}
                 restored = path.name == 'restored'
@@ -171,6 +178,7 @@ class RemediationTests(unittest.TestCase):
                     self.assertEqual(value['metadata']['resourceVersion'], state['metadata']['resourceVersion'])
                     state = deepcopy(value)
                     state['metadata']['resourceVersion'] = str(int(state['metadata']['resourceVersion']) + 1)
+                    value = deepcopy(state)
             elif 'api-ingress' in args:
                 value = deepcopy(state)
             else:
@@ -195,6 +203,22 @@ class RemediationTests(unittest.TestCase):
 
         self.assertTrue(result['restoredStateProbed'])
         self.assertTrue(result['restoredStateMatches'])
+
+    def test_concurrent_metadata_invalidates_measurement_but_survives_restore(self):
+        result, changes = self.exercise_verifier(rollback='annotation')
+        self.assertFalse(result['accepted'])
+        self.assertIn('changed during measurement', result['error'])
+        self.assertTrue(result['restoredStateMatches'])
+        self.assertEqual(changes[-1]['metadata']['annotations'], {'owner': 'lab'})
+
+    def test_concurrent_spec_or_uid_change_prevents_overwrite(self):
+        for mode in ('recreated', 'changed-spec'):
+            with self.subTest(mode=mode):
+                result, changes = self.exercise_verifier(rollback=mode)
+                self.assertFalse(result['accepted'])
+                self.assertFalse(result['restored'])
+                self.assertIn('refusing overwrite', result['restoreError'])
+                self.assertEqual(len(changes), 1)
 
     def test_restored_policy_alone_is_insufficient(self):
         for mode in ('unexpected-match', 'extra-drift', 'reused', 'missing'):

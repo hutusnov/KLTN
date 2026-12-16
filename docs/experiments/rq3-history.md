@@ -86,3 +86,9 @@ python -m scripts.replay_rollback ../reconcile-main/results/shared-remediation-2
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-rollback.json rq3-rollback-local.json
 python -m unittest discover -s tests -p 'test_*remediation*.py'
 ~~~
+
+### Kiểm tra phiên bản chính sách trong lúc đo
+
+Ngày 17/12/2026, nhóm đối chiếu phản hồi khi áp dụng bản vá (apply-candidate.txt) với chính sách đọc sau khi thăm dò (post-probe-policy.txt). Ở cả hai ca trên, UID trùng với đối tượng ban đầu, resourceVersion giữ nguyên giữa hai lần đọc và nội dung chính sách khớp mã băm của bản vá. Đây là kiểm tra bổ sung trên hai ca theo quy tắc đã lưu, không tăng số ca và không xác nhận cho các đề xuất của mô hình.
+
+Trong bộ kiểm chứng cập nhật, nếu phiên bản chính sách đích thay đổi giữa hai mốc này, kết quả không được chấp nhận, kể cả khi chỉ thay đổi chú thích. Khi hoàn tác, chương trình giữ siêu dữ liệu hiện tại và khôi phục đặc tả ban đầu. Nếu đối tượng đã được tạo lại hoặc đặc tả khác cả bản gốc lẫn bản vá, chương trình từ chối ghi đè và ghi lỗi để người vận hành xử lý. Các tình huống thay đổi đồng thời mới được kiểm thử bằng phản hồi giả lập trong test_remediation.py.

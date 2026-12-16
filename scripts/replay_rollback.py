@@ -24,6 +24,13 @@ def verify_history(root, app):
     tam = read(folder / "tam.json")
     steps = {x["step"]: x["exitCode"] for x in read(folder / "verification.json")["commands"]}
     original = read(folder / "original-policy.json")
+    applied = read(folder / "apply-candidate.txt")
+    measured = read(folder / "post-probe-policy.txt")
+    check(original["metadata"]["uid"] == applied["metadata"]["uid"] == measured["metadata"]["uid"]
+          and applied["metadata"]["resourceVersion"]
+          and applied["metadata"]["resourceVersion"] == measured["metadata"]["resourceVersion"]
+          and digest(policy(applied)) == digest(policy(measured)) == proposal["afterSha256"],
+          "Candidate changed during measurement")
     restored = read(folder / "restored-policy.txt")
     final = read(folder / "post-restore-probe-policy.txt")
     check(original["metadata"]["uid"] == restored["metadata"]["uid"] == final["metadata"]["uid"]
@@ -49,7 +56,7 @@ def verify_history(root, app):
     check(classifications(reports["before"]) == classifications(reports["restored"]), "Rollback mismatch")
     return dict(application=app, method=history["method"], target=history["target"], attempts=attempts,
                 relations=history["relations"], distinctRuns=len(runs), unchangedOtherPolicies=len(peers[0]),
-                restoredStateMatches=True, **result)
+                candidateVersionStable=True, restoredStateMatches=True, **result)
 
 
 if __name__ == "__main__":
