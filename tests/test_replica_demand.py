@@ -18,7 +18,7 @@ class ReplicaDemandTests(unittest.TestCase):
 
     def test_reject_insufficient_room_for_replicas(self):
         app, tam, controls = load("teastore", 6)
-        limits = dict(memory="32Gi", pods="66")
+        limits = dict(cpu="16", memory="32Gi", pods="66")
         nodes = {"items": [{"status": {"conditions": [{"type": "Ready", "status": "True"}],
                                        "allocatable": limits}}]}
         def run():
@@ -43,3 +43,36 @@ class ReplicaDemandTests(unittest.TestCase):
         witness["namespace"] = "wrong-namespace"
         with self.assertRaisesRegex(ValidationError, "Missing Deployment"):
             full_matrix_demand(app["items"], tam, controls)
+
+    def test_cpu_bound_ignores_reserved_nodes_and_counts_pending_requests(self):
+        app, tam, controls = load("train-ticket", 1)
+        def node(name, cpu, taints):
+            return {"metadata": {"name": name}, "spec": {"taints": taints},
+                    "status": {"conditions": [{"type": "Ready", "status": "True"}],
+                               "allocatable": {"cpu": cpu, "memory": "20Gi", "pods": "150"}}}
+        worker = node("worker", "5814m", [])
+        nodes = {"items": [worker, node("reserved", "32", [{"effect": "NoSchedule"}])]}
+        pods = {"items": [{"spec": {"nodeName": "reserved", "containers": [{"resources": {"requests": {"cpu": "8"}}}]}},
+                          {"spec": {"containers": [{"resources": {"requests": {"cpu": "0.1"}}}]}}]}
+        def run():
+            return resource_preflight(nodes, pods, app["items"], tam, 1024, controls=controls)
+        result = run()
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["excludedNodes"], ["reserved"])
+        self.assertEqual(result["cpuShortfallMilli"], 1)
+        self.assertEqual(result["probeCpuMilli"], 200)
+        self.assertEqual(result["existingCpuMilli"], 100)
+        worker["status"]["allocatable"]["cpu"] = "5815m"
+        self.assertTrue(run()["passed"])
+
+    def test_persistent_init_and_overhead(self):
+        from netpolguard.experiments.runner import cpu_milli, pod_request
+        spec = {"initContainers": [{"restartPolicy": "Always", "resources": {"requests": {"cpu": "100m"}}},
+                                   {"resources": {"requests": {"cpu": "0.8"}}}],
+                "containers": [{"resources": {"requests": {"cpu": "0.5"}}}], "overhead": {"cpu": "10m"}}
+        self.assertEqual(pod_request(spec, "cpu"), 910)
+        spec["containers"][0]["resources"]["requests"]["cpu"] = "1"
+        self.assertEqual(pod_request(spec, "cpu"), 1110)
+        for invalid in ["-1", "0.0001", "NaN", "2Gi"]:
+            with self.assertRaises(ValidationError):
+                cpu_milli(invalid)

@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from netpolguard.experiments.runner import resource_bound, resource_preflight, validate_bundle
+from netpolguard.experiments.runner import resource_preflight, validate_bundle
 from netpolguard.oam import tam_digest
 from scripts.score_single_node import read, check
 from scripts.single_node_scale import ROOT, PROFILES, estimate, load
@@ -19,12 +19,15 @@ def historical():
     before = read(PRIOR / "inputs/tam.json")
     check(current["app"] == read(PRIOR / "inputs/app.json") and
           current["controls"] == read(PRIOR / "inputs/controls.json"), PRIOR)
+    snapshots = []
+    for number, resource in [(2, "nodes"), (3, "pods")]:
+        item = read(PRIOR / f"raw/commands/{number:06d}.json")
+        check(item["exitCode"] == 0 and resource in item["command"], resource)
+        snapshots.append(json.loads(item["stdout"]))
     versions = []
     for tam in (before, current["tam"]):
-        result = resource_bound(current["app"]["items"], tam, old["headroomMi"],
-                                controls=current["controls"], capacity=old["allocatableMi"],
-                                used=old["existingRequestsMi"], existing_pods=old["existingPods"],
-                                pod_capacity=old["podCapacity"], ready=old["podCapacity"] > 0)
+        result = resource_preflight(*snapshots, current["app"]["items"], tam,
+                                    old["headroomMi"], controls=current["controls"])
         versions.append(dict(tamSha256=tam_digest(tam), relations=len(tam["relations"]), preflight=result))
     for k, v in old.items():
         if k != "limit":
@@ -50,6 +53,7 @@ def profiles():
             check((demand["additionalPods"], demand["probePods"], demand["plannedPodPairs"],
                    demand["requiredAdditionalMi"]) == (row["totalPods"], row["probePods"],
                    row["primaryAttempts"], row["memoryMi"]), (app, size))
+            check(demand["requiredAdditionalCpuMilli"] == row["cpuMilli"], (app, size))
             del row["exceeds"]
             yield dict(replicaSetting=size, tamSha256=tam_digest(tam), **row)
 

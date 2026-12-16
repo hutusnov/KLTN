@@ -10,10 +10,19 @@
 | Pod ứng dụng + hỗ trợ | 68 + 3 | 68 + 3 |
 | Pod thăm dò | 38 | 40 |
 | Số vị trí cần thêm | 109 | 111 |
+| CPU cần thêm theo yêu cầu khai báo (m) | 5.705 | 5.715 |
 | Yêu cầu bộ nhớ có dự phòng (MiB) | 8.680 | 8.712 |
 | Vị trí thiếu nếu vẫn có 34 Pod trên nút 110 chỗ | 33 | 35 |
 
 Hai TAM cùng ghi s4-candidate-1 nên cần dùng SHA-256 để phân biệt. Bản hiện tại bổ sung ts-delivery-service tới ts-delivery-mongo và ts-notification-service tới ts-notification-mongo qua TCP 27017. Cả hai là nguồn mới, mỗi nguồn có một bản sao. [Căn cứ tĩnh](../../benchmarks/applications/train-ticket/generated/connectivity.json) cần được xác nhận khi chạy. Cột hiện tại là phép tính lại trên dung lượng cũ. Không gán trạng thái đã thử cho bản 216 quan hệ.
+
+## Đối chiếu CPU trên bản chụp nút cũ
+
+Bước kiểm tra ban đầu chỉ xét số vị trí Pod và bộ nhớ. Khi tính lại từ [thông số nút](../../results/s4-train-ticket-20261020-01/raw/commands/000002.json) và [danh sách Pod](../../results/s4-train-ticket-20261020-01/raw/commands/000003.json), nút có 16000m CPU có thể cấp phát và các Pod đã yêu cầu 2715m. Phần còn lại theo khai báo là 13285m. Với TAM 216 quan hệ, ứng dụng và thành phần hỗ trợ cần 5515m, 40 Pod thăm dò cần 200m. Tổng yêu cầu mới là 5715m. Số liệu CPU của cả hai cột là phép tính lại, không phải mức sử dụng đo được.
+
+Nếu giữ nguyên toàn bộ tải đã có trên nút này, để chứa cấu hình hiện tại cần tổng cộng ít nhất 145 vị trí Pod, 10.762 MiB bộ nhớ có thể cấp phát (đã gồm 1.024 MiB dự phòng) và 8430m CPU có thể cấp phát. Đây là ngưỡng tổng cho bản chụp cụ thể. Không dùng trực tiếp làm cấu hình máy ảo hoặc yêu cầu cho từng nút. Cụm mới cần tính lại phần tài nguyên nền của chính cụm đó.
+
+Cách tính dựa trên [đơn vị CPU trong Kubernetes](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu) và [yêu cầu tài nguyên hiệu dụng của Pod](https://kubernetes.io/docs/concepts/resource-management/effective-pod-requests-limits/). Mã xét các giai đoạn khởi tạo, thành phần tiếp tục chạy cùng ứng dụng và chi phí bổ sung khai báo cho Pod. Với bộ thử hiện tại, bỏ qua nút chưa sẵn sàng, bị khóa lập lịch hoặc mang taint NoSchedule hay NoExecute. Vẫn trừ yêu cầu của Pod đang chờ phân bổ. Phép tính tổng chưa xác nhận khả năng bố trí trên từng nút, đặc biệt khi Pod thăm dò phải chạy cùng nút với nguồn. Chưa tính tải khởi động đồng thời, dung lượng đĩa hoặc thay đổi do chính sách cấp phát mặc định của cụm mới.
 
 ## Dự toán từng ứng dụng
 
@@ -36,7 +45,7 @@ Nút 110 chỗ không đủ cho Train Ticket ngay cả khi chưa cộng Pod hệ
 
 Bộ thực thi tạo một Pod thăm dò cho mỗi bản sao nguồn và nguồn đối chứng khai báo trong listenerSource. Nếu cùng nguồn xuất hiện trong nhiều quan hệ thì chỉ tính một lần mỗi bản sao. Mỗi Pod thăm dò yêu cầu 5m CPU và 16 MiB. Với từng quan hệ, số cặp bằng số bản sao nguồn nhân số bản sao đích. Dự toán dùng một lần thử chính và năm lần đối chứng cho mỗi cặp. Việc thay đổi số lần thử không làm tăng số Pod thăm dò đồng thời theo công thức này.
 
-[Kiểm tra trước triển khai](../../src/netpolguard/experiments/runner.py) xét tổng yêu cầu bộ nhớ và vị trí Pod cho các Deployment. Trước khi sửa, bộ kiểm tra đếm mã nguồn duy nhất và dùng tên nguồn đối chứng cố định nên có thể bỏ sót bản sao. Thay đổi này chỉ ảnh hưởng dự toán cho lần chạy mới. Gói 180 cặp EC2 được giữ riêng. [Dữ liệu chi tiết](replica-demand.json) ghi số bản sao từng dịch vụ và mã băm TAM.
+[Kiểm tra trước triển khai](../../src/netpolguard/experiments/runner.py) xét tổng yêu cầu CPU, bộ nhớ và vị trí Pod cho các Deployment. Trước khi sửa, bộ kiểm tra đếm mã nguồn duy nhất và dùng tên nguồn đối chứng cố định nên có thể bỏ sót bản sao. Thay đổi này chỉ ảnh hưởng dự toán cho lần chạy mới. Gói 180 cặp EC2 được giữ riêng. [Dữ liệu chi tiết](replica-demand.json) ghi số bản sao từng dịch vụ và mã băm TAM.
 
 ~~~powershell
 $env:PYTHONPATH = 'src'

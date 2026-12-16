@@ -96,14 +96,14 @@ class ExperimentTests(unittest.TestCase):
     def test_memory_units_and_train_resource_gate(self):
         self.assertEqual(memory_mi('1Gi'), 1024)
         self.assertEqual(memory_mi('1024Ki'), 1)
-        nodes = {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'memory': '8Gi', 'pods': '110'}}}]}
+        nodes = {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'cpu': '16', 'memory': '8Gi', 'pods': '110'}}}]}
         data = validate_bundle(ROOT / 'benchmarks/applications/train-ticket/generated')
         result = resource_preflight(nodes, {'items': []}, data['app']['items'], data['tam'], 1024, controls=data['controls'])
         self.assertFalse(result['passed'])
         self.assertEqual(result['applicationRequestsMi'], 7048)
 
     def test_pod_capacity_is_independent_of_memory(self):
-        nodes = {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'memory': '100Gi', 'pods': '5'}}}]}
+        nodes = {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'cpu': '16', 'memory': '100Gi', 'pods': '5'}}}]}
         result = resource_preflight(nodes, {'items': []}, self.data['app']['items'], self.data['tam'], 1024, controls=self.data['controls'])
         self.assertFalse(result['passed'])
 
@@ -173,7 +173,7 @@ class ExperimentTests(unittest.TestCase):
             experiment.kubectl = Mock(return_value=Mock(stdout=json.dumps({'metadata': {'uid': 'created'}})))
             def get(args):
                 if args[1] == 'nodes':
-                    return {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'memory': '100Gi', 'pods': '1000'}}}]}
+                    return {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'cpu': '16', 'memory': '100Gi', 'pods': '1000'}}}]}
                 if args[1] == 'networkpolicy':
                     return {'items': current + self.data['control-policies']['items']}
                 return {'items': []}

@@ -1,6 +1,7 @@
 """Experiment lifecycle. Missing evidence, rollback errors and partial observations never pass."""
 from copy import deepcopy
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 import hashlib
 import importlib.metadata
 import json
@@ -45,10 +46,36 @@ def memory_mi(value):
     return float(value) / 1048576
 
 
-def pod_request(spec):
-    normal = sum(memory_mi(c.get('resources', {}).get('requests', {}).get('memory', 0)) for c in spec.get('containers', []))
-    init = max([memory_mi(c.get('resources', {}).get('requests', {}).get('memory', 0)) for c in spec.get('initContainers', [])] or [0])
-    return max(normal, init) + memory_mi(spec.get('overhead', {}).get('memory', 0))
+def cpu_milli(value):
+    """Handle the whole-core and millicore quantities used by our fixtures."""
+    text = str(value)
+    try:
+        amount = Decimal(text[:-1]) if text.endswith('m') else Decimal(text) * 1000
+    except InvalidOperation as exc:
+        raise ValidationError('Unsupported CPU request') from exc
+    require(amount.is_finite() and 0 <= amount <= 2**63 - 1 and amount == amount.to_integral_value(),
+            'Unsupported CPU request')
+    return int(amount)
+
+
+def pod_request(spec, resource='memory'):
+    parse = {'cpu': cpu_milli, 'memory': memory_mi}[resource]
+
+    def request(container):
+        values = container.get('resources', {})
+        default = values.get('limits', {}).get(resource, 0)
+        return parse(values.get('requests', {}).get(resource, default))
+
+    # Earlier restartable init containers remain active in subsequent phases.
+    persistent = peak = 0
+    for container in spec.get('initContainers', []):
+        quantity = request(container)
+        peak = max(peak, persistent + quantity)
+        if container.get('restartPolicy') == 'Always':
+            persistent += quantity
+    steady = persistent + sum(request(c) for c in spec.get('containers', []))
+    demand = max(steady, peak, request(spec))
+    return demand + parse(spec.get('overhead', {}).get(resource, 0))
 
 
 def full_matrix_demand(app, tam, controls):
@@ -74,13 +101,29 @@ def full_matrix_demand(app, tam, controls):
 
 
 def resource_preflight(nodes, pods, app, tam, headroom, *, controls):
-    ready = [n for n in nodes['items'] if not n.get('spec', {}).get('unschedulable') and any(c['type'] == 'Ready' and c['status'] == 'True' for c in n['status']['conditions'])]
-    active = [p for p in pods['items'] if p.get('status', {}).get('phase') not in ('Succeeded', 'Failed')]
+    # The benchmark Deployments carry no tolerations for dedicated nodes.
+    ready = [n for n in nodes['items'] if not n.get('spec', {}).get('unschedulable')
+             and not any(t['effect'] in ('NoSchedule', 'NoExecute') for t in n.get('spec', {}).get('taints', []))
+             and any(c['type'] == 'Ready' and c['status'] == 'True' for c in n['status']['conditions'])]
+    excluded = {n['metadata']['name'] for n in nodes['items'] if n not in ready and n.get('metadata', {}).get('name')}
+    active = [p for p in pods['items'] if p.get('status', {}).get('phase') not in ('Succeeded', 'Failed')
+              and p['spec'].get('nodeName') not in excluded]
     capacity = sum(memory_mi(n['status']['allocatable']['memory']) for n in ready)
     used = sum(pod_request(p['spec']) for p in active)
     pod_capacity = sum(int(n['status']['allocatable']['pods']) for n in ready)
-    return resource_bound(app, tam, headroom, controls=controls, capacity=capacity, used=used,
+    result = resource_bound(app, tam, headroom, controls=controls, capacity=capacity, used=used,
                           existing_pods=len(active), pod_capacity=pod_capacity, ready=bool(ready))
+    cpu_capacity = sum(cpu_milli(n['status']['allocatable'].get('cpu', 0)) for n in ready)
+    cpu_used = sum(pod_request(p['spec'], 'cpu') for p in active)
+    cpu_app = sum(pod_request(d['spec']['template']['spec'], 'cpu') * d['spec'].get('replicas', 1)
+                  for d in app if d['kind'] == 'Deployment')
+    cpu_probes = result['probePods'] * 5
+    cpu_gap = max(0, cpu_used + cpu_app + cpu_probes - cpu_capacity)
+    result.update(excludedNodes=sorted(excluded), allocatableCpuMilli=cpu_capacity, existingCpuMilli=cpu_used,
+                  applicationCpuMilli=cpu_app, probeCpuMilli=cpu_probes,
+                  requiredAdditionalCpuMilli=cpu_app + cpu_probes, cpuShortfallMilli=cpu_gap)
+    result['passed'] = result['passed'] and not cpu_gap
+    return result
 
 
 def resource_bound(app, tam, headroom, *, controls, capacity, used, existing_pods, pod_capacity, ready):
@@ -322,7 +365,7 @@ class Experiment:
             resources = resource_preflight(nodes, pods, self.data['app']['items'], self.data['tam'], self.data['profile']['minimumHeadroomMi'],
                                            controls=self.data['controls'])
             save(self.out / 'preflight-resources.json', resources)
-            require(resources['passed'], 'Insufficient aggregate memory or Pod capacity; application was not deployed')
+            require(resources['passed'], 'Insufficient aggregate CPU, memory or Pod capacity; application was not deployed')
             require(not self.get(['get', 'namespace', '--field-selector', 'metadata.name=' + self.ns])['items'], 'Namespace already exists; refusing adoption')
             namespace = {'apiVersion': 'v1', 'kind': 'Namespace', 'metadata': {'name': self.ns, 'annotations': {'netpolguard.io/experiment-run': self.run_id}}}
             self.creation_attempted = True
