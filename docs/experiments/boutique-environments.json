@@ -1,0 +1,234 @@
+{
+  "application": "online-boutique",
+  "diagnosticOnly": true,
+  "eksArchiveReplayed": false,
+  "eksSummarySha256": "0a5e03a2979e975bcff4795d63e451feb2e61961f80928647f2afc13e7227b3e",
+  "ec2BlockBaselines": {
+    "rq-scale-small-20261212-01": [
+      {},
+      {},
+      {}
+    ],
+    "rq-scale-small-20261212-02": [
+      {},
+      {},
+      {}
+    ],
+    "rq-scale-small-20261212-03": [
+      {},
+      {},
+      {}
+    ],
+    "rq-scale-small-20261212-04": [
+      {},
+      {},
+      {}
+    ],
+    "rq-scale-small-20261212-05": [
+      {},
+      {},
+      {}
+    ]
+  },
+  "cases": [
+    {
+      "case": "peer-mismatch",
+      "afterSha256": "b9c4729327fda637059488f3983ac07f756ba6e8beaa5bfa769111952154ab52",
+      "eksSummary": [
+        {},
+        {
+          "r008": "under-permission"
+        },
+        {}
+      ],
+      "localWindows": [
+        {},
+        {
+          "r008": "under-permission"
+        },
+        {}
+      ],
+      "localMatchesSummary": true,
+      "ec2Small": [
+        {
+          "block": "rq-scale-small-20261212-01",
+          "caseFolder": "case07",
+          "round": 1,
+          "during": {
+            "r008": "under-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-02",
+          "caseFolder": "case04",
+          "round": 2,
+          "during": {
+            "r008": "under-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-03",
+          "caseFolder": "case10",
+          "round": 3,
+          "during": {
+            "r008": "under-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-04",
+          "caseFolder": "case07",
+          "round": 4,
+          "during": {
+            "r008": "under-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-05",
+          "caseFolder": "case03",
+          "round": 5,
+          "during": {
+            "r008": "under-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        }
+      ]
+    },
+    {
+      "case": "equivalent-peer",
+      "afterSha256": "66306b1c27084ab75d02938db1cd1673011632f4bf94c5946dcc44e2752637a2",
+      "eksSummary": [
+        {},
+        {},
+        {}
+      ],
+      "localWindows": [
+        {},
+        {},
+        {}
+      ],
+      "localMatchesSummary": true,
+      "ec2Small": [
+        {
+          "block": "rq-scale-small-20261212-01",
+          "caseFolder": "case17",
+          "round": 1,
+          "during": {},
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-02",
+          "caseFolder": "case07",
+          "round": 2,
+          "during": {},
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-03",
+          "caseFolder": "case07",
+          "round": 3,
+          "during": {},
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-04",
+          "caseFolder": "case12",
+          "round": 4,
+          "during": {},
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-05",
+          "caseFolder": "case11",
+          "round": 5,
+          "during": {},
+          "restored": {},
+          "matchesSummary": true
+        }
+      ]
+    },
+    {
+      "case": "extra-peer",
+      "afterSha256": "e7d33529f664c44a21c0274448bd1359e32f674f7536f615dfa2542b4ad898bf",
+      "eksSummary": [
+        {},
+        {
+          "r017": "over-permission"
+        },
+        {}
+      ],
+      "localWindows": [
+        {},
+        {
+          "r017": "over-permission"
+        },
+        {}
+      ],
+      "localMatchesSummary": true,
+      "ec2Small": [
+        {
+          "block": "rq-scale-small-20261212-01",
+          "caseFolder": "case06",
+          "round": 1,
+          "during": {
+            "r017": "over-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-02",
+          "caseFolder": "case01",
+          "round": 2,
+          "during": {
+            "r017": "over-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-03",
+          "caseFolder": "case15",
+          "round": 3,
+          "during": {
+            "r017": "over-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-04",
+          "caseFolder": "case00",
+          "round": 4,
+          "during": {
+            "r017": "over-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        },
+        {
+          "block": "rq-scale-small-20261212-05",
+          "caseFolder": "case08",
+          "round": 5,
+          "during": {
+            "r017": "over-permission"
+          },
+          "restored": {},
+          "matchesSummary": true
+        }
+      ]
+    }
+  ]
+}
