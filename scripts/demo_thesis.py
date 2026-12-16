@@ -101,6 +101,51 @@ def selection():
     print("  Đây chỉ là kế hoạch. Không có kết quả kết nối từ ví dụ này.")
 
 
+def demo_pair():
+    with (DOCS / "ec2-180/pairs.csv").open(encoding="utf8") as f:
+        row, = [r for r in csv.DictReader(f) if r["profile"] == "small" and r["round"] == "1"
+                and r["application"] == "teastore" and r["case"] == "missing-rule"]
+    return row
+
+
+def ec2_case(path):
+    data, row = read(path), demo_pair()
+    check(digest(data) == "5f34b236f317d3cbfadcba1ab9e74fc7b75c3e329222ccebaea15ad7fb3c8c93",
+          "EC2 replay data changed")
+    replay = data["replay"]
+    check(all(replay[k] == row[k] for k in ("profile", "round", "application", "case", "block"))
+          and replay["archive"] == f"case{int(row['index']):02}" and replay["runtimeS2"] is False,
+          "Wrong replay")
+    reports = {}
+    for app in ("teastore", "online-boutique"):
+        raw = data["apps"][app]
+        result = compare(raw["tam"], raw["oam"])
+        check(not result["issues"] and raw["oam"]["strategy"] == "full-matrix"
+              and result["summary"]["coverage"] == 1, app)
+        reports[app] = result
+    drift = {a + "/" + r["relationId"]: r["classification"] for a, report in reports.items()
+             for r in report["relations"] if r["classification"] != "match"}
+    check(drift == {"teastore/r010": "under-permission"}
+          and replay["selected"] == "teastore/r010 teastore/r015", "Different relations")
+    selected = set(replay["selected"].split())
+    probes = [a + "/" + p["relationId"] for a, d in data["apps"].items() for p in d["oam"]["plan"]]
+    check(len(probes) == int(row["full_attempts"]) == replay["fullAttempts"]
+          and sum(k in selected for k in probes) == replay["projectedAttempts"], "Probe count")
+    print("\nRQ2 | TeaStore, quy mô nhỏ, vòng 1, ca xóa quy tắc cho phép vào teastore-auth")
+    for app, report in reports.items():
+        stats = report["summary"]
+        print(f"  {app}: {stats['match']}/{stats['totalRelations']} quan hệ khớp theo OAM toàn ma trận")
+        for r in report["relations"]:
+            if app + "/" + r["relationId"] in selected:
+                expected = "cho phép" if r["expected"] == "allow" else "từ chối"
+                print(f"    {r['relationId']} {r['source']} -> {r['destination']}:{r['port']}/{r['protocol']}"
+                      f" | kỳ vọng {expected} | {LABELS[r['classification']]}")
+    print(f"  Đã đo: toàn ma trận {len(probes)} lần ({float(row['full_seconds']):.2f} giây), "
+          f"S1 {row['change_attempts']} lần ({float(row['change_seconds']):.2f} giây).")
+    print(f"  S2 dự kiến {replay['projectedAttempts']} lần cho hai quan hệ trên. Chưa đo thời gian S2.")
+    print("  Số lần chỉ tính kết nối chính. Đây là một cặp minh họa, nhãn sơ bộ.")
+
+
 def totals():
     print("\n5. RQ2 | 180 cặp EC2 đo toàn ma trận và S1, nhãn sơ bộ")
     with (DOCS / "ec2-180/pairs.csv").open(encoding="utf8") as f:
@@ -120,11 +165,14 @@ def totals():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
-    parser.add_argument("--case", choices=(*CASES, "both", "plans"), default="blocked")
+    parser.add_argument("--case", choices=(*CASES, "both", "plans", "ec2"), default="blocked")
     parser.add_argument("--pause", action="store_true")
     args = parser.parse_args()
     print("NETPOLGUARD | Phát lại ngoại tuyến. Không gọi dịch vụ, không sửa cụm.")
-    if args.case != "plans":
+    if args.case == 'ec2':
+        ec2_case(args.data / 'ec2.json')
+        return
+    if args.case != 'plans':
         for case in CASES if args.case == "both" else [args.case]:
             example(args.data, case, args.pause)
             if args.pause:

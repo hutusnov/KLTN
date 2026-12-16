@@ -46,3 +46,11 @@ python -m venv .venv
 ~~~
 
 Có thể đặt NPG_PYTHON trỏ tới trình thông dịch đã cài đủ phụ thuộc. Riêng phần lập kế hoạch và thống kê có thể chạy từ kho mã với PYTHONPATH=src bằng `python -m scripts.demo_thesis --case plans`, không cần các OAM gốc.
+
+## Ca bổ sung RQ2 trên dữ liệu EC2
+
+Trong gói có data/ec2.json, chạy .\Demo.cmd --case ec2. Để tạo lại gói, thêm tham số --ec2 ../reconcile-main/results vào cuối lệnh đóng gói ở trên và chọn thư mục đầu ra mới. Chương trình kiểm tra mã băm gói ca và tệp đầu vào, lập lại kế hoạch S2 khi đóng gói, sau đó đọc lại TAM và OAM toàn ma trận khi trình diễn.
+
+Chọn ca đầu tiên của TeaStore ở quy mô nhỏ, vòng 1, mã case00 trong rq-scale-small-20261212-01. Khi xóa quy tắc cho phép, giao diện web mất kết nối đến dịch vụ xác thực (r010), còn nguồn bên ngoài vẫn bị chặn đúng yêu cầu (r015). Online Boutique khớp cả 27 quan hệ trong lần đo toàn ma trận. S1 chỉ kiểm tra TeaStore. S2 dự kiến chọn hai quan hệ đến dịch vụ xác thực, gồm bốn cặp Pod của r010 và hai cặp của r015. Mỗi cặp thử một lần trong cấu hình này.
+
+Toàn ma trận mất 193,09 giây cho 83 lần thử chính. S1 mất 185,59 giây cho 56 lần. Mức giảm số lần thử là 32,53%, thời gian chỉ giảm 3,88% trong cặp này. Thời gian toàn nhánh còn gồm khởi động, kiểm tra điều kiện, đối chứng và dọn dẹp. Không ngoại suy thời gian S2 từ sáu lần thử dự kiến.

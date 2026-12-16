@@ -21,3 +21,13 @@ class DemoTests(unittest.TestCase):
             totals()
         for expected in ("9/9", "4/9", "23.71%", "31.73%", "Chưa đo thời gian S2"):
             self.assertIn(expected, out.getvalue())
+
+    def test_ec2_example_uses_one_pinned_pair(self):
+        from scripts.demo_thesis import demo_pair, ec2_case
+        from unittest.mock import patch
+        row = demo_pair()
+        self.assertEqual((row["block"], row["index"]), ("rq-scale-small-20261212-01", "0"))
+        self.assertEqual((row["full_attempts"], row["change_attempts"]), ("83", "56"))
+        with patch("scripts.demo_thesis.read", return_value={"apps": {}}):
+            with self.assertRaisesRegex(ValueError, "replay data changed"):
+                ec2_case(None)

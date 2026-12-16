@@ -11,7 +11,26 @@ def copy(src, dst):
     shutil.copyfile(src, dst)
 
 
-def package(reference, model, out):
+def package_ec2(source, out):
+    import json
+    from scripts.demo_thesis import demo_pair, ec2_case
+    from scripts.replay_s2_ec2 import ROOT as evidence, records, replay, APPS, read
+
+    row = demo_pair()
+    hashes = {"small": read(evidence / "small-archives.json")["archives"]}
+    result = replay(row, source, hashes)
+    archive = result["archive"]
+    raw = records(source / row["block"] / archive / "data.tar.xz", f"out/{archive}/")
+    data = {"replay": result, "apps": {}}
+    for app in APPS:
+        data["apps"][app] = {name: raw[f"full-matrix/{app}/{name}.json"] for name in ("tam", "oam")}
+    path = out / "data" / "ec2.json"
+    with path.open("x", encoding="utf8") as f:
+        json.dump(data, f, ensure_ascii=False)
+    ec2_case(path)
+
+
+def package(reference, model, out, ec2=None):
     out.mkdir()
     for name, src, method in (("rule", reference, "rule-based"), ("model", model, "model-import")):
         for case in CASES:
@@ -19,6 +38,9 @@ def package(reference, model, out):
             measured(src / folder, case, method)
             for f in ("tam.json", "proposal.json", "before/oam.json", "after/oam.json"):
                 copy(src / folder / f, out / "data" / name / folder / f)
+    if ec2 is not None:
+        package_ec2(ec2, out)
+        copy(ROOT / 'scripts/Demo-RQ2.cmd', out / 'Demo-RQ2.cmd')
     for f in ("scripts/demo_thesis.py", "scripts/rq2_synthetic.py", "scripts/score_single_node.py",
               "docs/experiments/ec2-180/pairs.csv", "docs/experiments/rq3-history.json",
               "docs/demo-thesis.md", "scripts/Demo.cmd"):
@@ -35,5 +57,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("reference", "model", "output"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--ec2", type=Path)
     args = parser.parse_args()
-    package(args.reference, args.model, args.output)
+    package(args.reference, args.model, args.output, args.ec2)
