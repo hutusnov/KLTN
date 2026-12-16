@@ -133,6 +133,7 @@ class IntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             folder = Path(td)
             save(folder / "after.json", after)
+            save(folder / "order.json", {"order": [FULL, S2]})
             for strategy, seconds in ((FULL, 10), (S2, 8)):
                 root = folder / strategy / "example"
                 root.mkdir(parents=True)
@@ -166,17 +167,25 @@ class IntegrationTests(unittest.TestCase):
                 oam = to_oam(self.tam, e, config, relation_ids=ids, strategy=strategy)
                 report = compare(self.tam, oam)
                 report["orchestration"] = {"exitCode": report["exitCode"]}
+                e["stageSeconds"] = {"probeWindow": 4 if strategy == FULL else 5}
                 for key, obj in [("logical-plan", plan), ("tam", self.tam), ("evidence", e),
                                  ("oam", oam), ("report", report)]:
                     save(root / (key + ".json"), obj)
                 save(root.parent / "example.time.json", {"exit": report["exitCode"], "elapsed": seconds-1})
-                save(root.parent / "elapsed.json", {"wallSeconds": seconds})
+                tick = 1 if strategy == FULL else 12
+                save(root.parent / "elapsed.json", {"wallSeconds": seconds,
+                     "startMonotonic": tick, "endMonotonic": tick + seconds})
             args = folder, before, {"example": self.tam}
             result = audit(*args)
             self.assertEqual(result["attempts"], {FULL: 3, S2: 1})
             self.assertEqual(report["exitCode"], 3)
             self.assertIsNone(result["sameDirectionRecall"])
             self.assertAlmostEqual(result["timeReductionPct"], 20)
+            self.assertEqual(result["probeWindowReductionPct"], {"example": -25})
+            save(folder / "order.json", {"order": [S2, FULL]})
+            with self.assertRaisesRegex(ValueError, "incorrect order"):
+                audit(*args)
+            save(folder / "order.json", {"order": [FULL, S2]})
             from scripts.audit_paired_identity import identity
             subset = dict(self.tam, relations=[r for r in self.tam["relations"] if r["id"] in ids])
             for field, expected_error in [("namespace", "Original namespace"), ("identity", "Cilium identity"),

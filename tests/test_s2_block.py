@@ -82,3 +82,27 @@ class BlockTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.block.execute(1, 17, 2)
         self.assertFalse(self.dest.exists())
+
+    def test_probe_window_is_not_zero_for_skipped_app(self):
+        from scripts.audit_s2_pair import probe_window
+        self.assertIsNone(probe_window({"status": "not-run", "samples": []}, 2))
+        for invalid in (None, 0, -1, True, float("nan"), 2.1):
+            with self.assertRaisesRegex(ValueError, "Invalid probe window"):
+                probe_window({"samples": [{}], "stageSeconds": {"probeWindow": invalid}}, 2)
+
+    def test_runner_order_and_elapsed_audit(self):
+        import json
+        from scripts.audit_s2_pair import branch_times
+        self.dest.mkdir()
+        (self.dest / "order.json").write_text(json.dumps({"order": [S2, FULL]}))
+        with (patch.object(self.block, "probe"),
+              patch("scripts.run_s2_block.time.monotonic", side_effect=[10, 12, 13, 16])):
+            for strategy in (S2, FULL):
+                self.block.run_strategy(self.dest / strategy, strategy)
+        self.assertEqual(list(branch_times(self.dest)), [S2, FULL])
+        path = self.dest / FULL / "elapsed.json"
+        data = read(path)
+        data["wallSeconds"] += 1
+        path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "Inconsistent branch clock"):
+            branch_times(self.dest)

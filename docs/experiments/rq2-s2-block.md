@@ -39,3 +39,17 @@ Chỉ số ca bắt đầu từ 0 đến 17 trong từng vòng 1 đến 5. Chọ
 - Ba lượt toàn ma trận ban đầu phải khớp với TAM. Mỗi ca chạy lần lượt hai chiến lược theo lịch, mỗi chiến lược gọi hai tiến trình ứng dụng song song. `elapsed.json` tính thời gian thực của cả nhánh, gồm khởi động tiến trình và lập kế hoạch. Không cộng hai thời gian ứng dụng và không tính triển khai, khôi phục vào thời gian nhánh.
 - Chỉ dùng `caseNN/verified.json` khi đã kiểm tra kết quả, số lần thử và khôi phục toàn ma trận. `complete.json` chỉ xác nhận xong phần lịch đã yêu cầu. Mọi ca lỗi giữ lại riêng để báo cáo, tránh chỉ chọn lượt nhanh nhất. Mã 3 do bỏ qua một phần TAM không phải kết luận CI đạt.
 - Xem [quy tắc chấm từng cặp](rq2-replay.md) và [cấu hình đo](ec2-reproduction.md). Không gộp với kết quả lịch sử S1. Khi tổng hợp, báo riêng theo ứng dụng và quy mô, giữ cả cặp có thời gian tăng và các ca không có sai lệch.
+
+## Hai thước đo thời gian trong verified.json
+
+- strategyWallSeconds là thời gian toàn nhánh. Bộ chạy dùng cùng đồng hồ đơn điệu của tiến trình điều phối để ghi startMonotonic và endMonotonic. Khi kiểm tra lại, hai khoảng phải có độ dài dương, khớp wallSeconds và không chồng lấn theo thứ tự trong order.json. Chỉ so sánh các mốc trong cùng một lần chạy của tiến trình.
+- probeWindowSeconds là thời gian của bước probe theo từng ứng dụng, từ sau kiểm tra sẵn sàng đến trước kiểm tra ổn định sau đo. Khoảng này gồm cả phép thử đối chứng và thời gian chờ giữa các lần thử. Mỗi giá trị phải dương và không vượt thời gian tiến trình tương ứng. Hai ứng dụng chạy song song nên không cộng các khoảng này để suy ra thời gian toàn nhánh.
+- timeReductionPct tính trên toàn nhánh. probeWindowReductionPct tính riêng từng ứng dụng. Cả hai dùng 100 × (1 − thời gian S2 / thời gian toàn ma trận) trong cùng cặp. Giữ giá trị âm. Ứng dụng không được thăm dò có cửa sổ và tỷ lệ giảm bằng null. Khi báo trung vị theo ứng dụng cần nêu số cặp có đủ hai cửa sổ và số cặp bỏ qua.
+- Tệp cũ chỉ có wallSeconds không đủ bằng chứng để kiểm tra lại thứ tự theo cách này. Không điền bù thời điểm hoặc áp dụng tiêu chí mới hồi tố cho 180 cặp S1.
+
+Kiểm tra ngoại tuyến bằng hai lệnh sau. Các thời gian trong bài kiểm thử là dữ liệu giả lập.
+
+~~~powershell
+python -m unittest discover -s tests -p test_s2_block.py
+python -m unittest discover -s tests -p test_runtime_integration.py
+~~~

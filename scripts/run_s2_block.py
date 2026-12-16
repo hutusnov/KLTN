@@ -78,7 +78,9 @@ class Block:
             jobs = [pool.submit(self.probe, folder, strategy, app) for app in self.tams]
             for job in jobs:
                 job.result()
-        save(folder / "elapsed.json", {"wallSeconds": time.monotonic() - tick})
+        end = time.monotonic()
+        save(folder / "elapsed.json", {"wallSeconds": end - tick,
+                                       "startMonotonic": tick, "endMonotonic": end})
 
     def baseline(self, folder):
         self.run_strategy(folder, FULL)

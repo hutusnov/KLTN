@@ -65,15 +65,38 @@ def differences(full, selected):
             "sameDirectionRecall": hit / len(reference) if reference else None}
 
 
+def branch_times(folder):
+    order = read(folder / "order.json")["order"]
+    check(order in ([FULL, S2], [S2, FULL]), "Invalid branch order")
+    times = {}
+    previous = None
+    for strategy in order:
+        data = read(folder / strategy / "elapsed.json")
+        start, end, wall = (data.get(k) for k in ("startMonotonic", "endMonotonic", "wallSeconds"))
+        check(all(type(v) in (int, float) and math.isfinite(v) for v in (start, end, wall))
+              and end > start and wall == end - start, "Inconsistent branch clock")
+        check(previous is None or start >= previous, "Overlapping branches or incorrect order")
+        previous = end
+        times[strategy] = wall
+    return times
+
+
+def probe_window(evidence, elapsed):
+    window = evidence.get("stageSeconds", {}).get("probeWindow")
+    if not evidence.get("samples"):
+        check(evidence["status"] == "not-run" and window is None, "Unexpected empty window")
+        return None
+    check(type(window) in (int, float) and math.isfinite(window)
+          and 0 < window <= elapsed, "Invalid probe window")
+    return window
+
+
 def audit(folder, before, tams):
     after = read(folder / "after.json")
     observations = {FULL: {}, S2: {}}
     attempts = {FULL: 0, S2: 0}
-    times, fallback, runs = {}, {}, set()
-    for strategy in observations:
-        wall = read(folder / strategy / "elapsed.json")["wallSeconds"]
-        check(math.isfinite(wall) and wall > 0, strategy)
-        times[strategy] = wall
+    times, fallback, runs = branch_times(folder), {}, set()
+    windows = {FULL: {}, S2: {}}
     for app, tam in tams.items():
         plan = build_plan(tam, S2, before, after, tam, selection_rule=RULE)
         if plan["fallbackReason"]:
@@ -82,7 +105,10 @@ def audit(folder, before, tams):
         for strategy, expected in [(FULL, build_plan(tam)), (S2, plan)]:
             root = folder / strategy / app
             labels, count, original = measure(root, tam, expected, after)
-            run_id = read(root / "evidence.json")["runId"]
+            evidence = read(root / "evidence.json")
+            run_id = evidence["runId"]
+            elapsed = read(root.parent / (app + ".time.json"))["elapsed"]
+            windows[strategy][app] = probe_window(evidence, elapsed)
             check(run_id and run_id not in runs, "Reused run ID")
             runs.add(run_id)
             if strategy == FULL:
@@ -93,6 +119,10 @@ def audit(folder, before, tams):
             attempts[strategy] += count
     check(attempts[FULL] > 0, "No reference measurement")
     return {"selectionRule": RULE, "fallback": fallback, "attempts": attempts,
+            "order": list(times), "probeWindowSeconds": windows,
+            "probeWindowReductionPct": {
+                app: None if windows[S2][app] is None else
+                100 * (1 - windows[S2][app] / windows[FULL][app]) for app in tams},
             "strategyWallSeconds": times, "timeReductionPct": 100 * (1 - times[S2] / times[FULL]),
             "probeReductionPct": 100 * (1 - attempts[S2] / attempts[FULL]),
             **differences(observations[FULL], observations[S2])}
