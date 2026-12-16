@@ -72,9 +72,10 @@ def compare(template, left, right):
                 flags=sorted(set(flags)), evaluationEligible=False, decision="pending")
 
 
-def review(root, left, right):
+def review(root, left, right, *, e4=False):
     results = []
-    for app in ("teastore", "online-boutique"):
+    apps = ("teastore", "online-boutique", "train-ticket") if e4 else ("teastore", "online-boutique")
+    for app in apps:
         name = app + ".json"
         template = load(root/"forms"/"slot-1"/name)
         inputs = root/"inputs"/app
@@ -83,6 +84,14 @@ def review(root, left, right):
         for item, sha in load(manifest).items():
             p = (inputs/item).resolve()
             require(p.is_relative_to(inputs.resolve()) and hashlib.sha256(p.read_bytes()).hexdigest() == sha, item)
+        if e4:
+            ids = {r["id"] for r in load(inputs / "tam.json")["relations"]}
+            expected = {f"E4-{i:02}" for i in range(1, 11)}
+            require(template["application"] == app and len(template["cases"]) == 10 and
+                    {c["caseId"] for c in template["cases"]} == expected, app)
+            require(all(set(c["independentLabels"]) == ids for c in template["cases"]), app)
+            require(set(load(manifest)) == {k + ".json" for k in
+                    expected | {"baseline", "tam", "control-policies", "labels"}}, app)
         forms = [load(d/name) for d in (left, right)]
         result = compare(template, *forms)
         result["responseHashes"] = [hashlib.sha256((d/name).read_bytes()).hexdigest() for d in (left,right)]
@@ -94,7 +103,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("root", "left", "right", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--e4", action="store_true", help="Require all three E4 applications")
     args = parser.parse_args()
-    report = review(args.root, args.left, args.right)
+    report = review(args.root, args.left, args.right, e4=args.e4)
     with args.output.open("x", encoding="utf8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)

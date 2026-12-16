@@ -1,0 +1,2164 @@
+{
+  "status": "candidate-only",
+  "independentReview": false,
+  "runtimeExecuted": false,
+  "proposalsGenerated": false,
+  "applications": [
+    {
+      "application": "teastore",
+      "excludedResources": [
+        "NetworkPolicy/kltn-s4-teastore/app-teastore-auth"
+      ],
+      "inputDigests": {
+        "app": "7e00857f27d9f74a64180b34ec86a23bce5a96cc47138ce9b92c98b08e849b34",
+        "tam": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+        "controls": "39d02d7aa8369d94de6c85cc9e2f8ccf5768f1e6c003a1f103393811345913ae",
+        "control-policies": "d8fabb63c6cb6d56f3c23a6d9af22734c36e9158bc2827a4fbef00f1bb120772",
+        "baseline": "cfe2606787e1d6be9ba5d2eaabf74884299fe6b185a0632b97b77c85b5daebdb",
+        "cases": "00f586ec71e0a4c42c91b9bda3e6846374ccc779b6af1e2d3634262455957247"
+      },
+      "cases": [
+        {
+          "id": "teastore/teastore-db/conjoined-label",
+          "destination": "teastore-db",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-db",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 3306,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 3306,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "c68fc3ec04593a2efad59b38488a29e514f669161cca240a74fa53e48332e5c8",
+          "targetRelationId": "r005",
+          "preliminaryDrift": {
+            "r005": "under-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-db/shared-helper-rule",
+          "destination": "teastore-db",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-db",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 3306,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 3306,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 3306,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "85cca333acb20fce3d0c32ed04071809152b7a5fbd2ffa476f80e4466c0a6552",
+          "targetRelationId": "r016",
+          "preliminaryDrift": {
+            "r016": "over-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-image/conjoined-label",
+          "destination": "teastore-image",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-image",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "bf2d045fe9da7c9a757484c2e0f09071adaf01f81a7a7d1c54b5be02d1a685f2",
+          "targetRelationId": "r011",
+          "preliminaryDrift": {
+            "r011": "under-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-image/shared-helper-rule",
+          "destination": "teastore-image",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-image",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "210f116536431bc7457686ab1c9de65eb3c7bc79c95a38faf9f278047a56b4c5",
+          "targetRelationId": "r017",
+          "preliminaryDrift": {
+            "r017": "over-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-recommender/conjoined-label",
+          "destination": "teastore-recommender",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 2,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-recommender",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "438cd1dc3ff5acd5e2930237a0a78ff8e601fe8538f1df095e18e93f6a1ae2b7",
+          "targetRelationId": "r008",
+          "preliminaryDrift": {
+            "r008": "under-permission",
+            "r013": "under-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-recommender/shared-helper-rule",
+          "destination": "teastore-recommender",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 2,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-recommender",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "51027570e40d1af0b1e5babd39d915a1d71208b6fe3b09cd9f31bdf7d1979a41",
+          "targetRelationId": "r019",
+          "preliminaryDrift": {
+            "r019": "over-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-persistence/conjoined-label",
+          "destination": "teastore-persistence",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 4,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-persistence",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "81d7ac297637a6b723500f838454c130a35f3e85c51684896619eecd89f0175d",
+          "targetRelationId": "r001",
+          "preliminaryDrift": {
+            "r001": "under-permission",
+            "r003": "under-permission",
+            "r007": "under-permission",
+            "r012": "under-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-persistence/shared-helper-rule",
+          "destination": "teastore-persistence",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 4,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-persistence",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "4ad60c1e39726aef43ee3011c965fa4de755da35908e62177565a400fd0cdd10",
+          "targetRelationId": "r018",
+          "preliminaryDrift": {
+            "r018": "over-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-registry/conjoined-label",
+          "destination": "teastore-registry",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 5,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-registry",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "cea994b9f58313d9a1519722f772e843235baa30172bfd0d9b3b489274609f57",
+          "targetRelationId": "r002",
+          "preliminaryDrift": {
+            "r002": "under-permission",
+            "r004": "under-permission",
+            "r006": "under-permission",
+            "r009": "under-permission",
+            "r014": "under-permission"
+          }
+        },
+        {
+          "id": "teastore/teastore-registry/shared-helper-rule",
+          "destination": "teastore-registry",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 5,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-registry",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "teastore"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "e844bf547e9c416226e566c3f89f71cace81c8e8bec88e16b42002919c22879c",
+          "targetRelationId": "r020",
+          "preliminaryDrift": {
+            "r020": "over-permission"
+          }
+        }
+      ]
+    },
+    {
+      "application": "online-boutique",
+      "excludedResources": [
+        "NetworkPolicy/kltn-s4-online-boutique/app-adservice"
+      ],
+      "inputDigests": {
+        "app": "32b5a1cfd8a25ab1665f4511d5d2b2e0e915566ca0d5c9334e8b9c4c16f14bd6",
+        "tam": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+        "controls": "1556d1e5acf171d1a7d52d1341af03abe7f8a6977d86dbe929910a8805844974",
+        "control-policies": "e5dbb2d943d071b5ee15cbbec8c330772f920d46e302f912eeee84cb6b3b167b",
+        "baseline": "dff31c4bd9af2a3c4a8cca55c779785174c1de9661503f5f47f3ee0ca67919ed",
+        "cases": "dcde75265a31a54365a1265a9bb1a80d941260636513490a85ce17997e7d4e74"
+      },
+      "cases": [
+        {
+          "id": "online-boutique/checkoutservice/conjoined-label",
+          "destination": "checkoutservice",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-checkoutservice",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 5050,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 5050,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "5522baeaeb206bb232b12e486124711206df1721c4b70b7d35db86c847622dbb",
+          "targetRelationId": "r010",
+          "preliminaryDrift": {
+            "r010": "under-permission"
+          }
+        },
+        {
+          "id": "online-boutique/checkoutservice/shared-helper-rule",
+          "destination": "checkoutservice",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-checkoutservice",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 5050,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 5050,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 5050,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "5c78ddb37fdaa92bdcf7181833d130937a50d35093ccd08565f412be50d1112a",
+          "targetRelationId": "r019",
+          "preliminaryDrift": {
+            "r019": "over-permission"
+          }
+        },
+        {
+          "id": "online-boutique/frontend/conjoined-label",
+          "destination": "frontend",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-frontend",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "c408326f79b8d7b0c1b06a9f403c5c537dca6a3906554dec030c66e4e828de2b",
+          "targetRelationId": "r015",
+          "preliminaryDrift": {
+            "r015": "under-permission"
+          }
+        },
+        {
+          "id": "online-boutique/frontend/shared-helper-rule",
+          "destination": "frontend",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-frontend",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "7e9548e25a987e8731aa32b3ce1db46aa579c2b0374966cb8d14994a7ae4661f",
+          "targetRelationId": "r022",
+          "preliminaryDrift": {
+            "r022": "over-permission"
+          }
+        },
+        {
+          "id": "online-boutique/recommendationservice/conjoined-label",
+          "destination": "recommendationservice",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-recommendationservice",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "ccf6e05007abbe107f727805cffc4673e80f76b5e20701c49330801b152ed7c5",
+          "targetRelationId": "r013",
+          "preliminaryDrift": {
+            "r013": "under-permission"
+          }
+        },
+        {
+          "id": "online-boutique/recommendationservice/shared-helper-rule",
+          "destination": "recommendationservice",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-recommendationservice",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "2468a067c2b5a536cf960118f1cc87cdff462a0a57c89fc5c54552532ce0811b",
+          "targetRelationId": "r025",
+          "preliminaryDrift": {
+            "r025": "over-permission"
+          }
+        },
+        {
+          "id": "online-boutique/cartservice/conjoined-label",
+          "destination": "cartservice",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 2,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-cartservice",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 7070,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 7070,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "db8e9afb221eda8aba24ea314d2c5a8b8924419b089d604642d29bcddbbc941e",
+          "targetRelationId": "r002",
+          "preliminaryDrift": {
+            "r002": "under-permission",
+            "r009": "under-permission"
+          }
+        },
+        {
+          "id": "online-boutique/cartservice/shared-helper-rule",
+          "destination": "cartservice",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 2,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-cartservice",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 7070,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 7070,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 7070,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "acbe6bc307ca93a866dd2b320623bbb260c380bee033ef7238ecb12fcf652e2d",
+          "targetRelationId": "r018",
+          "preliminaryDrift": {
+            "r018": "over-permission"
+          }
+        },
+        {
+          "id": "online-boutique/productcatalogservice/conjoined-label",
+          "destination": "productcatalogservice",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 3,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-productcatalogservice",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 3550,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 3550,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "05bb5e63a5300dca7310f5f7bb65bf2a36957828a2b47bb8d0f622d794dc34de",
+          "targetRelationId": "r006",
+          "preliminaryDrift": {
+            "r006": "under-permission",
+            "r012": "under-permission",
+            "r016": "under-permission"
+          }
+        },
+        {
+          "id": "online-boutique/productcatalogservice/shared-helper-rule",
+          "destination": "productcatalogservice",
+          "seenInS2Pilot": true,
+          "allowedSourceRelations": 3,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-online-boutique/app-productcatalogservice",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 3550,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "online-boutique"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 3550,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 3550,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "c32583a55e95a361386274ab9b025ef81fef6e991549d4f5a14c4aa9010fc934",
+          "targetRelationId": "r024",
+          "preliminaryDrift": {
+            "r024": "over-permission"
+          }
+        }
+      ]
+    },
+    {
+      "application": "train-ticket",
+      "excludedResources": [
+        "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-basic-info-service"
+      ],
+      "inputDigests": {
+        "app": "352e0deea776525e4a977b573f57c9ecc7bf9c65935da3ddfc42d889644bf482",
+        "tam": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+        "controls": "78a5cee194cc9d201a6d0b07902ad7d86b8b62be69ba26ac2639e243f21cd11e",
+        "control-policies": "84eb0e28e93402826967c71a77f7cf0e93ae4cd518a8b96d27f9890d93d96a9f",
+        "baseline": "a0554a943bb52421bbbc3af256a21a30624c835d896bddc355899e4747887955",
+        "cases": "e21778eef15de3db8a249b99a6e26d694d909bb44aa551b998016b493772f15e"
+      },
+      "cases": [
+        {
+          "id": "train-ticket/ts-admin-order-service/conjoined-label",
+          "destination": "ts-admin-order-service",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-order-service",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 16112,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 16112,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "e560948f378fd4fd93eaa04ea03dd657c0b9f8d37bbcdc816c669624a385f00b",
+          "targetRelationId": "r111",
+          "preliminaryDrift": {
+            "r111": "under-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-admin-order-service/shared-helper-rule",
+          "destination": "ts-admin-order-service",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-order-service",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 16112,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 16112,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 16112,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "5388e60c39a11ad8766519ed8ec9ccaf0e3b18adb3b8cf2ab99c966b2a129b46",
+          "targetRelationId": "r151",
+          "preliminaryDrift": {
+            "r151": "over-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-food-map-mongo/conjoined-label",
+          "destination": "ts-food-map-mongo",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-food-map-mongo",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "2b920f45378fc7d4413a64f054a45b9a3f2a50f9d909dd228f07033ef08e677b",
+          "targetRelationId": "r031",
+          "preliminaryDrift": {
+            "r031": "under-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-food-map-mongo/shared-helper-rule",
+          "destination": "ts-food-map-mongo",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-food-map-mongo",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "18f0b0cf2719eb36a4c525a8eb48804a91b66dbdc32d397aaaac5b232d8d6a5c",
+          "targetRelationId": "r173",
+          "preliminaryDrift": {
+            "r173": "over-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-station-mongo/conjoined-label",
+          "destination": "ts-station-mongo",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-station-mongo",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "ea604f55f9e554060a2d5343dbfb1e55689b9f90b0c596bc296c731e73a96ece",
+          "targetRelationId": "r089",
+          "preliminaryDrift": {
+            "r089": "under-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-station-mongo/shared-helper-rule",
+          "destination": "ts-station-mongo",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 1,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-station-mongo",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 27017,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "c4d0a1c59dc054861d27345a9d03980b0b038018e4bcd3d4aafdc1f34acdadfb",
+          "targetRelationId": "r199",
+          "preliminaryDrift": {
+            "r199": "over-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-consign-service/conjoined-label",
+          "destination": "ts-consign-service",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 3,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-consign-service",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 16111,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 16111,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "2040f3edbabdce6e428187d14779b95577846ba487b8bd3592269cf7b28c0d09",
+          "targetRelationId": "r047",
+          "preliminaryDrift": {
+            "r047": "under-permission",
+            "r058": "under-permission",
+            "r121": "under-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-consign-service/shared-helper-rule",
+          "destination": "ts-consign-service",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 3,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-consign-service",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 16111,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 16111,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 16111,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "13be6409af6ba2337e81af85bf2a559a2a8b13503e9e882e7223c712589fc97f",
+          "targetRelationId": "r167",
+          "preliminaryDrift": {
+            "r167": "over-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-station-service/conjoined-label",
+          "destination": "ts-station-service",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 11,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-station-service",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 12345,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket",
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 12345,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "16215a822c19894b607663c1fd4eedfa48cc33f7004aa18327f89ee21eabf92b",
+          "targetRelationId": "r004",
+          "preliminaryDrift": {
+            "r004": "under-permission",
+            "r016": "under-permission",
+            "r034": "under-permission",
+            "r042": "under-permission",
+            "r044": "under-permission",
+            "r053": "under-permission",
+            "r064": "under-permission",
+            "r073": "under-permission",
+            "r077": "under-permission",
+            "r094": "under-permission",
+            "r138": "under-permission"
+          }
+        },
+        {
+          "id": "train-ticket/ts-station-service/shared-helper-rule",
+          "destination": "ts-station-service",
+          "seenInS2Pilot": false,
+          "allowedSourceRelations": 11,
+          "mutation": {
+            "resource": "NetworkPolicy/kltn-s4-train-ticket/app-ts-station-service",
+            "path": [
+              "spec",
+              "ingress"
+            ],
+            "action": "replace",
+            "before": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 12345,
+                    "protocol": "TCP"
+                  }
+                ]
+              }
+            ],
+            "after": [
+              {
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-application": "train-ticket"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "port": 12345,
+                    "protocol": "TCP"
+                  }
+                ]
+              },
+              {
+                "ports": [
+                  {
+                    "port": 12345,
+                    "protocol": "TCP"
+                  }
+                ],
+                "from": [
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-witness"
+                      }
+                    }
+                  },
+                  {
+                    "podSelector": {
+                      "matchLabels": {
+                        "npg-helper": "npg-outsider"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "afterSha256": "e1b0fb4b94e325b28ed4dc1806893e48e9c75281f650cef876e18bbcc02c094b",
+          "targetRelationId": "r200",
+          "preliminaryDrift": {
+            "r200": "over-permission"
+          }
+        }
+      ]
+    }
+  ]
+}
