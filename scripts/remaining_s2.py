@@ -29,12 +29,16 @@ def remaining(plan, batches):
                    s2Planned=case["plannedAttempts"][S2], afterDigest=digest(case["after"]))
 
 
-def build(dest, groups, interrupted):
+def build(dest, groups, interrupted, recovered=()):
     roots = [p.resolve(strict=True) for _, *paths in groups for p in map(Path, paths)]
     check(len(set(roots)) == len(roots), "Repeated block")
     interrupted = {p.resolve(strict=True) for p in interrupted}
     check(interrupted.issubset(roots), "Unknown interrupted block")
     check(all(g[0] in SIZES and len(g) >= 2 for g in groups), "Expected profile and block directories")
+    recovered = {p.resolve(strict=True) for p in recovered}
+    medium = {Path(p).resolve() for kind, *paths in groups if kind == "medium" for p in paths}
+    check(recovered.issubset(medium) and not recovered.intersection(interrupted),
+          "Expected a separate medium recovery block")
     dest.mkdir()
     summary = {"runtimeExecuted": False, "profiles": {}}
     rows = []
@@ -48,7 +52,8 @@ def build(dest, groups, interrupted):
             folders = [Path(path).resolve(strict=True) for path in paths]
             for folder in folders:
                 check(read(folder / "schedule.json") == frozen, "Frozen schedule mismatch")
-            batches.append(collect(plan, folders, interrupted=interrupted.intersection(folders)))
+            batches.append(collect(plan, folders, interrupted=interrupted.intersection(folders),
+                                   recovered=recovered.intersection(folders)))
         pending = list(remaining(plan, batches))
         rows.extend(pending)
         summary["profiles"][profile] = dict(
@@ -70,5 +75,6 @@ if __name__ == "__main__":
     parser.add_argument("destination", type=Path)
     parser.add_argument("--batch", action="append", nargs="+", required=True)
     parser.add_argument("--interrupted", action="append", type=Path, default=[])
+    parser.add_argument("--recovered-medium-r1", type=Path, action="append", default=[])
     args = parser.parse_args()
-    build(args.destination, args.batch, args.interrupted)
+    build(args.destination, args.batch, args.interrupted, args.recovered_medium_r1)

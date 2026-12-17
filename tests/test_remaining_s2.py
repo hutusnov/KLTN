@@ -1,6 +1,8 @@
 import unittest
+import tempfile
+from pathlib import Path
 
-from scripts.remaining_s2 import FULL, S2, remaining
+from scripts.remaining_s2 import FULL, S2, remaining, build
 
 
 class PendingTests(unittest.TestCase):
@@ -23,3 +25,12 @@ class PendingTests(unittest.TestCase):
                       dict(profile="small", pairs=[dict(self.rows[2], order=[S2, FULL])])):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 list(remaining(self.plan, [self.batches[0], extra]))
+
+    def test_recovery_must_identify_a_separate_medium_block(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dest = root / "plan"
+            for kind, failed in (("small", []), ("medium", [root])):
+                with self.assertRaisesRegex(ValueError, "separate medium"):
+                    build(dest, [[kind, str(root)]], failed, [root])
+                self.assertFalse(dest.exists())
