@@ -108,3 +108,22 @@ python -m unittest discover -s tests -p test_s2_order.py
 ~~~
 
 Khi có nhiều vòng, truyền lần lượt các thư mục dữ liệu sau đường dẫn tệp kết quả mới và giữ --order-diagnostic. Chỉ dùng --verify-round khi đối chiếu riêng một vòng đã công bố.
+
+## Dựng lại lịch sau ba vòng nhỏ
+
+Dùng [công cụ lập lịch còn lại](../../scripts/remaining_s2.py) với các thư mục đã giải nén từ [vòng 1](s2-small-r1/README.md) và [vòng 2–3](s2-small-r23/README.md). Mỗi nhóm --batch chứa các đợt cùng quy mô và môi trường. Liệt kê đầy đủ các đợt đã có, kể cả đợt bị ngắt. Công cụ không tự tìm các đợt khác ngoài danh sách. Khi có kết quả mới, thêm thư mục tương ứng và chọn thư mục đầu ra mới.
+
+~~~powershell
+$env:PYTHONPATH = "src"
+python -m scripts.remaining_s2 plan-r3 --batch small ../verify-s2-1612/out --batch small local-r2/out local-r3a/out local-r3b/out --interrupted local-r3a/out
+python -m unittest discover -s tests -p test_remaining_s2.py
+~~~
+
+Công cụ dựng lại lịch từ mã nguồn, kiểm tra schedule.json của mỗi đợt, đối chiếu từng cặp với dữ liệu gốc và kiểm tra trùng vị trí giữa các nhóm. Chỉ tổng hợp số cặp, không gộp thời gian. Tệp progress.json ghi số cặp theo quy mô, môi trường và các lượt bị loại. Tệp remaining.csv giữ thứ tự, mã ca, chiến lược chạy trước, số lần thử dự kiến và mã băm cấu hình sau thay đổi.
+
+| Quy mô | Đã kiểm chứng | Còn theo lịch 5 vòng | Toàn ma trận dự kiến còn lại | S2 dự kiến còn lại |
+|---|---:|---:|---:|---:|
+| Nhỏ | 54 | 36 | 2.988 | 144 |
+| Vừa | 0 | 90 | 42.570 | 2.160 |
+
+Vòng nhỏ 4 và 5 mỗi vòng có 18 cặp, chín cặp chạy toàn ma trận trước. Giữ mã chạy 6029999eca6669a81ca7b1d0ac4cebdcf16f0036. Mỗi vòng nhỏ dự kiến chạy trong một phiên riêng vì máy có hẹn giờ tự dừng sau bốn giờ. Kiểm tra nền và xuất dữ liệu đầy đủ từng phiên. Không suy ra thời gian chạy quy mô vừa từ quy mô nhỏ.
