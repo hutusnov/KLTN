@@ -1,0 +1,151 @@
+{
+  "archive": "3140b0a0790212b7658bdd22734f88b259ecaf6d",
+  "replay": "41df221aa19f34ab727a84b89d4242f4112528ff",
+  "code": "ba94fb5a24b01f97e86167ee7f624995d12c4399",
+  "checkedAt": "2026-12-17T16:22:04.433588+00:00",
+  "runtimeExecuted": false,
+  "modelExecuted": false,
+  "independentEvaluation": false,
+  "cases": {
+    "blocked": {
+      "oamSha256": [
+        "9b9de2beed2ad61f02d5cade73c7fd5246ae8df24cc86f8a334b908fa23e29e0",
+        "a66032fdb8ecb7e84291f7c49cceb72d79025f68e3dd17b21483195f822cbbdc",
+        "94736d75b8ed478531b70ab8dd50a5fd5482cd444eed74a20d4cec9fbb321e7b"
+      ],
+      "rulePolicySha256": [
+        "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+        "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+        "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57"
+      ],
+      "sameRuleOutput": true,
+      "ruleIngress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "control"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        },
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ],
+      "modelIngress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "control"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "oamSha256": [
+        "4375d85d338fdf877ef2689eebb47c0ece2002db6aacceccc1aa10d351a5c6ff",
+        "0c82cbbca9d5ca474d680179d8d8b7f4235cf9930402a3a7f35c685fb54722bf",
+        "7b82159cb4911319d471719025fb6b7f1ef475f004181a0188b39db0de108496"
+      ],
+      "rulePolicySha256": [
+        "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+        "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+        "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7"
+      ],
+      "sameRuleOutput": true,
+      "ruleIngress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "control"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ],
+      "modelIngress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "control"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

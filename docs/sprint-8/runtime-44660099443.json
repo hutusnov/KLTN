@@ -1,0 +1,132 @@
+{
+  "checkedAt": "2026-12-17T16:29:04.670757+00:00",
+  "runtimeExecuted": false,
+  "modelExecuted": false,
+  "independentEvaluation": false,
+  "cases": {
+    "blocked": {
+      "startedAt": "2026-11-20T02:24:28.337784+00:00",
+      "restoredStateProbed": false,
+      "apiAccepted": true,
+      "candidateSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "before": {
+        "status": "drift",
+        "exitCode": 1,
+        "runId": "run-be38400c096745ee8f9f2976de1c5bf7",
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "summary": {
+          "totalRelations": 3,
+          "fullyObservedRelations": 3,
+          "coverage": 1.0,
+          "plannedProbes": 6,
+          "attemptCount": 18,
+          "match": 2,
+          "over-permission": 0,
+          "under-permission": 1,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "drift": {
+          "frontend-to-api": "under-permission"
+        },
+        "mode": "offline-replay",
+        "runtimeExecuted": false
+      },
+      "after": {
+        "status": "pass",
+        "exitCode": 0,
+        "runId": "run-6aa42815a0384f70bfdba8c1f8d955db",
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "summary": {
+          "totalRelations": 3,
+          "fullyObservedRelations": 3,
+          "coverage": 1.0,
+          "plannedProbes": 6,
+          "attemptCount": 18,
+          "match": 3,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "drift": {},
+        "mode": "offline-replay",
+        "runtimeExecuted": false
+      },
+      "sha256": {
+        "proposal.json": "b5d93ac92970d67b98092a85ceb5549ce669ae932d389c20139d1edfa825a19b",
+        "verification.json": "3e4c65c57190aefd25841dc889519a2721b19817b29b146cea9055997a585b11",
+        "before/tam.json": "a9eea3d8c256d7a61d6ecc212d8fea5845e18453ff6dcb20b6c7ff7965e77730",
+        "before/oam.json": "585aad4c731287212fbdd622ff3d9a63036bd50460179deb0369e8f64270d759",
+        "before/evidence.json": "d964844391780ee548b95ac91b618c665f476ecb7b2db38332f7cf2e2d03015c",
+        "before/report.json": "01def6013ba9ff2464bd912915f6cfb07fa6fb9e54f959a4aafe276b2a6eb1b3",
+        "after/tam.json": "a9eea3d8c256d7a61d6ecc212d8fea5845e18453ff6dcb20b6c7ff7965e77730",
+        "after/oam.json": "10b9ed8871592fd480511bd03995a94a04c4736401d1962203563be65a55a49d",
+        "after/evidence.json": "f9cf1bc5f0dd178947de45059b585637007210120c2c156135424745dec8fd93",
+        "after/report.json": "f89d6652f366735b6671acba6157d7a1cb3fda7f0070c9c15aba36c4543dc688"
+      }
+    },
+    "open": {
+      "startedAt": "2026-11-20T02:31:46.371468+00:00",
+      "restoredStateProbed": false,
+      "apiAccepted": true,
+      "candidateSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+      "before": {
+        "status": "drift",
+        "exitCode": 1,
+        "runId": "run-2f1d4d3b350e4364a1e290d363e34f90",
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "summary": {
+          "totalRelations": 3,
+          "fullyObservedRelations": 3,
+          "coverage": 1.0,
+          "plannedProbes": 6,
+          "attemptCount": 18,
+          "match": 2,
+          "over-permission": 1,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "drift": {
+          "outsider-to-api": "over-permission"
+        },
+        "mode": "offline-replay",
+        "runtimeExecuted": false
+      },
+      "after": {
+        "status": "pass",
+        "exitCode": 0,
+        "runId": "run-ccadb8dbae824fe2a42e989b90a3cf17",
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "summary": {
+          "totalRelations": 3,
+          "fullyObservedRelations": 3,
+          "coverage": 1.0,
+          "plannedProbes": 6,
+          "attemptCount": 18,
+          "match": 3,
+          "over-permission": 0,
+          "under-permission": 0,
+          "untested": 0,
+          "inconclusive": 0
+        },
+        "drift": {},
+        "mode": "offline-replay",
+        "runtimeExecuted": false
+      },
+      "sha256": {
+        "proposal.json": "105ca3db5e28424eefa9a5777768478a8b16f36c7554bc2f479c01ef23769adc",
+        "verification.json": "bed178e5ef47c99113f84284da559a0c63e0f86bb252c4ebe0fc514bf15b696f",
+        "before/tam.json": "a9eea3d8c256d7a61d6ecc212d8fea5845e18453ff6dcb20b6c7ff7965e77730",
+        "before/oam.json": "3ffba923ee1b64e89912a4b740f6583f9f0afbd1c6e0dbc1566793fa27ee0415",
+        "before/evidence.json": "500eb6d830b7c1c74c320807b97037957dac0c7ff3faa77f09e57d72c54d1f1e",
+        "before/report.json": "2b45398cab2f57e03047959f10c3d938d0838b59a0ace9af763d37c9cef3e04d",
+        "after/tam.json": "a9eea3d8c256d7a61d6ecc212d8fea5845e18453ff6dcb20b6c7ff7965e77730",
+        "after/oam.json": "5e1c0090086ee9bbc70c5fd2365c439e11ace01ba3f788b404f8bc730adc6915",
+        "after/evidence.json": "d3761b7186231eb894d998f7084f5a916a880dcb314f9812eb9e60f622b3de42",
+        "after/report.json": "9ac5402807e2f100ac2807ef71bd95cc548e9e243688632f89e24f08f531f3df"
+      }
+    }
+  }
+}

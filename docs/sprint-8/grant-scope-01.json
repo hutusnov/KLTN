@@ -1,0 +1,128 @@
+{
+  "scope": "static-under-permission-only",
+  "independentEvaluation": false,
+  "proposalsGenerated": false,
+  "runtimeExecuted": false,
+  "rows": [
+    {
+      "case": "teastore/teastore-db/conjoined-label",
+      "target": "r005",
+      "predictedUnder": 1,
+      "outsideTargetGrant": []
+    },
+    {
+      "case": "teastore/teastore-image/conjoined-label",
+      "target": "r011",
+      "predictedUnder": 1,
+      "outsideTargetGrant": []
+    },
+    {
+      "case": "teastore/teastore-recommender/conjoined-label",
+      "target": "r008",
+      "predictedUnder": 2,
+      "outsideTargetGrant": [
+        "r013"
+      ]
+    },
+    {
+      "case": "teastore/teastore-persistence/conjoined-label",
+      "target": "r001",
+      "predictedUnder": 4,
+      "outsideTargetGrant": [
+        "r003",
+        "r007",
+        "r012"
+      ]
+    },
+    {
+      "case": "teastore/teastore-registry/conjoined-label",
+      "target": "r002",
+      "predictedUnder": 5,
+      "outsideTargetGrant": [
+        "r004",
+        "r006",
+        "r009",
+        "r014"
+      ]
+    },
+    {
+      "case": "online-boutique/checkoutservice/conjoined-label",
+      "target": "r010",
+      "predictedUnder": 1,
+      "outsideTargetGrant": []
+    },
+    {
+      "case": "online-boutique/frontend/conjoined-label",
+      "target": "r015",
+      "predictedUnder": 1,
+      "outsideTargetGrant": []
+    },
+    {
+      "case": "online-boutique/recommendationservice/conjoined-label",
+      "target": "r013",
+      "predictedUnder": 1,
+      "outsideTargetGrant": []
+    },
+    {
+      "case": "online-boutique/cartservice/conjoined-label",
+      "target": "r002",
+      "predictedUnder": 2,
+      "outsideTargetGrant": [
+        "r009"
+      ]
+    },
+    {
+      "case": "online-boutique/productcatalogservice/conjoined-label",
+      "target": "r006",
+      "predictedUnder": 3,
+      "outsideTargetGrant": [
+        "r012",
+        "r016"
+      ]
+    },
+    {
+      "case": "train-ticket/ts-admin-order-service/conjoined-label",
+      "target": "r111",
+      "predictedUnder": 1,
+      "outsideTargetGrant": []
+    },
+    {
+      "case": "train-ticket/ts-food-map-mongo/conjoined-label",
+      "target": "r031",
+      "predictedUnder": 1,
+      "outsideTargetGrant": []
+    },
+    {
+      "case": "train-ticket/ts-station-mongo/conjoined-label",
+      "target": "r089",
+      "predictedUnder": 1,
+      "outsideTargetGrant": []
+    },
+    {
+      "case": "train-ticket/ts-consign-service/conjoined-label",
+      "target": "r047",
+      "predictedUnder": 3,
+      "outsideTargetGrant": [
+        "r058",
+        "r121"
+      ]
+    },
+    {
+      "case": "train-ticket/ts-station-service/conjoined-label",
+      "target": "r004",
+      "predictedUnder": 11,
+      "outsideTargetGrant": [
+        "r016",
+        "r034",
+        "r042",
+        "r044",
+        "r053",
+        "r064",
+        "r073",
+        "r077",
+        "r094",
+        "r138"
+      ]
+    }
+  ]
+}
