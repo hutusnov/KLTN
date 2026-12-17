@@ -3,16 +3,23 @@ import hashlib
 import unittest
 
 from scripts.compare_boutique_environments import (
-    APP, CASES, EC2, E1, FILES, LOCAL, ROOT, inputs, observe, read,
+    APP, CASES, EC2, E1, FILES, LOCAL, ROOT, inputs, observe, read, summary_sha256,
 )
 
 
 class EnvironmentComparisonTests(unittest.TestCase):
+    def test_summary_only_normalizes_crlf(self):
+        lf = E1.read_bytes().replace(b"\r\n", b"\n")
+        expected = hashlib.sha256(lf).hexdigest()
+        self.assertEqual(summary_sha256(lf.replace(b"\n", b"\r\n")), expected)
+        self.assertNotEqual(summary_sha256(lf.rstrip()), expected)
+        self.assertNotEqual(summary_sha256(lf.replace(b"online-boutique", b"other")), expected)
+
     def test_comparison_matches_sources(self):
         report = read(ROOT / "docs/experiments/boutique-environments.json")
         self.assertFalse(report["eksArchiveReplayed"])
         self.assertTrue(report["diagnosticOnly"])
-        self.assertEqual(report["eksSummarySha256"], hashlib.sha256(E1.read_bytes()).hexdigest())
+        self.assertEqual(report["eksSummarySha256"], summary_sha256(E1.read_bytes()))
         eks, _, cases = inputs()
         self.assertEqual({x["case"] for x in report["cases"]}, CASES)
         with (EC2 / "pairs.csv").open(encoding="utf8") as f:

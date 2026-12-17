@@ -22,6 +22,11 @@ CASES = {"peer-mismatch", "extra-peer", "equivalent-peer"}
 FILES = ("tam", "oam", "evidence", "report")
 
 
+def summary_sha256(raw):
+    """Match the tracked LF text across checkouts. Raw experiment files stay byte-exact."""
+    return hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def hashed(path, sha):
     raw = path.read_bytes()
     check(hashlib.sha256(raw).hexdigest() == sha, path)
@@ -138,7 +143,7 @@ def compare_runs(source):
         result.append(dict(case=name, afterSha256=digest(changed), eksSummary=summary,
                            localWindows=local, localMatchesSummary=local == summary, ec2Small=runs))
     return dict(application=APP, diagnosticOnly=True, eksArchiveReplayed=False,
-                eksSummarySha256=hashlib.sha256(E1.read_bytes()).hexdigest(),
+                eksSummarySha256=summary_sha256(E1.read_bytes()),
                 ec2BlockBaselines=baselines, cases=result)
 
 
