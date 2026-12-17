@@ -37,3 +37,26 @@ class InterruptedTests(unittest.TestCase):
             (root / "case01/verified.json").touch()
             with self.assertRaisesRegex(ValueError, "Invalid verified prefix"):
                 interrupted_prefix(root, [{"index": 0}, {"index": 1}], ["app"])
+
+class RecoveryTests(unittest.TestCase):
+    def test_reordered_cases_and_changed_observations(self):
+        from scripts.publish_s2_r23 import recovery_check
+        rows = []
+        for n in (2, 3):
+            for i in range(18):
+                key = str(i if n == 3 else 17 - i)
+                rows.append(dict(key=key, index=i, round=n, block=str(n) + str(n == 3 and i >= 12),
+                                 order=["full-matrix", "change-aware"][::1 if n == 2 else -1],
+                                 attempts={}, referenceDrift={}, selectedDrift={},
+                                 strategyWallSeconds={"full-matrix": 100, "change-aware": 50 - n},
+                                 timeReductionPct=50 + n))
+        rows[-1]["selectedDrift"] = {"r1": "under-permission"}
+        data = dict(pairs=rows, excludedAttempts=[dict(round=3, index=12, verifiedPrefix=12, case="12")])
+        group = recovery_check(data)["afterRestart"]
+        self.assertEqual(len(group["rows"]), 6)
+        self.assertEqual(group["rows"][0]["r2Index"], 5)
+        self.assertFalse(group["rows"][-1]["sameDrift"])
+        self.assertEqual(group["medians"]["reductionPp"], 1)
+        rows[-1]["block"] = "other"
+        with self.assertRaisesRegex(ValueError, "boundary"):
+            recovery_check(data)

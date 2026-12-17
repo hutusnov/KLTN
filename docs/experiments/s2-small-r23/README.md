@@ -26,3 +26,14 @@ foreach ($n in "2","3a","3b") {
 python -m scripts.summarize_s2 small local-r23.json local-r2/out local-r3a/out local-r3b/out --interrupted local-r3a/out
 python -m scripts.publish_s2_r23 local-r23.json local-r23
 ~~~
+
+## Đối chiếu sau gián đoạn
+
+Phân tích bổ sung sau khi quan sát sự cố, tách khỏi phép kiểm tra thứ tự đã định trước. Với mỗi ca vòng 3, lấy số liệu của ca đó trừ số liệu cùng ứng dụng và cùng mã thay đổi ở vòng 2. Chia nhóm theo thời điểm chạy ở vòng 3. Tính chênh lệch từng ca trước khi lấy trung vị. [Tệp chi tiết](recovery.json) ghi vị trí ở cả hai vòng và thứ tự chiến lược.
+
+| Nhóm vòng 3 | Ca | Trung vị chênh lệch thời gian toàn ma trận | Trung vị chênh lệch thời gian S2 | Trung vị chênh lệch mức giảm | Chênh lệch mức giảm lớn nhất theo trị tuyệt đối |
+|---|---:|---:|---:|---:|---:|
+| Trước khi máy dừng | 12 | +2,528 s | +0,311 s | +0,079 điểm phần trăm | 0,406 điểm phần trăm |
+| Sau khi bật lại | 6 | −0,379 s | −0,277 s | −0,043 điểm phần trăm | 0,544 điểm phần trăm |
+
+Cả 18 ca giữ nguyên tập sai lệch ở từng chiến lược. Riêng ca sai cổng của Online Boutique, mức giảm thời gian chuyển từ 82,85% ở vòng 2 sang 82,58% ở lượt đo lại hoàn chỉnh của vòng 3. Hai nhóm gồm các ca khác nhau và mỗi ca đảo thứ tự chiến lược giữa hai vòng. Do đó, các chênh lệch chỉ mô tả độ biến động quan sát được, chưa tách được ảnh hưởng riêng của việc khởi động lại. Lệnh publish_s2_r23 ở trên tạo cả recovery.json.
