@@ -46,3 +46,25 @@ python -m scripts.replay_rq1_ec2 ../reconcile-main/results rq1-local.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq1-replay.json rq1-local.json
 python -m unittest discover -s tests -p test_replay_rq1_ec2.py
 ~~~
+
+## Phân loại khi bằng chứng thăm dò thay đổi
+
+[Luận văn của Bischoff, mục 5.1.4, trang in 41, trang PDF 52](../../literature/papers/illuminatio-thesis-2018.pdf#page=52) mô tả ca 12 của Illuminatio gặp lỗi phân giải tên khi chính sách chặn cả lưu lượng DNS. Trong NetPolGuard, [phép thử TCP](../../src/netpolguard/runtime/probe.py) kết nối trực tiếp tới IP Pod. Kết quả này không xác nhận khả năng phân giải tên hay khả năng truy cập qua Service. Nhóm kiểm tra một vấn đề liên quan ở bước phân loại, khi kết nối không thành công thì điều kiện nào đủ để ghi nhận thiếu quyền.
+
+Ngày 17/12/2026, dùng [mã phân loại](../../src/netpolguard/diff/comparison.py) tại 0fa2f2ce. Đầu vào gồm 36 OAM toàn ma trận của vòng nhỏ đầu tiên trong 180 cặp EC2. Với mỗi OAM, chọn quan hệ TCP đầu tiên theo mã có kỳ vọng cho phép và kết quả khớp. Chỉ có hai quan hệ riêng biệt, r001 của từng ứng dụng. Mỗi lần tạo một bản sao mới và thay kết quả của toàn bộ phép thử thuộc quan hệ đó. Giữ nguyên các quan hệ còn lại.
+
+| Điều kiện mô phỏng | Kết quả ở quan hệ được sửa |
+|---|---|
+| TCP hết thời gian chờ, các đối chứng đạt | 36/36 thiếu quyền |
+| TCP hết thời gian chờ, không xác nhận được dịch vụ đích đang lắng nghe | 36/36 chưa đủ bằng chứng |
+| TCP hết thời gian chờ, đối chứng mạng không đạt | 36/36 chưa đủ bằng chứng |
+| Kết nối bị từ chối ngay, các đối chứng đạt | 36/36 chưa đủ bằng chứng |
+
+[144 lượt mô phỏng](rq1-sensitivity.json) chỉ kiểm tra quy tắc xử lý OAM. Không có lần đo mới, không cộng vào chỉ số RQ1. Trạng thái thiếu quyền cho biết kết nối không đáp ứng kỳ vọng theo quy tắc đo. Chỉ từ trạng thái này chưa thể khẳng định NetworkPolicy là nguyên nhân duy nhất. Thử nghiệm không tái hiện lỗi DNS của Illuminatio và không đánh giá độ tin cậy của bản thân các đối chứng trên cụm.
+
+Dùng dữ liệu từ [gói demo](../demo-thesis.md) đã tạo với tùy chọn `--ec2`. Đặt PYTHONPATH=src, chọn đường dẫn đầu ra mới rồi chạy lệnh sau.
+
+```text
+python -m scripts.rq1_sensitivity <demo>/data/rq1.json <output.json>
+python -m unittest discover -s tests -p test_rq1_sensitivity.py
+```
