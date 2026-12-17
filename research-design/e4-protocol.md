@@ -72,3 +72,17 @@ $env:PYTHONPATH = 'src'
 python -m scripts.e4_inventory inventory-local.csv
 git diff --no-index --ignore-cr-at-eol research-design/e4-inventory.csv inventory-local.csv
 ~~~
+
+## Kiểm tra đầu vào trước khi đo E4
+
+Ngày 17/12/2026, [chương trình kiểm tra](../scripts/e4_input_check.py) dựng lại 30 chính sách lỗi từ bộ ca đã cố định. Mã băm của tập chính sách sau mỗi thay đổi phải khớp tệp ứng viên. Cả 10 ca TeaStore, 10 ca Online Boutique và 10 ca Train Ticket đều đọc được bằng hàm policy của mô đun khắc phục. Trong từng ca, mã quan hệ mục tiêu xác định đúng một quan hệ trong TAM. Nguồn, đích và chính sách cùng không gian tên. Bộ chọn đích trùng với nhãn khai báo trong TAM. [Bảng đối chiếu](e4-inputs.csv) lưu mã băm riêng của đối tượng chính sách đã chuẩn hóa.
+
+Ví dụ, ca teastore/teastore-db/conjoined-label trỏ tới r005 từ teastore-persistence đến teastore-db qua TCP 3306. Đây là đích khai báo để chuẩn bị phép đo. Phải quan sát lại bằng OAM trước khi đề xuất sửa. Kiểm tra đầu vào chưa xác nhận Kubernetes chấp nhận chính sách, chưa chứng minh cách sửa theo quy tắc áp dụng được và chưa đánh giá mô hình. Giữ nguyên cả các ca nhiều sai lệch và tiêu chí tách dữ liệu đã nêu trên.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.e4_input_check e4-inputs-local.csv
+git diff --no-index --ignore-cr-at-eol research-design/e4-inputs.csv e4-inputs-local.csv
+python -m unittest discover -s tests -p 'test_e4*.py'
+python -m unittest discover -s tests -p 'test_*remediation*.py'
+~~~
