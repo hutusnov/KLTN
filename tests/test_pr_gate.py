@@ -83,7 +83,10 @@ class PrGateTests(unittest.TestCase):
         valid_cleanup = {'exported': True, 'artifactId': '123', 'instances': [{'state': 'terminated'}]}
         with patch('scripts.pr_gate.read', return_value=valid_cleanup), \
              patch('scripts.pr_gate.build', return_value={'suiteAccepted': True, 'source': {'commit': self.sha}}):
-            self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'success')
+            with patch('scripts.pr_gate.replay_suite', return_value=True):
+                self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'success')
+            with patch('scripts.pr_gate.replay_suite', return_value=False):
+                self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'failure')
             self.assertEqual(decision('failure', self.sha, self.metadata, Path('.'))[0], 'failure')
         with patch('scripts.pr_gate.read', return_value=valid_cleanup), \
              patch('scripts.pr_gate.build', return_value={'suiteAccepted': False, 'source': {'commit': self.sha}}):
@@ -91,3 +94,32 @@ class PrGateTests(unittest.TestCase):
         with patch('scripts.pr_gate.read', return_value={}), \
              patch('scripts.pr_gate.build', return_value={'suiteAccepted': True, 'source': {'commit': self.sha}}):
             self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'failure')
+
+class EvidenceReplayTests(unittest.TestCase):
+    def test_replay_requires_tam_oam_and_consistent_report(self):
+        from netpolguard.documents import load_document
+        from netpolguard.diff import compare
+        from scripts.pr_gate import replay_case
+
+        examples = Path(__file__).resolve().parents[1] / 'examples'
+        tam = load_document(examples / 'tam/minimal.yaml')
+        oam = load_document(examples / 'oam/match.json')
+        report = compare(tam, oam)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'tam.json').write_text(json.dumps(tam))
+            (root / 'report.json').write_text(json.dumps(report))
+            self.assertFalse(replay_case(root, tam))
+            (root / 'oam.json').write_text(json.dumps(oam))
+            self.assertTrue(replay_case(root, tam))
+            self.assertFalse(replay_case(root, {}))
+            report['summary']['attemptCount'] += 1
+            (root / 'report.json').write_text(json.dumps(report))
+            self.assertFalse(replay_case(root, tam))
+
+    def test_restored_evidence_is_required(self):
+        from scripts.pr_gate import replay_suite
+        with patch('scripts.pr_gate.replay_case', side_effect=[True, True, True, False]) as replay:
+            self.assertFalse(replay_suite(Path('.')))
+            self.assertEqual([c.args[0].name for c in replay.call_args_list],
+                             ['baseline', 'blocked', 'open', 'restored'])

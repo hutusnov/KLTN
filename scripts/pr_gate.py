@@ -64,6 +64,37 @@ def prepare(number, sha, output, suite):
         stream.write('source_ref=' + sha + '\n')
 
 
+def replay_case(folder, expected_tam):
+    from netpolguard.diff import compare
+
+    from netpolguard.documents import load_document
+
+    try:
+        tam, oam, report = (load_document(folder / name) for name in ('tam.json', 'oam.json', 'report.json'))
+    except (ValueError, OSError):
+        return False
+    if not all(isinstance(d, dict) for d in (tam, oam, report)):
+        return False
+    if tam != expected_tam or oam.get('strategy') != 'full-matrix':
+        return False
+    result = compare(tam, oam)
+    return (result.get('exitCode') in (0, 1) and result.get('issues') == []
+            and all(k in report and report[k] == v for k, v in result.items()))
+
+
+def replay_suite(evidence):
+    """Recompute using the controller checkout, never import code from the PR bundle."""
+    try:
+        from netpolguard.documents import load_document
+
+        expected = load_document(Path(__file__).resolve().parents[1] / 'examples/runtime/tam.yaml')
+        runtime = evidence / 'evidence' / 'runtime'
+        return all(replay_case(runtime / name, expected)
+                   for name in ('baseline', 'blocked', 'open', 'restored'))
+    except (ImportError, KeyError, OSError, TypeError, ValueError, AttributeError):
+        return False
+
+
 def decision(outcome, current_sha, metadata, evidence):
     if metadata.get('suite') != 'regression':
         return 'error', 'Only the regression suite can determine the PR gate'
@@ -79,6 +110,8 @@ def decision(outcome, current_sha, metadata, evidence):
         if summary.get('source', {}).get('commit') != current_sha:
             return 'error', 'Runtime evidence missing or bound to a different commit'
         if summary['suiteAccepted']:
+            if not replay_suite(evidence):
+                return 'failure', 'Missing or inconsistent TAM/OAM evidence for the runtime suite'
             return 'success', 'Runtime cases passed; evidence saved and AWS lab removed'
     return ('failure' if outcome != 'cancelled' else 'error'), 'Runtime validation or evidence/cleanup did not complete successfully'
 

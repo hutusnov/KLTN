@@ -15,6 +15,12 @@ Mỗi phiên có ba cấu hình cố định. Từng cấu hình đo ba quan h�
 
 Trong bộ kiểm tra chức năng, phát hiện đúng hai lỗi cố ý là hành vi mong đợi. Kết quả đạt chỉ xác nhận phiên bản NetPolGuard đã xử lý đúng các mẫu. Nó không xác nhận mọi chính sách do PR thay đổi đều đạt. Với một cấu hình ứng dụng được kiểm tra trực tiếp, mã 1 vẫn báo sai lệch, mã 2 báo đầu vào không hợp lệ, mã 3 báo thiếu bằng chứng. Kế hoạch rỗng hoặc chỉ khớp một phần TAM không được báo đạt toàn bộ.
 
+## Đối chiếu trước khi công bố trạng thái PR
+
+Trong [cổng PR](../../scripts/pr_gate.py), bộ điều khiển dùng TAM của bộ mẫu trong phiên bản điều khiển và tính lại kết quả từ OAM toàn ma trận của từng lượt. Các trường do hàm so sánh tạo ra phải khớp báo cáo, kể cả mã lần chạy, mã băm TAM, kết quả từng quan hệ và mã thoát. Bước này bổ sung cho kiểm tra trạng thái thực thi, mã nguồn PR và biên nhận thu hồi lab. Khi chủ động đổi TAM mẫu, cần cập nhật bản tham chiếu trong bộ điều khiển trước khi dùng bộ mẫu mới.
+
+Ngày 17/12/2026, cả sáu lượt đã lưu đều khớp khi tính lại (controllerReplay). Hai phiên cũ đã áp dụng lại chính sách nền nhưng thiếu phép đo xác nhận sau khôi phục. Cả hai vì thế có fourCaseReplay bằng false. Giữ nguyên trạng thái lịch sử. Chưa chạy phiên GitHub Actions mới với thay đổi này. Việc tính lại chỉ xác nhận tính nhất quán của hồ sơ, không chứng minh nguồn gốc độc lập của dữ liệu đo.
+
 ## Tách kết quả khắc phục
 
 Hai phiên trên diễn ra trước thay đổi cổng PR. Từ phiên bản sửa trong nhánh này, bước chuẩn bị kiểm tra mã nguồn cho cả ba bộ nhưng chỉ bộ regression ghi trạng thái chờ và kết quả cổng hồi quy. Khi công bố kết quả, mã nguồn đã chạy phải trùng mã PR đang xét. Hai bộ remediation và remediation-model giữ bằng chứng riêng. Bản vá được xác minh không thể thay cho kết quả hồi quy. Việc kiểm tra ngoại tuyến dùng cùng tùy chọn --selection-rule để tái tạo kế hoạch S1 hoặc S2. OAM hiện chưa tự ràng buộc với mã băm cấu hình nên phải giữ kế hoạch và dữ liệu gốc.

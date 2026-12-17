@@ -3,6 +3,7 @@
   "newWorkflowExecuted": false,
   "runs": [
     {
+      "fourCaseReplay": false,
       "runId": "43217015148",
       "trigger": "workflow_dispatch",
       "commit": "8a9f118af7ebf514218868906276da5724bb7631",
@@ -13,6 +14,7 @@
       "restoredBaselineProbed": false,
       "cases": {
         "baseline": {
+          "controllerReplay": true,
           "exitCode": 0,
           "attempts": 18,
           "classifications": {
@@ -22,6 +24,7 @@
           }
         },
         "blocked": {
+          "controllerReplay": true,
           "exitCode": 1,
           "attempts": 18,
           "classifications": {
@@ -31,6 +34,7 @@
           }
         },
         "open": {
+          "controllerReplay": true,
           "exitCode": 1,
           "attempts": 18,
           "classifications": {
@@ -42,6 +46,7 @@
       }
     },
     {
+      "fourCaseReplay": false,
       "runId": "43598058782",
       "trigger": "workflow_dispatch",
       "commit": "95da5c7f6ead4ada329e5e83eee6d7b7a6acb2a2",
@@ -52,6 +57,7 @@
       "restoredBaselineProbed": false,
       "cases": {
         "baseline": {
+          "controllerReplay": true,
           "exitCode": 0,
           "attempts": 18,
           "classifications": {
@@ -61,6 +67,7 @@
           }
         },
         "blocked": {
+          "controllerReplay": true,
           "exitCode": 1,
           "attempts": 18,
           "classifications": {
@@ -70,6 +77,7 @@
           }
         },
         "open": {
+          "controllerReplay": true,
           "exitCode": 1,
           "attempts": 18,
           "classifications": {

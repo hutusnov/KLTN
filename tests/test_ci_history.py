@@ -28,6 +28,8 @@ class CiEvidenceTests(unittest.TestCase):
         self.assertEqual(len(data["runs"]), 2)
         for r in data["runs"]:
             self.assertEqual(set(r["cases"]), set(EXPECTED))
+            self.assertFalse(r["fourCaseReplay"])
+            self.assertTrue(all(c["controllerReplay"] for c in r["cases"].values()))
             self.assertGreater(r["lastUpdateSeconds"], r["suiteSeconds"])
             for case, row in r["cases"].items():
                 self.assertEqual(row["classifications"], EXPECTED[case])

@@ -7,6 +7,8 @@ from datetime import datetime
 from pathlib import Path
 
 from netpolguard.diff import compare
+from netpolguard.documents import load_document
+from scripts.pr_gate import replay_case, replay_suite
 from scripts.render_ci_summary import build
 from scripts.run_s2_lab import EXPECTED
 from scripts.score_single_node import check, read
@@ -36,6 +38,7 @@ def audit(root, run_id, pr):
             return value
         load("runtime/verification.json")
         cases = {}
+        fixture = load_document(Path(__file__).resolve().parents[1] / "examples/runtime/tam.yaml")
         for name, expected in EXPECTED.items():
             path = "runtime/" + name + "/"
             saved = load(path + "report.json")
@@ -44,10 +47,11 @@ def audit(root, run_id, pr):
             check(oam["strategy"] == "full-matrix" and all(saved[k] == actual[k]
                   for k in ("relations", "summary", "exitCode")), name)
             check({r["relationId"]: r["classification"] for r in actual["relations"]} == expected, name)
-            cases[name] = dict(exitCode=actual["exitCode"], attempts=len(oam["attempts"]),
+            check(replay_case(lab / "evidence" / path, fixture), "PR evidence replay: " + name)
+            cases[name] = dict(controllerReplay=True, exitCode=actual["exitCode"], attempts=len(oam["attempts"]),
                                classifications=expected)
     elapsed = datetime.fromisoformat(meta["updated_at"]) - datetime.fromisoformat(meta["run_started_at"])
-    result = dict(runId=run_id, trigger=meta["event"], commit=report["source"]["commit"],
+    result = dict(fourCaseReplay=replay_suite(lab), runId=run_id, trigger=meta["event"], commit=report["source"]["commit"],
                   started=meta["run_started_at"], lastUpdateSeconds=elapsed.total_seconds(),
                   suiteSeconds=report["durationSeconds"], archiveSha256=report["export"]["sha256"],
                   restoredBaselineProbed=report["restoredBaselineProbed"], cases=cases)
