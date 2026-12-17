@@ -1,3 +1,4 @@
+from copy import deepcopy
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +12,7 @@ class BlockTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.small = prepare("small")
+        cls.medium = prepare("medium")
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -21,13 +23,56 @@ class BlockTests(unittest.TestCase):
     def test_schedules_and_replica_costs(self):
         for plan, full, selected, sha in [
             (self.small, 7470, 360, "57016e20fff747b86103e638df94d7cbe34ceafbe7c594f580e973a00fefcb79"),
-            (prepare("medium"), 42570, 2160, "b306d87e9d2a0980a8156223aefad4efcb4c8f3a3f0faf1cc28ef3c523722f76")]:
+            (self.medium, 42570, 2160, "b306d87e9d2a0980a8156223aefad4efcb4c8f3a3f0faf1cc28ef3c523722f76")]:
             self.assertEqual(digest(plan["before"]), sha)
             self.assertFalse(plan["runtimeExecuted"])
             for strategy, expected in [(FULL, full), (S2, selected)]:
                 self.assertEqual(sum(plan["cases"][r["key"]]["plannedAttempts"][strategy]
                                      for r in plan["schedule"]), expected)
             self.assertTrue(all(not c["fallback"] for c in plan["cases"].values()))
+
+    def test_scale_changes_only_replicas_and_costs(self):
+        small, medium = self.small, self.medium
+        for field in ("selectionRule", "config", "schedule"):
+            self.assertEqual(small[field], medium[field], field)
+        self.assertEqual(len(small["schedule"]), 90)
+        self.assertEqual(small["inputs"].keys(), medium["inputs"].keys())
+        changes = {}
+        for app, data in small["inputs"].items():
+            scaled = deepcopy(medium["inputs"][app])
+            for old, new in zip(data["app"]["items"], scaled["app"]["items"], strict=True):
+                if old == new:
+                    continue
+                self.assertEqual(old["kind"], "Deployment")
+                key = (old["metadata"]["namespace"], old["metadata"]["name"])
+                self.assertNotIn(key, changes)
+                changes[key] = old["spec"]["replicas"], new["spec"]["replicas"]
+                self.assertEqual(changes[key], (2, 6) if app == "teastore" else (1, 3))
+                new["spec"]["replicas"] = changes[key][0]
+            self.assertEqual(data, scaled)
+        self.assertEqual(len(changes), 14)
+
+        def normalized(resources):
+            result = deepcopy(resources)
+            for obj in result:
+                if obj["kind"] != "Deployment":
+                    continue
+                key = (obj["metadata"]["namespace"], obj["metadata"]["name"])
+                if key in changes:
+                    self.assertEqual(obj["spec"]["replicas"], changes[key][1])
+                    obj["spec"]["replicas"] = changes[key][0]
+            return result
+
+        self.assertEqual(small["before"], normalized(medium["before"]))
+        self.assertEqual(small["cases"].keys(), medium["cases"].keys())
+        for key, case in small["cases"].items():
+            scaled = medium["cases"][key]
+            for field in ("app", "resource", "selected", "fallback"):
+                self.assertEqual(case[field], scaled[field], key)
+            self.assertEqual(case["after"], normalized(scaled["after"]), key)
+            tea = case["app"] == "teastore"
+            self.assertEqual(case["plannedAttempts"], {FULL: 83, S2: 6 if tea else 2})
+            self.assertEqual(scaled["plannedAttempts"], {FULL: 473, S2: 42 if tea else 6})
 
     def test_offline_export_never_overwrites(self):
         with patch("subprocess.run", side_effect=AssertionError):

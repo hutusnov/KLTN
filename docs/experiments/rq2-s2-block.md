@@ -19,6 +19,10 @@ Mỗi thư mục chứa dữ liệu triển khai trong `inputs`, cấu hình tr�
 | Nhỏ | 90 | 7.470 | 360 | 6 / 2 |
 | Vừa | 90 | 42.570 | 2.160 | 42 / 6 |
 
+**Kiểm tra trước khi tăng số bản sao.** Chạy `python -m unittest discover -s tests -p test_s2_block.py` với PYTHONPATH trỏ tới src. [Kiểm thử so sánh hai quy mô](../../tests/test_s2_block.py) đối chiếu 90 vị trí theo vòng, chỉ số ca, mã ca và thứ tự hai chiến lược. Sau khi đưa số bản sao về cùng giá trị, cấu hình nền và cấu hình sau từng thay đổi phải trùng nhau. TAM, chính sách đối chứng, quy tắc lập kế hoạch và tập quan hệ S2 chọn cũng phải giữ nguyên.
+
+Năm Deployment của TeaStore tăng từ hai lên sáu bản sao, chín Deployment của Online Boutique tăng từ một lên ba. Số lần thử chính tính theo tích số bản sao nguồn và đích của từng quan hệ. Toàn ma trận tăng từ 83 lên 473 lần mỗi ca. S2 tăng từ 6 lên 42 lần với TeaStore và từ 2 lên 6 lần với Online Boutique. Các giá trị quy mô vừa là dự kiến. Khi có dữ liệu cụm, cần kiểm tra số Pod thực sự sẵn sàng, số lần thử quan sát được và cấu hình máy trước khi giải thích chênh lệch thời gian.
+
 Các số trên là lần kết nối chính dự kiến từ số bản sao, chưa bao gồm đối chứng, kiểm tra nền và phục hồi. Không suy ra mức giảm thời gian từ bảng.
 
 ## Đo khi có cụm thử nghiệm được phép sử dụng
