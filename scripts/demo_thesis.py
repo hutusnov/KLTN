@@ -227,13 +227,49 @@ def s2_case(path):
     print("  r010 thiếu quyền, r015 khớp. S2 chưa kiểm tra 19 quan hệ TeaStore và 27 Online Boutique.")
 
 
+def rollback_case(folder, app):
+    row = next(r for r in read(DOCS / "rq3-history.json")["runs"]
+               if r["case"] == app and r["method"] == "rule-based")
+    tam, proposal = read(folder / "tam.json"), read(folder / "proposal.json")
+    validate_proposal(proposal, tam)
+    check(row["rollbackProbed"] and proposal["method"] == row["method"]
+          and all(proposal[k] == v for k, v in row["bindings"].items()), app)
+    target = proposal["targetRelationId"]
+    check(row["target"] == {target: proposal["targetClassification"]}, target)
+    runs = set()
+    print(f"\n{app} | Bản vá theo quy tắc | {len(tam['relations'])} quan hệ")
+    for stage, title in (("before", "Trước sửa"), ("after", "Sau sửa"), ("restored", "Khôi phục cấu hình lỗi")):
+        oam = read(folder / stage / "oam.json")
+        saved = row["observations"][stage]
+        check(digest(oam) == saved["oamSha256"] and oam["strategy"] == "full-matrix", stage)
+        report = compare(tam, oam)
+        expected = {} if stage == "after" else row["target"]
+        check(report["exitCode"] == int(bool(expected)) and report["runId"] not in runs
+              and report["summary"]["fullyObservedRelations"] == row["relations"], stage)
+        runs.add(report["runId"])
+        drift = {r["relationId"]: r["classification"] for r in report["relations"]
+                 if r["classification"] != "match"}
+        check(drift == expected == saved["drift"], stage)
+        r = next(x for x in report["relations"] if x["relationId"] == target)
+        if stage == "before":
+            intent = "cho phép" if r["expected"] == "allow" else "từ chối"
+            print(f"  {target} | {r['source']} -> {r['destination']} {r['port']}/{r['protocol']} | cần {intent}")
+        print(f"  {title} | {LABELS[r['classification']]} | {report['summary']['match']} khớp"
+              f" | {len(oam['attempts'])} lần thử")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
-    parser.add_argument("--case", choices=(*CASES, "both", "plans", "ec2"), default="blocked")
+    parser.add_argument("--case", choices=(*CASES, "both", "plans", "ec2", "rollback"), default="blocked")
     parser.add_argument("--pause", action="store_true")
     args = parser.parse_args()
     print("NETPOLGUARD | Phát lại ngoại tuyến. Không gọi dịch vụ, không sửa cụm.")
+    if args.case == 'rollback':
+        for app in ("teastore", "online-boutique"):
+            rollback_case(args.data / "rollback" / app, app)
+        print("Khôi phục để kiểm chứng lỗi xuất hiện lại. Không tự động triển khai bản vá.")
+        return
     if args.case == 'ec2':
         ec2_case(args.data / 'ec2.json')
         if (args.data / 's2.json').is_file():

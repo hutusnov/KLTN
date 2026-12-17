@@ -63,7 +63,7 @@ def package_s2(source, out):
     s2_case(path)
 
 
-def package(reference, model, out, ec2=None, s2=None):
+def package(reference, model, out, ec2=None, s2=None, shared=None):
     if s2 and not ec2:
         raise ValueError("--s2 requires --ec2")
     out.mkdir()
@@ -73,6 +73,14 @@ def package(reference, model, out, ec2=None, s2=None):
             measured(src / folder, case, method)
             for f in ("tam.json", "proposal.json", "before/oam.json", "after/oam.json"):
                 copy(src / folder / f, out / "data" / name / folder / f)
+    if shared:
+        from scripts.demo_thesis import rollback_case
+        for app in ("teastore", "online-boutique"):
+            dest = out / "data/rollback" / app
+            for f in ("tam.json", "proposal.json", "before/oam.json", "after/oam.json", "restored/oam.json"):
+                copy(shared / app / "verified" / f, dest / f)
+            rollback_case(dest, app)
+        copy(ROOT / "scripts/Demo-RQ3.cmd", out / "Demo-RQ3.cmd")
     if ec2 is not None:
         package_ec2(ec2, out)
         copy(ROOT / 'scripts/Demo-RQ2.cmd', out / 'Demo-RQ2.cmd')
@@ -98,7 +106,8 @@ if __name__ == "__main__":
     parser.add_argument("--ec2", type=Path)
     parser.add_argument("--s2", type=Path)
     parser.add_argument("--verify-s2-followup", nargs=3, type=Path, metavar=("R2", "R3A", "R3B"))
+    parser.add_argument("--shared", type=Path)
     args = parser.parse_args()
     if args.verify_s2_followup:
         verify_followup(args.verify_s2_followup)
-    package(args.reference, args.model, args.output, args.ec2, args.s2)
+    package(args.reference, args.model, args.output, args.ec2, args.s2, args.shared)

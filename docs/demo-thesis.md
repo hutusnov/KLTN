@@ -77,3 +77,14 @@ Mở Demo-RQ2.cmd. Phần đầu dùng dữ liệu S1. Khi đến phần S2, đ�
 Ở vòng 3, máy dừng khi kiểm tra khôi phục ca sai cổng của Online Boutique. Lượt bị ngắt được lưu riêng. Nhóm kiểm tra lại nền và đo lại từ ca đó. Vòng 1 có dung lượng bộ nhớ nút được ghi nhận cao hơn hai vòng sau 60 KiB nên trình bày riêng, không lấy trung bình ba tỷ lệ.
 
 Khi trình diễn, chương trình tính lại các trung vị từ ba tệp CSV trong docs/experiments/s2-small-r1 và s2-small-r23. Phần minh họa đọc trực tiếp TAM và OAM của ca đầu vòng 1. Tham số --verify-s2-followup dùng khi đóng gói để đối chiếu thêm hai vòng sau với dữ liệu gốc.
+
+## Trình diễn xác minh bản vá trong một phút
+
+Mở Demo-RQ3.cmd trong gói có dữ liệu khôi phục. Có thể chạy bằng Python với PYTHONPATH=src và lệnh `python -m scripts.demo_thesis --case rollback`. Khi đóng gói, thêm tùy chọn `--shared <thư mục chứa teastore và online-boutique>` vào lệnh package_thesis_demo.
+
+1. Chỉ vào r010 của TeaStore. Giao diện cần gọi dịch vụ xác thực qua TCP 8080 nhưng bị chặn. Sau sửa, số quan hệ khớp tăng từ 20 lên 21.
+2. Chỉ vào r017 của Online Boutique. Nguồn thử bên ngoài không được truy cập adservice qua TCP 9555. Sau sửa, số quan hệ khớp tăng từ 26 lên 27.
+3. Đọc dòng khôi phục. Đưa chính sách lỗi trở lại làm xuất hiện lại đúng sai lệch ban đầu. Đây là bước đối chứng trong môi trường thử nghiệm.
+4. Kết luận rằng hai bản vá theo quy tắc đều khôi phục các quan hệ đã khai báo trong hai ca này. Chưa có kết quả mô hình trên hai ca này. Muốn minh họa đề xuất của Qwen3 4B trên hai ca nhỏ, mở Demo.cmd.
+
+Chương trình tính lại phân loại từ sáu OAM đã lưu, đối chiếu mã băm và kiểm tra các lần đo riêng biệt. Có 3 × (63 + 81) = 432 lần thử trong phần này. Chương trình không gọi Kubernetes hay mô hình và không triển khai bản vá.
