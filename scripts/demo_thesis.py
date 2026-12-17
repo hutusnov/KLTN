@@ -162,11 +162,39 @@ def totals():
     print("  S1 bỏ qua ứng dụng ở không gian tên khác.")
 
 
+def check_coverage(rows, saved, labels):
+    import json
+    targets = saved["selectedByCase"]
+    scope = {rid for ids in targets.values() for rid in ids}
+    check({r["case"] for r in rows} == targets.keys() == labels.keys(), "S2 coverage cases")
+    check(len(scope) == 4 and scope == saved["relations"].keys(), "S2 distinct relations")
+    skipped = matches = hits = 0
+    for row in rows:
+        key = row["case"]
+        picked = set(targets[key])
+        observed = json.loads(row["selectedDrift"])
+        counts = labels[key]["selected"]
+        check(len(picked) == 2 and observed.keys() <= picked and
+              len(picked) + int(row["untestedCount"]) == 48 and
+              int(row["untestedCount"]) == counts["untested"], "S2 coverage count")
+        check(not any(counts[k] for k in ("wrongDirection", "fp", "fn"))
+              and counts["tp"] == len(observed) and counts["tn"] == len(picked) - len(observed)
+              and not labels[key]["missedByBoth"], "S2 preliminary counts")
+        skipped += counts["untested"]
+        matches += counts["tn"]
+        hits += counts["tp"]
+    check((skipped, matches, hits) == (828, 20, 16), "S2 coverage totals")
+    return skipped, matches, hits
+
+
 def s2_totals():
     import json
     from math import isclose
 
     print("\nRQ2 | S2, quy mô nhỏ, 3/5 vòng. Nhãn sơ bộ. Tách riêng 180 cặp S1.")
+    coverage = read(DOCS / "s2-coverage.json")
+    labels = read(DOCS / "s2-labels.json")
+    check(labels["mainEvaluationEligible"] is False, "Expected preliminary labels")
     previous = {}
     for n in (1, 2, 3):
         path = DOCS / ("s2-small-r1/pairs.csv" if n == 1 else f"s2-small-r23/pairs-r{n}.csv")
@@ -200,8 +228,13 @@ def s2_totals():
             check(len(group) == 9, "S2 application")
             print(f"    {app}: {median(group):.2f}%")
         check(controls == 2, "S2 controls")
+        skipped, matches, hits = check_coverage(rows, coverage, labels["rounds"][str(n)])
     print("  Mỗi vòng: 16 ca có cùng sai lệch với toàn ma trận, 2 ca đối chứng.")
     print("  54 cặp từ 18 ca lặp lại. Vòng 3 chỉ tính lượt đo lại hoàn chỉnh của ca bị ngắt.")
+    print(f"  Mỗi vòng có 18 × 48 = 864 lượt quan hệ. S2 đo {hits + matches} lượt"
+          f" ({hits} sai lệch, {matches} khớp), còn {skipped} lượt chưa thử.")
+    print("  Qua ba vòng, S2 chỉ chọn 4/48 quan hệ khác nhau trên hai dịch vụ đích.")
+    print("  Một quan hệ có thể cần nhiều lần kết nối giữa các bản sao Pod.")
     return example_rows
 
 

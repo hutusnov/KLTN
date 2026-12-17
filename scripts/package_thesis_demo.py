@@ -91,7 +91,8 @@ def package(reference, model, out, ec2=None, s2=None, shared=None):
         copy(ROOT / 'scripts/Demo-RQ2.cmd', out / 'Demo-RQ2.cmd')
     if s2:
         package_s2(s2, out)
-    for f in ("docs/experiments/s2-small-r23/pairs-r2.csv", "docs/experiments/s2-small-r23/pairs-r3.csv",
+    for f in ("docs/experiments/s2-coverage.json", "docs/experiments/s2-labels.json",
+              "docs/experiments/s2-small-r23/pairs-r2.csv", "docs/experiments/s2-small-r23/pairs-r3.csv",
               "docs/experiments/s2-small-r1/pairs.csv", "scripts/demo_thesis.py", "scripts/rq2_synthetic.py", "scripts/score_single_node.py",
               "docs/experiments/ec2-180/pairs.csv", "docs/experiments/rq3-history.json",
               "docs/demo-thesis.md", "scripts/Demo.cmd"):
