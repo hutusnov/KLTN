@@ -57,3 +57,66 @@ class PrePolicyScaleTests(unittest.TestCase):
                 run(prepare_open("small"), out, "kind-test", Path(tmp))
             block.return_value.run_strategy.assert_not_called()
             self.assertFalse((out / "pre-policy.json").exists())
+
+    def test_deployment_time_and_incomplete_rollout(self):
+        from scripts.pre_policy_scale import deploy_fresh
+        from types import SimpleNamespace
+        from copy import deepcopy
+
+        for mode in ("success", "occupied", "partial", "replaced", "timeout"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                plan = prepare_open("small")
+                created = []
+                def kube(action, kind, *args, body=None):
+                    if action == "create":
+                        obj = deepcopy(body)
+                        obj["metadata"].update(uid=str(len(created)), generation=2)
+                        created.append(obj)
+                        return obj
+                    if kind == "nodes":
+                        return {"items": [{}]}
+                    if kind == "daemonset":
+                        return {}
+                    if kind == "networkpolicy":
+                        return {"items": [d["sentinel"] for d in plan["inputs"].values()]}
+                    if kind == "namespace":
+                        return {"metadata": {"labels": {"netpolguard-lab": "rq-single"}, "uid": args[0]}}
+                    if kind == "deploy":
+                        rows = [o for o in created if o["kind"] == "Deployment"
+                                and o["metadata"]["namespace"] == args[1]]
+                        for obj in rows:
+                            count = obj["spec"].get("replicas", 1)
+                            obj["status"] = dict(replicas=count, updatedReplicas=count, readyReplicas=count,
+                                                 availableReplicas=count, observedGeneration=2)
+                        if mode == "partial":
+                            rows[0]["status"]["readyReplicas"] = 0
+                        if mode == "replaced":
+                            rows[0]["metadata"]["uid"] = "different"
+                        return {"items": rows}
+                    return {"items": [{"kind": "Pod"}] if mode == "occupied" and "online-boutique" in args[1] else []}
+
+                block = SimpleNamespace(dest=Path(tmp), plan=plan, kube=kube)
+                path = block.dest / "deployment.json"
+                with patch("scripts.pre_policy_scale.time.sleep") as sleep:
+                    sleep.side_effect = TimeoutError
+                    if mode == "success":
+                        deploy_fresh(block)
+                        data = read(path)
+                        self.assertTrue(data["complete"])
+                        self.assertEqual(sum(len(v) for v in data["deployments"].values()), 25)
+                        self.assertLessEqual(data["createSeconds"], data["deploymentSeconds"])
+                        self.assertEqual(len(data["observedReadySeconds"]), 2)
+                    else:
+                        with self.assertRaises((ValueError, TimeoutError)):
+                            deploy_fresh(block, timeout=0 if mode == "timeout" else 600)
+                        if mode == "occupied":
+                            self.assertEqual(created, [])
+                            self.assertFalse(path.exists())
+                        else:
+                            self.assertFalse(read(path)["complete"])
+                            self.assertNotIn("deploymentSeconds", read(path))
+
+    def test_no_deployment_without_context(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "explicit lab"):
+                run(prepare_open("small"), Path(tmp) / "out", fresh=True)

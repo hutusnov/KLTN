@@ -4,6 +4,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
+import time
+
+from scripts.audit_scale_policies import compare as compare_policies, index
 
 from scripts.prepare_s2 import CONFIG, FULL, SIZES, build_plan, check, digest, load, read, ROOT, save
 from scripts.run_s2_block import Block, measure
@@ -51,7 +54,81 @@ def assess(tam, counts, labels, attempts, inventory):
     check({k: len(v) for k, v in inventory.items()} == counts["replicas"], "Replica mismatch")
 
 
-def run(plan, output, context=None, kubeconfig=None):
+def ready(items, expected):
+    actual = {x["metadata"]["name"]: x for x in items}
+    check(len(actual) == len(items) and actual.keys() == expected.keys(), "Unexpected Deployment set")
+    for name, (uid, count) in expected.items():
+        dep = actual[name]
+        meta, status = dep["metadata"], dep.get("status", {})
+        check(meta["uid"] == uid and dep["spec"].get("replicas", 1) == count
+              and not meta.get("deletionTimestamp"), "Deployment changed")
+        if status.get("observedGeneration", 0) < meta["generation"] or any(
+                status.get(k, 0) != count for k in
+                ("replicas", "updatedReplicas", "readyReplicas", "availableReplicas")):
+            return False
+    return True
+
+
+def deploy_fresh(block, timeout=600):
+    """Create only in empty, pre-marked namespaces. Never apply over an existing workload."""
+    nodes = block.kube("get", "nodes", "-o", "json")["items"]
+    check(len(nodes) == 1, "Single-node lab required")
+    block.kube("get", "daemonset", "cilium", "-n", "kube-system", "-o", "json")
+    compare_policies(index(block.plan["before"]), index(
+        block.kube("get", "networkpolicy", "-A", "-o", "json")["items"]))
+    namespaces = {}
+    for app in block.plan["inputs"]:
+        ns = "kltn-s4-" + app
+        meta = block.kube("get", "namespace", ns, "-o", "json")["metadata"]
+        check(meta.get("labels", {}).get("netpolguard-lab") == "rq-single"
+              and not meta.get("deletionTimestamp"), "Unmanaged namespace")
+        namespaces[ns] = meta["uid"]
+        existing = block.kube("get", "pods,deploy,rs,svc,sts,ds,jobs,cronjobs,sa", "-n", ns,
+                              "-o", "json")["items"]
+        check(all(x["kind"] == "ServiceAccount" and x["metadata"]["name"] == "default"
+                  for x in existing), "Expected a fresh namespace")
+    expected, observations = {}, {}
+    record = dict(namespaces=namespaces, complete=False, startUTC=datetime.now(timezone.utc).isoformat(),
+                  timeoutSeconds=timeout, deployments=expected, observedReadySeconds=observations)
+    started = time.monotonic()
+    try:
+        for app, data in block.plan["inputs"].items():
+            ns = "kltn-s4-" + app
+            objects = sorted(data["app"]["items"], key=lambda x: x["kind"] != "ServiceAccount")
+            expected[ns] = {}
+            for obj in objects:
+                check(time.monotonic() - started < timeout, "Deployment timeout")
+                created = block.kube("create", "-n", ns, "-f", "-", "-o", "json", body=obj)
+                meta = created["metadata"]
+                check(meta["namespace"] == ns and meta["name"] == obj["metadata"]["name"]
+                      and created["kind"] == obj["kind"], "Unexpected create response")
+                if obj["kind"] == "Deployment":
+                    expected[ns][meta["name"]] = (meta["uid"], obj["spec"].get("replicas", 1))
+            check(expected[ns], "Missing Deployments")
+        record["createSeconds"] = time.monotonic() - started
+        while True:
+            complete = True
+            for ns, deployments in expected.items():
+                meta = block.kube("get", "namespace", ns, "-o", "json")["metadata"]
+                check(meta["uid"] == namespaces[ns] and not meta.get("deletionTimestamp"), "Namespace changed")
+                items = block.kube("get", "deploy", "-n", ns, "-o", "json")["items"]
+                if ready(items, deployments):
+                    observations.setdefault(ns, time.monotonic() - started)
+                else:
+                    complete = False
+            elapsed = time.monotonic() - started
+            check(elapsed <= timeout, "Deployment timeout")
+            if complete:
+                record.update(complete=True, deploymentSeconds=elapsed)
+                break
+            time.sleep(2)
+    finally:
+        record.update(endUTC=datetime.now(timezone.utc).isoformat(), elapsedSeconds=time.monotonic() - started)
+        save(block.dest / "deployment.json", record)
+
+
+def run(plan, output, context=None, kubeconfig=None, *, fresh=False):
+    check(not fresh or context, "Fresh deployment requires explicit lab")
     check(bool(context) == bool(kubeconfig), "Provide both context and kubeconfig or neither")
     output.mkdir()
     for app, data in plan["inputs"].items():
@@ -66,6 +143,8 @@ def run(plan, output, context=None, kubeconfig=None):
     block = Block(plan, output, context, kubeconfig)
     save(output / "start.json", dict(startedAt=datetime.now(timezone.utc).isoformat(),
         commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT.parent, text=True).strip()))
+    if fresh:
+        deploy_fresh(block)
     block.preflight()
     target = output / "pre-policy"
     block.run_strategy(target, FULL)
@@ -82,5 +161,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--context")
     parser.add_argument("--kubeconfig", type=Path)
+    parser.add_argument("--deploy-fresh", action="store_true")
     args = parser.parse_args()
-    run(prepare_open(args.profile), args.output, args.context, args.kubeconfig)
+    run(prepare_open(args.profile), args.output, args.context, args.kubeconfig, fresh=args.deploy_fresh)
