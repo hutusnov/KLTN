@@ -9,7 +9,7 @@ from pathlib import Path
 
 from netpolguard.mutations.corpus import resource_key
 from scripts.audit_s2_pair import audit, measure, compare_policies, index
-from scripts.prepare_s2 import (CONFIG, FULL, S2, RULE, SIZES, build_plan, check,
+from scripts.prepare_s2 import (CONFIG, FULL, S2, RULE, PROFILES, build_plan, check,
                                 export, prepare, read, save)
 
 
@@ -114,7 +114,8 @@ class Block:
         save(folder / "verified.json", result)
 
     def execute(self, repeat, offset, count):
-        check(1 <= repeat <= 5 and 0 <= offset < offset + count <= 18, "Invalid block")
+        size = sum(r["round"] == repeat for r in self.plan["schedule"])
+        check(0 <= offset < offset + count <= size, "Invalid block")
         rows = [r for r in self.plan["schedule"] if r["round"] == repeat][offset:offset+count]
         check(len(rows) == count, "Schedule mismatch")
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -130,7 +131,7 @@ class Block:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=SIZES)
+    parser.add_argument("profile", choices=PROFILES)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--context", required=True)
     parser.add_argument("--kubeconfig", type=Path, required=True)

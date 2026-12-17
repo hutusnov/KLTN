@@ -23,7 +23,7 @@ Trên mỗi quy mô, [bộ diễn giải chính sách](../../src/netpolguard/mut
 
 ## Giới hạn và cách tái lập
 
-Cả hai phương pháp dùng chung nhãn và giả định cấu hình. Kết quả chỉ là kiểm tra tính nhất quán trên mô hình, chưa có nhãn độc lập hoặc quan sát thực thi. 48 ca là biến thể của ba phép thay đổi trên cùng hai ứng dụng, chưa kiểm chứng Egress trên cụm, thay đổi liên namespace hoặc nhãn Pod biến động. Không cộng vào 180 cặp EC2. Không suy ra thời gian giảm từ số lần thử. S2 chưa được nối vào CLI hay CI.
+Cả hai phương pháp dùng chung nhãn và giả định cấu hình. Kết quả chỉ là kiểm tra tính nhất quán trên mô hình, chưa có nhãn độc lập hoặc quan sát thực thi. 48 ca là biến thể của ba phép thay đổi trên cùng hai ứng dụng, chưa kiểm chứng Egress trên cụm, thay đổi liên namespace hoặc nhãn Pod biến động. Không cộng vào 180 cặp EC2. Không suy ra thời gian giảm từ số lần thử. Kết quả trong bảng này đến từ mô phỏng. Phiên bản sau đã tích hợp S2 vào dòng lệnh và có [ba vòng đo với 18 ca khác](s2-coverage.md).
 
 Từ gốc kho mã với các phụ thuộc dự án đã cài, chọn đường dẫn CSV chưa tồn tại.
 
@@ -98,3 +98,28 @@ python -m unittest discover -s tests -p test_relation_pilot.py -k revision_selec
 ```
 
 Kiểm thử bao gồm chiều thêm và xóa chính sách, cùng trường hợp bộ chọn thuộc không gian tên khác. Khi lập lại kế hoạch cho 18 ca nhỏ cũ, mỗi ca vẫn chọn hai quan hệ trên hai ứng dụng. Không thay đổi số liệu lịch sử. Phản ví dụ chưa được chạy trên cụm và không thuộc tập 18 ca.
+
+
+## Lịch đo mở rộng trên cụm đơn nút
+
+Hai cấu hình riêng `extended-small` và `extended-medium` dùng lại 16 đích, mỗi đích ba thay đổi. Mỗi cấu hình có một vòng thăm dò gồm 48 cặp, đánh số từ 0 đến 47. Trong từng ứng dụng và từng dạng thay đổi, một nửa số cặp chạy toàn ma trận trước. Mỗi ca chỉ chạy một thứ tự. Không dùng vòng thăm dò này để ước lượng độ ổn định hoặc thay thế năm vòng của bộ 18 ca.
+
+Mục tiêu là kiểm tra khả năng phát hiện sai lệch ngoài hai dịch vụ đích ban đầu. Tập quan hệ dự kiến được chọn gồm đúng 44 quan hệ chưa được chọn trong [ba vòng nhỏ](s2-coverage.md). Đây là độ phủ của kế hoạch. Số lượt thay đổi quyền theo mô hình không đồng nghĩa với số quan hệ riêng biệt có thay đổi quyền. Giữ nguyên TAM, kiểm tra cả ca không thay đổi quyền và đối chiếu kết quả quan sát theo từng quan hệ với toàn ma trận. Ghi riêng sai lệch bị bỏ sót, bất đồng trên quan hệ đã thử và ca chưa đủ bằng chứng.
+
+Chuẩn bị ngoại tuyến tại thư mục gốc dự án, không cần kết nối cụm. Chương trình kiểm tra mã băm bộ chính sách sau mỗi thay đổi, danh sách quan hệ và chi phí dự kiến theo bảng đã lưu.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.prepare_s2 extended-small plan-extra-small
+python -m scripts.prepare_s2 extended-medium plan-extra-medium
+python -m unittest discover -s tests -p 'test_s2_destinations.py'
+```
+
+Khi có cụm thử nghiệm riêng đã chuẩn bị đúng cấu hình theo [quy trình S2](rq2-s2-block.md), có thể chạy một ca đầu tiên như dưới đây. Chỉ chạy khi đã xác nhận cụm thử nghiệm và được phép thay đổi chính sách. Lệnh không tạo máy. Dùng thư mục đích mới cho từng đợt.
+
+```powershell
+python -m scripts.run_s2_block extended-small extra-small-00 --context $LabContext --kubeconfig $LabConfig --round 1 --offset 0 --count 1 --execute-isolated-lab
+python -m scripts.summarize_s2 extended-small partial-extra-small.json extra-small-00
+```
+
+Kiểm tra ba lần đo nền, cả hai nhánh và lần khôi phục trước khi tiếp tục. Sau ca đầu, bắt đầu từ vị trí 1. Khi tổng hợp, liệt kê các thư mục đợt cùng cấu hình và môi trường, không lặp vị trí. Chỉ báo cáo đủ vòng khi `scheduleComplete` bằng `true`. Không dùng bảng xác minh 18 ca hoặc gộp hai bộ dữ liệu. Hiện chưa có kết quả thực thi cho lịch 48 ca.

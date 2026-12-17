@@ -7,7 +7,7 @@ from statistics import median
 
 from netpolguard.probe_planner import build_plan
 from scripts.audit_s2_pair import FULL, S2, audit, measure
-from scripts.prepare_s2 import SIZES, prepare, read, check, save
+from scripts.prepare_s2 import PROFILES, prepare, read, check, save
 
 
 def describe(pairs):
@@ -188,7 +188,7 @@ def verify_round(result, folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=SIZES)
+    parser.add_argument("profile", choices=PROFILES)
     parser.add_argument("output", type=Path)
     parser.add_argument("folders", nargs="+", type=Path)
     parser.add_argument("--verify-round", type=Path)

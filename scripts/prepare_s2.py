@@ -41,7 +41,13 @@ def schedule(profile, keys):
     return rows
 
 
+PROFILES = (*SIZES, "extended-small", "extended-medium")
+
+
 def prepare(profile):
+    if profile.startswith("extended-"):
+        from scripts.s2_destinations import extended
+        return extended(profile, prepare(profile.removeprefix("extended-")))
     before, inputs, cases = [], {}, {}
     for app, replicas in SIZES[profile].items():
         folder = ROOT / "extended-candidates-v2" / app
@@ -60,6 +66,10 @@ def prepare(profile):
             key = app + "/" + c["id"]
             check(key not in cases, key)
             cases[key] = {"app": app, "resource": c["mutation"]["resource"], "changed": changed}
+    return finalize(profile, before, inputs, cases, schedule(profile, cases))
+
+
+def finalize(profile, before, inputs, cases, rows):
     deployments = {(x["metadata"]["namespace"], x["metadata"]["name"]): x["spec"].get("replicas", 1)
                    for x in before if x["kind"] == "Deployment"}
     for case in cases.values():
@@ -84,7 +94,7 @@ def prepare(profile):
                 if r["id"] in ids:
                     case["plannedAttempts"][S2] += cost
     return {"profile": profile, "selectionRule": RULE, "config": CONFIG, "runtimeExecuted": False,
-            "before": before, "inputs": inputs, "cases": cases, "schedule": schedule(profile, cases)}
+            "before": before, "inputs": inputs, "cases": cases, "schedule": rows}
 
 
 def export(plan, dest):
@@ -107,7 +117,7 @@ def export(plan, dest):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=SIZES)
+    parser.add_argument("profile", choices=PROFILES)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     export(prepare(args.profile), args.destination)
