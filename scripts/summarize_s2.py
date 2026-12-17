@@ -81,7 +81,28 @@ def ticket_diagnostics(plan, pairs):
     return dict(mainEvaluationEligible=False, caseDigest=plan["caseDigest"], comparisons=rows)
 
 
-def collect(plan, folders, *, interrupted=()):
+def bounded_prefix(root, rows):
+    """A time limit prevented creation of the next trial, before any mutation."""
+    check(not (root / "complete.json").exists(), "Block already completed")
+    markers = list(root.glob("case*/budget-stop"))
+    check(len(markers) == 1, "Expected one budget marker")
+    marker = markers[0]
+    folders = [root / ("case%02d" % r["index"]) for r in rows]
+    check(marker.parent in folders[1:], "Invalid boundary")
+    n = folders.index(marker.parent)
+    check(set(root.glob("case*")) == set(folders[:n+1]), "Unexpected trial directories")
+    check(list(marker.parent.iterdir()) == [marker], "Boundary trial started")
+    check(all((d / "verified.json").is_file() for d in folders[:n]), "Missing verified trial")
+    stamp = int(marker.read_text().strip())
+    check(stamp >= read(root / "block.json")["start"], "Stale budget marker")
+    log = (root.parent / "run.log").read_text().strip().splitlines()
+    check(log and log[-1] == f"FileExistsError: [Errno 17] File exists: 'out/{marker.parent.name}'",
+          "Missing boundary exit evidence")
+    return rows[:n], {"round": rows[n]["round"], "nextIndex": rows[n]["index"],
+                      "markerTime": stamp, "verifiedPrefix": n}
+
+
+def collect(plan, folders, *, interrupted=(), bounded=()):
     tams = {a: d["tam"] for a, d in plan["inputs"].items()}
     runs, seen, pairs = set(), set(), []
     environment = None
@@ -98,6 +119,9 @@ def collect(plan, folders, *, interrupted=()):
             labels, _, _ = measure(folder / app, tam, build_plan(tam), plan["before"])
             check(set(labels.values()) == {"match"}, "Unmatched baseline or restoration")
 
+    boundaries = []
+    check(set(bounded).issubset(folders) and not set(bounded).intersection(interrupted),
+          "Invalid bounded block")
     excluded = []
     check(set(interrupted).issubset(folders), "Unknown interrupted block")
     for root in folders:
@@ -107,7 +131,7 @@ def collect(plan, folders, *, interrupted=()):
         if plan["profile"] == TICKET:
             check(read(root / "schedule.json").get("caseDigest") == plan["caseDigest"],
                   "Train Ticket label snapshot mismatch")
-        if root not in interrupted:
+        if root not in interrupted and root not in bounded:
             done = read(root / "complete.json")
             check(done["pairs"] == len(rows) and done["end"] >= block["start"], "Incomplete block")
         check(read(root / "before.json") == plan["before"], "Baseline changed")
@@ -128,6 +152,9 @@ def collect(plan, folders, *, interrupted=()):
         if root in interrupted:
             rows, failure = interrupted_prefix(root, rows, tams)
             excluded.append(failure)
+        if root in bounded:
+            rows, boundary = bounded_prefix(root, rows)
+            boundaries.append(boundary)
         for i in range(3):
             baseline(root / f"baseline{i}")
         for row in rows:
@@ -156,6 +183,7 @@ def collect(plan, folders, *, interrupted=()):
             "byFirstStrategy": {s: describe(group) for s in (FULL, S2)
                                 if (group := [p for p in pairs if p["order"][0] == s])},
             **({"diagnostic": ticket_diagnostics(plan, pairs)} if plan["profile"] == TICKET else {}),
+            **({"budgetStops": boundaries} if boundaries else {}),
             **({"excludedAttempts": excluded} if excluded else {}), "pairs": pairs}
 
 
@@ -226,8 +254,10 @@ if __name__ == "__main__":
     parser.add_argument("--order-diagnostic", action="store_true")
     parser.add_argument("--interrupted", type=Path, action="append", default=[],
                         help="Also list this block in folders. Require an evidenced failed restoration.")
+    parser.add_argument("--bounded", type=Path, action="append", default=[],
+                        help="Require a documented stop before the next trial and verify the preceding pairs.")
     args = parser.parse_args()
-    result = collect(prepare(args.profile), args.folders, interrupted=args.interrupted)
+    result = collect(prepare(args.profile), args.folders, interrupted=args.interrupted, bounded=args.bounded)
     if args.verify_round:
         verify_round(result, args.verify_round)
     if args.order_diagnostic:
