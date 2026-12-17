@@ -2,7 +2,7 @@
 
 **Kết quả ngày 15/12/2026** · Sáu ca full-matrix khớp kỳ vọng trên TeaStore và Online Boutique. Đã thu hồi cụm. Nhãn đang chờ rà soát độc lập.
 
-[Báo cáo thực nghiệm](runs/e1-20261214144050.md) · [Hướng dẫn tái lập](reproduce-120.md) · [Kiểm kê sau thu hồi](runs/e1-20261214144050-cleanup.json)
+[Kế hoạch tiếp theo của Quốc Việt](ke-hoach-tiep-theo.md) · [Báo cáo thực nghiệm](runs/e1-20261214144050.md) · [Hướng dẫn tái lập](reproduce-120.md) · [Kiểm kê sau thu hồi](runs/e1-20261214144050-cleanup.json)
 
 Kết quả kiểm chứng khả năng triển khai trên EKS được phân tích riêng với 180 cặp EC2/kind. Phần dưới lưu kế hoạch ban đầu và tiêu chí nghiệm thu.
 
