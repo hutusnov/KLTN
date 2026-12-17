@@ -100,3 +100,22 @@ Cả sáu ca giữ nguyên thứ tự chiến lược, TAM, tham số thăm dò 
 Ở cả sáu ca, S2 mất nhiều giây hơn khi tăng quy mô, nhưng thời gian toàn ma trận tăng nhanh hơn về tỷ lệ. Ví dụ, khi xóa quy tắc ở TeaStore, S2 tăng từ 47,17 lên 177,58 giây trong khi mức giảm so với toàn ma trận tăng từ 76,08% lên 80,22%. Hai quy mô dùng hai loại máy khác nhau và mỗi ca chỉ có một lượt ở quy mô vừa. Chưa thể quy toàn bộ chênh lệch cho số bản sao.
 
 Để tái lập, thêm `--small review-small/out` vào lệnh phát lại sáu cặp. Thư mục review-small/out là dữ liệu [vòng nhỏ thứ nhất](s2-small-r1/README.md) đã giải nén. Trường matchedSmall chỉ dùng để đối chiếu mô tả.
+
+## Đối chiếu trước khôi phục
+
+Chính sách app-adservice trong bản chụp sau gián đoạn còn cho phép nguồn có nhãn npg-helper=npg-outsider vào TCP 9555. Bản nền chỉ cho phép nguồn có nhãn npg-application=online-boutique trong cùng không gian tên theo quy tắc này. Đối chiếu bản lưu từ gói đã khôi phục bằng lệnh sau.
+
+```powershell
+python -m scripts.check_medium_recovery recovered/out recovered/recovery18/online-boutique.json
+```
+
+Kết quả bản lưu là `mutant`. Danh sách Pod cũ chỉ có tên và trạng thái, nên `podOwnershipChecked` là false. Khi được phép mở lại lab, chụp mới bằng đúng ngữ cảnh của cụm, dùng tệp mới cho mỗi lần. Không đưa dữ liệu thô lên Git.
+
+```bash
+set -eC
+kubectl --context kind-netpolguard-aws -n kltn-s4-online-boutique get networkpolicy -o json > policies-live.json
+kubectl --context kind-netpolguard-aws -n kltn-s4-teastore get pods -o json > pods-live.json
+python -m scripts.check_medium_recovery recovered/out policies-live.json --pods pods-live.json
+```
+
+Công cụ chỉ đọc dữ liệu. Nó kiểm tra mã lượt thăm dò, UID nguồn từ lần khôi phục liền trước, nhãn, nút, ảnh và lệnh chạy. Nếu UID nguồn đã đổi hoặc thông tin không khớp, dừng để kiểm tra lại. Không dùng tên hoặc tiền tố làm điều kiện duy nhất để xóa. Trước thao tác thật phải đối chiếu lại UID và resourceVersion. Chỉ tiếp tục đo sau khi xác minh toàn bộ chính sách nền và kiểm tra kết nối.
