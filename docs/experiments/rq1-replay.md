@@ -68,3 +68,5 @@ Dùng dữ liệu từ [gói demo](../demo-thesis.md) đã tạo với tùy ch�
 python -m scripts.rq1_sensitivity <demo>/data/rq1.json <output.json>
 python -m unittest discover -s tests -p test_rq1_sensitivity.py
 ```
+
+[Xuất xứ chín dạng thay đổi và bốn phép đối chiếu ngoại tuyến với dữ liệu Zenodo](rq1-selector-transfer.md). Các phép đối chiếu này không làm thay đổi số ca hay nhãn trong bảng trên.

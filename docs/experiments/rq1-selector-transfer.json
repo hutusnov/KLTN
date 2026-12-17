@@ -1,0 +1,74 @@
+{
+  "doi": "10.5281/zenodo.21288745",
+  "sha256": "29f857b9d0d019ca1567546d5ca48c679dd085a7054e982f8954b41286428122",
+  "runtimeExecuted": false,
+  "independentLabels": false,
+  "examples": [
+    {
+      "csvRowIncludingHeader": 213,
+      "member": "misconfiguration_yaml_file/manifest/isolation/ensure_network_policy_configured_in_labels/output_1.yaml",
+      "operator": "M01",
+      "memberSha256": "c99a3a239721e2e1b1b6ea6f87827aa73681d0c1ebea80ec7780b44c24e5660b",
+      "selector": {
+        "matchLabels": {
+          "app": "nontest"
+        }
+      },
+      "results": [
+        {
+          "application": "teastore",
+          "analogousCase": "target-mismatch",
+          "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-auth",
+          "afterSha256": "56ce9767f90921355cd0882365bf916686257f406635137b25ff58cf0b5d2678",
+          "modeledDrift": {
+            "r010": "under-permission"
+          },
+          "sameModeledAccess": true
+        },
+        {
+          "application": "online-boutique",
+          "analogousCase": "target-mismatch",
+          "resource": "NetworkPolicy/kltn-s4-online-boutique/app-adservice",
+          "afterSha256": "8c545ca9cd8087e6126c0e528667af28806d36ed3ee012541505f1d60c963c5e",
+          "modeledDrift": {
+            "r008": "under-permission"
+          },
+          "sameModeledAccess": true
+        }
+      ]
+    },
+    {
+      "csvRowIncludingHeader": 270,
+      "member": "misconfiguration_yaml_file/manifest/operating/dangling-networkpolicypeer-podselector/output_1.yaml",
+      "operator": "M08",
+      "memberSha256": "3695533e5520029d7acb5e5b84a33b03ec6a338aec4f3edf5b484a8560986483",
+      "selector": {
+        "matchLabels": {
+          "app": "my-test1"
+        }
+      },
+      "results": [
+        {
+          "application": "teastore",
+          "analogousCase": "peer-mismatch",
+          "resource": "NetworkPolicy/kltn-s4-teastore/app-teastore-auth",
+          "afterSha256": "36505318f5fac53f2bdef83bc73bb3fa6c9e590dad8bf8c32295cebb8a855c03",
+          "modeledDrift": {
+            "r010": "under-permission"
+          },
+          "sameModeledAccess": true
+        },
+        {
+          "application": "online-boutique",
+          "analogousCase": "peer-mismatch",
+          "resource": "NetworkPolicy/kltn-s4-online-boutique/app-adservice",
+          "afterSha256": "01b71513afdf63e13b6fbddf96c7636e10636cfcb09ce38e8b310cab64e394b8",
+          "modeledDrift": {
+            "r008": "under-permission"
+          },
+          "sameModeledAccess": true
+        }
+      ]
+    }
+  ]
+}
