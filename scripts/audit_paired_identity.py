@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+from ipaddress import ip_address
 import tarfile
 from collections import Counter
 from pathlib import Path
@@ -10,10 +11,26 @@ from scripts.replay_s2_ec2 import APPS, ROOT, match_archive
 from scripts.score_single_node import check, read
 
 
+def distinct_endpoints(originals, probes):
+    """A probe may share a workload identity, never the original Pod or its IP."""
+    def addresses(inventory):
+        pods = [p for group in inventory.values() for p in group]
+        uids = {p["uid"] for p in pods}
+        ips = {ip_address(p["ip"]) for p in pods}
+        check(all(uids) and len(uids) == len(ips) == len(pods), "Repeated Pod UID or IP")
+        return uids, ips
+
+    original_ids, original_ips = addresses(originals)
+    probe_ids, probe_ips = addresses(probes)
+    check(original_ids.isdisjoint(probe_ids) and original_ips.isdisjoint(probe_ips),
+          "Probe shares a Pod UID or IP with an application")
+
+
 def identity(e, tam):
     ns = {w["id"]: w["namespace"] for w in tam["workloads"]}
     originals, probes = e["originalInventory"], e["sourceInventory"]
     check(e["status"] == "complete" and e["inventoryStable"] and e["barrierBefore"] == e["barrierAfter"], "Unstable")
+    distinct_endpoints(originals, probes)
     ids = {x["podUID"]: x["identity"] for node in e["barrierBefore"] for x in node["endpoints"]}
     mapping = {(m["namespace"], m["probeName"]): m["originalUID"] for m in e["sourceMapping"]}
     check(len(mapping) == len(e["sourceMapping"]) == sum(map(len, probes.values())), "Mapping size")
@@ -88,6 +105,13 @@ def pair(src, row, hashes, tams):
             check(e["selection"]["tamSha256"] == tams[app]["digest"], path)
             check(e["controlConfig"] == tams[app]["controls"], path)
             n, attempts = identity(e, tams[app]["tam"])
+            for r in tams[app]["tam"]["relations"]:
+                if r["source"] != r["destination"]:
+                    continue
+                key = f'{mode}/{app}/{r["id"]}/'
+                for sample in e["samples"]:
+                    if all(sample[k] == r[k] for k in ("source", "destination", "port", "protocol")):
+                        total[key + sample["outcome"]] += 1
             total[mode + "Pods"] += n
             total[mode + "Attempts"] += attempts
             total[mode + "Controls"] += 5 * attempts

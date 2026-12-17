@@ -11,12 +11,17 @@ from netpolguard.runtime.runner import RuntimeClient, backend_tam, run, to_oam
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def original_pod(probe):
+    return dict(probe, uid='orig-' + probe['uid'], ip=probe['ip'].replace('10.0.', '10.1.'))
+
+
 class IntegrationTests(unittest.TestCase):
     def setUp(self):
         self.tam = load_tam(ROOT / 'examples/runtime/tam.yaml')
         self.config = {'attempts': 2, 'timeoutSeconds': 1, 'retryIntervalSeconds': 0, 'settleSeconds': 0}
+        addresses = {k: f'10.0.0.{i}' for i, k in enumerate(('api', 'frontend', 'outsider', 'control'), 1)}
         def pod(name):
-            return {'name': name, 'namespace': 'kltn-s2', 'uid': name, 'ip': '10.0.0.1', 'node': 'n', 'labels': {}}
+            return {'name': name, 'namespace': 'kltn-s2', 'uid': name, 'ip': addresses[name], 'node': 'n', 'labels': {}}
         self.evidence = {'runId': 'abc', 'status': 'complete', 'inventoryStable': True,
             'barrierBefore': [{'revision': 1}], 'barrierAfter': [{'revision': 1}],
             'sourceInventory': {s: [pod(s)] for s in ('frontend', 'outsider', 'control')},
@@ -75,7 +80,7 @@ class IntegrationTests(unittest.TestCase):
                     e['controlInventory'] = [dict(e['originalInventory']['api'][0], name='npg-sentinel',
                                                   uid='sentinel', labels={'app': 'npg-sentinel'})]
                     for src in e['sourceInventory']:
-                        e['originalInventory'][src] = [dict(e['sourceInventory'][src][0], uid='orig-'+src)]
+                        e['originalInventory'][src] = [original_pod(e["sourceInventory"][src][0])]
                         e['sourceMapping'].append(dict(namespace=ns, probeName=src, originalUID='orig-'+src))
                         e['cleanup'].append(dict(namespace=ns, name=src, deleted=True))
                     barrier = {n:dict(node=n, agentUID='agent-'+n, repositoryRevision=3, endpoints=[])
@@ -153,7 +158,7 @@ class IntegrationTests(unittest.TestCase):
                 sources.add("control")
                 e["cleanup"] = [{"deleted": True, "namespace": "kltn-s2", "name": src} for src in sources]
                 for src, pods in e["sourceInventory"].items():
-                    e["originalInventory"][src] = [dict(pods[0], uid="orig-" + src)]
+                    e["originalInventory"][src] = [original_pod(e["sourceInventory"][src][0])]
                 e["sourceMapping"] = [{"namespace": "kltn-s2", "probeName": src, "originalUID": "orig-" + src}
                                       for src in sorted(sources)]
                 e["sourceInventory"] = {k: v for k, v in e["sourceInventory"].items() if k in sources}

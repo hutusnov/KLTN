@@ -26,3 +26,16 @@ python -m scripts.audit_paired_identity ../reconcile-main/results
 ```
 
 Trường `differences` liệt kê các cặp thay đổi danh sách Pod hoặc chính sách. Khi sai mã băm, thiếu dữ liệu, sai nguồn, đích hoặc phép đối chứng, chương trình dừng với lỗi. So sánh trên dữ liệu S1 dùng toàn bộ TAM của ứng dụng được chọn. Bộ kiểm tra S2 áp dụng cùng phép đối chiếu cho các quan hệ thực sự được chọn.
+
+## Khi nguồn và đích cùng là một thành phần
+
+Quan hệ r008 của TeaStore mô tả truy cập TCP/8080 từ teastore-recommender đến teastore-recommender. NetPolGuard tạo một Pod thăm dò cho mỗi bản sao nguồn và kết nối đến IP của từng Pod ứng dụng đích. Cùng tên thành phần ở hai đầu không có nghĩa tiến trình kết nối đến chính nó. Chương trình đối chiếu kiểm tra danh tính Cilium, nhãn, không gian tên và nút của từng cặp nguồn gốc và Pod thăm dò. UID và IP của các Pod thăm dò phải tách biệt với các Pod ứng dụng trong lần đo.
+
+| Quy mô | Pod thăm dò × Pod đích mỗi lượt r008 | Toàn ma trận | S1 | Sau khôi phục |
+|---|---:|---:|---:|---:|
+| Nhỏ | 2 × 2 | 360 | 180 | 360 |
+| Vừa | 6 × 6 | 3.240 | 1.620 | 3.240 |
+
+Các số đếm trong ba cột cuối là số kết nối thành công. Không ghi nhận lần thử thất bại của r008. Toàn ma trận và bước khôi phục đều đo r008 trong 90 ca mỗi quy mô. S1 chỉ đo quan hệ này ở 45 lượt thay đổi TeaStore. Các lượt cùng quy mô gồm nhiều lần lặp của cùng ca.
+
+Bộ 18 ca cũ không sửa chính sách của teastore-recommender. Kết quả trên xác nhận kết nối khi quyền này được giữ nguyên. Chưa thể suy ra kết quả sau khi xóa quy tắc của dịch vụ trong [bộ mở rộng](npguard-comparison.md). Phép đo cũng không đại diện cho lưu lượng nội bộ trong cùng một Pod.
