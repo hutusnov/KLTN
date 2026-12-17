@@ -69,3 +69,20 @@ python -m scripts.s2_medium_budget review-medium/out --seconds-left 13800 --rema
 ```
 
 Ước lượng ba lượt nền cần 2.961 giây, mỗi cặp cần 2.141 giây kể cả đo lại sau khôi phục. Hai giá trị lấy từ mức lớn nhất quan sát được, cộng 10% rồi làm tròn lên. Dành thêm 900 giây cho xuất dữ liệu và dừng máy. Các khoảng dự phòng là lựa chọn vận hành, chưa bảo đảm thời gian thực tế. Ví dụ trên cho phép lập lịch **bốn cặp**. Truyền số này vào `--count` ngay từ đầu, dùng `--offset` theo ca chưa hoàn thành đầu tiên sau đối chiếu. Nếu kết quả bằng 0, không bắt đầu đợt đo. Lưu cấu hình chung ngay khi qua kiểm tra đầu vào và xuất riêng từng cặp để hạn chế mất dữ liệu.
+
+## Đối chiếu sáu ca cùng vị trí ở vòng 1
+
+Cả sáu ca giữ nguyên thứ tự chiến lược, TAM, tham số thăm dò và tập sai lệch ở hai quy mô. Trong các tệp cấu hình sau thay đổi, 14 Deployment tăng gấp ba số bản sao, các trường khác giữ nguyên. Bảng ghi thời gian toàn nhánh bằng giây.
+
+| Ca | Nhỏ, toàn bộ | Nhỏ, S2 | Vừa, toàn bộ | Vừa, S2 |
+|---|---:|---:|---:|---:|
+| teastore/missing-rule | 197,21 | 47,17 | 897,94 | 177,58 |
+| online-boutique/target-mismatch | 191,22 | 32,76 | 859,56 | 53,04 |
+| teastore/target-mismatch | 194,24 | 47,16 | 895,58 | 180,66 |
+| teastore/protocol-mismatch | 192,58 | 45,85 | 901,77 | 178,74 |
+| teastore/missing-app-policy | 197,75 | 46,87 | 899,71 | 179,84 |
+| online-boutique/extra-open-rule | 198,10 | 33,11 | 860,46 | 45,88 |
+
+Ở cả sáu ca, S2 mất nhiều giây hơn khi tăng quy mô, nhưng thời gian toàn ma trận tăng nhanh hơn về tỷ lệ. Ví dụ, khi xóa quy tắc ở TeaStore, S2 tăng từ 47,17 lên 177,58 giây trong khi mức giảm so với toàn ma trận tăng từ 76,08% lên 80,22%. Hai quy mô dùng hai loại máy khác nhau và mỗi ca chỉ có một lượt ở quy mô vừa. Chưa thể quy toàn bộ chênh lệch cho số bản sao.
+
+Để tái lập, thêm `--small review-small/out` vào lệnh phát lại sáu cặp. Thư mục review-small/out là dữ liệu [vòng nhỏ thứ nhất](s2-small-r1/README.md) đã giải nén. Trường matchedSmall chỉ dùng để đối chiếu mô tả.

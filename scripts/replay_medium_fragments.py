@@ -49,7 +49,52 @@ def replay(root):
     return {"blockVerified": False, "uniqueRuns": len(seen), "fragments": results}
 
 
+def match_cases(small, medium):
+    first, second = read(small / "order.json"), read(medium / "order.json")
+    check(first == second, "Different order")
+    left, right = read(small / "after.json"), read(medium / "after.json")
+    scaled = 0
+    check(len(left) == len(right), "Different manifest count")
+    for a, b in zip(left, right):
+        if a["kind"] == b["kind"] == "Deployment":
+            x, y = a["spec"].pop("replicas"), b["spec"].pop("replicas")
+            if x != y:
+                check(y == 3 * x and x > 0, "Unexpected scale factor")
+                scaled += 1
+    check(left == right and scaled == 14, "Change beyond scaling")
+    for strategy in (FULL, S2):
+        for app in ("teastore", "online-boutique"):
+            for path, key in (("tam.json", None), ("evidence.json", "effectiveConfig")):
+                a, b = [read(root / strategy / app / path) for root in (small, medium)]
+                check((a == b if key is None else a[key] == b[key]), "Different TAM or parameters")
+    return first
+
+
+def contrast(small, medium, data):
+    plan = prepare("small")
+    tams = {key: app["tam"] for key, app in plan["inputs"].items()}
+    rows = []
+    for i, fragment in enumerate(data["fragments"]):
+        folder = small / f"case{i:02d}"
+        row = match_cases(folder, medium / folder.name)
+        result = audit(folder, plan["before"], tams)
+        check(result == read(folder / "verified.json"), "Small replay differs")
+        check(result["referenceDrift"] == fragment["referenceDrift"] and
+              result["selectedDrift"] == fragment["selectedDrift"], "Different drift")
+        rows.append({"case": row["key"], "first": row["order"][0],
+                     "smallSeconds": result["strategyWallSeconds"],
+                     "mediumSeconds": fragment["strategyWallSeconds"],
+                     "smallReductionPct": result["timeReductionPct"],
+                     "mediumReductionPct": fragment["timeReductionPct"]})
+    return rows
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    print(json.dumps(replay(parser.parse_args().root), indent=2))
+    parser.add_argument("--small", type=Path, help="Compare with the same six slots of small round one.")
+    args = parser.parse_args()
+    result = replay(args.root)
+    if args.small:
+        result["matchedSmall"] = contrast(args.small, args.root, result)
+    print(json.dumps(result, indent=2))
