@@ -1,0 +1,649 @@
+{
+  "baseline": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-auth",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-auth"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-db",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 3306,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-db"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-image",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-image"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-persistence",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-persistence"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-recommender",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-recommender"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-registry",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-registry"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "app-teastore-webui",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-application": "teastore"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-webui"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    }
+  ],
+  "controls": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "npg-witness-access",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "npg-helper": "npg-witness"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "npg-application": "teastore"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "npg-sentinel-ingress",
+        "namespace": "kltn-s4-teastore"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "ports": [
+              {
+                "port": 8090,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "npg-helper": "npg-sentinel"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    }
+  ],
+  "deploymentPodLabels": {
+    "npg-outsider": {
+      "npg-helper": "npg-outsider"
+    },
+    "npg-sentinel": {
+      "npg-helper": "npg-sentinel"
+    },
+    "npg-witness": {
+      "npg-helper": "npg-witness"
+    },
+    "teastore-auth": {
+      "app": "teastore",
+      "npg-application": "teastore",
+      "run": "teastore-auth"
+    },
+    "teastore-db": {
+      "app": "teastore",
+      "npg-application": "teastore",
+      "run": "teastore-db"
+    },
+    "teastore-image": {
+      "app": "teastore",
+      "npg-application": "teastore",
+      "run": "teastore-image"
+    },
+    "teastore-persistence": {
+      "app": "teastore",
+      "npg-application": "teastore",
+      "run": "teastore-persistence"
+    },
+    "teastore-recommender": {
+      "app": "teastore",
+      "npg-application": "teastore",
+      "run": "teastore-recommender"
+    },
+    "teastore-registry": {
+      "app": "teastore",
+      "npg-application": "teastore",
+      "run": "teastore-registry"
+    },
+    "teastore-webui": {
+      "app": "teastore",
+      "npg-application": "teastore",
+      "run": "teastore-webui"
+    }
+  },
+  "namespace": "kltn-s4-teastore",
+  "namespaceLabels": {
+    "kubernetes.io/metadata.name": "kltn-s4-teastore"
+  },
+  "tam": {
+    "apiVersion": "netpolguard/v1alpha1",
+    "kind": "TargetAccessMatrix",
+    "metadata": {
+      "name": "teastore",
+      "revision": "s4-candidate-1"
+    },
+    "relations": [
+      {
+        "destination": "teastore-persistence",
+        "expected": "allow",
+        "id": "r001",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-auth"
+      },
+      {
+        "destination": "teastore-registry",
+        "expected": "allow",
+        "id": "r002",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-auth"
+      },
+      {
+        "destination": "teastore-persistence",
+        "expected": "allow",
+        "id": "r003",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-image"
+      },
+      {
+        "destination": "teastore-registry",
+        "expected": "allow",
+        "id": "r004",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-image"
+      },
+      {
+        "destination": "teastore-db",
+        "expected": "allow",
+        "id": "r005",
+        "port": 3306,
+        "protocol": "TCP",
+        "source": "teastore-persistence"
+      },
+      {
+        "destination": "teastore-registry",
+        "expected": "allow",
+        "id": "r006",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-persistence"
+      },
+      {
+        "destination": "teastore-persistence",
+        "expected": "allow",
+        "id": "r007",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-recommender"
+      },
+      {
+        "destination": "teastore-recommender",
+        "expected": "allow",
+        "id": "r008",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-recommender"
+      },
+      {
+        "destination": "teastore-registry",
+        "expected": "allow",
+        "id": "r009",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-recommender"
+      },
+      {
+        "destination": "teastore-auth",
+        "expected": "allow",
+        "id": "r010",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-webui"
+      },
+      {
+        "destination": "teastore-image",
+        "expected": "allow",
+        "id": "r011",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-webui"
+      },
+      {
+        "destination": "teastore-persistence",
+        "expected": "allow",
+        "id": "r012",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-webui"
+      },
+      {
+        "destination": "teastore-recommender",
+        "expected": "allow",
+        "id": "r013",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-webui"
+      },
+      {
+        "destination": "teastore-registry",
+        "expected": "allow",
+        "id": "r014",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "teastore-webui"
+      },
+      {
+        "destination": "teastore-auth",
+        "expected": "deny",
+        "id": "r015",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "teastore-db",
+        "expected": "deny",
+        "id": "r016",
+        "port": 3306,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "teastore-image",
+        "expected": "deny",
+        "id": "r017",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "teastore-persistence",
+        "expected": "deny",
+        "id": "r018",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "teastore-recommender",
+        "expected": "deny",
+        "id": "r019",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "teastore-registry",
+        "expected": "deny",
+        "id": "r020",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      },
+      {
+        "destination": "teastore-webui",
+        "expected": "deny",
+        "id": "r021",
+        "port": 8080,
+        "protocol": "TCP",
+        "source": "npg-outsider"
+      }
+    ],
+    "workloads": [
+      {
+        "id": "teastore-auth",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-auth"
+        },
+        "name": "teastore-auth",
+        "namespace": "kltn-s4-teastore"
+      },
+      {
+        "id": "teastore-db",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-db"
+        },
+        "name": "teastore-db",
+        "namespace": "kltn-s4-teastore"
+      },
+      {
+        "id": "teastore-image",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-image"
+        },
+        "name": "teastore-image",
+        "namespace": "kltn-s4-teastore"
+      },
+      {
+        "id": "teastore-persistence",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-persistence"
+        },
+        "name": "teastore-persistence",
+        "namespace": "kltn-s4-teastore"
+      },
+      {
+        "id": "teastore-recommender",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-recommender"
+        },
+        "name": "teastore-recommender",
+        "namespace": "kltn-s4-teastore"
+      },
+      {
+        "id": "teastore-registry",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-registry"
+        },
+        "name": "teastore-registry",
+        "namespace": "kltn-s4-teastore"
+      },
+      {
+        "id": "teastore-webui",
+        "kind": "Deployment",
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-webui"
+        },
+        "name": "teastore-webui",
+        "namespace": "kltn-s4-teastore"
+      },
+      {
+        "id": "npg-witness",
+        "kind": "Deployment",
+        "matchLabels": {
+          "npg-helper": "npg-witness"
+        },
+        "name": "npg-witness",
+        "namespace": "kltn-s4-teastore"
+      },
+      {
+        "id": "npg-outsider",
+        "kind": "Deployment",
+        "matchLabels": {
+          "npg-helper": "npg-outsider"
+        },
+        "name": "npg-outsider",
+        "namespace": "kltn-s4-teastore"
+      }
+    ]
+  }
+}
