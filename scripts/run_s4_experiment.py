@@ -10,6 +10,7 @@ if __name__ == '__main__':
     parser.add_argument('--context', required=True)
     parser.add_argument('--kubeconfig', required=True)
     parser.add_argument('--baseline-repeats', type=int, default=3)
+    parser.add_argument('--strategy', choices=('full-matrix', 'change-aware'), default='full-matrix')
     parser.add_argument('--attempts', type=int, default=1)
     parser.add_argument('--seed', type=int, default=20261020)
     parser.add_argument('--case', action='append', dest='cases')
@@ -21,7 +22,8 @@ if __name__ == '__main__':
         parser.error('--baseline-only cannot be combined with --case')
     experiment = Experiment(args.bundle, args.output, args.context, args.kubeconfig,
                             repeats=args.baseline_repeats, attempts=args.attempts, seed=args.seed,
-                            cases=[] if args.baseline_only else args.cases, wait_timeout=args.wait_timeout, probe_cpu_limit=args.probe_cpu_limit)
+                            cases=[] if args.baseline_only else args.cases, wait_timeout=args.wait_timeout, probe_cpu_limit=args.probe_cpu_limit,
+                            strategy=args.strategy)
     result = experiment.execute()
     print(json.dumps(result, ensure_ascii=True, indent=2))
     raise SystemExit(0 if result['status'] == 'passed' else 3)

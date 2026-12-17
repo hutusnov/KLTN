@@ -1,5 +1,6 @@
 """Bounded EC2 lab lifecycle via AWS CLI; preserve evidence before termination."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import base64
 from datetime import datetime, timezone
 import hashlib
@@ -74,14 +75,19 @@ def launch_request(config, run, user_data):
                                   for resource in ('instance', 'volume')]}
 
 
-def provision(out, run):
+def provision(out, run, *, extended_remediation=False):
     # Refuse another lab, including stopped machines retaining unexported evidence.
     live = instances(filters() + [{'Name': 'instance-state-name',
                                   'Values': ['pending', 'running', 'stopping', 'stopped']}])
     if live:
         raise RuntimeError('Existing CI lab requires recovery before a new run')
     config = json.loads((ROOT / 'infra/aws/ci-config.json').read_text())
-    request = launch_request(config, run, (ROOT / 'infra/aws/bootstrap-lab.sh').read_text())
+    bootstrap = (ROOT / 'infra/aws/bootstrap-lab.sh').read_text()
+    if extended_remediation:
+        if bootstrap.count("'+90 minutes'") != 1:
+            raise ValueError('Expected bounded shutdown timer is missing')
+        bootstrap = bootstrap.replace("'+90 minutes'", "'+120 minutes'").replace('after 90 minutes', 'after 120 minutes')
+    request = launch_request(config, run, bootstrap)
     write(out / 'launch-request.json', request)
     instance = aws('ec2', 'run-instances', request, mutate=True)['Instances'][0]
     write(out / 'instance.json', instance)
@@ -135,11 +141,19 @@ def wait_ready(instance_id):
     raise TimeoutError('Bootstrap deadline exceeded')
 
 
-def upload_source(instance_id, out, source_ref='HEAD'):
+def upload_source(instance_id, out, source_ref='HEAD', *, extended_batch=False):
     archive = out / 'source.tar.gz'
     commit = subprocess.check_output(['git', 'rev-parse', source_ref + '^{commit}'], cwd=ROOT, text=True).strip()
+    extra_paths = ['benchmarks/extended-candidates-v2',
+                   'benchmarks/applications/online-boutique/source-lock.json',
+                   'benchmarks/applications/online-boutique/image-lock.json'] if extended_batch else []
     subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(archive), commit,
-                    'src', 'scripts', 'examples/runtime', 'pyproject.toml', 'requirements.lock'],
+                    'src', 'scripts', 'examples/runtime',
+                    'experiments/configs/remediation-multiport-development',
+                    'benchmarks/applications/teastore/generated',
+                    'benchmarks/applications/teastore/source-lock.json',
+                    'benchmarks/applications/teastore/image-lock.json',
+                    'pyproject.toml', 'requirements.lock'] + extra_paths,
                    cwd=ROOT, check=True, timeout=60)
     raw = archive.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -161,10 +175,46 @@ def upload_source(instance_id, out, source_ref='HEAD'):
     remote(instance_id, f"printf '%s' '{encoded_runner}' | base64 -d > {REMOTE}/source/scripts/run_s2_lab.py")
 
 
+def pair_index():
+    value = os.environ.get('NPG_PAIR_INDEX', '0')
+    if not re.fullmatch('[0-6]', value):
+        raise ValueError('Pair index must be 0..6')
+    return value
+
+
+def batch_parameters():
+    values = (os.environ.get('NPG_BATCH_APP', ''), os.environ.get('NPG_BATCH_STRATEGY', ''), os.environ.get('NPG_BATCH_INDEX', ''))
+    if values[0] not in ('teastore', 'online-boutique') or values[1] not in ('full-matrix', 'change-aware') or values[2] not in ('1', '2', '3'):
+        raise ValueError('Invalid diagnostic batch parameters')
+    return values
+
+
 def execute_lab(instance_id, suite='regression'):
+    if suite not in ('regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair', 'teastore-remediation-under', 'teastore-remediation-over', 'rq-batch'):
+        raise ValueError('Unknown runtime suite')
     runner = 'run_remediation_lab.py' if suite.startswith('remediation') else 'run_s2_lab.py'
     destination = REMOTE + '/runtime/remediation' if suite.startswith('remediation') else REMOTE + '/runtime'
+    if suite == 'remediation-multiport':
+        runner = 'run_multiport_lab.py'
+        destination = REMOTE + '/runtime/remediation-multiport'
+    if suite == 'teastore-calibration':
+        runner = 'run_teastore_calibration.py'
+        destination = REMOTE + '/runtime/teastore-calibration'
     extra = ' --proposals examples/runtime/model-proposals' if suite == 'remediation-model' else ''
+    if suite == 'rq-batch':
+        app, strategy, batch = batch_parameters()
+        runner = 'run_extended_batch.py'
+        destination = REMOTE + '/runtime/rq-batch'
+        extra = f' --execute --application {app} --strategy {strategy} --batch {batch}'
+    if suite == 'teastore-pair':
+        runner = 'run_teastore_pair.py'
+        destination = REMOTE + '/runtime/teastore-pair'
+        extra = ' --pair-index ' + pair_index()
+    if suite in ('teastore-remediation-under', 'teastore-remediation-over'):
+        runner = 'run_teastore_remediation.py'
+        destination = REMOTE + '/runtime/' + suite
+        case = 'peer-mismatch' if suite.endswith('-under') else 'extra-peer'
+        extra = ' --bundle benchmarks/applications/teastore/generated --case ' + case
     command = f'''set -eu
 cd {REMOTE}/source
 python3 -m venv .venv
@@ -176,8 +226,9 @@ code=$?
 printf '%s' "$code" > {REMOTE}/runtime-exit-code
 exit "$code"
 '''
-    command_id = send(instance_id, command, 2100)
-    return wait_command(instance_id, command_id, 2190)
+    runtime_limit = 5100 if suite in ('teastore-remediation-under', 'teastore-remediation-over') else 2100
+    command_id = send(instance_id, command, runtime_limit)
+    return wait_command(instance_id, command_id, runtime_limit + 90)
 
 
 def collect(instance_id, out):
@@ -203,7 +254,8 @@ print(json.dumps(dict(sha256=hashlib.sha256(raw).hexdigest(),chunks=(len(data)+1
     meta = json.loads(remote(instance_id, f"printf '%s' '{encoded}' | base64 -d | python3"))
     if not 0 < meta['chunks'] <= 1000:
         raise RuntimeError('Unexpected export size')
-    parts = [remote(instance_id, f'cat {REMOTE}/chunks/{i}') for i in range(meta['chunks'])]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        parts = list(pool.map(lambda i: remote(instance_id, f'cat {REMOTE}/chunks/{i}'), range(meta['chunks'])))
     raw = base64.b64decode(''.join(parts), validate=True)
     if hashlib.sha256(raw).hexdigest() != meta['sha256'] or len(raw) != meta['bytes']:
         raise RuntimeError('Export checksum/size mismatch')
@@ -213,16 +265,66 @@ print(json.dumps(dict(sha256=hashlib.sha256(raw).hexdigest(),chunks=(len(data)+1
     write(out / 'export-verified.json', meta)
 
 
+def recover_lab(out, run):
+    found = [i for i in instances(filters(run)) if i['State']['Name'] not in ('terminated', 'shutting-down')]
+    if len(found) != 1 or not owned(found[0], run):
+        raise RuntimeError('Recovery requires exactly one tagged lab')
+    instance = found[0]
+    if instance['State']['Name'] not in ('stopped', 'running'):
+        raise RuntimeError('Lab is not ready for recovery')
+    out.mkdir(parents=True, exist_ok=False)
+    write(out / 'recovery-source.json', {'run': run, 'instanceId': instance['InstanceId'], 'purpose': 'export-only'})
+    if instance['State']['Name'] == 'stopped':
+        aws('ec2', 'start-instances', {'InstanceIds': [instance['InstanceId']]}, mutate=True)
+    deadline = time.monotonic() + 600
+    restarted_after_shutdown = False
+    while time.monotonic() < deadline:
+        current = instances([{'Name': 'instance-id', 'Values': [instance['InstanceId']]}])
+        if len(current) != 1 or not owned(current[0], run):
+            raise RuntimeError('Recovery instance ownership changed')
+        state = current[0]['State']['Name']
+        if state == 'stopped':
+            reason = current[0].get('StateReason', {}).get('Code')
+            if reason != 'Client.InstanceInitiatedShutdown' or restarted_after_shutdown:
+                raise RuntimeError('Recovery lab stopped; refusing repeated or unexplained restart')
+            aws('ec2', 'start-instances', {'InstanceIds': [instance['InstanceId']]}, mutate=True)
+            restarted_after_shutdown = True
+            write(out / 'recovery-restart.json', {'reason': reason, 'instanceId': instance['InstanceId']})
+        elif state in ('terminated', 'shutting-down'):
+            raise RuntimeError('Recovery lab was terminated')
+        if state != 'running':
+            time.sleep(10)
+            continue
+        nodes = aws('ssm', 'describe-instance-information', {
+            'Filters': [{'Key': 'InstanceIds', 'Values': [instance['InstanceId']]}]})['InstanceInformationList']
+        if nodes and nodes[0]['PingStatus'] == 'Online':
+            # An expired persistent bootstrap timer may already have fired at boot.
+            # Bound this export-only session without restarting the experiment.
+            scheduled = remote(instance['InstanceId'],
+                'shutdown -h +60 "NetPolGuard evidence recovery deadline" 2>&1')
+            write(out / 'recovery-deadline.json', {'scheduledStop': scheduled})
+            collect(instance['InstanceId'], out)
+            return 0
+        time.sleep(10)
+    raise TimeoutError('Recovery SSM readiness deadline exceeded')
+
+
 def run_lab(out, run, source_ref='HEAD', pr_metadata=None, suite='regression'):
+    if suite == 'rq-batch':
+        batch_parameters()
+        if pr_metadata:
+            raise ValueError('Diagnostic batch cannot publish PR acceptance')
+    if suite == 'teastore-pair':
+        pair_index()  # Validate before creating any resource.
     out.mkdir(parents=True, exist_ok=False)
     if pr_metadata:
         write(out / 'pr-source.json', json.loads(Path(pr_metadata).read_text(encoding='utf-8')))
     instance_id = None
     success = False
     try:
-        instance_id = provision(out, run)
+        instance_id = provision(out, run, extended_remediation=suite in ('teastore-remediation-under', 'teastore-remediation-over'))
         wait_ready(instance_id)
-        upload_source(instance_id, out, source_ref)
+        upload_source(instance_id, out, source_ref, extended_batch=suite == 'rq-batch')
         result = execute_lab(instance_id, suite)
         write(out / 'ssm-runtime.json', result)
         success = result['Status'] == 'Success'
@@ -283,13 +385,13 @@ def cleanup(out, run, artifact_id):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['run', 'cleanup'])
+    parser.add_argument('action', choices=['run', 'cleanup', 'recover'])
     parser.add_argument('--run', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--artifact-id', default='')
     parser.add_argument('--source-ref', default='HEAD')
     parser.add_argument('--pr-metadata')
-    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model'], default='regression')
+    parser.add_argument('--suite', choices=['regression', 'remediation', 'remediation-model', 'remediation-multiport', 'teastore-calibration', 'teastore-pair', 'teastore-remediation-under', 'teastore-remediation-over', 'rq-batch'], default='regression')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+-[0-9]+', args.run):
         parser.error('Invalid run identifier')
@@ -301,6 +403,8 @@ def main():
         raise RuntimeError('Wrong AWS project')
     if args.action == 'run':
         return run_lab(out, args.run, args.source_ref, args.pr_metadata, args.suite)
+    if args.action == 'recover':
+        return recover_lab(out, args.run)
     return cleanup(out, args.run, args.artifact_id)
 
 

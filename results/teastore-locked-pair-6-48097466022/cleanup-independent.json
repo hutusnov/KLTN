@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "checkedAt": "2026-12-09T01:06:45.515226+00:00",
+    "instances": [],
+    "pair6Volumes": []
+  },
+  "api_calls": [
+    {
+      "service": "ec2",
+      "operation": "DescribeInstances",
+      "status": "success",
+      "n_items": {
+        "Reservations": 0
+      }
+    },
+    {
+      "service": "ec2",
+      "operation": "DescribeVolumes",
+      "status": "success",
+      "n_items": {
+        "Volumes": 0
+      }
+    }
+  ]
+}

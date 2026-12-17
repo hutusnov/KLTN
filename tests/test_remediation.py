@@ -47,12 +47,22 @@ class RemediationTests(unittest.TestCase):
         with patch('netpolguard.remediation.core.context', side_effect=self.context), self.assertRaises(ValueError):
             propose_rule(self.tam, {}, self.base, 'frontend-to-api')
 
-    def test_reject_multiport_removal(self):
+    def test_multiport_removal_preserves_every_other_grant(self):
         self.target.update(classification='over-permission')
         current = deepcopy(self.base)
         current['spec']['ingress'][0]['ports'].append({'port': 443})
-        with patch('netpolguard.remediation.core.context', side_effect=self.context), self.assertRaises(ValueError):
-            propose_rule(self.tam, {}, current, 'frontend-to-api')
+        current['spec']['ingress'][0]['ports'].append({'port': 8080, 'protocol': 'UDP'})
+        original = deepcopy(current)
+        with patch('netpolguard.remediation.core.context', side_effect=self.context):
+            result = propose_rule(self.tam, {}, current, 'frontend-to-api')
+        def grants(document):
+            return {(json.dumps(peer, sort_keys=True), port['port'], port.get('protocol', 'TCP'))
+                    for rule in document['spec']['ingress'] for peer in rule['from'] for port in rule['ports']}
+        removed = (json.dumps({'podSelector': {'matchLabels': {'app': 'frontend'}}}, sort_keys=True), 8080, 'TCP')
+        self.assertEqual(grants(result['after']), grants(original) - {removed})
+        self.assertEqual(current, original)
+        self.assertTrue(all(rule['from'] and rule['ports'] for rule in result['after']['spec']['ingress']))
+        validate_proposal(result, self.tam)
 
     def test_scope_and_hash_tampering_are_rejected(self):
         current = load_document(ROOT / 'examples/runtime/blocked.yaml')
@@ -118,6 +128,7 @@ class RemediationTests(unittest.TestCase):
         def execute(args, **kwargs):
             nonlocal state
             if 'probe' in args:
+                self.assertEqual(args[args.index('--probe-cpu-limit') + 1], '1000m')
                 path = Path(args[args.index('--output') + 1])
                 if after_fails and path.name == 'after':
                     return SimpleNamespace(returncode=3, stdout='', stderr='probe infrastructure failure')
@@ -154,7 +165,7 @@ class RemediationTests(unittest.TestCase):
                 (root / (name + '.json')).write_text(json.dumps(value))
             with patch('netpolguard.remediation.verify.subprocess.run', side_effect=execute):
                 result = verify(root / 'proposal.json', root / 'tam.json', root / 'controls.json',
-                                'lab', 'lab-config', root / 'result')
+                                'lab', 'lab-config', root / 'result', probe_cpu_limit='1000m')
             self.assertTrue((root / 'result/verification.json').exists())
         return result, mutations
 

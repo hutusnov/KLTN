@@ -21,6 +21,8 @@ from netpolguard.tam import validate_tam
 from netpolguard.runtime.core import ValidationError, require
 from netpolguard.runtime.dedicated import translate
 from netpolguard.runtime.runner import RuntimeClient, run
+from netpolguard.probe_planner import build_plan
+from netpolguard.experiments.resources import snapshot as resource_snapshot, interval as resource_interval
 
 
 def now():
@@ -123,7 +125,7 @@ def canonical_policy(obj):
     return {'key': resource_key(obj), 'rule': translate(obj)}
 
 
-def qualified_result(tam, oam, report, evidence, *, baseline=False):
+def qualified_result(tam, oam, report, evidence, *, baseline=False, selected=None):
     if validate_oam(oam, tam):
         return False
     replay = compare(tam, oam)
@@ -132,6 +134,13 @@ def qualified_result(tam, oam, report, evidence, *, baseline=False):
     if evidence.get('status') != 'complete' or report.get('orchestration', {}).get('exitCode') != replay['exitCode']:
         return False
     rows = replay.get('relations', [])
+    if selected is not None and not baseline:
+        chosen = set(selected)
+        known = {r['id'] for r in tam['relations']}
+        return (bool(chosen) and chosen <= known and len(rows) == len(known)
+                and {p['relationId'] for p in oam['plan']} == chosen
+                and all(r['classification'] in ('match', 'over-permission', 'under-permission')
+                        if r['relationId'] in chosen else r['classification'] == 'untested' for r in rows))
     complete = len(rows) == len(tam['relations']) and all(r['classification'] in ('match', 'over-permission', 'under-permission') for r in rows)
     return complete and (not baseline or replay['exitCode'] == 0 and all(r['classification'] == 'match' for r in rows))
 
@@ -192,7 +201,9 @@ class RecordedClient(RuntimeClient):
 
 
 class Experiment:
-    def __init__(self, bundle, output, context, kubeconfig, *, repeats=3, attempts=1, seed=20261020, cases=None, wait_timeout=300, probe_cpu_limit='1000m'):
+    def __init__(self, bundle, output, context, kubeconfig, *, repeats=3, attempts=1, seed=20261020, cases=None, wait_timeout=300, probe_cpu_limit='1000m', strategy='full-matrix'):
+        require(strategy in ('full-matrix', 'change-aware'), 'Unsupported experiment strategy')
+        self.strategy = strategy
         require(type(repeats) is int and repeats >= 1 and type(attempts) is int and 1 <= attempts <= 5, 'Invalid repeat/attempt count')
         require(type(wait_timeout) is int and 0 < wait_timeout <= 1800, 'Invalid readiness timeout')
         self.bundle, self.out = Path(bundle).resolve(), Path(output).resolve()
@@ -219,10 +230,10 @@ class Experiment:
         self.summary = {'runId': self.run_id, 'application': self.data['profile']['name'], 'startedAt': now(),
                         'status': 'running', 'baselineAccepted': False, 'caseOrder': [c['id'] for c in self.cases],
                         'baselineRuns': [], 'cases': [], 'cleanup': None, 'mainEvaluationEligible': False,
-                        'measurementMode': 'canonical-runtime/full-matrix', 'diagnosticOnly': True}
+                        'measurementMode': 'canonical-runtime/' + strategy, 'diagnosticOnly': True}
         save(self.out / 'configuration.json', {'context': context, 'namespace': self.ns, 'repeats': repeats, 'attempts': attempts,
              'seed': seed, 'waitTimeoutSeconds': wait_timeout, 'caseOrder': self.summary['caseOrder'], 'tamSha256': tam_digest(self.data['tam']),
-             'timeoutSeconds': 1, 'trialIntervalSeconds': 0.2, 'labelReview': 'pending', 'sourceCommit': self.data['profile']['sourceCommit']})
+             'timeoutSeconds': 1, 'trialIntervalSeconds': 0.2, 'strategy': strategy, 'labelReview': 'pending', 'sourceCommit': self.data['profile']['sourceCommit']})
         save(self.out / 'probe-resources.json', {'cpuRequest': '5m', 'cpuLimit': probe_cpu_limit, 'memoryRequest': '16Mi', 'memoryLimit': '64Mi',
              'scope': 'Dedicated probe Pods only. Do not compare wall-clock cost with runs using another resource profile.'})
         source = Path(__file__).resolve().parents[1]
@@ -263,26 +274,37 @@ class Experiment:
         live_after = self.get(['get', 'networkpolicy', '-n', self.ns])['items']
         require({resource_key(p): canonical_policy(p) for p in desired + controls} == {resource_key(p): canonical_policy(p) for p in live_after}, 'Policy apply readback mismatch')
 
-    def measure(self, name, baseline=False):
+    def measure(self, name, baseline=False, before=None, after=None):
         self.owned()
         dest = self.out / 'raw' / name
         dest.mkdir(parents=True, exist_ok=False)
         tam = self.data['tam']
         evidence = {}
         started = time.monotonic()
+        resource_start = resource_snapshot()
         try:
+            strategy = 'full-matrix' if baseline else self.strategy
+            logical = build_plan(tam, strategy, before, after, tam, self.ns)
+            save(dest / 'logical-plan.json', logical)
+            evidence['planning'] = {'tamSha256': logical['tamSha256'],
+                'manifestDigests': logical['manifestDigests'], 'selectionRule': logical['selectionRule']}
             client = RecordedClient(tam, self.context, self.kubeconfig, controls=self.data['controls'], recorder=self.record, probe_cpu_limit=self.probe_cpu_limit)
             oam, report, evidence = run(tam, client, self.context, attempts=self.attempts, timeout=1, wait_timeout=self.wait_timeout,
-                                       interval=2, trial_interval=0.2, evidence=evidence)
+                                       interval=2, trial_interval=0.2, evidence=evidence,
+                                       relation_ids=[r['relationId'] for r in logical['selectedRelations']], strategy=strategy)
             for key, value in [('tam', tam), ('oam', oam), ('report', report)]:
                 save(dest / (key + '.json'), value)
             (dest / 'report.md').write_text(render_markdown(report), encoding='utf-8')
             valid = qualified_result(tam, oam, report, evidence, baseline=baseline)
             result = {'artifact': dest.relative_to(self.out).as_posix(), 'qualified': valid, 'exitCode': report['orchestration']['exitCode'],
+                      'selectedMeasurementComplete': qualified_result(tam, oam, report, evidence,
+                          baseline=baseline, selected=[r['relationId'] for r in logical['selectedRelations']]),
+                      'strategy': strategy, 'selectedRelations': len(logical['selectedRelations']),
                       'durationSeconds': time.monotonic() - started, 'mainAttempts': len(oam['attempts']), 'plannedProbes': len(oam['plan']),
                       'classifications': {label: sum(r['classification'] == label for r in report['relations']) for label in ('match', 'over-permission', 'under-permission', 'inconclusive', 'untested')}}
             return result, report
         finally:
+            save(dest / 'controller-resources.json', resource_interval(resource_start, resource_snapshot()))
             save(dest / 'evidence.json', evidence)
 
     def execute(self):
@@ -322,7 +344,10 @@ class Experiment:
                 save(self.out / 'raw' / case['id'] / 'after.json', {'apiVersion': 'v1', 'kind': 'List', 'items': mutant})
                 try:
                     self.set_policies(mutant, baseline)
-                    result, report = self.measure(case['id'] + '/mutant')
+                    common = self.data['app']['items'] + self.data['control-policies']['items']
+                    result, report = self.measure(case['id'] + '/mutant',
+                        before={'apiVersion': 'v1', 'kind': 'List', 'items': common + baseline},
+                        after={'apiVersion': 'v1', 'kind': 'List', 'items': common + mutant})
                     row['mutation'] = result
                     metrics = score_case(self.data['tam'], case, report, diagnostic=True)
                     row['metrics'] = metrics

@@ -1,0 +1,15 @@
+{
+  "id": "multiport-preserve-secondary",
+  "phase": "development-design-not-runtime-verified",
+  "targetRelation": "outsider-to-api",
+  "expectedDrift": {
+    "outsider-to-api": "over-permission"
+  },
+  "requiredListeners": [
+    "TCP/8080",
+    "TCP/9090"
+  ],
+  "modelOutcome": null,
+  "runtimeExecuted": false,
+  "expectedRuleBehavior": "Split multi-port rule; remove only outsider TCP/8080 and preserve TCP/9090 grants; runtime verification pending"
+}

@@ -11,6 +11,7 @@ from .verify import verify
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Propose or verify bounded NetworkPolicy remediation')
     parser.add_argument('action', choices=['rule', 'request', 'import', 'verify', 'local', 'auto'])
+    parser.add_argument('--probe-cpu-limit', choices=('100m', '500m', '1000m'), default='100m')
     parser.add_argument('--model')
     parser.add_argument('--endpoint', default='http://127.0.0.1:11439')
     parser.add_argument('--model-timeout', type=int, default=300)
@@ -31,7 +32,7 @@ def main(argv=None):
         if args.action == 'verify':
             if not all((args.proposal, args.controls, args.context, args.kubeconfig)):
                 parser.error('verify requires proposal, controls, context and kubeconfig')
-            result = verify(args.proposal, args.tam, args.controls, args.context, args.kubeconfig, args.output)
+            result = verify(args.proposal, args.tam, args.controls, args.context, args.kubeconfig, args.output, probe_cpu_limit=args.probe_cpu_limit)
             print(json.dumps(result, indent=2))
             return result['exitCode']
         if not all((args.oam, args.policy, args.relation)):
@@ -73,6 +74,9 @@ def main(argv=None):
         (out / (name + '.json')).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
         if name == 'proposal':
             (out / 'candidate.yaml').write_text(yaml.safe_dump(result['after'], sort_keys=False), encoding='utf-8')
+        if args.action in ('auto', 'rule'):
+            (out / 'selection.json').write_text(json.dumps({
+                'selected': 'rule', 'fallbackReason': None, 'modelInvoked': False}, indent=2), encoding='utf-8')
         print(json.dumps({'status': 'prepared', 'runtimeExecuted': False, 'output': str(out)}, indent=2))
         return 0
     except (ValueError, OSError, TypeError, KeyError) as exc:

@@ -29,8 +29,37 @@ WantedBy=timers.target
 EOF
 systemctl daemon-reload
 systemctl enable --now netpolguard-stop.timer
-apt-get update
-apt-get install -y --no-install-recommends ca-certificates curl docker.io python3-venv
+# Freeze package resolution for this diagnostic cohort; keep signature checks enabled.
+# https://snapshot.ubuntu.com/ documents --snapshot on Ubuntu 24.04 apt-get.
+snapshot_id=20261203T000000Z
+printf '%s\n' "$snapshot_id" > /var/log/netpolguard/ubuntu-snapshot.txt
+# This CLI-only lab needs package indexes, not translated descriptions,
+# command-not-found suggestions or desktop application metadata.
+apt_index_options=(
+  -o Acquire::Languages=none
+  -o Acquire::IndexTargets::deb::CNF::DefaultEnabled=false
+  -o Acquire::IndexTargets::deb::DEP-11::DefaultEnabled=false
+)
+printf '%s\n' "${apt_index_options[@]}" > /var/log/netpolguard/apt-index-options.txt
+apt-get "${apt_index_options[@]}" update --snapshot "$snapshot_id"
+# Retry a transient archive failure once, retaining already downloaded packages.
+# Both attempts share one deadline; never change the snapshot or bypass signatures.
+install_snapshot_packages() {
+  local deadline=$((SECONDS + 600)) remaining attempt code=1
+  for attempt in 1 2; do
+    remaining=$((deadline - SECONDS))
+    if (( remaining <= 0 )); then return 124; fi
+    printf 'Pinned package install attempt %s; remaining budget %ss\n' "$attempt" "$remaining"
+    if timeout --kill-after=10s "${remaining}s" apt-get install --snapshot "$snapshot_id" -y --no-install-recommends ca-certificates curl docker.io python3-venv; then
+      return 0
+    else
+      code=$?
+    fi
+    if (( attempt == 1 )); then sleep 5; fi
+  done
+  return "$code"
+}
+install_snapshot_packages
 systemctl enable --now docker
 cd /opt/netpolguard-lab
 

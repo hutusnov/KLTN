@@ -18,6 +18,26 @@ BUNDLE = ROOT / 'benchmarks/applications/online-boutique/generated'
 
 
 class ExperimentTests(unittest.TestCase):
+    def test_change_aware_selection_is_recorded_but_baseline_stays_full(self):
+        with tempfile.TemporaryDirectory() as temp:
+            experiment = Experiment(BUNDLE, Path(temp) / 'new', 'test', 'unused', strategy='change-aware')
+            experiment.owned = Mock()
+            common = experiment.data['app']['items'] + experiment.data['control-policies']['items']
+            policies = experiment.data['baseline']['items']
+            snapshot = {'apiVersion': 'v1', 'kind': 'List', 'items': common + policies}
+            with patch('netpolguard.experiments.runner.RecordedClient'), \
+                 patch('netpolguard.experiments.runner.run', side_effect=ValidationError('stop before cluster')) as runtime:
+                with self.assertRaises(ValidationError):
+                    experiment.measure('unchanged', before=snapshot, after=snapshot)
+                self.assertEqual(runtime.call_args.kwargs['strategy'], 'change-aware')
+                self.assertEqual(runtime.call_args.kwargs['relation_ids'], [])
+                self.assertTrue((experiment.out / 'raw/unchanged/logical-plan.json').is_file())
+                with self.assertRaises(ValidationError):
+                    experiment.measure('baseline', baseline=True)
+                self.assertEqual(runtime.call_args.kwargs['strategy'], 'full-matrix')
+                self.assertEqual(set(runtime.call_args.kwargs['relation_ids']),
+                                 {r['id'] for r in experiment.data['tam']['relations']})
+
     def setUp(self):
         self.data = validate_bundle(BUNDLE)
 
@@ -117,6 +137,26 @@ class ExperimentTests(unittest.TestCase):
         oam['attempts'].pop()
         self.assertFalse(qualified_result(tam, oam, report, evidence, baseline=True))
 
+    def test_selected_completion_does_not_claim_full_tam_or_baseline(self):
+        from netpolguard.diff import compare
+        folder = ROOT / 'results/s2-integrated-final-20261014/baseline'
+        tam, oam = [json.loads((folder / (n + '.json')).read_text()) for n in ('tam', 'oam')]
+        chosen = {oam['plan'][0]['relationId']}
+        oam['strategy'] = 'change-aware'
+        oam['plan'] = [p for p in oam['plan'] if p['relationId'] in chosen]
+        ids = {p['id'] for p in oam['plan']}
+        oam['attempts'] = [a for a in oam['attempts'] if a['probeId'] in ids]
+        report = compare(tam, oam)
+        report['orchestration'] = {'exitCode': report['exitCode']}
+        evidence = {'status': 'complete'}
+        self.assertTrue(qualified_result(tam, oam, report, evidence, selected=chosen))
+        self.assertFalse(qualified_result(tam, oam, report, evidence))
+        self.assertFalse(qualified_result(tam, oam, report, evidence, selected=chosen, baseline=True))
+        self.assertFalse(qualified_result(tam, oam, report, evidence, selected=[]))
+        self.assertFalse(qualified_result(tam, oam, report, evidence, selected={'unknown'}))
+        oam['attempts'].pop()
+        self.assertFalse(qualified_result(tam, oam, report, evidence, selected=chosen))
+
     def test_existing_output_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as temp:
             p = Path(temp) / 'keep.txt'; p.write_text('keep')
@@ -184,7 +224,7 @@ class ExperimentTests(unittest.TestCase):
                 transitions.append(deepcopy(desired))
             experiment.set_policies = set_policies
             measured = []
-            def measure(name, baseline=False):
+            def measure(name, baseline=False, before=None, after=None):
                 measured.append(name)
                 if name.endswith('/mutant'):
                     raise ValidationError('Injected transport failure')
@@ -192,6 +232,7 @@ class ExperimentTests(unittest.TestCase):
             experiment.measure = measure
             result = experiment.execute()
             self.assertEqual(result['status'], 'failed')
+            self.assertIn('Injected transport failure', result['error'])
             self.assertEqual(len(transitions), 2)
             self.assertEqual(transitions[-1], baseline)
             self.assertIn('peer-mismatch/restored', measured)

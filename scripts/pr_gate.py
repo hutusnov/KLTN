@@ -61,6 +61,24 @@ def prepare(number, sha, output):
         stream.write('source_ref=' + sha + '\n')
 
 
+def multiport_report_ok(report, fault=False):
+    expected = {source + '-to-api' + suffix: 'match'
+                for source in ('frontend', 'control', 'outsider') for suffix in ('', '-9090')}
+    if fault:
+        expected['outsider-to-api'] = 'over-permission'
+    summary = report.get('summary', {})
+    rows = report.get('relations', [])
+    return (report.get('executionMode') == 'runtime' and report.get('runtimeExecuted') is True
+        and report.get('runtimeStatus') == 'complete' and report.get('strategy') == 'full-matrix'
+        and report.get('exitCode') == int(fault)
+        and report.get('orchestration', {}).get('exitCode') == int(fault)
+        and summary.get('totalRelations') == summary.get('fullyObservedRelations') == 6
+        and summary.get('untested') == summary.get('inconclusive') == 0
+        and isinstance(rows, list) and len(rows) == 6
+        and all(isinstance(row, dict) for row in rows)
+        and {row.get('relationId'): row.get('classification') for row in rows} == expected)
+
+
 def decision(outcome, current_sha, metadata, evidence):
     if current_sha != metadata['headSha']:
         return 'error', 'PR head changed during validation; rerun the new commit'
@@ -74,7 +92,21 @@ def decision(outcome, current_sha, metadata, evidence):
     remediation_ok = (remediation.get('passed') is True and remediation.get('namespaceDeleted') is True
         and len(cases) == 2 and {c.get('case') for c in cases} == {'blocked', 'open'}
         and all(c.get('accepted') is True and c.get('restored') is True for c in cases))
-    if outcome == 'success' and cleanup_ok and (remediation_ok or build(evidence, 'runtime')['suiteAccepted']):
+    multiport = evidence / 'evidence/runtime/remediation-multiport'
+    multiport_ok = False
+    if multiport.is_dir():
+        suite = read(multiport / 'verification.json')
+        verified = read(multiport / 'verified/verification.json')
+        multiport_ok = (suite.get('passed') is True and suite.get('baselineVerified') is True
+            and suite.get('namespaceDeleted') is True
+            and all(verified.get(key) is True for key in
+                    ('accepted', 'restored', 'apiAccepted', 'targetFixed', 'allIntentRestored', 'completeEvidence'))
+            and verified.get('newDrift') == []
+            and multiport_report_ok(read(multiport / 'baseline/report.json'))
+            and multiport_report_ok(read(multiport / 'fault/report.json'), True)
+            and multiport_report_ok(read(multiport / 'verified/before/report.json'), True)
+            and multiport_report_ok(read(multiport / 'verified/after/report.json')))
+    if outcome == 'success' and cleanup_ok and (multiport_ok or remediation_ok or build(evidence, 'runtime')['suiteAccepted']):
         return 'success', 'Runtime cases passed; evidence saved and AWS lab removed'
     return ('failure' if outcome != 'cancelled' else 'error'), 'Runtime validation or evidence/cleanup did not complete successfully'
 

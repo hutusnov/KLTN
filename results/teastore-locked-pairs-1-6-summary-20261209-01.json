@@ -1,0 +1,227 @@
+{
+  "status": "diagnostic-summary",
+  "pairs": [
+    {
+      "pair": 1,
+      "costs": {
+        "full-matrix": {
+          "durationSeconds": 96.82656178700017,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        },
+        "change-aware": {
+          "durationSeconds": 96.61162920000004,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        }
+      },
+      "reductionPercent": {
+        "durationSeconds": 0.22197688633511792,
+        "plannedProbes": 0.0,
+        "mainAttempts": 0.0
+      }
+    },
+    {
+      "pair": 2,
+      "costs": {
+        "full-matrix": {
+          "durationSeconds": 99.59920531099999,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        },
+        "change-aware": {
+          "durationSeconds": 99.80547542,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        }
+      },
+      "reductionPercent": {
+        "durationSeconds": -0.20710015542384497,
+        "plannedProbes": 0.0,
+        "mainAttempts": 0.0
+      }
+    },
+    {
+      "pair": 3,
+      "costs": {
+        "full-matrix": {
+          "durationSeconds": 102.86502737399996,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        },
+        "change-aware": {
+          "durationSeconds": 102.589849566,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        }
+      },
+      "reductionPercent": {
+        "durationSeconds": 0.267513473747949,
+        "plannedProbes": 0.0,
+        "mainAttempts": 0.0
+      }
+    },
+    {
+      "pair": 4,
+      "costs": {
+        "full-matrix": {
+          "durationSeconds": 95.43147094200003,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        },
+        "change-aware": {
+          "durationSeconds": 93.69134360600015,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        }
+      },
+      "reductionPercent": {
+        "durationSeconds": 1.8234313259799517,
+        "plannedProbes": 0.0,
+        "mainAttempts": 0.0
+      }
+    },
+    {
+      "pair": 5,
+      "costs": {
+        "full-matrix": {
+          "durationSeconds": 96.76425321299996,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        },
+        "change-aware": {
+          "durationSeconds": 95.76839138900004,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        }
+      },
+      "reductionPercent": {
+        "durationSeconds": 1.0291629304551186,
+        "plannedProbes": 0.0,
+        "mainAttempts": 0.0
+      }
+    },
+    {
+      "pair": 6,
+      "costs": {
+        "full-matrix": {
+          "durationSeconds": 97.91508785299993,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        },
+        "change-aware": {
+          "durationSeconds": 94.71611504199996,
+          "plannedProbes": 21,
+          "mainAttempts": 21
+        }
+      },
+      "reductionPercent": {
+        "durationSeconds": 3.2670887410146676,
+        "plannedProbes": 0.0,
+        "mainAttempts": 0.0
+      }
+    }
+  ],
+  "excluded": [],
+  "warmupExcluded": true,
+  "descriptiveCosts": {
+    "full-matrix": {
+      "durationSeconds": {
+        "count": 6,
+        "median": 97.37082482000005,
+        "q1": 96.77983035650001,
+        "q3": 99.17817594649998,
+        "iqr": 2.3983455899999626,
+        "quartileMethod": "inclusive-linear-interpolation",
+        "inferentialClaim": false
+      },
+      "plannedProbes": {
+        "count": 6,
+        "median": 21.0,
+        "q1": 21.0,
+        "q3": 21.0,
+        "iqr": 0.0,
+        "quartileMethod": "inclusive-linear-interpolation",
+        "inferentialClaim": false
+      },
+      "mainAttempts": {
+        "count": 6,
+        "median": 21.0,
+        "q1": 21.0,
+        "q3": 21.0,
+        "iqr": 0.0,
+        "quartileMethod": "inclusive-linear-interpolation",
+        "inferentialClaim": false
+      }
+    },
+    "change-aware": {
+      "durationSeconds": {
+        "count": 6,
+        "median": 96.19001029450004,
+        "q1": 94.97918412874998,
+        "q3": 99.007013865,
+        "iqr": 4.027829736250027,
+        "quartileMethod": "inclusive-linear-interpolation",
+        "inferentialClaim": false
+      },
+      "plannedProbes": {
+        "count": 6,
+        "median": 21.0,
+        "q1": 21.0,
+        "q3": 21.0,
+        "iqr": 0.0,
+        "quartileMethod": "inclusive-linear-interpolation",
+        "inferentialClaim": false
+      },
+      "mainAttempts": {
+        "count": 6,
+        "median": 21.0,
+        "q1": 21.0,
+        "q3": 21.0,
+        "iqr": 0.0,
+        "quartileMethod": "inclusive-linear-interpolation",
+        "inferentialClaim": false
+      }
+    }
+  },
+  "descriptiveReductionPercent": {
+    "durationSeconds": {
+      "count": 6,
+      "median": 0.6483382021015338,
+      "q1": 0.23336103318832568,
+      "q3": 1.6248642270987435,
+      "iqr": 1.3915031939104177,
+      "quartileMethod": "inclusive-linear-interpolation",
+      "inferentialClaim": false
+    },
+    "plannedProbes": {
+      "count": 6,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "quartileMethod": "inclusive-linear-interpolation",
+      "inferentialClaim": false
+    },
+    "mainAttempts": {
+      "count": 6,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "quartileMethod": "inclusive-linear-interpolation",
+      "inferentialClaim": false
+    }
+  },
+  "mainEvaluationEligible": false,
+  "resourceConsumption": null,
+  "limitations": [
+    "No CPU/RAM observations inferred from requests or limits.",
+    "Input integrity is checked; host equivalence still needs environment review."
+  ],
+  "medianReductionPercent": {
+    "durationSeconds": 0.6483382021015338,
+    "plannedProbes": 0.0,
+    "mainAttempts": 0.0
+  }
+}
