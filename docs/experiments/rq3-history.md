@@ -119,3 +119,23 @@ Cả 14 lần đo đều tái lập được. Tệp kết quả sau khi đọc J
 Mỗi tệp gồm lời giải thích, phần khác biệt YAML đã chuẩn hóa và kết quả kiểm tra trước khi hoàn nguyên. Đối chiếu mã băm với `<ca>-proposal/proposal.json`, sau đó xem `<ca>-verified/verification.json` để kiểm tra trạng thái sau hoàn nguyên. Kiểm tra riêng `verification.json` ở thư mục chung cho kết quả toàn bộ đợt và việc xóa không gian tên. Nếu thiếu tệp hoặc có `reviewErrors`, xem dữ liệu gốc và chưa kết luận từ bản tóm tắt. Người duyệt tự quyết định việc sử dụng đề xuất. Trạng thái PR vẫn do bộ kiểm thử hồi quy quyết định.
 
 Các lượt lịch sử trong bảng trên diễn ra trước khi bổ sung tệp đọc nhanh. Cần kiểm tra việc đóng gói trên lần chạy PR tiếp theo.
+
+## Phát lại phương pháp theo quy tắc trên cùng đầu vào của mô hình
+
+Ngày 17/12/2026, nhóm dùng lại hai đề xuất mô hình đã lưu. Với từng ca, chương trình lấy OAM trước khi kiểm chứng bản vá theo quy tắc. Mã băm của OAM này trùng mã đầu vào ghi trong đề xuất mô hình. Chương trình kiểm tra TAM, chính sách lỗi, mã quan hệ và chiều sai lệch rồi chạy lại phương pháp theo quy tắc trên đúng bộ đầu vào đó. TAM dùng không gian tên npg-remediation-runtime của thí nghiệm khắc phục.
+
+| Ca | Quy tắc tạo lại đúng chính sách lịch sử | Hai chính sách sau sửa trùng cấu trúc | Quyền cho phép trên ba quan hệ đã khai báo |
+|---|---|---|---|
+| blocked | Có | Không | Cùng cho phép frontend và control tới api |
+| open | Có | Có | Cùng cho phép frontend và control tới api |
+
+[Bảng kết quả](rq3-same-input.json) chỉ so quyền mà từng chính sách cấp theo nhãn và cổng trong TAM. Chưa thể suy ra hai chính sách tương đương trên các nguồn khác. Không chạy lại mô hình hoặc Kubernetes. Kết quả kiểm tra tính ổn định của phương pháp theo quy tắc trên hai ca phát triển, không tạo thêm lượt đo hay cặp so sánh thời gian. Hai lần xác minh lịch sử vẫn dùng OAM ban đầu khác nhau.
+
+Từ gốc kho mã, thay đường dẫn data bằng thư mục trong gói NetPolGuard-Demo-Doichieu-1712 đã giải nén. Chọn tệp kết quả mới.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.replay_rq3_same_input ../../NetPolGuard-Demo-Doichieu-1712/data local-rq3-input.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-same-input.json local-rq3-input.json
+python -m unittest discover -s tests -p test_rq3_same_input.py
+~~~
