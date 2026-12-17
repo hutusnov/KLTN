@@ -82,6 +82,11 @@ def package(reference, model, out, ec2=None, s2=None, shared=None):
             rollback_case(dest, app)
         copy(ROOT / "scripts/Demo-RQ3.cmd", out / "Demo-RQ3.cmd")
     if ec2 is not None:
+        from scripts.demo_rq1 import package as package_rq1
+        package_rq1(ec2, out / "data/rq1.json")
+        copy(ROOT / 'scripts/Demo-RQ1.cmd', out / 'Demo-RQ1.cmd')
+        for script in ("demo_rq1.py", "replay_rq1_ec2.py"):
+            copy(ROOT / "scripts" / script, out / "scripts" / script)
         package_ec2(ec2, out)
         copy(ROOT / 'scripts/Demo-RQ2.cmd', out / 'Demo-RQ2.cmd')
     if s2:

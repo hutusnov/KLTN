@@ -261,10 +261,14 @@ def rollback_case(folder, app):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
-    parser.add_argument("--case", choices=(*CASES, "both", "plans", "ec2", "rollback"), default="blocked")
+    parser.add_argument("--case", choices=(*CASES, "both", "plans", "ec2", "rollback", "rq1"), default="blocked")
     parser.add_argument("--pause", action="store_true")
     args = parser.parse_args()
     print("NETPOLGUARD | Phát lại ngoại tuyến. Không gọi dịch vụ, không sửa cụm.")
+    if args.case == 'rq1':
+        from scripts.demo_rq1 import replay
+        replay(args.data / 'rq1.json')
+        return
     if args.case == 'rollback':
         for app in ("teastore", "online-boutique"):
             rollback_case(args.data / "rollback" / app, app)

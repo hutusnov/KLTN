@@ -7,7 +7,9 @@ from pathlib import Path
 import tarfile
 
 from netpolguard.diff import compare
-from scripts.replay_s2_ec2 import APPS, INPUT, ROOT, check, match_archive, read, records
+from scripts.score_single_node import check, read
+
+ROOT = Path(__file__).resolve().parents[1] / "docs/experiments/ec2-180"
 
 
 def metrics(c):
@@ -52,6 +54,7 @@ def stability(observations):
 
 
 def replay(source):
+    from scripts.replay_s2_ec2 import APPS, INPUT, match_archive, records
     hashes = {p: read(ROOT / (p + "-archives.json"))["archives"] for p in ("small", "medium")}
     with (ROOT / "pairs.csv").open(encoding="utf8") as f:
         rows = list(csv.DictReader(f))

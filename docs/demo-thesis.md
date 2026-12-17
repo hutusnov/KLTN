@@ -88,3 +88,14 @@ Mở Demo-RQ3.cmd trong gói có dữ liệu khôi phục. Có thể chạy bằ
 4. Kết luận rằng hai bản vá theo quy tắc đều khôi phục các quan hệ đã khai báo trong hai ca này. Chưa có kết quả mô hình trên hai ca này. Muốn minh họa đề xuất của Qwen3 4B trên hai ca nhỏ, mở Demo.cmd.
 
 Chương trình tính lại phân loại từ sáu OAM đã lưu, đối chiếu mã băm và kiểm tra các lần đo riêng biệt. Có 3 × (63 + 81) = 432 lần thử trong phần này. Chương trình không gọi Kubernetes hay mô hình và không triển khai bản vá.
+
+## Trình diễn RQ1 trong một phút
+
+Mở Demo-RQ1.cmd trong gói đã tạo với tùy chọn `--ec2`. Có thể dùng `python -m scripts.demo_thesis --case rq1` với PYTHONPATH=src. Chương trình tính lại kết quả từ các OAM toàn ma trận của vòng đầu ở quy mô nhỏ và đối chiếu với bảng lưu trữ EC2.
+
+1. Mỗi dòng là một ca thay đổi chính sách. Mỗi ca kiểm tra cả TeaStore (21 quan hệ) và Online Boutique (27 quan hệ), dù chỉ sửa một ứng dụng. Vì vậy 18 ca tạo 36 OAM và 18 × 48 = 864 tổ hợp ca và quan hệ.
+2. Theo nhãn sơ bộ, 16 ca có lỗi, mỗi ca ảnh hưởng một quan hệ. Hai ca đối chứng không làm thay đổi kết nối mong đợi. Trong 864 tổ hợp có 16 sai lệch (4 thừa quyền và 12 thiếu quyền) cùng 848 kết quả khớp đúng.
+3. Precision trả lời trong số cảnh báo có bao nhiêu cảnh báo đúng. Recall trả lời trong số sai lệch theo nhãn có bao nhiêu sai lệch được phát hiện. F1 là trung bình điều hòa của hai tỷ lệ. FPR là tỷ lệ báo nhầm trên các tổ hợp được kỳ vọng khớp.
+4. Giới hạn quan trọng là 16 sai lệch chỉ tập trung ở bốn quan hệ. Nhãn chưa được hai người rà soát độc lập. Vòng minh họa đã nằm trong 180 cặp EC2, không cộng thêm vào tổng.
+
+Khi chuyển sang Demo-RQ2.cmd, giải thích rằng lần này câu hỏi là có thể giảm bao nhiêu lần thử và thời gian khi chỉ kiểm tra các quan hệ có khả năng chịu ảnh hưởng.

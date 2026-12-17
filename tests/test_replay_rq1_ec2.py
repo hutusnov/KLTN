@@ -45,3 +45,12 @@ class ReplayTests(unittest.TestCase):
         del slots["medium", "5"]
         with self.assertRaisesRegex(ValueError, "Missing scale"):
             stability(records)
+
+    def test_rq1_demo_has_two_controls_and_a_single_round(self):
+        from scripts.demo_rq1 import rows
+        subset = rows()
+        self.assertEqual({(r["profile"], r["round"]) for r in subset}, {("small", "1")})
+        self.assertEqual(len(subset), 18)
+        self.assertEqual(sum(int(r["full_tp"]) == 0 for r in subset), 2)
+        for key, total in {"tp": 16, "fp": 0, "tn": 848, "fn": 0, "wrongDirection": 0}.items():
+            self.assertEqual(sum(int(r["full_" + key]) for r in subset), total)
