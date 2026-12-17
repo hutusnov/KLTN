@@ -102,7 +102,37 @@ def bounded_prefix(root, rows):
                       "markerTime": stamp, "verifiedPrefix": n}
 
 
-def collect(plan, folders, *, interrupted=(), bounded=()):
+def recovered_medium_prefix(root, rows, plan):
+    """Validate the specific medium R1 boot interruption separately from restoration failures."""
+    from scripts.audit_s2_pair import compare_policies, index
+
+    check(plan["profile"] == "medium" and rows == plan["schedule"][:18], "Wrong recovery schedule")
+    check(not (root / "complete.json").exists(), "Unexpected completion")
+    failed = root / "case06"
+    marker = root / "case10"
+    check(set(root.glob("case*")) == {root / f"case{i:02d}" for i in range(7)} | {marker}
+          and list(marker.iterdir()) == [marker / "budget-stop"], "Unexpected trial layout")
+    check(not (failed / "verified.json").exists() and not (failed / "restored").exists()
+          and not (failed / FULL / "elapsed.json").exists() and (failed / S2 / "elapsed.json").is_file(),
+          "Expected a partial full-matrix trial")
+    check(read(failed / "order.json") == rows[6], "Wrong interrupted case")
+    after = plan["cases"][rows[6]["key"]]["after"]
+    check(read(failed / "after.json") == after, "Wrong interrupted policy")
+    last = json.loads((root / "operations.jsonl").read_text().splitlines()[-1])
+    check(last["exit"] == 0 and "apply" in last["cmd"] and last["body"] in after
+          and last["body"] not in plan["before"], "Last mutation not confirmed")
+    recovery = root.parent / "recovery18"
+    log = (recovery / "previous.log").read_text()
+    check("Started netpolguard-stop.timer" in log and "Finished netpolguard-stop.service" in log,
+          "No timer evidence")
+    current = [dict(obj, kind="NetworkPolicy") for app in plan["inputs"]
+               for obj in read(recovery / (app + ".json"))["items"]]
+    compare_policies(index(after), index(current))
+    return rows[:6], {"round": 1, "index": 6, "case": rows[6]["key"], "verifiedPrefix": 6,
+                      "reason": "instance shutdown during full matrix", "baselineRestored": False}
+
+
+def collect(plan, folders, *, interrupted=(), bounded=(), recovered=()):
     tams = {a: d["tam"] for a, d in plan["inputs"].items()}
     runs, seen, pairs = set(), set(), []
     environment = None
@@ -119,6 +149,8 @@ def collect(plan, folders, *, interrupted=(), bounded=()):
             labels, _, _ = measure(folder / app, tam, build_plan(tam), plan["before"])
             check(set(labels.values()) == {"match"}, "Unmatched baseline or restoration")
 
+    check(set(recovered).issubset(folders) and not set(recovered).intersection([*interrupted, *bounded]),
+          "Invalid recovery block")
     boundaries = []
     check(set(bounded).issubset(folders) and not set(bounded).intersection(interrupted),
           "Invalid bounded block")
@@ -131,7 +163,7 @@ def collect(plan, folders, *, interrupted=(), bounded=()):
         if plan["profile"] == TICKET:
             check(read(root / "schedule.json").get("caseDigest") == plan["caseDigest"],
                   "Train Ticket label snapshot mismatch")
-        if root not in interrupted and root not in bounded:
+        if root not in interrupted and root not in bounded and root not in recovered:
             done = read(root / "complete.json")
             check(done["pairs"] == len(rows) and done["end"] >= block["start"], "Incomplete block")
         check(read(root / "before.json") == plan["before"], "Baseline changed")
@@ -151,6 +183,9 @@ def collect(plan, folders, *, interrupted=(), bounded=()):
               "Schedule is not a contiguous block")
         if root in interrupted:
             rows, failure = interrupted_prefix(root, rows, tams)
+            excluded.append(failure)
+        if root in recovered:
+            rows, failure = recovered_medium_prefix(root, rows, plan)
             excluded.append(failure)
         if root in bounded:
             rows, boundary = bounded_prefix(root, rows)
@@ -256,8 +291,10 @@ if __name__ == "__main__":
                         help="Also list this block in folders. Require an evidenced failed restoration.")
     parser.add_argument("--bounded", type=Path, action="append", default=[],
                         help="Require a documented stop before the next trial and verify the preceding pairs.")
+    parser.add_argument("--recovered-medium-r1", type=Path, action="append", default=[])
     args = parser.parse_args()
-    result = collect(prepare(args.profile), args.folders, interrupted=args.interrupted, bounded=args.bounded)
+    result = collect(prepare(args.profile), args.folders, interrupted=args.interrupted, bounded=args.bounded,
+                     recovered=args.recovered_medium_r1)
     if args.verify_round:
         verify_round(result, args.verify_round)
     if args.order_diagnostic:

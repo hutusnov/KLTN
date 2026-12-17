@@ -10,7 +10,7 @@ Lệnh gốc yêu cầu 18 cặp. Sau lượt nền đầu tiên và trước kh
 
 ## Kết quả tạm thời ngày 18/12
 
-Máy đã tắt sau khoảng bốn giờ. EC2 ghi Client.InstanceInitiatedShutdown. [Cấu hình khởi tạo của máy](s2-medium-timer.json) bật netpolguard-stop.timer với OnBootSec=4h ở dòng 22 và lệnh tắt ở dòng 16. Thời điểm dừng phù hợp với bộ hẹn giờ này. Cần nhật ký systemd để xác nhận nguyên nhân. Lịch tắt dự phòng lúc 07:36 chưa tới hạn. Lần xác nhận này chưa có dấu hiệu cho thấy máy đã tới điểm dừng trước ca thứ 11.
+Nhật ký lần khởi động trước ghi netpolguard-stop.timer hoạt động lúc 16:52:43 UTC ngày 17/12 và netpolguard-stop.service hoàn tất lúc 20:52:43 UTC, đúng bốn giờ theo [cấu hình](s2-medium-timer.json). Đợt khôi phục chỉ đọc dữ liệu, không chạy thêm ca. Máy đã dừng sau 136 giây tính từ lúc yêu cầu mở lại.
 
 Ba lượt nền khớp toàn bộ 48 quan hệ trong 897,174 giây, 856,800 giây và 857,849 giây. Đã tải về sáu cặp có kết quả xác minh và ba lượt nền. [Kiểm tra lại](s2-medium-fragments.json) cho 42 mã lượt đo khác nhau, gồm 6 bản ghi nền và 36 bản ghi của hai chiến lược cùng bước khôi phục trên hai ứng dụng. Sáu cặp có cùng sai lệch ở cả hai chiến lược, gồm năm thiếu quyền và một thừa quyền. Mỗi lần khôi phục đã xuất đều khớp 48/48 quan hệ. Các ca TeaStore tập trung vào cùng một quan hệ. Không suy rộng ra toàn bộ vòng.
 
@@ -23,7 +23,21 @@ Ba lượt nền khớp toàn bộ 48 quan hệ trong 897,174 giây, 856,800 gi�
 | teastore/missing-app-policy | 899,71 | 179,84 | 473 → 42 | 80,01% |
 | online-boutique/extra-open-rule | 860,46 | 45,88 | 473 → 6 | 94,67% |
 
-Chưa có block.json, thông tin môi trường đầy đủ, operations.jsonl và nhật ký kết thúc trong gói đã tải. Chưa xác minh trạng thái chính sách khi máy tắt. Sáu cặp này chưa được đưa vào tổng hợp chính thức. Còn 84 vị trí chưa có dữ liệu tải về. Khi được phép mở lại máy, cần lấy thư mục gốc trước khi thay đổi cụm, kiểm tra ca tiếp theo, đối chiếu chính sách nền và kiểm tra nhật ký bộ hẹn giờ. Không chạy lại ca đã đủ bằng chứng.
+Đã khôi phục block.json, cấu hình cụm, đầu vào, operations.jsonl và dữ liệu dở dang. Đã đối chiếu mã băm của chín gói cũ với bản trên máy. Sáu cặp đầu đạt kiểm tra dữ liệu, tổng số lần thử chính giảm từ 2.838 còn 180 (93,66%), trung vị giảm thời gian toàn nhánh 80,20%. Chưa có ca đối chứng trong sáu cặp, chưa đủ một vòng và chưa có hai lượt đọc nhãn độc lập. Kết quả chỉ mô tả sáu cặp này.
+
+**Trước khi đo tiếp**, xử lý ca 07 (chỉ số 6, online-boutique/extra-peer). Máy dừng trong lượt toàn ma trận sau khi S2 đã chạy. Tệp chụp sau khởi động khớp chính sách lỗi app-adservice, chưa trở về nền. Trong TeaStore còn 32 Pod mang tiền tố npg-bc4f6d446f1e-. Phải xác minh quyền sở hữu Pod, khôi phục chính sách chuẩn, dọn riêng Pod của lượt bị ngắt và kiểm tra lại nền trước khi đo. Còn 84 vị trí, gồm ca này. Không dùng kết quả lẻ của S2 để ghép với một lần đo khác.
+
+### Tái lập sau khôi phục
+
+Gói cục bộ NetPolGuard-S2-medium-recovered06.zip có SHA-256 `e3b078266f90eca061e924fdb872a6f5402ace2eae798461fd8ae06bc2c4d2e1`. Dữ liệu thô nằm ngoài Git.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m scripts.extract_s2 NetPolGuard-S2-medium-recovered06.zip docs/experiments/s2-medium-recovered.sha256 recovered
+python -m scripts.summarize_s2 medium summary.json recovered/out --recovered-medium-r1 recovered/out
+```
+
+Với đợt mới, từ thư mục chứa out, khi baseline0 xuất hiện, chạy `python -m scripts.s2_context context.tar.xz` bằng mã có công cụ này hoặc gọi trực tiếp tệp s2_context.py. Sao chép gói và kiểm tra SHA-256 ngay. Gói chỉ chứa 18 tệp cố định. Lưu operations.jsonl và run.log riêng lúc kết thúc. Công cụ đã thử trên dữ liệu lưu cả hai quy mô, chưa tích hợp vào lệnh chạy từ xa.
 
 ### Tái lập sáu cặp từ bản lưu cục bộ
 
