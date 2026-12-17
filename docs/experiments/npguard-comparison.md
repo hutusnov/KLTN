@@ -97,3 +97,19 @@ python -m scripts.compare_npguard $Netpolicy np-extra-medium --profile extended-
 ```
 
 Đối chiếu `comparison.json` ở từng thư mục với `npguard-extended.json`. Tệp `metadata.json` ghi thời gian UTC, mã băm công cụ và đầu vào. Lần chạy gốc dùng mã nền fe1ae951 cùng bản sửa chương trình đối chiếu lưu trong gói NetPolGuard-NPGuard-16-dich-1712.zip. Từng thư mục cấu hình chứa YAML đầu vào, kết quả JSON và nhật ký chẩn đoán.
+
+## Kiểm tra lại cả năm vòng nhỏ
+
+Đọc lại 19 cấu hình trong gói NP-Guard đã lưu, gồm một cấu hình nền và 18 thay đổi. Với từng cấu hình, kiểm tra SHA-256 của ba tệp theo bảng kê trong gói, so YAML với tài nguyên dựng lại và chiếu danh sách kết nối lên TAM. Cấu hình nền khớp trên 47 quan hệ so sánh được. Dự đoán cho 18 thay đổi khớp với bảng tĩnh đã công bố.
+
+[Đối chiếu năm vòng](s2-small-r45/static-five.json) cho thấy cả năm vòng đều có 18/18 ca trùng tập và chiều sai lệch với phép đo toàn ma trận. Chỉ loại TeaStore r008 khi so sánh. Phép đo toàn ma trận không ghi nhận sai lệch ở quan hệ này trong cả năm vòng. Online Boutique r008 vẫn được xét. Các quan hệ S2 bỏ qua không được dùng làm căn cứ kết luận khớp.
+
+Đây là phép kiểm tra tính nhất quán trên 18 ca lặp lại. Trong phạm vi so sánh, chưa quan sát sai lệch nào mà chỉ phép đo trên cụm mới phát hiện. Kết quả cho thấy chính sách được thực thi phù hợp với dự đoán ở các lần đo này. Chưa thể suy ra hai phương pháp tương đương trên cấu hình khác hoặc xác nhận tính đúng đắn của ý định nghiệp vụ. Hai lượt rà soát nhãn độc lập của RQ1 vẫn còn thiếu.
+
+Chạy từ gốc kho mã với đường dẫn đầu ra mới. Lệnh dùng lại kết quả NP-Guard lưu trước đó, không khởi động cụm.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.recheck_npguard_small ../../NetPolGuard-NPGuard-static-1712.zip static-five-local.json
+python -m unittest discover -s tests -p "test_npguard*.py"
+~~~

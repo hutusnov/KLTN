@@ -40,3 +40,15 @@ class StaticComparisonTests(unittest.TestCase):
             self.assertEqual(result["omittedByS2"], ["a/other"])
         with self.assertRaises(ValueError):
             compare_model(plan, {key: {"a/self": "under-permission"}}, rows, ["a/self"])
+
+    def test_full_only_and_scoped_self_exclusion(self):
+        from scripts.recheck_npguard_small import compare
+        rows = [dict(case="x", referenceDrift='{"teastore/r008":"under-permission",'
+                     '"online-boutique/r008":"under-permission"}', selectedDrift="{}")]
+        result = compare({"x": {}}, rows)
+        self.assertEqual(result["excludedDrift"], {"x": "under-permission"})
+        self.assertEqual(result["agreements"], 0)
+        self.assertEqual(result["differences"]["x"]["full"],
+                         {"online-boutique/r008": "under-permission"})
+        with self.assertRaises(ValueError):
+            compare({"x": {}, "y": {}}, rows * 2)
