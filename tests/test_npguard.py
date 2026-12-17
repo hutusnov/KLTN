@@ -23,3 +23,20 @@ class StaticComparisonTests(unittest.TestCase):
         for wrong in ([], rows + rows):
             with self.assertRaises(ValueError):
                 project(apps, wrong)
+
+    def test_static_only_coverage_and_direction(self):
+        from scripts.compare_npguard import compare_model
+
+        key = "a/service/removed"
+        plan = {"inputs": {"a": {"tam": {"relations": [
+            dict(id="self", expected="allow"), dict(id="other", expected="deny")]}}},
+            "cases": {key: {"selected": {"a": ["self"]}}}}
+        rows = [dict(target="service", mutation="removed", selected="a/self",
+                     modeledDrift="a/self a/other")]
+        for direction, agrees in [("over-permission", True), ("under-permission", False)]:
+            result, = compare_model(plan, {key: {"a/other": direction}}, rows, ["a/self"])
+            self.assertEqual(result["agrees"], agrees)
+            self.assertEqual(result["excludedModel"], {"a/self": "under-permission"})
+            self.assertEqual(result["omittedByS2"], ["a/other"])
+        with self.assertRaises(ValueError):
+            compare_model(plan, {key: {"a/self": "under-permission"}}, rows, ["a/self"])

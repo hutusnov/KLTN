@@ -77,3 +77,23 @@ Không thể suy ra 4.399 lỗi bị bỏ sót. Quyền được cấu hình cho
 ```text
 python -m scripts.ticket_scope <output> <new-file.csv>
 ```
+
+## Đối chiếu 16 đích bổ sung trước khi đo trên cụm
+
+Đối với [48 thay đổi đã chuẩn bị](rq2-pilot.md), nhóm chạy NP-Guard trên cấu hình nền và từng cấu hình sau thay đổi, riêng cho hai quy mô. So sánh dự đoán từ NP-Guard với bộ diễn giải chính sách của nhóm trên 47 quan hệ có thể đối chiếu. Khi quyền dự kiến cho phép chuyển thành từ chối, nhóm ghi nhận thiếu quyền. Chiều ngược lại là thừa quyền.
+
+Cả hai quy mô cho [cùng kết quả theo từng ca](npguard-extended.json). Hai phương pháp phân tích tĩnh thống nhất về tập quan hệ và chiều sai lệch ở 48/48 ca trong phạm vi này. Có 31 ca được dự đoán gây sai lệch và 17 ca giữ nguyên quyền theo TAM. Có 27 quan hệ thiếu quyền và 16 quan hệ thừa quyền. S2 chọn đủ 43 quan hệ đó trong các ca tương ứng. Hai quy mô dùng lại cùng thay đổi nên chỉ tính 48 ca.
+
+**Ngoại lệ cần kiểm tra trên cụm.** Khi xóa quy tắc của teastore-recommender, bộ diễn giải dự đoán thiếu quyền ở cả r008 và r013 của TeaStore. NP-Guard chỉ cho phép đối chiếu r013 vì r008 có cùng thành phần nguồn và đích. Tệp kết quả giữ riêng r008 trong trường `excludedModel`. S2 vẫn chọn r008. Cần xem OAM của toàn ma trận và của S2 ở ca này để xác định kết quả thực tế.
+
+Hai phương pháp sử dụng cùng cấu hình đầu vào và cùng kỳ vọng TAM. Sự thống nhất chỉ là bằng chứng về tính nhất quán của dự đoán, chưa xác nhận tính đúng đắn của kỳ vọng hoặc khả năng phát hiện trên Kubernetes. Không tính vào chỉ số RQ1 hay số cặp đã đo của RQ2.
+
+Dùng cùng tệp thực thi v1.4.4 như phần trên. Từ thư mục gốc, với biến `$Netpolicy` trỏ tới tệp thực thi, chạy lần lượt hai lệnh sau.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.compare_npguard $Netpolicy np-extra-small --profile extended-small
+python -m scripts.compare_npguard $Netpolicy np-extra-medium --profile extended-medium
+```
+
+Đối chiếu `comparison.json` ở từng thư mục với `npguard-extended.json`. Tệp `metadata.json` ghi thời gian UTC, mã băm công cụ và đầu vào. Lần chạy gốc dùng mã nền fe1ae951 cùng bản sửa chương trình đối chiếu lưu trong gói NetPolGuard-NPGuard-16-dich-1712.zip. Từng thư mục cấu hình chứa YAML đầu vào, kết quả JSON và nhật ký chẩn đoán.

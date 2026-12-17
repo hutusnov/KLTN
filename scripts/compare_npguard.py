@@ -46,14 +46,51 @@ def project(inputs, connections):
     return labels
 
 
-def run(binary, dest):
-    plan = prepare("small")
+def compare_runtime(predicted):
+    path = ROOT.parent / "docs/experiments/s2-small-r1/pairs.csv"
+    with path.open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    check(len(rows) == len(predicted) and {r["case"] for r in rows} == predicted.keys(), "Case mismatch")
+    results = []
+    for row in rows:
+        key = row["case"]
+        static = predicted[key]
+        observed = json.loads(row["referenceDrift"])
+        observed.pop("teastore/r008", None)
+        results.append(dict(case=key, static=static, fullMatrix=observed, agrees=static == observed))
+    return path, results
+
+
+def compare_model(plan, predicted, rows, excluded):
+    """Use only the comparable scope. Keep excluded model predictions visible."""
+    intent = {app + "/" + r["id"]: r["expected"] for app, data in plan["inputs"].items()
+              for r in data["tam"]["relations"]}
+    indexed = {tuple(key.split("/")[1:]): key for key in predicted}
+    check(len(indexed) == len(rows) == len(predicted), "Inconsistent target list")
+    results = []
+    for row in rows:
+        key = indexed.pop((row["target"], row["mutation"]))
+        static = predicted[key]
+        check(static.keys() <= intent.keys() - set(excluded), "Uncomparable prediction")
+        modeled = {rid: "under-permission" if intent[rid] == "allow" else "over-permission"
+                   for rid in row["modeledDrift"].split()}
+        skipped = {rid: modeled.pop(rid) for rid in excluded if rid in modeled}
+        selected = {app + "/" + rid for app, ids in plan["cases"][key]["selected"].items()
+                    for rid in ids}
+        check(selected == set(row["selected"].split()), "Planner changed")
+        results.append(dict(case=key, static=static, model=modeled, excludedModel=skipped,
+                            agrees=static == modeled, omittedByS2=sorted(static.keys() - selected)))
+    return results
+
+
+def run(binary, dest, profile="small"):
+    plan = prepare(profile)
     dest.mkdir()
     excluded = [app + "/" + r["id"] for app, data in plan["inputs"].items()
                 for r in data["tam"]["relations"] if r["source"] == r["destination"]]
     check(excluded == ["teastore/r008"] and sum(len(data["tam"]["relations"])
           for data in plan["inputs"].values()) == 48, "Unexpected TAM coverage")
-    meta = dict(started=datetime.now(timezone.utc).isoformat(), python=platform.python_version(),
+    meta = dict(profile=profile, started=datetime.now(timezone.utc).isoformat(), python=platform.python_version(),
                 yaml=yaml.__version__, excluded=excluded, runtimeExecuted=False,
                 binarySha256=hashlib.sha256(binary.read_bytes()).hexdigest(),
                 scriptSha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -75,17 +112,13 @@ def run(binary, dest):
 
     check(not analyze("baseline", plan["before"]), "Unexpected baseline drift")
     predicted = {key: analyze(key.replace("/", "_"), case["after"]) for key, case in plan["cases"].items()}
-    path = ROOT.parent / "docs/experiments/s2-small-r1/pairs.csv"
-    with path.open(encoding="utf8") as f:
-        rows = list(csv.DictReader(f))
-    check(len(rows) == len(predicted) and {r["case"] for r in rows} == predicted.keys(), "Case mismatch")
-    results = []
-    for row in rows:
-        key = row["case"]
-        static = predicted[key]
-        observed = json.loads(row["referenceDrift"])
-        observed.pop("teastore/r008", None)
-        results.append(dict(case=key, static=static, fullMatrix=observed, agrees=static == observed))
+    if profile == "small":
+        path, results = compare_runtime(predicted)
+    else:
+        path = ROOT.parent / "docs/experiments/rq2-pilot.csv"
+        with path.open(encoding="utf8") as stream:
+            rows = [r for r in csv.DictReader(stream) if r["profile"] == profile.removeprefix("extended-")]
+        results = compare_model(plan, predicted, rows, excluded)
     (dest / "comparison.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf8")
     meta.update(finished=datetime.now(timezone.utc).isoformat(),
                 referenceSha256=hashlib.sha256(path.read_bytes()).hexdigest())
@@ -97,5 +130,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--profile", choices=["small", "extended-small", "extended-medium"], default="small")
     args = parser.parse_args()
-    run(args.binary.resolve(strict=True), args.output)
+    run(args.binary.resolve(strict=True), args.output, args.profile)
