@@ -56,3 +56,24 @@ python -m scripts.compare_npguard_ticket <netpolicy> <output>
 ```
 
 So sánh comparison.csv với npguard-ticket.csv theo afterSha256 và tam. Cột agrees thể hiện sự trùng khớp của tập mã quan hệ. Cột missedByS2 liệt kê quan hệ sai lệch theo NP-Guard nằm ngoài kế hoạch. Dữ liệu gốc gồm input.yaml, connections.json và diagnostic.log cho 205 cấu hình kể cả cấu hình gốc.
+
+### Vì sao có hai ca xóa quy tắc không gây sai lệch trong TAM?
+
+[Chi tiết từng đích](ticket-scope.csv) được tính từ chênh lệch danh sách kết nối NP-Guard giữa cấu hình gốc và từng cấu hình đã xóa quy tắc. Mỗi quyền được tính theo nguồn, đích và cổng TCP. Trong [cấu hình nền của thí nghiệm](../../benchmarks/applications/train-ticket/generated/baseline.json), mỗi đích cho phép các nguồn mang nhãn npg-application=train-ticket. NP-Guard không liệt kê kết nối tới chính mình. Mỗi lần xóa quy tắc làm mất quyền từ 67 nguồn khác tới một đích.
+
+| Phạm vi qua 68 ca xóa quy tắc | TAM gốc | TAM đề xuất |
+|---|---:|---:|
+| Quyền bị mất theo cấu hình | 4.556 | 4.556 |
+| Trong TAM | 148 | 157 |
+| Ngoài TAM | 4.408 | 4.399 |
+| Ca có ít nhất một quyền bị mất trong TAM | 61 | 66 |
+
+Tại ts-delivery-service (TCP 18808, r171) và ts-ui-dashboard (TCP 8080, r211), cả hai TAM chỉ yêu cầu từ chối npg-outsider. Sau khi xóa quy tắc, nguồn này vẫn bị từ chối. Cả 67 quyền bị mất ở mỗi đích đều nằm ngoài TAM. Thăm dò toàn ma trận cũng chỉ kiểm tra các quan hệ đã khai báo. Muốn kiểm tra thiếu quyền ở hai đích này, cần xác nhận một nguồn hợp lệ và nhu cầu truy cập trước khi thêm kỳ vọng cho phép.
+
+Không thể suy ra 4.399 lỗi bị bỏ sót. Quyền được cấu hình cho phép chưa chứng minh ứng dụng cần kết nối đó. Tương tự, việc S2 chọn đủ các sai lệch trong TAM chưa chứng minh S2 bao phủ toàn bộ thay đổi quyền của cụm.
+
+Để tính lại từ thư mục đầu ra gốc đã lưu, chạy lệnh sau với PYTHONPATH=src. Chương trình kiểm tra mã băm của công cụ, cấu hình và hai TAM, cho phép khác thời điểm chạy.
+
+```text
+python -m scripts.ticket_scope <output> <new-file.csv>
+```
