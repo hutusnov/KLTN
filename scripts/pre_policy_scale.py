@@ -8,16 +8,19 @@ import time
 
 from scripts.audit_scale_policies import compare as compare_policies, index
 
-from scripts.prepare_s2 import CONFIG, FULL, SIZES, build_plan, check, digest, load, read, ROOT, save
+from scripts.prepare_s2 import CONFIG, FULL, SIZES, TICKET, build_plan, check, digest, load, read, ROOT, save
 from scripts.run_s2_block import Block, measure
 
 
 def prepare_open(profile):
     inputs, before, counts = {}, [], {}
-    for app, scale in SIZES[profile].items():
+    sizes = {TICKET: 1} if profile == TICKET else SIZES[profile]
+    for app, scale in sizes.items():
         manifest, tam, controls = load(app, scale)
         ns = "kltn-s4-" + app
-        policies = read(ROOT / "extended-candidates-v2" / app / "control-policies.json")
+        directory = (ROOT / "applications/train-ticket/generated" if app == TICKET
+                     else ROOT / "extended-candidates-v2" / app)
+        policies = read(directory / "control-policies.json")
         sentinel, = [p for p in policies["items"] if p["metadata"]["name"] == "npg-sentinel-ingress"]
         check(sentinel["metadata"]["namespace"] == ns and sentinel["spec"]["policyTypes"] == ["Ingress"]
               and sentinel["spec"]["podSelector"] == {"matchLabels": {"npg-helper": "npg-sentinel"}}, app)
@@ -87,6 +90,15 @@ def deploy_fresh(block, timeout=600):
                               "-o", "json")["items"]
         check(all(x["kind"] == "ServiceAccount" and x["metadata"]["name"] == "default"
                   for x in existing), "Expected a fresh namespace")
+    if block.plan.get("profile") == TICKET:
+        from netpolguard.experiments.runner import resource_preflight
+        data = block.plan["inputs"][TICKET]
+        profile = read(ROOT / "applications/train-ticket/generated/profile.json")
+        capacity = resource_preflight({"items": nodes}, block.kube("get", "pods", "-A", "-o", "json"),
+                                      data["app"]["items"], data["tam"], profile["minimumHeadroomMi"],
+                                      controls=data["controls"])
+        save(block.dest / "preflight-resources.json", capacity)
+        check(capacity["passed"], "Insufficient capacity for Train Ticket and full-matrix probes")
     expected, observations = {}, {}
     record = dict(namespaces=namespaces, complete=False, startUTC=datetime.now(timezone.utc).isoformat(),
                   timeoutSeconds=timeout, deployments=expected, observedReadySeconds=observations)
@@ -157,7 +169,7 @@ def run(plan, output, context=None, kubeconfig=None, *, fresh=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=SIZES)
+    parser.add_argument("profile", choices=(*SIZES, TICKET))
     parser.add_argument("output", type=Path)
     parser.add_argument("--context")
     parser.add_argument("--kubeconfig", type=Path)

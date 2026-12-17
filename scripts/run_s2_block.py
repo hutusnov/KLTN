@@ -9,7 +9,7 @@ from pathlib import Path
 
 from netpolguard.mutations.corpus import resource_key
 from scripts.audit_s2_pair import audit, measure, compare_policies, index
-from scripts.prepare_s2 import (CONFIG, FULL, S2, RULE, PROFILES, build_plan, check,
+from scripts.prepare_s2 import (CONFIG, FULL, S2, RULE, PROFILES, TICKET, build_plan, check,
                                 export, prepare, read, save)
 
 
@@ -51,6 +51,14 @@ class Block:
             check(projection(actual) == projection(data["app"]["items"]), "Deployment mismatch: " + ns)
             save(self.dest / (app + "-deployments.json"), projection(actual))
         compare_policies(index(self.plan["before"]), index(self.kube("get", "networkpolicy", "-A", "-o", "json")["items"]))
+
+        if self.plan.get("profile") == TICKET:
+            from netpolguard.experiments.runner import probe_placement
+            data = self.plan["inputs"][TICKET]
+            placement = probe_placement(nodes, self.kube("get", "pods", "-A", "-o", "json"),
+                                        data["app"]["items"], data["tam"], data["controls"])
+            save(self.dest / "preflight-probe-placement.json", placement)
+            check(placement["passed"], "Insufficient node capacity for Train Ticket probes")
 
     def probe(self, folder, strategy, app):
         src = self.dest / "inputs" / app

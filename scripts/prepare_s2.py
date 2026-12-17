@@ -41,7 +41,15 @@ def schedule(profile, keys):
     return rows
 
 
-PROFILES = (*SIZES, "extended-small", "extended-medium")
+TICKET = "train-ticket"
+PROFILES = (*SIZES, "extended-small", "extended-medium", TICKET)
+
+
+def ticket_schedule(keys):
+    check(set(keys) == {TICKET + "/" + x for x in ("peer-mismatch", "extra-peer", "equivalent-peer")},
+          "Unexpected Train Ticket pilot cases")
+    return [dict(round=n, index=i, key=key, order=[FULL, S2] if (i + n) % 2 else [S2, FULL])
+            for n in (1, 2) for i, key in enumerate(sorted(keys))]
 
 
 def prepare(profile):
@@ -49,8 +57,10 @@ def prepare(profile):
         from scripts.s2_destinations import extended
         return extended(profile, prepare(profile.removeprefix("extended-")))
     before, inputs, cases = [], {}, {}
-    for app, replicas in SIZES[profile].items():
-        folder = ROOT / "extended-candidates-v2" / app
+    sizes = {TICKET: 1} if profile == TICKET else SIZES[profile]
+    for app, replicas in sizes.items():
+        folder = (ROOT / "applications/train-ticket/generated" if app == TICKET
+                  else ROOT / "extended-candidates-v2" / app)
         manifest, tam, controls = load(app, replicas)
         baseline = read(folder / "baseline.json")
         helper = read(folder / "control-policies.json")
@@ -66,7 +76,8 @@ def prepare(profile):
             key = app + "/" + c["id"]
             check(key not in cases, key)
             cases[key] = {"app": app, "resource": c["mutation"]["resource"], "changed": changed}
-    return finalize(profile, before, inputs, cases, schedule(profile, cases))
+    rows = ticket_schedule(cases) if profile == TICKET else schedule(profile, cases)
+    return finalize(profile, before, inputs, cases, rows)
 
 
 def finalize(profile, before, inputs, cases, rows):
