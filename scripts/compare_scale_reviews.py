@@ -22,9 +22,12 @@ def load(path):
     return json.loads(path.read_bytes().decode("utf-8-sig"), object_pairs_hook=unique)
 
 
-def compare(template, left, right):
+def compare(template, left, right, *, intent=None):
     application = template["application"]
     expected = {c["caseId"]: set(c["independentLabels"]) for c in template["cases"]}
+    if intent is not None:
+        require(all(ids == intent.keys() for ids in expected.values()) and
+                set(intent.values()) <= {"allow", "deny"}, "Invalid TAM intent")
     forms = []
     flags = []
     for f in (left, right):
@@ -64,7 +67,15 @@ def compare(template, left, right):
                 flags.append(key + "/" + field)
         for rid in sorted(expected[key]):
             x, y = (c["independentLabels"][rid] for c in (a, b))
-            if x is not None and x == y:
+            conflicts = []
+            if intent is not None:
+                impossible = "over-permission" if intent[rid] == "allow" else "under-permission"
+                conflicts = [side for side, label in (("left", x), ("right", y)) if label == impossible]
+            if conflicts:
+                flags.append(key + "/direction")
+                issues.append(dict(case=key, relation=rid, left=x, right=y,
+                                   expected=intent[rid], incompatible=conflicts))
+            elif x is not None and x == y:
                 agreed += 1
             else:
                 issues.append(dict(case=key, relation=rid, left=x, right=y))
@@ -84,8 +95,11 @@ def review(root, left, right, *, e4=False):
         for item, sha in load(manifest).items():
             p = (inputs/item).resolve()
             require(p.is_relative_to(inputs.resolve()) and hashlib.sha256(p.read_bytes()).hexdigest() == sha, item)
+        relations = load(inputs / "tam.json")["relations"]
+        intent = {r["id"]: r["expected"] for r in relations}
+        require(len(intent) == len(relations), "Duplicate TAM relation")
+        ids = set(intent)
         if e4:
-            ids = {r["id"] for r in load(inputs / "tam.json")["relations"]}
             expected = {f"E4-{i:02}" for i in range(1, 11)}
             require(template["application"] == app and len(template["cases"]) == 10 and
                     {c["caseId"] for c in template["cases"]} == expected, app)
@@ -93,7 +107,6 @@ def review(root, left, right, *, e4=False):
             require(set(load(manifest)) == {k + ".json" for k in
                     expected | {"baseline", "tam", "control-policies", "labels"}}, app)
         else:
-            ids = {r["id"] for r in load(inputs / "tam.json")["relations"]}
             expected = {f"case-{i:02}" for i in range(1, 10)}
             require(template["application"] == app and len(template["cases"]) == 9 and
                     {c["caseId"] for c in template["cases"]} == expected, app)
@@ -102,7 +115,7 @@ def review(root, left, right, *, e4=False):
             require(set(load(manifest)) == {k + "/after.json" for k in expected} |
                     {"app.json", "tam.json", "baseline.json", "controls.json", "control-policies.json"}, app)
         forms = [load(d/name) for d in (left, right)]
-        result = compare(template, *forms)
+        result = compare(template, *forms, intent=intent)
         result["responseHashes"] = [hashlib.sha256((d/name).read_bytes()).hexdigest() for d in (left,right)]
         results.append(result)
     return results

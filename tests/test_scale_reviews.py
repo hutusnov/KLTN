@@ -19,6 +19,29 @@ class TestReviewComparison(unittest.TestCase):
         self.assertFalse(r["evaluationEligible"])
         self.assertEqual(r["decision"], "pending")
 
+    def test_same_impossible_direction_is_not_agreement(self):
+        for expected, invalid, valid in (("allow", "over-permission", "under-permission"),
+                                         ("deny", "under-permission", "over-permission")):
+            for f in (self.a, self.b):
+                f["cases"][0]["independentLabels"]["r1"] = invalid
+            report = compare(self.a, self.a, self.b, intent={"r1": expected})
+            self.assertEqual(report["agreed"], 0)
+            self.assertEqual(report["flags"], ["c/direction"])
+            self.assertEqual(report["unresolved"][0]["incompatible"], ["left", "right"])
+            self.assertEqual(report["unresolved"][0]["left"], invalid)
+            self.b["cases"][0]["independentLabels"]["r1"] = valid
+            report = compare(self.a, self.a, self.b, intent={"r1": expected})
+            self.assertEqual(report["unresolved"][0]["incompatible"], ["left"])
+            self.a["cases"][0]["independentLabels"]["r1"] = valid
+            report = compare(self.a, self.a, self.b, intent={"r1": expected})
+            self.assertEqual(report["agreed"], 1)
+            self.assertFalse(report["evaluationEligible"])
+
+    def test_intent_must_cover_the_form(self):
+        for intent in ({}, {"r1": "unknown"}, {"r2": "allow"}):
+            with self.assertRaisesRegex(ValueError, "Invalid TAM intent"):
+                compare(self.a, self.a, self.b, intent=intent)
+
     def test_unresolved(self):
         for value in ("over-permission", None):
             self.b["cases"][0]["independentLabels"]["r1"] = value
@@ -66,3 +89,29 @@ class PackagedScaleTests(unittest.TestCase):
             form.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "teastore"):
                 review(dest, dest / "forms/slot-1", dest / "forms/slot-2")
+
+    def test_packet_rejects_shared_direction_mistakes_on_all_432_cells(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from scripts.package_rq1_review import package
+        from scripts.compare_scale_reviews import review, load
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "packet"
+            package(root)
+            slots = [root / "forms" / k for k in ("slot-1", "slot-2")]
+            for slot in slots:
+                for path in slot.glob("*.json"):
+                    tam = load(root / "inputs" / path.stem / "tam.json")
+                    invalid = {r["id"]: "over-permission" if r["expected"] == "allow"
+                               else "under-permission" for r in tam["relations"]}
+                    form = load(path)
+                    form.update(reviewer=slot.name, reviewedAt="test", baselineReasoning="test",
+                                baselineMatchesIntent=True, priorExposureToCandidateLabels=False)
+                    for case in form["cases"]:
+                        case.update(category="test", reasoning="test", apiValid=True, independentLabels=invalid)
+                    path.write_text(json.dumps(form))
+            results = review(root, *slots)
+            self.assertEqual(sum(len(r["unresolved"]) for r in results), 432)
+            self.assertTrue(all(r["agreed"] == 0 and not r["evaluationEligible"] for r in results))

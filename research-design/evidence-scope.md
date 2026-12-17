@@ -29,3 +29,16 @@ H2 yêu cầu trung vị giảm ít nhất 30% số lần thử, trung vị gi�
 Trung vị gộp 80,57% nằm giữa hai khoảng quan sát do mỗi ứng dụng có chín cặp. Nên trình bày cả hai dòng khi ước lượng lợi ích cho từng ứng dụng. S2 phát hiện cùng chiều 16/16 sai lệch mà toàn ma trận ghi nhận. Số quan sát này chưa đủ để bảo đảm mức mất phát hiện không vượt 5 điểm phần trăm trên các thay đổi khác.
 
 [240 tổ hợp sửa hai chính sách](../docs/experiments/rq2-paired.md) và [thử nghiệm đổi tên, tách không gian tên](../docs/experiments/rq2-synthetic.md) kiểm tra cách chọn quan hệ ngoài hai đích đã đo. Cần tiếp tục đo trên các đích khác để đánh giá khả năng áp dụng. Không cộng các phép tính ngoại tuyến vào số ca đo thực tế.
+
+## Đối chiếu phiếu RQ1
+
+Mỗi người đọc nhận một [gói phiếu riêng](rq1-review.md). Dùng thư mục phản hồi riêng cho mỗi người. Giữ bản gốc và mã băm của phản hồi, không sửa trực tiếp phiếu để hai bên khớp nhau. Sau khi nhận đủ hai bộ, từ gốc kho mã chạy với các đường dẫn tương ứng.
+
+~~~powershell
+$env:PYTHONPATH = "src"
+python -m scripts.compare_scale_reviews ../../NetPolGuard-RQ1-review phan-hoi-1 phan-hoi-2 doi-chieu.json
+~~~
+
+Mỗi ứng dụng có số ô đồng thuận (agreed), danh sách cần xử lý (unresolved), cờ rà soát (flags) và mã băm phản hồi (responseHashes). Tổng số ô đồng thuận và chưa giải quyết phải bằng 189 cho TeaStore và 243 cho Online Boutique. Mỗi ô chỉ tính một lần dù cả hai phiếu cùng sai chiều.
+
+Nếu TAM yêu cầu cho phép, sai lệch chỉ có thể là thiếu quyền. Nếu TAM yêu cầu từ chối, sai lệch chỉ có thể là thừa quyền. Khi gặp nhãn trái với hướng này, công cụ ghi cờ direction, giữ cả hai câu trả lời và chỉ ra phiếu cần kiểm tra trong incompatible. Chiều hợp lệ chưa chứng minh chính sách thực sự gây sai lệch. Hai người cần đối chiếu lập luận về chính sách và ghi nhận cách giải quyết bất đồng. Nếu đã xem kết quả trước khi điền, phải khai báo mức tiếp xúc. Trạng thái vẫn là pending và evaluationEligible vẫn là false cho đến khi người phụ trách xem xét độc lập.
