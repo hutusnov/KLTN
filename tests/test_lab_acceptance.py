@@ -79,7 +79,11 @@ class LabAcceptanceTests(unittest.TestCase):
                 if mode == 'timeout':
                     raise subprocess.TimeoutExpired(command, 600, output=b'partial evidence', stderr=b'timed out')
                 path.mkdir()
-                doc = report_for(path.name)
+                case = path.name
+                if case == 'restored':
+                    case = 'open' if mode == 'drift' else 'baseline'
+                doc = report_for(case)
+                doc['runId'] = case if mode == 'reuse' else path.name
                 (path / 'report.json').write_text(json.dumps(doc))
                 return Mock(returncode=doc['exitCode'], stdout='', stderr='')
             if mode == 'restore' and command[-1] == 'examples/runtime/baseline.yaml':
@@ -130,3 +134,13 @@ class LabAcceptanceTests(unittest.TestCase):
             self.assertEqual(code, 2)
             run.assert_not_called()
             self.assertEqual(saved, (output / 'verification.json').read_bytes())
+
+    def test_restore_requires_new_complete_baseline(self):
+        for mode in ('success', 'drift', 'reuse'):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp:
+                output = Path(temp) / 'new'
+                code, _ = self.run_lab(output, mode)
+                report = json.loads((output / 'verification.json').read_text())
+                self.assertTrue(report['restoredBaselineProbed'])
+                self.assertEqual(report['restoreCheck']['passed'], mode == 'success')
+                self.assertEqual(code, int(mode != 'success'))

@@ -7,9 +7,9 @@ import os
 from pathlib import Path
 
 try:
-    from scripts.run_s2_lab import EXPECTED, assess_case
+    from scripts.run_s2_lab import EXPECTED, assess_case, assess_restore
 except ModuleNotFoundError:
-    from run_s2_lab import EXPECTED, assess_case
+    from run_s2_lab import EXPECTED, assess_case, assess_restore
 
 
 def read(path):
@@ -60,12 +60,19 @@ def build(evidence, mode):
                       'durationSeconds': elapsed(step.get('startedAt'), step.get('finishedAt')),
                       'deviations': deviations})
     restored = verification.get('baselineRestoreSucceeded') is True
-    accepted = (verification.get('passed') is True and verification.get('exitCode') == 0
+    legacy = (mode == "historical-replay" and "restoreCheck" not in verification
+              and "probe-restored" not in steps and not verification.get("restoredBaselineProbed"))
+    order = [s.get('step') for s in objects(verification.get('steps'))]
+    required = ['probe-' + case for case in EXPECTED] + ['restore-baseline', 'probe-restored']
+    confirmed = ([s for s in order if s in required] == required and restored and verification.get("restoredBaselineProbed") is True
+                 and steps.get("restore-baseline", {}).get("exitCode") == 0
+                 and assess_restore(runtime, steps.get("probe-restored", {}).get("exitCode"))["passed"])
+    accepted = ((legacy or confirmed) and verification.get('passed') is True and verification.get('exitCode') == 0
                 and verification.get('failure') is None and restored and all(c['accepted'] for c in cases))
     return {'renderMode': mode, 'suiteAccepted': accepted,
             'source': read(evidence / 'source.json'), 'export': read(evidence / 'export-verified.json'),
             'durationSeconds': elapsed(verification.get('startedAt'), verification.get('timeUTC')),
-            'baselineRestored': restored,
+            'baselineRestored': restored, 'restoredConnectivityConfirmed': confirmed,
             'restoredBaselineProbed': verification.get('restoredBaselineProbed') is True,
             'failure': verification.get('failure') or read(evidence / 'failure.json').get('error'),
             'cases': cases}
@@ -104,6 +111,8 @@ def markdown(summary):
             lines.append('| ' + ' | '.join(cell(v) for v in values) + ' |')
     lines += ['', f"Khôi phục chính sách nền: {'thành công' if summary['baselineRestored'] else 'chưa xác nhận'}. "
               f"Thăm dò lại sau khôi phục: {'có' if summary['restoredBaselineProbed'] else 'không'}."]
+    lines.append("Kết nối sau khôi phục " + ("khớp toàn bộ TAM." if summary["restoredConnectivityConfirmed"]
+                                              else "chưa được xác nhận."))
     if summary['failure']:
         lines += ['', 'Lỗi thực thi: ' + cell(summary['failure'])]
     lines += ['', '## Bằng chứng', '',

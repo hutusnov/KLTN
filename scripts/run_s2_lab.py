@@ -77,6 +77,19 @@ def assess_case(case, code, path):
     return check
 
 
+def assess_restore(root, code):
+    result = assess_case("baseline", code, root / "restored/report.json")
+    result["case"] = "restored"
+    try:
+        ids = [json.loads((root / name / "report.json").read_text(encoding="utf8"))["runId"]
+               for name in (*EXPECTED, "restored")]
+        if not all(isinstance(x, str) and x.strip() for x in ids) or len(set(ids)) != len(ids):
+            raise ValueError("Duplicate measurement")
+    except (OSError, KeyError, TypeError, ValueError):
+        result.update(passed=False, error="Missing or repeated measurement ID")
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--context", required=True)
@@ -117,6 +130,13 @@ def main(argv=None):
         records.append(entry)
         return code
 
+    def probe(case):
+        return execute([sys.executable, "-m", "netpolguard", "probe", "--tam", "examples/runtime/tam.yaml",
+                "--context", args.context, "--kubeconfig", args.kubeconfig, "--controls", "examples/runtime/controls.json",
+                "--output", str(out / case), "--timeout", "1.5", "--attempts", "3", "--trial-interval", "0.2"],
+                "probe-" + case, 600)
+
+    restore_check = None
     try:
         if execute([sys.executable, "-m", "netpolguard.runtime.preflight", "--context", args.context,
                     "--kubeconfig", args.kubeconfig, "--output", str(out / "preflight")], "preflight", 100):
@@ -130,10 +150,7 @@ def main(argv=None):
         for case in EXPECTED:
             if execute(kube + ["apply", "-f", "examples/runtime/" + case + ".yaml"], "apply-" + case):
                 raise RuntimeError("Policy apply failed")
-            code = execute([sys.executable, "-m", "netpolguard", "probe", "--tam", "examples/runtime/tam.yaml",
-                "--context", args.context, "--kubeconfig", args.kubeconfig, "--controls", "examples/runtime/controls.json",
-                "--output", str(out / case), "--timeout", "1.5", "--attempts", "3", "--trial-interval", "0.2"],
-                "probe-" + case, 600)
+            code = probe(case)
             checks.append(assess_case(case, code, out / case / "report.json"))
             if not checks[-1]["passed"]:
                 raise RuntimeError("Unexpected result for " + case)
@@ -144,11 +161,17 @@ def main(argv=None):
             restored = execute(kube + ["apply", "-f", "examples/runtime/baseline.yaml"], "restore-baseline") == 0
             if not restored and failure is None:
                 failure = "Baseline restoration failed"
+            if restored and failure is None and len(checks) == len(EXPECTED):
+                restore_check = assess_restore(out, probe("restored"))
+                if not restore_check["passed"]:
+                    failure = "Restored baseline connectivity not confirmed"
             execute(kube + ["get", "pods", "-n", "kltn-s2", "-o", "json"], "pods-after")
-        passed = failure is None and restored and len(checks) == 3 and all(c["passed"] for c in checks)
+        passed = (failure is None and restored and restore_check is not None and restore_check["passed"]
+                  and len(checks) == len(EXPECTED) and all(c["passed"] for c in checks))
         report = {"startedAt": started, "timeUTC": datetime.now(timezone.utc).isoformat(),
                   "python": platform.python_version(), "context": args.context, "steps": records, "checks": checks,
-                  "baselineRestoreSucceeded": restored, "restoredBaselineProbed": False,
+                  "baselineRestoreSucceeded": restored, "restoredBaselineProbed": restore_check is not None,
+                  "restoreCheck": restore_check,
                   "failure": failure, "passed": passed, "exitCode": 0 if passed else 1}
         (out / "verification.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))

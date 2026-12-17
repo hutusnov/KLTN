@@ -59,3 +59,18 @@ Ngày 17/12/2026, khi phát lại hai phiên đã lưu, các phân loại và s�
 - Mã phép thăm dò bị dùng lại.
 
 Kiểm tra này chỉ xác nhận tính nhất quán bên trong báo cáo. Khi phát lại dữ liệu lịch sử, audit_ci_history còn so sánh lại TAM và OAM từ gói lưu trữ. Chưa chạy phiên GitHub Actions mới trên cụm với phiên bản đã sửa.
+
+## Xác nhận kết nối sau khi khôi phục cấu hình nền
+
+Trong phiên bản mới, nếu cả ba ca đạt kỳ vọng và lệnh áp dụng lại chính sách nền thành công, chương trình chạy thêm một lượt toàn ma trận trong thư mục restored. Ba nguồn và hai bản sao API tạo sáu cặp Pod, mỗi cặp thử ba lần. Một phiên thành công do đó có 72 lần thử chính thay vì 54. Lượt cuối dùng cùng TAM với ca nền, yêu cầu cả ba quan hệ khớp và mã lần đo khác ba lượt trước. Đây là bước xác minh cuối của bộ CI, không phải một ca đột biến mới.
+
+Nếu một ca trước đó thất bại, chương trình vẫn cố khôi phục khi đã bắt đầu triển khai và giữ trạng thái thất bại. baselineRestoreSucceeded cho biết kết quả lệnh áp dụng lại chính sách. restoredBaselineProbed cho biết đã gọi bước đo lại. restoreCheck.passed ghi kết quả kiểm tra lần đo này. Bản tóm tắt khi chạy thực tế còn đọc lại báo cáo và kiểm tra thứ tự thực hiện.
+
+Hai phiên lịch sử ở trên chỉ có ba lượt. Chế độ historical-replay giữ kết quả theo quy trình cũ và không xác nhận kết nối sau khôi phục. Không gộp thời gian của phiên ba lượt với phiên bốn lượt. Chưa đo chi phí thực tế của lượt bổ sung trên cụm.
+
+Kiểm thử cục bộ với PYTHONPATH=src
+
+~~~text
+python -m unittest discover -s tests -p test_lab_acceptance.py
+python -m unittest discover -s tests -p test_ci_summary.py
+~~~

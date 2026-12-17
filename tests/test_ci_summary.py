@@ -66,3 +66,26 @@ class CiSummaryTests(unittest.TestCase):
         self.assertIsNone(elapsed(None, None))
         self.assertIsNone(elapsed('2026-11-12T12:00:02+00:00', '2026-11-12T12:00:01+00:00'))
         self.assertEqual(elapsed('2026-11-12T12:00:01+00:00', '2026-11-12T12:00:03+00:00'), 2)
+
+    def test_runtime_requires_fresh_post_restore_evidence_in_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runtime = self.fixture(root)
+            self.assertFalse(build(root, 'runtime')['suiteAccepted'])
+            path = runtime / 'verification.json'
+            data = json.loads(path.read_text())
+            data.update(restoredBaselineProbed=True, restoreCheck={'passed': True})
+            data['steps'].extend([{'step': 'restore-baseline', 'exitCode': 0},
+                                  {'step': 'probe-restored', 'exitCode': 0}])
+            path.write_text(json.dumps(data))
+            self.assertFalse(build(root, 'runtime')['suiteAccepted'])
+            for name in (*EXPECTED, 'restored'):
+                folder = runtime / name
+                folder.mkdir(exist_ok=True)
+                report = report_for('baseline' if name == 'restored' else name)
+                report['runId'] = name
+                (folder / 'report.json').write_text(json.dumps(report))
+            self.assertTrue(build(root, 'runtime')['suiteAccepted'])
+            data['steps'][-2:] = reversed(data['steps'][-2:])
+            path.write_text(json.dumps(data))
+            self.assertFalse(build(root, 'runtime')['suiteAccepted'])
