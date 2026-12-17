@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -15,13 +16,17 @@ class GitPlanTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
 
-            def git(*args):
-                return subprocess.check_output(["git", *args], cwd=root).decode().strip()
+            # Isolate the throwaway repository from the developer's index, hooks
+            # and credentials. These synthetic commits never leave the fixture.
+            env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+            env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+                       GIT_AUTHOR_NAME="Snapshot fixture", GIT_AUTHOR_EMAIL="fixture@example.invalid",
+                       GIT_COMMITTER_NAME="Snapshot fixture", GIT_COMMITTER_EMAIL="fixture@example.invalid")
 
-            git("init", "-q")
-            if subprocess.call(["git", "var", "GIT_AUTHOR_IDENT"], cwd=root,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL):
-                self.skipTest("Git identity required")
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root, env=env).decode().strip()
+
+            git("init", "-q", "--object-format=sha1")
             _, tam, old, new = next(scenarios(False, "renamed-"))
             (root / "tam.json").write_text(json.dumps(tam))
 
@@ -31,6 +36,10 @@ class GitPlanTests(unittest.TestCase):
                 return git("commit-tree", git("write-tree"), "-m", "Snapshot")
 
             base, head = save(old), save(new)
+            git("update-ref", "refs/heads/fixture", head)
+            git("symbolic-ref", "HEAD", "refs/heads/fixture")
+            git("update-ref", "refs/heads/fixture", base, head)
+            self.assertEqual(git("rev-parse", "HEAD"), base)
             (root / "bundle.json").write_text("broken working copy")
             args = (root, base, head, "tam.json", "bundle.json")
             result = plan(*args, "relation-endpoints-v1")
@@ -41,5 +50,6 @@ class GitPlanTests(unittest.TestCase):
             for invalid in ("missing.json", "../bundle.json", "/bundle.json"):
                 with self.assertRaises(ValueError):
                     plan(*args[:-1], invalid)
-            with self.assertRaises(ValueError):
-                plan(root, "HEAD", *args[2:])
+            for ref in ("HEAD", "refs/heads/fixture", head[:12], git("rev-parse", head + "^{tree}")):
+                with self.subTest(ref=ref), self.assertRaises(ValueError):
+                    plan(root, ref, *args[2:])
