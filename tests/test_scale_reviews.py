@@ -77,8 +77,18 @@ class PackagedScaleTests(unittest.TestCase):
             package(dest)
             for slot in ("slot-1", "slot-2"):
                 with ZipFile(dest / (slot + ".zip")) as archive:
-                    self.assertEqual(len(archive.namelist()), 33)
+                    self.assertEqual(len(archive.namelist()), 35)
                     for path in archive.namelist():
+                        if path in ("teastore.html", "online-boutique.html"):
+                            page = archive.read(path).decode()
+                            packet = json.loads(page.split('id="payload">')[1].split('</script>')[0])
+                            self.assertEqual(packet["slot"], slot)
+                            self.assertEqual(packet["template"], json.loads(archive.read(
+                                f"forms/{slot}/{Path(path).stem}.json")))
+                            self.assertEqual(len(packet["files"]), 14)
+                            for name, doc in packet["files"].items():
+                                self.assertEqual(doc, json.loads(archive.read(f"inputs/{Path(path).stem}/{name}")))
+                            continue
                         self.assertTrue(path.startswith(("inputs/", "forms/" + slot + "/")) or path == "README.md")
                         if path.startswith("forms/"):
                             self.assertTrue(all(v is None for c in json.loads(archive.read(path))["cases"]

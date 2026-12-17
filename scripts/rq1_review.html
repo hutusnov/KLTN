@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetPolGuard · Phiếu RQ1</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{font:15px/1.5 system-ui;margin:0;color:#173149;background:#f1f5f7}
+header,main,footer{padding:14px 3vw}header,footer,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{background:#123452;color:white}strong{margin-right:auto}button,select,input,textarea{font:inherit;border:1px solid #9eadbc;border-radius:6px;padding:7px;background:white;color:inherit;max-width:100%}
+button{cursor:pointer}button.primary{background:#056860;color:white}button[aria-current=true]{background:#123452;color:white}
+section,details{background:white;border:1px solid #d8e2ea;border-radius:10px;padding:14px;min-width:0}
+summary{cursor:pointer;font-weight:650}label{display:block;margin:7px 0}textarea,input{display:block;width:100%}
+.grid{display:grid;grid-template-columns:40% minmax(0,1fr);gap:14px;align-items:start}
+aside{position:sticky;top:8px}pre{max-height:61vh;overflow:auto;background:#102c44;color:#e2f6f8;padding:14px;font-size:13px}
+td,th{padding:7px;text-align:left;border-bottom:1px solid #dce4e9;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px}
+small{display:block;color:#52687a}footer{position:sticky;bottom:0;background:white;border-top:1px solid #bdcbd5}
+#progress{margin-right:auto}#msg{color:#9c3908}nav{margin:14px 0}h2{font-size:18px;margin:0}
+@media(max-width:950px){.grid{display:block}aside{position:static}pre{max-height:36vh}}
+</style>
+<header><strong id="title"></strong>Rà soát độc lập · RQ1</header>
+<main>
+<p>Đọc từng ca riêng biệt, giữ chính sách hỗ trợ. Không dùng kết quả chạy để điền nhãn.
+Lưu bản nháp trước khi đóng trang. Dữ liệu chỉ nằm trong trình duyệt cho đến khi bạn tải tệp.</p>
+<details open><summary>Người rà soát và cấu hình nền</summary>
+<label>Họ tên<input id="reviewer"></label>
+<label>Đã xem nhãn hoặc kết quả trước khi rà soát?
+<select id="seen"><option value="">Chưa khai báo</option><option value="no">Chưa xem</option><option value="yes">Đã xem</option></select></label>
+<label id="exposureBox" hidden>Phạm vi đã xem<input id="exposure"></label>
+<label>Chính sách nền có khớp TAM? <select id="baselineMatchesIntent"></select></label>
+<label>Căn cứ đánh giá chính sách nền<textarea id="baselineReasoning"></textarea></label>
+</details>
+<nav id="tabs"></nav>
+<div class="grid"><aside><section>
+<label>Tài liệu đối chiếu <select id="source">
+<option value="after">Chính sách sau thay đổi</option><option value="baseline.json">Chính sách nền</option>
+<option value="control-policies.json">Chính sách hỗ trợ</option><option value="app.json">Cấu hình ứng dụng</option>
+<option value="tam.json">TAM</option><option value="controls.json">Cấu hình đối chứng</option>
+</select></label>
+<small id="path"></small><pre id="doc"></pre></section></aside>
+<section><h2 id="case"></h2>
+<label>Cấu hình hợp lệ theo API Kubernetes? <select id="apiValid"></select></label>
+<label>Loại thay đổi<input id="category"></label>
+<label>Lập luận về bộ chọn, hướng, nguồn, đích và cổng<textarea id="reasoning"></textarea></label>
+<label>Điểm chưa chắc chắn và lý do để trống nhãn<textarea id="uncertainties"></textarea></label>
+<p>Nếu cấu hình không hợp lệ, giữ mọi nhãn của ca đó ở trạng thái chưa kết luận.</p>
+<table><thead><tr><th>Mã</th><th>Nguồn → Đích</th><th>TAM</th><th>Nhận định</th></tr></thead><tbody id="rows"></tbody></table>
+</section></div></main>
+<footer><span id="progress"></span><span id="msg" role="status"></span>
+<input type="file" hidden id="file" accept=".json"><button id="load">Mở bản nháp</button>
+<button id="draft">Lưu nháp</button><button class="primary" id="finish">Xuất phiếu</button></footer>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {slot,template,files}=JSON.parse($("payload").textContent);
+let form=structuredClone(template), index=0,dirty=false;
+const options={"":"Chưa kết luận","match":"Khớp","over-permission":"Thừa quyền","under-permission":"Thiếu quyền"};
+function select(el,opts){el.replaceChildren(...Object.entries(opts).map(([k,v])=>new Option(v,k)))}
+for(const id of ["apiValid","baselineMatchesIntent"]) select($(id),{"":"Chưa chọn",true:"Có",false:"Không"});
+$("title").textContent="NetPolGuard · "+slot+" · "+form.application;
+function status(){
+ const n=c=>Object.values(c.independentLabels).filter(x=>x!==null).length;
+ const total=files["tam.json"].relations.length;
+ $("progress").textContent="Nhãn đã điền "+form.cases.reduce((a,c)=>a+n(c),0)+" / "+total*form.cases.length;
+ $("tabs").replaceChildren(...form.cases.map((c,i)=>{
+   const b=document.createElement("button");b.textContent=(i+1)+" · "+n(c)+"/"+total;
+   b.setAttribute("aria-current",i===index);b.onclick=()=>{index=i;render();$("tabs").scrollIntoView()};return b
+ }));
+}
+function change(){dirty=true;$("msg").textContent="Chưa lưu";status()}
+function show(){
+ const name=$("source").value==="after"?form.cases[index].caseId+"/after.json":$("source").value;
+ $("path").textContent=name;$("doc").textContent=JSON.stringify(files[name],null,2);$("doc").scrollTop=0
+}
+$("source").onchange=show;
+function bind(obj,key){
+ const field=$(key);field.value=obj[key]??"";
+ field.oninput=()=>{obj[key]=field.tagName==="SELECT"?(field.value?field.value==="true":null):field.value||null;change()}
+}
+function render(){
+ const c=form.cases[index];$("case").textContent=c.caseId;
+ for(const k of ["reviewer","baselineReasoning","baselineMatchesIntent"])bind(form,k);
+ for(const k of ["category","reasoning","uncertainties","apiValid"])bind(c,k);
+ const e=form.priorExposureToCandidateLabels;
+ $("seen").value=e===null?"":e===false?"no":"yes";$("exposure").value=typeof e==="string"?e:"";
+ $("exposureBox").hidden=$("seen").value!=="yes";
+ $("rows").replaceChildren();
+ for(const r of files["tam.json"].relations){
+   const tr=$("rows").insertRow();tr.insertCell().textContent=r.id;
+   const flow=tr.insertCell();flow.textContent=r.source+" → "+r.destination;
+   flow.appendChild(document.createElement("small")).textContent=r.port+"/"+r.protocol;
+   tr.insertCell().textContent=r.expected==="allow"?"Cho phép":"Từ chối";
+   const s=tr.insertCell().appendChild(document.createElement("select"));select(s,options);
+   s.setAttribute("aria-label",r.id);s.value=c.independentLabels[r.id]??"";
+   s.onchange=()=>{c.independentLabels[r.id]=s.value||null;change()}
+ }
+ status();show()
+}
+$("seen").onchange=$("exposure").oninput=()=>{
+ const v=$("seen").value;$("exposureBox").hidden=v!=="yes";
+ form.priorExposureToCandidateLabels=v==="yes"?$("exposure").value:v==="no"?false:null;change()
+};
+const filled=x=>typeof x==="string"&&x.trim().length>0;
+function issue(){
+ if(!filled(form.reviewer)||!filled(form.baselineReasoning)||form.baselineMatchesIntent===null||
+    !(form.priorExposureToCandidateLabels===false||filled(form.priorExposureToCandidateLabels)))return "Kiểm tra phần người rà soát và cấu hình nền.";
+ for(const c of form.cases){
+  const a=Object.values(c.independentLabels);
+  if(c.apiValid===null||!filled(c.reasoning)||!filled(c.category))return c.caseId+" thiếu nhận định.";
+  if(!c.apiValid&&a.some(x=>x!==null))return c.caseId+" không hợp lệ nhưng còn nhãn.";
+  if(c.apiValid&&a.includes(null)&&!filled(c.uncertainties))return c.caseId+" cần giải thích các nhãn trống.";
+ }
+}
+function save(final){
+ if(final&&issue()){$("msg").textContent=issue();return}
+ const out={...form,reviewedAt:final?new Date().toISOString():null};
+ if(!final)out.draftSlot=slot;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));
+ a.download=(final?"":slot+"-nhap-")+form.application+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ dirty=false;$("msg").textContent="Kiểm tra tệp đã tải."
+}
+$("draft").onclick=()=>save(false);$("finish").onclick=()=>save(true);
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+ const file=$("file").files[0];$("file").value="";if(!file)return;
+ try{
+  const f=JSON.parse(await file.text());
+  if(f.draftSlot!==slot)throw Error();
+  delete f.draftSlot;
+  const validText=x=>x===null||typeof x==="string";
+  const validBool=x=>x===null||typeof x==="boolean";
+  if(!validBool(f.baselineMatchesIntent)||!validText(f.baselineReasoning)||!validText(f.reviewer)||
+     !(f.priorExposureToCandidateLabels===false||validText(f.priorExposureToCandidateLabels)))throw Error();
+  const same=(a,b)=>JSON.stringify(Object.keys(a).sort())===JSON.stringify(Object.keys(b).sort());
+  if(!same(f,template)||f.application!==template.application||f.inputManifestSha256!==template.inputManifestSha256||
+    f.decision!=="pending"||f.evaluationEligible!==false||!Array.isArray(f.cases)||f.cases.length!==template.cases.length||
+    !f.cases.every((c,i)=>validBool(c.apiValid)&&[c.reasoning,c.uncertainties,c.category].every(validText)&&
+      same(c,template.cases[i])&&c.caseId===template.cases[i].caseId&&
+      same(c.independentLabels,template.cases[i].independentLabels)&&
+      Object.values(c.independentLabels).every(x=>x===null||(typeof x==="string"&&x!==""&&Object.hasOwn(options,x)))))throw Error();
+  if(dirty&&!confirm("Thay dữ liệu chưa lưu bằng bản nháp?"))return;
+  form=f;index=0;render();dirty=false;$("msg").textContent="Đã mở bản nháp."
+ }catch{$("msg").textContent="Chọn đúng bản nháp của người rà soát và ứng dụng."}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=""}};
+render()
+</script></html>

@@ -46,6 +46,13 @@ def package(dest):
             for folder in (dest / "inputs", dest / "forms" / slot):
                 for path in sorted(folder.rglob("*.json")):
                     archive.write(path, path.relative_to(dest))
+            page = Path(__file__).with_name("rq1_review.html").read_text(encoding="utf8")
+            for app in SIZES["small"]:
+                folder = dest / "inputs" / app
+                template = read(dest / "forms" / slot / (app + ".json"))
+                files = {k: read(folder / k) for k in read(folder / "input-hashes.json")}
+                payload = json.dumps(dict(slot=slot, template=template, files=files)).replace("<", r"\u003c")
+                archive.writestr(app + ".html", page.replace("__PAYLOAD__", payload))
             archive.write(ROOT.parent / "research-design/rq1-review.md", "README.md")
 
 
