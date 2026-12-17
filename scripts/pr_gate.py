@@ -1,5 +1,7 @@
 """Bind a manually approved AWS run to an immutable same-repository PR head."""
 import argparse
+import hashlib
+import tarfile
 import json
 import os
 from pathlib import Path
@@ -95,6 +97,41 @@ def replay_suite(evidence):
         return False
 
 
+def archive_matches(evidence):
+    """Check that the files used for the verdict are also in the retained export."""
+    receipt = read(evidence / 'export-verified.json')
+    archive = evidence / 'evidence.tar.gz'
+    required = {'runtime/verification.json'} | {
+        f'runtime/{case}/{name}.json'
+        for case in ('baseline', 'blocked', 'open', 'restored')
+        for name in ('tam', 'oam', 'report')
+    }
+    try:
+        if archive.stat().st_size != receipt.get('bytes'):
+            return False
+        with archive.open('rb') as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != receipt.get('sha256'):
+                return False
+        seen = set()
+        with tarfile.open(archive, 'r:gz') as bundle:
+            for member in bundle:
+                key = member.name.removeprefix('./')
+                if key not in required:
+                    continue
+                if key in seen or not member.isfile():
+                    return False
+                local = evidence / 'evidence' / key
+                if local.stat().st_size != member.size:
+                    return False
+                with bundle.extractfile(member) as source, local.open('rb') as copy:
+                    if hashlib.file_digest(source, 'sha256').digest() != hashlib.file_digest(copy, 'sha256').digest():
+                        return False
+                seen.add(key)
+        return seen == required
+    except (OSError, tarfile.TarError, EOFError, ValueError):
+        return False
+
+
 def decision(outcome, current_sha, metadata, evidence):
     if metadata.get('suite') != 'regression':
         return 'error', 'Only the regression suite can determine the PR gate'
@@ -112,6 +149,8 @@ def decision(outcome, current_sha, metadata, evidence):
         if summary['suiteAccepted']:
             if not replay_suite(evidence):
                 return 'failure', 'Missing or inconsistent TAM/OAM evidence for the runtime suite'
+            if not archive_matches(evidence):
+                return 'failure', 'Retained archive missing or inconsistent with the runtime evidence'
             return 'success', 'Runtime cases passed; evidence saved and AWS lab removed'
     return ('failure' if outcome != 'cancelled' else 'error'), 'Runtime validation or evidence/cleanup did not complete successfully'
 

@@ -80,3 +80,7 @@ Kiểm thử cục bộ với PYTHONPATH=src
 python -m unittest discover -s tests -p test_lab_acceptance.py
 python -m unittest discover -s tests -p test_ci_summary.py
 ~~~
+
+## Kiểm thử tích hợp bằng dữ liệu mô phỏng
+
+Chạy `python -m unittest discover -s tests -p test_gate_integration.py` với PYTHONPATH trỏ tới src. [Kịch bản](../../tests/test_gate_integration.py) tạo bốn lượt trong thư mục tạm, dùng TAM mẫu và OAM tổng hợp. Cổng nhận đủ hồ sơ thì đạt, từ chối khi thiếu từng tệp trong 12 tệp của bốn lượt, đối chứng không đạt, tráo OAM, thiếu gói xuất hoặc gói không khớp. Cổng kiểm tra số byte, SHA-256 và nội dung 12 tệp cùng verification.json trong gói cục bộ. Chưa kiểm tra tải lại từ GitHub. Đây là kiểm thử phần mềm, không cộng vào số phiên CI hay số đo RQ1.

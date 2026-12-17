@@ -83,7 +83,7 @@ class PrGateTests(unittest.TestCase):
         valid_cleanup = {'exported': True, 'artifactId': '123', 'instances': [{'state': 'terminated'}]}
         with patch('scripts.pr_gate.read', return_value=valid_cleanup), \
              patch('scripts.pr_gate.build', return_value={'suiteAccepted': True, 'source': {'commit': self.sha}}):
-            with patch('scripts.pr_gate.replay_suite', return_value=True):
+            with patch('scripts.pr_gate.replay_suite', return_value=True), patch('scripts.pr_gate.archive_matches', return_value=True):
                 self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'success')
             with patch('scripts.pr_gate.replay_suite', return_value=False):
                 self.assertEqual(decision('success', self.sha, self.metadata, Path('.'))[0], 'failure')
