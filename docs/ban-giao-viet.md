@@ -54,3 +54,5 @@ Kiểm tra dịch vụ và khả năng kết nối trước khi áp chính sách
 ## 3. Hồ sơ EKS sau khi nộp phiếu
 
 Đã có [bảng ghép sáu ca](eks/runs/e1-vs-ec2.csv) và [nội dung chương 4–5](eks/runs/e1-chuong-4-5.md). Chỉ cần kiểm tra liên kết tới bằng chứng và ghi nhận phần chưa xác minh. Sáu phiếu [E1](eks/review/e1/README.md) độc lập với bộ 18 ca ở phần 1. Người đã xem kết quả E1 không ký thay người rà soát. Chưa cần chạy lại cụm.
+
+Sau khi có kết quả toàn ma trận, dùng [hướng dẫn kiểm tra lại hồ sơ](audit-runtime.md) để đối chiếu dữ liệu thô với TAM và báo cáo của từng lần đo.

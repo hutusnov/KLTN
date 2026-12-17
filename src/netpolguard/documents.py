@@ -52,16 +52,16 @@ def _json_value(value, depth=0):
     raise DocumentInputError("Only JSON-compatible values and string mapping keys are supported.")
 
 
-def load_document(path: str | Path):
+def load_document(path: str | Path, *, max_bytes=MAX_INPUT_BYTES):
     """Read one UTF-8 JSON/YAML document, rejecting duplicate keys and aliases."""
     path = Path(path)
     if path.suffix.lower() not in (".json", ".yaml", ".yml"):
         raise DocumentInputError("Expected a .json, .yaml or .yml file.")
     try:
         with path.open("rb") as stream:
-            raw = stream.read(MAX_INPUT_BYTES + 1)
-        if len(raw) > MAX_INPUT_BYTES:
-            raise DocumentInputError("Document exceeds 1 MiB.")
+            raw = stream.read(max_bytes + 1)
+        if len(raw) > max_bytes:
+            raise DocumentInputError(f"Document exceeds {max_bytes // (1024 * 1024)} MiB.")
         text = raw.decode("utf-8-sig")
         if path.suffix.lower() == ".json":
             value = json.loads(text, object_pairs_hook=_unique_pairs)

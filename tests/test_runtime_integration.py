@@ -264,6 +264,48 @@ class IntegrationTests(unittest.TestCase):
         self.evidence['samples'][0]['rawOutcome'] = 'timeout'
         self.assertEqual(self.report()['exitCode'], 3)
 
+    def test_audit_runtime_rebuilds_raw_evidence_without_cluster(self):
+        import json
+        import tempfile
+        from netpolguard.oam import tam_digest
+        from netpolguard.runtime.audit import audit_runtime
+
+        raw = deepcopy(self.evidence)
+        raw.update(mode="dedicated", effectiveConfig=self.config,
+                   selection=dict(strategy="full-matrix", tamSha256=tam_digest(self.tam),
+                                  relationIds=sorted(r["id"] for r in self.tam["relations"])),
+                   cleanup=[dict(namespace=p["namespace"], name=p["name"], deleted=True)
+                            for group in raw["sourceInventory"].values() for p in group])
+        oam = to_oam(self.tam, raw, self.config)
+        report = compare(self.tam, oam)
+        report.update(runtimeStatus="complete", executionMode="runtime", runtimeExecuted=True,
+                      orchestration=dict(status="complete", exitCode=0, connectivityExitCode=0))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            tam = ROOT / "examples/runtime/tam.yaml"
+            files = dict(tam=self.tam, evidence=raw, oam=oam, report=report)
+            for key, value in files.items():
+                (folder / (key + ".json")).write_text(json.dumps(value))
+            result = audit_runtime(tam, folder)
+            self.assertEqual(result["exitCode"], 0, result)
+            self.assertFalse(result["runtimeExecuted"])
+            self.assertEqual(audit_runtime(folder / "absent.yaml", folder)["exitCode"], 2)
+            for key, change in [
+                ("tam", lambda d: d["relations"].pop()),
+                ("evidence", lambda d: d["samples"].pop()),
+                ("evidence", lambda d: d["cleanup"].pop()),
+                ("evidence", lambda d: d["selection"].update(strategy="change-aware")),
+                ("oam", lambda d: d["attempts"].pop()),
+                ("report", lambda d: d["orchestration"].update(exitCode=3)),
+            ]:
+                with self.subTest(file=key):
+                    obj = deepcopy(files[key])
+                    change(obj)
+                    path = folder / (key + ".json")
+                    path.write_text(json.dumps(obj))
+                    self.assertEqual(audit_runtime(tam, folder)["exitCode"], 3)
+                    path.write_text(json.dumps(files[key]))
+
     def test_missing_attempt_keeps_full_plan(self):
         self.evidence['samples'].pop()
         oam = to_oam(self.tam, self.evidence, self.config)

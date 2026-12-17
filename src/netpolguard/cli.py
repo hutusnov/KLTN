@@ -71,7 +71,15 @@ def main(argv=None) -> int:
         sub.add_argument("--oam", required=True)
         if command == "diff":
             sub.add_argument("--format", choices=("json", "markdown"), default="json")
+    audit = subparsers.add_parser("audit-runtime", help="Replay full-matrix raw evidence offline")
+    audit.add_argument("--tam", required=True)
+    audit.add_argument("--evidence-dir", required=True)
     args = parser.parse_args(argv)
+    if args.command == "audit-runtime":
+        from .runtime.audit import audit_runtime
+        result = audit_runtime(args.tam, args.evidence_dir)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return result["exitCode"]
     if args.command == 'run-offline':
         try:
             result = run_offline(load_tam(args.tam), load_oam(args.oam), args.output_dir, args.strategy,
