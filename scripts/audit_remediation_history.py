@@ -5,6 +5,8 @@ from datetime import datetime
 from pathlib import Path
 
 from netpolguard.diff import compare
+from netpolguard.remediation.verify import replay_measurement
+from netpolguard.runtime.runner import to_oam
 from netpolguard.remediation.core import digest, propose_rule, validate_proposal
 from scripts.score_single_node import check, read
 
@@ -78,6 +80,15 @@ def audit(case, folder, source, method, extended):
     stages = {"before": target, "after": {}}
     if extended:
         stages["restored"] = target
+    runs = set()
+    for stage in stages:
+        directory = folder / stage
+        oam = read(directory / "oam.json")
+        raw = read(directory / "evidence.json")
+        rebuilt = to_oam(tam, raw, oam["config"])
+        check(rebuilt == oam, f"Raw observations differ at {directory}")
+        replay_measurement(read(directory / "report.json"), rebuilt, tam, q, runs,
+                           steps["probe-" + stage], stage)
     measurements = {key: observe(folder / key, tam, expect) for key, expect in stages.items()}
     if extended:
         for key, expect in (("baseline", {}), ("fault", target), ("clean", {})):

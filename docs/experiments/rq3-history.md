@@ -98,3 +98,16 @@ Trong bộ kiểm chứng cập nhật, nếu phiên bản chính sách đích t
 Ở ba bước trước khi sửa, sau khi sửa và sau khi khôi phục, bộ xác minh đọc lại oam.json và tính lại kết quả bằng cùng TAM. Mỗi phép thăm dò được cấu hình ba lần thử. Nếu kết quả tính lại khác report.json, bản vá không được công nhận. Sai khác trước khi sửa ngăn áp dụng bản vá. Sai khác sau khi sửa vẫn dẫn đến bước khôi phục theo các điều kiện an toàn nêu trên. Sai khác trong lần đo cuối khiến trạng thái kết nối sau khôi phục chưa được xác nhận.
 
 Kiểm thử test_verifier_rejects_report_inconsistent_with_observations mô phỏng một lần kiểm tra đối chứng không đạt trong OAM trong khi báo cáo vẫn giữ kết quả cũ. Kiểm thử bao phủ cả ba bước. Phép tính lại kiểm tra sự nhất quán của hai tệp cùng nguồn, chưa xác thực độc lập dữ liệu gốc hoặc phát hiện thay đổi ngoài TAM. Kết quả lịch sử giữ nguyên.
+
+### Dựng lại OAM từ dữ liệu thăm dò đã lưu
+
+Chạy lại lệnh audit_remediation_history ở trên với tệp đầu ra mới. Chương trình dùng danh sách Pod, mẫu thăm dò và kiểm tra đối chứng trong evidence.json cùng tham số đo trong oam.json để dựng lại từng OAM. Sau đó, chương trình đối chiếu toàn bộ OAM, tính lại các trường kết quả kết nối trong report.json và kiểm tra mã thoát của từng bước bằng cùng hàm replay_measurement với bộ xác minh bản vá.
+
+| Nhóm | Lượt xác minh | Giai đoạn mỗi lượt | Lần đo | Lần thử chính |
+|---|---:|---|---:|---:|
+| Hai ca nhỏ, mỗi ca chạy theo quy tắc và Qwen3 4B | 4 | Trước và sau sửa | 8 | 144 |
+| TeaStore, theo quy tắc | 1 | Trước, sau sửa và sau khôi phục | 3 | 189 |
+| Online Boutique, theo quy tắc | 1 | Trước, sau sửa và sau khôi phục | 3 | 243 |
+| Tổng | 6 | | 14 | 576 |
+
+Cả 14 lần đo đều tái lập được. Tệp kết quả sau khi đọc JSON trùng với rq3-history.json. Thử đảo kết quả kết nối của một mẫu trong bộ nhớ khiến chương trình từ chối lần đo sau sửa. Các số trên chỉ tính các bước xác minh, loại các bước chuẩn bị và dọn môi trường. Đây là dữ liệu cũ được kiểm tra lại. Chỉ hai lượt theo quy tắc trên TeaStore và Online Boutique có đủ ba lần đo. Bốn lượt nhỏ thiếu phép đo sau khôi phục nên chưa đáp ứng đầy đủ quy trình hiện tại.

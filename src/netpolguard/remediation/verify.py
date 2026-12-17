@@ -40,6 +40,14 @@ def check_measurement(report, tam, proposal, runs, exit_code, name):
         v != 'match' for v in labels.values())), 'Inconsistent probe status: ' + name)
 
 
+def replay_measurement(report, oam, tam, proposal, runs, exit_code, name):
+    replay = compare(tam, oam)
+    require(replay['exitCode'] in (0, 1) and oam['config']['attempts'] == 3
+            and all(report.get(k) == v for k, v in replay.items()),
+            'OAM replay differs from runtime report: ' + name)
+    check_measurement(report, tam, proposal, runs, exit_code, name)
+
+
 def verdict(before, after, target):
     previous = {r['relationId']: r['classification'] for r in before.get('relations', [])}
     current = {r['relationId']: r['classification'] for r in after.get('relations', [])}
@@ -99,11 +107,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                 'probe-' + name, timeout=900, allow_drift=True)
         report = load_document(out / name / 'report.json')
         oam = load_document(out / name / 'oam.json')
-        replay = compare(tam, oam)
-        require(replay['exitCode'] in (0, 1) and oam['config']['attempts'] == 3
-                and all(report.get(k) == v for k, v in replay.items()),
-                'OAM replay differs from runtime report: ' + name)
-        check_measurement(report, tam, proposal, runs, commands[-1]['exitCode'], name)
+        replay_measurement(report, oam, tam, proposal, runs, commands[-1]['exitCode'], name)
         return report
 
     def other_policies(name):
