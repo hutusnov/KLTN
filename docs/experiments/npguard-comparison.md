@@ -33,3 +33,26 @@ python -m scripts.compare_npguard $binary npguard-local
 git diff --no-index --ignore-cr-at-eol docs/experiments/npguard-comparison.json npguard-local/comparison.json
 python -m unittest discover -s tests -p test_npguard.py
 ~~~
+
+## Train Ticket, đối chiếu ngoại tuyến
+
+Trên mã nguồn 1c1ee6bf, nhóm dùng cùng tệp thực thi NP-Guard v1.4.4 như trên. Cấu hình gốc khớp cả hai TAM. Mỗi chính sách trong 68 chính sách được sửa riêng theo ba cách. Nhóm phân tích mỗi cấu hình một lần rồi đối chiếu cùng kết quả với hai TAM. [408 dòng](npguard-ticket.csv) tương ứng với 204 thay đổi. [Thông số và mã băm](npguard-ticket.json) ghi thời gian UTC, cấu hình và phiên bản đầu vào.
+
+| Thay đổi | Số ca | Ca có sai lệch trong TAM gốc (216 quan hệ) | Ca có sai lệch trong TAM đề xuất (225 quan hệ) |
+|---|---:|---:|---:|
+| Xóa quy tắc cho phép | 68 | 61 | 66 |
+| Thêm nguồn ngoài dự kiến | 68 | 68 | 68 |
+| Lặp lại nguồn đã có | 68 | 0 | 0 |
+| Tổng | 204 | 129 | 134 |
+
+Với từng TAM, NP-Guard và bộ phân tích nội bộ dự đoán cùng tập quan hệ sai lệch trong 204/204 ca. S2 chọn đủ các quan hệ đó trên cấu hình tĩnh. Việc bổ sung chín quan hệ giúp nhận ra thêm năm ca xóa quy tắc. Hai ca còn lại ở app-ts-delivery-service và app-ts-ui-dashboard vẫn không làm thay đổi quan hệ nào trong TAM đề xuất. Cần xác nhận nhu cầu kết nối thực tế trước khi bổ sung kỳ vọng. Hai công cụ cùng sử dụng một bộ cấu hình và TAM nên đều có thể bỏ qua liên kết chưa khai báo.
+
+Đây là kiểm tra khả năng áp dụng cho ứng dụng thứ ba ở bước lập kế hoạch. Chưa đo kết nối hay thời gian trên cụm Train Ticket. Không cộng số ca này vào RQ1 hoặc các cặp đo RQ2.
+
+Từ thư mục gốc, đặt PYTHONPATH=src và dùng thư mục đầu ra chưa tồn tại.
+
+```text
+python -m scripts.compare_npguard_ticket <netpolicy> <output>
+```
+
+So sánh comparison.csv với npguard-ticket.csv theo afterSha256 và tam. Cột agrees thể hiện sự trùng khớp của tập mã quan hệ. Cột missedByS2 liệt kê quan hệ sai lệch theo NP-Guard nằm ngoài kế hoạch. Dữ liệu gốc gồm input.yaml, connections.json và diagnostic.log cho 205 cấu hình kể cả cấu hình gốc.
