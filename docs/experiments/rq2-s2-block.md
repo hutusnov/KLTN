@@ -127,3 +127,43 @@ Công cụ dựng lại lịch từ mã nguồn, kiểm tra schedule.json của 
 | Vừa | 0 | 90 | 42.570 | 2.160 |
 
 Vòng nhỏ 4 và 5 mỗi vòng có 18 cặp, chín cặp chạy toàn ma trận trước. Giữ mã chạy 6029999eca6669a81ca7b1d0ac4cebdcf16f0036. Mỗi vòng nhỏ dự kiến chạy trong một phiên riêng vì máy có hẹn giờ tự dừng sau bốn giờ. Kiểm tra nền và xuất dữ liệu đầy đủ từng phiên. Không suy ra thời gian chạy quy mô vừa từ quy mô nhỏ.
+
+## Phân tách thời gian S2 ở quy mô nhỏ
+
+Từ 54 cặp trong [vòng 1](s2-small-r1/README.md) và [vòng 2, 3](s2-small-r23/README.md), nhóm đọc lại 108 tệp evidence.json của ứng dụng có thay đổi. Mỗi cặp gồm một lượt toàn ma trận và một lượt S2. Vòng 3 dùng các ca 00–11 của đợt đầu và 12–17 của đợt chạy lại. Không dùng lượt 12 bị gián đoạn. Đây là phân tích lại cùng dữ liệu, không bổ sung quan sát cho 180 cặp S1.
+
+**Ví dụ ở vòng 1.** Mỗi ô là trung vị thời gian tính bằng giây của chín ca trên ứng dụng tương ứng.
+
+| Thành phần | TeaStore toàn ma trận | TeaStore S2 | Online Boutique toàn ma trận | Online Boutique S2 |
+|---|---:|---:|---:|---:|
+| Chuẩn bị thăm dò | 14,29 | 8,40 | 13,24 | 9,01 |
+| Giai đoạn thăm dò | 139,87 | 23,01 | 79,14 | 11,42 |
+| Trong đó, kết nối chính | 28,61 | 7,28 | 18,65 | 2,43 |
+| Trong đó, đối chứng trước và sau | 104,21 | 10,82 | 51,99 | 3,61 |
+| Dọn dẹp | 35,65 | 11,83 | 20,96 | 8,82 |
+| Toàn nhánh kiểm thử | 193,82 | 46,87 | 190,68 | 32,83 |
+
+Chuẩn bị gồm kiểm tra trạng thái ứng dụng và điều kiện thực thi, tạo Pod thăm dò, chờ Pod và chính sách sẵn sàng. Giai đoạn thăm dò tính theo probeWindow, bao gồm cả khoảng đợi giữa các thao tác. Với mỗi lần thử, nhóm tính từ lúc bắt đầu đối chứng đầu tiên tới lúc kết thúc đối chứng cuối cùng của từng nhóm trước và sau, rồi cộng hai khoảng đó. Hai dòng “Trong đó” đã nằm trong giai đoạn thăm dò. Tệp kết quả còn lưu thời gian kiểm tra độ ổn định và tạo OAM.
+
+Toàn nhánh dùng thời gian thực trôi qua của chiến lược trên cả hai ứng dụng chạy song song. Tên cột cho biết ứng dụng bị sửa. Không cộng thời gian của hai ứng dụng hoặc cộng các trung vị để suy ra tổng. Khi sửa Online Boutique, toàn ma trận vẫn phải đợi TeaStore hoàn thành. Đây là lý do cần phân biệt thời gian của ứng dụng bị sửa với thời gian của cả nhánh. Thời gian này chưa bao gồm toàn bộ quy trình CI.
+
+**Trung vị mức giảm theo từng cặp.** Với mỗi đại lượng, tính 100 × (1 − S2 / toàn ma trận) trong từng cặp rồi lấy trung vị của chín ca. Không chia hai trung vị trong bảng trên.
+
+| Vòng | Ứng dụng bị sửa | Kết nối chính | Đối chứng | Giai đoạn thăm dò | Toàn nhánh |
+|---|---|---:|---:|---:|---:|
+| 1 | TeaStore | 74,92% | 89,64% | 83,56% | 76,19% |
+| 2 | TeaStore | 74,83% | 89,68% | 83,63% | 76,01% |
+| 3 | TeaStore | 75,24% | 89,53% | 83,54% | 76,20% |
+| 1 | Online Boutique | 87,08% | 92,97% | 85,58% | 82,79% |
+| 2 | Online Boutique | 87,09% | 93,04% | 85,78% | 82,85% |
+| 3 | Online Boutique | 86,94% | 93,06% | 85,50% | 82,86% |
+
+Với TeaStore ở vòng 1, số lần thử chính của cả nhánh giảm từ 83 xuống 6. Riêng ứng dụng TeaStore giảm từ 56 xuống 6. Dù còn ít kết nối, S2 vẫn cần chuẩn bị và dọn dẹp. Vì vậy, mức giảm số lần thử trên cả nhánh (92,77%) không thể dùng thay mức giảm thời gian thực tế (76,19%). Các số liệu trên không cho biết tác động của việc bỏ đối chứng vì cả hai chiến lược đều giữ đối chứng.
+
+[Tệp kết quả](s2-target-costs.json) được tạo từ [mã phân tích](../../scripts/s2_target_costs.py) dùng lại [cách tính thời gian đối chứng](../../scripts/scale_stage_costs.py). Sau khi đối chiếu mã băm các gói gốc theo từng vòng, dùng bốn thư mục out đã giải nén theo đúng thứ tự và một đường dẫn đầu ra mới.
+
+~~~powershell
+$env:PYTHONPATH = "src"
+python -m scripts.s2_target_costs ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out s2-costs-local.json
+python -m unittest discover -s tests -p test_s2_target_costs.py
+~~~
