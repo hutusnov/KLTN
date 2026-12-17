@@ -164,21 +164,45 @@ def totals():
 
 def s2_totals():
     import json
-    with (DOCS / "s2-small-r1/pairs.csv").open(encoding="utf8") as f:
-        rows = list(csv.DictReader(f))
-    check([int(r["index"]) for r in rows] == list(range(18)) and
-          len({r["case"] for r in rows}) == 18, "S2 schedule")
-    full, chosen = [sum(int(r[k]) for r in rows) for k in ("fullAttempts", "s2Attempts")]
-    reductions = [100 * (1 - float(r["s2Seconds"]) / float(r["fullSeconds"])) for r in rows]
-    controls = sum(not json.loads(r["referenceDrift"]) for r in rows)
-    check(all(json.loads(r["referenceDrift"]) == json.loads(r["selectedDrift"])
-              and int(r["untestedCount"]) == 46 for r in rows), "S2 drift")
-    print("\nRQ2 | Đợt S2 riêng, quy mô nhỏ, vòng 1/5, nhãn sơ bộ")
-    print(f"  {len(rows)} cặp, {full} -> {chosen} lần thử chính, "
-          f"trung vị giảm thời gian theo cặp {median(reductions):.2f}%")
-    print(f"  {len(rows)-controls} ca phát hiện cùng sai lệch với toàn ma trận, "
-          f"{controls} ca đối chứng. Không gộp với 180 cặp S1.")
-    return rows
+    from math import isclose
+
+    print("\nRQ2 | S2, quy mô nhỏ, 3/5 vòng. Nhãn sơ bộ. Tách riêng 180 cặp S1.")
+    previous = {}
+    for n in (1, 2, 3):
+        path = DOCS / ("s2-small-r1/pairs.csv" if n == 1 else f"s2-small-r23/pairs-r{n}.csv")
+        with path.open(encoding="utf8") as f:
+            rows = list(csv.DictReader(f))
+        first = {r["case"]: r["first"] for r in rows}
+        check([int(r["index"]) for r in rows] == list(range(18)) and len(first) == 18
+              and list(first.values()).count("full-matrix") == 9
+              and list(first.values()).count("change-aware") == 9, "S2 schedule")
+        if previous:
+            check(previous.keys() == first.keys() and all(first[k] != previous[k] for k in first),
+                  "S2 cases or order changed")
+        else:
+            example_rows = rows
+        previous = first
+        reductions = {}
+        controls = 0
+        for r in rows:
+            ref = json.loads(r["referenceDrift"])
+            controls += not ref
+            check(ref == json.loads(r["selectedDrift"]) and int(r["untestedCount"]) == 46,
+                  "S2 drift")
+            reduction = 100 * (1 - float(r["s2Seconds"]) / float(r["fullSeconds"]))
+            check(isclose(reduction, float(r["reductionPct"]), abs_tol=1e-9), "S2 timing")
+            reductions[r["case"]] = reduction
+        full, chosen = [sum(int(r[k]) for r in rows) for k in ("fullAttempts", "s2Attempts")]
+        print(f"  Vòng {n}: {len(rows)} cặp, {full} -> {chosen} lần thử chính, "
+              f"trung vị giảm thời gian {median(reductions.values()):.2f}%")
+        for app in ("teastore", "online-boutique"):
+            group = [v for k, v in reductions.items() if k.startswith(app + "/")]
+            check(len(group) == 9, "S2 application")
+            print(f"    {app}: {median(group):.2f}%")
+        check(controls == 2, "S2 controls")
+    print("  Mỗi vòng: 16 ca có cùng sai lệch với toàn ma trận, 2 ca đối chứng.")
+    print("  54 cặp từ 18 ca lặp lại. Vòng 3 chỉ tính lượt đo lại hoàn chỉnh của ca bị ngắt.")
+    return example_rows
 
 
 def s2_case(path):
@@ -199,7 +223,7 @@ def s2_case(path):
               and list(observed.values()).count("untested") == skipped
               and attempts == int(rows[0][prefix + "Attempts"]), "S2 case00")
         seconds = float(rows[0][prefix + "Seconds"])
-        print(f"  Ca xóa quy tắc TeaStore | {strategy}: {attempts} lần thử, {seconds:.2f} giây")
+        print(f"  Vòng 1, xóa quy tắc TeaStore | {strategy}: {attempts} lần thử, {seconds:.2f} giây")
     print("  r010 thiếu quyền, r015 khớp. S2 chưa kiểm tra 19 quan hệ TeaStore và 27 Online Boutique.")
 
 

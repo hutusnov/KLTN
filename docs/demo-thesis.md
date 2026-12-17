@@ -58,8 +58,22 @@ Toàn ma trận mất 193,09 giây cho 83 lần thử chính. S1 mất 185,59 gi
 
 ## Đợt đo S2 riêng
 
-Khi đóng gói, dùng cả `--ec2 ../reconcile-main/results --s2 ../verify-s2-1612/out`. Giải nén gói mới và chạy `Demo-RQ2.cmd`. Chương trình đối chiếu lại TAM và OAM của hai chiến lược ở ca đầu tiên, rồi hiển thị số liệu của hai đợt riêng biệt.
+Khi đóng gói, dùng cả `--ec2 ../reconcile-main/results --s2 ../verify-s2-1612/out --verify-s2-followup ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out`. Giải nén gói mới và chạy `Demo-RQ2.cmd`. Chương trình đối chiếu lại TAM và OAM của hai chiến lược ở ca đầu tiên, rồi hiển thị số liệu của hai đợt riêng biệt.
 
 Cùng lỗi xóa quy tắc ở TeaStore, lần này toàn ma trận mất 197,21 giây cho 83 lần thử và S2 mất 47,17 giây cho 6 lần thử. Cả hai phát hiện r010 thiếu quyền. S2 chỉ kiểm tra r010 và r015, nên chưa kết luận về 46 quan hệ còn lại.
 
 Trong 18 cặp quy mô nhỏ ở vòng đầu, S2 giảm từ 1.494 xuống 72 lần thử chính. Tính mức giảm thời gian trên từng cặp rồi lấy trung vị được 80,57%. Hai chiến lược ghi nhận cùng sai lệch ở 16 ca và cùng không ghi nhận sai lệch ở 2 ca đối chứng. Chưa đủ năm vòng. Không lấy thời gian S1 của đợt trước làm mốc cho S2.
+
+## Cách trình bày ba vòng S2
+
+Mở Demo-RQ2.cmd. Phần đầu dùng dữ liệu S1. Khi đến phần S2, đọc riêng trung vị giảm thời gian của mỗi vòng. Cả ba vòng đều đo lại cùng 18 ca. Mỗi vòng có chín ca TeaStore và chín ca Online Boutique. Mỗi ứng dụng chỉ thay đổi chính sách tại một dịch vụ. Không suy rộng kết quả cho mọi ứng dụng.
+
+| Vòng | TeaStore | Online Boutique | Cả vòng |
+|---|---:|---:|---:|
+| 1 | 76,19% | 82,79% | 80,57% |
+| 2 | 76,01% | 82,85% | 80,70% |
+| 3 | 76,20% | 82,86% | 80,86% |
+
+Ở vòng 3, máy dừng khi kiểm tra khôi phục ca sai cổng của Online Boutique. Lượt bị ngắt được lưu riêng. Nhóm kiểm tra lại nền và đo lại từ ca đó. Vòng 1 có dung lượng bộ nhớ nút được ghi nhận cao hơn hai vòng sau 60 KiB nên trình bày riêng, không lấy trung bình ba tỷ lệ.
+
+Khi trình diễn, chương trình tính lại các trung vị từ ba tệp CSV trong docs/experiments/s2-small-r1 và s2-small-r23. Phần minh họa đọc trực tiếp TAM và OAM của ca đầu vòng 1. Tham số --verify-s2-followup dùng khi đóng gói để đối chiếu thêm hai vòng sau với dữ liệu gốc.

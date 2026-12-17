@@ -20,7 +20,7 @@ class DemoTests(unittest.TestCase):
             selection()
             totals()
             s2_totals()
-        for expected in ("9/9", "4/9", "23.71%", "31.73%", "80.57%", "1494 -> 72", "16 ca", "2 ca đối chứng"):
+        for expected in ("9/9", "4/9", "23.71%", "31.73%", "80.57%", "80.70%", "80.86%", "54 cặp từ 18 ca", "1494 -> 72", "16 ca", "2 ca đối chứng"):
             self.assertIn(expected, out.getvalue())
 
     def test_ec2_example_uses_one_pinned_pair(self):

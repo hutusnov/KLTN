@@ -30,6 +30,23 @@ def package_ec2(source, out):
     ec2_case(path)
 
 
+def verify_followup(folders):
+    import tempfile
+    from scripts.demo_thesis import DOCS
+    from scripts.publish_s2_r23 import publish
+    from scripts.summarize_s2 import collect, prepare, check, read
+
+    result = collect(prepare("small"), folders, interrupted=[folders[1]])
+    saved = DOCS / "s2-small-r23"
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp) / "published"
+        publish(result, folder)
+        check(read(folder / "summary.json") == read(saved / "summary.json"), "S2 follow-up summary")
+        for n in (2, 3):
+            name = f"pairs-r{n}.csv"
+            check((folder / name).read_text() == (saved / name).read_text(), name)
+
+
 def package_s2(source, out):
     import json
     from scripts.demo_thesis import s2_case, DOCS
@@ -61,7 +78,8 @@ def package(reference, model, out, ec2=None, s2=None):
         copy(ROOT / 'scripts/Demo-RQ2.cmd', out / 'Demo-RQ2.cmd')
     if s2:
         package_s2(s2, out)
-    for f in ("docs/experiments/s2-small-r1/pairs.csv", "scripts/demo_thesis.py", "scripts/rq2_synthetic.py", "scripts/score_single_node.py",
+    for f in ("docs/experiments/s2-small-r23/pairs-r2.csv", "docs/experiments/s2-small-r23/pairs-r3.csv",
+              "docs/experiments/s2-small-r1/pairs.csv", "scripts/demo_thesis.py", "scripts/rq2_synthetic.py", "scripts/score_single_node.py",
               "docs/experiments/ec2-180/pairs.csv", "docs/experiments/rq3-history.json",
               "docs/demo-thesis.md", "scripts/Demo.cmd"):
         copy(ROOT / f, out / ("Demo.cmd" if f.endswith(".cmd") else f))
@@ -79,5 +97,8 @@ if __name__ == "__main__":
         parser.add_argument(arg, type=Path)
     parser.add_argument("--ec2", type=Path)
     parser.add_argument("--s2", type=Path)
+    parser.add_argument("--verify-s2-followup", nargs=3, type=Path, metavar=("R2", "R3A", "R3B"))
     args = parser.parse_args()
+    if args.verify_s2_followup:
+        verify_followup(args.verify_s2_followup)
     package(args.reference, args.model, args.output, args.ec2, args.s2)
