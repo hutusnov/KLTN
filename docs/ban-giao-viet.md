@@ -17,7 +17,7 @@ Việt chỉ dùng slot-2.zip. Tú dùng slot-1.zip. Mỗi người đọc chín
 
 ## 2. Tự cấu hình một ứng dụng nhỏ để kiểm tra khả năng áp dụng
 
-Sau khi nộp phiếu, tạo nhánh feature/independent-app-check từ phiên bản có mã 2ddfc3bd. Ghi mã commit thực dùng. Đặt tài liệu và cấu hình trong docs/independent-app/. Giữ nguyên mã nguồn NetPolGuard. Nếu gặp bước buộc phải sửa mã, ghi lệnh và lỗi để Tú tái lập trước khi thay đổi.
+Sau khi nộp phiếu, tạo nhánh feature/independent-app-check từ phiên bản chứa commit 92f27e70. Ghi mã commit thực dùng. Đặt tài liệu và cấu hình trong docs/independent-app/. Giữ nguyên mã nguồn NetPolGuard. Nếu gặp bước buộc phải sửa mã, ghi lệnh và lỗi để Tú tái lập trước khi thay đổi.
 
 Tự chọn tên ứng dụng, không gian tên, nhãn, cổng TCP khác 8080 và chức năng các thành phần. Đề xuất hai nguồn và hai đích để có ít nhất một quan hệ nằm ngoài đích bị sửa. Dùng Deployment, khai báo rõ quan hệ được phép và bị từ chối trong tam.yaml trước khi viết chính sách. Chuẩn bị app.yaml, baseline.yaml, controls.json và ba phiên bản chính sách đầy đủ. Ghi dự đoán theo từng mã quan hệ trước khi đo.
 
