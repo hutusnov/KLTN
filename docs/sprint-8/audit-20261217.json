@@ -1,0 +1,111 @@
+{
+  "pilot": {
+    "blocked": {
+      "stages": {
+        "rejected": 3,
+        "invalid": 3,
+        "prepared": 1
+      },
+      "exported": 2,
+      "sameInput": {
+        "tamSha256": true,
+        "beforeSha256": true,
+        "oamSha256": false
+      },
+      "verifiedTrial": "20261119-06"
+    },
+    "open": {
+      "stages": {
+        "rejected": 1,
+        "invalid": 2,
+        "prepared": 4
+      },
+      "exported": 6,
+      "sameInput": {
+        "tamSha256": true,
+        "beforeSha256": true,
+        "oamSha256": false
+      },
+      "verifiedTrial": "20261119-06"
+    }
+  },
+  "historical": {
+    "blocked/rule-based": {
+      "matches": 3,
+      "accepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "rollbackProbed": false
+    },
+    "blocked/model-import": {
+      "matches": 3,
+      "accepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "rollbackProbed": false
+    },
+    "open/rule-based": {
+      "matches": 3,
+      "accepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "rollbackProbed": false
+    },
+    "open/model-import": {
+      "matches": 3,
+      "accepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "rollbackProbed": false
+    },
+    "teastore/rule-based": {
+      "matches": 21,
+      "accepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "rollbackProbed": true
+    },
+    "online-boutique/rule-based": {
+      "matches": 27,
+      "accepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "rollbackProbed": true
+    }
+  },
+  "candidates": {
+    "teastore": {
+      "cases": 10,
+      "multiple": 3,
+      "preliminary": {
+        "under-permission": 13,
+        "over-permission": 5
+      }
+    },
+    "online-boutique": {
+      "cases": 10,
+      "multiple": 2,
+      "preliminary": {
+        "under-permission": 8,
+        "over-permission": 5
+      }
+    },
+    "train-ticket": {
+      "cases": 10,
+      "multiple": 2,
+      "preliminary": {
+        "under-permission": 17,
+        "over-permission": 5
+      }
+    }
+  },
+  "sha256LF": {
+    "docs/experiments/rq3-history.json": "31d149ce6304b811ad3aa277ff7b9e7730b097fd28c4a515c2108358aea44ea0",
+    "docs/experiments/rq3-pilot.json": "d7309a0415c82faf6f0603d64e04b68edb1b5235d51a3ae4f47c949f1b81b9ee",
+    "research-design/e4-inputs.csv": "b1d5c29a339cd00f88bcdc2169d4a842ddebf8f774111b3bb437095124e2ecb6",
+    "research-design/e4-overlap.csv": "2d9ccc7a2e0f89b484988f2df047b7592d12112c79c0c1f5d0e7c437714a1b04",
+    "research-design/e4-candidates.json": "c8ab61fd0b1f7146a75d8732386297de2e29376a25fcc2ef03f890f342bb1e9a"
+  },
+  "runtimeExecuted": false,
+  "independentEvaluation": false
+}
