@@ -78,3 +78,23 @@ python -m scripts.rq2_extended_pilot --train-ticket-review review-local.csv
 git diff --no-index --ignore-cr-at-eol docs/experiments/train-ticket-review.csv review-local.csv
 python -m unittest discover -s tests -p test_relation_pilot.py
 ~~~
+
+## Phản ví dụ với nhãn phiên bản Pod
+
+Trong OAM TeaStore của vòng nhỏ đầu tiên, Pod đích của r010 có nhãn pod-template-hash=97f6d4fd7. Mẫu Deployment dùng để lập kế hoạch thiếu nhãn này. Nhóm dùng giá trị quan sát được để dựng một ca mô phỏng riêng trên cấu hình TeaStore. Hai thay đổi đồng thời gồm xóa quy tắc cho phép vào cơ sở dữ liệu và thêm quy tắc cho phép nguồn npg-outsider kết nối TCP 8080 tới các Pod mang nhãn phiên bản trên.
+
+| Phép đối chiếu | Kết quả |
+|---|---|
+| Mô hình chính sách với nhãn bổ sung trên teastore-auth | r005 chuyển từ cho phép sang từ chối, r015 chuyển từ từ chối sang cho phép |
+| Kế hoạch S2 tại b420501b | Chọn r005 và r016, bỏ qua r015 |
+| Kế hoạch sau sửa | Chọn 21/21 quan hệ TeaStore với lý do runtime-revision-selector |
+
+S2 kiểm tra bộ chọn đích của chính sách ở cả phiên bản cũ và mới. Nếu bộ chọn dùng pod-template-hash trong không gian tên có đối tượng thuộc TAM, chương trình chuyển sang toàn ma trận của TAM đó. Phép kiểm tra này chỉ xử lý nhãn đã nêu. Các nhãn khác do môi trường bổ sung vẫn có thể gây khác biệt giữa cấu hình và Pod đang chạy.
+
+Chạy với PYTHONPATH=src bằng lệnh sau.
+
+```text
+python -m unittest discover -s tests -p test_relation_pilot.py -k revision_selector
+```
+
+Kiểm thử bao gồm chiều thêm và xóa chính sách, cùng trường hợp bộ chọn thuộc không gian tên khác. Khi lập lại kế hoạch cho 18 ca nhỏ cũ, mỗi ca vẫn chọn hai quan hệ trên hai ứng dụng. Không thay đổi số liệu lịch sử. Phản ví dụ chưa được chạy trên cụm và không thuộc tập 18 ca.

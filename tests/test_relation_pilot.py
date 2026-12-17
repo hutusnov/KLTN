@@ -40,6 +40,36 @@ class RelationPilot(unittest.TestCase):
         p["metadata"]["namespace"] = "elsewhere"
         self.assertEqual(self.plan([], [p])["selected"], [])
 
+    def test_revision_selector_mixed_with_static_change(self):
+        from netpolguard.probe_planner import build_plan
+        revision = deepcopy(self.p)
+        revision["metadata"]["name"] = "version-only"
+        revision["spec"]["podSelector"] = {"matchLabels": {"pod-template-hash": "97f6d4fd7"}}
+        revision["spec"]["ingress"] = [{"from": [{"podSelector": {
+            "matchLabels": {"npg-helper": "npg-outsider"}}}], "ports": [{"protocol": "TCP", "port": 8080}]}]
+        baseline = read(ROOT/"extended-candidates-v2/teastore/baseline.json")["items"]
+        db = next(p for p in baseline if p["metadata"]["name"] == "app-teastore-db")
+        changed = deepcopy(db)
+        changed["spec"]["ingress"] = []
+        self.assertEqual(set(self.plan([db], [changed])["selected"]), {"r005", "r016"})
+        from netpolguard.mutations.model import evaluate
+        pods = [{"kind": "Pod", "metadata": {**obj["metadata"], "labels": deepcopy(
+            obj["spec"]["template"]["metadata"]["labels"])}}
+            for obj in self.app if obj["kind"] == "Deployment"]
+        auth = next(p for p in pods if p["metadata"]["name"] == "teastore-auth")
+        auth["metadata"]["labels"]["pod-template-hash"] = "97f6d4fd7"
+        base = evaluate(pods + baseline, self.tam)
+        modified = evaluate(pods + [changed if p is db else p for p in baseline] + [revision], self.tam)
+        self.assertEqual({k for k in base if base[k] != modified[k]}, {"r005", "r015"})
+        self.assertEqual((base["r015"], modified["r015"]), ("deny", "allow"))
+        for old, new in (([db], [changed, revision]), ([changed, revision], [db])):
+            plan = build_plan(self.tam, "change-aware", self.app + old, self.app + new,
+                              self.tam, selection_rule="relation-endpoints-v1")
+            self.assertEqual(plan["fallbackReason"], "runtime-revision-selector")
+            self.assertEqual({x["relationId"] for x in plan["selectedRelations"]}, self.all)
+        revision["metadata"]["namespace"] = "elsewhere"
+        self.assertEqual(set(self.plan([db], [changed, revision])["selected"]), {"r005", "r016"})
+
     def test_fallback(self):
         for field, value in [("policyTypes", None), ("podSelector", {"matchExpressions": []}),
                              ("podSelector", {"matchLabels": None})]:

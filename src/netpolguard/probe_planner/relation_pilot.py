@@ -61,6 +61,9 @@ def plan_relations(tam, before, after, baseline_tam=None, *, default_namespace="
             query = selector.get("matchLabels", {})
             if not isinstance(query, dict) or any(not isinstance(v, str) for v in query.values()):
                 return result(all_ids, "invalid-labels")
+            # Deployment templates alone cannot establish per-revision Pod membership.
+            if "pod-template-hash" in query and any(w["namespace"] == key[2] for w, _ in workloads):
+                return result(all_ids, "runtime-revision-selector")
             for w, labels in workloads:
                 if w["namespace"] == key[2] and _matches(labels, query):
                     for direction in directions:
