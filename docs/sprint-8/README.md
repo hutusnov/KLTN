@@ -1,6 +1,10 @@
 ﻿# 8.3 · Kiểm chứng bản vá và giới hạn của phép thử một quan hệ
 
-**Trạng thái ngày 17/12/2026 — đang thực hiện.** Đã đối chiếu dữ liệu phát triển và rà soát cấu hình E4. Chưa có bộ đánh giá độc lập được khóa. Mã NetPolGuard dùng để kiểm tra là [f70626f9](https://github.com/hutusnov/KLTN/commit/f70626f9).
+**Trạng thái ngày 18/12/2026 — đang thực hiện.** Đã đối chiếu dữ liệu phát triển và rà soát cấu hình E4. Chưa có bộ đánh giá độc lập được khóa. Mã NetPolGuard dùng để kiểm tra là [f70626f9](https://github.com/hutusnov/KLTN/commit/f70626f9).
+
+## Bổ sung ngày 18/12/2026
+
+[Thực nghiệm Kubernetes cục bộ](local-lab/README.md) xác minh đủ bốn lượt trên hai ca phát triển. Sau sửa, cả bốn lượt khớp toàn TAM. Sau hoàn tác, cả bốn tái hiện đúng lỗi gốc. Tổng cộng 14 ma trận, 252 lần thử chính và 1.260 phép đối chứng. Đề xuất mô hình được dùng lại, đề xuất quy tắc được tạo mới. Các kết quả này tách khỏi dữ liệu lịch sử và bộ đánh giá E4.
 
 ## Yêu cầu và cơ sở đánh giá
 
