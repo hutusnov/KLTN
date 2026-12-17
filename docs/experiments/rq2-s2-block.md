@@ -130,7 +130,7 @@ Vòng nhỏ 4 và 5 mỗi vòng có 18 cặp, chín cặp chạy toàn ma trận
 
 ## Phân tách thời gian S2 ở quy mô nhỏ
 
-Từ 54 cặp trong [vòng 1](s2-small-r1/README.md) và [vòng 2, 3](s2-small-r23/README.md), nhóm đọc lại 108 tệp evidence.json của ứng dụng có thay đổi. Mỗi cặp gồm một lượt toàn ma trận và một lượt S2. Vòng 3 dùng các ca 00–11 của đợt đầu và 12–17 của đợt chạy lại. Không dùng lượt 12 bị gián đoạn. Đây là phân tích lại cùng dữ liệu, không bổ sung quan sát cho 180 cặp S1.
+Từ 90 cặp trong [vòng 1](s2-small-r1/README.md), [vòng 2, 3](s2-small-r23/README.md) và [vòng 4, 5](s2-small-r45/README.md), nhóm đọc lại 180 tệp evidence.json của ứng dụng có thay đổi. Mỗi cặp gồm một lượt toàn ma trận và một lượt S2. Vòng 3 dùng các ca 00–11 của đợt đầu và 12–17 của đợt chạy lại. Không dùng lượt 12 bị gián đoạn. Đây là phân tích lại cùng dữ liệu, không bổ sung quan sát cho 180 cặp S1.
 
 **Ví dụ ở vòng 1.** Mỗi ô là trung vị thời gian tính bằng giây của chín ca trên ứng dụng tương ứng.
 
@@ -154,16 +154,20 @@ Toàn nhánh dùng thời gian thực trôi qua của chiến lược trên cả
 | 1 | TeaStore | 74,92% | 89,64% | 83,56% | 76,19% |
 | 2 | TeaStore | 74,83% | 89,68% | 83,63% | 76,01% |
 | 3 | TeaStore | 75,24% | 89,53% | 83,54% | 76,20% |
+| 4 | TeaStore | 75,05% | 89,73% | 83,54% | 76,00% |
+| 5 | TeaStore | 75,04% | 89,68% | 83,66% | 76,20% |
 | 1 | Online Boutique | 87,08% | 92,97% | 85,58% | 82,79% |
 | 2 | Online Boutique | 87,09% | 93,04% | 85,78% | 82,85% |
 | 3 | Online Boutique | 86,94% | 93,06% | 85,50% | 82,86% |
+| 4 | Online Boutique | 87,14% | 93,04% | 85,58% | 82,70% |
+| 5 | Online Boutique | 86,90% | 92,96% | 85,42% | 82,48% |
 
 Với TeaStore ở vòng 1, số lần thử chính của cả nhánh giảm từ 83 xuống 6. Riêng ứng dụng TeaStore giảm từ 56 xuống 6. Dù còn ít kết nối, S2 vẫn cần chuẩn bị và dọn dẹp. Vì vậy, mức giảm số lần thử trên cả nhánh (92,77%) không thể dùng thay mức giảm thời gian thực tế (76,19%). Các số liệu trên không cho biết tác động của việc bỏ đối chứng vì cả hai chiến lược đều giữ đối chứng.
 
-[Tệp kết quả](s2-target-costs.json) được tạo từ [mã phân tích](../../scripts/s2_target_costs.py) dùng lại [cách tính thời gian đối chứng](../../scripts/scale_stage_costs.py). Sau khi đối chiếu mã băm các gói gốc theo từng vòng, dùng bốn thư mục out đã giải nén theo đúng thứ tự và một đường dẫn đầu ra mới.
+[Tệp kết quả năm vòng](s2-small-r45/target-costs-five.json) được tạo từ [mã phân tích](../../scripts/s2_target_costs.py) dùng lại [cách tính thời gian đối chứng](../../scripts/scale_stage_costs.py). Sau khi đối chiếu mã băm các gói gốc theo từng vòng, dùng sáu thư mục out đã giải nén theo đúng thứ tự và một đường dẫn đầu ra mới.
 
 ~~~powershell
 $env:PYTHONPATH = "src"
-python -m scripts.s2_target_costs ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out s2-costs-local.json
+python -m scripts.s2_target_costs ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out s2-costs-local.json
 python -m unittest discover -s tests -p test_s2_target_costs.py
 ~~~

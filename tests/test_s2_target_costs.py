@@ -31,9 +31,14 @@ class TargetCosts(unittest.TestCase):
         from statistics import median
         data = read(ROOT / "s2-target-costs.json")
         self.assertEqual(len(data), 6)
-        for record in data:
+        complete = read(ROOT / "s2-small-r45/target-costs-five.json")
+        self.assertEqual(complete[:6], data)
+        self.assertEqual(len(complete), 10)
+        self.assertEqual({(r["round"], r["application"]) for r in complete},
+                         {(i, a) for i in range(1, 6) for a in ("teastore", "online-boutique")})
+        for record in complete:
             n = record["round"]
-            source = ROOT / ("s2-small-r1/pairs.csv" if n == 1 else f"s2-small-r23/pairs-r{n}.csv")
+            source = ROOT / ("s2-small-r1/pairs.csv" if n == 1 else f"s2-small-r{23 if n <= 3 else 45}/pairs-r{n}.csv")
             with source.open(encoding="utf8") as f:
                 cases = [x for x in csv.DictReader(f) if x["case"].startswith(record["application"] + "/")]
             for field, suffix in (("window", "TargetWindow"), ("branch", "Seconds")):

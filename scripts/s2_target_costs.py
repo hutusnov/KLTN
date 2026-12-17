@@ -26,16 +26,17 @@ def parts(data, totals, wall):
                 stability=stages["stabilityChecks"], comparison=stages["oamAndDiff"])
 
 
-def analyze(r1, r2, r3a, r3b):
+def analyze(r1, r2, r3a, r3b, *later):
+    check(len(later) in (0, 2), "Supply both rounds 4 and 5 or neither")
     rows, seen = [], set()
-    for n in (1, 2, 3):
-        path = ROOT / ("s2-small-r1/pairs.csv" if n == 1 else f"s2-small-r23/pairs-r{n}.csv")
+    for n in range(1, 4 + len(later)):
+        path = ROOT / ("s2-small-r1/pairs.csv" if n == 1 else f"s2-small-r{23 if n <= 3 else 45}/pairs-r{n}.csv")
         with path.open(encoding="utf8") as stream:
             pairs = list(csv.DictReader(stream))
         check(sorted(int(r["index"]) for r in pairs) == list(range(18)), path)
         for pair in pairs:
             i = int(pair["index"])
-            root = {1: r1, 2: r2, 3: r3a if i < 12 else r3b}[n]
+            root = (r1, r2, r3a if i < 12 else r3b, *later)[n - 1]
             folder = root / f"case{i:02}"
             order, saved = read(folder / "order.json"), read(folder / "verified.json")
             check((order["round"], order["index"], order["key"], order["order"][0]) ==
@@ -60,7 +61,9 @@ def analyze(r1, r2, r3a, r3b):
 
 def summarize(rows):
     results = []
-    for n in (1, 2, 3):
+    rounds = sorted({r["round"] for r in rows})
+    check(rounds in ([1, 2, 3], [1, 2, 3, 4, 5]) and len(rows) == 18 * len(rounds), "Incomplete rounds")
+    for n in rounds:
         for app in ("teastore", "online-boutique"):
             batch = [r for r in rows if r["round"] == n and r["case"].startswith(app + "/")]
             check(len({r["case"] for r in batch}) == len(batch) == 9, app)
@@ -75,7 +78,7 @@ def summarize(rows):
 
 
 if __name__ == "__main__":
-    rows = analyze(*map(Path, sys.argv[1:5]))
-    with Path(sys.argv[5]).open("x", encoding="utf8") as stream:
+    rows = analyze(*map(Path, sys.argv[1:-1]))
+    with Path(sys.argv[-1]).open("x", encoding="utf8") as stream:
         json.dump(summarize(rows), stream, indent=2)
         stream.write("\n")
