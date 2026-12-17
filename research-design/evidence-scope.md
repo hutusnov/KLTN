@@ -11,7 +11,7 @@ Khi nhận hai phiên bản cấu hình, NetPolGuard chọn các quan hệ cần
 | Mục | Bằng chứng hiện có | Giới hạn khi kết luận |
 |---|---|---|
 | E1, H1 | [18 ca trên hai ứng dụng](../docs/experiments/rq1-replay.md). Mỗi ca chạy năm lần ở từng quy mô. Cả 16 tổ hợp có sai lệch đều được nhận diện đúng chiều qua các lượt. | Chỉ bốn quan hệ có sai lệch. Hai lượt đọc nhãn độc lập còn thiếu. Chưa dùng điểm số sơ bộ để xác nhận ngưỡng độ chính xác và độ bao phủ 0,95 hoặc tỷ lệ dương tính giả 0,05. |
-| E2, H2 | [S1](../docs/experiments/ec2-case-statistics.md) có 180 cặp. [S2](../docs/experiments/s2-small-r1/README.md) có 54 cặp ở quy mô nhỏ, gồm 18 ca lặp lại qua [ba vòng](../docs/experiments/s2-small-r23/README.md). Mỗi cặp có một lần đo toàn ma trận làm mốc. | Kế hoạch nghiên cứu đặt mục tiêu 10 lần lặp cặp cho từng cấu hình. Lịch triển khai chỉ có 5. Hai quy mô là hai cấu hình khác nhau. Hoàn tất lịch 5 vòng vẫn chưa đủ 10 lần lặp. |
+| E2, H2 | [S1](../docs/experiments/ec2-case-statistics.md) có 180 cặp. [S2](../docs/experiments/s2-small-r1/README.md) có 90 cặp ở quy mô nhỏ, gồm 18 ca lặp lại qua [năm vòng](../docs/experiments/s2-small-r45/README.md). Mỗi cặp có một lần đo toàn ma trận làm mốc. | Kế hoạch nghiên cứu đặt mục tiêu 10 lần lặp cặp cho từng cấu hình. Lịch triển khai chỉ có 5. Hai quy mô là hai cấu hình khác nhau. Hoàn tất lịch 5 vòng vẫn chưa đủ 10 lần lặp. |
 | E3 | [Hai phiên GitHub Actions](../docs/experiments/ci-history.md) được khởi chạy thủ công, trong đó một phiên kiểm tra mã của yêu cầu hợp nhất. | Chưa đủ ba lần cho từng tình huống. Không dùng thời gian chạy nhánh thăm dò để đại diện cho toàn quy trình CI. |
 | E4, H3 | [Hai ca phát triển](../docs/experiments/rq3-history.md) có kết quả của cả hai phương pháp. Hai ca ứng dụng lớn hơn chỉ có kết quả theo quy tắc. | Chưa chứng minh mô hình có tỷ lệ sửa thành công cao hơn. [30 ca ứng viên](e4-protocol.md) có trùng lặp về đích và tác động dự kiến với S2, chưa dùng làm tập đánh giá độc lập. |
 
@@ -29,12 +29,16 @@ H2 yêu cầu trung vị giảm ít nhất 30% số lần thử, trung vị gi�
 | 2 | Online Boutique | 5 | 97,59% | 82,85% | 82,45–83,66% |
 | [3](../docs/experiments/s2-small-r23/pairs-r3.csv) | TeaStore | 5 | 92,77% | 76,20% | 75,72–79,40% |
 | 3 | Online Boutique | 4 | 97,59% | 82,86% | 82,33–83,80% |
+| [4](../docs/experiments/s2-small-r45/pairs-r4.csv) | TeaStore | 4 | 92,77% | 76,00% | 75,50–78,96% |
+| 4 | Online Boutique | 5 | 97,59% | 82,70% | 82,23–83,63% |
+| [5](../docs/experiments/s2-small-r45/pairs-r5.csv) | TeaStore | 5 | 92,77% | 76,20% | 75,68–78,46% |
+| 5 | Online Boutique | 4 | 97,59% | 82,48% | 82,23–83,62% |
 
-Trung vị của 18 cặp trong từng vòng lần lượt là 80,57%, 80,70% và 80,86%. Cả ba giá trị đều nằm giữa hai khoảng quan sát của hai ứng dụng. Khi dự kiến thời gian cho một ứng dụng, nên dùng dòng tương ứng trong bảng.
+Trung vị của 18 cặp trong từng vòng lần lượt là 80,57%, 80,70%, 80,86%, 80,59% và 80,35%. Cả năm giá trị đều nằm giữa hai khoảng quan sát của hai ứng dụng. Khi dự kiến thời gian cho một ứng dụng, nên dùng dòng tương ứng trong bảng.
 
-Để đánh giá độ lặp lại, với mỗi mã ca, lấy mức giảm thời gian lớn nhất trừ mức nhỏ nhất qua ba vòng. Trung vị của chín độ chênh ở TeaStore là 0,39 điểm phần trăm, lớn nhất 0,88. Ở Online Boutique, hai giá trị lần lượt là 0,28 và 0,72 điểm phần trăm. Đây là mức dao động quan sát được trên cùng bộ ca. Chưa thể tách riêng ảnh hưởng của thứ tự chạy và điều kiện máy.
+Để đánh giá độ lặp lại, với mỗi mã ca, lấy mức giảm thời gian lớn nhất trừ mức nhỏ nhất qua năm vòng. Trung vị của chín độ chênh ở TeaStore là 0,58 điểm phần trăm, lớn nhất 0,94. Ở Online Boutique, hai giá trị lần lượt là 0,54 và 0,72 điểm phần trăm. Đây là mức dao động quan sát được trên cùng bộ ca. Chưa thể tách riêng ảnh hưởng của thứ tự chạy và điều kiện máy.
 
-Trong từng vòng, S2 ghi nhận đúng chiều cả 16 sai lệch của toàn ma trận và không báo sai lệch ở hai ca đối chứng. Mỗi lần S2 chỉ kiểm tra 2/48 quan hệ. 46 quan hệ còn lại chưa được S2 quan sát. Ba lần lặp giúp kiểm tra tính nhất quán nhưng chưa đủ để bảo đảm mức mất phát hiện không vượt 5 điểm phần trăm trên các thay đổi khác.
+Trong từng vòng, S2 ghi nhận đúng chiều cả 16 sai lệch của toàn ma trận và không báo sai lệch ở hai ca đối chứng. Mỗi lần S2 chỉ kiểm tra 2/48 quan hệ. 46 quan hệ còn lại chưa được S2 quan sát. Năm lần lặp giúp kiểm tra tính nhất quán nhưng chưa đủ để bảo đảm mức mất phát hiện không vượt 5 điểm phần trăm trên các thay đổi khác.
 
 [Đối chiếu với NP-Guard](../docs/experiments/npguard-comparison.md) trên vòng 1 cho cùng tập sai lệch và cùng chiều trong 18 ca trên 47 quan hệ so sánh được. Phép đối chiếu loại quan hệ tự kết nối r008 của TeaStore. Kết quả này chưa cho thấy thăm dò phát hiện thêm lỗi so với phân tích tĩnh và chưa thay thế việc xác nhận nhãn độc lập cho RQ1. RQ2 đo chi phí khi vẫn cần bằng chứng kết nối thực tế.
 

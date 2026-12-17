@@ -1,0 +1,515 @@
+{
+  "environment": {
+    "git": "6029999eca6669a81ca7b1d0ac4cebdcf16f0036",
+    "kubernetes": "v1.33.0",
+    "cilium": [
+      "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15"
+    ],
+    "capacity": {
+      "cpu": "4",
+      "ephemeral-storage": "29378688Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "16078324Ki",
+      "pods": "110"
+    },
+    "kubelet": "v1.33.0"
+  },
+  "overall": {
+    "pairs": 18,
+    "attempts": {
+      "full-matrix": 1494,
+      "change-aware": 72
+    },
+    "probeReductionPct": 95.18072289156626,
+    "medianWallReductionPct": 80.59420982077816,
+    "slowerPairs": 0,
+    "targetWindows": 18,
+    "skippedTargetWindows": 0,
+    "medianTargetWindowReductionPct": 85.559727103346,
+    "referenceDrifts": 16,
+    "directionHits": 16,
+    "sameDirectionRecall": 1.0,
+    "omittedDrifts": 0,
+    "disagreements": 0,
+    "noReferenceDriftPairs": 2
+  },
+  "byApplication": {
+    "teastore": {
+      "pairs": 9,
+      "attempts": {
+        "full-matrix": 747,
+        "change-aware": 54
+      },
+      "probeReductionPct": 92.7710843373494,
+      "medianWallReductionPct": 75.99566230680965,
+      "slowerPairs": 0,
+      "targetWindows": 9,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 83.5410109301725,
+      "referenceDrifts": 8,
+      "directionHits": 8,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 1
+    },
+    "online-boutique": {
+      "pairs": 9,
+      "attempts": {
+        "full-matrix": 747,
+        "change-aware": 18
+      },
+      "probeReductionPct": 97.59036144578313,
+      "medianWallReductionPct": 82.70214552284634,
+      "slowerPairs": 0,
+      "targetWindows": 9,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.5819561388283,
+      "referenceDrifts": 8,
+      "directionHits": 8,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 1
+    }
+  },
+  "round": 4,
+  "mainEvaluationEligible": false,
+  "comparisons": {
+    "online-boutique/extra-peer": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/extra-peer": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/missing-rule": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/missing-app-policy": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/peer-mismatch": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "online-boutique/extra-open-rule": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/target-mismatch": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "online-boutique/peer-mismatch": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/port-mismatch": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "online-boutique/missing-app-policy": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "online-boutique/port-mismatch": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/extra-open-rule": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "online-boutique/equivalent-peer": {
+      "full": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 48,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 0
+      },
+      "selected": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 0,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "online-boutique/protocol-mismatch": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/equivalent-peer": {
+      "full": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 48,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 0
+      },
+      "selected": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 0,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "online-boutique/target-mismatch": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "online-boutique/missing-rule": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    },
+    "teastore/protocol-mismatch": {
+      "full": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 47,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "selected": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1,
+        "untested": 46
+      },
+      "skippedPositives": [],
+      "missedByBoth": []
+    }
+  },
+  "coverage": {
+    "caseRelations": 864,
+    "measured": 36,
+    "untested": 828,
+    "distinctMeasured": 4,
+    "distinctNeverSelected": 44,
+    "selectionCounts": {
+      "online-boutique/r008": 9,
+      "online-boutique/r017": 9,
+      "teastore/r010": 9,
+      "teastore/r015": 9
+    },
+    "referenceDrifts": {
+      "online-boutique/r008": 6,
+      "online-boutique/r017": 2,
+      "teastore/r010": 6,
+      "teastore/r015": 2
+    },
+    "omittedDrifts": {}
+  }
+}

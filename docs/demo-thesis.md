@@ -64,17 +64,19 @@ Cùng lỗi xóa quy tắc ở TeaStore, lần này toàn ma trận mất 197,21
 
 Trong 18 cặp quy mô nhỏ ở vòng đầu, S2 giảm từ 1.494 xuống 72 lần thử chính. Tính mức giảm thời gian trên từng cặp rồi lấy trung vị được 80,57%. Hai chiến lược ghi nhận cùng sai lệch ở 16 ca và cùng không ghi nhận sai lệch ở 2 ca đối chứng. Chưa đủ năm vòng. Không lấy thời gian S1 của đợt trước làm mốc cho S2.
 
-## Cách trình bày ba vòng S2
+## Cách trình bày năm vòng S2
 
-Mở Demo-RQ2.cmd. Phần đầu dùng dữ liệu S1. Khi đến phần S2, đọc riêng trung vị giảm thời gian của mỗi vòng. Cả ba vòng đều đo lại cùng 18 ca. Mỗi vòng có chín ca TeaStore và chín ca Online Boutique. Mỗi ứng dụng chỉ thay đổi chính sách tại một dịch vụ. Không suy rộng kết quả cho mọi ứng dụng.
+Mở Demo-RQ2.cmd. Phần đầu dùng dữ liệu S1. Khi đến phần S2, đọc riêng trung vị giảm thời gian của mỗi vòng. Cả năm vòng đều đo lại cùng 18 ca. Mỗi vòng có chín ca TeaStore và chín ca Online Boutique. Mỗi ứng dụng chỉ thay đổi chính sách tại một dịch vụ. Không suy rộng kết quả cho mọi ứng dụng.
 
 | Vòng | TeaStore | Online Boutique | Cả vòng |
 |---|---:|---:|---:|
 | 1 | 76,19% | 82,79% | 80,57% |
 | 2 | 76,01% | 82,85% | 80,70% |
 | 3 | 76,20% | 82,86% | 80,86% |
+| 4 | 76,00% | 82,70% | 80,59% |
+| 5 | 76,20% | 82,48% | 80,35% |
 
-Ở vòng 3, máy dừng khi kiểm tra khôi phục ca sai cổng của Online Boutique. Lượt bị ngắt được lưu riêng. Nhóm kiểm tra lại nền và đo lại từ ca đó. Vòng 1 có dung lượng bộ nhớ nút được ghi nhận cao hơn hai vòng sau 60 KiB nên trình bày riêng, không lấy trung bình ba tỷ lệ.
+Ở vòng 3, máy dừng khi kiểm tra khôi phục ca sai cổng của Online Boutique. Lượt bị ngắt được lưu riêng. Nhóm kiểm tra lại nền và đo lại từ ca đó. Bộ nhớ nút ghi nhận khác nhau giữa các đợt nên nhóm trình bày riêng từng vòng.
 
 Khi trình diễn, chương trình tính lại các trung vị từ ba tệp CSV trong docs/experiments/s2-small-r1 và s2-small-r23. Phần minh họa đọc trực tiếp TAM và OAM của ca đầu vòng 1. Tham số --verify-s2-followup dùng khi đóng gói để đối chiếu thêm hai vòng sau với dữ liệu gốc.
 

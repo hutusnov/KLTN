@@ -191,13 +191,19 @@ def s2_totals():
     import json
     from math import isclose
 
-    print("\nRQ2 | S2, quy mô nhỏ, 3/5 vòng. Nhãn sơ bộ. Tách riêng 180 cặp S1.")
+    print("\nRQ2 | S2, quy mô nhỏ, 5/5 vòng theo lịch thử. Nhãn sơ bộ. Tách riêng 180 cặp S1.")
     coverage = read(DOCS / "s2-coverage.json")
     labels = read(DOCS / "s2-labels.json")
     check(labels["mainEvaluationEligible"] is False, "Expected preliminary labels")
     previous = {}
-    for n in (1, 2, 3):
-        path = DOCS / ("s2-small-r1/pairs.csv" if n == 1 else f"s2-small-r23/pairs-r{n}.csv")
+    for n in range(1, 6):
+        path = DOCS / ("s2-small-r1/pairs.csv" if n == 1 else
+                       f"s2-small-r23/pairs-r{n}.csv" if n <= 3 else f"s2-small-r45/pairs-r{n}.csv")
+        if n > 3:
+            extra = read(DOCS / f"s2-small-r45/summary-r{n}.json")
+            check(extra["round"] == n and extra["mainEvaluationEligible"] is False
+                  and extra["coverage"] == coverage["rounds"]["1"], "S2 follow-up scope")
+            labels["rounds"][str(n)] = extra["comparisons"]
         with path.open(encoding="utf8") as f:
             rows = list(csv.DictReader(f))
         first = {r["case"]: r["first"] for r in rows}
@@ -230,10 +236,10 @@ def s2_totals():
         check(controls == 2, "S2 controls")
         skipped, matches, hits = check_coverage(rows, coverage, labels["rounds"][str(n)])
     print("  Mỗi vòng: 16 ca có cùng sai lệch với toàn ma trận, 2 ca đối chứng.")
-    print("  54 cặp từ 18 ca lặp lại. Vòng 3 chỉ tính lượt đo lại hoàn chỉnh của ca bị ngắt.")
+    print("  90 cặp từ 18 ca lặp lại. Vòng 3 chỉ tính lượt đo lại hoàn chỉnh của ca bị ngắt.")
     print(f"  Mỗi vòng có 18 × 48 = 864 lượt quan hệ. S2 đo {hits + matches} lượt"
           f" ({hits} sai lệch, {matches} khớp), còn {skipped} lượt chưa thử.")
-    print("  Qua ba vòng, S2 chỉ chọn 4/48 quan hệ khác nhau trên hai dịch vụ đích.")
+    print("  Qua năm vòng, S2 chỉ chọn 4/48 quan hệ khác nhau trên hai dịch vụ đích.")
     print("  Một quan hệ có thể cần nhiều lần kết nối giữa các bản sao Pod.")
     return example_rows
 
