@@ -36,6 +36,10 @@ def compare(template, left, right, *, intent=None):
         for k in ("reviewer", "reviewedAt", "baselineReasoning"):
             require(filled(f[k]), k)
         require(f["evaluationEligible"] is False, "Eligibility must remain pending")
+        require("draftSlot" not in f and f.get("decision", "pending") == "pending",
+                "Draft or altered review decision")
+        if "decision" in template:
+            require(f.get("decision") == "pending", "Missing pending decision")
         exposure = f["priorExposureToCandidateLabels"]
         require(isinstance(exposure, bool) or filled(exposure), "Declare prior exposure")
         if exposure is not False:
@@ -60,26 +64,43 @@ def compare(template, left, right, *, intent=None):
             "Same reviewer")
     issues = []
     agreed = 0
+    breakdown = dict(bothMatch=0, bothOver=0, bothUnder=0, incompatible=0, missing=0, different=0)
+    exact_cases = []
+    flagged_drift = 0
     for key in sorted(expected):
         a, b = (f[key] for f in forms)
+        prior_issues = len(issues)
         for field in ("category", "apiValid"):
             if a[field] != b[field]:
                 flags.append(key + "/" + field)
         for rid in sorted(expected[key]):
             x, y = (c["independentLabels"][rid] for c in (a, b))
+            if any(value in ("over-permission", "under-permission") for value in (x, y)):
+                flagged_drift += 1
             conflicts = []
             if intent is not None:
                 impossible = "over-permission" if intent[rid] == "allow" else "under-permission"
                 conflicts = [side for side, label in (("left", x), ("right", y)) if label == impossible]
             if conflicts:
+                breakdown["incompatible"] += 1
                 flags.append(key + "/direction")
                 issues.append(dict(case=key, relation=rid, left=x, right=y,
                                    expected=intent[rid], incompatible=conflicts))
             elif x is not None and x == y:
                 agreed += 1
+                breakdown[{"match": "bothMatch", "over-permission": "bothOver",
+                           "under-permission": "bothUnder"}[x]] += 1
             else:
+                breakdown["missing" if None in (x, y) else "different"] += 1
                 issues.append(dict(case=key, relation=rid, left=x, right=y))
-    return dict(application=application, agreed=agreed, unresolved=issues,
+        if len(issues) == prior_issues:
+            exact_cases.append(key)
+    same_drift = breakdown["bothOver"] + breakdown["bothUnder"]
+    agreement = dict(total=sum(breakdown.values()), counts=breakdown,
+                     identicalLabelCases=exact_cases, driftMarkedByEither=flagged_drift,
+                     sameCompatibleDrift=same_drift,
+                     driftOverlap=same_drift / flagged_drift if flagged_drift else None)
+    return dict(application=application, agreed=agreed, unresolved=issues, agreement=agreement,
                 flags=sorted(set(flags)), evaluationEligible=False, decision="pending")
 
 

@@ -15,3 +15,15 @@ Chọn **Lưu nháp** trước khi đóng trang. Để tiếp tục, dùng **M�
 3. Với từng case-01 đến case-09, thay tập chính sách ứng dụng bằng after.json của riêng ca đó, giữ chính sách hỗ trợ. Ghi tính hợp lệ của cấu hình vào apiValid, tên dạng thay đổi vào category và lập luận vào reasoning. Không cộng dồn thay đổi giữa các ca.
 4. Xét từng quan hệ trong independentLabels. Nếu quyền dự kiến sau thay đổi đúng với TAM thì ghi match. Nếu TAM từ chối nhưng cấu hình cho phép thì ghi over-permission. Nếu TAM cho phép nhưng cấu hình từ chối thì ghi under-permission. Để null khi chưa thể kết luận và giải thích trong uncertainties. Nếu cấu hình không hợp lệ, để toàn bộ nhãn của ca đó là null.
 5. Mỗi người trả lại hai tệp teastore.json và online-boutique.json. Tổng cộng 9 × 21 + 9 × 27 = 432 ô nhãn. Người tổng hợp giữ nguyên từng bản trả lời, kiểm tra bất đồng và ghi lý do xử lý trước khi chốt. Đồng thuận tự động không thay thế việc kiểm tra tính độc lập.
+
+## Đọc kết quả sau khi nhận đủ hai bộ phiếu
+
+Dùng lệnh trong [hướng dẫn đối chiếu](evidence-scope.md#đối-chiếu-phiếu-rq1). Giữ nguyên thư mục mẫu và lưu mỗi bộ trả lời ở một thư mục riêng. Chương trình từ chối bản nháp, phiếu thay đổi trạng thái chờ duyệt hoặc phiếu có mã băm đầu vào khác với mẫu.
+
+Đọc mục agreement của từng ứng dụng trước khi tổng hợp. Mỗi ô tương ứng với một cặp mã ca và mã quan hệ.
+
+- counts tách các ô cùng nhận định khớp, thừa quyền, thiếu quyền, trái chiều TAM, thiếu câu trả lời và khác nhận định. Nếu có nhiều vấn đề trong một ô, chương trình ưu tiên ghi nhận nhãn trái chiều TAM, sau đó đến thiếu câu trả lời. Xem unresolved để đọc cả hai câu trả lời gốc.
+- identicalLabelCases liệt kê các ca có đủ nhãn giống nhau và phù hợp với chiều của TAM. Vẫn cần xem flags để biết hai người có bất đồng về loại thay đổi, nhận định về cấu hình hay có điểm chưa chắc chắn.
+- driftMarkedByEither đếm số ô có ít nhất một người nhận định thừa quyền hoặc thiếu quyền. sameCompatibleDrift đếm số ô cả hai cùng nhận định sai lệch, cùng chiều và phù hợp với TAM. driftOverlap là thương của hai số, lấy sameCompatibleDrift làm tử số. Nếu không ai đánh dấu sai lệch, giá trị là null. Khi tổng hợp hai ứng dụng, cộng riêng tử số và mẫu số trước khi chia.
+
+Ví dụ giả định, hai người cùng chọn khớp ở 19 trong 20 ô. Ở ô còn lại, một người chọn thiếu quyền và người kia chọn khớp. Hai người trùng nhãn ở 95% số ô nhưng chưa thống nhất ở ô duy nhất được đánh dấu sai lệch. Khi đó driftOverlap bằng 0/1. Đây là số mô tả mức trùng nhau giữa hai phiếu, không dùng để tính độ chính xác của NetPolGuard hoặc tự chốt nhãn.

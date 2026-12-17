@@ -47,6 +47,38 @@ class TestReviewComparison(unittest.TestCase):
             self.b["cases"][0]["independentLabels"]["r1"] = value
             self.assertEqual(len(compare(self.a, self.a, self.b)["unresolved"]), 1)
 
+    def test_sparse_drift_disagreement_is_visible(self):
+        for f in (self.a, self.b):
+            f["cases"][0]["independentLabels"] = {f"r{i}": "match" for i in range(20)}
+        no_drift = compare(self.a, self.a, self.b)["agreement"]
+        self.assertIsNone(no_drift["driftOverlap"])
+        self.assertEqual(no_drift["identicalLabelCases"], ["c"])
+        self.a["cases"][0]["independentLabels"]["r1"] = "under-permission"
+        result = compare(self.a, self.a, self.b)
+        self.assertEqual(result["agreed"], 19)
+        self.assertEqual(result["agreement"]["driftOverlap"], 0)
+        self.assertEqual(result["agreement"]["identicalLabelCases"], [])
+
+    def test_overlap_retains_uncertain_and_impossible_drift(self):
+        for f in (self.a, self.b):
+            f["cases"][0]["independentLabels"] = dict(
+                a="match", b="over-permission", c="under-permission", d="under-permission")
+        self.b["cases"][0]["independentLabels"]["d"] = None
+        result = compare(self.a, self.a, self.b, intent=dict(a="allow", b="deny", c="deny", d="allow"))
+        report = result["agreement"]
+        self.assertEqual(report["counts"], dict(bothMatch=1, bothOver=1, bothUnder=0,
+                                               incompatible=1, missing=1, different=0))
+        self.assertEqual(report["total"], 4)
+        self.assertEqual(report["driftOverlap"], 1 / 3)
+        self.assertFalse(result["evaluationEligible"])
+
+    def test_reject_drafts_and_changed_decisions(self):
+        for override in ({"draftSlot": "slot-2"}, {"decision": "approved"}):
+            with self.assertRaises(ValueError):
+                compare(self.a, self.a, dict(self.b, **override))
+        with self.assertRaises(ValueError):
+            compare(dict(self.a, decision="pending"), self.a, self.b)
+
     def test_bad_metadata(self):
         for k, value in [("reviewer"," a "),("inputManifestSha256","other"),
                          ("cases",[]),("priorExposureToCandidateLabels",None),
