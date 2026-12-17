@@ -100,11 +100,55 @@ def full_matrix_demand(app, tam, controls):
     return probes, pairs
 
 
-def resource_preflight(nodes, pods, app, tam, headroom, *, controls):
-    # The benchmark Deployments carry no tolerations for dedicated nodes.
-    ready = [n for n in nodes['items'] if not n.get('spec', {}).get('unschedulable')
+def eligible_nodes(nodes):
+    return [n for n in nodes['items'] if not n.get('spec', {}).get('unschedulable')
              and not any(t['effect'] in ('NoSchedule', 'NoExecute') for t in n.get('spec', {}).get('taints', []))
              and any(c['type'] == 'Ready' and c['status'] == 'True' for c in n['status']['conditions'])]
+
+
+def probe_placement(nodes, pods, app, tam, controls):
+    """Check node-local requests after rollout, before creating dedicated probes."""
+    expected, _ = full_matrix_demand(app, tam, controls)
+    sources = {r['source'] for r in tam['relations']} | {controls['listenerSource']}
+    replicas = {(d['metadata']['namespace'], d['metadata']['name']): d['spec'].get('replicas', 1)
+                for d in app if d['kind'] == 'Deployment'}
+    active = [p for p in pods['items'] if p.get('status', {}).get('phase') not in ('Succeeded', 'Failed')]
+    available = {n['metadata']['name']: n['status']['allocatable'] for n in eligible_nodes(nodes)}
+    by_node, seen = {}, set()
+    for w in tam['workloads']:
+        if w['id'] not in sources:
+            continue
+        matched = [p for p in active if p['metadata']['namespace'] == w['namespace']
+                   and all(p['metadata'].get('labels', {}).get(k) == v for k, v in w['matchLabels'].items())]
+        require(len(matched) == replicas[w['namespace'], w['name']], 'Unexpected source count: ' + w['id'])
+        for pod in matched:
+            uid, node = pod['metadata']['uid'], pod['spec'].get('nodeName')
+            require(uid and uid not in seen and node and not pod['metadata'].get('deletionTimestamp'),
+                    'Overlapping, terminating or unassigned source: ' + w['id'])
+            seen.add(uid)
+            by_node[node] = by_node.get(node, 0) + 1
+    require(len(seen) == expected, 'Incomplete source placement')
+    result = {'passed': True, 'probePods': expected, 'nodes': {}}
+    for node, count in sorted(by_node.items()):
+        resident = [p['spec'] for p in active if p['spec'].get('nodeName') == node]
+        limits = available.get(node)
+        row = {'eligible': limits is not None, 'probePods': count, 'occupiedPods': len(resident)}
+        if limits is not None:
+            cpu = sum(pod_request(spec, 'cpu') for spec in resident)
+            memory = sum(pod_request(spec) for spec in resident)
+            row.update(podShortfall=max(0, len(resident) + count - int(limits['pods'])),
+                       cpuShortfallMilli=max(0, cpu + count * 5 - cpu_milli(limits['cpu'])),
+                       memoryShortfallMi=max(0, memory + count * 16 - memory_mi(limits['memory'])))
+        row['passed'] = row['eligible'] and not any(row[k] for k in (
+            'podShortfall', 'cpuShortfallMilli', 'memoryShortfallMi'))
+        result['nodes'][node] = row
+        result['passed'] &= row['passed']
+    return result
+
+
+def resource_preflight(nodes, pods, app, tam, headroom, *, controls):
+    # The benchmark Deployments carry no tolerations for dedicated nodes.
+    ready = eligible_nodes(nodes)
     excluded = {n['metadata']['name'] for n in nodes['items'] if n not in ready and n.get('metadata', {}).get('name')}
     active = [p for p in pods['items'] if p.get('status', {}).get('phase') not in ('Succeeded', 'Failed')
               and p['spec'].get('nodeName') not in excluded]
@@ -378,6 +422,10 @@ class Experiment:
             self.apply(self.data['app']['items'])
             self.kubectl(['rollout', 'status', 'deployment', '-n', self.ns, '--timeout=' + str(self.wait_timeout) + 's'], timeout=self.wait_timeout + 30)
             save(self.out / 'live-inventory.json', self.get(['get', 'pods,services,deployments,endpointslices', '-n', self.ns]))
+            placement = probe_placement(self.get(['get', 'nodes']), self.get(['get', 'pods', '-A']),
+                                        self.data['app']['items'], self.data['tam'], self.data['controls'])
+            save(self.out / 'preflight-probe-placement.json', placement)
+            require(placement['passed'], 'Insufficient node-local capacity for dedicated probes')
             for index in range(self.repeats):
                 # Independently create probe Pods and freeze a fresh revision/inventory each run.
                 result, _ = self.measure('baseline-%02d' % (index + 1), baseline=True)

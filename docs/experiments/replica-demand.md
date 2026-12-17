@@ -53,3 +53,13 @@ python -m scripts.audit_replica_demand demand-local.json
 Compare-Object (Get-Content docs/experiments/replica-demand.json) (Get-Content demand-local.json) -SyncWindow 0
 python -m unittest discover -s tests -p test_replica_demand.py
 ~~~
+
+## Kiểm tra vị trí Pod sau triển khai
+
+Trình chạy trong `netpolguard.experiments.runner` kiểm tra tổng tài nguyên trước khi tạo không gian tên. Sau khi các Deployment sẵn sàng và trước lần đo nền đầu tiên, trình chạy đọc lại danh sách nút và Pod. Với mỗi nguồn trong TAM và nguồn đối chứng, chương trình đếm các bản sao theo nhãn và không gian tên, rồi tính thêm một Pod thăm dò trên chính nút của mỗi bản sao. Một nguồn dùng chung được tính một lần. Cách đặt này theo trường `nodeName` trong [cấu hình Pod thăm dò](../../src/netpolguard/runtime/dedicated.py).
+
+Kết quả `preflight-probe-placement.json` ghi số Pod hiện có, số Pod thăm dò và mức thiếu vị trí, CPU, bộ nhớ trên từng nút có nguồn. Nếu nguồn chưa được gán nút, trùng giữa các bộ chọn hoặc số bản sao khác cấu hình, bước kiểm tra dừng trước khi có bảng kết quả. Nút không đủ điều kiện hoặc thiếu tài nguyên sẽ chặn đo nền. Phép kiểm tra này áp dụng cho trình chạy thực nghiệm kể trên. Trình chạy các khối S2 và dữ liệu đã thu trước đây được giữ nguyên.
+
+**Kiểm thử ngoại tuyến.** Dùng các Deployment Train Ticket hiện tại, giả lập hai nút trống có giới hạn 110 Pod, 8 CPU và 12 GiB mỗi nút. Khi 68 Pod ứng dụng và ba Pod hỗ trợ đều nằm trên nút thứ nhất, 40 Pod thăm dò nâng nhu cầu lên 111 vị trí. Tổng sức chứa hai nút đủ nhưng nút thứ nhất thiếu một vị trí. Khi gán xen kẽ các Pod theo thứ tự cấu hình giữa hai nút, cả hai đều đủ theo yêu cầu khai báo. Xem [kiểm thử vị trí](../../tests/test_replica_demand.py). Chưa có kết quả chạy Train Ticket trên cụm từ phép kiểm thử này.
+
+Kết quả là ảnh chụp tại thời điểm kiểm tra. Pod chưa được phân nút vẫn tính trong dự toán tổng nhưng chưa thể gán chi phí cho một nút cụ thể. Thay đổi tải, cấp phát IP, giới hạn không gian tên và bộ nhớ sử dụng thực tế có thể làm quá trình tạo Pod thất bại dù dự toán đạt.
