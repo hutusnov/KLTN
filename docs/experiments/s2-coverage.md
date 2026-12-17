@@ -1,0 +1,30 @@
+# RQ2 – S2 thực sự kiểm tra những quan hệ nào?
+
+Trong ba vòng đo nhỏ, mỗi ca đều chọn lại cùng hai quan hệ qua các vòng. Cả 18 ca chỉ tác động đến hai dịch vụ đích. Hợp các tập được chọn trong mỗi vòng gồm **4 trong 48 quan hệ**. Kết quả phát hiện đúng chiều 16/16 lượt sai lệch mỗi vòng vì thế chỉ phản ánh phạm vi thay đổi đã thử.
+
+| Ứng dụng và mã | Nguồn → đích | TCP | Kỳ vọng | Lượt được chọn mỗi vòng | Lượt sai lệch theo toàn ma trận |
+|---|---|---:|---|---:|---:|
+| TeaStore r010 | teastore-webui → teastore-auth | 8080 | Cho phép | 9 | 6 |
+| TeaStore r015 | npg-outsider → teastore-auth | 8080 | Từ chối | 9 | 2 |
+| Online Boutique r008 | frontend → adservice | 9555 | Cho phép | 9 | 6 |
+| Online Boutique r017 | npg-outsider → adservice | 9555 | Từ chối | 9 | 2 |
+
+## Ba cách đếm
+
+- **Theo ca**, mỗi vòng có 18 × 48 = 864 tổ hợp ca và quan hệ. S2 đo 36 tổ hợp (4,17%), gồm 16 sai lệch và 20 khớp. 828 tổ hợp còn lại chưa được S2 thử. Chỉ toàn ma trận cung cấp kết quả quan sát cho chúng.
+- **Theo quan hệ riêng biệt**, 4/48 quan hệ (8,33%) được S2 đo ít nhất một lần mỗi vòng. Còn 44 quan hệ chưa được S2 chọn trong ba vòng. Khi kiểm tra nền, hoàn nguyên và chạy toàn ma trận, phạm vi đo khác với S2.
+- **Theo lần kết nối**, S2 thực hiện 72 lần thử chính so với 1.494 của toàn ma trận mỗi vòng. Tỷ lệ giảm 95,18% tính theo số lần thử giữa các Pod. Một quan hệ có thể tạo nhiều lần thử khi có nhiều bản sao.
+
+Lặp lại cùng 18 ca giúp quan sát độ ổn định theo lần chạy. Để kiểm tra khả năng áp dụng ngoài hai dịch vụ này, cần thay đổi đích, nguồn và phạm vi chính sách. Không dùng kết quả mô phỏng để thay cho lần đo trên cụm. Giữ riêng các vòng khi phân tích thời gian và tách khỏi bộ 180 cặp S1.
+
+## Tái lập
+
+Chạy từ thư mục gốc sau khi cài dự án. Các đối số sau tên tệp đầu ra là thư mục đã giải nén chứa block.json. Dùng cả hai phần vòng 3. Chỉ lấy các cặp đã xác minh có trong bảng công bố. Lượt gián đoạn được mô tả ở [vòng 3](s2-small-r23/README.md).
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.coverage_s2_small coverage-local.json ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out
+git diff --no-index --ignore-cr-at-eol docs/experiments/s2-coverage.json coverage-local.json
+```
+
+[Chi tiết theo ca và vòng](s2-coverage.json) · [Chương trình kiểm tra](../../scripts/coverage_s2_small.py) · [Vòng 1](s2-small-r1/README.md)

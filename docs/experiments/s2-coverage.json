@@ -1,0 +1,172 @@
+{
+  "relations": {
+    "online-boutique/r008": {
+      "destination": "adservice",
+      "expected": "allow",
+      "id": "r008",
+      "port": 9555,
+      "protocol": "TCP",
+      "source": "frontend"
+    },
+    "online-boutique/r017": {
+      "destination": "adservice",
+      "expected": "deny",
+      "id": "r017",
+      "port": 9555,
+      "protocol": "TCP",
+      "source": "npg-outsider"
+    },
+    "teastore/r010": {
+      "destination": "teastore-auth",
+      "expected": "allow",
+      "id": "r010",
+      "port": 8080,
+      "protocol": "TCP",
+      "source": "teastore-webui"
+    },
+    "teastore/r015": {
+      "destination": "teastore-auth",
+      "expected": "deny",
+      "id": "r015",
+      "port": 8080,
+      "protocol": "TCP",
+      "source": "npg-outsider"
+    }
+  },
+  "rounds": {
+    "1": {
+      "caseRelations": 864,
+      "distinctMeasured": 4,
+      "distinctNeverSelected": 44,
+      "measured": 36,
+      "omittedDrifts": {},
+      "referenceDrifts": {
+        "online-boutique/r008": 6,
+        "online-boutique/r017": 2,
+        "teastore/r010": 6,
+        "teastore/r015": 2
+      },
+      "selectionCounts": {
+        "online-boutique/r008": 9,
+        "online-boutique/r017": 9,
+        "teastore/r010": 9,
+        "teastore/r015": 9
+      },
+      "untested": 828
+    },
+    "2": {
+      "caseRelations": 864,
+      "distinctMeasured": 4,
+      "distinctNeverSelected": 44,
+      "measured": 36,
+      "omittedDrifts": {},
+      "referenceDrifts": {
+        "online-boutique/r008": 6,
+        "online-boutique/r017": 2,
+        "teastore/r010": 6,
+        "teastore/r015": 2
+      },
+      "selectionCounts": {
+        "online-boutique/r008": 9,
+        "online-boutique/r017": 9,
+        "teastore/r010": 9,
+        "teastore/r015": 9
+      },
+      "untested": 828
+    },
+    "3": {
+      "caseRelations": 864,
+      "distinctMeasured": 4,
+      "distinctNeverSelected": 44,
+      "measured": 36,
+      "omittedDrifts": {},
+      "referenceDrifts": {
+        "online-boutique/r008": 6,
+        "online-boutique/r017": 2,
+        "teastore/r010": 6,
+        "teastore/r015": 2
+      },
+      "selectionCounts": {
+        "online-boutique/r008": 9,
+        "online-boutique/r017": 9,
+        "teastore/r010": 9,
+        "teastore/r015": 9
+      },
+      "untested": 828
+    }
+  },
+  "selectedByCase": {
+    "online-boutique/equivalent-peer": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "online-boutique/extra-open-rule": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "online-boutique/extra-peer": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "online-boutique/missing-app-policy": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "online-boutique/missing-rule": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "online-boutique/peer-mismatch": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "online-boutique/port-mismatch": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "online-boutique/protocol-mismatch": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "online-boutique/target-mismatch": [
+      "online-boutique/r008",
+      "online-boutique/r017"
+    ],
+    "teastore/equivalent-peer": [
+      "teastore/r010",
+      "teastore/r015"
+    ],
+    "teastore/extra-open-rule": [
+      "teastore/r010",
+      "teastore/r015"
+    ],
+    "teastore/extra-peer": [
+      "teastore/r010",
+      "teastore/r015"
+    ],
+    "teastore/missing-app-policy": [
+      "teastore/r010",
+      "teastore/r015"
+    ],
+    "teastore/missing-rule": [
+      "teastore/r010",
+      "teastore/r015"
+    ],
+    "teastore/peer-mismatch": [
+      "teastore/r010",
+      "teastore/r015"
+    ],
+    "teastore/port-mismatch": [
+      "teastore/r010",
+      "teastore/r015"
+    ],
+    "teastore/protocol-mismatch": [
+      "teastore/r010",
+      "teastore/r015"
+    ],
+    "teastore/target-mismatch": [
+      "teastore/r010",
+      "teastore/r015"
+    ]
+  }
+}
