@@ -30,7 +30,31 @@ def describe(pairs):
             "noReferenceDriftPairs": sum(not p["referenceDrift"] for p in pairs)}
 
 
-def collect(plan, folders):
+def interrupted_prefix(root, rows, apps):
+    """Accept only consecutive verified trials before a documented restoration failure."""
+    check(not (root / "complete.json").exists(), "Block already completed")
+    verified = [i for i, row in enumerate(rows)
+                if (root / ("case%02d" % row["index"]) / "verified.json").is_file()]
+    n = len(verified)
+    check(0 < n < len(rows) and verified == list(range(n)), "Invalid verified prefix")
+    failed = rows[n]
+    folder = root / ("case%02d" % failed["index"])
+    check(read(folder / "order.json") == failed, "Interrupted order mismatch")
+    expected = {"case%02d" % r["index"] for r in rows[:n+1]}
+    check({p.name for p in root.glob("case*")} == expected, "Unexpected trial directories")
+    failures = {}
+    for app in apps:
+        path = folder / "restored" / app / "evidence.json"
+        if path.exists():
+            evidence = read(path)
+            if evidence.get("status") == "failed" and evidence.get("error"):
+                failures[app] = evidence["runId"]
+    check(failures, "Missing restoration failure evidence")
+    return rows[:n], {"round": failed["round"], "index": failed["index"], "case": failed["key"],
+                      "verifiedPrefix": n, "failedRestorationRuns": failures}
+
+
+def collect(plan, folders, *, interrupted=()):
     tams = {a: d["tam"] for a, d in plan["inputs"].items()}
     runs, seen, pairs = set(), set(), []
     environment = None
@@ -47,11 +71,15 @@ def collect(plan, folders):
             labels, _, _ = measure(folder / app, tam, build_plan(tam), plan["before"])
             check(set(labels.values()) == {"match"}, "Unmatched baseline or restoration")
 
+    excluded = []
+    check(set(interrupted).issubset(folders), "Unknown interrupted block")
     for root in folders:
         block = read(root / "block.json")
         rows = block["rows"]
-        done = read(root / "complete.json")
-        check(rows and done["pairs"] == len(rows) and done["end"] >= block["start"], "Incomplete block")
+        check(rows, "Empty block")
+        if root not in interrupted:
+            done = read(root / "complete.json")
+            check(done["pairs"] == len(rows) and done["end"] >= block["start"], "Incomplete block")
         check(read(root / "before.json") == plan["before"], "Baseline changed")
         nodes = read(root / "nodes.json")["items"]
         check(len(nodes) == 1, "Expected one node")
@@ -67,6 +95,9 @@ def collect(plan, folders):
         round_rows = [r for r in plan["schedule"] if r["round"] == rows[0]["round"]]
         check(any(rows == round_rows[i:i + len(rows)] for i in range(len(round_rows))),
               "Schedule is not a contiguous block")
+        if root in interrupted:
+            rows, failure = interrupted_prefix(root, rows, tams)
+            excluded.append(failure)
         for i in range(3):
             baseline(root / f"baseline{i}")
         for row in rows:
@@ -94,7 +125,7 @@ def collect(plan, folders):
                               if (group := [p for p in pairs if p["app"] == app])},
             "byFirstStrategy": {s: describe(group) for s in (FULL, S2)
                                 if (group := [p for p in pairs if p["order"][0] == s])},
-            "pairs": pairs}
+            **({"excludedAttempts": excluded} if excluded else {}), "pairs": pairs}
 
 
 def order_diagnostic(pairs):
@@ -162,8 +193,10 @@ if __name__ == "__main__":
     parser.add_argument("folders", nargs="+", type=Path)
     parser.add_argument("--verify-round", type=Path)
     parser.add_argument("--order-diagnostic", action="store_true")
+    parser.add_argument("--interrupted", type=Path, action="append", default=[],
+                        help="Also list this block in folders. Require an evidenced failed restoration.")
     args = parser.parse_args()
-    result = collect(prepare(args.profile), args.folders)
+    result = collect(prepare(args.profile), args.folders, interrupted=args.interrupted)
     if args.verify_round:
         verify_round(result, args.verify_round)
     if args.order_diagnostic:

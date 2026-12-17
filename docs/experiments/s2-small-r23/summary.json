@@ -1,0 +1,171 @@
+{
+  "profile": "small",
+  "environment": {
+    "git": "6029999eca6669a81ca7b1d0ac4cebdcf16f0036",
+    "kubernetes": "v1.33.0",
+    "cilium": [
+      "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15"
+    ],
+    "capacity": {
+      "cpu": "4",
+      "ephemeral-storage": "29378688Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "16078328Ki",
+      "pods": "110"
+    },
+    "kubelet": "v1.33.0"
+  },
+  "scheduleComplete": false,
+  "overall": {
+    "pairs": 36,
+    "attempts": {
+      "full-matrix": 2988,
+      "change-aware": 144
+    },
+    "probeReductionPct": 95.18072289156626,
+    "medianWallReductionPct": 80.86362207657385,
+    "slowerPairs": 0,
+    "targetWindows": 36,
+    "skippedTargetWindows": 0,
+    "medianTargetWindowReductionPct": 85.50231355338892,
+    "referenceDrifts": 32,
+    "directionHits": 32,
+    "sameDirectionRecall": 1.0,
+    "omittedDrifts": 0,
+    "disagreements": 0,
+    "noReferenceDriftPairs": 4
+  },
+  "byApplication": {
+    "teastore": {
+      "pairs": 18,
+      "attempts": {
+        "full-matrix": 1494,
+        "change-aware": 108
+      },
+      "probeReductionPct": 92.7710843373494,
+      "medianWallReductionPct": 76.02928002406026,
+      "slowerPairs": 0,
+      "targetWindows": 18,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 83.56294663148476,
+      "referenceDrifts": 16,
+      "directionHits": 16,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 2
+    },
+    "online-boutique": {
+      "pairs": 18,
+      "attempts": {
+        "full-matrix": 1494,
+        "change-aware": 36
+      },
+      "probeReductionPct": 97.59036144578313,
+      "medianWallReductionPct": 82.85649382955359,
+      "slowerPairs": 0,
+      "targetWindows": 18,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.66878622476261,
+      "referenceDrifts": 16,
+      "directionHits": 16,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 2
+    }
+  },
+  "byFirstStrategy": {
+    "full-matrix": {
+      "pairs": 18,
+      "attempts": {
+        "full-matrix": 1494,
+        "change-aware": 72
+      },
+      "probeReductionPct": 95.18072289156626,
+      "medianWallReductionPct": 80.86362207657385,
+      "slowerPairs": 0,
+      "targetWindows": 18,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.58056549246172,
+      "referenceDrifts": 16,
+      "directionHits": 16,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 2
+    },
+    "change-aware": {
+      "pairs": 18,
+      "attempts": {
+        "full-matrix": 1494,
+        "change-aware": 72
+      },
+      "probeReductionPct": 95.18072289156626,
+      "medianWallReductionPct": 80.65158288713418,
+      "slowerPairs": 0,
+      "targetWindows": 18,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.47796107754532,
+      "referenceDrifts": 16,
+      "directionHits": 16,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 2
+    }
+  },
+  "excludedAttempts": [
+    {
+      "round": 3,
+      "index": 12,
+      "case": "online-boutique/port-mismatch",
+      "verifiedPrefix": 12,
+      "failedRestorationRuns": {
+        "teastore": "fa40e4f96ee84242bd278faa1551913a"
+      }
+    }
+  ],
+  "missingInThisBatch": 54,
+  "byRound": {
+    "2": {
+      "pairs": 18,
+      "attempts": {
+        "full-matrix": 1494,
+        "change-aware": 72
+      },
+      "probeReductionPct": 95.18072289156626,
+      "medianWallReductionPct": 80.70203978272622,
+      "slowerPairs": 0,
+      "targetWindows": 18,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.58056549246172,
+      "referenceDrifts": 16,
+      "directionHits": 16,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 2
+    },
+    "3": {
+      "pairs": 18,
+      "attempts": {
+        "full-matrix": 1494,
+        "change-aware": 72
+      },
+      "probeReductionPct": 95.18072289156626,
+      "medianWallReductionPct": 80.86362207657385,
+      "slowerPairs": 0,
+      "targetWindows": 18,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.46925526959615,
+      "referenceDrifts": 16,
+      "directionHits": 16,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 2
+    }
+  }
+}
