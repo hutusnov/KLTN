@@ -111,3 +111,11 @@ Chạy lại lệnh audit_remediation_history ở trên với tệp đầu ra m�
 | Tổng | 6 | | 14 | 576 |
 
 Cả 14 lần đo đều tái lập được. Tệp kết quả sau khi đọc JSON trùng với rq3-history.json. Thử đảo kết quả kết nối của một mẫu trong bộ nhớ khiến chương trình từ chối lần đo sau sửa. Các số trên chỉ tính các bước xác minh, loại các bước chuẩn bị và dọn môi trường. Đây là dữ liệu cũ được kiểm tra lại. Chỉ hai lượt theo quy tắc trên TeaStore và Online Boutique có đủ ba lần đo. Bốn lượt nhỏ thiếu phép đo sau khôi phục nên chưa đáp ứng đầy đủ quy trình hiện tại.
+
+## Đọc đề xuất khi duyệt Pull Request
+
+Ở phiên bản mới, khi chạy thủ công bộ `remediation` hoặc `remediation-model` cho một PR đã chọn, kiểm tra số PR và SHA của mã được duyệt trước khi đọc kết quả. Trong gói `aws-lab-<run_id>-<attempt>`, mở `evidence/runtime/remediation/`. Hai tệp `blocked-review.txt` và `open-review.txt` lần lượt trình bày ca thiếu quyền và thừa quyền trong môi trường thử nghiệm. Đây là hai ca dựng sẵn, chưa phải đề xuất cho mọi thay đổi trong PR.
+
+Mỗi tệp gồm lời giải thích, phần khác biệt YAML đã chuẩn hóa và kết quả kiểm tra trước khi hoàn nguyên. Đối chiếu mã băm với `<ca>-proposal/proposal.json`, sau đó xem `<ca>-verified/verification.json` để kiểm tra trạng thái sau hoàn nguyên. Kiểm tra riêng `verification.json` ở thư mục chung cho kết quả toàn bộ đợt và việc xóa không gian tên. Nếu thiếu tệp hoặc có `reviewErrors`, xem dữ liệu gốc và chưa kết luận từ bản tóm tắt. Người duyệt tự quyết định việc sử dụng đề xuất. Trạng thái PR vẫn do bộ kiểm thử hồi quy quyết định.
+
+Các lượt lịch sử trong bảng trên diễn ra trước khi bổ sung tệp đọc nhanh. Cần kiểm tra việc đóng gói trên lần chạy PR tiếp theo.

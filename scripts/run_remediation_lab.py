@@ -12,6 +12,39 @@ except ModuleNotFoundError:
     from run_s2_lab import assess_case
 
 
+def review_text(proposal, result, tam, relation):
+    """Render the isolated verifier's decision without issuing a PR status."""
+    from difflib import unified_diff
+    import yaml
+    from netpolguard.remediation.core import validate_proposal, require
+
+    before, after = validate_proposal(proposal, tam)
+    require(proposal['targetRelationId'] == relation, 'Unexpected review target')
+    require(result.get('candidateSha256') == proposal['afterSha256']
+            and result.get('targetRelationId') == relation, 'Verification binding mismatch')
+    def lines(policy):
+        return yaml.safe_dump(policy, allow_unicode=True, sort_keys=True).splitlines(True)
+    diff = ''.join(unified_diff(lines(before), lines(after), 'before.yaml', 'after.yaml'))
+    fields = [('apiAccepted', 'API tiếp nhận'), ('targetFixed', 'Đã sửa sai lệch'),
+              ('completeEvidence', 'Đủ quan sát'), ('allIntentRestored', 'Khớp toàn bộ TAM'),
+              ('restored', 'Đã hoàn nguyên chính sách'), ('restoredStateProbed', 'Đã đo lại'),
+              ('restoredStateMatches', 'Khôi phục đúng trạng thái ban đầu')]
+    checks = [f"{label}: " + ('Có' if result.get(key) is True else 'Chưa xác nhận')
+              for key, label in fields]
+    verified = (result.get('accepted') is True and result.get('status') == 'verified-suggestion'
+                and result.get('exitCode') == 0 and result.get('newDrift') == []
+                and all(result.get(key) is True for key, _ in fields))
+    return '\n'.join([
+        'Đề xuất trong môi trường thử nghiệm. Cần người duyệt. Không tự động áp dụng.',
+        f"Quan hệ: {relation} ({proposal['targetClassification']})",
+        f"Phương pháp: {proposal['method']}",
+        f"SHA-256: {proposal['afterSha256']}",
+        'Kết quả: ' + ('Đã xác minh' if verified else 'Chưa xác minh thành công'),
+        *checks, 'Sai lệch mới: ' + json.dumps(result.get('newDrift'), ensure_ascii=False),
+        '', 'Giải thích của bên đề xuất (dữ liệu đầu vào):',
+        json.dumps(proposal['explanation'], ensure_ascii=False), '', diff])
+
+
 def copy_reviewed_proposal(root, case, relation, destination, tam_path):
     from netpolguard.documents import load_document
     from netpolguard.remediation.core import validate_proposal, policy, digest, require
@@ -75,8 +108,20 @@ def main():
                     ['--oam', str(observed / 'oam.json'), '--policy', str(fixture / (case + '.yaml')),
                      '--relation', relation, '--output', str(proposal)], 'propose-' + case)
             verified = out / (case + '-verified')
-            run([sys.executable, '-m', 'netpolguard.remediation', 'verify'] + common + runtime +
-                ['--proposal', str(proposal / 'proposal.json'), '--output', str(verified)], 'verify-' + case)
+            try:
+                run([sys.executable, '-m', 'netpolguard.remediation', 'verify'] + common + runtime +
+                    ['--proposal', str(proposal / 'proposal.json'), '--output', str(verified)], 'verify-' + case)
+            finally:
+                # A presentation failure must not change the verifier's decision.
+                try:
+                    from netpolguard.documents import load_document
+                    text = review_text(load_document(proposal / 'proposal.json'),
+                                       load_document(verified / 'verification.json'),
+                                       load_document(fixture / 'tam.yaml'), relation)
+                    with (out / (case + '-review.txt')).open('x', encoding='utf-8') as review:
+                        review.write(text)
+                except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                    report.setdefault('reviewErrors', {})[case] = str(exc)
             result = json.loads((verified / 'verification.json').read_text())
             report['cases'].append({'case': case, 'accepted': result['accepted'], 'restored': result['restored']})
         report['passed'] = len(report['cases']) == 2 and all(c['accepted'] and c['restored'] for c in report['cases'])
