@@ -8,7 +8,37 @@ Hai không gian tên có 35 và 33 Pod sẵn sàng trước khi đo, gồm 32 Po
 
 Lệnh gốc yêu cầu 18 cặp. Sau lượt nền đầu tiên và trước khi thử bất kỳ thay đổi nào, nhóm giới hạn đợt này ở mười cặp đầu theo lịch để dành thời gian khôi phục trong giới hạn tám giờ. Mỗi cặp có một lần kiểm tra toàn ma trận, một lần chạy S2 và một lần kiểm tra toàn ma trận sau khôi phục. Với 18 cặp, riêng 36 lần toàn ma trận và ba lượt nền đã cần khoảng 9,72 giờ nếu mỗi lượt kéo dài như lần đầu.
 
-## Quy tắc tiếp nhận dữ liệu
+## Kết quả tạm thời ngày 18/12
+
+Máy đã tắt sau khoảng bốn giờ. EC2 ghi Client.InstanceInitiatedShutdown. Chưa xác định tiến trình yêu cầu tắt. Lịch tắt dự phòng lúc 07:36 chưa tới hạn. Lần xác nhận này chưa có dấu hiệu cho thấy máy đã tới điểm dừng trước ca thứ 11.
+
+Ba lượt nền khớp toàn bộ 48 quan hệ trong 897,174 giây, 856,800 giây và 857,849 giây. Đã tải về sáu cặp có kết quả xác minh và ba lượt nền. [Kiểm tra lại](s2-medium-fragments.json) cho 42 mã lượt đo khác nhau, gồm 6 bản ghi nền và 36 bản ghi của hai chiến lược cùng bước khôi phục trên hai ứng dụng. Sáu cặp có cùng sai lệch ở cả hai chiến lược, gồm năm thiếu quyền và một thừa quyền. Mỗi lần khôi phục đã xuất đều khớp 48/48 quan hệ. Các ca TeaStore tập trung vào cùng một quan hệ. Không suy rộng ra toàn bộ vòng.
+
+| Ca | Toàn ma trận (giây) | S2 (giây) | Lần thử chính | Giảm thời gian toàn nhánh |
+|---|---:|---:|---:|---:|
+| teastore/missing-rule | 897,94 | 177,58 | 473 → 42 | 80,22% |
+| online-boutique/target-mismatch | 859,56 | 53,04 | 473 → 6 | 93,83% |
+| teastore/target-mismatch | 895,58 | 180,66 | 473 → 42 | 79,83% |
+| teastore/protocol-mismatch | 901,77 | 178,74 | 473 → 42 | 80,18% |
+| teastore/missing-app-policy | 899,71 | 179,84 | 473 → 42 | 80,01% |
+| online-boutique/extra-open-rule | 860,46 | 45,88 | 473 → 6 | 94,67% |
+
+Chưa có block.json, thông tin môi trường đầy đủ, operations.jsonl và nhật ký kết thúc trong gói đã tải. Chưa xác minh trạng thái chính sách khi máy tắt. Sáu cặp này chưa được đưa vào tổng hợp chính thức. Còn 84 vị trí chưa có dữ liệu tải về. Khi được phép mở lại máy, cần lấy thư mục gốc trước khi thay đổi cụm, kiểm tra ca tiếp theo, đối chiếu chính sách nền và tìm bộ hẹn giờ trong máy. Không chạy lại ca đã đủ bằng chứng.
+
+### Tái lập sáu cặp từ bản lưu cục bộ
+
+Gói NetPolGuard-S2-medium-R1-partial06.zip có SHA-256 `a79bc6a23fa74cb5625d81ea631fdaee76219a01a0bce0276ba82d845cf0f3e9`. Đặt gói ở thư mục gốc mã nguồn, dùng thư mục đích mới.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m scripts.extract_s2 NetPolGuard-S2-medium-R1-partial06.zip docs/experiments/s2-medium-partial06.sha256 review-medium
+python -m scripts.replay_medium_fragments review-medium/out
+```
+
+## Điểm dừng dự kiến chưa đạt
+
+Quy trình sau không áp dụng cho sáu cặp đã tải.
+
 
 Chương trình chạy cũ tạo thư mục từng ca trước khi thay đổi chính sách. Nhóm tạo trước thư mục `out/case10` với một tệp đánh dấu `budget-stop` chứa thời điểm UTC tính bằng giây Unix. Khi đến đây, thao tác tạo thư mục phải dừng với FileExistsError trước khi áp dụng thay đổi thứ 11. Giữ nguyên lỗi trong run.log và trạng thái lệnh từ xa. Không ghi complete.json cho đợt thiếu ca.
 
