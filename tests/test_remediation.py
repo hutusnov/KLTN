@@ -6,6 +6,8 @@ import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
 
+from netpolguard.diff import compare
+from netpolguard.runtime.runner import to_oam
 from netpolguard.documents import load_document
 from netpolguard.remediation.core import candidate, digest, policy, propose_rule, validate_proposal
 from netpolguard.remediation.verify import verify, verdict
@@ -155,14 +157,32 @@ class RemediationTests(unittest.TestCase):
                     labels['frontend-to-api'] = 'under-permission'
                 if restored and rollback == 'extra-drift':
                     labels[next(k for k in labels if k != 'frontend-to-api')] = 'over-permission'
-                code = int('under-permission' in labels.values())
-                report = {'exitCode': code, 'executionMode': 'runtime', 'runtimeExecuted': True,
-                    'runtimeStatus': 'complete', 'orchestration': {'exitCode': code}, 'strategy': 'full-matrix',
-                    'summary': {'totalRelations': 3, 'fullyObservedRelations': 3, 'untested': 0, 'inconclusive': 0},
-                    'relations': [{'relationId': k, 'classification': v} for k, v in labels.items()]}
-                report.update(tamSha256=proposal['tamSha256'], runId=path.name)
+                def pods(key):
+                    return {r[key]: [dict(name=r[key], namespace=ns, uid=r[key], ip='10.0.0.1',
+                                          node='n', labels={})] for r in tam['relations']}
+
+                config = dict(attempts=3, timeoutSeconds=1, retryIntervalSeconds=0, settleSeconds=0)
+                evidence = dict(runId=path.name, sourceInventory=pods('source'),
+                                originalInventory=pods('destination'))
+                oam = to_oam(tam, evidence, config)
+                for r, probe in zip(tam['relations'], oam['plan'], strict=True):
+                    allow = (r['expected'] == 'allow') == (labels[r['id']] == 'match')
+                    for i in range(1, 4):
+                        oam['attempts'].append(dict(probeId=probe['id'], number=i,
+                            startedAt='2026-10-13T12:00:00Z', finishedAt='2026-10-13T12:00:01Z',
+                            outcome='connected' if allow else 'timeout', reason='fixture',
+                            checks=dict(workloadsReady=True, policySettled=True,
+                                        controlsHealthy=True, listenerVerified=True)))
+                report = compare(tam, oam)
+                code = report['exitCode']
+                report.update(executionMode='runtime', runtimeExecuted=True,
+                              runtimeStatus='complete', orchestration={'exitCode': code})
+                if rollback == 'mismatch-' + path.name:
+                    oam['attempts'][0]['checks']['controlsHealthy'] = False
+                (path / 'oam.json').write_text(json.dumps(oam))
                 if restored and rollback == 'reused':
-                    report['runId'] = 'before'
+                    report['runId'] = oam['metadata']['runId'] = 'run-before'
+                    (path / 'oam.json').write_text(json.dumps(oam))
                 if restored and rollback == 'missing':
                     report['relations'].pop()
                 (path / 'report.json').write_text(json.dumps(report))
@@ -194,6 +214,15 @@ class RemediationTests(unittest.TestCase):
                                 'lab', 'lab-config', root / 'result')
             self.assertTrue((root / 'result/verification.json').exists())
         return result, mutations
+
+    def test_verifier_rejects_report_inconsistent_with_observations(self):
+        for stage in ('before', 'after', 'restored'):
+            with self.subTest(stage=stage):
+                result, changes = self.exercise_verifier(rollback='mismatch-' + stage)
+                self.assertFalse(result['accepted'])
+                self.assertEqual(len(changes), 0 if stage == 'before' else 2)
+                field = 'restoreError' if stage == 'restored' else 'error'
+                self.assertIn('OAM replay differs', result[field])
 
     def test_verifier_restores_original_after_success(self):
         result, changes = self.exercise_verifier()

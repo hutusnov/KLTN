@@ -92,3 +92,9 @@ python -m unittest discover -s tests -p 'test_*remediation*.py'
 Ngày 17/12/2026, nhóm đối chiếu phản hồi khi áp dụng bản vá (apply-candidate.txt) với chính sách đọc sau khi thăm dò (post-probe-policy.txt). Ở cả hai ca trên, UID trùng với đối tượng ban đầu, resourceVersion giữ nguyên giữa hai lần đọc và nội dung chính sách khớp mã băm của bản vá. Đây là kiểm tra bổ sung trên hai ca theo quy tắc đã lưu, không tăng số ca và không xác nhận cho các đề xuất của mô hình.
 
 Trong bộ kiểm chứng cập nhật, nếu phiên bản chính sách đích thay đổi giữa hai mốc này, kết quả không được chấp nhận, kể cả khi chỉ thay đổi chú thích. Khi hoàn tác, chương trình giữ siêu dữ liệu hiện tại và khôi phục đặc tả ban đầu. Nếu đối tượng đã được tạo lại hoặc đặc tả khác cả bản gốc lẫn bản vá, chương trình từ chối ghi đè và ghi lỗi để người vận hành xử lý. Các tình huống thay đổi đồng thời mới được kiểm thử bằng phản hồi giả lập trong test_remediation.py.
+
+### Đối chiếu báo cáo với từng lần thăm dò
+
+Ở ba bước trước khi sửa, sau khi sửa và sau khi khôi phục, bộ xác minh đọc lại oam.json và tính lại kết quả bằng cùng TAM. Mỗi phép thăm dò được cấu hình ba lần thử. Nếu kết quả tính lại khác report.json, bản vá không được công nhận. Sai khác trước khi sửa ngăn áp dụng bản vá. Sai khác sau khi sửa vẫn dẫn đến bước khôi phục theo các điều kiện an toàn nêu trên. Sai khác trong lần đo cuối khiến trạng thái kết nối sau khôi phục chưa được xác nhận.
+
+Kiểm thử test_verifier_rejects_report_inconsistent_with_observations mô phỏng một lần kiểm tra đối chứng không đạt trong OAM trong khi báo cáo vẫn giữ kết quả cũ. Kiểm thử bao phủ cả ba bước. Phép tính lại kiểm tra sự nhất quán của hai tệp cùng nguồn, chưa xác thực độc lập dữ liệu gốc hoặc phát hiện thay đổi ngoài TAM. Kết quả lịch sử giữ nguyên.

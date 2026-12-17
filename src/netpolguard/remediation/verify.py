@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from ..diff import compare
 from ..documents import load_document
 from .core import require, policy, digest, validate_proposal
 
@@ -97,6 +98,11 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                  '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3'],
                 'probe-' + name, timeout=900, allow_drift=True)
         report = load_document(out / name / 'report.json')
+        oam = load_document(out / name / 'oam.json')
+        replay = compare(tam, oam)
+        require(replay['exitCode'] in (0, 1) and oam['config']['attempts'] == 3
+                and all(report.get(k) == v for k, v in replay.items()),
+                'OAM replay differs from runtime report: ' + name)
         check_measurement(report, tam, proposal, runs, commands[-1]['exitCode'], name)
         return report
 
