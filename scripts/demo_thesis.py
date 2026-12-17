@@ -195,6 +195,10 @@ def s2_totals():
     coverage = read(DOCS / "s2-coverage.json")
     labels = read(DOCS / "s2-labels.json")
     check(labels["mainEvaluationEligible"] is False, "Expected preliminary labels")
+    static = read(DOCS / "npguard-comparison.json")
+    predictions = {r["case"]: r["static"] for r in static}
+    check(len(predictions) == len(static) == 18, "NP-Guard cases")
+    agreements = []
     previous = {}
     for n in range(1, 6):
         path = DOCS / ("s2-small-r1/pairs.csv" if n == 1 else
@@ -216,6 +220,10 @@ def s2_totals():
         else:
             example_rows = rows
         previous = first
+        check(first.keys() == predictions.keys(), "NP-Guard case mismatch")
+        agreements.append(sum(
+            predictions[r["case"]] == {key: value for key, value in json.loads(r["referenceDrift"]).items()
+                                       if key != "teastore/r008"} for r in rows))
         reductions = {}
         controls = 0
         for r in rows:
@@ -232,13 +240,18 @@ def s2_totals():
         for app in ("teastore", "online-boutique"):
             group = [v for k, v in reductions.items() if k.startswith(app + "/")]
             check(len(group) == 9, "S2 application")
-            print(f"    {app}: {median(group):.2f}%")
+            windows = [100 * (1 - float(r["s2TargetWindow"]) / float(r["fullTargetWindow"]))
+                       for r in rows if r["case"].startswith(app + "/")]
+            print(f"    {app}: toàn nhánh {median(group):.2f}%, thăm dò ứng dụng bị sửa {median(windows):.2f}%")
         check(controls == 2, "S2 controls")
         skipped, matches, hits = check_coverage(rows, coverage, labels["rounds"][str(n)])
     print("  Mỗi vòng: 16 ca có cùng sai lệch với toàn ma trận, 2 ca đối chứng.")
     print("  90 cặp từ 18 ca lặp lại. Vòng 3 chỉ tính lượt đo lại hoàn chỉnh của ca bị ngắt.")
     print(f"  Mỗi vòng có 18 × 48 = 864 lượt quan hệ. S2 đo {hits + matches} lượt"
           f" ({hits} sai lệch, {matches} khớp), còn {skipped} lượt chưa thử.")
+    print("  NP-Guard so với toàn ma trận trên 47/48 quan hệ. Loại kết nối nội bộ TeaStore r008.")
+    print("  Số ca trùng tập và chiều sai lệch theo vòng:", ", ".join(f"{x}/18" for x in agreements))
+    print("  Cùng 18 ca lặp lại. Đối chiếu tĩnh không thay thế rà soát nhãn độc lập.")
     print("  Qua năm vòng, S2 chỉ chọn 4/48 quan hệ khác nhau trên hai dịch vụ đích.")
     print("  Một quan hệ có thể cần nhiều lần kết nối giữa các bản sao Pod.")
     return example_rows

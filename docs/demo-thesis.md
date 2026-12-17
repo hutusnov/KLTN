@@ -64,6 +64,14 @@ Cùng lỗi xóa quy tắc ở TeaStore, lần này toàn ma trận mất 197,21
 
 Trong 18 cặp quy mô nhỏ ở vòng đầu, S2 giảm từ 1.494 xuống 72 lần thử chính. Tính mức giảm thời gian trên từng cặp rồi lấy trung vị được 80,57%. Hai chiến lược ghi nhận cùng sai lệch ở 16 ca và cùng không ghi nhận sai lệch ở 2 ca đối chứng. Chưa đủ năm vòng. Không lấy thời gian S1 của đợt trước làm mốc cho S2.
 
+## Đối chiếu với NP-Guard trong Demo-RQ2.cmd
+
+Khi trình bày vòng 1, chỉ vào dòng TeaStore. Trung vị giảm thời gian thăm dò riêng TeaStore là 83,56%. Khi tính toàn nhánh, mức giảm còn 76,19% vì phải chuẩn bị, chạy cả hai ứng dụng và dọn dẹp. Đây là hai khoảng thời gian khác nhau. Chương trình tính lại từ từng cặp trong CSV.
+
+Ở cuối phần S2, giải thích rằng nhóm dùng danh sách kết nối NP-Guard đã lưu để dự đoán sai lệch, sau đó đối chiếu với kết quả toàn ma trận. Mỗi vòng có 18/18 ca khớp cả vị trí và chiều trên 47 quan hệ. TeaStore r008 là kết nối nội bộ cùng thành phần nên chỉ loại khỏi đối chiếu tĩnh. Dòng 4/48 mô tả số quan hệ khác nhau mà S2 chọn qua năm vòng. Hai con số trả lời hai câu hỏi khác nhau.
+
+Nếu giảng viên hỏi liệu kiểm tra tĩnh đã đủ, kết quả trên bộ này cho thấy hai cách cùng phát hiện các sai lệch quan sát được. Phép đo bổ sung bằng chứng về kết nối thực tế ở thời điểm thử. Chưa có cơ sở khẳng định phương pháp nào phát hiện tốt hơn.
+
 ## Cách trình bày năm vòng S2
 
 Mở Demo-RQ2.cmd. Phần đầu dùng dữ liệu S1. Khi đến phần S2, đọc riêng trung vị giảm thời gian của mỗi vòng. Cả năm vòng đều đo lại cùng 18 ca. Mỗi vòng có chín ca TeaStore và chín ca Online Boutique. Mỗi ứng dụng chỉ thay đổi chính sách tại một dịch vụ. Không suy rộng kết quả cho mọi ứng dụng.
