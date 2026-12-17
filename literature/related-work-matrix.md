@@ -34,6 +34,8 @@ Rút gọn ngày 02/10/2026 từ lần rà soát 28/09/2026. Mục tiêu: xác �
 
 **Nguồn công cụ cần đối chiếu thêm:** Cyclonus có test nhiều bước và CI; NetAssert có kỳ vọng khai báo riêng; KEP-1611 có ma trận expected/observed. Vì vậy không tuyên bố intent, TAM/OAM, probing hoặc CI tự thân là mới. Nguồn: [Cyclonus — Understanding a test case / truth tables](https://github.com/mattfenwick/cyclonus/blob/12f646fbd7d348dedb538e4bb7f076e4d927d7a6/docs/test-runs.md), [Kubernetes — Results](https://kubernetes.io/blog/2021/04/20/defining-networkpolicy-conformance-cni-providers/#results), [NetAssert — test-cases.yaml](https://github.com/controlplaneio/netassert/blob/b320654a469918bd326bbf0da09c02337f0a7915/e2e/manifests/test-cases.yaml), [KEP-1611 — Goals / Implementation History](https://www.kubernetes.dev/resources/keps/1611/). Đây là tài liệu upstream, không thay thế đánh giá độc lập.
 
+**Đối chứng phần mềm bổ sung.** [NP-Guard netpol-analyzer v1.4.4](https://github.com/np-guard/netpol-analyzer/blob/v1.4.4/README.md#list-command) liệt kê kết nối được phép từ cấu hình (List command) và so sánh hai thư mục cấu hình (Diff command). Nhóm dùng list trên từng phiên bản, sau đó đối chiếu với TAM. Trong [18 ca đã đo](../docs/experiments/npguard-comparison.md), phân tích tĩnh và toàn ma trận cho cùng tập sai lệch trên 47/48 quan hệ có thể đối chiếu. Chưa có bằng chứng thăm dò phát hiện thêm lỗi trên tập này.
+
 ## 3. Trọng tâm phù hợp với NetPolGuard
 
 1. **RQ1:** phát hiện đúng over/under-permission theo TAM, đánh giá bằng mutation có ground truth độc lập.
@@ -62,4 +64,4 @@ Trong các nguồn đã rà soát, chưa tìm thấy đánh giá trực tiếp t
 
 Trích P4 dùng bản cục bộ 16 trang; bản tác giả P4b có số trang khác. P7 có một trang bìa repository. Kano TNSM 2023 (P8b) chỉ xác minh metadata, không dùng làm bằng chứng tính năng. Không gán kết quả giữa các phiên bản.
 
-[Bằng chứng chi tiết và liên kết PDF](notes/related-work-evidence-2026-09-28.md) giữ tác giả, phiên bản nguồn, trích dẫn mở rộng, T1–T5 và đặc tả K1. [Nhật ký tìm kiếm](notes/search-log-2026-09-28.md) ghi truy vấn và giới hạn lựa chọn tài liệu. Các công cụ chưa được chạy lại trong khảo sát này.
+[Bằng chứng chi tiết và liên kết PDF](notes/related-work-evidence-2026-09-28.md) giữ tác giả, phiên bản nguồn, trích dẫn mở rộng, T1–T5 và đặc tả K1. [Nhật ký tìm kiếm](notes/search-log-2026-09-28.md) ghi truy vấn và giới hạn lựa chọn tài liệu. Khảo sát ban đầu không chạy lại các công cụ. Đối chứng NP-Guard được thực hiện riêng ngày 17/12/2026.
