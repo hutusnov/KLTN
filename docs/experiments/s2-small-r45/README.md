@@ -41,3 +41,18 @@ SHA-256 của hai ZIP theo thứ tự vòng 4 và 5
 802ADB1A7AAA30DDC2410F970067CFA51D23D5F9BBC3278EE98D4A6C7DF2A296
 9D20E881DFFB8488C81F54516867350E3494F3EACF56A90DACF1A47AF8A8BA49
 ```
+
+## Độ nhạy theo thứ tự chạy
+
+Mỗi vòng có chín cặp chạy toàn ma trận trước và chín cặp chạy S2 trước. Với từng ca, nhóm lấy trung vị mức giảm thời gian toàn nhánh khi toàn ma trận chạy trước trừ trung vị khi S2 chạy trước. Giá trị dương cho biết S2 tiết kiệm nhiều thời gian hơn khi chạy sau. Bảng tổng hợp chín chênh lệch của từng ứng dụng, đơn vị điểm phần trăm.
+
+| Vòng | Ứng dụng | Trung vị | Nhỏ nhất | Lớn nhất |
+|---|---|---:|---:|---:|
+| 1–5 | teastore | +0.000 | -0.282 | +0.250 |
+| 1–5 | online-boutique | -0.005 | -0.246 | +0.210 |
+| 1, 2, 4, 5 | teastore | -0.047 | -0.364 | +0.381 |
+| 1, 2, 4, 5 | online-boutique | -0.030 | -0.116 | +0.340 |
+
+Với năm vòng, mỗi ca có hai lượt theo một thứ tự và ba lượt theo thứ tự còn lại. Khi loại vòng 3 từng bị gián đoạn, mỗi ca còn hai lượt cho mỗi thứ tự. Trong cả hai cách tính, độ lớn chênh lệch trung vị dưới 0,05 điểm phần trăm ở từng ứng dụng. Giá trị +0.000 đã làm tròn. Thứ tự thay đổi theo vòng nên chưa thể tách riêng ảnh hưởng của thứ tự chạy và biến động môi trường. Kết quả chỉ mô tả 18 ca nhỏ, không dùng để hiệu chỉnh thời gian đo.
+
+Chạy `python scripts/s2_order_sensitivity.py` từ thư mục gốc để tính lại từ năm tệp CSV của các vòng 1–5. Phép tính giữ nguyên thời gian từng nhánh và không dùng dữ liệu S1.
