@@ -45,3 +45,11 @@ python -m scripts.summarize_s2 train-ticket ticket-summary.json ticket-r1 ticket
 ```
 
 Chỉ kết luận đủ lịch khi scheduleComplete là true. Kiểm tra referenceDrift, selectedDrift, omittedDrift và disagreementOnTested từng cặp. Đối chiếu riêng với nhãn dự kiến, giữ kết quả khác dự kiến và các lần chạy lỗi. Không gộp với 180 cặp S1 hoặc lịch S2 của hai ứng dụng khác. Sao lưu thư mục triển khai, các đợt đo, mã phiên bản và kết quả tổng hợp trước khi thu hồi lab.
+
+## Phân biệt đồng thuận và phát hiện đúng
+
+Trước khi đo, `schedule.json` lưu `caseDigest`, mã băm của ba ca kèm nhãn dự kiến. Khi tổng hợp, chương trình đối chiếu mã băm này với bộ ca đang dùng. Nếu khác, cần dùng đúng phiên bản đã lưu khi chạy. Không bổ sung mã băm vào dữ liệu cũ sau khi đo.
+
+Sau khi xác minh từng cặp, xem `diagnostic.comparisons` trong `ticket-summary.json`. Hai cờ `fullAlertsMatch` và `selectedAlertsMatch` cho biết tập cảnh báo và chiều sai lệch có trùng với nhãn dự kiến hay không. `missedByBoth` liệt kê sai lệch dự kiến mà cả hai đều không báo. `untestedExpectedDrift` ghi các sai lệch dự kiến nằm ngoài tập được S2 thử.
+
+Ví dụ giả định, nếu cả hai không phát cảnh báo trong ca peer-mismatch, chúng đồng thuận nhưng cùng bỏ sót r110 theo nhãn dự kiến. Trong ca đối chứng equivalent-peer, tập cảnh báo rỗng phù hợp với kỳ vọng. Khi S2 chỉ thử hai quan hệ, 214 quan hệ còn lại vẫn được đếm trong `untestedCount`. Chúng không được tính là đã quan sát thành công. Kết quả đối chiếu này chỉ dùng để chẩn đoán và luôn mang cờ `mainEvaluationEligible=false`.

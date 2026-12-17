@@ -57,6 +57,7 @@ def prepare(profile):
         from scripts.s2_destinations import extended
         return extended(profile, prepare(profile.removeprefix("extended-")))
     before, inputs, cases = [], {}, {}
+    ticket_cases = None
     sizes = {TICKET: 1} if profile == TICKET else SIZES[profile]
     for app, replicas in sizes.items():
         folder = (ROOT / "applications/train-ticket/generated" if app == TICKET
@@ -68,7 +69,10 @@ def prepare(profile):
                        "baseline": baseline, "control-policies": helper}
         for doc in (manifest, baseline, helper):
             before.extend(doc["items"])
-        for c in read(folder / "cases.json"):
+        corpus = read(folder / "cases.json")
+        if profile == TICKET:
+            ticket_cases = corpus
+        for c in corpus:
             check(c["baselineSha256"] == digest(baseline["items"]) and
                   c["tamSha256"] == tam_digest(tam), c["id"])
             changed = apply_mutation(baseline["items"], c["mutation"])
@@ -77,7 +81,10 @@ def prepare(profile):
             check(key not in cases, key)
             cases[key] = {"app": app, "resource": c["mutation"]["resource"], "changed": changed}
     rows = ticket_schedule(cases) if profile == TICKET else schedule(profile, cases)
-    return finalize(profile, before, inputs, cases, rows)
+    plan = finalize(profile, before, inputs, cases, rows)
+    if ticket_cases is not None:
+        plan["caseDigest"] = digest(ticket_cases)
+    return plan
 
 
 def finalize(profile, before, inputs, cases, rows):

@@ -7,7 +7,7 @@ from statistics import median
 
 from netpolguard.probe_planner import build_plan
 from scripts.audit_s2_pair import FULL, S2, audit, measure
-from scripts.prepare_s2 import PROFILES, prepare, read, check, save
+from scripts.prepare_s2 import ROOT, TICKET, digest, PROFILES, prepare, read, check, save
 
 
 def describe(pairs):
@@ -54,6 +54,33 @@ def interrupted_prefix(root, rows, apps):
                       "verifiedPrefix": n, "failedRestorationRuns": failures}
 
 
+def ticket_diagnostics(plan, pairs):
+    """Compare both strategies to provisional labels only after paired measurement."""
+    cases = read(ROOT / "applications/train-ticket/generated/cases.json")
+    check(digest(cases) == plan["caseDigest"], "Train Ticket case labels changed")
+    labels = {TICKET + "/" + c["id"]: c["expected"]["labels"] for c in cases}
+    intent = {r["id"]: r["expected"] for r in plan["inputs"][TICKET]["tam"]["relations"]}
+    rows = []
+    for pair in pairs:
+        truth = labels[pair["key"]]
+        check(truth.keys() == intent.keys(), "Incomplete provisional labels")
+        expected = {}
+        for rid, label in truth.items():
+            if label != "match":
+                check(label == ("under-permission" if intent[rid] == "allow" else "over-permission"),
+                      "Incompatible drift direction")
+                expected[TICKET + "/" + rid] = label
+        full, selected = pair["referenceDrift"], pair["selectedDrift"]
+        skipped = set(pair["untested"])
+        check(not skipped.intersection(selected), "Alert on an untested relation")
+        rows.append(dict(key=pair["key"], round=pair["round"], expectedDrift=expected,
+                         fullAlertsMatch=full == expected, selectedAlertsMatch=selected == expected,
+                         missedByBoth=sorted(expected.keys() - full.keys() - selected.keys()),
+                         untestedExpectedDrift=sorted(skipped.intersection(expected)),
+                         untestedCount=len(skipped)))
+    return dict(mainEvaluationEligible=False, caseDigest=plan["caseDigest"], comparisons=rows)
+
+
 def collect(plan, folders, *, interrupted=()):
     tams = {a: d["tam"] for a, d in plan["inputs"].items()}
     runs, seen, pairs = set(), set(), []
@@ -77,6 +104,9 @@ def collect(plan, folders, *, interrupted=()):
         block = read(root / "block.json")
         rows = block["rows"]
         check(rows, "Empty block")
+        if plan["profile"] == TICKET:
+            check(read(root / "schedule.json").get("caseDigest") == plan["caseDigest"],
+                  "Train Ticket label snapshot mismatch")
         if root not in interrupted:
             done = read(root / "complete.json")
             check(done["pairs"] == len(rows) and done["end"] >= block["start"], "Incomplete block")
@@ -125,6 +155,7 @@ def collect(plan, folders, *, interrupted=()):
                               if (group := [p for p in pairs if p["app"] == app])},
             "byFirstStrategy": {s: describe(group) for s in (FULL, S2)
                                 if (group := [p for p in pairs if p["order"][0] == s])},
+            **({"diagnostic": ticket_diagnostics(plan, pairs)} if plan["profile"] == TICKET else {}),
             **({"excludedAttempts": excluded} if excluded else {}), "pairs": pairs}
 
 

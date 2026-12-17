@@ -43,3 +43,27 @@ class TicketPilot(TestCase):
             self.assertEqual(result["podShortfall"], 1)
             self.assertEqual(result["probePods"], 40)
             self.assertFalse(result["passed"])
+
+    def test_shared_miss_is_visible_even_when_strategies_agree(self):
+        from scripts.summarize_s2 import ticket_diagnostics
+        plan = prepare(TICKET)
+        missing = dict(key="train-ticket/peer-mismatch", round=1, referenceDrift={},
+                       selectedDrift={}, untested=["train-ticket/r110"])
+        negative = dict(missing, key="train-ticket/equivalent-peer")
+        observed = dict(missing, key="train-ticket/extra-peer",
+                        referenceDrift={"train-ticket/r150": "over-permission"},
+                        selectedDrift={"train-ticket/r150": "over-permission"})
+        result = ticket_diagnostics(plan, [missing, negative, observed])
+        self.assertFalse(result["mainEvaluationEligible"])
+        miss, control, hit = result["comparisons"]
+        self.assertFalse(miss["fullAlertsMatch"] or miss["selectedAlertsMatch"])
+        self.assertEqual(miss["missedByBoth"], ["train-ticket/r110"])
+        self.assertEqual(miss["untestedExpectedDrift"], ["train-ticket/r110"])
+        for row in (control, hit):
+            self.assertTrue(row["fullAlertsMatch"] and row["selectedAlertsMatch"])
+            self.assertEqual(row["untestedCount"], 1)
+            self.assertFalse(row["missedByBoth"])
+        with self.assertRaisesRegex(ValueError, "untested"):
+            ticket_diagnostics(plan, [dict(observed, untested=["train-ticket/r150"])])
+        with self.assertRaisesRegex(ValueError, "labels changed"):
+            ticket_diagnostics(dict(plan, caseDigest="invalid"), [negative])
