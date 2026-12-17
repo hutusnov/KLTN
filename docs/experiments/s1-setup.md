@@ -28,3 +28,18 @@ $env:PYTHONPATH = "src"
 python -m scripts.scale_setup_costs ../reconcile-main/results s1-setup-local.json
 python -m unittest discover -s tests -p test_scale_setup_costs.py
 ~~~
+
+## Phân bố mức giảm thời gian của S1 theo ứng dụng
+
+![Mức giảm thời gian của 180 cặp S1 theo quy mô và ứng dụng](s1-pairs.png)
+
+Mỗi điểm là một cặp đo. Trong mỗi nhóm, 45 cặp được xếp từ mức giảm thấp nhất đến cao nhất. Số bên cạnh tên ứng dụng là trung vị của nhóm. Đường đứt nét biểu diễn trung vị của 90 cặp cùng quy mô.
+
+| Quy mô | Khoảng quan sát ở TeaStore | Khoảng quan sát ở Online Boutique | Trung vị gộp |
+|---|---:|---:|---:|
+| Nhỏ | 2,42–5,29% | 42,13–44,57% | 23,71% |
+| Vừa | 0,37–2,13% | 61,32–62,78% | 31,73% |
+
+Ở cả hai quy mô, 45 cặp TeaStore đều có mức giảm thấp hơn 45 cặp Online Boutique. Sau khi sắp xếp chung, trung vị là trung bình của cặp thứ 45 và 46, tức hai điểm thuộc hai ứng dụng khác nhau. Vì thế, mức 31,73% ở quy mô vừa không đại diện cho một lần kiểm tra điển hình của riêng ứng dụng nào. Ngay cả khi mỗi nhóm thay đổi ít, thay đổi tỷ trọng số ca giữa hai ứng dụng cũng có thể làm trung vị gộp thay đổi mạnh. Cần trình bày trung vị từng ứng dụng trước khi so sánh quy mô.
+
+Tính mức giảm của từng cặp bằng 100 × (1 − thời gian S1 / thời gian toàn ma trận). Khoảng quan sát gồm giá trị nhỏ nhất và lớn nhất trong mẫu, không phải khoảng tin cậy. Để dựng lại hình từ [180 cặp gốc](ec2-180/pairs.csv), chạy `python scripts/plot_s1_pairs.py s1-pairs.png` từ thư mục gốc với Matplotlib và tên tệp đầu ra mới. Dữ liệu S2 được phân tích riêng.
