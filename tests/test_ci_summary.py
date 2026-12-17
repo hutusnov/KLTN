@@ -5,6 +5,7 @@ import unittest
 
 from scripts.render_ci_summary import build, markdown, elapsed
 from scripts.run_s2_lab import EXPECTED
+from ci_case_fixture import report_for
 
 
 class CiSummaryTests(unittest.TestCase):
@@ -16,12 +17,7 @@ class CiSummaryTests(unittest.TestCase):
             path = runtime / name
             path.mkdir()
             code = 0 if name == 'baseline' else 1
-            report = {'exitCode': code, 'executionMode': 'runtime', 'runtimeExecuted': True,
-                      'runtimeStatus': 'complete', 'orchestration': {'exitCode': code},
-                      'relations': [{'relationId': k, 'classification': v} for k, v in labels.items()],
-                      'summary': {'totalRelations': 3, 'fullyObservedRelations': 3, 'untested': 0,
-                                  'inconclusive': 0, 'plannedProbes': 6, 'attemptCount': 18,
-                                  **{k: list(labels.values()).count(k) for k in ('match', 'over-permission', 'under-permission')}}}
+            report = report_for(name)
             (path / 'report.json').write_text(json.dumps(report))
             steps.append({'step': 'probe-' + name, 'exitCode': code})
         (runtime / 'verification.json').write_text(json.dumps({

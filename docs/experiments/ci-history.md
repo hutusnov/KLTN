@@ -44,3 +44,18 @@ python -m unittest discover -s tests -p test_git_plan.py -v
 Đầu ra ghi hai mã commit, mã đối tượng Git của từng tệp và kế hoạch chọn quan hệ. Khi bỏ tham số --rule, công cụ dùng S1. Người chạy phải kiểm tra phạm vi tệp và quan hệ giữa hai commit. Công cụ so sánh đúng hai phiên bản được chỉ định, chưa tự tìm điểm phân nhánh hoặc phát hiện tài nguyên nằm ngoài tệp đã khai báo.
 
 Trong ca remove với tên đã đổi, S2 chọn 4 quan hệ dù bản làm việc của tệp đã bị thay bằng dữ liệu sai sau khi ghi hai phiên bản. Phép thử cần Git có thông tin tác giả và dùng kho tạm. Kết quả chỉ chứng minh việc đọc đúng đầu vào trong ca này. Chưa chạy thăm dò, chưa gửi trạng thái kiểm tra cho yêu cầu hợp nhất mã.
+
+## Kiểm tra bằng chứng của từng ca CI
+
+Bộ thử cố định trong examples/runtime có ba nguồn, mỗi nguồn một bản sao, và hai bản sao API. Mỗi ca cần sáu cặp Pod và ba lần thử trên mỗi cặp. Hàm complete_fixture trong scripts/run_s2_lab.py đối chiếu các mã Pod, số thứ tự lần thử, kết quả kết nối và bốn điều kiện kiểm tra ghi trong báo cáo. Chỉ áp dụng cho ba ca baseline, blocked và open. Không áp dụng số lượng này cho các ứng dụng đánh giá RQ1 và RQ2.
+
+Ngày 17/12/2026, khi phát lại hai phiên đã lưu, các phân loại và số lần thử không thay đổi. Trong kiểm thử giả lập, từng báo cáo có một trong sáu sai lệch sau đều bị từ chối dù vẫn giữ nguyên nhãn tổng hợp của ca blocked.
+
+- Chiến lược chỉ kiểm tra một phần thay cho toàn ma trận.
+- Thiếu một lần thử.
+- Hai phép thăm dò cùng trỏ tới một bản sao API.
+- Đối chứng không đạt.
+- Có kết nối thành công trong quan hệ được báo là bị chặn.
+- Mã phép thăm dò bị dùng lại.
+
+Kiểm tra này chỉ xác nhận tính nhất quán bên trong báo cáo. Khi phát lại dữ liệu lịch sử, audit_ci_history còn so sánh lại TAM và OAM từ gói lưu trữ. Chưa chạy phiên GitHub Actions mới trên cụm với phiên bản đã sửa.

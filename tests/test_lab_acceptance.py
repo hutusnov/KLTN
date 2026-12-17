@@ -14,17 +14,32 @@ lab = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lab)
 
 
-def report_for(case):
-    labels = lab.EXPECTED[case]
-    return {'exitCode': 0 if case == 'baseline' else 1,
-            'executionMode': 'runtime', 'runtimeExecuted': True, 'runtimeStatus': 'complete',
-            'orchestration': {'exitCode': 0 if case == 'baseline' else 1},
-            'relations': [{'relationId': k, 'classification': v} for k, v in labels.items()],
-            'summary': {'totalRelations': 3, 'fullyObservedRelations': 3, 'untested': 0, 'inconclusive': 0,
-                        **{k: list(labels.values()).count(k) for k in ('match', 'over-permission', 'under-permission')}}}
+from ci_case_fixture import report_for
 
 
 class LabAcceptanceTests(unittest.TestCase):
+    def test_summary_cannot_hide_incomplete_measurement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "report.json"
+            for flaw in ("partial", "missing", "replica", "control", "inconsistent", "reused"):
+                with self.subTest(flaw=flaw):
+                    doc = report_for("blocked")
+                    a, b = doc["relations"][0]["probes"]
+                    if flaw == "partial":
+                        doc["strategy"] = "change-aware"
+                    elif flaw == "missing":
+                        a["attempts"].pop()
+                    elif flaw == "replica":
+                        b["destination"] = a["destination"]
+                    elif flaw == "control":
+                        a["attempts"][0]["checks"]["controlsHealthy"] = False
+                    elif flaw == "inconsistent":
+                        a["attempts"][1]["outcome"] = "connected"
+                    else:
+                        b["probeId"] = a["probeId"]
+                    path.write_text(json.dumps(doc))
+                    self.assertFalse(lab.assess_case("blocked", 1, path)["passed"])
+
     def test_same_exit_code_with_wrong_relation_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'report.json'

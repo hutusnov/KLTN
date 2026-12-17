@@ -15,6 +15,44 @@ EXPECTED = {
 }
 
 
+def complete_fixture(report):
+    """Only for examples/runtime: three sources, two API replicas, three trials."""
+    if report["strategy"] != "full-matrix" or report["issues"] != []:
+        return False
+    summary = report["summary"]
+    if summary["plannedProbes"] != 6 or summary["attemptCount"] != 18:
+        return False
+    probes, sources, destinations = set(), set(), set()
+    for relation in report["relations"]:
+        source = relation["relationId"].removesuffix("-to-api")
+        intent = "deny" if source == "outsider" else "allow"
+        if (relation["source"], relation["destination"], relation["port"], relation["protocol"],
+                relation["expected"]) != (source, "api", 8080, "TCP", intent):
+            return False
+        observed = intent if relation["classification"] == "match" else ("deny" if intent == "allow" else "allow")
+        if len(relation["probes"]) != 2:
+            return False
+        src, dst = set(), set()
+        for probe in relation["probes"]:
+            pid = probe["probeId"]
+            probes.add(pid)
+            src.add(probe["source"]["uid"])
+            dst.add(probe["destination"]["uid"])
+            if probe["observed"] != observed or [a["number"] for a in probe["attempts"]] != [1, 2, 3]:
+                return False
+            for attempt in probe["attempts"]:
+                if attempt["probeId"] != pid or attempt["outcome"] != ("connected" if observed == "allow" else "timeout"):
+                    return False
+                if not all(attempt["checks"][key] is True for key in
+                           ("workloadsReady", "policySettled", "controlsHealthy", "listenerVerified")):
+                    return False
+        if len(src) != 1 or len(dst) != 2 or not all(src | dst):
+            return False
+        sources.update(src)
+        destinations.update(dst)
+    return len(probes) == 6 and all(probes) and len(sources) == 3 and len(destinations) == 2 and sources.isdisjoint(destinations)
+
+
 def assess_case(case, code, path):
     expected_code = 0 if case == "baseline" else 1
     check = {"case": case, "expectedExitCode": expected_code, "actualExitCode": code, "passed": False}
@@ -29,6 +67,7 @@ def assess_case(case, code, path):
             and report.get("runtimeStatus") == "complete"
             and report.get("orchestration", {}).get("exitCode") == expected_code
             and len(relations) == len(actual) == 3 and actual == EXPECTED[case]
+            and complete_fixture(report)
             and summary["totalRelations"] == summary["fullyObservedRelations"] == 3
             and summary["untested"] == summary["inconclusive"] == 0
             and all(summary[label] == list(actual.values()).count(label)
