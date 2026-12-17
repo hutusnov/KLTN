@@ -116,7 +116,22 @@
       "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
       "replay": {
         "stage": "invalid",
-        "error": "Invalid explanation"
+        "error": "Invalid explanation",
+        "lengthDiagnostic": {
+          "characters": 714,
+          "policyScreen": "rejected",
+          "lost": [
+            "control-to-api"
+          ],
+          "unwanted": [
+            "outsider-to-api"
+          ],
+          "modeledDrift": [
+            "control-to-api",
+            "outsider-to-api"
+          ],
+          "policyDigest": "17a449b92c0340cbc209e7b9a08f80e5b1bf2ca235ba142964df0a7eef792eea"
+        }
       }
     },
     {
@@ -133,7 +148,15 @@
       "ruleDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
       "replay": {
         "stage": "invalid",
-        "error": "Invalid explanation"
+        "error": "Invalid explanation",
+        "lengthDiagnostic": {
+          "characters": 642,
+          "policyScreen": "prepared",
+          "lost": [],
+          "unwanted": [],
+          "modeledDrift": [],
+          "policyDigest": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7"
+        }
       }
     },
     {
@@ -150,7 +173,22 @@
       "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
       "replay": {
         "stage": "invalid",
-        "error": "Invalid explanation"
+        "error": "Invalid explanation",
+        "lengthDiagnostic": {
+          "characters": 861,
+          "policyScreen": "rejected",
+          "lost": [
+            "control-to-api"
+          ],
+          "unwanted": [
+            "outsider-to-api"
+          ],
+          "modeledDrift": [
+            "control-to-api",
+            "outsider-to-api"
+          ],
+          "policyDigest": "17a449b92c0340cbc209e7b9a08f80e5b1bf2ca235ba142964df0a7eef792eea"
+        }
       }
     },
     {
@@ -187,7 +225,12 @@
       "ruleDigest": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
       "replay": {
         "stage": "invalid",
-        "error": "Invalid explanation"
+        "error": "Invalid explanation",
+        "lengthDiagnostic": {
+          "characters": 6420,
+          "policyScreen": "invalid",
+          "error": "Only NetworkPolicy v1 is permitted"
+        }
       }
     },
     {

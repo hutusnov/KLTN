@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.audit_local_pilot import modeled_drift, read, screen
+from scripts.audit_local_pilot import diagnose_length, modeled_drift, read, screen
 
 
 class PilotTests(unittest.TestCase):
@@ -17,6 +17,16 @@ class PilotTests(unittest.TestCase):
         self.evidence = {"policySnapshot": {"policies": [self.before], "namespaceLabels": {}},
                          "originalInventory": {w["id"]: [{"labels": w["matchLabels"], "namespace": w["namespace"]}]
                                                for w in self.tam["workloads"]}}
+
+    def test_length_diagnostic_is_separate(self):
+        response = {"explanation": "x" * 601, "policy": self.after}
+        args = self.tam, {}, self.before, "frontend-to-api", response, self.evidence
+        with patch("scripts.audit_local_pilot.candidate", return_value={"after": self.after}):
+            self.assertEqual(diagnose_length(*args)["modeledDrift"], [])
+            self.assertEqual(screen(*args)["stage"], "invalid")
+            self.assertEqual(response["explanation"], "x" * 601)
+            response["explanation"] = "x" * 600
+            self.assertIsNone(diagnose_length(*args))
 
     def test_preserves_other_policies(self):
         self.assertEqual(modeled_drift(self.tam, self.evidence, self.before, self.after), [])

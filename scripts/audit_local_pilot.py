@@ -53,6 +53,16 @@ def screen(tam, oam, before, target, response, evidence):
             "policyDigest": digest(after)}
 
 
+def diagnose_length(tam, oam, before, target, response, evidence):
+    """Isolate the policy in memory. This diagnostic cannot approve a proposal."""
+    note = response.get("explanation")
+    if not isinstance(note, str) or len(note) <= 600:
+        return None
+    result = screen(tam, oam, before, target, dict(response, explanation="Offline policy check"), evidence)
+    stage = result.pop("stage")
+    return {"characters": len(note), "policyScreen": stage, **result}
+
+
 def audit(root, reference, verified):
     rows = []
     for stamp in RUNS:
@@ -84,6 +94,10 @@ def audit(root, reference, verified):
                 check(yaml.safe_load((path / "candidate.yaml").read_text(encoding="utf8"))
                       == response["policy"] == read(path / "proposal.json")["after"], path)
             current = screen(tam, oam, before, target, response, evidence)
+            diagnostic = diagnose_length(tam, oam, before, target, response, evidence)
+            if diagnostic:
+                check(current["stage"] == "invalid", path)
+                current["lengthDiagnostic"] = diagnostic
             uploaded = verified / (case + "-proposal")
             linked = all(read(path / file) == read(uploaded / file)
                          for file in ("raw-response.json", "inference-request.json", "generation.json"))
