@@ -28,3 +28,16 @@ git diff --no-index --ignore-cr-at-eol docs/experiments/s2-coverage.json coverag
 ```
 
 [Chi tiết theo ca và vòng](s2-coverage.json) · [Chương trình kiểm tra](../../scripts/coverage_s2_small.py) · [Vòng 1](s2-small-r1/README.md)
+
+## Hai chiến lược có cùng bỏ sót sai lệch dự kiến không?
+
+Nhóm đối chiếu lại [từng ca của ba vòng](s2-labels.json) với nhãn sơ bộ của [TeaStore](../../benchmarks/extended-candidates-v2/teastore/cases.json) và [Online Boutique](../../benchmarks/extended-candidates-v2/online-boutique/cases.json). Các tệp nhãn hiện tại trùng phiên bản 6029999e dùng khi đo. Với ứng dụng không thay đổi, nhóm kỳ vọng các quan hệ giữ nguyên quyền do hai ứng dụng dùng không gian tên riêng và bộ ca chỉ sửa chính sách nội bộ. Đây là giả định của bộ ca.
+
+| Chiến lược | Thiếu quyền đúng | Thừa quyền đúng | Khớp đã đo | Chưa thử | Báo sai | Bỏ sót | Sai chiều |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Toàn ma trận | 12 | 4 | 848 | 0 | 0 | 0 | 0 |
+| S2 | 12 | 4 | 20 | 828 | 0 | 0 | 0 |
+
+Bảng trình bày một vòng vì cả ba vòng cho cùng kết quả ở từng ca. Không phát hiện sai lệch dự kiến nào mà cả hai cùng bỏ sót. Một quan hệ chưa thử nhưng có sai lệch dự kiến vẫn được tính là bỏ sót. Nếu cảnh báo sai chiều, chương trình ghi riêng vào wrongDirection. Không dùng số liệu này để khẳng định độ chính xác trên nhãn đã rà soát độc lập.
+
+Để tái lập, thêm `--labels` sau `scripts.coverage_s2_small` trong lệnh trên, chọn tên đầu ra mới và so với `s2-labels.json`. Kiểm tra phiên bản bộ ca bằng `git diff 6029999e HEAD -- benchmarks/extended-candidates-v2`. Tệp kết quả lưu mã băm nhãn tại lúc đối chiếu, không bổ sung dữ liệu vào phiên đo cũ.
