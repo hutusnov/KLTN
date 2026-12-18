@@ -147,3 +147,22 @@ python -m unittest discover -s tests -p test_rq3_same_input.py
 Có 12 bản ghi của ba giai đoạn và hai bản ghi đầu vào cho phương pháp quy tắc. Cả 14 mã lượt đo và mã băm OAM đều khác nhau. Mã băm TAM, chính sách lỗi và chính sách sau sửa trùng hồ sơ tháng 11 theo từng phương pháp. Mô hình dùng lại đề xuất đã lưu. Hai phương pháp có OAM đầu vào khác nhau, nên đây là kiểm chứng hoàn tác trên hai ca cũ. Không cộng thêm ca độc lập vào E4 hoặc suy ra tỷ lệ thành công của mô hình trên lỗi mới.
 
 Đối chiếu các tệp tổng hợp bằng `python -m scripts.check_rq3_local_records` sau khi lấy nhánh `work/viet-s8-evidence-review` và đặt PYTHONPATH gồm src cùng thư mục gốc. Hai gói ZIP thô nằm ngoài Git. Chưa dựng lại OAM từ các gói đó tại máy đối chiếu này.
+
+## Thử phương pháp theo quy tắc ngày 18/12/2026 trên 18 ca đã đo
+
+Nhóm dùng lại OAM toàn ma trận của [vòng nhỏ đầu tiên](s2-small-r1/README.md), TAM và cấu hình đã sửa của từng ca. Thử nghiệm cung cấp sẵn tên chính sách bị sửa từ kịch bản. Vì vậy, kết quả chưa đánh giá khả năng tự tìm nguyên nhân. Hai ca đối chứng không có sai lệch và không tạo đề xuất.
+
+Trong 16 ca có sai lệch, phương pháp theo quy tắc tạo 10 đề xuất (62,5%). Sáu ca còn lại gồm hai ca thiếu chính sách, hai ca bộ chọn đích khác khai báo và hai ca quy tắc mở rộng vượt phạm vi hỗ trợ. [Kết quả từng ca](rq3-rule-replay.json) lưu mã băm OAM và các đề xuất có mã băm chính sách sau sửa.
+
+Nhóm dùng [NP-Guard 1.4.4](npguard-comparison.md) phân tích cấu hình nền, 18 cấu hình lỗi hoặc đối chứng và 10 cấu hình sau sửa. Cả 10 đề xuất đều khớp 47 quan hệ TAM so sánh được, loại quan hệ tự kết nối r008 của TeaStore. Khi đối chiếu toàn bộ danh sách kết nối mà công cụ liệt kê theo cặp nguồn và đích, chỉ hai ca extra-peer trùng cấu hình nền. Tám ca còn lại có từ 5 đến 11 cặp khác nền mỗi ca. Chẳng hạn, trong ca sai giao thức của TeaStore, quy tắc bổ sung quyền TCP 8080 trong khi quyền UDP 8080 vẫn tồn tại. Khác biệt so với nền cần được rà soát theo yêu cầu nghiệp vụ trước khi kết luận là lỗi.
+
+Đây là kết quả ngoại tuyến. Chưa gửi các đề xuất này đến Kubernetes, chưa đo lại kết nối sau sửa và chưa chạy mô hình trên cùng đầu vào. Không tính 10 đề xuất vào tỷ lệ bản vá đã xác minh. Giữ riêng kết quả của hai ca phát triển.
+
+### Tái lập
+
+Dùng dữ liệu đã giải nén theo hướng dẫn vòng nhỏ đầu tiên và thư mục đầu ra mới. Mỗi tệp differences.json liệt kê các cặp khác cấu hình nền. Giá trị null biểu thị cặp không xuất hiện trong danh sách của công cụ. Gói cục bộ NetPolGuard-RQ3-rule-baseline-1812.zip có SHA-256 e914cd9241d93e1774bf794b49657a9b6122409793cfaa16db7765e970a9a4b2.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.rq3_rule_replay ../verify-s2-1612/out ./netpolicy.exe rq3-new
+~~~

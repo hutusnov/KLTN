@@ -17,6 +17,11 @@ class StaticComparisonTests(unittest.TestCase):
     def test_tcp_ports_and_unknown_format(self):
         self.assertTrue(permits("TCP 80,8080-8082", 8081))
         self.assertFalse(permits("UDP 8080", 8080))
+        self.assertTrue(permits("TCP 8080,UDP 8080", 8080))
+        self.assertFalse(permits("TCP 80,443,UDP 8080", 8080))
+        self.assertTrue(permits("UDP 80, TCP 443,8080-8082", 8081))
+        with self.assertRaises(ValueError):
+            permits("TCP 80,UNKNOWN 443", 80)
         self.assertFalse(permits("TCP 80", 8080))
         self.assertTrue(permits("All Connections", 1))
         self.assertFalse(permits("No Connections", 80))

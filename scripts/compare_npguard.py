@@ -18,7 +18,7 @@ def permits(conn, port):
     if conn in ("All Connections", "No Connections"):
         return conn == "All Connections"
     permitted = False
-    for chunk in conn.split(";"):
+    for chunk in re.split(r";|,(?=\s*(?:TCP|UDP|SCTP) )", conn):
         match = re.fullmatch(r"(TCP|UDP|SCTP) ([0-9,-]+)", chunk.strip())
         check(match, f"Unsupported connection: {conn}")
         for part in match[2].split(","):
