@@ -9,7 +9,7 @@ def _matches(labels, query):
     return all(labels.get(k) == v for k, v in query.items())
 
 
-def plan_relations(tam, before, after, baseline_tam=None, *, default_namespace="default"):
+def plan_relations(tam, before, after, baseline_tam=None, *, default_namespace="default", inventory=None):
     """Select incident TAM edges for a set of policy-only edits on fixed Deployments."""
     if validate_tam(tam):
         raise DocumentInputError("Invalid TAM")
@@ -40,6 +40,15 @@ def plan_relations(tam, before, after, baseline_tam=None, *, default_namespace="
         if not isinstance(labels, dict) or not _matches(labels, w.get("matchLabels", {})):
             return result(all_ids, "inconsistent-labels")
         workloads.append((w, labels))
+        if inventory is not None:
+            pods = inventory.get(w["id"])
+            if not pods:
+                return result(all_ids, "missing-live-workload")
+            for pod in pods:
+                if (pod.get("namespace") != w["namespace"] or not isinstance(pod.get("labels"), dict)
+                        or not _matches(pod["labels"], w.get("matchLabels", {}))):
+                    return result(all_ids, "inconsistent-live-labels")
+                workloads.append((w, pod["labels"]))
 
     endpoints = {"Ingress": set(), "Egress": set()}
     for key in changed:

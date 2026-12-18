@@ -78,3 +78,39 @@ class SelectorTests(unittest.TestCase):
             flows = backend.call_args.kwargs["selected"]
             self.assertEqual(len(flows), 4)
             self.assertEqual({flow.destination for flow in flows}, {"alpha"})
+
+    def test_live_selector_expansion_stops_before_probes(self):
+        from copy import deepcopy
+        _, tam, old, new = next(scenarios(True))
+        extra = deepcopy(old[-1])
+        extra["metadata"]["name"] = "live-only"
+        extra["spec"]["podSelector"] = {"matchLabels": {"extra": "yes"}}
+        extra["spec"]["ingress"] = [{}]
+        new.append(extra)
+        inventory = {w["id"]: [dict(namespace=w["namespace"], labels=dict(w["matchLabels"]))]
+                     for w in tam["workloads"]}
+        initial = plan_relations(tam, old, new, tam, inventory=inventory)
+        self.assertEqual(len(initial["selected"]), 4)
+        inventory["beta"].append(deepcopy(inventory["beta"][0]))
+        inventory["beta"][1]["labels"]["extra"] = "yes"
+        expected = sorted(r["id"] for r in tam["relations"] if r["destination"] == "beta")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            output = root / "out"
+            args = ["probe", "--strategy", "change-aware", "--selection-rule", S2,
+                    "--context", "test-only", "--output", str(output)]
+            for key, data in (("tam", tam), ("baseline-tam", tam), ("before", old),
+                              ("after", new), ("controls", {})):
+                path = root / (key + ".json")
+                path.write_text(json.dumps(data))
+                args.extend(["--" + key, str(path)])
+            client = Mock(controls=[])
+            with (patch("netpolguard.runtime.runner.RuntimeClient", return_value=client),
+                  patch("netpolguard.runtime.dedicated.validate_scope"),
+                  patch("netpolguard.runtime.dedicated.workload_inventory", return_value=inventory),
+                  redirect_stdout(io.StringIO())):
+                self.assertEqual(main(args), 3)
+            evidence = json.loads((output / "evidence.json").read_text())
+            self.assertEqual(evidence["liveScope"]["missing"], expected)
+            self.assertEqual(evidence["status"], "failed")
+            client.run.assert_not_called()

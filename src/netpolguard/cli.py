@@ -104,11 +104,23 @@ def main(argv=None) -> int:
             if not (0 < args.timeout <= 30 and 0 < args.wait_timeout <= 1800
                     and 0 < args.interval <= 30 and 0 <= args.trial_interval <= 30):
                 raise ValidationError('Runtime timeout/retry settings outside supported bounds')
-            logical_plan = build_plan(tam, args.strategy,
-                load_snapshot(args.before) if args.before else None,
-                load_snapshot(args.after) if args.after else None,
-                load_tam(args.baseline_tam) if args.baseline_tam else None,
-                args.default_namespace, selection_rule=args.selection_rule)
+            before = load_snapshot(args.before) if args.before else None
+            after = load_snapshot(args.after) if args.after else None
+            baseline = load_tam(args.baseline_tam) if args.baseline_tam else None
+            logical_plan = build_plan(tam, args.strategy, before, after, baseline,
+                                      args.default_namespace, selection_rule=args.selection_rule)
+            scope_check = None
+            if (args.selection_rule == "relation-endpoints-v1" and logical_plan["omittedRelationIds"]
+                    and logical_plan["selectedRelations"]):
+                from .probe_planner.relation_pilot import plan_relations
+
+                def scope_check(inventory):
+                    live = plan_relations(tam, before, after, baseline, default_namespace=args.default_namespace,
+                                          inventory=inventory)
+                    missing = sorted(set(live["selected"]).intersection(logical_plan["omittedRelationIds"]))
+                    evidence["liveScope"] = {"missing": missing, "fallbackReason": live["fallbackReason"]}
+                    if missing:
+                        raise ValidationError("Live Pod scope exceeds S2 selection. Rerun full-matrix.")
             output = Path(args.output)
             output.mkdir(parents=True, exist_ok=False)
             (output / 'logical-plan.json').write_text(json.dumps(logical_plan, indent=2), encoding='utf-8')
@@ -122,7 +134,8 @@ def main(argv=None) -> int:
                 relation_ids=[r['relationId'] for r in logical_plan['selectedRelations']], strategy=args.strategy,
                 allowed_namespaces=args.allowed_namespaces, max_probe_pods=args.max_probe_pods,
                 max_measurement_attempts=args.max_measurement_attempts,
-                max_total_attempts=args.max_total_attempts, probe_cpu_limit=args.probe_cpu_limit)
+                max_total_attempts=args.max_total_attempts, probe_cpu_limit=args.probe_cpu_limit,
+                scope_check=scope_check)
             for name, value in [('tam', tam), ('oam', oam), ('report', report), ('evidence', evidence)]:
                 (output / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
             (output / 'report.md').write_text(render_markdown(report), encoding='utf-8')

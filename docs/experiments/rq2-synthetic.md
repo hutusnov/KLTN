@@ -80,3 +80,16 @@ $env:PYTHONPATH = "src;."
 python -m scripts.s2_live_scope small live-small.json r1/out r2/out r3a/out r3b/out r4/out r5/out
 python -m scripts.s2_live_scope medium live-medium.json recovered/out m06/out m10/out m14/out
 ~~~
+
+## Kiểm tra bổ sung khi nhãn Pod khác mẫu Deployment
+
+Ca mô phỏng dùng hai không gian tên. Thay đổi thứ nhất xóa chính sách của alpha. Thay đổi thứ hai thêm chính sách Ingress chọn nhãn extra=yes. Trong mẫu Deployment, không có thành phần nào mang nhãn này. Khi một trong hai bản sao của beta có thêm nhãn, phạm vi chọn ban đầu chỉ có bốn quan hệ đến alpha, còn phạm vi tính từ Pod phải xét thêm bốn quan hệ đến beta. Đây là chênh lệch phạm vi cần thử, chưa phải bằng chứng cả bốn quan hệ đều đổi quyền.
+
+Lệnh probe dùng relation-endpoints-v1 với kế hoạch chọn một phần sẽ kiểm tra nhãn Pod sau khi các thành phần sẵn sàng, trước khi tạo Pod thăm dò. Bộ lập kế hoạch xét cả nhãn trong mẫu lẫn nhãn của từng bản sao cho bộ chọn cũ và mới. Nếu còn quan hệ cần xét ngoài kế hoạch, quá trình dừng với mã 3. Xem liveScope.missing và liveScope.fallbackReason trong evidence.json. Cần kiểm tra lại cấu hình và chạy toàn ma trận trong một lượt riêng. Không tự đưa lượt này vào so sánh thời gian S2.
+
+Trong kiểm thử giả lập, bộ kiểm tra ghi đúng bốn mã quan hệ bị bỏ qua và dừng trước khi tạo Pod. Khi dùng lại danh sách Pod của ứng dụng được S2 thử ở 90 cặp nhỏ và 18 cặp vừa, tập quan hệ không thay đổi. Phiên bản đo cũ chưa có bước kiểm tra này. Kết quả phát lại không cho biết chi phí bổ sung trên cụm. Kế hoạch rỗng vẫn không có danh sách Pod trực tiếp của nhánh S2. Nếu nhãn đã biến mất trước thời điểm thu thập, bước kiểm tra cũng không dựng lại được lịch sử nhãn.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m unittest discover -s tests -p test_selector_cli.py
+~~~

@@ -172,7 +172,7 @@ def to_oam(tam, evidence, config, *, relation_ids=None, strategy="full-matrix"):
     return oam
 
 
-def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interval=2, trial_interval=1, evidence=None, relation_ids=None, strategy="full-matrix", allowed_namespaces=None, max_probe_pods=100, max_measurement_attempts=10000, max_total_attempts=60000, probe_cpu_limit="100m"):
+def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interval=2, trial_interval=1, evidence=None, relation_ids=None, strategy="full-matrix", allowed_namespaces=None, max_probe_pods=100, max_measurement_attempts=10000, max_total_attempts=60000, probe_cpu_limit="100m", scope_check=None):
     require(probe_cpu_limit in ('100m', '500m', '1000m'), 'Unsupported probe CPU limit')
     require(type(attempts) is int and 1 <= attempts <= 5, 'Runtime supports attempts 1..5')
     require(0 < timeout <= 30 and 0 < wait_timeout <= 1800 and 0 < interval <= 30
@@ -200,7 +200,8 @@ def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interv
                             wait_timeout=wait_timeout, interval=interval, trial_interval=trial_interval,
                             selected=selected, evidence=evidence, allowed_namespaces=allowed_namespaces,
                             max_probe_pods=max_probe_pods, max_measurement_attempts=max_measurement_attempts,
-                            max_total_attempts=max_total_attempts, probe_cpu_limit=probe_cpu_limit)
+                            max_total_attempts=max_total_attempts, probe_cpu_limit=probe_cpu_limit,
+                            scope_check=scope_check)
         else:
             evidence.update(status='not-run', reason='empty-logical-plan')
     except ValidationError as exc:

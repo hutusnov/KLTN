@@ -190,7 +190,7 @@ def probe_record(raw):
 def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout=180, interval=2,
                     trial_interval=1, selected=None, analysis=None, evidence=None,
                     allowed_namespaces=None, max_probe_pods=100, max_measurement_attempts=10000,
-                    max_total_attempts=60000, probe_cpu_limit="100m"):
+                    max_total_attempts=60000, probe_cpu_limit="100m", scope_check=None):
     evidence = evidence if evidence is not None else {}
     run_started = time.monotonic()
     evidence.update(mode="dedicated", runId=uuid.uuid4().hex, waits=[], cleanup=[], sourceMapping=[], status="preparing")
@@ -218,6 +218,8 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
         validate_scope(tam, allowed_namespaces, getattr(client, 'control_config', None))
         inventory = wait_for(lambda: workload_inventory(client, tam), wait_timeout, interval, evidence["waits"], "workload-readiness")
         evidence["originalInventory"] = inventory
+        if scope_check is not None:
+            scope_check(inventory)
         advance("preflight")
         control_sources = [w['id'] for w in tam['workloads']
                            if hasattr(client, 'requires_control_source') and client.requires_control_source(w['id'])]
