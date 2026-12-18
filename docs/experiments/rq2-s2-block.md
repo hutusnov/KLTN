@@ -1,23 +1,21 @@
 # Đợt đo riêng cho S2 trên cụm một nút
 
-## Lịch sau đợt đo chỉ số 6–9 ngày 18/12/2026
+## Hoàn thành vòng 1 quy mô vừa ngày 18/12/2026
 
-Đã kiểm tra 90 cặp nhỏ và [10 cặp vừa](s2-medium-r1.md) theo lịch năm vòng mỗi quy mô. Còn tám vị trí cuối vòng 1 và bốn vòng đủ 18 vị trí. Tổng 80 cặp còn lại dự kiến cần 37.840 lần thử chính toàn ma trận và 1.920 lần theo S2, chưa tính nền và khôi phục. Giữ riêng 180 cặp S1.
+Đã kiểm tra 90 cặp nhỏ và [18 cặp vừa](s2-medium-r1.md) theo lịch năm vòng mỗi quy mô. Còn 72 cặp ở vòng 2–5 quy mô vừa, dự kiến 34.056 lần thử toàn ma trận và 1.728 lần theo S2, chưa tính nền và khôi phục. Giữ riêng 180 cặp S1.
 
-[Kết quả đếm từ dữ liệu gốc](s2-direction-counts.json) lấy trường detection của từng quy mô trong progress.json. Mỗi lượt sai lệch là một quan hệ trong một cặp đo. Ca đối chứng được nhận diện bằng tên equivalent-peer trước khi xem kết quả.
+[Kết quả đếm từ dữ liệu gốc](s2-direction-counts.json) lấy trường detection của từng quy mô trong progress.json. Mỗi lượt sai lệch là một quan hệ trong một cặp đo. Ca đối chứng được nhận diện bằng tên equivalent-peer.
 
 | Quy mô | Cặp | Ca khác nhau | Lượt thiếu quyền | Lượt thừa quyền | Cặp đối chứng | Cặp khác toàn ma trận |
 |---|---:|---:|---:|---:|---:|---:|
 | Nhỏ | 90 | 18 | 60 | 20 | 10 | 0 |
-| Vừa | 10 | 10 | 8 | 2 | 0 | 0 |
+| Vừa | 18 | 18 | 12 | 4 | 2 | 0 |
 
-Ở quy mô nhỏ cả hai chiến lược đều không cảnh báo trong 10 lượt đối chứng. Quy mô vừa chưa có lượt đối chứng nên chưa tính tỷ lệ cảnh báo trên nhóm này. Sự trùng khớp với toàn ma trận chỉ là đối chiếu giữa hai chiến lược. Đánh giá độ chính xác theo nhãn độc lập của RQ1 vẫn còn sơ bộ.
-
-Ca tiếp theo là TeaStore equivalent-peer (đối chứng). Nếu đủ thời gian cho bốn cặp, dùng `--round 1 --offset 10 --count 4`. Đối chiếu chính sách nền và kiểm tra trạng thái cụm trước khi đo. Hai đợt vừa có khác biệt về bộ nhớ nút nên chỉ tổng hợp số vị trí đã hoàn thành.
+Không ghi nhận cảnh báo trong các lượt đối chứng. Sự trùng khớp với toàn ma trận chỉ là đối chiếu giữa hai chiến lược. Nhãn RQ1 còn sơ bộ. Mỗi đợt được kiểm tra riêng trước khi tổng hợp vị trí đã hoàn thành.
 
 ~~~powershell
 $env:PYTHONPATH = "src"
-python -m scripts.remaining_s2 plan-10 --batch small ../verify-s2-1612/out --batch small ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out --interrupted ../verify-s2-1712-r3a/out --batch small ../verify-s2-1712-r4/out --batch small ../verify-s2-1712-r5/out --batch medium ../med18-combined/out --recovered-medium-r1 ../med18-combined/out --batch medium ../verify-m06-1812/out
+python -m scripts.remaining_s2 plan-after-r1 --batch small ../verify-s2-1612/out --batch small ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out --interrupted ../verify-s2-1712-r3a/out --batch small ../verify-s2-1712-r4/out --batch small ../verify-s2-1712-r5/out --batch medium ../med18-combined/out --recovered-medium-r1 ../med18-combined/out --batch medium ../verify-m06-1812/out --batch medium ../verify-m10-1812/out --batch medium ../verify-m14-1812/out
 ~~~
 
 Mục tiêu là đo trực tiếp chi phí của `relation-endpoints-v1` và mức phát hiện so với toàn ma trận trên cùng một thay đổi. S2 đã được khảo sát trên các ca này khi phát lại dữ liệu. Vì vậy, đây là phép đo chi phí trên tập đã biết, chưa chứng minh khả năng khái quát sang ứng dụng mới. Giữ nhãn RQ1 ở mức sơ bộ.

@@ -94,6 +94,7 @@ def package(reference, model, out, ec2=None, s2=None, shared=None):
     for f in ("docs/experiments/npguard-comparison.json",
               "docs/experiments/s2-medium-fragments.json", "docs/experiments/s2-medium-06-09.json",
               "docs/experiments/s2-direction-counts.json",
+              "docs/experiments/s2-medium-10-13.json", "docs/experiments/s2-medium-14-17.json",
               "docs/experiments/s2-small-r45/pairs-r4.csv", "docs/experiments/s2-small-r45/pairs-r5.csv",
               "docs/experiments/s2-small-r45/summary-r4.json", "docs/experiments/s2-small-r45/summary-r5.json",
               "docs/experiments/s2-coverage.json", "docs/experiments/s2-labels.json",

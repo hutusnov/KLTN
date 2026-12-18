@@ -1,0 +1,493 @@
+{
+  "profile": "medium",
+  "environment": {
+    "git": "6029999eca6669a81ca7b1d0ac4cebdcf16f0036",
+    "kubernetes": "v1.33.0",
+    "cilium": [
+      "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15"
+    ],
+    "capacity": {
+      "cpu": "8",
+      "ephemeral-storage": "29378688Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "32309364Ki",
+      "pods": "150"
+    },
+    "kubelet": "v1.33.0"
+  },
+  "scheduleComplete": false,
+  "overall": {
+    "pairs": 4,
+    "attempts": {
+      "full-matrix": 1892,
+      "change-aware": 96
+    },
+    "probeReductionPct": 94.9260042283298,
+    "medianWallReductionPct": 89.18970271148864,
+    "slowerPairs": 0,
+    "targetWindows": 4,
+    "skippedTargetWindows": 0,
+    "medianTargetWindowReductionPct": 89.08265005248623,
+    "referenceDrifts": 3,
+    "directionHits": 3,
+    "sameDirectionRecall": 1.0,
+    "omittedDrifts": 0,
+    "disagreements": 0,
+    "noReferenceDriftPairs": 1
+  },
+  "byApplication": {
+    "teastore": {
+      "pairs": 2,
+      "attempts": {
+        "full-matrix": 946,
+        "change-aware": 84
+      },
+      "probeReductionPct": 91.12050739957716,
+      "medianWallReductionPct": 84.26654404580464,
+      "slowerPairs": 0,
+      "targetWindows": 2,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 87.4245720323089,
+      "referenceDrifts": 1,
+      "directionHits": 1,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 1
+    },
+    "online-boutique": {
+      "pairs": 2,
+      "attempts": {
+        "full-matrix": 946,
+        "change-aware": 12
+      },
+      "probeReductionPct": 98.73150105708245,
+      "medianWallReductionPct": 93.85446042794177,
+      "slowerPairs": 0,
+      "targetWindows": 2,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 90.38611530238711,
+      "referenceDrifts": 2,
+      "directionHits": 2,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 0
+    }
+  },
+  "byFirstStrategy": {
+    "full-matrix": {
+      "pairs": 2,
+      "attempts": {
+        "full-matrix": 946,
+        "change-aware": 48
+      },
+      "probeReductionPct": 94.9260042283298,
+      "medianWallReductionPct": 89.20889516568029,
+      "slowerPairs": 0,
+      "targetWindows": 2,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 89.13627733072192,
+      "referenceDrifts": 2,
+      "directionHits": 2,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 0
+    },
+    "change-aware": {
+      "pairs": 2,
+      "attempts": {
+        "full-matrix": 946,
+        "change-aware": 48
+      },
+      "probeReductionPct": 94.9260042283298,
+      "medianWallReductionPct": 88.91210930806612,
+      "slowerPairs": 0,
+      "targetWindows": 2,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 88.6744100039741,
+      "referenceDrifts": 1,
+      "directionHits": 1,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 1
+    }
+  },
+  "pairs": [
+    {
+      "selectionRule": "relation-endpoints-v1",
+      "fallback": {},
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 42
+      },
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ],
+      "probeWindowSeconds": {
+        "full-matrix": {
+          "teastore": 755.983887115,
+          "online-boutique": 279.55653902699987
+        },
+        "change-aware": {
+          "teastore": 98.15443815900016,
+          "online-boutique": null
+        }
+      },
+      "probeWindowReductionPct": {
+        "teastore": 87.01633198379677,
+        "online-boutique": null
+      },
+      "strategyWallSeconds": {
+        "change-aware": 141.0260431239999,
+        "full-matrix": 880.8044992810001
+      },
+      "timeReductionPct": 83.98895064238212,
+      "probeReductionPct": 91.12050739957716,
+      "referenceDrift": {},
+      "selectedDrift": {},
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "online-boutique/r001",
+        "online-boutique/r002",
+        "online-boutique/r003",
+        "online-boutique/r004",
+        "online-boutique/r005",
+        "online-boutique/r006",
+        "online-boutique/r007",
+        "online-boutique/r008",
+        "online-boutique/r009",
+        "online-boutique/r010",
+        "online-boutique/r011",
+        "online-boutique/r012",
+        "online-boutique/r013",
+        "online-boutique/r014",
+        "online-boutique/r015",
+        "online-boutique/r016",
+        "online-boutique/r017",
+        "online-boutique/r018",
+        "online-boutique/r019",
+        "online-boutique/r020",
+        "online-boutique/r021",
+        "online-boutique/r022",
+        "online-boutique/r023",
+        "online-boutique/r024",
+        "online-boutique/r025",
+        "online-boutique/r026",
+        "online-boutique/r027",
+        "teastore/r001",
+        "teastore/r002",
+        "teastore/r003",
+        "teastore/r004",
+        "teastore/r005",
+        "teastore/r006",
+        "teastore/r007",
+        "teastore/r008",
+        "teastore/r009",
+        "teastore/r011",
+        "teastore/r012",
+        "teastore/r013",
+        "teastore/r014",
+        "teastore/r016",
+        "teastore/r017",
+        "teastore/r018",
+        "teastore/r019",
+        "teastore/r020",
+        "teastore/r021"
+      ],
+      "sameDirectionRecall": null,
+      "round": 1,
+      "index": 10,
+      "key": "teastore/equivalent-peer",
+      "app": "teastore",
+      "block": "replay10/out"
+    },
+    {
+      "selectionRule": "relation-endpoints-v1",
+      "fallback": {},
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 6
+      },
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ],
+      "probeWindowSeconds": {
+        "full-matrix": {
+          "teastore": 751.7562277070001,
+          "online-boutique": 283.6139862199998
+        },
+        "change-aware": {
+          "teastore": null,
+          "online-boutique": 27.41841608300001
+        }
+      },
+      "probeWindowReductionPct": {
+        "teastore": null,
+        "online-boutique": 90.33248802415143
+      },
+      "strategyWallSeconds": {
+        "change-aware": 54.06407584699991,
+        "full-matrix": 876.9898775289994
+      },
+      "timeReductionPct": 93.83526797375012,
+      "probeReductionPct": 98.73150105708245,
+      "referenceDrift": {
+        "online-boutique/r008": "under-permission"
+      },
+      "selectedDrift": {
+        "online-boutique/r008": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "online-boutique/r001",
+        "online-boutique/r002",
+        "online-boutique/r003",
+        "online-boutique/r004",
+        "online-boutique/r005",
+        "online-boutique/r006",
+        "online-boutique/r007",
+        "online-boutique/r009",
+        "online-boutique/r010",
+        "online-boutique/r011",
+        "online-boutique/r012",
+        "online-boutique/r013",
+        "online-boutique/r014",
+        "online-boutique/r015",
+        "online-boutique/r016",
+        "online-boutique/r018",
+        "online-boutique/r019",
+        "online-boutique/r020",
+        "online-boutique/r021",
+        "online-boutique/r022",
+        "online-boutique/r023",
+        "online-boutique/r024",
+        "online-boutique/r025",
+        "online-boutique/r026",
+        "online-boutique/r027",
+        "teastore/r001",
+        "teastore/r002",
+        "teastore/r003",
+        "teastore/r004",
+        "teastore/r005",
+        "teastore/r006",
+        "teastore/r007",
+        "teastore/r008",
+        "teastore/r009",
+        "teastore/r010",
+        "teastore/r011",
+        "teastore/r012",
+        "teastore/r013",
+        "teastore/r014",
+        "teastore/r015",
+        "teastore/r016",
+        "teastore/r017",
+        "teastore/r018",
+        "teastore/r019",
+        "teastore/r020",
+        "teastore/r021"
+      ],
+      "sameDirectionRecall": 1.0,
+      "round": 1,
+      "index": 11,
+      "key": "online-boutique/missing-rule",
+      "app": "online-boutique",
+      "block": "replay10/out"
+    },
+    {
+      "selectionRule": "relation-endpoints-v1",
+      "fallback": {},
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 42
+      },
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ],
+      "probeWindowSeconds": {
+        "full-matrix": {
+          "teastore": 745.8673636490003,
+          "online-boutique": 279.5564429370006
+        },
+        "change-aware": {
+          "teastore": 90.75108376299977,
+          "online-boutique": null
+        }
+      },
+      "probeWindowReductionPct": {
+        "teastore": 87.83281208082104,
+        "online-boutique": null
+      },
+      "strategyWallSeconds": {
+        "full-matrix": 869.5697507240002,
+        "change-aware": 134.3995054549996
+      },
+      "timeReductionPct": 84.54413744922715,
+      "probeReductionPct": 91.12050739957716,
+      "referenceDrift": {
+        "teastore/r015": "over-permission"
+      },
+      "selectedDrift": {
+        "teastore/r015": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "online-boutique/r001",
+        "online-boutique/r002",
+        "online-boutique/r003",
+        "online-boutique/r004",
+        "online-boutique/r005",
+        "online-boutique/r006",
+        "online-boutique/r007",
+        "online-boutique/r008",
+        "online-boutique/r009",
+        "online-boutique/r010",
+        "online-boutique/r011",
+        "online-boutique/r012",
+        "online-boutique/r013",
+        "online-boutique/r014",
+        "online-boutique/r015",
+        "online-boutique/r016",
+        "online-boutique/r017",
+        "online-boutique/r018",
+        "online-boutique/r019",
+        "online-boutique/r020",
+        "online-boutique/r021",
+        "online-boutique/r022",
+        "online-boutique/r023",
+        "online-boutique/r024",
+        "online-boutique/r025",
+        "online-boutique/r026",
+        "online-boutique/r027",
+        "teastore/r001",
+        "teastore/r002",
+        "teastore/r003",
+        "teastore/r004",
+        "teastore/r005",
+        "teastore/r006",
+        "teastore/r007",
+        "teastore/r008",
+        "teastore/r009",
+        "teastore/r011",
+        "teastore/r012",
+        "teastore/r013",
+        "teastore/r014",
+        "teastore/r016",
+        "teastore/r017",
+        "teastore/r018",
+        "teastore/r019",
+        "teastore/r020",
+        "teastore/r021"
+      ],
+      "sameDirectionRecall": 1.0,
+      "round": 1,
+      "index": 12,
+      "key": "teastore/extra-peer",
+      "app": "teastore",
+      "block": "replay10/out"
+    },
+    {
+      "selectionRule": "relation-endpoints-v1",
+      "fallback": {},
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 6
+      },
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ],
+      "probeWindowSeconds": {
+        "full-matrix": {
+          "teastore": 755.221460666,
+          "online-boutique": 284.9272467369992
+        },
+        "change-aware": {
+          "teastore": null,
+          "online-boutique": 27.23977824600115
+        }
+      },
+      "probeWindowReductionPct": {
+        "teastore": null,
+        "online-boutique": 90.43974258062279
+      },
+      "strategyWallSeconds": {
+        "full-matrix": 879.8732361539987,
+        "change-aware": 53.904088643999785
+      },
+      "timeReductionPct": 93.87365288213343,
+      "probeReductionPct": 98.73150105708245,
+      "referenceDrift": {
+        "online-boutique/r008": "under-permission"
+      },
+      "selectedDrift": {
+        "online-boutique/r008": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "online-boutique/r001",
+        "online-boutique/r002",
+        "online-boutique/r003",
+        "online-boutique/r004",
+        "online-boutique/r005",
+        "online-boutique/r006",
+        "online-boutique/r007",
+        "online-boutique/r009",
+        "online-boutique/r010",
+        "online-boutique/r011",
+        "online-boutique/r012",
+        "online-boutique/r013",
+        "online-boutique/r014",
+        "online-boutique/r015",
+        "online-boutique/r016",
+        "online-boutique/r018",
+        "online-boutique/r019",
+        "online-boutique/r020",
+        "online-boutique/r021",
+        "online-boutique/r022",
+        "online-boutique/r023",
+        "online-boutique/r024",
+        "online-boutique/r025",
+        "online-boutique/r026",
+        "online-boutique/r027",
+        "teastore/r001",
+        "teastore/r002",
+        "teastore/r003",
+        "teastore/r004",
+        "teastore/r005",
+        "teastore/r006",
+        "teastore/r007",
+        "teastore/r008",
+        "teastore/r009",
+        "teastore/r010",
+        "teastore/r011",
+        "teastore/r012",
+        "teastore/r013",
+        "teastore/r014",
+        "teastore/r015",
+        "teastore/r016",
+        "teastore/r017",
+        "teastore/r018",
+        "teastore/r019",
+        "teastore/r020",
+        "teastore/r021"
+      ],
+      "sameDirectionRecall": 1.0,
+      "round": 1,
+      "index": 13,
+      "key": "online-boutique/port-mismatch",
+      "app": "online-boutique",
+      "block": "replay10/out"
+    }
+  ]
+}

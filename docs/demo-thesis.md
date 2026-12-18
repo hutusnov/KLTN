@@ -112,4 +112,4 @@ Khi chuyển sang Demo-RQ2.cmd, giải thích rằng lần này câu hỏi là c
 
 ## Đọc số liệu quy mô vừa trong Demo-RQ2.cmd
 
-Bản ngày 18/12 minh họa 10 cặp của hai đợt đầu ở quy mô vừa. Đợt đầu có bốn ca TeaStore, hai ca Online Boutique. Đợt sau có một ca TeaStore, ba ca Online Boutique. Không dùng chênh lệch giữa hai trung vị để kết luận thuật toán đã cải thiện theo thời gian. Hai đợt đều dùng cùng chiến lược và đều chưa có ca đối chứng. Phần này đọc dữ liệu đã tổng hợp, không gửi kết nối mới tới cụm.
+Vòng đầu có 18 cặp chia thành bốn đợt. Mỗi chiến lược ghi nhận 12 lượt thiếu quyền và 4 lượt thừa quyền. Hai ca đối chứng đều không phát cảnh báo. Hai đợt đầu có tỷ lệ ca TeaStore và Online Boutique khác nhau. Không dùng chênh lệch giữa các trung vị để kết luận thuật toán đã cải thiện theo thời gian. Phần này đọc dữ liệu tổng hợp đã lưu, không gửi kết nối mới tới cụm.

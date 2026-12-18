@@ -1,5 +1,28 @@
 # S2 quy mô vừa – Nhật ký vòng 1 trên EC2
 
+## Kết quả đủ 18 cặp vòng 1 ngày 18/12
+
+Hai chiến lược ghi nhận cùng 12 ca thiếu quyền, bốn ca thừa quyền và hai ca đối chứng không có cảnh báo. S2 dùng 432 lần thử chính so với 8.514 lần của toàn ma trận, giảm 94,93%. Chỉ tính ca extra-peer bị ngắt ở lượt đo lại đầy đủ. Không gộp thời gian của các đợt.
+
+| Chỉ số | Cặp | Toàn ma trận → S2 | Trung vị giảm thời gian toàn nhánh | Đối chứng |
+|---|---:|---:|---:|---|
+| 0–5 | 6 | 2.838 → 180 | 80,20% | Không có |
+| [6–9](s2-medium-06-09.json) | 4 | 1.892 → 60 | 93,85% | Không có |
+| [10–13](s2-medium-10-13.json) | 4 | 1.892 → 96 | 89,19% | TeaStore |
+| [14–17](s2-medium-14-17.json) | 4 | 1.892 → 96 | 89,15% | Online Boutique |
+
+Hai đợt cuối sử dụng cùng phiên bản mã và cấu hình ứng dụng, ba lượt nền mỗi đợt đều khớp 48/48. Đợt đầu trong hai đợt này bị gián đoạn theo dõi từ máy cá nhân. Lệnh trên cụm tiếp tục chạy với mã lệnh cũ. Đã kiểm tra lại dữ liệu và xác nhận máy dừng sau từng đợt. Cả vòng chỉ có một lượt mỗi ca ở quy mô vừa, chưa đủ để đánh giá biến thiên giữa các vòng.
+
+### Tái lập hai đợt cuối
+
+~~~powershell
+$env:PYTHONPATH = "src"
+python -m scripts.extract_s2 NetPolGuard-S2-medium-R1-10-13.zip docs/experiments/s2-medium-10-13.sha256 replay10
+python -m scripts.summarize_s2 medium replay10/summary.json replay10/out
+python -m scripts.extract_s2 NetPolGuard-S2-medium-R1-14-17.zip docs/experiments/s2-medium-14-17.sha256 replay14
+python -m scripts.summarize_s2 medium replay14/summary.json replay14/out
+~~~
+
 Bắt đầu ngày 17/12/2026 (UTC+7), dùng lại máy m7i-flex.2xlarge và cụm kind một nút của thí nghiệm [S1](ec2-180/README.md). Mã chạy `6029999eca6669a81ca7b1d0ac4cebdcf16f0036`, mã SHA-256 của schedule.json trên cụm và bản cục bộ cùng là `d1d5cf238343eb75f399e63fbbce1a300efa5d2780c27991c9c1b74c2dcf7167`. Tách dữ liệu khỏi 180 cặp S1 và 90 cặp S2 nhỏ.
 
 ## Điều kiện và giới hạn thời gian

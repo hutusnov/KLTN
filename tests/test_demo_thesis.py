@@ -53,5 +53,5 @@ class DemoTests(unittest.TestCase):
         out = StringIO()
         with redirect_stdout(out):
             medium_totals()
-        for expected in ("80,20%", "93,85%", "8 lượt thiếu quyền", "2 lượt thừa quyền"):
+        for expected in ("80,20%", "93,85%", "89,19%", "89,15%", "12 lượt thiếu quyền", "4 lượt thừa quyền", "Cả hai ca đối chứng"):
             self.assertIn(expected, out.getvalue())

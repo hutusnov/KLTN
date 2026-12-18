@@ -263,11 +263,11 @@ def medium_totals():
     from math import isclose
 
     first = read(DOCS / "s2-medium-fragments.json")["fragments"]
-    second = read(DOCS / "s2-medium-06-09.json")["pairs"]
+    batches = [read(DOCS / f"s2-medium-{tag}.json")["pairs"] for tag in ("06-09", "10-13", "14-17")]
     expected = read(DOCS / "s2-direction-counts.json")["medium"]
     cases, directions = set(), Counter()
-    print("\nS2 quy mô vừa | Phát lại số liệu đã lưu, tách riêng hai đợt")
-    for i, rows in enumerate((first, second), 1):
+    print("\nS2 quy mô vừa | Phát lại số liệu đã lưu, tách riêng bốn đợt")
+    for i, rows in enumerate((first, *batches), 1):
         full = selected = 0
         reductions = []
         for row in rows:
@@ -284,10 +284,10 @@ def medium_totals():
         print(f"  Đợt {i} gồm {len(rows)} cặp, {full} → {selected} lần thử chính."
               f" Trung vị giảm thời gian {median(reductions):.2f}%".replace(".", ","))
     check(len(cases) == expected["slots"] == expected["distinctCases"]
-          and directions == expected["sameDirectionHits"] and expected["controlSlots"] == 0,
+          and directions == expected["sameDirectionHits"] and expected["controlSlots"] == 2 and not any(expected["controlAlerts"].values()),
           "Medium counts changed")
     print(f"  Cùng phát hiện {directions['under-permission']} lượt thiếu quyền và"
-          f" {directions['over-permission']} lượt thừa quyền. Chưa có ca đối chứng trong hai đợt này.")
+          f" {directions['over-permission']} lượt thừa quyền. Cả hai ca đối chứng đều không phát cảnh báo.")
 
 
 def s2_case(path):
