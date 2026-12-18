@@ -240,3 +240,5 @@ Tái lập từ thư mục gốc. Chương trình kiểm tra mã băm gói, liê
 python -m scripts.rq3_alert_groups NetPolGuard-RQ3-rule-baseline-1812.zip groups-new.json
 python -m unittest discover -s tests -p "test_rq3_alert_groups.py"
 ~~~
+
+[Bộ 10 ca kiểm chứng cô lập](rq3-sandbox.md) đã được kiểm tra tĩnh trên 30 cấu hình. Gói NetPolGuard-RQ3-Sandbox-10.zip có SHA-256 f86604cf41e877c960f3fbfc0f7524cec4e1158124b9c0f93219d88ff7d9a655.
