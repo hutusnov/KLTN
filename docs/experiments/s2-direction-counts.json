@@ -1,0 +1,50 @@
+{
+  "small": {
+    "slots": 90,
+    "distinctCases": 18,
+    "controlSlots": 10,
+    "controlAlerts": {
+      "full-matrix": 0,
+      "change-aware": 0
+    },
+    "relationDrifts": {
+      "full-matrix": {
+        "under-permission": 60,
+        "over-permission": 20
+      },
+      "change-aware": {
+        "under-permission": 60,
+        "over-permission": 20
+      }
+    },
+    "sameDirectionHits": {
+      "under-permission": 60,
+      "over-permission": 20
+    },
+    "differingSlots": 0
+  },
+  "medium": {
+    "slots": 10,
+    "distinctCases": 10,
+    "controlSlots": 0,
+    "controlAlerts": {
+      "full-matrix": 0,
+      "change-aware": 0
+    },
+    "relationDrifts": {
+      "full-matrix": {
+        "under-permission": 8,
+        "over-permission": 2
+      },
+      "change-aware": {
+        "under-permission": 8,
+        "over-permission": 2
+      }
+    },
+    "sameDirectionHits": {
+      "under-permission": 8,
+      "over-permission": 2
+    },
+    "differingSlots": 0
+  }
+}

@@ -4,6 +4,15 @@
 
 Đã kiểm tra 90 cặp nhỏ và [10 cặp vừa](s2-medium-r1.md) theo lịch năm vòng mỗi quy mô. Còn tám vị trí cuối vòng 1 và bốn vòng đủ 18 vị trí. Tổng 80 cặp còn lại dự kiến cần 37.840 lần thử chính toàn ma trận và 1.920 lần theo S2, chưa tính nền và khôi phục. Giữ riêng 180 cặp S1.
 
+[Kết quả đếm từ dữ liệu gốc](s2-direction-counts.json) lấy trường detection của từng quy mô trong progress.json. Mỗi lượt sai lệch là một quan hệ trong một cặp đo. Ca đối chứng được nhận diện bằng tên equivalent-peer trước khi xem kết quả.
+
+| Quy mô | Cặp | Ca khác nhau | Lượt thiếu quyền | Lượt thừa quyền | Cặp đối chứng | Cặp khác toàn ma trận |
+|---|---:|---:|---:|---:|---:|---:|
+| Nhỏ | 90 | 18 | 60 | 20 | 10 | 0 |
+| Vừa | 10 | 10 | 8 | 2 | 0 | 0 |
+
+Ở quy mô nhỏ cả hai chiến lược đều không cảnh báo trong 10 lượt đối chứng. Quy mô vừa chưa có lượt đối chứng nên chưa tính tỷ lệ cảnh báo trên nhóm này. Sự trùng khớp với toàn ma trận chỉ là đối chiếu giữa hai chiến lược. Đánh giá độ chính xác theo nhãn độc lập của RQ1 vẫn còn sơ bộ.
+
 Ca tiếp theo là TeaStore equivalent-peer (đối chứng). Nếu đủ thời gian cho bốn cặp, dùng `--round 1 --offset 10 --count 4`. Đối chiếu chính sách nền và kiểm tra trạng thái cụm trước khi đo. Hai đợt vừa có khác biệt về bộ nhớ nút nên chỉ tổng hợp số vị trí đã hoàn thành.
 
 ~~~powershell

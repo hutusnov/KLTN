@@ -2,7 +2,7 @@ import unittest
 import tempfile
 from pathlib import Path
 
-from scripts.remaining_s2 import FULL, S2, remaining, build
+from scripts.remaining_s2 import FULL, S2, remaining, build, detection_counts
 
 
 class PendingTests(unittest.TestCase):
@@ -34,3 +34,21 @@ class PendingTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "separate medium"):
                     build(dest, [[kind, str(root)]], failed, [root])
                 self.assertFalse(dest.exists())
+
+    def test_direction_counts_and_controls(self):
+        row = dict(round=1, index=0, key="a/fault",
+                   referenceDrift={"a": "over-permission", "b": "under-permission"},
+                   selectedDrift={"a": "under-permission"})
+        control = dict(row, index=1, key="a/equivalent-peer", referenceDrift={})
+        result = detection_counts([row, dict(row, round=2), control])
+        self.assertEqual((result["slots"], result["distinctCases"]), (3, 2))
+        self.assertEqual(result["controlSlots"], 1)
+        self.assertEqual(result["controlAlerts"], {FULL: 0, S2: 1})
+        self.assertEqual(result["relationDrifts"][FULL]["over-permission"], 2)
+        self.assertEqual(result["relationDrifts"][S2]["under-permission"], 3)
+        self.assertEqual(sum(result["sameDirectionHits"].values()), 0)
+        self.assertEqual(result["differingSlots"], 3)
+        with self.assertRaises(ValueError):
+            detection_counts([row, row])
+        with self.assertRaises(ValueError):
+            detection_counts([dict(row, selectedDrift={"a": "untested"})])

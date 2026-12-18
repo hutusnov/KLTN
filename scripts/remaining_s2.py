@@ -29,6 +29,36 @@ def remaining(plan, batches):
                    s2Planned=case["plannedAttempts"][S2], afterDigest=digest(case["after"]))
 
 
+def detection_counts(pairs):
+    """Count relation observations separately from trial slots and distinct cases."""
+    directions = ("under-permission", "over-permission")
+    full = dict.fromkeys(directions, 0)
+    selected = dict.fromkeys(directions, 0)
+    hits = dict.fromkeys(directions, 0)
+    controls = discrepancies = reference_alerts = selected_alerts = 0
+    slots = set()
+    for pair in pairs:
+        slot = (pair["round"], pair["index"])
+        check(slot not in slots, "Repeated trial")
+        slots.add(slot)
+        ref, obs = pair["referenceDrift"], pair["selectedDrift"]
+        for drift, counts in ((ref, full), (obs, selected)):
+            for value in drift.values():
+                check(value in counts, "Unknown direction")
+                counts[value] += 1
+        for key, direction in ref.items():
+            hits[direction] += obs.get(key) == direction
+        discrepancies += ref != obs
+        if pair["key"].endswith("/equivalent-peer"):
+            controls += 1
+            reference_alerts += bool(ref)
+            selected_alerts += bool(obs)
+    return dict(slots=len(slots), distinctCases=len({p["key"] for p in pairs}),
+                controlSlots=controls, controlAlerts={FULL: reference_alerts, S2: selected_alerts},
+                relationDrifts={FULL: full, S2: selected}, sameDirectionHits=hits,
+                differingSlots=discrepancies)
+
+
 def build(dest, groups, interrupted, recovered=()):
     roots = [p.resolve(strict=True) for _, *paths in groups for p in map(Path, paths)]
     check(len(set(roots)) == len(roots), "Repeated block")
@@ -57,6 +87,7 @@ def build(dest, groups, interrupted, recovered=()):
         pending = list(remaining(plan, batches))
         rows.extend(pending)
         summary["profiles"][profile] = dict(
+            detection=detection_counts([p for b in batches for p in b["pairs"]]),
             scheduled=len(plan["schedule"]), remaining=len(pending),
             completed=sum(len(b["pairs"]) for b in batches),
             batches=[dict(environment=b["environment"], pairs=len(b["pairs"]),
