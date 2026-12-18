@@ -21,6 +21,44 @@ def relocate(doc, old, ns):
     return result
 
 
+def fixture(plan, name, key):
+    case = plan["cases"][key]
+    src = plan["inputs"][case["app"]]
+    before, = [x for x in case["after"] if resource_key(x) == case["resource"]]
+    original, = [x for x in plan["before"] if resource_key(x) == case["resource"]]
+    old = before["metadata"]["namespace"]
+    ns = "npg-remediation-" + name
+    tam, controls = deepcopy(src["tam"]), deepcopy(src["controls"])
+    check({w["namespace"] for w in tam["workloads"]} == {old}
+          and controls["sentinel"]["namespace"] == old, name)
+    for workload in tam["workloads"]:
+        workload["namespace"] = ns
+    controls["sentinel"]["namespace"] = ns
+    check(not validate_tam(tam), name)
+    base = [relocate(x, old, ns) for x in plan["before"] if x["metadata"]["namespace"] == old]
+    namespace = dict(apiVersion="v1", kind="Namespace",
+                     metadata=dict(name=ns, labels={"netpolguard.io/purpose": "remediation-sandbox"}))
+    return dict(namespace=namespace, tam=tam, controls=controls, fault=relocate(before, old, ns),
+                restore=relocate(original, old, ns), base=dict(apiVersion="v1", kind="List", items=base))
+
+
+def write_fixture(folder, files):
+    folder.mkdir()
+    for stem, value in files.items():
+        save(folder / (stem + ".json"), value)
+
+
+def prepare_trial(plan, row, dest):
+    name = row["folder"]
+    check(name in {f"case{i:02}" for i in range(18)}, "Unexpected folder")
+    files = fixture(plan, name, row["case"])
+    check(files["namespace"]["metadata"]["name"] == row["namespace"], "Sandbox namespace mismatch")
+    for field in ("tam", "controls", "fault", "base"):
+        data = files[field]["items"] if field == "base" else files[field]
+        check(digest(data) == row[field], "Sandbox digest mismatch: " + field)
+    write_fixture(dest / name, files)
+
+
 def build(archive, binary, dest):
     plan = prepare("small")
     report = read(DOCS / "rq3-rule-replay.json")
@@ -41,29 +79,14 @@ def build(archive, binary, dest):
             before, after = validate_proposal(proposal, src["tam"])
             check(before in case["after"] and digest(after) == row["afterSha256"]
                   and proposal["oamSha256"] == row["oamSha256"], name)
-            ns = "npg-remediation-" + name
-            old = before["metadata"]["namespace"]
-            tam, controls = deepcopy(src["tam"]), deepcopy(src["controls"])
-            check({w["namespace"] for w in tam["workloads"]} == {old}
-                  and controls["sentinel"]["namespace"] == old, name)
-            for w in tam["workloads"]:
-                w["namespace"] = ns
-            controls["sentinel"]["namespace"] = ns
-            check(not validate_tam(tam), name)
+            files = fixture(plan, name, row["case"])
             folder = dest / name
-            folder.mkdir()
-            save(folder / "namespace.json", dict(apiVersion="v1", kind="Namespace",
-                 metadata=dict(name=ns, labels={"netpolguard.io/purpose": "remediation-sandbox"})))
-            save(folder / "tam.json", tam)
-            save(folder / "controls.json", controls)
-            base = [relocate(x, old, ns) for x in plan["before"] if x["metadata"]["namespace"] == old]
-            key = resource_key(before)
-            original, = [x for x in plan["before"] if resource_key(x) == key]
-            faulty, fixed = (relocate(x, old, ns) for x in (before, after))
-            save(folder / "fault.json", faulty)
+            write_fixture(folder, files)
+            ns = files["namespace"]["metadata"]["name"]
+            tam, controls = files["tam"], files["controls"]
+            base, faulty = files["base"]["items"], files["fault"]
+            fixed = relocate(after, before["metadata"]["namespace"], ns)
             save(folder / "candidate-reference.json", fixed)
-            save(folder / "restore.json", relocate(original, old, ns))
-            save(folder / "base.json", dict(apiVersion="v1", kind="List", items=base))
             for stage, replacement in (("baseline", None), ("fault", faulty), ("candidate", fixed)):
                 docs = [replacement if replacement and resource_key(x) == resource_key(faulty)
                         else x for x in base]

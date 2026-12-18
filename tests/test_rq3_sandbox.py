@@ -87,3 +87,24 @@ class SandboxBindingTests(unittest.TestCase):
                 check_snapshots(row, base, controls, policy, good, changed)
         with self.assertRaises(ValueError):
             check_snapshots(row, base[:-1], controls, policy, good, bad)
+
+
+class TrialInputs(unittest.TestCase):
+    def test_bound_inputs_without_candidate(self):
+        from tempfile import TemporaryDirectory
+        from scripts.rq3_sandbox import prepare, prepare_trial
+        plan = prepare("small")
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for row in read(DOCS / "rq3-sandbox.json")["cases"]:
+                folder = root / row["folder"]
+                with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                    prepare_trial(plan, dict(row, fault="changed"), root)
+                self.assertFalse(folder.exists())
+                prepare_trial(plan, row, root)
+                self.assertEqual({p.stem for p in folder.iterdir()},
+                                 {"tam", "controls", "namespace", "base", "restore", "fault"})
+                self.assertIn(read(folder / "restore.json"), read(folder / "base.json")["items"])
+                self.assertNotIn(read(folder / "fault.json"), read(folder / "base.json")["items"])
+                with self.assertRaises(FileExistsError):
+                    prepare_trial(plan, row, root)

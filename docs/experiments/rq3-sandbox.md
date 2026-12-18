@@ -16,6 +16,16 @@ Từ thư mục gốc, đặt PYTHONPATH gồm src và thư mục hiện tại. 
 python -m scripts.rq3_sandbox NetPolGuard-RQ3-rule-baseline-1812.zip /path/to/netpolicy sandbox
 ~~~
 
+## Tạo đầu vào cho lượt đo mới
+
+Khi chỉ cần triển khai và đo, chạy từ mã nguồn với thư mục đích mới. Ví dụ sau tạo ca mất quy tắc của TeaStore và ca thêm nguồn của Online Boutique.
+
+~~~sh
+python -m scripts.prepare_rq3_trial sandbox case00 case06
+~~~
+
+Mỗi thư mục gồm namespace.json, base.json, controls.json, tam.json, fault.json và restore.json. Chương trình kiểm tra mã băm TAM, chính sách lỗi, tài nguyên nền và cấu hình đối chứng trước khi ghi. Chính sách khôi phục lấy từ bộ nền. Không cung cấp bản vá tham chiếu hoặc OAM cũ cho bước tạo đề xuất. Bước bind bên dưới vẫn yêu cầu đo lại trên cụm và kiểm tra đề xuất với mã băm đã chốt. Việc dựng lại đầu vào chưa xác minh hiệu quả sửa lỗi.
+
 ## Trình tự trên cụm thử nghiệm khi được cấp quyền
 
 1. Chọn một ca, ví dụ sandbox/case00. Tạo mới namespace.json bằng kubectl create trên cụm dùng riêng. Dừng nếu không gian tên đã tồn tại. Triển khai base.json, chờ các Deployment sẵn sàng. Giữ lại phiên bản Kubernetes, CNI, cấu hình cụm, thời điểm và mã Git.
