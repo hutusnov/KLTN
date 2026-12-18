@@ -99,3 +99,24 @@ python -m unittest discover -s tests -p test_selector_cli.py
 Trong các tệp s2-live-small.json và s2-live-medium.json, replayOnly lần lượt bằng 90 và 18. Đây là số lượt S2 chọn một phần TAM mà nhóm có thể tính lại phạm vi từ danh sách Pod đã lưu. Không có bằng chứng bước kiểm tra bổ sung đã chạy trên cụm trong các lượt này. Mỗi cặp còn có một ứng dụng mà S2 không thăm dò (noS2Inventory). Hai số đếm này mô tả hai ứng dụng trong cùng một cặp.
 
 Với mã mới, run_s2_block yêu cầu trường liveScope khi S2 chọn một phần TAM. Trước khi ghi verified.json, chương trình tính lại phạm vi từ originalInventory rồi đối chiếu với liveScope. Thiếu trường, khác kết quả hoặc có quan hệ cần thử nằm ngoài kế hoạch đều ngăn xác nhận lượt đo mới. recordedGuard đếm các lượt có bản ghi khớp. Khi phát lại dữ liệu cũ, nếu phát hiện quan hệ thiếu, công cụ lưu guardMissing trong differences để người đọc thấy trường hợp đó. Không thêm trường vào bằng chứng lịch sử. Không gộp thời gian chạy hai phiên bản.
+
+## Hai chính sách cùng cấp quyền cho một đích
+
+Ngày 18/12/2026, nhóm kiểm tra một tình huống mà [68 ca ghép khác đích](train-ticket-pilot.md) chưa thể hiện. Một kết nối vẫn được cấp quyền nếu còn một trong hai quy tắc tương đương. Vì vậy, chỉ gộp các cảnh báo của từng thay đổi riêng lẻ có thể bỏ sót tác động khi áp dụng đồng thời.
+
+Trên mỗi ứng dụng, nhóm chọn một chính sách Ingress, sao chép với tên npg-overlap rồi dùng cấu hình có hai chính sách làm nền thử nghiệm. NP-Guard 1.4.4 không dự đoán sai lệch trên cấu hình gốc và nền có bản sao. Nhóm lần lượt đặt ingress thành danh sách rỗng ở chính sách gốc, bản sao và cả hai. Mỗi lần đều bắt đầu từ cùng một nền. Các chính sách vẫn tồn tại. Thí nghiệm giữ nguyên nhãn và TAM. NP-Guard bỏ qua quan hệ tự kết nối r008 của TeaStore.
+
+| Chính sách được sao chép | Số quan hệ NP-Guard đối chiếu | Thiếu quyền khi sửa riêng bản gốc / bản sao | Thiếu quyền khi sửa cả hai | Số quan hệ S2 chọn mỗi ca |
+|---|---:|---:|---:|---:|
+| TeaStore · app-teastore-registry | 20/21 | 0 / 0 | 5 | 6 |
+| Online Boutique · app-currencyservice | 27/27 | 0 / 0 | 2 | 3 |
+| Train Ticket · app-ts-station-service | 216/216 | 0 / 0 | 11 | 12 |
+
+Trong ba ca sửa đồng thời, S2 chọn đủ 18 quan hệ thiếu quyền mà NP-Guard dự đoán. Trong sáu ca sửa riêng, S2 vẫn chọn 42 lượt quan hệ mặc dù NP-Guard không dự đoán sai lệch. Lý do là S2 chọn theo đích của chính sách thay đổi, chưa loại các quyền được chính sách khác cấp trùng. Một quan hệ được chọn chỉ có nghĩa cần kiểm tra. Cảnh báo thực tế phải dựa trên kết quả thăm dò.
+
+Đây là đối chiếu tĩnh có chủ đích trên ba đích. Không dùng để tính độ chính xác RQ1, thời gian thực thi hoặc số lần kết nối trên cụm. [Kết quả từng ca](rq2-overlap.json) lưu mã băm đầu vào và danh sách quan hệ. Tái lập tại mã nền 694a9a70 kèm tập lệnh trong bản cập nhật này, dùng tệp netpolicy có SHA-256 khớp bảng kê và một thư mục mới.
+
+~~~sh
+python -m scripts.rq2_overlap /path/to/netpolicy overlap-new
+python -m unittest discover -s tests -p "test_rq2_overlap.py"
+~~~
