@@ -178,3 +178,25 @@ Chạy `python -m unittest discover -s tests -p "test_runtime*.py"` và các ki�
 Trong ca namespace-label, nhãn zone của namespace nguồn đổi nhưng NetworkPolicy vẫn giữ nguyên. Chỉ so phiên bản chính sách không cho biết Cilium đã nhận giá trị zone mới của từng Pod hay chưa. Với chính sách sử dụng namespaceSelector có matchLabels, bước kiểm tra trước và sau thăm dò đối chiếu tên namespace và các khóa được sử dụng ở cả Ingress và Egress với nhãn trong danh tính Cilium của từng điểm cuối tham gia. Bản ghi namespaceLabels lưu null nếu khóa vắng mặt, chuỗi rỗng nếu nhãn tồn tại với giá trị rỗng. Cấu trúc dữ liệu tham chiếu [Identity của Cilium 1.18.3](https://github.com/cilium/cilium/blob/v1.18.3/api/v1/models/identity.go#L18-L27) và [cách xuất nhãn](https://github.com/cilium/cilium/blob/v1.18.3/pkg/labels/labels.go#L574-L581).
 
 Trong [kiểm thử mô phỏng](../../tests/test_runtime_namespace_barrier.py), cả kho chính sách và điểm cuối cùng ở phiên bản 5. Điểm cuối ở trạng thái sẵn sàng nhưng còn nhãn cũ bị từ chối. Khi nhãn khớp, bước kiểm tra thành công. Ca xóa nhãn cũng yêu cầu nhãn cũ biến mất. Cấu hình không dùng bộ chọn namespace giữ cách kiểm tra trước đây. Kết quả này chưa xác nhận độ trễ đồng bộ trên cụm hoặc sự hội tụ trên mọi nút từ xa.
+
+### Lệnh chuẩn bị và chạy một ca trên kind
+
+Từ gốc kho mã, đặt PYTHONPATH gồm src và thư mục hiện tại. Lệnh đầu tạo bảy tệp đầu vào và sequence.json trong thư mục mới, không liên hệ Kubernetes.
+
+~~~sh
+python -m scripts.run_synthetic_lab split remove plan-remove
+~~~
+
+Chỉ dùng lệnh tiếp theo khi đã có một cụm kind dùng riêng tên npg-synthetic, một nút npg-synthetic-control-plane, Cilium đang chạy và chưa có NetworkPolicy. Dùng kubeconfig riêng của cụm. Lệnh có ghi tài nguyên vào cụm. Không dùng trên cụm chia sẻ.
+
+~~~sh
+python -m scripts.run_synthetic_lab split remove run-remove --execute-kind /path/to/kubeconfig
+~~~
+
+Tập lệnh tạo namespace mới, ghi UID và kiểm tra lại trước khi chuyển giai đoạn. Thứ tự chạy gồm mở kết nối, kiểm tra nền, đo toàn ma trận sau thay đổi, đo S2 trên cùng trạng thái và kiểm tra sau khôi phục. Mỗi cặp Pod thử một lần, thời hạn kết nối 1 giây, chờ sẵn sàng tối đa 240 giây mỗi bước chờ, kiểm tra cách nhau 2 giây. Thứ tự cố định phục vụ kiểm tra chức năng. Không ghép thời gian vào chuỗi EC2 có đảo thứ tự.
+
+Đọc run.json, cluster.json và commands.jsonl để biết mã nguồn, cấu hình và thao tác. Mỗi giai đoạn lưu lệnh, thời gian, nhật ký và dữ liệu thăm dò trong thư mục riêng. comparison.json chỉ được ghi khi kiểm tra lại bằng chứng thành công, bao gồm lượt sau khôi phục. Trường omittedDrift liệt kê sai lệch toàn ma trận phát hiện ở các quan hệ bị S2 bỏ qua. Khi S2 không chọn quan hệ nào, số lần thử bằng 0 và không có bằng chứng kết nối mới.
+
+Sau khi bắt đầu áp thay đổi, tập lệnh cố gắng trả về nền kể cả khi đo lỗi. Nếu bị ngắt cưỡng bức hoặc khôi phục thất bại, giữ nhật ký và kiểm tra cụm trước khi dùng lại. Tập lệnh giữ namespace sau phép đo để đối chiếu, không tự xóa cụm. Dùng cụm thử mới cho ca tiếp theo sau khi lưu kết quả và dọn cụm thử cũ.
+
+Đã tạo kế hoạch cho 20 ca, thử luồng CLI không chọn quan hệ với kubeconfig không tồn tại và kiểm thử mô phỏng các nhánh lỗi. Chưa chạy lệnh có --execute-kind trên cụm.
