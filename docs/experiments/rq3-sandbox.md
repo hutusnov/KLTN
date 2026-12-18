@@ -61,4 +61,17 @@ Tệp NetPolGuard-rq3-50306818592.zip có SHA-256 032d3e10f6f01b4670842fbe0b3149
 python -c "from pathlib import Path; from scripts.bind_rq3_sandbox import read,replay; p=Path('trial'); print(replay(read(p/'input/case00/tam.json'),p/'base'))"
 ~~~
 
-Workflow thủ công tách bước lưu nền, giữ ba lần thử, tăng thời hạn mỗi lần xác minh lên 2.700 giây vì cấu hình cũ 900 giây ngắn hơn phép đo nền. Giới hạn mới là 210 phút cho cả sáu lần đo và chuẩn bị cụm. Chưa chạy lại với giới hạn mới. Khi có đầy đủ dữ liệu, chạy `python -m scripts.audit_rq3_trial trial case00` để đối chiếu cả sáu giai đoạn. Không ghép kết quả nền này với dữ liệu của cụm khác.
+## Hai lượt đo nền độc lập
+
+[Lượt 50315862820](https://github.com/hutusnov/KLTN/actions/runs/50315862820) dùng cùng sáu tệp đầu vào với lượt đầu. Cả hai đều khớp 21/21 quan hệ. Mỗi lượt có 168 lần thử chính và 840 lần đối chứng, gồm 336 lần kiểm tra dịch vụ lắng nghe, 336 kết nối cần được phép và 168 kết nối cần bị chặn. Giới hạn CPU là mức tối đa của mỗi Pod thăm dò.
+
+| Lượt | CPU | Tổng (giây) | Cửa sổ đo | Đối chứng | Thử chính | Phần còn lại trong cửa sổ |
+|---|---|---:|---:|---:|---:|---:|
+| 50306818592 | 100m | 1.550,61 | 1.488,07 | 1.085,86 | 278,78 | 123,44 |
+| 50315862820 | 1000m | 903,68 | 831,09 | 579,28 | 125,49 | 126,33 |
+
+[Chương trình phân tích](../../scripts/rq3_window.py) dựng lại OAM và tính độ dài hợp các khoảng thời gian theo đồng hồ đơn điệu. Các đối chứng chạy song song chỉ được tính một lần khi trùng thời gian. Phần còn lại bao gồm thời gian nghỉ giữa các lần thử. Đối chứng chiếm khoảng 73% và 70% cửa sổ đo. Không quy toàn bộ chênh lệch cho CPU vì mỗi cấu hình chỉ chạy một lần trên máy khác nhau. Không gộp với thời gian RQ2.
+
+Lượt thứ hai dừng trước khi tạo lỗi do vượt ngưỡng 540 giây. Tệp NetPolGuard-rq3-50315862820.zip có SHA-256 09e07333651fda19f0882d9137d741e665b9cb684c4bf9ee5801b94773de3afd. Tái lập từng dòng bằng `python -m scripts.rq3_window trial/base` sau khi giải nén từng gói riêng. [Kết quả chi tiết](rq3-windows.json).
+
+Workflow thủ công dự kiến dùng 1000m ở cả sáu phép đo, ngưỡng nền 1.200 giây, thời hạn mỗi lệnh thăm dò của bộ xác minh 1.800 giây, tối đa 150 phút toàn lượt. Đây là giới hạn dự kiến, chưa chứng minh đủ thời gian. Khi có đầy đủ dữ liệu, chạy `python -m scripts.audit_rq3_trial trial case00` để đối chiếu sáu giai đoạn. Không ghép các lần đo thuộc hai cụm khác nhau.

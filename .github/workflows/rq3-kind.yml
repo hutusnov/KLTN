@@ -1,20 +1,16 @@
 name: Isolated rule verification
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/rq3-kind.yml]
 permissions:
   contents: read
 jobs:
   trial:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Verify isolated remediation with a consistent probe CPU limit'
     env:
       PYTHONPATH: src:.
       CASE_ID: case00
       PROBE_CPU: 1000m
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -91,9 +87,9 @@ jobs:
           path: evidence/
           retention-days: 14
       - name: Check baseline duration before mutating policy
-        run: jq -e '.totalDurationSeconds > 0 and .totalDurationSeconds <= 540' evidence/base/evidence.json
+        run: jq -e '.totalDurationSeconds > 0 and .totalDurationSeconds <= 1200' evidence/base/evidence.json
       - name: Measure fault, verify proposal and restore baseline
-        timeout-minutes: 58
+        timeout-minutes: 120
         run: |
           set -euo pipefail
           exec 2> >(tee evidence/steps.log >&2)
@@ -123,7 +119,7 @@ jobs:
           replace_policy "$src/fault.json"
           probe fault 1
           python -m scripts.bind_rq3_sandbox "$src" evidence/base evidence/fault evidence/proposal.json
-          python -m netpolguard.remediation verify "${flags[@]}" --proposal evidence/proposal.json --output evidence/verify --probe-timeout 900 --probe-cpu-limit "$PROBE_CPU"
+          python -m netpolguard.remediation verify "${flags[@]}" --proposal evidence/proposal.json --output evidence/verify --probe-timeout 1800 --probe-cpu-limit "$PROBE_CPU"
           trap - EXIT
           restore
       - name: Record status and remove cluster
