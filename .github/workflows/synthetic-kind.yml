@@ -59,6 +59,7 @@ jobs:
             --namespace kube-system --set operator.replicas=1 \
             --set ipam.mode=kubernetes --set kubeProxyReplacement=false \
             --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
+          kubectl -n kube-system rollout status daemonset/cilium --timeout=240s
           kubectl wait --for=condition=Ready node --all --timeout=180s
       - name: Check open access, baseline, mutation, selection and restoration
         env:
