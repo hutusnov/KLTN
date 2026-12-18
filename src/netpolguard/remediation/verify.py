@@ -13,6 +13,18 @@ from ..documents import load_document
 from .core import require, policy, digest, validate_proposal
 
 
+def live_digest(document, before, after):
+    """Allow API omission of empty ingress only on explicit ingress-only policies."""
+    actual = policy(document)
+    for expected in (before, after):
+        if "ingress" not in actual["spec"] and expected["spec"].get("ingress") == []:
+            expanded = deepcopy(actual)
+            expanded["spec"]["ingress"] = []
+            if expanded == expected:
+                return digest(expected)
+    return digest(actual)
+
+
 def qualified(report):
     summary = report.get('summary', {})
     return (report.get('executionMode') == 'runtime' and report.get('runtimeExecuted') is True
@@ -60,7 +72,9 @@ def verdict(before, after, target):
             'completeEvidence': qualified(before) and qualified(after)}
 
 
-def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, *, probe_timeout=900):
+def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, *, probe_timeout=900,
+           probe_cpu_limit='100m'):
+    require(probe_cpu_limit in ('100m', '500m', '1000m'), 'Unsupported probe CPU limit')
     require(type(probe_timeout) is int and probe_timeout > 0, 'Expected positive probe timeout in seconds')
     proposal, tam, controls = map(load_document, (proposal_path, tam_path, controls_path))
     before_policy, after_policy = validate_proposal(proposal, tam)
@@ -82,7 +96,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, 
               'startedAt': datetime.now(timezone.utc).isoformat(), 'context': context,
               'namespace': ns, 'targetRelationId': proposal['targetRelationId'],
               'candidateSha256': proposal['afterSha256'], 'apiAccepted': False,
-              'probeTimeoutSeconds': probe_timeout,
+              'probeTimeoutSeconds': probe_timeout, 'probeCpuLimit': probe_cpu_limit,
               'restored': False, 'restoredStateProbed': False, 'restoredStateMatches': False}
     touched, original = False, None
 
@@ -113,7 +127,8 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, 
     def probe(name):
         execute([sys.executable, '-m', 'netpolguard', 'probe', '--tam', str(out / 'tam.json'),
                  '--controls', str(out / 'controls.json'), '--context', context, '--kubeconfig', kubeconfig,
-                 '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3'],
+                 '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3',
+                 '--probe-cpu-limit', probe_cpu_limit],
                 'probe-' + name, timeout=probe_timeout, allow_drift=True)
         report = load_document(out / name / 'report.json', max_bytes=64 * 1024 * 1024)
         oam = load_document(out / name / 'oam.json', max_bytes=64 * 1024 * 1024)
@@ -134,7 +149,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, 
         require(namespace.get('metadata', {}).get('labels', {}).get('netpolguard.io/purpose') == 'remediation-sandbox',
                 'Namespace is not explicitly marked for remediation')
         original = live('original-policy')
-        require(digest(policy(original)) == proposal['beforeSha256'], 'Live policy differs from proposal input')
+        require(live_digest(original, before_policy, after_policy) == proposal['beforeSha256'], 'Live policy differs from proposal input')
         save('original-policy', original)
         other_before = other_policies('other-policies-before')
         old_report = probe('before')
@@ -151,13 +166,13 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, 
         touched = True
         applied = json.loads(execute(prefix + ['replace', '-f', '-', '-o', 'json'], 'apply-candidate', replacement))
         require(applied['metadata']['uid'] == original['metadata']['uid']
-                and applied['metadata']['resourceVersion'] and digest(policy(applied)) == proposal['afterSha256'],
+                and applied['metadata']['resourceVersion'] and live_digest(applied, before_policy, after_policy) == proposal['afterSha256'],
                 'Applied policy differs from candidate')
         new_report = probe('after')
         measured = live('post-probe-policy')
         require(measured['metadata']['uid'] == applied['metadata']['uid']
                 and measured['metadata']['resourceVersion'] == applied['metadata']['resourceVersion']
-                and digest(policy(measured)) == proposal['afterSha256'], 'Candidate changed during measurement')
+                and live_digest(measured, before_policy, after_policy) == proposal['afterSha256'], 'Candidate changed during measurement')
         require(other_policies('other-policies-after') == other_before, 'Other policies changed during verification')
         result.update(verdict(old_report, new_report, target))
         result['accepted'] = (result['completeEvidence'] and result['targetFixed'] and
@@ -169,7 +184,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, 
             try:
                 current = live('pre-restore-policy')
                 require(current['metadata']['uid'] == original['metadata']['uid'], 'Policy was recreated; refusing overwrite')
-                current_digest = digest(policy(current))
+                current_digest = live_digest(current, before_policy, after_policy)
                 require(current_digest in (proposal['afterSha256'], proposal['beforeSha256']),
                         'Concurrent policy edit; refusing overwrite')
                 if current_digest != proposal['beforeSha256']:
@@ -179,7 +194,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, 
                     execute(prefix + ['replace', '-f', '-', '-o', 'json'], 'restore-original', restore)
                 restored = live('restored-policy')
                 result['restored'] = (restored['metadata']['uid'] == original['metadata']['uid']
-                                      and digest(policy(restored)) == proposal['beforeSha256'])
+                                      and live_digest(restored, before_policy, after_policy) == proposal['beforeSha256'])
                 require(result['restored'], 'Original policy not restored')
                 restored_report = probe('restored')
                 result['restoredStateProbed'] = True

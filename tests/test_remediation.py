@@ -144,7 +144,7 @@ class RemediationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'positive probe timeout'):
                 verify(None, None, None, None, None, None, probe_timeout=value)
 
-    def exercise_verifier(self, restore_fails=False, after_fails=False, marked=True, rollback=None, probe_timeout=900):
+    def exercise_verifier(self, restore_fails=False, after_fails=False, marked=True, rollback=None, probe_timeout=900, cpu='100m'):
         ns = 'npg-remediation-test'
         tam = deepcopy(self.tam)
         for workload in tam['workloads']:
@@ -162,6 +162,7 @@ class RemediationTests(unittest.TestCase):
             if 'probe' in args:
                 path = Path(args[args.index('--output') + 1])
                 self.assertEqual(kwargs['timeout'], probe_timeout)
+                self.assertEqual(args[args.index('--probe-cpu-limit') + 1], cpu)
                 if rollback == 'timeout-' + path.name:
                     import subprocess
                     raise subprocess.TimeoutExpired(args, probe_timeout)
@@ -253,9 +254,25 @@ class RemediationTests(unittest.TestCase):
                 (root / (name + '.json')).write_text(json.dumps(value))
             with patch('netpolguard.remediation.verify.subprocess.run', side_effect=execute):
                 result = verify(root / 'proposal.json', root / 'tam.json', root / 'controls.json',
-                                'lab', 'lab-config', root / 'result', probe_timeout=probe_timeout)
+                                'lab', 'lab-config', root / 'result', probe_timeout=probe_timeout, probe_cpu_limit=cpu)
             self.assertTrue((root / 'result/verification.json').exists())
         return result, mutations
+
+    def test_live_empty_ingress_only(self):
+        from netpolguard.remediation.verify import live_digest, digest, policy
+        after = policy(load_document(ROOT / 'examples/runtime/blocked.yaml'))
+        before = deepcopy(after)
+        before['spec']['ingress'] = []
+        live = deepcopy(before)
+        del live['spec']['ingress']
+        self.assertEqual(live_digest(live, before, after), digest(before))
+        live['metadata']['namespace'] = 'other'
+        self.assertNotEqual(live_digest(live, before, after), digest(before))
+
+    def test_verifier_propagates_cpu_limit(self):
+        result, _ = self.exercise_verifier(cpu='1000m')
+        self.assertTrue(result['accepted'])
+        self.assertEqual(result['probeCpuLimit'], '1000m')
 
     def test_verifier_rejects_report_inconsistent_with_observations(self):
         for stage in ('before', 'after', 'restored'):

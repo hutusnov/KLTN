@@ -1,15 +1,20 @@
 name: Isolated rule verification
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/rq3-kind.yml]
 permissions:
   contents: read
 jobs:
   trial:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Verify isolated remediation with a consistent probe CPU limit'
     env:
       PYTHONPATH: src:.
       CASE_ID: case00
+      PROBE_CPU: 1000m
     runs-on: ubuntu-24.04
-    timeout-minutes: 210
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -79,14 +84,16 @@ jobs:
           src=evidence/input/$CASE_ID
           python -m netpolguard probe --context kind-npg-rq3 --kubeconfig "$KUBECONFIG" \
             --controls "$src/controls.json" --tam "$src/tam.json" --strategy full-matrix \
-            --attempts 3 --output evidence/base > evidence/base.log
+            --attempts 3 --probe-cpu-limit "$PROBE_CPU" --output evidence/base > evidence/base.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: baseline-${{ env.CASE_ID }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           retention-days: 14
+      - name: Check baseline duration before mutating policy
+        run: jq -e '.totalDurationSeconds > 0 and .totalDurationSeconds <= 540' evidence/base/evidence.json
       - name: Measure fault, verify proposal and restore baseline
-        timeout-minutes: 195
+        timeout-minutes: 58
         run: |
           set -euo pipefail
           exec 2> >(tee evidence/steps.log >&2)
@@ -96,7 +103,7 @@ jobs:
           flags=(--context kind-npg-rq3 --kubeconfig "$KUBECONFIG" --controls "$src/controls.json" --tam "$src/tam.json")
           probe() {
             local rc=0
-            python -m netpolguard probe "${flags[@]}" --strategy full-matrix --attempts 3 --output "evidence/$1" > "evidence/$1.log" || rc=$?
+            python -m netpolguard probe "${flags[@]}" --strategy full-matrix --attempts 3 --probe-cpu-limit "$PROBE_CPU" --output "evidence/$1" > "evidence/$1.log" || rc=$?
             test "$rc" = "$2"
           }
           uid=$(kubectl get ns "$ns" -o jsonpath='{.metadata.uid}')
@@ -116,7 +123,7 @@ jobs:
           replace_policy "$src/fault.json"
           probe fault 1
           python -m scripts.bind_rq3_sandbox "$src" evidence/base evidence/fault evidence/proposal.json
-          python -m netpolguard.remediation verify "${flags[@]}" --proposal evidence/proposal.json --output evidence/verify --probe-timeout 2700
+          python -m netpolguard.remediation verify "${flags[@]}" --proposal evidence/proposal.json --output evidence/verify --probe-timeout 900 --probe-cpu-limit "$PROBE_CPU"
           trap - EXIT
           restore
       - name: Record status and remove cluster
