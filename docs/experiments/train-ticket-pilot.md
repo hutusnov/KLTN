@@ -86,3 +86,18 @@ python -m scripts.summarize_s2 train-ticket-station station-summary.json station
 ~~~
 
 Trong diagnostic.comparisons, đọc matchedFullCount và fullDriftCount để tính độ bao phủ theo quan hệ từng lượt. selectedOnly liệt kê mã quan hệ chỉ S2 báo sai lệch. Đọc thêm fullAlertsMatch để phát hiện trường hợp kết quả toàn ma trận khác dự đoán tĩnh. Kết quả kiểm thử giả lập 10/11 chỉ xác minh phép đếm.
+
+## Hai chính sách cùng thay đổi trên Train Ticket
+
+Ngày 18/12/2026, nhóm dùng TAM gốc 216 quan hệ, giữ nguyên nhãn và sắp 68 tên chính sách theo thứ tự từ điển. Ở mỗi ca, nhóm xóa quy tắc cho phép của chính sách thứ nhất và thêm nguồn ngoài ứng dụng vào chính sách kế tiếp. Tên cuối ghép với tên đầu. Mỗi chính sách xuất hiện đúng một lần trong từng vai trò. Đây là 68 cặp có thứ tự trong 4.556 cặp khác đích có thể tạo.
+
+NP-Guard phân tích lại từng cấu hình ghép từ đầu. Cấu hình nền khớp TAM. Trong [68 ca ghép](ticket-cycle.json), 61 ca có cả hai hướng sai lệch, 7 ca chỉ có thừa quyền. Tổng cộng có 148 lượt thiếu quyền và 68 lượt thừa quyền dự đoán. Kết quả mỗi ca trùng với hợp của hai [dự đoán đơn](npguard-ticket.csv) tương ứng. Vì vậy, các ca ghép kiểm tra khả năng chọn đồng thời nhiều đích nhưng chưa cho thấy tương tác mới giữa hai lỗi.
+
+S2 chọn 432 lượt quan hệ trong 68 × 216 = 14.688 lượt có thể chọn, bao gồm cả 216 lượt sai lệch dự đoán. Ví dụ, khi sửa đồng thời app-ts-station-service và app-ts-ticket-office-mongo, S2 chọn 13 quan hệ, trong đó NP-Guard dự đoán 12 quan hệ sai lệch. Các con số này mô tả phạm vi được chọn trên cấu hình tĩnh. Chưa có OAM, số lần kết nối thực tế hoặc thời gian chạy trên cụm. Không gộp với số liệu EC2 hay coi đây là 216 lỗi độc lập mới.
+
+Tái lập từ mã nền 4eaa11fe kèm tập lệnh trong cùng bản cập nhật này. Dùng đúng tệp netpolicy có SHA-256 trong [siêu dữ liệu gốc](npguard-ticket.json). Thư mục đầu ra phải mới. Đối chiếu trường cases của cycle.json với ticket-cycle.json vì thời điểm chạy sẽ thay đổi.
+
+```sh
+python -m scripts.ticket_cycle /path/to/netpolicy ticket-cycle-new
+python -m unittest discover -s tests -p "test_ticket_cycle.py"
+```

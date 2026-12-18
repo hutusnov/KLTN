@@ -13,6 +13,26 @@ from scripts.rq2_extended_pilot import ROOT, load, read, review_tam, edits, chec
 from scripts.compare_npguard import project
 
 
+def analyzer(binary, dest, app, common, variants):
+    prefix = yaml.safe_dump_all(common, explicit_start=True, sort_keys=False)
+
+    def analyze(name, items):
+        d = dest / name
+        d.mkdir()
+        text = prefix + yaml.safe_dump_all(items, explicit_start=True, sort_keys=False)
+        (d / "input.yaml").write_text(text, encoding="utf8")
+        proc = subprocess.run([binary, "list", "--dirpath", str(d), "-o", "json"],
+                              capture_output=True, timeout=90)
+        (d / "diagnostic.log").write_bytes(proc.stderr)
+        (d / "connections.json").write_bytes(proc.stdout)
+        proc.check_returncode()
+        check(not proc.stderr.strip(), name)
+        connections = json.loads(proc.stdout)
+        return {k: project({app: {"tam": v}}, connections) for k, v in variants.items()}
+
+    return analyze
+
+
 def run(binary, dest):
     app = "train-ticket"
     manifest, tam, _ = load(app, 1)
@@ -33,22 +53,7 @@ def run(binary, dest):
                 binarySha256=hashlib.sha256(binary.read_bytes()).hexdigest(),
                 commonDigest=digest(common), baselineDigest=digest(policies),
                 tamDigests={k: digest(v) for k, v in variants.items()})
-    prefix = yaml.safe_dump_all(common, explicit_start=True, sort_keys=False)
-
-    def analyze(name, items):
-        d = dest / name
-        d.mkdir()
-        text = prefix + yaml.safe_dump_all(items, explicit_start=True, sort_keys=False)
-        (d / "input.yaml").write_text(text, encoding="utf8")
-        proc = subprocess.run([binary, "list", "--dirpath", str(d), "-o", "json"],
-                              capture_output=True, timeout=90)
-        (d / "diagnostic.log").write_bytes(proc.stderr)
-        (d / "connections.json").write_bytes(proc.stdout)
-        proc.check_returncode()
-        check(not proc.stderr.strip(), name)
-        connections = json.loads(proc.stdout)
-        return {k: project({app: {"tam": v}}, connections) for k, v in variants.items()}
-
+    analyze = analyzer(binary, dest, app, common, variants)
     check(not any(analyze("baseline", policies).values()), "Baseline drift")
     results = []
     for target, mode, changed in edits(policies):
