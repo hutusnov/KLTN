@@ -42,3 +42,48 @@ class SandboxTests(unittest.TestCase):
             bind(Path("case00"), None, None, None)
         propose.assert_not_called()
         save.assert_not_called()
+
+class SandboxBindingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from scripts.rq3_sandbox import prepare
+        cls.plan = prepare("small")
+
+    def inputs(self, row):
+        from copy import deepcopy
+        from scripts.rq3_sandbox import resource_key
+        app = row["case"].split("/")[0]
+        case = self.plan["cases"][row["case"]]
+        controls = deepcopy(self.plan["inputs"][app]["controls"])
+        old = controls["sentinel"]["namespace"]
+        ns = row["namespace"]
+        controls["sentinel"]["namespace"] = ns
+        base = [relocate(x, old, ns) for x in self.plan["before"] if x["metadata"]["namespace"] == old]
+        policy, = [relocate(x, old, ns) for x in case["after"] if resource_key(x) == case["resource"]]
+        def evidence(snapshot):
+            policies = [relocate(x, old, ns) for x in snapshot
+                        if x["kind"] == "NetworkPolicy" and x["metadata"]["namespace"] == old]
+            return dict(controlConfig=deepcopy(controls), originalInventory={"app": ["one"]},
+                        controlInventory=["control"], effectiveConfig={"attempts": 3},
+                        policySnapshot=dict(policies=policies, namespaceLabels={
+                            ns: {"netpolguard.io/purpose": "remediation-sandbox"}}))
+        return base, controls, policy, evidence(self.plan["before"]), evidence(case["after"])
+
+    def test_all_planned_transitions(self):
+        from scripts.bind_rq3_sandbox import check_snapshots
+        for row in read(DOCS / "rq3-sandbox.json")["cases"]:
+            with self.subTest(case=row["case"]):
+                check_snapshots(row, *self.inputs(row))
+
+    def test_reject_wrong_binding(self):
+        from scripts.bind_rq3_sandbox import check_snapshots
+        row = read(DOCS / "rq3-sandbox.json")["cases"][0]
+        base, controls, policy, good, bad = self.inputs(row)
+        for changed in (good, dict(bad, controlConfig={}), dict(bad, controlInventory=["different"]),
+                        dict(bad, effectiveConfig={"attempts": 1}), dict(bad, originalInventory={"app": ["two"]}),
+                        dict(bad, policySnapshot=dict(bad["policySnapshot"], namespaceLabels={row["namespace"]: {}})),
+                        dict(bad, policySnapshot=dict(bad["policySnapshot"], policies=bad["policySnapshot"]["policies"][:-1]))):
+            with self.assertRaises(ValueError):
+                check_snapshots(row, base, controls, policy, good, changed)
+        with self.assertRaises(ValueError):
+            check_snapshots(row, base[:-1], controls, policy, good, bad)

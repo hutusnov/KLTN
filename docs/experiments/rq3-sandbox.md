@@ -28,3 +28,13 @@ python -m scripts.bind_rq3_sandbox sandbox/case00 measured/base measured/fault p
 
 4. Dùng netpolguard.remediation verify với proposal.json, tam.json, controls.json và thư mục kết quả mới. Bộ kiểm chứng đo lại lỗi, kiểm tra API, thay chính sách trong môi trường cô lập, đo toàn ma trận và hoàn tác về chính sách lỗi. Tệp candidate-reference.json chỉ dùng để đối chiếu. Không áp dụng trực tiếp.
 5. Sau khi xác nhận hoàn tác, dùng restore.json để trả về chính sách nền ban đầu và thăm dò lại. Lưu riêng kết quả từng bước, kể cả khi có lỗi. Chỉ thu hồi không gian tên do chính lượt thử tạo sau khi xuất bằng chứng và kiểm tra lại UID. Không tính ca thiếu bằng chứng là thành công. Mọi đề xuất đều cần người phát triển xem xét.
+
+## Đối chiếu chính sách thực đo trước khi tạo đề xuất
+
+Cùng một kết quả thiếu quyền có thể xuất hiện khi xóa quy tắc hoặc khai báo sai cổng. Vì vậy, sau khi phát lại hai ma trận, bind_rq3_sandbox kiểm tra thêm mã băm bộ tài nguyên nền và cấu hình đối chứng trong [bảng kê](rq3-sandbox.json). Trong cả hai lượt, toàn bộ NetworkPolicy ghi ở policySnapshot phải khớp cấu hình dự kiến, kể cả các chính sách hỗ trợ. Chỉ thay đúng chính sách trong fault.json ở lượt lỗi. Tập lệnh cho phép Kubernetes lược bỏ danh sách ingress rỗng với chính sách chỉ áp dụng Ingress.
+
+Dùng cụm riêng, không có NetworkPolicy ngoài bộ thử. Mỗi ca TeaStore có chín chính sách, mỗi ca Online Boutique có 13. Hai lượt phải giữ nguyên danh sách Pod ứng dụng, Pod đối chứng, cấu hình đối chứng và thiết lập thăm dò. Không gian tên phải mang nhãn netpolguard.io/purpose=remediation-sandbox. Nếu Pod được tạo lại giữa hai lượt, lưu kết quả gián đoạn riêng và đo lại từ nền.
+
+Ngày 18/12/2026, nhóm đối chiếu hồi cứu baseline2 và full-matrix của mười ca nguồn trong vòng nhỏ đầu tiên. Hai ứng dụng khi đó cùng chạy trên cụm. Cả mười cặp khớp tập chính sách dự kiến và giữ nguyên bốn trường originalInventory, controlInventory, controlConfig, effectiveConfig. Các lượt gốc dùng một lần thử, chưa đáp ứng quy trình ba lần thử trong không gian tên cô lập. Chưa tính thêm bản vá thành công.
+
+Gói NetPolGuard-RQ3-Sandbox-10-bound.zip có SHA-256 `ebea31584f94b894422375980d20e66ef5c05f2d4f761e9608d40f8d42bafaf2`. So với gói trước, bảng kê bổ sung hai mã băm cho mỗi ca. Mười bộ tài nguyên nền, TAM, cấu hình đối chứng, chính sách lỗi và chính sách khôi phục giữ nguyên. Tạo lại theo lệnh ở đầu tài liệu và chạy `python -m unittest discover -s tests -p "test_rq3*.py"`.

@@ -71,6 +71,7 @@ def build(archive, binary, dest):
                 check(predicted == (row["observed"] if stage == "fault" else {}), (name, stage))
             rows.append(dict(case=row["case"], folder=name, namespace=ns, observed=row["observed"],
                              sourceOam=row["oamSha256"], tam=digest(tam), fault=digest(faulty), candidate=digest(fixed),
+                             base=digest(base), controls=digest(controls),
                              relations=len(tam["relations"]), staticStages=3))
     check(len(rows) == 10, "Incomplete")
     save(dest / "manifest.json", dict(archiveSha256=sha, binarySha256=report["binarySha256"],
