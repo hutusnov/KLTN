@@ -145,9 +145,36 @@ def imported_matches(repository, policies):
     require(actual == expected, "Cilium imported policy contents differ from Kubernetes snapshot")
 
 
+def namespace_keys(policies):
+    return sorted({key for policy in policies
+                   for direction, field in (("ingress", "from"), ("egress", "to"))
+                   for rule in policy["spec"].get(direction, [])
+                   for peer in rule.get(field, [])
+                   for key in peer.get("namespaceSelector", {}).get("matchLabels", {})})
+
+
+def check_namespace_identity(status, namespace, frozen, keys):
+    identity = status.get("identity") or {}
+    labels = identity.get("labels")
+    expected = frozen.get("namespaceLabels", {}).get(namespace)
+    require(isinstance(expected, dict) and isinstance(labels, list) and
+            all(isinstance(item, str) for item in labels) and
+            type(identity.get("id")) is int and identity["id"] > 0,
+            "Missing namespace or Cilium identity evidence")
+    require([item for item in labels if item.startswith("k8s:io.kubernetes.pod.namespace=")]
+            == ["k8s:io.kubernetes.pod.namespace=" + namespace], "Cilium endpoint namespace mismatch")
+    for key in keys:
+        prefix = "k8s:io.cilium.k8s.namespace.labels." + key
+        observed = [item.partition("=")[2] for item in labels if item.partition("=")[0] == prefix]
+        require(observed == ([expected[key]] if key in expected else []),
+                "Cilium namespace label not synchronized: " + namespace + "/" + key)
+    return {key: expected.get(key) for key in keys}
+
+
 def barrier(client, frozen, pods):
     require(snapshot(client) == frozen, "Policies or namespace labels changed while waiting")
     agents = client.run(["get", "pods", "-n", "kube-system", "-l", "k8s-app=cilium", "-o", "json"])["items"]
+    keys = namespace_keys(frozen["policies"])
     records = []
     for node in sorted({p["node"] for p in pods}):
         candidates = [a for a in agents if a["spec"].get("nodeName") == node and not a["metadata"].get("deletionTimestamp")]
@@ -170,6 +197,8 @@ def barrier(client, frozen, pods):
             require(status.get("realized", {}).get("options", {}).get("PolicyAuditMode") == "Disabled", "Cilium policy audit mode must be disabled")
             checked.append({"podUID": pod["uid"], "endpointId": endpoint["id"], "revision": revision,
                             "identity": status.get("identity", {}).get("id")})
+            if keys:
+                checked[-1]["namespaceLabels"] = check_namespace_identity(status, pod["namespace"], frozen, keys)
         latest = client.run(prefix + ["policy", "get", "-o", "json"])
         require(latest["revision"] == repo["revision"] and canonical(json.loads(latest["policy"])) == canonical(json.loads(repo["policy"])),
                 "Cilium repository changed during barrier")
