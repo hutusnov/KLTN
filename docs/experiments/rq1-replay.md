@@ -70,3 +70,22 @@ python -m unittest discover -s tests -p test_rq1_sensitivity.py
 ```
 
 [Xuất xứ chín dạng thay đổi và bốn phép đối chiếu ngoại tuyến với dữ liệu Zenodo](rq1-selector-transfer.md). Các phép đối chiếu này không làm thay đổi số ca hay nhãn trong bảng trên.
+
+## Đối chiếu phiếu độc lập với dữ liệu EC2
+
+Ngày 18/12/2026, hai gói phiếu trong NetPolGuard-RQ1-Phieu-1712 có cùng dữ liệu đầu vào. JSON nhúng trong từng trang HTML khớp với phiếu và tệp cấu hình trong gói. Các ô nhãn độc lập ban đầu đều trống. Gói NetPolGuard-RQ1-Viet-1712.zip có cùng các tệp như slot-2.zip, chỉ khác nội dung README.md.
+
+Với mỗi ca ẩn tên, ghép chính sách sau thay đổi của ứng dụng đang xét với chính sách nền của ứng dụng kia và chính sách hỗ trợ của cả hai. Đối chiếu toàn bộ nội dung NetworkPolicy, bỏ qua thứ tự tài nguyên và thứ tự khóa JSON. Mỗi tập cấu hình xác định duy nhất một trong 18 ca. Cả 180 tệp lưu của S1 khớp với ca tương ứng qua năm vòng ở hai quy mô. Hai TAM trong mỗi cặp đều trùng với đầu vào rà soát (360/360 lượt đối chiếu).
+
+Kết quả xác nhận sự nhất quán giữa tệp cấu hình sau sửa đã lưu và tài liệu người đọc nhận được. Phép kiểm tra không xác minh trạng thái trực tiếp của cụm tại thời điểm đo, tính độc lập của người đọc hay tính đúng đắn của nhãn. Không xuất bảng nối mã phiếu với tên lỗi cho người rà soát. Nhãn vẫn sơ bộ.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.rq1_packet_binding ../../NetPolGuard-RQ1-Phieu-1712 ../reconcile-main/results
+python -m unittest discover -s tests -p test_rq1_packet_binding.py
+~~~
+
+Mã SHA-256 của hai gói đã đối chiếu
+
+- slot-1.zip `d710138a26b0e47cb2ec4f2a9b4dbd83ec166d86cf00fede3c7a461c63461156`
+- slot-2.zip `4a4d2301705fb1d241fccc920c21b50e96e5dcfb3e45e4beb798c0b6a8676287`
