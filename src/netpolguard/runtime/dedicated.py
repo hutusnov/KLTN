@@ -32,6 +32,27 @@ def selector(value, namespace):
     return {"matchLabels": labels}
 
 
+def peer_selector(peer, namespace):
+    """Translate explicit namespace labels as Cilium v1.18.3 does for KNP peers."""
+    if set(peer) == {"podSelector"}:
+        return selector(peer["podSelector"], namespace)
+    require(set(peer) in ({"namespaceSelector"}, {"namespaceSelector", "podSelector"}),
+            "Barrier supports Pod and namespace selectors only; no IP blocks")
+    ns = peer["namespaceSelector"]
+    pod = peer.get("podSelector", {})
+    require(isinstance(ns, dict) and set(ns) == {"matchLabels"} and
+            isinstance(ns["matchLabels"], dict) and ns["matchLabels"] and
+            isinstance(pod, dict) and set(pod) <= {"matchLabels"} and
+            isinstance(pod.get("matchLabels", {}), dict),
+            "Barrier requires explicit namespace matchLabels")
+    labels = {"k8s:io.cilium.k8s.namespace.labels." + k: v for k, v in ns["matchLabels"].items()}
+    for k, v in pod.get("matchLabels", {}).items():
+        require(k != "io.kubernetes.pod.namespace" and not k.startswith("io.cilium.k8s.namespace.labels."),
+                "Ambiguous namespace label in Pod selector")
+        labels["k8s:" + k] = v
+    return {"matchLabels": labels}
+
+
 def translate(policy):
     """Strict supported KNP subset; never assume an unsupported rule converged."""
     spec, meta = policy["spec"], policy["metadata"]
@@ -52,8 +73,7 @@ def translate(policy):
                 if peer is None:
                     selected = {}
                 else:
-                    require(set(peer) == {"podSelector"}, "Dedicated barrier supports same-namespace podSelector peers only; no IP blocks")
-                    selected = selector(peer["podSelector"], namespace)
+                    selected = peer_selector(peer, namespace)
                 entry = {endpoints: [selected]}
                 if ports:
                     entry["toPorts"] = ports

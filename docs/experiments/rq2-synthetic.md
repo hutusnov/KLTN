@@ -164,3 +164,11 @@ Tái lập với bộ sinh tại 6808c26b và tập lệnh đối chiếu đi k�
 python -m scripts.compare_synthetic_lab /path/to/netpolicy output-new
 python -m unittest discover -s tests -p "*synthetic*.py"
 ~~~
+
+### Điều kiện trước khi đo bằng Cilium
+
+Tại 65a9989b, bộ chuyển đổi chính sách trong dedicated.py đọc được 20/20 trạng thái mở nhưng từ chối cả 20 trạng thái nền và 20 trạng thái sau thay đổi do gặp namespaceSelector. Vì vậy kết quả tĩnh của NP-Guard chưa đủ để xác nhận có thể bắt đầu đo.
+
+Bản sửa hỗ trợ namespaceSelector có matchLabels không rỗng, dùng riêng hoặc cùng podSelector trong một phần tử from hoặc to. Ví dụ khi client thuộc namespace có nhãn zone=front và đích ở back, điều kiện nhập vào Cilium phải đồng thời khớp nhãn Pod của client và nhãn zone của namespace nguồn. Không tự thêm yêu cầu nguồn phải thuộc back. Cách ghép dựa trên [mã chuyển đổi của Cilium 1.18.3](https://github.com/cilium/cilium/blob/v1.18.3/pkg/k8s/network_policy.go#L80-L130) và [hằng số nhãn namespace](https://github.com/cilium/cilium/blob/v1.18.3/pkg/k8s/apis/cilium.io/const.go#L30-L46). Các trường hợp namespaceSelector rỗng, matchExpressions và ipBlock vẫn bị từ chối.
+
+Chạy `python -m unittest discover -s tests -p "test_runtime*.py"` và các kiểm thử synthetic ở trên. Sau sửa, cả 60 lượt cấu hình qua bước chuyển đổi TAM và chính sách. Các lượt dùng lại trạng thái nền, không tính thành 60 mẫu độc lập. Chưa có dữ liệu từ cilium-dbg để xác nhận quy tắc đã được nhập trên từng nút. Khi đo phải giữ bước so sánh chính sách đã nhập và kiểm tra trạng thái điểm cuối. Dừng nếu hai bên chưa khớp.
