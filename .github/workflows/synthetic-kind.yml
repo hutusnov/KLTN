@@ -1,14 +1,35 @@
 name: Synthetic Kubernetes check
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/synthetic-kind.yml]
 permissions:
   contents: read
 jobs:
   trial:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Complete remaining synthetic Kubernetes layout comparisons'
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
-        scenario: [namespace-label, combined, unchanged]
+        include:
+          - {layout: single, scenario: remove}
+          - {layout: single, scenario: overlap}
+          - {layout: single, scenario: retarget}
+          - {layout: single, scenario: many-targets}
+          - {layout: single, scenario: egress}
+          - {layout: single, scenario: combined}
+          - {layout: single, scenario: peer-namespace}
+          - {layout: single, scenario: namespace-label}
+          - {layout: single, scenario: pod-label}
+          - {layout: single, scenario: unchanged}
+          - {layout: split, scenario: overlap}
+          - {layout: split, scenario: retarget}
+          - {layout: split, scenario: many-targets}
+          - {layout: split, scenario: egress}
+          - {layout: split, scenario: peer-namespace}
+          - {layout: split, scenario: pod-label}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -65,8 +86,9 @@ jobs:
       - name: Check open access, baseline, mutation, selection and restoration
         env:
           PYTHONPATH: src:.
+          LAYOUT: ${{ matrix.layout }}
           SCENARIO: ${{ matrix.scenario }}
-        run: python -m scripts.run_synthetic_lab split "$SCENARIO" evidence/trial --execute-kind "$KUBECONFIG"
+        run: python -m scripts.run_synthetic_lab "$LAYOUT" "$SCENARIO" evidence/trial --execute-kind "$KUBECONFIG"
       - name: Record status and remove cluster
         if: always() && env.KUBECONFIG != ''
         run: |
@@ -75,6 +97,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: synthetic-${{ matrix.scenario }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: synthetic-${{ matrix.layout }}-${{ matrix.scenario }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           retention-days: 14
