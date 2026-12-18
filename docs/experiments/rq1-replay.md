@@ -25,6 +25,26 @@ Hai cấu hình đều giữ chính sách npg-witness-access chọn các Pod ứ
 
 Trong [kết quả từng dạng](rq1-replay.json), lớp dương là có sai lệch. Phân loại sai chiều được đếm riêng. Tổng hợp có 160 dương tính đúng, 8.480 âm tính đúng, không có dương tính giả, âm tính giả hoặc sai chiều so với nhãn sơ bộ. Precision, Recall và F1 đều bằng 1 trên tám nhóm có sai lệch. Nhóm equivalent-peer có tỷ lệ dương tính giả bằng 0/960, ba chỉ số còn lại không xác định. Chỉ bốn quan hệ khác nhau từng có sai lệch. Lặp cùng ca không làm tăng số dạng lỗi độc lập. Chưa thể suy rộng sang ứng dụng hoặc chính sách khác.
 
+## 18 ca phản ánh bao nhiêu kết quả khác nhau?
+
+Nhóm đối chiếu lại vòng đầu của S2 ở từng quy mô, tách khỏi 180 cặp S1. [Bảng phân nhóm](rq1-effects.json) cho cùng kết quả ở quy mô nhỏ và vừa. Mỗi ca được tính một lần trong từng quy mô.
+
+| Tiêu chí so sánh | Số nhóm trên 18 ca | Cách xác định |
+|---|---:|---|
+| Cấu hình sau thay đổi | 18 | So sánh nội dung danh sách tài nguyên đã đọc từ YAML |
+| Bảng kết nối dự đoán | 11 | So sánh toàn bộ cặp nguồn, đích và chuỗi kết nối do NP-Guard 1.4.4 xuất, bỏ qua thứ tự các dòng |
+| Sai lệch quan sát trên TAM | 5 | So sánh tập mã quan hệ kèm chiều sai lệch từ thăm dò toàn ma trận trên 47 quan hệ đối chiếu được |
+
+Hai ca đối chứng cùng không có sai lệch. Trên mỗi ứng dụng, sáu thay đổi cùng làm thiếu quyền ở một quan hệ và hai thay đổi cùng làm thừa quyền ở một quan hệ khác. Như vậy có bốn kiểu cảnh báo và một kiểu không cảnh báo. Quan hệ tự kết nối r008 của TeaStore được loại theo [phạm vi của phép đối chiếu](npguard-comparison.md).
+
+Ví dụ, thêm một nguồn và mở rộng cả quy tắc tạo ra hai bảng kết nối dự đoán khác nhau nhưng cho cùng cảnh báo trong TAM của từng ứng dụng. Ngược lại, xóa chính sách, xóa quy tắc, sai bộ chọn nguồn và sai bộ chọn đích cho cùng bảng kết nối dự đoán trong từng ứng dụng. Vì vậy, cùng một cảnh báo chưa đủ để suy ra nguyên nhân hay chọn bản vá. Con số 11 chỉ mô tả đầu ra của công cụ trên cấu hình đã xét. Không suy ra các chính sách tương đương trên mọi cụm và không coi 18 ca là 18 tác động độc lập.
+
+Để tái lập, giải nén NetPolGuard-NPGuard-static-1712.zip vào small và NetPolGuard-NPGuard-medium-R1-1812.zip vào medium. Lệnh dưới đây kiểm tra mã băm các tệp, đối chiếu cấu hình với kế hoạch và tính lại sai lệch dự đoán từ bảng kết nối đã lưu.
+
+~~~sh
+python -m scripts.rq1_effects small medium effects-new.json
+~~~
+
 ## Độ ổn định qua hai quy mô
 
 Ngày 17/12/2026, nhóm đối chiếu lại từng tổ hợp gồm ứng dụng bị sửa, mã ca, ứng dụng được đo và mã quan hệ. Mỗi tổ hợp phải có đủ năm lượt ở quy mô nhỏ và năm lượt ở quy mô vừa, với cùng nhãn tham chiếu. Có 18 × 48 = 864 tổ hợp. Cả 864 đều giữ nguyên kết quả phân loại trong mười lượt và phù hợp với nhãn sơ bộ.
