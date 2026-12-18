@@ -262,6 +262,11 @@ def medium_totals():
     from collections import Counter
     from math import isclose
 
+    with (DOCS / "s2-medium-stages.csv").open(encoding="utf8") as stream:
+        stages = list(csv.DictReader(stream))
+    check(digest(stages) == "415c4e01016e8d2cf7e67121351860311061fdf6938131dfedb23c332a450600",
+          "Medium stage evidence changed")
+    by_case = {r["case"]: r for r in stages}
     first = read(DOCS / "s2-medium-fragments.json")["fragments"]
     batches = [read(DOCS / f"s2-medium-{tag}.json")["pairs"] for tag in ("06-09", "10-13", "14-17")]
     expected = read(DOCS / "s2-direction-counts.json")["medium"]
@@ -276,6 +281,12 @@ def medium_totals():
             cases.add(key)
             directions.update(row["referenceDrift"].values())
             wall = row["strategyWallSeconds"]
+            stage = by_case[key]
+            check(int(stage["block"]) == i and int(stage["referenceDrifts"]) == len(row["referenceDrift"])
+                  and float(stage["full_branchSeconds"]) == wall["full-matrix"]
+                  and float(stage["s2_branchSeconds"]) == wall["change-aware"]
+                  and int(stage["s2_targetSamples"]) == row["attempts"]["change-aware"],
+                  "Medium stage mismatch")
             reduction = 100 * (1 - wall["change-aware"] / wall["full-matrix"])
             check(isclose(reduction, row["timeReductionPct"], abs_tol=1e-8), "Medium timing")
             reductions.append(reduction)
@@ -288,6 +299,19 @@ def medium_totals():
           "Medium counts changed")
     print(f"  Cùng phát hiện {directions['under-permission']} lượt thiếu quyền và"
           f" {directions['over-permission']} lượt thừa quyền. Cả hai ca đối chứng đều không phát cảnh báo.")
+
+    case = by_case["teastore/missing-rule"]
+
+    def seconds(key):
+        return f"{float(case[key + 'Seconds']):.1f}".replace(".", ",")
+
+    print("  TeaStore | Xóa quy tắc, quy mô vừa, vòng 1. Chỉ một lượt đo.")
+    print(f"  Toàn nhánh: {seconds('full_branch')} → {seconds('s2_branch')} giây.")
+    print(f"  Trong nhánh S2, thăm dò TeaStore mất {seconds('s2_window')} giây.")
+    print(f"  {case['s2_targetSamples']} lần thử chính mất {seconds('s2_primary')} giây, "
+          f"kiểm tra trước và sau mất {seconds('s2_controls')} giây.")
+    print("  Đây là các khoảng nằm trong thời gian thăm dò. Phần còn lại chưa tách chi tiết.")
+    print("  Xem docs/experiments/s2-medium-stages.csv, dòng teastore/missing-rule.")
 
 
 def s2_case(path):
