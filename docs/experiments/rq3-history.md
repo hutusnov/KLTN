@@ -139,3 +139,11 @@ python -m scripts.replay_rq3_same_input ../../NetPolGuard-Demo-Doichieu-1712/dat
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-same-input.json local-rq3-input.json
 python -m unittest discover -s tests -p test_rq3_same_input.py
 ~~~
+
+## Đo lại sau hoàn tác trên cụm cục bộ ngày 17–18/12
+
+[Hồ sơ thí điểm](https://github.com/hutusnov/KLTN/tree/d094b85d846ee4f5ba7fd66ff23419a3a3060c22/docs/sprint-8/local-lab) bổ sung phép đo kết nối sau hoàn tác còn thiếu trong hai ca nhỏ ở bảng trên. Mỗi phương pháp có hai lượt, tương ứng với hai ca phát triển. Cả bốn lượt ghi nhận đúng sai lệch ban đầu, khớp 3/3 quan hệ sau sửa và tái hiện sai lệch ban đầu sau khi trả về chính sách lỗi. Ca blocked mất quyền của frontend, ca open cấp thừa quyền cho outsider.
+
+Có 12 bản ghi của ba giai đoạn và hai bản ghi đầu vào cho phương pháp quy tắc. Cả 14 mã lượt đo và mã băm OAM đều khác nhau. Mã băm TAM, chính sách lỗi và chính sách sau sửa trùng hồ sơ tháng 11 theo từng phương pháp. Mô hình dùng lại đề xuất đã lưu. Hai phương pháp có OAM đầu vào khác nhau, nên đây là kiểm chứng hoàn tác trên hai ca cũ. Không cộng thêm ca độc lập vào E4 hoặc suy ra tỷ lệ thành công của mô hình trên lỗi mới.
+
+Đối chiếu các tệp tổng hợp bằng `python -m scripts.check_rq3_local_records` sau khi lấy nhánh `work/viet-s8-evidence-review` và đặt PYTHONPATH gồm src cùng thư mục gốc. Hai gói ZIP thô nằm ngoài Git. Chưa dựng lại OAM từ các gói đó tại máy đối chiếu này.
