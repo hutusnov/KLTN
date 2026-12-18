@@ -166,3 +166,25 @@ Dùng dữ liệu đã giải nén theo hướng dẫn vòng nhỏ đầu tiên 
 $env:PYTHONPATH = "src;."
 python -m scripts.rq3_rule_replay ../verify-s2-1612/out ./netpolicy.exe rq3-new
 ~~~
+
+### Phân biệt khác biệt còn lại và khác biệt mới sau sửa
+
+[Đối chiếu ba trạng thái](rq3-rule-delta.json) dùng cùng kết quả NP-Guard đã lưu. Đơn vị đếm là một bộ nguồn, đích, giao thức và cổng trong một ca. Một cặp nguồn và đích có thể mang nhiều quyền. Cùng một quyền xuất hiện trong hai ca được tính hai lượt.
+
+| Trạng thái so với cấu hình nền | Số lượt trên 10 đề xuất |
+|---|---:|
+| Đã trở về trạng thái nền | 10 |
+| Thiếu từ trước và vẫn thiếu | 60 |
+| Được phép thêm từ trước và vẫn được phép | 34 |
+| Mới mất quyền sau sửa | 0 |
+| Mới được cấp thêm quyền ngoài nền sau sửa | 0 |
+
+Mỗi đề xuất khôi phục đúng một quan hệ đã khai báo, trùng với quan hệ có sai lệch trong OAM trước sửa. Cả 94 lượt khác biệt còn lại đều nằm ngoài TAM. Ví dụ, với ca sai giao thức của TeaStore, nguồn cần truy cập đã lấy lại TCP 8080, còn UDP 8080 đã được cho phép từ trước khi vá. Do đó, tám bản vá khác cấu hình nền không đồng nghĩa với tám bản vá gây lỗi mới.
+
+Kết luận giới hạn ở danh sách kết nối do NP-Guard liệt kê trong 10 ca tạo được đề xuất. Cấu hình nền là mốc so sánh, chưa xác nhận nhu cầu nghiệp vụ đối với quyền ngoài TAM. Chưa thể kết luận về tác dụng phụ khi triển khai trên cụm.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.rq3_rule_delta ../../NetPolGuard-RQ3-rule-baseline-1812.zip delta-new.json
+python -m unittest discover -s tests -p "test_rq3*.py"
+~~~
