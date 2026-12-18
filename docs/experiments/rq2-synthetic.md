@@ -1,5 +1,31 @@
 # Kiểm tra phạm vi lựa chọn độc lập ứng dụng mẫu
 
+## Kết quả trên cụm Kubernetes
+
+Mười kịch bản được chạy một lần trong mỗi bố trí, tổng cộng 20 cụm kind tạm, mỗi cụm một nút với Kubernetes 1.33.0 và Cilium 1.18.3. [Ca đầu](https://github.com/hutusnov/KLTN/actions/runs/50297452322), [ba ca tiếp theo](https://github.com/hutusnov/KLTN/actions/runs/50298689584) và [16 ca còn lại](https://github.com/hutusnov/KLTN/actions/runs/50300061264) dùng cùng mã thăm dò. Trong cả 20 ca, chín quan hệ đều khớp TAM tương ứng khi mở kết nối, áp chính sách nền và khôi phục. Hai bố trí cho cùng tập quan hệ được chọn và cùng phân loại sai lệch trong từng kịch bản.
+
+| Phạm vi | Số ca | Lần thử toàn ma trận | Lần thử S2 | Sai lệch phát hiện cùng chiều |
+|---|---:|---:|---:|---:|
+| Chỉ thay đổi chính sách | 14 | 126 | 80 | 42/42 |
+| Đổi nhãn Pod hoặc namespace, S2 đo toàn bộ | 4 | 36 | 36 | 4/4 |
+| Đầu vào giữ nguyên | 2 | 18 | 0 | Không có quan sát S2 |
+
+Trong 18 ca có thăm dò ở cả hai nhánh, S2 giảm 46/162 lần thử chính (28,40%). Riêng nhóm chỉ đổi chính sách giảm 46/126 (36,51%). Toàn ma trận ghi nhận 28 lượt thừa quyền và 18 lượt thiếu quyền. S2 phát hiện cùng chiều cả 46 lượt. Đây là số lượt quan hệ sai lệch lặp qua hai bố trí, không phải 46 lỗi độc lập. Hai ca giữ nguyên đầu vào trả mã 3 ở nhánh S2, không đưa vào hai tỷ lệ trên.
+
+Kết quả cho thấy công cụ có thể kiểm tra các workload tự dựng ngoài TeaStore và Online Boutique trong phạm vi chín quan hệ TCP đã khai báo. Các ca dùng thứ tự cố định, toàn ma trận trước S2. Không gộp thời gian với phép đo EC2 có đảo thứ tự. Không suy rộng sang mọi chính sách hoặc coi dự đoán tĩnh là nhãn độc lập của RQ1.
+
+### Kiểm tra lại dữ liệu gốc
+
+[Danh sách 20 tệp và SHA-256](synthetic-study-manifest.json) · [Kết quả từng ca](synthetic-study-results.json) · [Chương trình đọc lại](../../scripts/replay_synthetic_study.py). Đặt các ZIP gốc trong cùng thư mục và dùng tên tệp đầu ra mới. Chương trình kiểm tra từng giai đoạn trước khi tổng hợp.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.replay_synthetic_study ./archives docs/experiments/synthetic-study-manifest.json replay.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/synthetic-study-results.json replay.json
+~~~
+
+## Thiết kế kịch bản
+
 [Chương trình tạo dữ liệu](../../scripts/rq2_synthetic.py) tạo bốn workload logic, hai nguồn client và guest, hai đích alpha và beta. Mỗi nguồn có hai quan hệ TCP tới mỗi đích trên cổng 80 và 81. Nền chỉ cho phép client tới cổng 80 của hai đích. Quan hệ thứ chín cho phép client tới guest ở cổng 80, dùng để kiểm tra phạm vi khi sửa Egress. Mỗi ca bắt đầu lại từ cùng cấu hình nền.
 
 Chạy cùng mười tình huống trong một namespace chung và trong hai namespace tách nguồn khỏi đích. Bản mô tả Deployment chỉ gồm thông tin cần cho mô hình. Không dùng các đối tượng này để triển khai trực tiếp. [Kiểm thử](../../tests/test_rq2_synthetic.py) đổi tên Deployment, namespace và giá trị nhãn định danh, giữ nguyên mã logic để đối chiếu. Kết quả lựa chọn không đổi trong các lần đổi tên đã thử.
@@ -143,7 +169,7 @@ Dùng controls.json ở mọi giai đoạn. Nguồn witness cùng không gian t�
 
 Chỉ dùng trên cụm thử nghiệm biệt lập, mỗi lần một ca với không gian tên mới. Các tệp là ảnh chụp đầy đủ. Chỉ chạy kubectl apply sẽ giữ lại đối tượng đã biến mất khỏi ảnh sau, ví dụ chính sách one trong ca remove. Khi chuyển trạng thái phải đối chiếu danh sách tài nguyên, xử lý đúng đối tượng đã bỏ và xác nhận lại trước khi đo.
 
-Kiểm tra tĩnh đối chiếu chín quan hệ, năm đường kiểm tra cổng đích và bốn đường tới sentinel trong từng trạng thái. Kế hoạch S2 khớp mô hình ban đầu ở 20/20 ca. Thử bỏ ngoại lệ tới sentinel trong ca egress làm kiểm tra đối chứng thất bại dù chín quan hệ ứng dụng giữ nguyên. Chưa xác nhận bằng Kubernetes API, chưa đo trên cụm và chưa tính vào kết quả RQ1/RQ2.
+Kiểm tra tĩnh đối chiếu chín quan hệ, năm đường kiểm tra cổng đích và bốn đường tới sentinel trong từng trạng thái. Kế hoạch S2 khớp mô hình ban đầu ở 20/20 ca. Thử bỏ ngoại lệ tới sentinel trong ca egress làm kiểm tra đối chứng thất bại dù chín quan hệ ứng dụng giữ nguyên. Bước phân tích tĩnh không sử dụng Kubernetes API. Kết quả trên cụm được trình bày riêng.
 
 ### Đối chiếu cấu hình hoàn chỉnh bằng NP-Guard
 
@@ -199,7 +225,7 @@ Tập lệnh tạo namespace mới, ghi UID và kiểm tra lại trước khi ch
 
 Sau khi bắt đầu áp thay đổi, tập lệnh cố gắng trả về nền kể cả khi đo lỗi. Nếu bị ngắt cưỡng bức hoặc khôi phục thất bại, giữ nhật ký và kiểm tra cụm trước khi dùng lại. Tập lệnh giữ namespace sau phép đo để đối chiếu, không tự xóa cụm. Dùng cụm thử mới cho ca tiếp theo sau khi lưu kết quả và dọn cụm thử cũ.
 
-Đã tạo kế hoạch cho 20 ca, thử luồng CLI không chọn quan hệ với kubeconfig không tồn tại và kiểm thử mô phỏng các nhánh lỗi. Đã chạy bốn ca tách namespace trên cụm tạm. Sáu ca tách namespace khác và mười ca chung namespace chưa có bằng chứng thực thi.
+Đã tạo kế hoạch cho 20 ca, thử luồng CLI không chọn quan hệ với kubeconfig không tồn tại và kiểm thử mô phỏng các nhánh lỗi. Đã chạy đủ 20 ca trên cụm tạm.
 
 ### Khi hai chiến lược cùng cho kết quả khác dự đoán
 
