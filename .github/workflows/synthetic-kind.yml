@@ -1,9 +1,6 @@
 name: Synthetic Kubernetes check
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/synthetic-kind.yml]
 permissions:
   contents: read
 jobs:

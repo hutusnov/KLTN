@@ -199,10 +199,31 @@ Tập lệnh tạo namespace mới, ghi UID và kiểm tra lại trước khi ch
 
 Sau khi bắt đầu áp thay đổi, tập lệnh cố gắng trả về nền kể cả khi đo lỗi. Nếu bị ngắt cưỡng bức hoặc khôi phục thất bại, giữ nhật ký và kiểm tra cụm trước khi dùng lại. Tập lệnh giữ namespace sau phép đo để đối chiếu, không tự xóa cụm. Dùng cụm thử mới cho ca tiếp theo sau khi lưu kết quả và dọn cụm thử cũ.
 
-Đã tạo kế hoạch cho 20 ca, thử luồng CLI không chọn quan hệ với kubeconfig không tồn tại và kiểm thử mô phỏng các nhánh lỗi. Chưa chạy lệnh có --execute-kind trên cụm.
+Đã tạo kế hoạch cho 20 ca, thử luồng CLI không chọn quan hệ với kubeconfig không tồn tại và kiểm thử mô phỏng các nhánh lỗi. Đã chạy split/remove trên cụm tạm, còn 19 ca chưa có bằng chứng thực thi.
 
 ### Khi hai chiến lược cùng cho kết quả khác dự đoán
 
 Trước khi đo, static_labels.json lưu phân loại dự kiến của chín quan hệ sau thay đổi. Chạy lại scripts.compare_synthetic_lab với NP-Guard cho cùng danh sách sai lệch và cùng chiều ở 20 ca. Trong mỗi bố trí, 90 lượt quan hệ gồm 67 khớp, 14 thừa quyền và 9 thiếu quyền theo mô hình. Hai bố trí lặp cùng mười kịch bản. Đây là dự đoán tĩnh, chưa phải kết quả RQ1 trên cụm.
 
 Sau khi khôi phục thành công, đọc staticVsFull trong comparison.json để xem từng quan hệ mà toàn ma trận khác dự đoán. Nếu cả hai chiến lược cùng báo khớp trong khi dự đoán là thiếu quyền, disagreementOnTested vẫn rỗng nhưng staticVsFull ghi nhận khác biệt. Cần xem lại chính sách, mô hình và bằng chứng thăm dò trước khi quy nguyên nhân. Phép tính RQ2 vẫn dùng toàn ma trận làm tham chiếu. Khi toàn ma trận không thấy sai lệch, sameDirectionRecall là null.
+
+## Kiểm chứng trên Kubernetes với hai namespace
+
+Ngày 18/12/2026, [lượt 50297452322](https://github.com/hutusnov/KLTN/actions/runs/50297452322) chạy split/remove ở commit 0dc1351d08091e6afa5838fcc72e3a656fb53ae6 trên Ubuntu 24.04 của GitHub Actions. Cụm kind 0.28.0 một nút dùng Kubernetes 1.33.0 và Cilium 1.18.3. [Lượt trước](https://github.com/hutusnov/KLTN/actions/runs/50297058194) dừng trước khi đo vì Cilium chưa sẵn sàng. Lượt sau chờ DaemonSet sẵn sàng. Cả hai lượt đã dọn cụm.
+
+| Giai đoạn | Lần thử chính | Kết quả | Giây tính từ khi gọi CLI |
+|---|---:|---|---:|
+| Mở kết nối | 9 | 9 khớp với TAM mở | 49,43 |
+| Chính sách nền | 9 | 9 khớp | 44,17 |
+| Xóa npg-split-one, toàn ma trận | 9 | 6 khớp, 3 thừa quyền | 41,09 |
+| Giữ nguyên thay đổi, S2 | 4 | 1 khớp, 3 thừa quyền, 5 chưa thử | 26,98 |
+| Khôi phục chính sách | 9 | 9 khớp | 45,15 |
+
+Sau khi xóa chính sách chiều vào của alpha, client kết nối được tới TCP 8081 và guest kết nối được tới TCP 8080 và 8081 trái với TAM. Cả hai chiến lược phát hiện đúng ba quan hệ trên. Năm quan hệ S2 không thử đều khớp khi đo toàn ma trận. Số lần thử chính giảm 5/9 (55,56%). Một lần chạy theo thứ tự cố định chỉ chứng minh luồng kiểm thử hoạt động trong ca này. Không gộp thời gian với EC2 hoặc suy ra hiệu quả cho 19 ca còn lại.
+
+[Tóm tắt gốc](synthetic-50297452322.json) · [Workflow](../../.github/workflows/synthetic-kind.yml). Tệp NetPolGuard-synthetic-50297452322.zip có SHA-256 d912dfeb586608c8d17cc8eccb17ca8f6afd9d5bd089e7b44217e7611845f79e. Sau khi giải nén, dùng thư mục trial để kiểm tra lại dữ liệu từng giai đoạn mà không cần cụm.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.replay_synthetic_lab split remove ./trial
+~~~
