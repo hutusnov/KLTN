@@ -63,3 +63,28 @@ Kết quả `preflight-probe-placement.json` ghi số Pod hiện có, số Pod t
 **Kiểm thử ngoại tuyến.** Dùng các Deployment Train Ticket hiện tại, giả lập hai nút trống có giới hạn 110 Pod, 8 CPU và 12 GiB mỗi nút. Khi 68 Pod ứng dụng và ba Pod hỗ trợ đều nằm trên nút thứ nhất, 40 Pod thăm dò nâng nhu cầu lên 111 vị trí. Tổng sức chứa hai nút đủ nhưng nút thứ nhất thiếu một vị trí. Khi gán xen kẽ các Pod theo thứ tự cấu hình giữa hai nút, cả hai đều đủ theo yêu cầu khai báo. Xem [kiểm thử vị trí](../../tests/test_replica_demand.py). Chưa có kết quả chạy Train Ticket trên cụm từ phép kiểm thử này.
 
 Kết quả là ảnh chụp tại thời điểm kiểm tra. Pod chưa được phân nút vẫn tính trong dự toán tổng nhưng chưa thể gán chi phí cho một nút cụ thể. Thay đổi tải, cấp phát IP, giới hạn không gian tên và bộ nhớ sử dụng thực tế có thể làm quá trình tạo Pod thất bại dù dự toán đạt.
+
+## Có cần giảm số Pod thăm dò khi chạy Train Ticket trên một nút?
+
+[Thông số nút đã lưu](ticket-node-input.json) cho phép tính lại theo cấu hình của S2. Giả định Train Ticket chạy riêng sau khi đã dọn hai ứng dụng khác. Bộ hiện tại gồm 68 Pod ứng dụng, 3 Pod hỗ trợ và 40 Pod thăm dò. Cần thêm 111 vị trí, 5.715m CPU và 8.712 MiB kể cả dự phòng 1.024 MiB. Giữ nguyên cách đo toàn ma trận.
+
+| Nút đã ghi nhận | CPU và vị trí Pod có thể cấp phát | CPU còn lại | Bộ nhớ còn lại | Vị trí còn lại |
+|---|---|---:|---:|---:|
+| Nhỏ, vòng 5 | 4 CPU, 110 Pod | −2.565m | 6.749 MiB | −13 |
+| Vừa, các đợt 06–09, 10–13 và 14–17 | 8 CPU, 150 Pod | 1.435m | 22.600 MiB | 27 |
+
+Ba cột cuối là **dự toán theo yêu cầu khai báo**. Số âm chỉ phần thiếu. Dung lượng lấy từ từng nodes.json. Phần hệ thống giả định 12 Pod, 850m CPU và 240 MiB theo capacity.json ngày 12/12 của nút nhỏ. Nhóm chưa có bản ghi đầy đủ các yêu cầu hệ thống tại thời điểm chuẩn bị chạy Train Ticket trên nút vừa. Dự toán không tính đồng thời TeaStore và Online Boutique.
+
+Trên nút nhỏ, riêng ứng dụng và thành phần hỗ trợ đã yêu cầu 5.515m CPU. Chia nhỏ đợt thăm dò vẫn thiếu CPU. Trên nút vừa, có thể giữ cả 40 Pod thăm dò nếu tổng tải hiện hữu trước triển khai không vượt 2.285m CPU, 22.840 MiB và 39 vị trí Pod. Đây là ba điều kiện cần. Trong 71 Deployment, có 25 container không khai báo giới hạn bộ nhớ. Dung lượng còn lại theo yêu cầu khai báo không cho biết mức sử dụng khi các dịch vụ khởi động.
+
+Trước khi đo cần đọc lại nút và Pod thực tế, kiểm tra dung lượng đĩa và khả năng cấp IP, chờ các dịch vụ sẵn sàng, xác nhận đường kết nối trước khi giới hạn rồi kiểm tra toàn bộ 216 quan hệ ở nền. Cả 70 NetworkPolicy đã qua bộ chuyển đổi của NetPolGuard trên máy cá nhân. Chưa có bằng chứng Cilium đã nhập các chính sách này trên cụm. Xem [kế hoạch thử ba ca](train-ticket-pilot.md).
+
+### Tái lập
+
+Lệnh đầu chỉ cần khi trích lại dữ liệu gốc. Tập lệnh lấy thông số từ s2-1712-small-r5 và s2-1812-m06, m10, m14 trong thư mục lưu các đợt đo cùng với reconcile-main/results/single-node-20261212-01/capacity.json. Lệnh sau dùng đầu vào rút gọn trong kho và tính lại [bảng dự toán](ticket-node-fit.json).
+
+~~~sh
+python -m scripts.ticket_node_fit input-new.json --extract /path/to/raw-parent
+python -m scripts.ticket_node_fit fit-new.json
+python -m unittest discover -s tests -p "test_ticket*.py"
+~~~
