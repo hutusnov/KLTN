@@ -86,6 +86,7 @@ def verify(docs, tam, sentinel, reference):
             expected[key] = value
     if validate_tam(extended) or model(docs, extended) != expected:
         raise ValueError("Control or application path changed")
+    return extended
 
 
 def generate(split):

@@ -144,3 +144,23 @@ Dùng controls.json ở mọi giai đoạn. Nguồn witness cùng không gian t�
 Chỉ dùng trên cụm thử nghiệm biệt lập, mỗi lần một ca với không gian tên mới. Các tệp là ảnh chụp đầy đủ. Chỉ chạy kubectl apply sẽ giữ lại đối tượng đã biến mất khỏi ảnh sau, ví dụ chính sách one trong ca remove. Khi chuyển trạng thái phải đối chiếu danh sách tài nguyên, xử lý đúng đối tượng đã bỏ và xác nhận lại trước khi đo.
 
 Kiểm tra tĩnh đối chiếu chín quan hệ, năm đường kiểm tra cổng đích và bốn đường tới sentinel trong từng trạng thái. Kế hoạch S2 khớp mô hình ban đầu ở 20/20 ca. Thử bỏ ngoại lệ tới sentinel trong ca egress làm kiểm tra đối chứng thất bại dù chín quan hệ ứng dụng giữ nguyên. Chưa xác nhận bằng Kubernetes API, chưa đo trên cụm và chưa tính vào kết quả RQ1/RQ2.
+
+### Đối chiếu cấu hình hoàn chỉnh bằng NP-Guard
+
+Ngày 18/12/2026, nhóm dùng NP-Guard 1.4.4 để tính tập kết nối từ YAML của bộ thử trên. Mỗi ca có ba trạng thái gồm trước khi áp chính sách ứng dụng, cấu hình nền và sau thay đổi. Trong 60 lượt đối chiếu có 22 đầu vào khác nhau theo mã băm của cấu hình và ma trận mở rộng. Mỗi cách bố trí dùng chung trạng thái mở và nền, ca unchanged giữ nguyên nền. Mỗi đầu vào chỉ chạy công cụ một lần.
+
+NP-Guard và mô hình của nhóm cho cùng kết quả trên chín quan hệ ứng dụng và chín đường đối chứng của từng đầu vào. Tất cả đường đối chứng giữ đúng kỳ vọng. [Bảng kết quả](npguard-synthetic.json) ghi mã băm từng trạng thái và chiều sai lệch sau thay đổi.
+
+| Mỗi cách bố trí | Số ca | Lượt thừa quyền | Lượt thiếu quyền |
+|---|---:|---:|---:|
+| S2 xét thay đổi chính sách hoặc giữ nguyên cấu hình | 8 | 14 | 7 |
+| S2 chuyển sang toàn ma trận khi đổi nhãn namespace hoặc Pod | 2 | 0 | 2 |
+
+Cả hai cách bố trí có cùng phân bố. Tổng cộng 14/20 ca có sai lệch dự đoán. Trong 46 lượt sai lệch, 42 nằm trong phạm vi lựa chọn ở các ca không chuyển sang toàn ma trận. Bốn lượt còn lại thuộc hai ca đổi nhãn namespace. Nếu chỉ báo cáo 46/46 mà bỏ qua cơ chế chuyển sang toàn ma trận, người đọc có thể đánh giá quá cao khả năng thu hẹp phạm vi của S2. Hai công cụ dùng cùng dữ liệu đầu vào nên sự đồng thuận này chưa chứng minh kết nối thực tế.
+
+Tái lập với bộ sinh tại 6808c26b và tập lệnh đối chiếu đi kèm bảng kết quả. Thư mục đầu ra phải chưa tồn tại. Chương trình kiểm tra mã băm công cụ trước khi chạy. Gói NetPolGuard-Synthetic-NPGuard-22.zip chứa YAML, kết quả, nhật ký và bảng tổng hợp, SHA-256 `acc03a0f91003f534c2b735ee0209c0533975911c79b8ac4fe60b34256380228`.
+
+~~~sh
+python -m scripts.compare_synthetic_lab /path/to/netpolicy output-new
+python -m unittest discover -s tests -p "*synthetic*.py"
+~~~
