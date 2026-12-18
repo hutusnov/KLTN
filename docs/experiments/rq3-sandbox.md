@@ -6,7 +6,7 @@ Trong 16 ca có sai lệch của vòng nhỏ đầu tiên, phương pháp theo q
 
 Nhóm tách từng ứng dụng vào một không gian tên mới có nhãn netpolguard.io/purpose=remediation-sandbox. Mỗi ca giữ nguyên cấu hình dịch vụ, nhãn và số bản sao của ứng dụng quy mô nhỏ. Chỉ chuyển không gian tên trong tài nguyên, TAM và cấu hình đối chứng. Tập lệnh từ chối trường hợp có namespaceSelector hoặc còn tham chiếu tên cũ trong tài nguyên. Cụm ban đầu chạy đồng thời hai ứng dụng. Mỗi ca ở đây chỉ triển khai một ứng dụng, nên không dùng thời gian của bộ này để so sánh RQ2.
 
-NP-Guard đọc 10 cấu hình nền, 10 cấu hình lỗi và 10 cấu hình sau sửa. Trên 20/21 quan hệ TeaStore và 27/27 quan hệ Online Boutique, cấu hình nền và cấu hình sau sửa đều khớp kỳ vọng. Mỗi cấu hình lỗi tái hiện đúng quan hệ và chiều sai lệch theo phân tích tĩnh. Quan hệ tự kết nối r008 của TeaStore cần kiểm tra trên cụm. [Bảng kê](rq3-sandbox.json) ghi mã băm đầu vào và đích sai lệch. Chưa có kết quả Kubernetes API hoặc thăm dò mới.
+NP-Guard đọc 10 cấu hình nền, 10 cấu hình lỗi và 10 cấu hình sau sửa. Trên 20/21 quan hệ TeaStore và 27/27 quan hệ Online Boutique, cấu hình nền và cấu hình sau sửa đều khớp kỳ vọng. Mỗi cấu hình lỗi tái hiện đúng quan hệ và chiều sai lệch theo phân tích tĩnh. Quan hệ tự kết nối r008 của TeaStore cần kiểm tra trên cụm. [Bảng kê](rq3-sandbox.json) ghi mã băm đầu vào và đích sai lệch. Phần phân tích tĩnh này chưa kiểm chứng bản vá trên cụm.
 
 ## Tạo lại bộ đầu vào
 
@@ -48,3 +48,17 @@ Dùng cụm riêng, không có NetworkPolicy ngoài bộ thử. Mỗi ca TeaStor
 Ngày 18/12/2026, nhóm đối chiếu hồi cứu baseline2 và full-matrix của mười ca nguồn trong vòng nhỏ đầu tiên. Hai ứng dụng khi đó cùng chạy trên cụm. Cả mười cặp khớp tập chính sách dự kiến và giữ nguyên bốn trường originalInventory, controlInventory, controlConfig, effectiveConfig. Các lượt gốc dùng một lần thử, chưa đáp ứng quy trình ba lần thử trong không gian tên cô lập. Chưa tính thêm bản vá thành công.
 
 Gói NetPolGuard-RQ3-Sandbox-10-bound.zip có SHA-256 `ebea31584f94b894422375980d20e66ef5c05f2d4f761e9608d40f8d42bafaf2`. So với gói trước, bảng kê bổ sung hai mã băm cho mỗi ca. Mười bộ tài nguyên nền, TAM, cấu hình đối chứng, chính sách lỗi và chính sách khôi phục giữ nguyên. Tạo lại theo lệnh ở đầu tài liệu và chạy `python -m unittest discover -s tests -p "test_rq3*.py"`.
+
+## Lượt đo bị gián đoạn trên TeaStore
+
+[Lượt 50306818592](https://github.com/hutusnov/KLTN/actions/runs/50306818592) ngày 18/12/2026, commit 88e93bcd21f5a1d90041b8f2c096ddb5067d05d2, chạy case00 trên GitHub Actions với cụm kind một nút. Đây là phép đo theo quy tắc. Cấu hình gồm 12 Pod TeaStore, ba Pod hỗ trợ, 12 Pod thăm dò tạm, giới hạn CPU 100m cho mỗi Pod thăm dò. Thời hạn kết nối hai giây, khoảng nghỉ một giây, ba lần thử cho mỗi cặp.
+
+Đã dựng lại OAM nền từ dữ liệu thô. Cả 21 quan hệ khớp, 56 cặp điểm cuối tạo 168 lần thử chính. Thời gian ghi trong evidence.json là 1.550,61 giây, trong đó cửa sổ thăm dò chiếm 1.488,07 giây. Workflow bị hủy sau 45 phút khi đo chính sách lỗi. Thư mục fault chỉ có kế hoạch. Nhật ký có lệnh khôi phục nhưng thiếu OAM cuối. Bước dọn cụm thành công. Không tính lượt này vào số bản vá được đề xuất hoặc kiểm chứng.
+
+Tệp NetPolGuard-rq3-50306818592.zip có SHA-256 032d3e10f6f01b4670842fbe0b3149a7c5d0a3b1ab8e12bfbca623ebfc5f0069. Sau khi giải nén vào thư mục trial, đối chiếu riêng bước nền.
+
+~~~sh
+python -c "from pathlib import Path; from scripts.bind_rq3_sandbox import read,replay; p=Path('trial'); print(replay(read(p/'input/case00/tam.json'),p/'base'))"
+~~~
+
+Workflow thủ công tách bước lưu nền, giữ ba lần thử, tăng thời hạn mỗi lần xác minh lên 2.700 giây vì cấu hình cũ 900 giây ngắn hơn phép đo nền. Giới hạn mới là 210 phút cho cả sáu lần đo và chuẩn bị cụm. Chưa chạy lại với giới hạn mới. Khi có đầy đủ dữ liệu, chạy `python -m scripts.audit_rq3_trial trial case00` để đối chiếu cả sáu giai đoạn. Không ghép kết quả nền này với dữ liệu của cụm khác.

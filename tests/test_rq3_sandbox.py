@@ -108,3 +108,15 @@ class TrialInputs(unittest.TestCase):
                 self.assertNotIn(read(folder / "fault.json"), read(folder / "base.json")["items"])
                 with self.assertRaises(FileExistsError):
                     prepare_trial(plan, row, root)
+
+    def test_incomplete_trial_cannot_be_scored(self):
+        from tempfile import TemporaryDirectory
+        from scripts.audit_rq3_trial import audit
+        from scripts.rq3_sandbox import prepare, prepare_trial
+        row = read(DOCS / "rq3-sandbox.json")["cases"][0]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "input").mkdir()
+            prepare_trial(prepare("small"), row, root / "input")
+            with self.assertRaises(FileNotFoundError):
+                audit(root, row["folder"])

@@ -1,19 +1,15 @@
 name: Isolated rule verification
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/rq3-kind.yml]
 permissions:
   contents: read
 jobs:
   trial:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Verify TeaStore rule repair and rollback on isolated kind'
     env:
       PYTHONPATH: src:.
       CASE_ID: case00
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 210
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -77,7 +73,20 @@ jobs:
           kubectl create -f "$src/namespace.json" -o json > evidence/namespace.json
           kubectl create -f "$src/base.json"
           kubectl -n "npg-remediation-$CASE_ID" wait --for=condition=Available deployment --all --timeout=360s
-      - name: Measure baseline and fault, verify proposal, restore baseline
+      - name: Measure baseline
+        run: |
+          set -euo pipefail
+          src=evidence/input/$CASE_ID
+          python -m netpolguard probe --context kind-npg-rq3 --kubeconfig "$KUBECONFIG" \
+            --controls "$src/controls.json" --tam "$src/tam.json" --strategy full-matrix \
+            --attempts 3 --output evidence/base > evidence/base.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: baseline-${{ env.CASE_ID }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 14
+      - name: Measure fault, verify proposal and restore baseline
+        timeout-minutes: 195
         run: |
           set -euo pipefail
           exec 2> >(tee evidence/steps.log >&2)
@@ -90,7 +99,6 @@ jobs:
             python -m netpolguard probe "${flags[@]}" --strategy full-matrix --attempts 3 --output "evidence/$1" > "evidence/$1.log" || rc=$?
             test "$rc" = "$2"
           }
-          probe base 0
           uid=$(kubectl get ns "$ns" -o jsonpath='{.metadata.uid}')
           test "$uid" = "$(jq -r .metadata.uid evidence/namespace.json)"
           replace_policy() {
@@ -108,7 +116,7 @@ jobs:
           replace_policy "$src/fault.json"
           probe fault 1
           python -m scripts.bind_rq3_sandbox "$src" evidence/base evidence/fault evidence/proposal.json
-          python -m netpolguard.remediation verify "${flags[@]}" --proposal evidence/proposal.json --output evidence/verify
+          python -m netpolguard.remediation verify "${flags[@]}" --proposal evidence/proposal.json --output evidence/verify --probe-timeout 2700
           trap - EXIT
           restore
       - name: Record status and remove cluster
