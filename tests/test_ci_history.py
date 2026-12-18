@@ -39,3 +39,21 @@ class CiEvidenceTests(unittest.TestCase):
                 self.assertEqual(row["sampleCount"], row["attempts"])
         self.assertEqual(len({row["observationId"] for run in data["runs"]
                               for row in run["cases"].values()}), 6)
+
+    def test_timing_scope(self):
+        data = read(ROOT / "docs/experiments/ci-history.json")
+        for row, ready, deploy in zip(data["runs"], [55, 39], [14.185868, 16.750998], strict=True):
+            p = row["phases"]
+            self.assertIsNone(p["clusterCreationSeconds"])
+            self.assertEqual(p["nodeRegistrationToReadySeconds"], ready)
+            self.assertEqual(p["deploymentToReadySeconds"], deploy)
+            self.assertEqual(set(p["probeCommandSeconds"]), set(EXPECTED))
+            self.assertLess(deploy + sum(p["probeCommandSeconds"].values()), row["suiteSeconds"])
+
+    def test_unready_node_is_not_a_completed_setup(self):
+        from scripts.audit_ci_history import phase_times
+        stamp = "2026-11-14T13:08:34Z"
+        node = {"metadata": {"creationTimestamp": stamp}, "status": {"conditions": [
+            {"type": "Ready", "status": "False", "lastTransitionTime": stamp}]}}
+        with self.assertRaisesRegex(ValueError, "node timeline"):
+            phase_times({"startedAt": stamp}, {"items": [node]})

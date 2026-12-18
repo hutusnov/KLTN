@@ -9,6 +9,19 @@ Hai phiên GitHub Actions đã lưu đều do người dùng khởi chạy. Chư
 
 Cột cuối lấy updated_at trừ run_started_at trên GitHub, chỉ là số đo gần đúng thời lượng quy trình. Hai lượt chưa đủ để ước lượng hiệu năng CI. Hồ sơ [43597964257](https://github.com/hutusnov/KLTN/actions/runs/43597964257) cho thấy bước kiểm tra mã PR thất bại và bước tạo môi trường được bỏ qua. Không tính đây là lỗi kết nối.
 
+## Thời gian từng giai đoạn của hai phiên đã lưu
+
+Ngày 18/12/2026, nhóm đọc lại bootstrap/nodes.json và runtime/verification.json từ hai gói bằng chứng đã đối chiếu mã băm. Các số dưới đây tính bằng giây theo thời điểm UTC của từng bước, làm tròn đến hai chữ số thập phân.
+
+| Phiên | Từ khi ghi nhận nút đến Ready | Triển khai đến sẵn sàng | Lệnh kiểm tra nền | Lệnh kiểm tra thiếu quyền | Lệnh kiểm tra thừa quyền |
+|---|---:|---:|---:|---:|---:|
+| 43217015148 | 55 | 14,19 | 203,42 | 204,39 | 194,35 |
+| 43598058782 | 39 | 16,75 | 204,35 | 214,43 | 192,34 |
+
+- **Nút Kubernetes.** Lấy thời điểm chuyển sang Ready trong status.conditions trừ metadata.creationTimestamp của Node. Gói cũ thiếu thời điểm bắt đầu tạo cụm kind nên trường clusterCreationSeconds để trống. Số đo này cũng không bao gồm khởi động máy ảo.
+- **Triển khai.** Tính từ đầu bước apply-app.yaml đến khi readiness kết thúc, gồm cả triển khai thành phần đối chứng. Hai phiên dùng ứng dụng kiểm thử nhỏ tại examples/runtime. Không dùng các số này làm thời gian triển khai TeaStore, Online Boutique hoặc Train Ticket.
+- **Kiểm tra.** Đo toàn bộ từng lệnh probe, gồm cả chuẩn bị và thu dọn Pod. Các lệnh này và thời gian triển khai đã nằm trong thời gian bộ kiểm tra ở bảng trên. Không cộng lại vào tổng và không so trực tiếp với riêng khoảng thăm dò của S2.
+
 ## Vì sao kiểm thử có mã 1 nhưng bộ kiểm tra đạt?
 
 Mỗi phiên có ba cấu hình cố định. Từng cấu hình đo ba quan hệ với 18 lần thử chính. Trạng thái nền phải khớp cả ba quan hệ và trả mã 0. Ca blocked phải phát hiện thiếu quyền frontend tới api. Ca open phải phát hiện thừa quyền outsider tới api. Cả hai ca gây lỗi phải trả mã 1 và hai quan hệ còn lại phải khớp.

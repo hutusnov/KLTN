@@ -15,6 +15,34 @@ from scripts.run_s2_lab import EXPECTED
 from scripts.score_single_node import check, read
 
 
+def phase_times(verification, nodes):
+    """Only the two archived three-case workflows, using recorded wall timestamps."""
+    node, = nodes["items"]
+    ready, = [c for c in node["status"]["conditions"] if c["type"] == "Ready"]
+    created = datetime.fromisoformat(node["metadata"]["creationTimestamp"])
+    available = datetime.fromisoformat(ready["lastTransitionTime"])
+    previous = datetime.fromisoformat(verification["startedAt"])
+    check(ready["status"] == "True" and created <= available <= previous, "Invalid node timeline")
+    steps = verification["steps"]
+    expected = ["preflight", "apply-app.yaml", "apply-controls-app.yaml", "readiness",
+                "apply-baseline", "probe-baseline", "apply-blocked", "probe-blocked",
+                "apply-open", "probe-open", "restore-baseline", "pods-after"]
+    check([s["step"] for s in steps] == expected, "Unexpected historical steps")
+    spans = {}
+    for step in steps:
+        name = step["step"]
+        start, end = (datetime.fromisoformat(step[k]) for k in ("startedAt", "finishedAt"))
+        check(previous <= start <= end and step["exitCode"] == int(name in ("probe-blocked", "probe-open")),
+              name)
+        spans[name] = (start, end)
+        previous = end
+    check(previous <= datetime.fromisoformat(verification["timeUTC"]), "Step ends after verification")
+    return dict(clusterCreationSeconds=None, nodeRegistrationToReadySeconds=(available-created).total_seconds(),
+                deploymentToReadySeconds=(spans["readiness"][1]-spans["apply-app.yaml"][0]).total_seconds(),
+                probeCommandSeconds={k[6:]: (b-a).total_seconds() for k, (a, b) in spans.items()
+                                     if k.startswith("probe-")})
+
+
 def audit(root, run_id, pr):
     meta = read(root / "github-run.json")
     check(str(meta["id"]) == run_id and meta["conclusion"] == "success" and
@@ -37,7 +65,7 @@ def audit(root, run_id, pr):
             value = json.load(archive.extractfile(matches[0]))
             check(value == read(lab / "evidence" / location), location)
             return value
-        load("runtime/verification.json")
+        times = phase_times(load("runtime/verification.json"), load("bootstrap/nodes.json"))
         cases = {}
         fixture = load_document(Path(__file__).resolve().parents[1] / "examples/runtime/tam.yaml")
         for name, expected in EXPECTED.items():
@@ -58,7 +86,7 @@ def audit(root, run_id, pr):
     elapsed = datetime.fromisoformat(meta["updated_at"]) - datetime.fromisoformat(meta["run_started_at"])
     result = dict(fourCaseReplay=replay_suite(lab), runId=run_id, trigger=meta["event"], commit=report["source"]["commit"],
                   started=meta["run_started_at"], lastUpdateSeconds=elapsed.total_seconds(),
-                  suiteSeconds=report["durationSeconds"], archiveSha256=report["export"]["sha256"],
+                  phases=times, suiteSeconds=report["durationSeconds"], archiveSha256=report["export"]["sha256"],
                   restoredBaselineProbed=report["restoredBaselineProbed"], cases=cases)
     if pr:
         receipt = read(root / ("pr-status-" + suffix) / "pr-status.json")
