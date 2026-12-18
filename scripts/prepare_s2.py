@@ -42,7 +42,9 @@ def schedule(profile, keys):
 
 
 TICKET = "train-ticket"
-PROFILES = (*SIZES, "extended-small", "extended-medium", TICKET)
+STATION = "train-ticket-station"
+TICKET_PROFILES = (TICKET, STATION)
+PROFILES = (*SIZES, "extended-small", "extended-medium", *TICKET_PROFILES)
 
 
 def ticket_schedule(keys):
@@ -52,13 +54,30 @@ def ticket_schedule(keys):
             for n in (1, 2) for i, key in enumerate(sorted(keys))]
 
 
+def station_cases(baseline, tam):
+    """Freeze the single multi-relation diagnostic separately from the pilot."""
+    name = "app-ts-station-service"
+    policy, = [x for x in baseline if x["metadata"]["name"] == name]
+    rules = policy["spec"]["ingress"]
+    check(len(rules) == 1, "Unexpected station ingress")
+    affected = set("r004 r016 r034 r042 r044 r053 r064 r073 r077 r094 r138".split())
+    labels = {r["id"]: "under-permission" if r["id"] in affected else "match"
+              for r in tam["relations"]}
+    check(affected <= labels.keys() and len(labels) == 216, "Unexpected station TAM")
+    return [dict(id="station-missing-rule", baselineSha256=digest(baseline), tamSha256=tam_digest(tam),
+                 afterSha256="e573d896cad667e17505c7d59cb757d43f36f2f72926111f8e0fdef84efeb494",
+                 mutation=dict(resource=resource_key(policy), path=["spec", "ingress"],
+                               action="replace", before=rules, after=[]),
+                 expected=dict(labels=labels))]
+
+
 def prepare(profile):
     if profile.startswith("extended-"):
         from scripts.s2_destinations import extended
         return extended(profile, prepare(profile.removeprefix("extended-")))
     before, inputs, cases = [], {}, {}
     ticket_cases = None
-    sizes = {TICKET: 1} if profile == TICKET else SIZES[profile]
+    sizes = {TICKET: 1} if profile in TICKET_PROFILES else SIZES[profile]
     for app, replicas in sizes.items():
         folder = (ROOT / "applications/train-ticket/generated" if app == TICKET
                   else ROOT / "extended-candidates-v2" / app)
@@ -70,7 +89,9 @@ def prepare(profile):
         for doc in (manifest, baseline, helper):
             before.extend(doc["items"])
         corpus = read(folder / "cases.json")
-        if profile == TICKET:
+        if profile == STATION:
+            corpus = station_cases(baseline["items"], tam)
+        if profile in TICKET_PROFILES:
             ticket_cases = corpus
         for c in corpus:
             check(c["baselineSha256"] == digest(baseline["items"]) and
@@ -80,7 +101,12 @@ def prepare(profile):
             key = app + "/" + c["id"]
             check(key not in cases, key)
             cases[key] = {"app": app, "resource": c["mutation"]["resource"], "changed": changed}
-    rows = ticket_schedule(cases) if profile == TICKET else schedule(profile, cases)
+    if profile == STATION:
+        key, = cases
+        rows = [dict(round=n, index=0, key=key, order=order)
+                for n, order in enumerate(([FULL, S2], [S2, FULL]), 1)]
+    else:
+        rows = ticket_schedule(cases) if profile == TICKET else schedule(profile, cases)
     plan = finalize(profile, before, inputs, cases, rows)
     if ticket_cases is not None:
         plan["caseDigest"] = digest(ticket_cases)

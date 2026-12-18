@@ -9,7 +9,7 @@ from pathlib import Path
 
 from netpolguard.mutations.corpus import resource_key
 from scripts.audit_s2_pair import audit, measure, compare_policies, index
-from scripts.prepare_s2 import (CONFIG, FULL, S2, RULE, PROFILES, TICKET, build_plan, check,
+from scripts.prepare_s2 import (CONFIG, FULL, S2, RULE, PROFILES, TICKET, TICKET_PROFILES, build_plan, check,
                                 export, prepare, read, save)
 
 
@@ -52,7 +52,7 @@ class Block:
             save(self.dest / (app + "-deployments.json"), projection(actual))
         compare_policies(index(self.plan["before"]), index(self.kube("get", "networkpolicy", "-A", "-o", "json")["items"]))
 
-        if self.plan.get("profile") == TICKET:
+        if self.plan.get("profile") in TICKET_PROFILES:
             from netpolguard.experiments.runner import probe_placement
             data = self.plan["inputs"][TICKET]
             placement = probe_placement(nodes, self.kube("get", "pods", "-A", "-o", "json"),

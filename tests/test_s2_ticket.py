@@ -6,10 +6,40 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 from scripts.pre_policy_scale import deploy_fresh, prepare_open
-from scripts.prepare_s2 import FULL, S2, TICKET, prepare, read
+from scripts.prepare_s2 import FULL, S2, STATION, TICKET, prepare, read
 
 
 class TicketPilot(TestCase):
+    def test_station_partial_detection(self):
+        import csv
+        import json
+        from scripts.prepare_s2 import ROOT
+        from scripts.summarize_s2 import ticket_diagnostics
+
+        plan = prepare(STATION)
+        self.assertEqual(plan["inputs"], prepare(TICKET)["inputs"])
+        self.assertEqual([r["order"] for r in plan["schedule"]], [[FULL, S2], [S2, FULL]])
+        (key, case), = plan["cases"].items()
+        self.assertEqual(case["plannedAttempts"], {FULL: 216, S2: 12})
+        with (ROOT.parent / "docs/experiments/npguard-ticket.csv").open(encoding="utf8") as f:
+            row, = [r for r in csv.DictReader(f) if r["target"] == "app-ts-station-service"
+                    and r["mutation"] == "missing-rule" and r["tam"] == "static"]
+        full = json.loads(row["drift"])
+        chosen = {TICKET + "/" + rid for rid in case["selected"][TICKET]}
+        self.assertEqual(chosen, set(full) | {"train-ticket/r200"})
+        ids = {TICKET + "/" + r["id"] for r in plan["inputs"][TICKET]["tam"]["relations"]}
+        selected = dict(full)
+        del selected["train-ticket/r004"]
+        pair = dict(key=key, round=1, referenceDrift=full, selectedDrift=selected, untested=ids - chosen)
+        result = ticket_diagnostics(plan, [pair])
+        self.assertFalse(result["mainEvaluationEligible"])
+        report, = result["comparisons"]
+        self.assertTrue(report["fullAlertsMatch"])
+        self.assertFalse(report["selectedAlertsMatch"])
+        self.assertEqual(report["untestedCount"], 204)
+        self.assertEqual((report["matchedFullCount"], report["fullDriftCount"]), (10, 11))
+        self.assertEqual(report["selectedOnly"], [])
+
     def test_same_inputs_and_counterbalanced_pairs(self):
         plan = prepare(TICKET)
         initial = prepare_open(TICKET)

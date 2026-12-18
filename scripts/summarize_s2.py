@@ -7,7 +7,8 @@ from statistics import median
 
 from netpolguard.probe_planner import build_plan
 from scripts.audit_s2_pair import FULL, S2, audit, measure
-from scripts.prepare_s2 import ROOT, TICKET, digest, PROFILES, prepare, read, check, save
+from scripts.prepare_s2 import (ROOT, STATION, TICKET, TICKET_PROFILES, station_cases, digest,
+                                PROFILES, prepare, read, check, save)
 
 
 def describe(pairs):
@@ -56,7 +57,9 @@ def interrupted_prefix(root, rows, apps):
 
 def ticket_diagnostics(plan, pairs):
     """Compare both strategies to provisional labels only after paired measurement."""
-    cases = read(ROOT / "applications/train-ticket/generated/cases.json")
+    data = plan["inputs"][TICKET]
+    cases = (station_cases(data["baseline"]["items"], data["tam"]) if plan.get("profile") == STATION
+             else read(ROOT / "applications/train-ticket/generated/cases.json"))
     check(digest(cases) == plan["caseDigest"], "Train Ticket case labels changed")
     labels = {TICKET + "/" + c["id"]: c["expected"]["labels"] for c in cases}
     intent = {r["id"]: r["expected"] for r in plan["inputs"][TICKET]["tam"]["relations"]}
@@ -74,6 +77,9 @@ def ticket_diagnostics(plan, pairs):
         skipped = set(pair["untested"])
         check(not skipped.intersection(selected), "Alert on an untested relation")
         rows.append(dict(key=pair["key"], round=pair["round"], expectedDrift=expected,
+                         matchedFullCount=sum(selected.get(k) == v for k, v in full.items()),
+                         fullDriftCount=len(full),
+                         selectedOnly=sorted(selected.keys() - full.keys()),
                          fullAlertsMatch=full == expected, selectedAlertsMatch=selected == expected,
                          missedByBoth=sorted(expected.keys() - full.keys() - selected.keys()),
                          untestedExpectedDrift=sorted(skipped.intersection(expected)),
@@ -160,7 +166,7 @@ def collect(plan, folders, *, interrupted=(), bounded=(), recovered=()):
         block = read(root / "block.json")
         rows = block["rows"]
         check(rows, "Empty block")
-        if plan["profile"] == TICKET:
+        if plan["profile"] in TICKET_PROFILES:
             check(read(root / "schedule.json").get("caseDigest") == plan["caseDigest"],
                   "Train Ticket label snapshot mismatch")
         if root not in interrupted and root not in bounded and root not in recovered:
@@ -217,7 +223,7 @@ def collect(plan, folders, *, interrupted=(), bounded=(), recovered=()):
                               if (group := [p for p in pairs if p["app"] == app])},
             "byFirstStrategy": {s: describe(group) for s in (FULL, S2)
                                 if (group := [p for p in pairs if p["order"][0] == s])},
-            **({"diagnostic": ticket_diagnostics(plan, pairs)} if plan["profile"] == TICKET else {}),
+            **({"diagnostic": ticket_diagnostics(plan, pairs)} if plan["profile"] in TICKET_PROFILES else {}),
             **({"budgetStops": boundaries} if boundaries else {}),
             **({"excludedAttempts": excluded} if excluded else {}), "pairs": pairs}
 

@@ -62,3 +62,27 @@ Trong [204 thay đổi ngoại tuyến](../../research-design/evidence-scope.md#
 - [NP-Guard](npguard-ticket.csv) dự đoán thiếu quyền tại r004, r016, r034, r042, r044, r053, r064, r073, r077, r094 và r138. S2 chọn 12 quan hệ, gồm 11 quan hệ trên và r200. Kiểm tra riêng r200 vì dự đoán kết nối này giữ nguyên.
 - Sau khi nền khớp TAM, chạy toàn ma trận và S2 trên cùng thay đổi, khôi phục nền và đảo thứ tự ở lượt kế tiếp. Lưu kết quả chưa xác định riêng. Đối chiếu toàn ma trận với dự đoán trước khi diễn giải bất đồng.
 - Với RQ2, lấy số quan hệ có cùng sai lệch và cùng chiều ở hai chiến lược chia cho số quan hệ sai lệch toàn ma trận ghi nhận. Nếu mẫu số bằng 0, ghi không áp dụng. Liệt kê cả cảnh báo chỉ có ở S2. Ví dụ giả định, nếu toàn ma trận ghi nhận 11 sai lệch nhưng S2 chỉ khớp 10 thì cả hai đều báo lỗi ở cấp ca, còn độ bao phủ theo quan hệ là 10/11 (90,91%).
+
+### Tái lập ca dịch vụ nhà ga
+
+Chuẩn bị riêng lịch đo ngoại tuyến từ thư mục gốc. Tên thư mục đầu ra phải mới.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.prepare_s2 train-ticket-station station-plan
+python -m unittest discover -s tests -p "test_s2_ticket.py"
+~~~
+
+Kiểm tra station-plan/schedule.json. Hai lượt dùng cùng ca station-missing-rule. Lượt đầu chạy toàn ma trận trước, lượt sau chạy S2 trước. Cột afterDigest áp dụng cho toàn bộ cấu hình sau thay đổi, còn afterSha256 ở bảng ngoại tuyến chỉ áp dụng cho danh sách chính sách ứng dụng. Ca này dùng 216 quan hệ của TAM gốc, 12 quan hệ được S2 chọn và 204 quan hệ chưa được S2 thử.
+
+Chỉ thực hiện các lệnh sau trong lab đã được phép chạy. Dùng quy trình triển khai và kiểm tra nền của hồ sơ train-ticket ở trên. Xác nhận cụm và chính sách đã trở về trạng thái nền trước mỗi lượt. Giữ riêng thư mục của từng lượt và kiểm tra khôi phục thành công trước khi chuyển sang lượt sau.
+
+~~~powershell
+python -m scripts.run_s2_block train-ticket-station station-r1 --context $LabContext --kubeconfig $LabConfig --round 1 --offset 0 --count 1 --execute-isolated-lab
+if ($LASTEXITCODE -ne 0) { throw "Kiểm tra trạng thái cụm sau lượt 1" }
+python -m scripts.run_s2_block train-ticket-station station-r2 --context $LabContext --kubeconfig $LabConfig --round 2 --offset 0 --count 1 --execute-isolated-lab
+if ($LASTEXITCODE -ne 0) { throw "Kiểm tra trạng thái cụm sau lượt 2" }
+python -m scripts.summarize_s2 train-ticket-station station-summary.json station-r1 station-r2
+~~~
+
+Trong diagnostic.comparisons, đọc matchedFullCount và fullDriftCount để tính độ bao phủ theo quan hệ từng lượt. selectedOnly liệt kê mã quan hệ chỉ S2 báo sai lệch. Đọc thêm fullAlertsMatch để phát hiện trường hợp kết quả toàn ma trận khác dự đoán tĩnh. Kết quả kiểm thử giả lập 10/11 chỉ xác minh phép đếm.
