@@ -173,10 +173,28 @@ class RemediationTests(unittest.TestCase):
                             outcome='connected' if allow else 'timeout', reason='fixture',
                             checks=dict(workloadsReady=True, policySettled=True,
                                         controlsHealthy=True, listenerVerified=True)))
+                from fixture_controls import attach_controls
+                evidence.update(mode='dedicated', status='complete', inventoryStable=True,
+                    barrierBefore=[1], barrierAfter=[1], effectiveConfig=config,
+                    cleanup=[dict(namespace=ns, name=k, deleted=True) for k in evidence['sourceInventory']],
+                    selection=dict(strategy='full-matrix', relationIds=sorted(labels),
+                                   tamSha256=oam['metadata']['tamSha256']), samples=[])
+                for trial in oam['attempts']:
+                    probe = next(p for p in oam['plan'] if p['id'] == trial['probeId'])
+                    src = probe['source']['uid']
+                    evidence['samples'].append(dict(source=src, destination='api', sourcePod=src,
+                        destinationPod='api', port=8080, protocol='TCP', attempt=trial['number'],
+                        startedAt=trial['startedAt'], endedAt=trial['finishedAt'], outcome=trial['outcome'],
+                        message=trial['reason']))
+                attach_controls(evidence['samples'])
+                if rollback == 'raw-' + path.name:
+                    evidence['samples'][0]['controlEvidence']['before'][0]['healthy'] = False
+                (path / 'tam.json').write_text(json.dumps(tam))
+                (path / 'evidence.json').write_text(json.dumps(evidence))
                 report = compare(tam, oam)
                 code = report['exitCode']
                 report.update(executionMode='runtime', runtimeExecuted=True,
-                              runtimeStatus='complete', orchestration={'exitCode': code})
+                              runtimeStatus='complete', orchestration={'exitCode': code, 'connectivityExitCode': code, 'status': 'complete'})
                 if rollback == 'mismatch-' + path.name:
                     oam['attempts'][0]['checks']['controlsHealthy'] = False
                 (path / 'oam.json').write_text(json.dumps(oam))
@@ -238,6 +256,7 @@ class RemediationTests(unittest.TestCase):
         self.assertFalse(result['accepted'])
         self.assertIn('changed during measurement', result['error'])
         self.assertTrue(result['restoredStateMatches'])
+        self.assertEqual(set(result['rawReplays']), {'before', 'after', 'restored'})
         self.assertEqual(changes[-1]['metadata']['annotations'], {'owner': 'lab'})
 
     def test_concurrent_spec_or_uid_change_prevents_overwrite(self):
@@ -274,3 +293,12 @@ class RemediationTests(unittest.TestCase):
         result, changes = self.exercise_verifier(marked=False)
         self.assertFalse(result['accepted'])
         self.assertEqual(changes, [])
+
+    def test_rejects_changed_raw_controls_even_when_report_matches_oam(self):
+        for stage in ('before', 'after', 'restored'):
+            with self.subTest(stage=stage):
+                result, changes = self.exercise_verifier(rollback='raw-' + stage)
+                self.assertFalse(result['accepted'])
+                self.assertEqual(len(changes), 0 if stage == 'before' else 2)
+                field = 'restoreError' if stage == 'restored' else 'error'
+                self.assertIn('Raw measurements differ', result[field])

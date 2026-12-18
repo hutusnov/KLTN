@@ -242,3 +242,11 @@ python -m unittest discover -s tests -p "test_rq3_alert_groups.py"
 ~~~
 
 [Bộ 10 ca kiểm chứng cô lập](rq3-sandbox.md) đã được kiểm tra tĩnh trên 30 cấu hình. Gói NetPolGuard-RQ3-Sandbox-10.zip có SHA-256 f86604cf41e877c960f3fbfc0f7524cec4e1158124b9c0f93219d88ff7d9a655.
+
+## Đối chiếu dữ liệu gốc của các lượt kiểm chứng
+
+Khi chạy lại lệnh audit_remediation_history ở trên, nhóm đã kiểm tra 20 OAM có mã băm khác nhau, gồm tổng cộng 720 lần thử chính trong sáu lượt kiểm chứng. Bốn lượt trên hai ca blocked và open có hai OAM mỗi lượt (trước và sau sửa). Hai lượt theo quy tắc trên TeaStore và Online Boutique có sáu OAM mỗi lượt, gồm cấu hình nền, cấu hình lỗi, trước sửa, sau sửa, sau hoàn tác và sau khi trả về nền. Các giai đoạn này thuộc cùng lượt kiểm chứng. Không dùng 20 OAM làm mẫu số tính tỷ lệ bản vá thành công.
+
+Hàm replay trong runtime/audit.py kiểm tra phạm vi toàn ma trận, trạng thái danh sách Pod và biên nhận thu hồi Pod thăm dò, sau đó dựng lại OAM từ mẫu kết nối và tham số trong evidence.json. Kết quả của sáu lượt trùng [bảng tổng hợp đã lưu](rq3-history.json). Bốn lượt đầu không có phép đo sau hoàn tác. Một thư mục trước sửa của phiên 44004421617 có thể đọc lại riêng nhưng không đủ cặp trước và sau, nên không bổ sung vào sáu lượt trên.
+
+Từ phiên bản này, bộ kiểm chứng chạy lại bước trên ở từng giai đoạn before, after và restored. Trường rawReplays của verification.json lưu mã từng lượt dựng lại thành công. Khi sửa riêng điều kiện đối chứng trong mẫu gốc của một giai đoạn và giữ nguyên báo cáo cùng OAM, bộ kiểm thử từ chối đề xuất ở cả ba tình huống mô phỏng. Chưa có lượt áp dụng bản vá mới trên cụm với thay đổi này.

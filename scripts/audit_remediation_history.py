@@ -20,6 +20,8 @@ def drift(tam, oam):
 
 
 def observe(folder, tam, expected):
+    from netpolguard.runtime.audit import replay
+    check(replay(tam, folder)["drift"] == expected, folder)
     check(read(folder / "tam.json") == tam, folder)
     oam = read(folder / "oam.json")
     evidence = read(folder / "evidence.json")

@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from ..diff import compare
+from ..runtime.audit import replay as replay_raw
 from ..documents import load_document
 from .core import require, policy, digest, validate_proposal
 
@@ -105,9 +106,13 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                  '--controls', str(out / 'controls.json'), '--context', context, '--kubeconfig', kubeconfig,
                  '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3'],
                 'probe-' + name, timeout=900, allow_drift=True)
-        report = load_document(out / name / 'report.json')
-        oam = load_document(out / name / 'oam.json')
+        report = load_document(out / name / 'report.json', max_bytes=64 * 1024 * 1024)
+        oam = load_document(out / name / 'oam.json', max_bytes=64 * 1024 * 1024)
         replay_measurement(report, oam, tam, proposal, runs, commands[-1]['exitCode'], name)
+        raw = replay_raw(tam, out / name)
+        require(raw['runId'] == report['runId'] and raw['summary'] == report['summary']
+                and raw['exitCode'] == commands[-1]['exitCode'], 'Raw replay mismatch: ' + name)
+        result.setdefault('rawReplays', {})[name] = raw['runId']
         return report
 
     def other_policies(name):
@@ -148,7 +153,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
         result.update(verdict(old_report, new_report, target))
         result['accepted'] = (result['completeEvidence'] and result['targetFixed'] and
                               not result['newDrift'] and result['allIntentRestored'])
-    except (ValueError, KeyError, TypeError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, AttributeError, IndexError) as exc:
         result['error'] = str(exc)
     finally:
         if touched and original:
@@ -175,7 +180,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
                         'Other policies changed during restoration')
                 result['restoredStateMatches'] = classifications(restored_report) == classifications(old_report)
                 require(result['restoredStateMatches'], 'Restored connectivity differs from initial state')
-            except (ValueError, KeyError, TypeError, OSError) as exc:
+            except (ValueError, KeyError, TypeError, OSError, AttributeError, IndexError) as exc:
                 result['restoreError'] = str(exc)
         result['accepted'] = result['accepted'] and result['restored'] and result['restoredStateMatches']
         result.update(status='verified-suggestion' if result['accepted'] else 'failed', commands=commands,
