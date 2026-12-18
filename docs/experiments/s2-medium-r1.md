@@ -236,3 +236,18 @@ Gói NetPolGuard-S2-Timing-108-1812.zip chứa các bản ghi cần dùng từ 1
 ~~~sh
 python -m scripts.s2_shared_costs timing/b01 timing/b02 timing/b03 timing/b04 timing/b05 timing/b06 timing/b07 timing/b08 timing/b09 timing/b10 timing-new.csv
 ~~~
+
+### Ảnh hưởng của thời gian kiểm tra chung
+
+Mỗi vòng có 18 cặp. Ba cột thời gian ghi tổng số giây trong vòng. Cột giảm riêng so sánh tổng thời gian hai chiến lược. Cột giảm khi tính chung giả định mỗi chiến lược đều phải thực hiện đầy đủ các lần kiểm tra nền và sau khôi phục như trong vòng đó. Chạy `python -m scripts.s2_round_costs` để tạo lại các dòng từ bảng thời gian trên.
+
+| Quy mô | Vòng | Số đợt | Toàn ma trận | S2 | Kiểm tra chung | Giảm riêng (%) | Giảm khi tính chung (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| small | 1 | 1 | 3456,509 | 697,576 | 4026,271 | 79,82 | 36,87 |
+| small | 2 | 1 | 3455,121 | 695,596 | 4037,466 | 79,87 | 36,83 |
+| small | 3 | 2 | 3480,620 | 699,386 | 4610,059 | 79,91 | 34,38 |
+| small | 4 | 1 | 3510,75 | 711,482 | 4163,285 | 79,73 | 36,48 |
+| small | 5 | 1 | 3466,502 | 703,604 | 4027,875 | 79,70 | 36,87 |
+| medium | 1 | 4 | 15831,573 | 1946,415 | 26129,679 | 87,71 | 33,09 |
+
+Vòng nhỏ thứ ba chia thành hai đợt nên phải kiểm tra nền hai lần, mỗi lần gồm ba lượt. Vòng vừa chia thành bốn đợt với tổng cộng 12 lượt kiểm tra nền. Vì số đợt khác nhau, chưa thể quy chênh lệch ở cột cuối cho số Pod. Các tỷ lệ này không bao gồm thời gian khởi động máy, triển khai ứng dụng và các khoảng chờ ngoài phép đo. Không dùng chúng để suy ra mức giảm chi phí hóa đơn AWS.
