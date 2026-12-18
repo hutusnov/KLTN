@@ -13,6 +13,25 @@ Hai chiến lược ghi nhận cùng 12 ca thiếu quyền, bốn ca thừa quy�
 
 Hai đợt cuối sử dụng cùng phiên bản mã và cấu hình ứng dụng, ba lượt nền mỗi đợt đều khớp 48/48. Đợt đầu trong hai đợt này bị gián đoạn theo dõi từ máy cá nhân. Lệnh trên cụm tiếp tục chạy với mã lệnh cũ. Đã kiểm tra lại dữ liệu và xác nhận máy dừng sau từng đợt. Cả vòng chỉ có một lượt mỗi ca ở quy mô vừa, chưa đủ để đánh giá biến thiên giữa các vòng.
 
+### Thời gian thăm dò và hai ca đối chứng
+
+[Bảng từng ca](s2-medium-stages.csv) ghi thời gian bằng giây. Cột `branchSeconds` đo toàn nhánh. Cột `windowSeconds` chỉ đo khoảng thăm dò của ứng dụng có thay đổi. Hai ứng dụng có thể chạy song song nên không cộng hai khoảng này. Trong mỗi ca, toàn ma trận thực hiện 356 lần thử chính cho TeaStore và 117 cho Online Boutique. S2 chỉ thử 42 lần ở TeaStore hoặc 6 lần ở Online Boutique tùy ứng dụng thay đổi.
+
+Ví dụ, khi xóa quy tắc ở TeaStore (ca 0), khoảng thăm dò S2 dài 136,2 giây. Trong đó, các lần thử chính chiếm 51,0 giây và các bước kiểm tra trước, sau mỗi lần thử chiếm 71,3 giây. Phần còn lại nằm ngoài các khoảng con được ghi nhận. Vì vậy, giảm số lần thử chính không đồng nghĩa với giảm cùng tỷ lệ thời gian toàn nhánh.
+
+Hai ca đối chứng thay đổi cách viết chính sách nhưng giữ nguyên kết nối kỳ vọng. Cả hai chiến lược đều không báo sai lệch. Các ca này vẫn có chi phí kiểm thử, khác với các bước kiểm tra trước và sau từng lần thử (`controlsSeconds`).
+
+| Ca đối chứng | Thăm dò toàn ma trận trên ứng dụng (giây) | Thăm dò S2 (giây) | Trong đó, thử chính S2 (giây) | Kiểm tra trước và sau (giây) |
+|---|---:|---:|---:|---:|
+| 10 · TeaStore | 756,0 | 98,2 | 15,6 | 73,6 |
+| 17 · Online Boutique | 267,6 | 22,6 | 4,3 | 10,2 |
+
+Tái lập từ bốn thư mục gốc theo thứ tự đợt. Thư mục đầu cần có đủ bằng chứng khôi phục và dấu mốc lượt bị gián đoạn.
+
+```sh
+python -m scripts.s2_medium_stages recovered/out m06/out m10/out m14/out stages-new.csv
+```
+
 ### Đối chiếu 18 ca giữa hai quy mô ở vòng 1
 
 Mỗi ca giữ nguyên thứ tự hai chiến lược. Trong cấu hình sau thay đổi, 14 Deployment tăng gấp ba số bản sao, các trường khác giữ nguyên. Với từng chiến lược, tập sai lệch trùng nhau giữa hai quy mô ở cả 18 ca.
