@@ -67,3 +67,17 @@ Chạy `python -m scripts.benchmark_ports` từ gốc kho mã. Bước chuẩn b
 Cấu hình nhỏ và vừa của hai ứng dụng đầu cho cùng ánh xạ. Đích được tính theo Deployment và cổng TCP. Online Boutique có hai Service frontend và frontend-external cùng chuyển từ 80 đến 8080 trên một đích. Service emailservice chuyển từ 5000 đến 8080. Thăm dò trực tiếp Pod dùng cổng 8080 ở cả hai đích. Kiểm tra gRPC và HTTP trong bảng thuộc cấu hình sẵn sàng của ứng dụng. Các phép thử TAM ở đây đều kết nối TCP.
 
 Trên Train Ticket, hai nguồn hỗ trợ npg-witness và npg-outsider không có readinessProbe. Nguồn đối chứng được kiểm tra qua các kết nối thực tế khi đo. Việc khai báo đúng cổng và mã băm ảnh chưa xác nhận được khả năng tải ảnh, khởi động dịch vụ hay kết nối. Phải chạy bước kiểm tra trên cụm trước khi chấp nhận nền. Tái lập kiểm thử bằng `python -m unittest discover -s tests -p test_benchmark_ports.py` và `python -m unittest discover -s tests -p test_pre_policy_scale.py`.
+
+## Khả năng truy xuất thông tin ảnh Train Ticket
+
+Ngày 18/12/2026, nhóm kiểm tra từ máy cá nhân 47 tham chiếu ảnh trong app.json. Trong đó 46 tham chiếu trùng với [danh sách ảnh ứng dụng](../../benchmarks/applications/train-ticket/image-lock.json). Ảnh Python còn lại dùng cho các Pod hỗ trợ. Tập lệnh gửi HEAD tới Docker Hub theo mã băm đã ghim và kiểm tra mã HTTP, loại nội dung và Docker-Content-Digest.
+
+[Lượt đầu](ticket-registry.json) có 45 phản hồi hợp lệ. Hai yêu cầu cho ts-train-service và ts-travel2-service gặp lỗi kết nối. Khi [thử lại riêng hai ảnh](ticket-registry-retry.json), cả hai trả HTTP 200 và đúng mã băm. Như vậy cả 47 tham chiếu đều có ít nhất một lượt được xác nhận. Đây là bằng chứng về thông tin phiên bản tại thời điểm kiểm tra. Chưa kiểm tra kiến trúc ảnh, tải các lớp dữ liệu, giải nén hoặc khởi động trên nút thử nghiệm. Không suy ra nhu cầu dung lượng đĩa từ kết quả này.
+
+Lệnh đầu tạo hồ sơ mới. Chỉ chạy lệnh thứ hai nếu có ảnh chưa xác nhận. Lệnh kiểm thử cuối đọc hồ sơ đã lưu, không kết nối Docker Hub.
+
+~~~sh
+python -m scripts.ticket_registry registry-new.json
+python -m scripts.ticket_registry retry-new.json --retry registry-new.json
+python -m unittest discover -s tests -p "test_ticket_registry.py"
+~~~
