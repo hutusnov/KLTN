@@ -130,3 +130,21 @@ Mỗi quan hệ có ba biến thể độc lập. Nhóm sắp mã phép thử th
 python -m scripts.rq1_replica_replay baseline0 replicas-new.json
 python -m unittest discover -s tests -p "test_rq1_replica_replay.py"
 ```
+
+## Khi một lần cập nhật sửa cả hai ứng dụng
+
+Nhóm ghép từng ca trong chín ca TeaStore với từng ca trong chín ca Online Boutique. Mỗi tổ hợp sửa hai NetworkPolicy thuộc hai không gian tên riêng. Trước khi lập kế hoạch, mô hình tĩnh dùng nhãn trên mẫu Pod của Deployment để kiểm tra cấu hình nền và đối chiếu từng quan hệ sau cả hai thay đổi với nhãn sơ bộ của ca đơn tương ứng. Không dùng nhãn này làm đầu vào cho bộ lập kế hoạch.
+
+Trong 81 tổ hợp, 64 tổ hợp dự kiến có sai lệch ở cả hai ứng dụng, 16 ở một ứng dụng và một tổ hợp không có sai lệch. Ví dụ, khi cùng xóa chính sách ứng dụng ở hai bên (missing-app-policy), mô hình dự đoán TeaStore thiếu quyền tại r010 và Online Boutique thiếu quyền tại r008. S2 chọn r010, r015 của TeaStore và r008, r017 của Online Boutique. Cần đọc mã quan hệ kèm tên ứng dụng.
+
+Ở cả hai cấu hình nhỏ và vừa, S2 giữ nguyên tập lựa chọn của từng ứng dụng so với khi sửa riêng, không chuyển sang toàn ma trận. Bốn quan hệ được chọn trong mỗi tổ hợp bao phủ 144 lượt sai lệch dự kiến trên 81 tổ hợp của mỗi cấu hình. Hai cấu hình cho cùng [bảng kết quả](s2-joint.csv), mỗi tổ hợp có hai dòng. Cột missed ghi quan hệ dự kiến sai lệch bị bỏ qua, symmetricDifference ghi quan hệ được chọn khác so với sửa riêng và fallback ghi lý do chuyển sang toàn ma trận.
+
+Đây là phép kiểm tra tĩnh, không cộng vào 180 cặp EC2. Các tổ hợp dùng lại bốn quan hệ từng có sai lệch. Kết quả chưa kiểm chứng chính sách liên không gian tên, hai thay đổi tương tác trên cùng đích hoặc hành vi mạng thực tế sau khi triển khai đồng thời.
+
+Chạy từ gốc kho mã để đối chiếu cả hai quy mô với bảng đã lưu.
+
+~~~sh
+python -m scripts.s2_joint small
+python -m scripts.s2_joint medium
+python -m unittest discover -s tests -p test_s2_joint.py
+~~~
