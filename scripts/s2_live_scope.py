@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+from scripts.audit_s2_pair import replay_guard
 from scripts.prepare_s2 import FULL, S2, prepare, read, resource_key, check, save
 
 
@@ -54,10 +55,13 @@ def audit(profile, roots):
                              for x in data["app"]["items"] if x["kind"] == "Deployment"}
                 for strategy in (FULL, S2):
                     evidence = read(d / strategy / app / "evidence.json")
-                    if strategy == S2 and not selected:
-                        check(evidence["status"] == "not-run", "Unexpected skipped run")
-                        counts["noS2Inventory"] += 1
-                        continue
+                    if strategy == S2:
+                        mode, missing = replay_guard(tam, plan["before"], case["after"], selected, evidence)
+                        counts[mode] += 1
+                        if missing:
+                            differences.append(dict(slot=slot, app=app, strategy=S2, guardMissing=missing))
+                        if not selected:
+                            continue
                     check(evidence["status"] == "complete" and evidence["inventoryStable"] is True
                           and evidence["runId"] not in seen, "Invalid inventory")
                     seen.add(evidence["runId"])

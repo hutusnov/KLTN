@@ -117,7 +117,7 @@ class Block:
         finally:
             self.kube("apply", "-n", ns, "-f", "-", "-o", "json", body=old)
             self.baseline(folder / "restored")
-        result = audit(folder, self.plan["before"], self.tams)
+        result = audit(folder, self.plan["before"], self.tams, require_guard=True)
         check(result["attempts"] == case["plannedAttempts"], "Replica counts differ")
         save(folder / "verified.json", result)
 

@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 from netpolguard.diff import compare
+from netpolguard.probe_planner.relation_pilot import plan_relations
 from netpolguard.probe_planner import build_plan
 from netpolguard.runtime.runner import to_oam
 from scripts.audit_scale_method import CONFIG
@@ -96,7 +97,30 @@ def probe_window(evidence, elapsed):
     return window
 
 
-def audit(folder, before, tams):
+def replay_guard(tam, before, after, selected, evidence, *, require_guard=False):
+    """A retrospective check is not evidence that the runtime guard executed."""
+    if not selected:
+        check(evidence["status"] == "not-run" and evidence.get("reason") == "empty-logical-plan"
+              and not evidence.get("originalInventory") and "liveScope" not in evidence,
+              "Unexpected skipped evidence")
+        return "noS2Inventory", []
+    check(evidence["status"] == "complete" and evidence.get("inventoryStable") is True,
+          "Incomplete S2 observation")
+    if len(selected) == len(tam["relations"]):
+        check("liveScope" not in evidence, "Unexpected full selection guard")
+        return "fullSelection", []
+    live = plan_relations(tam, before, after, tam, inventory=evidence["originalInventory"])
+    missing = sorted(set(live["selected"]) - selected)
+    if "liveScope" not in evidence:
+        check(not require_guard, "Missing runtime selector check")
+        return "replayOnly", missing
+    check(evidence["liveScope"] == dict(missing=missing, fallbackReason=live["fallbackReason"]),
+          "Recorded guard disagrees with replay")
+    check(not missing, "Complete S2 observation despite guard failure")
+    return "recordedGuard", []
+
+
+def audit(folder, before, tams, *, require_guard=False):
     after = read(folder / "after.json")
     observations = {FULL: {}, S2: {}}
     attempts = {FULL: 0, S2: 0}
@@ -111,6 +135,9 @@ def audit(folder, before, tams):
             root = folder / strategy / app
             labels, count, original = measure(root, tam, expected, after)
             evidence = read(root / "evidence.json")
+            if strategy == S2 and (require_guard or "liveScope" in evidence):
+                ids = {r["relationId"] for r in plan["selectedRelations"]}
+                replay_guard(tam, before, after, ids, evidence, require_guard=require_guard)
             run_id = evidence["runId"]
             elapsed = read(root.parent / (app + ".time.json"))["elapsed"]
             windows[strategy][app] = probe_window(evidence, elapsed)

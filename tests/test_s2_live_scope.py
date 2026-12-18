@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from scripts.s2_live_scope import affected
+from scripts.s2_live_scope import affected, replay_guard
 
 
 class LiveScopeTests(TestCase):
@@ -28,3 +28,36 @@ class LiveScopeTests(TestCase):
         self.pods["b"] = []
         with self.assertRaises(ValueError):
             affected(self.tam, self.pods, [self.policy("Ingress")])
+
+    def test_skipped_has_no_guard(self):
+        data = dict(status="not-run", reason="empty-logical-plan")
+        self.assertEqual(replay_guard(self.tam, [], [], set(), data), ("noS2Inventory", []))
+        with self.assertRaises(ValueError):
+            replay_guard(self.tam, [], [], set(), dict(data, liveScope={}))
+
+    def test_guard_provenance_and_retained_miss(self):
+        from copy import deepcopy
+        from scripts.rq2_synthetic import scenarios
+        _, tam, old, new = next(scenarios(True))
+        policy = deepcopy(old[-1])
+        policy["metadata"]["name"] = "additional"
+        policy["spec"]["podSelector"] = {"matchLabels": {"live": "yes"}}
+        new.append(policy)
+        pods = {w["id"]: [dict(namespace=w["namespace"], labels=dict(w["matchLabels"]))]
+                for w in tam["workloads"]}
+        chosen = {r["id"] for r in tam["relations"] if r["destination"] == "alpha"}
+        skipped = sorted(r["id"] for r in tam["relations"] if r["destination"] == "beta")
+        data = dict(status="complete", inventoryStable=True, originalInventory=pods)
+        args = tam, old, new, chosen
+        self.assertEqual(replay_guard(*args, data), ("replayOnly", []))
+        with self.assertRaisesRegex(ValueError, "Missing runtime"):
+            replay_guard(*args, data, require_guard=True)
+        recorded = dict(data, liveScope=dict(missing=[], fallbackReason=None))
+        self.assertEqual(replay_guard(*args, recorded), ("recordedGuard", []))
+        pods["beta"][0]["labels"]["live"] = "yes"
+        self.assertEqual(replay_guard(*args, data), ("replayOnly", skipped))
+        with self.assertRaisesRegex(ValueError, "disagrees"):
+            replay_guard(*args, recorded)
+        recorded["liveScope"]["missing"] = skipped
+        with self.assertRaisesRegex(ValueError, "despite guard failure"):
+            replay_guard(*args, recorded)

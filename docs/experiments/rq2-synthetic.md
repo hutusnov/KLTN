@@ -93,3 +93,9 @@ Trong kiểm thử giả lập, bộ kiểm tra ghi đúng bốn mã quan hệ b
 $env:PYTHONPATH = "src;."
 python -m unittest discover -s tests -p test_selector_cli.py
 ~~~
+
+### Phân biệt kiểm tra khi chạy và kiểm tra hồi cứu
+
+Trong các tệp s2-live-small.json và s2-live-medium.json, replayOnly lần lượt bằng 90 và 18. Đây là số lượt S2 chọn một phần TAM mà nhóm có thể tính lại phạm vi từ danh sách Pod đã lưu. Không có bằng chứng bước kiểm tra bổ sung đã chạy trên cụm trong các lượt này. Mỗi cặp còn có một ứng dụng mà S2 không thăm dò (noS2Inventory). Hai số đếm này mô tả hai ứng dụng trong cùng một cặp.
+
+Với mã mới, run_s2_block yêu cầu trường liveScope khi S2 chọn một phần TAM. Trước khi ghi verified.json, chương trình tính lại phạm vi từ originalInventory rồi đối chiếu với liveScope. Thiếu trường, khác kết quả hoặc có quan hệ cần thử nằm ngoài kế hoạch đều ngăn xác nhận lượt đo mới. recordedGuard đếm các lượt có bản ghi khớp. Khi phát lại dữ liệu cũ, nếu phát hiện quan hệ thiếu, công cụ lưu guardMissing trong differences để người đọc thấy trường hợp đó. Không thêm trường vào bằng chứng lịch sử. Không gộp thời gian chạy hai phiên bản.
