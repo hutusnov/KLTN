@@ -217,3 +217,22 @@ Thời gian mỗi ca tính từ khi kết thúc đo nền hoặc khôi phục tr
 $env:PYTHONPATH = "src;."
 python -m scripts.s2_medium_schedule recovered/out m06/out m10/out m14/out schedule-new.json
 ~~~
+
+## Phân biệt chi phí của chiến lược và chi phí của thí nghiệm
+
+[Bảng thời gian 10 đợt](s2-shared-costs.csv) tách 90 cặp quy mô nhỏ và 18 cặp quy mô vừa. Cột baselineSeconds là tổng ba lần kiểm tra toàn ma trận trước mỗi đợt. Hai cột fullSeconds và selectedSeconds là tổng thời gian từng nhánh của các cặp hợp lệ. Cột restoredSeconds chỉ tính các lần kiểm tra toàn ma trận sau khi trả chính sách về cấu hình nền. Hai ứng dụng chạy song song nên mỗi giai đoạn dùng đồng hồ chung. Không cộng thời gian của từng ứng dụng.
+
+Ví dụ vòng 1 quy mô nhỏ gồm 18 ca. Nhóm dành 584,504 giây kiểm tra nền, 3.456,509 giây chạy toàn ma trận, 697,576 giây chạy S2 và 3.441,767 giây kiểm tra sau khôi phục. Có hai cách đặt câu hỏi khác nhau.
+
+- Nếu chỉ xét tổng thời gian của từng chiến lược, mức giảm là 79,82%. Trung vị của 18 tỷ lệ giảm theo cặp là 80,57%. Hai cách tổng hợp có trọng số khác nhau.
+- Nếu giả định mỗi phương án đều phải chịu cùng 4.026,271 giây kiểm tra nền và kiểm tra sau khôi phục, mức giảm ước tính còn 36,87%, tính bằng 100 × (3.456,509 − 697,576) / (4.026,271 + 3.456,509). Đây là phép tính giả định. Trong thí nghiệm thực tế, hai nhánh dùng chung các lần kiểm tra này và chỉ thực hiện chúng một lần.
+
+Các khoảng trên chưa bao gồm dựng cụm, triển khai, thao tác áp dụng hay khôi phục chính sách, thời gian gián đoạn và xuất bằng chứng. Chưa thể suy ra mức giảm thời gian của toàn bộ quy trình CI. Không gộp các đợt để tính trung vị quy mô vừa. Vòng 3 quy mô nhỏ tách thành hai đợt, mỗi đợt có ba lần kiểm tra nền riêng.
+
+### Tái lập
+
+Gói NetPolGuard-S2-Timing-108-1812.zip chứa các bản ghi cần dùng từ 10 đợt theo thứ tự trong bảng. SHA-256 là cb418684ee65382a3fc9e77b45a07cc0f7f42629a349772c0385b8dfe7e6a39e. Giữ gói này ngoài Git vì báo cáo có thông tin Pod. Chạy từ thư mục gốc của kho sau khi giải nén vào timing. Chương trình đối chiếu thứ tự và thời gian với từng cặp đã công bố, kiểm tra các khoảng không chồng lấn và yêu cầu đủ 48 quan hệ khớp trong cả 30 lượt nền và 108 lượt sau khôi phục.
+
+~~~sh
+python -m scripts.s2_shared_costs timing/b01 timing/b02 timing/b03 timing/b04 timing/b05 timing/b06 timing/b07 timing/b08 timing/b09 timing/b10 timing-new.csv
+~~~
