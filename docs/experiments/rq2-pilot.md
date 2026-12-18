@@ -123,3 +123,24 @@ python -m scripts.summarize_s2 extended-small partial-extra-small.json extra-sma
 ```
 
 Kiểm tra ba lần đo nền, cả hai nhánh và lần khôi phục trước khi tiếp tục. Sau ca đầu, bắt đầu từ vị trí 1. Khi tổng hợp, liệt kê các thư mục đợt cùng cấu hình và môi trường, không lặp vị trí. Chỉ báo cáo đủ vòng khi `scheduleComplete` bằng `true`. Không dùng bảng xác minh 18 ca hoặc gộp hai bộ dữ liệu. Hiện chưa có kết quả thực thi cho lịch 48 ca.
+
+## Chọn ca kiểm tra 44 quan hệ còn lại
+
+[Bảng tra](s2-relation-map.csv) nối từng quan hệ chưa được S2 chọn trong [năm vòng nhỏ](s2-coverage.md) với vị trí thay đổi quyền dự kiến trong lịch mở rộng. Mỗi quy mô có 44 dòng, cùng mã quan hệ được lặp lại ở hai quy mô. Một ca có thể làm thay đổi nhiều quan hệ. Hai ca không có sai lệch dự kiến không nhất thiết có cùng nguyên nhân. Chẳng hạn, lặp nguồn đã được phép giữ nguyên quyền, còn xóa quy tắc không nhất thiết làm đổi quyền trong phạm vi TAM.
+
+Đề xuất ưu tiên hai nhóm sau khi đã xác minh ca đầu của lịch. Giữ nguyên vị trí và thứ tự hai chiến lược trong từng ca.
+
+| Ứng dụng | Đích | Đối chứng lặp nguồn | Thêm nguồn | Xóa quy tắc |
+|---|---|---:|---:|---:|
+| Online Boutique | productcatalogservice | 18 | 19 | 20 |
+| TeaStore | teastore-recommender | 39 | 40 | 41 |
+
+Mỗi hàng tương ứng một đợt với offset bằng vị trí đầu và count bằng 3. Sáu ca cân bằng thứ tự chạy và dự kiến gây năm lượt thiếu quyền, hai lượt thừa quyền trên bảy quan hệ mới. Hai ca đối chứng không gây sai lệch dự kiến nên không có dòng riêng trong bảng tra. Ở vị trí 41, cần đối chiếu riêng r008 giữa hai nhánh vì [NP-Guard loại quan hệ tự kết nối](npguard-comparison.md). Không suy rộng kết quả sáu ca được chọn có chủ đích cho cả lịch. Khi chạy tiếp, loại các vị trí đã xác minh để tránh trùng cặp.
+
+Tái lập từ thư mục gốc với PYTHONPATH như trên.
+
+~~~powershell
+python -m scripts.s2_relation_map relation-map-local.csv
+git diff --no-index --ignore-cr-at-eol docs/experiments/s2-relation-map.csv relation-map-local.csv
+python -m unittest discover -s tests -p 'test_s2_relation_map.py'
+~~~
