@@ -53,3 +53,28 @@ class DestinationTests(TestCase):
                 self.assertIn(kube.call_args.kwargs["body"], self.plan["before"])
                 baseline.assert_called_once_with(Path(tmp) / "case47/restored")
                 self.assertFalse((Path(tmp) / "case47/verified.json").exists())
+
+    def test_static_diagnostic_keeps_controls_and_shared_misses(self):
+        from scripts.s2_destinations import diagnostics
+        universe = {a + "/" + r["id"] for a, data in self.plan["inputs"].items()
+                    for r in data["tam"]["relations"]}
+        pairs = []
+        for i in (39, 40, 41):
+            key = self.plan["schedule"][i]["key"]
+            selected = {a + "/" + rid for a, ids in self.plan["cases"][key]["selected"].items()
+                        for rid in ids}
+            pairs.append(dict(key=key, untested=sorted(universe - selected),
+                              referenceDrift={}, selectedDrift={}))
+        pairs[0]["selectedDrift"]["teastore/r008"] = "under-permission"
+        pairs[2]["referenceDrift"]["teastore/r013"] = "over-permission"
+        report = diagnostics(self.plan, pairs)
+        self.assertFalse(report["mainEvaluationEligible"])
+        control, extra, missing = [report["comparisons"][p["key"]] for p in pairs]
+        self.assertEqual(control["predictedDrift"], {})
+        self.assertEqual(control["selected"]["fp"], 1)
+        self.assertEqual(control["selected"]["tn"], 2)
+        self.assertEqual(control["selected"]["untested"], 45)
+        self.assertEqual(extra["full"]["fn"], 1)
+        self.assertEqual(missing["missedByBoth"], ["teastore/r008"])
+        self.assertEqual(missing["full"]["wrongDirection"], 1)
+        self.assertEqual(missing["selected"]["fn"], 2)

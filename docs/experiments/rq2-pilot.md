@@ -144,3 +144,11 @@ python -m scripts.s2_relation_map relation-map-local.csv
 git diff --no-index --ignore-cr-at-eol docs/experiments/s2-relation-map.csv relation-map-local.csv
 python -m unittest discover -s tests -p 'test_s2_relation_map.py'
 ~~~
+
+## Đọc kết quả sau khi đo
+
+Với extended-small và extended-medium, [chương trình tổng hợp](../../scripts/summarize_s2.py) giữ toàn ma trận làm tham chiếu trong overall. Phần diagnostic.comparisons đối chiếu riêng từng ca đã xác minh với [dự đoán tĩnh](rq2-pilot.csv). Công cụ tính lại dự đoán, kiểm tra tập sai lệch với bảng đã lưu và kiểm tra mã băm các chính sách ứng dụng sau thay đổi. Nếu chỉ chạy một phần lịch, xem missing trước khi diễn giải.
+
+Trong 48 ca mỗi quy mô, mô hình dự kiến 31 ca có sai lệch và 17 ca giữ nguyên quyền trong TAM. Một ca có thể làm đổi nhiều quan hệ. Với ca không có sai lệch dự kiến, xem fp của từng chiến lược để biết số cảnh báo ngoài dự kiến. Với ca có sai lệch, xem predictedDrift, missedByBoth (cả hai cùng không báo), skippedPositives (S2 không chọn) và wrongDirection (có cảnh báo nhưng sai chiều). Số tp tính phát hiện có sai lệch, kể cả sai chiều. Không cộng thêm wrongDirection vào tp. Các quan hệ S2 chưa thử không được tính là khớp.
+
+[Kiểm thử mô phỏng](../../tests/test_s2_destinations.py) bao gồm báo sai ở ca đối chứng, bỏ sót chung và sai chiều. Mô hình tĩnh chưa qua hai lượt rà soát độc lập nên mainEvaluationEligible vẫn là false. Không dùng phần này để kết luận độ chính xác chính thức của RQ1.

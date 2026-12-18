@@ -217,7 +217,11 @@ def collect(plan, folders, *, interrupted=(), bounded=(), recovered=()):
     check(pairs, "No evidence")
     missing = [r for r in plan["schedule"] if (r["round"], r["index"]) not in seen]
     pairs.sort(key=lambda p: (p["round"], p["index"]))
-    return {"profile": plan["profile"], "environment": environment, "missing": missing,
+    extra = {}
+    if plan["profile"].startswith("extended-"):
+        from scripts.s2_destinations import diagnostics
+        extra["diagnostic"] = diagnostics(plan, pairs)
+    return {**extra, "profile": plan["profile"], "environment": environment, "missing": missing,
             "scheduleComplete": not missing, "overall": describe(pairs),
             "byApplication": {app: describe(group) for app in tams
                               if (group := [p for p in pairs if p["app"] == app])},

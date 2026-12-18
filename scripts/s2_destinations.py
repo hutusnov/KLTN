@@ -36,3 +36,39 @@ def extended(profile, base):
         check(picked == row["selected"].split() and not case["fallback"], key)
         check(case["plannedAttempts"] == {FULL: int(row["full"]), S2: int(row["relation"])}, key)
     return plan
+
+
+def diagnostics(plan, pairs):
+    """Static predictions are provisional and never replace the runtime reference."""
+    from scripts.coverage_s2_small import diagnostic
+    from scripts.rq2_extended_pilot import generate
+
+    profile = plan["profile"].removeprefix("extended-")
+    modeled = {(r["target"], r["mutation"]): r for r in generate(profile)}
+    with (ROOT.parent / "docs/experiments/rq2-pilot.csv").open(encoding="utf8") as stream:
+        frozen = {(r["target"], r["mutation"]): r["modeledDrift"]
+                  for r in csv.DictReader(stream) if r["profile"] == profile}
+    check(len(modeled) == 48 and {k: r["modeledDrift"] for k, r in modeled.items()} == frozen,
+          "Static predictions changed")
+    intent = {app + "/" + r["id"]: r["expected"] for app, data in plan["inputs"].items()
+              for r in data["tam"]["relations"]}
+    comparisons = {}
+    for pair in pairs:
+        key = pair["key"]
+        app, target, mode = key.split("/")
+        case = plan["cases"][key]
+        row = modeled[target, mode]
+        check(key not in comparisons and app == case["app"], key)
+        by_key = {resource_key(p): p for p in case["after"] if p["kind"] == "NetworkPolicy"}
+        policies = [by_key[resource_key(p)] for data in plan["inputs"].values()
+                    for p in data["baseline"]["items"]]
+        check(digest(policies) == row["afterSha256"], key)
+        affected = set(row["modeledDrift"].split())
+        check(affected <= intent.keys() and set(pair["untested"]) == intent.keys() - set(row["selected"].split()),
+              "Unexpected relation scope")
+        expected = dict.fromkeys(intent, "match")
+        for rid in sorted(affected):
+            expected[rid] = "under-permission" if intent[rid] == "allow" else "over-permission"
+        comparisons[key] = dict(predictedDrift={k: v for k, v in expected.items() if v != "match"},
+                                **diagnostic(expected, pair))
+    return dict(mainEvaluationEligible=False, source="static-model", comparisons=comparisons)
