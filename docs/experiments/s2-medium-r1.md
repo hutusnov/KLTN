@@ -13,6 +13,23 @@ Hai chiến lược ghi nhận cùng 12 ca thiếu quyền, bốn ca thừa quy�
 
 Hai đợt cuối sử dụng cùng phiên bản mã và cấu hình ứng dụng, ba lượt nền mỗi đợt đều khớp 48/48. Đợt đầu trong hai đợt này bị gián đoạn theo dõi từ máy cá nhân. Lệnh trên cụm tiếp tục chạy với mã lệnh cũ. Đã kiểm tra lại dữ liệu và xác nhận máy dừng sau từng đợt. Cả vòng chỉ có một lượt mỗi ca ở quy mô vừa, chưa đủ để đánh giá biến thiên giữa các vòng.
 
+### Đối chiếu 18 ca giữa hai quy mô ở vòng 1
+
+Mỗi ca giữ nguyên thứ tự hai chiến lược. Trong cấu hình sau thay đổi, 14 Deployment tăng gấp ba số bản sao, các trường khác giữ nguyên. Với từng chiến lược, tập sai lệch trùng nhau giữa hai quy mô ở cả 18 ca.
+
+| Ứng dụng | Số ca | Thời gian S2 tăng (giây) | Mức tiết kiệm tăng (điểm phần trăm) |
+|---|---:|---:|---:|
+| TeaStore | 9 | 92,52–136,51 | 3,71–6,08 |
+| Online Boutique | 9 | 12,77–21,25 | 10,89–11,67 |
+
+Bảng ghi khoảng nhỏ nhất đến lớn nhất của chênh lệch từng ca (vừa trừ nhỏ). Mức tiết kiệm tính bằng 100 × (1 − thời gian S2 / thời gian toàn ma trận) trong cùng ca và quy mô. Khi xóa một quy tắc ở TeaStore, S2 tăng từ 47,17 lên 177,58 giây. Toàn ma trận tăng từ 197,21 lên 897,94 giây nên tỷ lệ tiết kiệm tăng từ 76,08% lên 80,22%. Hai quy mô dùng hai loại máy khác nhau và mỗi ca mới có một lượt ở quy mô vừa. Chưa thể quy toàn bộ chênh lệch cho số bản sao.
+
+[Xem từng ca](s2-matched-r1.csv). Để tái lập, truyền thư mục vòng nhỏ, tiếp theo là bốn thư mục quy mô vừa theo thứ tự trong bảng đầu và một tên tệp mới.
+
+```sh
+python -m scripts.s2_matched_round small/out recovered/out m06/out m10/out m14/out matched-new.csv
+```
+
 ### Tái lập hai đợt cuối
 
 ~~~powershell
