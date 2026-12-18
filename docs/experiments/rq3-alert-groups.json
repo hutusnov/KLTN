@@ -1,0 +1,125 @@
+{
+  "runtimePatchVerified": false,
+  "modelExecuted": false,
+  "archiveSha256": "e914cd9241d93e1774bf794b49657a9b6122409793cfaa16db7765e970a9a4b2",
+  "groups": [
+    {
+      "relation": "online-boutique/r008",
+      "direction": "under-permission",
+      "cases": [
+        {
+          "case": "online-boutique/target-mismatch",
+          "status": "selector-mismatch"
+        },
+        {
+          "case": "online-boutique/peer-mismatch",
+          "status": "proposed",
+          "policyDigest": "5b5e9d857de75503feab1d177df87c50160c4709674fef5662f3ffba10e81167",
+          "connectionDigest": "59674382a901d1add92d9b97ebc6831fc15ba5cbeb5662e8236d63f0643f42bc",
+          "sameAsBaseline": false
+        },
+        {
+          "case": "online-boutique/protocol-mismatch",
+          "status": "proposed",
+          "policyDigest": "a8d19f38a7daf97fed626af0cbaa8847757466355f439f3ee0bf8f03a04ac18d",
+          "connectionDigest": "97b6d1bda9329fec201fbaf1679b5e77d259af137be6e1c996febf49cba7b6c4",
+          "sameAsBaseline": false
+        },
+        {
+          "case": "online-boutique/missing-rule",
+          "status": "proposed",
+          "policyDigest": "94f761067874ff6f976de011abd2084d1fc9994cd4f61fd741f7c26702351d08",
+          "connectionDigest": "59674382a901d1add92d9b97ebc6831fc15ba5cbeb5662e8236d63f0643f42bc",
+          "sameAsBaseline": false
+        },
+        {
+          "case": "online-boutique/port-mismatch",
+          "status": "proposed",
+          "policyDigest": "ed5c2afd66bfb06518df0e05b1c09849594e22e3c36e2a2c24634ae825afa333",
+          "connectionDigest": "ffd95cd174ef59ff1d3464f2cc23c5ade1e29869480e38d7adca7e4ecfa1e911",
+          "sameAsBaseline": false
+        },
+        {
+          "case": "online-boutique/missing-app-policy",
+          "status": "absent-policy"
+        }
+      ]
+    },
+    {
+      "relation": "online-boutique/r017",
+      "direction": "over-permission",
+      "cases": [
+        {
+          "case": "online-boutique/extra-open-rule",
+          "status": "unsupported-rule"
+        },
+        {
+          "case": "online-boutique/extra-peer",
+          "status": "proposed",
+          "policyDigest": "cdc37fb062bbc5a6857aaf43fe596e7d9f1020b6950c239a4ef055394992aad3",
+          "connectionDigest": "2fb295531fd0c3c493f75505497bb65e507858f6bee9a8242a061d6a44420313",
+          "sameAsBaseline": true
+        }
+      ]
+    },
+    {
+      "relation": "teastore/r010",
+      "direction": "under-permission",
+      "cases": [
+        {
+          "case": "teastore/missing-rule",
+          "status": "proposed",
+          "policyDigest": "bf7b24f3fdfa74d1add72e7d09f3a836231abcb4c1ca3ae24ac43b80d6b01e65",
+          "connectionDigest": "89f1f0fc02e2b38f975aa25c92a42a2fdd63e27c9854fc5c726ffc49e1293fd3",
+          "sameAsBaseline": false
+        },
+        {
+          "case": "teastore/target-mismatch",
+          "status": "selector-mismatch"
+        },
+        {
+          "case": "teastore/protocol-mismatch",
+          "status": "proposed",
+          "policyDigest": "2ea52f2c00aff1881008ab41effe7f9d0c6df92bb8e5e33505422121d883ac84",
+          "connectionDigest": "2e85307a19809b5f6b93c0d4b3189761aad1ba586ff3bbf011b4109fedd30274",
+          "sameAsBaseline": false
+        },
+        {
+          "case": "teastore/missing-app-policy",
+          "status": "absent-policy"
+        },
+        {
+          "case": "teastore/port-mismatch",
+          "status": "proposed",
+          "policyDigest": "947dbe94b70b8d38febfd9117bc3a935f034ee6899962ece42d3c679d50f385d",
+          "connectionDigest": "722f2ecf6074658f5b6b52d29fc671efaf95d52f0b8665c4193673a4b2536422",
+          "sameAsBaseline": false
+        },
+        {
+          "case": "teastore/peer-mismatch",
+          "status": "proposed",
+          "policyDigest": "a8d4ea567539eec057e558b681b9724db0b753e25686a87ee35687d97d14ce87",
+          "connectionDigest": "89f1f0fc02e2b38f975aa25c92a42a2fdd63e27c9854fc5c726ffc49e1293fd3",
+          "sameAsBaseline": false
+        }
+      ]
+    },
+    {
+      "relation": "teastore/r015",
+      "direction": "over-permission",
+      "cases": [
+        {
+          "case": "teastore/extra-peer",
+          "status": "proposed",
+          "policyDigest": "2bbd3065f07e730c7b2e18c75143f5bab119d5da3a7a0db542dc1b0438378324",
+          "connectionDigest": "2fb295531fd0c3c493f75505497bb65e507858f6bee9a8242a061d6a44420313",
+          "sameAsBaseline": true
+        },
+        {
+          "case": "teastore/extra-open-rule",
+          "status": "unsupported-rule"
+        }
+      ]
+    }
+  ]
+}

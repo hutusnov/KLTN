@@ -218,3 +218,25 @@ Khi dịch vụ Ollama cục bộ đã có qwen3:4b và lắng nghe ở cổng 1
 ~~~powershell
 python -m scripts.rq3_local_replay packet inference-new --packet --infer-local
 ~~~
+
+## Cùng một cảnh báo có dẫn đến cùng cách sửa?
+
+Nhóm đối chiếu [bốn kiểu cảnh báo RQ1](rq1-replay.md) với [đề xuất theo quy tắc](rq3-alert-groups.json) trên cùng 16 ca có sai lệch của vòng nhỏ đầu tiên. Hai ca đối chứng không cần sửa. Mỗi dòng nhóm theo ứng dụng, mã quan hệ và chiều sai lệch. Cột chính sách đếm nội dung sau sửa theo mã băm của đối tượng, bỏ qua cách trình bày YAML. Cột kết nối đếm bảng do NP-Guard dự đoán sau sửa, xét cả quyền ngoài TAM và bỏ qua thứ tự dòng.
+
+| Quan hệ | Cảnh báo | Ca | Có đề xuất | Chính sách khác nhau | Bảng kết nối khác nhau | Trùng bảng kết nối nền |
+|---|---|---:|---:|---:|---:|---:|
+| TeaStore r010 | Thiếu quyền | 6 | 4 | 4 | 3 | 0 |
+| Online Boutique r008 | Thiếu quyền | 6 | 4 | 4 | 3 | 0 |
+| TeaStore r015 | Thừa quyền | 2 | 1 | 1 | 1 | 1 |
+| Online Boutique r017 | Thừa quyền | 2 | 1 | 1 | 1 | 1 |
+
+Với từng ứng dụng, xóa quy tắc và sửa sai bộ chọn nguồn gây cùng một cảnh báo thiếu quyền. Hai chính sách sau sửa có nội dung khác nhau nhưng NP-Guard dự đoán cùng bảng kết nối. Hai lỗi sai cổng và sai giao thức cũng gây cảnh báo đó, song mỗi bản sửa để lại một bảng kết nối khác. Khi mất chính sách hoặc sai bộ chọn đích, phương pháp theo quy tắc không đưa ra đề xuất. Trong nhóm thừa quyền, phương pháp xử lý được trường hợp thêm một nguồn và từ chối quy tắc mở rộng ngoài phạm vi hỗ trợ.
+
+Cả 10 đề xuất đều khớp 47 quan hệ có thể đối chiếu theo NP-Guard. Chỉ hai đề xuất cho bảng kết nối trùng cấu hình nền. [Phân tích chênh lệch](rq3-rule-delta.json) cho thấy các quyền còn khác ở tám ca khác đã lệch từ trước khi sửa. Không thể suy ra các quyền ngoài TAM có cần thiết hay không. Khi đánh giá bản vá, cần xem chính sách trước và sau, kiểm tra lại toàn TAM trên cụm và trình bày riêng chênh lệch ngoài TAM. Đây là phân tích tĩnh của phương pháp theo quy tắc, chưa xác nhận Kubernetes chấp nhận hay thực thi 10 bản vá.
+
+Tái lập từ thư mục gốc. Chương trình kiểm tra mã băm gói, liên kết đề xuất với TAM, OAM và chính sách, sau đó kiểm tra tệp đầu vào sau sửa chỉ thay đúng một chính sách. Dùng tên tệp đầu ra mới.
+
+~~~sh
+python -m scripts.rq3_alert_groups NetPolGuard-RQ3-rule-baseline-1812.zip groups-new.json
+python -m unittest discover -s tests -p "test_rq3_alert_groups.py"
+~~~
