@@ -263,3 +263,13 @@ Trường sampleSpanSeconds trong [bảng kết quả](rq3-history.json) tính t
 Ba cột đầu gồm khoảng nghỉ giữa các mẫu, chưa bao gồm thời gian chuẩn bị và dọn dẹp ngoài khoảng lấy mẫu. Cột cuối gồm cả ba lượt, thao tác với Kubernetes API và các bước kiểm tra. Mặc định 900 giây áp dụng riêng cho từng lệnh thăm dò. Không thể lấy tổng thời gian xác minh để kết luận một lệnh đã vượt hạn. Các lượt cũ dùng 63 mẫu trên TeaStore và 81 mẫu trên Online Boutique mỗi lượt. Không suy ra giới hạn phù hợp cho cấu hình có số bản sao khác từ các lượt này.
 
 Từ bản cập nhật này, lệnh verify nhận --probe-timeout theo giây. Tệp verification.json ghi probeTimeoutSeconds và thời gian thực thi từng lệnh trong commands. Nếu lệnh thăm dò hết giờ, timedOut và probeCleanupUnconfirmed được đặt thành true. Cần kiểm tra Pod thăm dò còn lại trước khi chạy tiếp. Hết giờ ở bước trước sửa sẽ ngăn áp bản vá. Hết giờ sau sửa vẫn dẫn tới nỗ lực hoàn tác. Nếu hết giờ khi kiểm tra sau hoàn tác, việc trả lại cấu hình chưa đủ để xác nhận kết nối đã trở về trạng thái ban đầu. Cả ba tình huống đều bị loại khỏi nhóm bản vá thành công. Các tình huống hết giờ được kiểm thử bằng mô phỏng.
+
+### TeaStore chạy riêng và chạy chung cụm
+
+[Phiên 48559125805](https://github.com/hutusnov/KLTN/actions/runs/48559125805) ngày 10/12/2026 chạy riêng TeaStore, ca peer-mismatch. [Kết quả phát lại](rq3-teastore-single.json) gồm bốn lượt với mã khác nhau, mỗi lượt 21 quan hệ và 63 lần thử. Cấu hình nền khớp, cả lượt gây lỗi và lượt xác nhận trước sửa đều thiếu quyền r010, sau sửa khớp 21/21. Chính sách sau hoàn tác trùng với chính sách lỗi theo mã băm. Không có phép đo kết nối sau hoàn tác.
+
+Lệnh tạo đề xuất theo quy tắc mất 0,193 giây. Lệnh xác minh mất 665,561 giây theo đồng hồ của chương trình gọi. Hai mốc bắt đầu và kết thúc bên trong bộ xác minh cách nhau 665,428 giây. Đợt chạy chung cụm ngày 12/12/2026 ghi 950,538 giây bên trong bộ xác minh TeaStore và có đo sau hoàn tác. Không dùng chênh lệch này để suy ra ảnh hưởng của việc triển khai hai ứng dụng. Phiên chạy riêng chỉ là thử nghiệm phát triển, không cộng vào tập đánh giá độc lập.
+
+~~~sh
+python -m scripts.audit_teastore_single lab/evidence/runtime/teastore-remediation-under single-new.json
+~~~

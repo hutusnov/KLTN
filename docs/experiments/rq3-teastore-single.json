@@ -1,0 +1,94 @@
+{
+  "runtimeExecutedByAudit": false,
+  "mainEvaluationEligible": false,
+  "sourceRun": "48559125805",
+  "commandSeconds": {
+    "propose-rule-first": 0.193,
+    "verify": 665.561
+  },
+  "internalSeconds": 665.428,
+  "restoredConfiguration": true,
+  "restoredConnectivityVerified": false,
+  "stages": {
+    "baseline": {
+      "status": "pass",
+      "exitCode": 0,
+      "runId": "run-52c4bf3970b248acbf68fd69c0d1e3a2",
+      "tamSha256": "4c95fd335dacee110d41efbb29c393682acdc226dd31c7e161523138b6217f32",
+      "summary": {
+        "totalRelations": 21,
+        "fullyObservedRelations": 21,
+        "coverage": 1.0,
+        "plannedProbes": 21,
+        "attemptCount": 63,
+        "match": 21,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "drift": {}
+    },
+    "fault": {
+      "status": "drift",
+      "exitCode": 1,
+      "runId": "run-15d65e5aabf3436f9d751cfb391ebec3",
+      "tamSha256": "4c95fd335dacee110d41efbb29c393682acdc226dd31c7e161523138b6217f32",
+      "summary": {
+        "totalRelations": 21,
+        "fullyObservedRelations": 21,
+        "coverage": 1.0,
+        "plannedProbes": 21,
+        "attemptCount": 63,
+        "match": 20,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "drift": {
+        "r010": "under-permission"
+      }
+    },
+    "verified/before": {
+      "status": "drift",
+      "exitCode": 1,
+      "runId": "run-90157ba58e914e1ab547cd9b5fbe0ac9",
+      "tamSha256": "4c95fd335dacee110d41efbb29c393682acdc226dd31c7e161523138b6217f32",
+      "summary": {
+        "totalRelations": 21,
+        "fullyObservedRelations": 21,
+        "coverage": 1.0,
+        "plannedProbes": 21,
+        "attemptCount": 63,
+        "match": 20,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "drift": {
+        "r010": "under-permission"
+      }
+    },
+    "verified/after": {
+      "status": "pass",
+      "exitCode": 0,
+      "runId": "run-0f55ce0765f84081b797a669430d51a6",
+      "tamSha256": "4c95fd335dacee110d41efbb29c393682acdc226dd31c7e161523138b6217f32",
+      "summary": {
+        "totalRelations": 21,
+        "fullyObservedRelations": 21,
+        "coverage": 1.0,
+        "plannedProbes": 21,
+        "attemptCount": 63,
+        "match": 21,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "drift": {}
+    }
+  }
+}
