@@ -201,3 +201,20 @@ python -m scripts.rq3_local_replay ../verify-s2-1612/out inputs-new
 ~~~
 
 Lệnh mặc định chỉ chuẩn bị tệp cục bộ. Gói NetPolGuard-RQ3-inputs-1812.zip chứa OAM của cụm nên lưu ngoài Git. SHA-256 là 0ae2365386b12969089545fc5c953711120b5db425b912f82f9a4f6dfd54cdeb.
+
+### Đối chiếu đầu vào trước khi chạy mô hình
+
+Sau khi giải nén gói trên vào thư mục packet, chạy từ thư mục gốc của kho mã với môi trường Python của dự án. Dùng thư mục kết quả mới cho mỗi lượt.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.rq3_local_replay packet verified-new --packet
+~~~
+
+Ngày 18/12/2026, nhóm đã kiểm tra bản giải nén. Cả 18 dòng khớp bảng kê trong kho và kết quả theo quy tắc. Với 12 ca đủ tệp, chương trình kiểm tra mã băm TAM, OAM, chính sách lỗi và yêu cầu, sau đó tạo lại yêu cầu để đối chiếu nội dung. Khi thay yêu cầu cuối (case14) bằng đối tượng rỗng trên bản sao, chương trình dừng trước lần gọi mô hình đầu tiên. Sáu ca còn lại vẫn được ghi vào bảng tổng hợp cùng lý do loại. Trạng thái input-verified chỉ xác nhận đầu vào.
+
+Khi dịch vụ Ollama cục bộ đã có qwen3:4b và lắng nghe ở cổng 11439, lệnh dưới đây mới thực hiện suy luận. Chưa thực hiện lệnh này trên bộ 12 ca. Khi đọc summary.json cần tách các ca bị loại, lỗi dịch vụ và đề xuất chờ kiểm chứng. Chưa có căn cứ tính tỷ lệ sửa thành công trên cụm từ tệp này.
+
+~~~powershell
+python -m scripts.rq3_local_replay packet inference-new --packet --infer-local
+~~~

@@ -59,30 +59,59 @@ def prepare_requests(trials, dest):
     return rows
 
 
-def run(root, dest, endpoint, prepare_only=True):
+def verified_packet(root):
+    docs = ROOT.parent / "docs/experiments"
+    manifest = read(docs / "rq3-local-inputs.json")
+    check(read(root / "manifest.json") == manifest, "Packet manifest changed")
+    reference = read(docs / "rq3-rule-replay.json")["cases"]
+    jobs = []
+    for item, ref in zip(manifest["cases"], reference, strict=True):
+        check((item["case"], item["rule"], item["oamSha256"]) ==
+              (ref["case"], ref["status"], ref["oamSha256"]), "Rule reference mismatch")
+        if "skip" in item:
+            jobs.append((item, None))
+            continue
+        folder = root / item["folder"]
+        tam, oam, policy, request = (read(folder / (k + ".json")) for k in ("tam", "oam", "policy", "request"))
+        for obj, key in ((tam, "tam"), (oam, "oam"), (policy, "before"), (request, "request")):
+            check(digest(obj) == item[key + "Sha256"], f"{folder.name}: changed {key}")
+        target = item["target"]
+        check(model_request(tam, oam, policy, target) == request, "Request generator changed")
+        jobs.append((item, (tam, oam, policy, target)))
+    check(len(jobs) == 18 and sum(args is not None for _, args in jobs) == 12, "Incomplete packet")
+    return jobs
+
+
+def run(root, dest, endpoint, prepare_only=True, packet=False):
     url = endpoint_url(endpoint)
-    trials = list(inputs(root))
-    if prepare_only:
-        return prepare_requests(trials, dest)
+    if not packet and prepare_only:
+        return prepare_requests(list(inputs(root)), dest)
+    if packet:
+        jobs = verified_packet(root)
+    else:
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "packet"
+            prepare_requests(list(inputs(root)), path)
+            jobs = verified_packet(path)
     dest.mkdir()
     results = []
-    for name, row, tam, oam, current, alerts in trials:
-        item = dict(case=row["case"], rule=row["status"], oamSha256=digest(oam), tamSha256=digest(tam),
-                    started=datetime.now(timezone.utc).isoformat())
-        if not alerts or not current:
-            item["skip"] = "control" if not alerts else "absent-policy"
-        else:
-            item["beforeSha256"] = digest(current[0])
+    for row, args in jobs:
+        name = row["folder"]
+        item = dict(row, started=datetime.now(timezone.utc).isoformat())
+        if args and not prepare_only:
             try:
-                item["local"] = generate(tam, oam, current[0], next(iter(alerts)), "qwen3:4b", url,
-                                         dest / name, context_tokens=8192)
+                item["local"] = generate(*args, "qwen3:4b", url, dest / name, context_tokens=8192)
             except ValueError as exc:
                 item["rejected"] = str(exc)
         item["finished"] = datetime.now(timezone.utc).isoformat()
         save(dest / (name + ".json"), item)
-        print(name, row["case"], item.get("skip") or item.get("rejected") or "recorded", flush=True)
+        print(name, row["case"], item.get("skip") or item.get("rejected") or
+              item.get("local", {}).get("status", "input-verified"), flush=True)
         results.append(item)
-    save(dest / "summary.json", dict(cases=results, independentEvaluation=False, runtimeExecuted=False))
+    save(dest / "summary.json", dict(cases=results, independentEvaluation=False,
+                                     verificationOnly=prepare_only, runtimeExecuted=False))
+    return results
 
 
 if __name__ == "__main__":
@@ -91,5 +120,6 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("--endpoint", default="http://127.0.0.1:11439")
     parser.add_argument("--infer-local", action="store_true")
+    parser.add_argument("--packet", action="store_true", help="Read extracted frozen RQ3 inputs")
     args = parser.parse_args()
-    run(args.root, args.dest, args.endpoint, prepare_only=not args.infer_local)
+    run(args.root, args.dest, args.endpoint, prepare_only=not args.infer_local, packet=args.packet)
