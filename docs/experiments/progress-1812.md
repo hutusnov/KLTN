@@ -1,0 +1,45 @@
+# NetPolGuard – Báo cáo tiến độ và minh họa trong ba phút
+
+## Hệ thống phát hiện điều gì?
+
+Sau khi sửa chính sách mạng Kubernetes, một dịch vụ có thể mất kết nối cần thiết hoặc được truy cập ngoài dự kiến. Nhóm xây dựng NetPolGuard để phát hiện hai dạng sai lệch này. Người phát triển khai báo quyền mong muốn trong bảng TAM. Hệ thống tạo Pod thăm dò mang nhãn của nguồn, thử kết nối TCP và ghi kết quả vào bảng OAM. Phần so sánh hai bảng quyết định kết quả kiểm thử. Mô hình chỉ hỗ trợ đề xuất cách sửa.
+
+## Một ca thực tế trên TeaStore
+
+Ở vòng đầu quy mô vừa, nhóm xóa quy tắc cho phép giao diện web gọi dịch vụ xác thực qua TCP 8080. Hai nguồn đều bị chặn nhưng chỉ một nguồn gặp lỗi.
+
+| Nguồn đến dịch vụ xác thực | Mong muốn | Quan sát | Kết luận |
+|---|---|---|---|
+| Giao diện web (r010) | Cho phép | 6 nguồn × 6 đích, cả 36 lần bị chặn | Thiếu quyền |
+| Pod ngoài ứng dụng (r015) | Từ chối | 1 nguồn × 6 đích, cả 6 lần bị chặn | Đúng yêu cầu |
+
+Kiểm tra toàn ma trận gồm 21 quan hệ của TeaStore và 27 của Online Boutique. Với nhiều bản sao, 48 quan hệ cần 473 lần thử chính. Chiến lược S2 xét đích chịu ảnh hưởng của thay đổi, chọn hai quan hệ trên và thực hiện 42 lần thử. Hai cách cùng phát hiện lỗi r010. Thời gian giảm từ 897,94 xuống 177,58 giây. S2 để 46 quan hệ còn lại ở trạng thái chưa kiểm tra.
+
+## Kết quả đến nay
+
+**RQ1.** Nhóm thử 18 ca gồm 16 ca gây lỗi và hai ca đối chứng. Hai quy mô, mỗi quy mô năm vòng, tạo ra 180 cặp so sánh toàn ma trận với S1. Toàn ma trận ghi nhận 40 lượt thừa quyền và 120 lượt thiếu quyền, phù hợp với nhãn sơ bộ. Các lỗi tập trung ở bốn quan hệ. Hai thành viên còn phải rà soát nhãn độc lập.
+
+**RQ2.** S1 kiểm tra các quan hệ thuộc không gian tên bị ảnh hưởng. S2 xét cụ thể nguồn hoặc đích liên quan. Nhóm đo S2 riêng trên một nút Kubernetes 1.33.0 dùng Cilium 1.18.3. Bảng ghi trung vị mức giảm thời gian của chín ca trên từng ứng dụng trong mỗi vòng.
+
+| Quy mô | Pod TeaStore / Online Boutique | Cặp đã đo | Khi sửa TeaStore | Khi sửa Online Boutique |
+|---|---:|---:|---:|---:|
+| Nhỏ, năm vòng | 12 / 12 | 90 | 76,00–76,20% | 82,48–82,86% |
+| Vừa, một vòng | 32 / 30 | 18 | 80,22% | 93,87% |
+
+Mỗi vòng S2 phát hiện đủ 16 sai lệch mà toàn ma trận ghi nhận. Bảng chỉ tính thời gian chạy từng chiến lược. Nếu phân bổ cả thời gian kiểm tra nền và sau khôi phục cho mỗi phương án, mức giảm tính trên tổng thời gian vòng vừa ước đạt 33,09%. Chưa thể suy ra mức tiết kiệm hóa đơn đám mây.
+
+**RQ3.** Trên hai ca phát triển, cả Qwen3 4B và phương pháp theo quy tắc đều có bản vá khôi phục đủ ba quan hệ. Chừng đó chưa đủ để kết luận phương pháp nào tốt hơn.
+
+## Demo và công việc tiếp theo
+
+Giải nén gói NetPolGuard-Demo-RQ1-RQ2-RQ3-1812.zip. Chạy Demo-RQ1.cmd để xem phân loại, Demo-RQ2.cmd để xem ca TeaStore và Demo-RQ3.cmd để xem kết quả trước và sau sửa. Đây là phát lại dữ liệu đã lưu.
+
+Ưu tiên rà soát nhãn và đo thêm 72 cặp để hoàn thành lịch năm vòng S2 quy mô vừa. Thiết kế nghiên cứu đặt mục tiêu mười lần lặp cho mỗi cấu hình. Bộ 20 ca độc lập ứng dụng, phần mở rộng Train Ticket và mười đề xuất sửa lỗi mới chỉ được đối chiếu tĩnh, còn cần xác minh trên cụm.
+
+## Nguồn kiểm tra
+
+- [Nhãn và 180 cặp RQ1](rq1-replay.md) · [S1 theo từng ứng dụng](ec2-case-statistics.md)
+- [Ca minh họa ở dòng đầu](s2-matched-r1.csv) · [Thời gian kiểm tra chung](s2-medium-r1.md) · [Danh tính mạng](s2-endpoint-identity.csv)
+- [20 ca độc lập ứng dụng](rq2-synthetic.md) · [Kết quả sửa lỗi](rq3-history.md) · [Mười đề xuất chờ xác minh](rq3-sandbox.md)
+
+Chạy `python -m scripts.s2_app_medians` từ gốc kho mã để tính lại bảng. Mỗi cặp có mức giảm bằng 100 × (thời gian toàn ma trận − thời gian S2) / thời gian toàn ma trận. Mỗi dòng đầu ra ghi quy mô, vòng, ứng dụng, hai trung vị thời gian tính bằng giây và trung vị của chín tỷ lệ. Khoảng ở quy mô nhỏ là giá trị thấp nhất và cao nhất trong năm trung vị.
