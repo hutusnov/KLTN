@@ -35,3 +35,7 @@ class CiEvidenceTests(unittest.TestCase):
                 self.assertEqual(row["classifications"], EXPECTED[case])
                 self.assertEqual(row["exitCode"], int(case != "baseline"))
                 self.assertEqual(row["attempts"], 18)
+                self.assertTrue(row["rawReplay"])
+                self.assertEqual(row["sampleCount"], row["attempts"])
+        self.assertEqual(len({row["observationId"] for run in data["runs"]
+                              for row in run["cases"].values()}), 6)

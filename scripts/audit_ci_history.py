@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from netpolguard.diff import compare
+from netpolguard.runtime.audit import replay
 from netpolguard.documents import load_document
 from scripts.pr_gate import replay_case, replay_suite
 from scripts.render_ci_summary import build
@@ -41,6 +42,7 @@ def audit(root, run_id, pr):
         fixture = load_document(Path(__file__).resolve().parents[1] / "examples/runtime/tam.yaml")
         for name, expected in EXPECTED.items():
             path = "runtime/" + name + "/"
+            raw = load(path + "evidence.json")
             saved = load(path + "report.json")
             oam = load(path + "oam.json")
             actual = compare(load(path + "tam.json"), oam)
@@ -48,7 +50,10 @@ def audit(root, run_id, pr):
                   for k in ("relations", "summary", "exitCode")), name)
             check({r["relationId"]: r["classification"] for r in actual["relations"]} == expected, name)
             check(replay_case(lab / "evidence" / path, fixture), "PR evidence replay: " + name)
-            cases[name] = dict(controllerReplay=True, exitCode=actual["exitCode"], attempts=len(oam["attempts"]),
+            rebuilt = replay(fixture, lab / "evidence" / path)
+            check(rebuilt["runId"] == actual["runId"] and rebuilt["summary"] == actual["summary"], name)
+            cases[name] = dict(rawReplay=True, sampleCount=len(raw["samples"]), observationId=rebuilt["runId"],
+                               controllerReplay=True, exitCode=actual["exitCode"], attempts=len(oam["attempts"]),
                                classifications=expected)
     elapsed = datetime.fromisoformat(meta["updated_at"]) - datetime.fromisoformat(meta["run_started_at"])
     result = dict(fourCaseReplay=replay_suite(lab), runId=run_id, trigger=meta["event"], commit=report["source"]["commit"],
@@ -70,9 +75,12 @@ def audit(root, run_id, pr):
 
 
 def generate(base):
-    return {"scope": "historical-evidence-only", "newWorkflowExecuted": False, "runs": [
+    report = {"scope": "historical-evidence-only", "newWorkflowExecuted": False, "runs": [
         audit(base / "aws-ci-20261112-43217015148", "43217015148", False),
         audit(base / "pr-ci-20261114-43598058782", "43598058782", True)]}
+    ids = [case["observationId"] for run in report["runs"] for case in run["cases"].values()]
+    check(len(ids) == len(set(ids)) == 6, "Expected six distinct historical observations")
+    return report
 
 
 if __name__ == "__main__":

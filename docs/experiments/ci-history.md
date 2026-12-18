@@ -21,6 +21,12 @@ Trong [cổng PR](../../scripts/pr_gate.py), bộ điều khiển dùng TAM củ
 
 Ngày 17/12/2026, cả sáu lượt đã lưu đều khớp khi tính lại (controllerReplay). Hai phiên cũ đã áp dụng lại chính sách nền nhưng thiếu phép đo xác nhận sau khôi phục. Cả hai vì thế có fourCaseReplay bằng false. Giữ nguyên trạng thái lịch sử. Chưa chạy phiên GitHub Actions mới với thay đổi này. Việc tính lại chỉ xác nhận tính nhất quán của hồ sơ, không chứng minh nguồn gốc độc lập của dữ liệu đo.
 
+### Phát lại từ dữ liệu thăm dò gốc
+
+Đối chiếu ngày 18/12/2026 cho thấy cả hai gói lưu trữ đều chứa evidence.json cho ba lượt nền, chặn nhầm và mở nhầm. Mỗi lượt có 18 mẫu, tổng cộng 108 mẫu và sáu mã quan sát riêng biệt. Công cụ kiểm tra dữ liệu trong gói trùng với bản giải nén, xác nhận danh sách Pod ổn định và việc thu hồi Pod thăm dò, sau đó dựng lại OAM từ các mẫu. Cả sáu OAM và kết quả so sánh đều khớp bản lưu. Trường rawReplay ghi kết quả của bước này.
+
+Hai phiên cũ đều thiếu phép đo sau khôi phục. Việc khôi phục cấu hình thành công chưa xác nhận kết nối trở về trạng thái nền. Do đó fourCaseReplay vẫn bằng false. Các kiểm tra trên dùng lại dữ liệu lịch sử, không tăng số lần chạy E3.
+
 ## Tách kết quả khắc phục
 
 Hai phiên trên diễn ra trước thay đổi cổng PR. Từ phiên bản sửa trong nhánh này, bước chuẩn bị kiểm tra mã nguồn cho cả ba bộ nhưng chỉ bộ regression ghi trạng thái chờ và kết quả cổng hồi quy. Khi công bố kết quả, mã nguồn đã chạy phải trùng mã PR đang xét. Hai bộ remediation và remediation-model giữ bằng chứng riêng. Bản vá được xác minh không thể thay cho kết quả hồi quy. Việc kiểm tra ngoại tuyến dùng cùng tùy chọn --selection-rule để tái tạo kế hoạch S1 hoặc S2. OAM hiện chưa tự ràng buộc với mã băm cấu hình nên phải giữ kế hoạch và dữ liệu gốc.
