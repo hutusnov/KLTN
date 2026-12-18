@@ -89,3 +89,24 @@ Mã SHA-256 của hai gói đã đối chiếu
 
 - slot-1.zip `d710138a26b0e47cb2ec4f2a9b4dbd83ec166d86cf00fede3c7a461c63461156`
 - slot-2.zip `4a4d2301705fb1d241fccc920c21b50e96e5dcfb3e45e4beb798c0b6a8676287`
+
+## Khi chỉ một cặp Pod có kết quả khác
+
+Ngày 18/12/2026, nhóm kiểm tra hàm so sánh tại mã nền 7b2b6733 trên bản sao hai OAM nền của đợt 14–17, vòng 1 S2 quy mô vừa, thư mục baseline0. Toàn ma trận ban đầu khớp cả 48 quan hệ với 356 lần thử TeaStore và 117 lần thử Online Boutique. Có 19/21 quan hệ TeaStore và 24/27 quan hệ Online Boutique có ít nhất hai cặp nguồn và đích khác nhau theo UID. Năm quan hệ chỉ có một cặp không tham gia phép thử này.
+
+Mỗi quan hệ có ba biến thể độc lập. Nhóm sắp mã phép thử theo thứ tự chuỗi như hàm compare. Để tạo sai lệch, nhóm đổi kết quả của cặp đầu tiên từ thành công sang hết thời gian chờ TCP hoặc ngược lại, giữ các điều kiện kiểm tra hợp lệ. Để mô phỏng thiếu bằng chứng, nhóm đặt controlsHealthy của cặp thứ hai thành false. Các cặp khác giữ nguyên.
+
+| Biến thể | Thiếu quyền | Thừa quyền | Chưa đủ bằng chứng | Mã thoát |
+|---|---:|---:|---:|---:|
+| Một cặp sai lệch | 29 | 14 | 0 | 1 |
+| Chỉ mất đối chứng ở một cặp | 0 | 0 | 43 | 3 |
+| Một cặp sai lệch, cặp khác mất đối chứng | 29 | 14 | 0 | 1 |
+
+Ở hàng cuối, hệ thống vẫn báo sai lệch đã quan sát được nhưng giảm số quan hệ có đủ bằng chứng đi một đơn vị. Ví dụ, TeaStore còn 20/21 quan hệ có đủ bằng chứng. Không dùng kết quả đa số để bỏ qua sai lệch của một cặp Pod.
+
+[129 biến thể](rq1-replicas.json) kiểm tra cách tổng hợp kết quả sau khi đã có OAM. Phép thử chưa xác minh khả năng tạo hoặc quan sát lỗi cục bộ trên cụm, chưa kiểm tra S2 có chọn được quan hệ đó hay không và không được cộng vào 180 cặp EC2. Tệp kết quả lưu mã phiên, SHA-256 của TAM và OAM gốc cùng mã hai phép thử đã chọn.
+
+```sh
+python -m scripts.rq1_replica_replay baseline0 replicas-new.json
+python -m unittest discover -s tests -p "test_rq1_replica_replay.py"
+```
