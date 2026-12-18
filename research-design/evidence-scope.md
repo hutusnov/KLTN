@@ -1,6 +1,6 @@
 # Đối chiếu thiết kế và bằng chứng thực nghiệm
 
-Ngày 17/12/2026. Dùng [thiết kế chi tiết](research-design-details-2026-09-28.md), đặc biệt các giả thuyết H1–H3 và kế hoạch ở mục 8. Các ngưỡng và cỡ mẫu ban đầu được giữ nguyên để người đọc thấy mức độ đáp ứng. Các kết quả dưới đây thuộc giai đoạn khảo sát.
+Ngày 18/12/2026. Dùng [thiết kế chi tiết](research-design-details-2026-09-28.md), đặc biệt các giả thuyết H1–H3 và kế hoạch ở mục 8. Các ngưỡng và cỡ mẫu ban đầu được giữ nguyên để người đọc thấy mức độ đáp ứng. Các kết quả dưới đây thuộc giai đoạn khảo sát.
 
 ## Vì sao cần cả phân tích cấu hình và đo trên cụm?
 
@@ -11,7 +11,7 @@ Khi nhận hai phiên bản cấu hình, NetPolGuard chọn các quan hệ cần
 | Mục | Bằng chứng hiện có | Giới hạn khi kết luận |
 |---|---|---|
 | E1, H1 | [18 ca trên hai ứng dụng](../docs/experiments/rq1-replay.md). Mỗi ca chạy năm lần ở từng quy mô. Cả 16 tổ hợp có sai lệch đều được nhận diện đúng chiều qua các lượt. | Chỉ bốn quan hệ có sai lệch. Hai lượt đọc nhãn độc lập còn thiếu. Chưa dùng điểm số sơ bộ để xác nhận ngưỡng độ chính xác và độ bao phủ 0,95 hoặc tỷ lệ dương tính giả 0,05. |
-| E2, H2 | [S1](../docs/experiments/ec2-case-statistics.md) có 180 cặp. [S2](../docs/experiments/s2-small-r1/README.md) có 90 cặp ở quy mô nhỏ, gồm 18 ca lặp lại qua [năm vòng](../docs/experiments/s2-small-r45/README.md). Mỗi cặp có một lần đo toàn ma trận làm mốc. | Kế hoạch nghiên cứu đặt mục tiêu 10 lần lặp cặp cho từng cấu hình. Lịch triển khai chỉ có 5. Hai quy mô là hai cấu hình khác nhau. Hoàn tất lịch 5 vòng vẫn chưa đủ 10 lần lặp. |
+| E2, H2 | [S1](../docs/experiments/ec2-case-statistics.md) có 180 cặp. [S2](../docs/experiments/s2-small-r1/README.md) có 90 cặp ở quy mô nhỏ, gồm 18 ca lặp lại qua [năm vòng](../docs/experiments/s2-small-r45/README.md). Ở [quy mô vừa](../docs/experiments/s2-medium-r1.md) đã có 18/90 cặp S2. Mỗi cặp có một lần đo toàn ma trận làm mốc. | Kế hoạch nghiên cứu đặt mục tiêu 10 lần lặp cặp cho từng cấu hình. Lịch triển khai chỉ có 5. Hai quy mô là hai cấu hình khác nhau. Hoàn tất lịch 5 vòng vẫn chưa đủ 10 lần lặp. |
 | E3 | [Hai phiên GitHub Actions](../docs/experiments/ci-history.md) được khởi chạy thủ công, trong đó một phiên kiểm tra mã của yêu cầu hợp nhất. | Chưa đủ ba lần cho từng tình huống. Không dùng thời gian chạy nhánh thăm dò để đại diện cho toàn quy trình CI. |
 | E4, H3 | [Hai ca phát triển](../docs/experiments/rq3-history.md) có kết quả của cả hai phương pháp. Hai ca ứng dụng lớn hơn chỉ có kết quả theo quy tắc. | Chưa chứng minh mô hình có tỷ lệ sửa thành công cao hơn. [30 ca ứng viên](e4-protocol.md) có trùng lặp về đích và tác động dự kiến với S2, chưa dùng làm tập đánh giá độc lập. |
 
@@ -19,7 +19,7 @@ Khi nhận hai phiên bản cấu hình, NetPolGuard chọn các quan hệ cần
 
 Trong [mã lập kế hoạch](../src/netpolguard/probe_planner/planning.py), S1 mở rộng theo quan hệ phụ thuộc trong không gian tên. Đây là một phần của B1 dự kiến. S2 gần với B2 ở việc xét trực tiếp nguồn hoặc đích được chọn trước và sau thay đổi. Hai đợt đo riêng chưa cô lập được tác động của việc mở rộng phụ thuộc. Muốn so sánh trực tiếp, cần cùng cấu hình, cùng thay đổi và quy trình đo có kiểm soát cho cả ba chiến lược.
 
-H2 yêu cầu trung vị giảm ít nhất 30% số lần thử, trung vị giảm thời gian lớn hơn 0 và độ bao phủ phát hiện giảm tối đa 5 điểm phần trăm. S1 trên TeaStore quy mô vừa giảm 24,74% số lần thử, dưới ngưỡng đầu tiên. Với S2, tính 100 × (1 − S2 / toàn ma trận) cho từng cặp rồi lấy trung vị theo ứng dụng và vòng đo. Mỗi dòng dưới đây gồm chín ca. Các cột thời gian tính trên toàn bộ nhánh kiểm thử.
+H2 yêu cầu trung vị giảm ít nhất 30% số lần thử, trung vị giảm thời gian lớn hơn 0 và độ bao phủ phát hiện giảm tối đa 5 điểm phần trăm. S1 trên TeaStore quy mô vừa giảm 24,74% số lần thử, dưới ngưỡng đầu tiên. Với S2, tính 100 × (1 − S2 / toàn ma trận) cho từng cặp rồi lấy trung vị theo ứng dụng và vòng đo. Mỗi dòng dưới đây gồm chín ca ở quy mô nhỏ. Các cột thời gian tính trên toàn bộ nhánh kiểm thử.
 
 | Vòng | Ứng dụng bị sửa | Số cặp chạy toàn ma trận trước | Trung vị giảm số lần thử chính | Trung vị giảm thời gian | Khoảng giảm thời gian |
 |---|---|---:|---:|---:|---:|
@@ -40,7 +40,22 @@ Trung vị của 18 cặp trong từng vòng lần lượt là 80,57%, 80,70%, 8
 
 Trong từng vòng, S2 ghi nhận đúng chiều cả 16 sai lệch của toàn ma trận và không báo sai lệch ở hai ca đối chứng. Mỗi lần S2 chỉ kiểm tra 2/48 quan hệ. 46 quan hệ còn lại chưa được S2 quan sát. Năm lần lặp giúp kiểm tra tính nhất quán nhưng chưa đủ để bảo đảm mức mất phát hiện không vượt 5 điểm phần trăm trên các thay đổi khác.
 
-[Đối chiếu với NP-Guard](../docs/experiments/npguard-comparison.md) trên vòng 1 cho cùng tập sai lệch và cùng chiều trong 18 ca trên 47 quan hệ so sánh được. Phép đối chiếu loại quan hệ tự kết nối r008 của TeaStore. Kết quả này chưa cho thấy thăm dò phát hiện thêm lỗi so với phân tích tĩnh và chưa thay thế việc xác nhận nhãn độc lập cho RQ1. RQ2 đo chi phí khi vẫn cần bằng chứng kết nối thực tế.
+Ở quy mô vừa, S2 dùng 432/8.514 lần thử chính trong vòng đầu, giảm 94,93% tính trên tổng số lần thử. Không dùng tỷ lệ này thay cho trung vị của từng cặp. Trong [18 ca ghép theo thứ tự chạy](../docs/experiments/s2-matched-r1.csv), S2 tốn nhiều giây hơn ở quy mô vừa, đồng thời tiết kiệm tỷ lệ thời gian cao hơn so với toàn ma trận. Loại máy cũng thay đổi nên chưa thể tách riêng ảnh hưởng của số bản sao.
+
+[Đối chiếu với NP-Guard](../docs/experiments/npguard-comparison.md) ở vòng 1 của từng quy mô cho cùng tập sai lệch và cùng chiều trong 18 ca trên 47 quan hệ so sánh được. Phép đối chiếu loại quan hệ tự kết nối r008 của TeaStore. Kết quả này chưa cho thấy thăm dò phát hiện thêm lỗi so với phân tích tĩnh và chưa thay thế việc xác nhận nhãn độc lập cho RQ1. RQ2 đo chi phí khi vẫn cần bằng chứng kết nối thực tế.
+
+### Phạm vi kiểm chứng trên Train Ticket
+
+Trong [204 thay đổi cấu hình](../docs/experiments/npguard-ticket.csv), đếm số quan hệ mà NP-Guard dự đoán sai lệch so với từng TAM. Hai hàng dùng cùng 204 thay đổi. Mỗi quan hệ đã khai báo xuất hiện đúng một lần trong tập sai lệch dự đoán của TAM tương ứng.
+
+| TAM | Ca không có sai lệch | Ca có một quan hệ sai lệch | Ca có từ hai đến 11 quan hệ sai lệch | Quan hệ thiếu quyền | Quan hệ thừa quyền |
+|---|---:|---:|---:|---:|---:|
+| Gốc, 216 quan hệ | 75 | 105 | 24 | 148 | 68 |
+| Đề xuất, 225 quan hệ | 70 | 109 | 25 | 157 | 68 |
+
+[Tái lập](../scripts/ticket_coverage.py) bằng `python -m scripts.ticket_coverage` với PYTHONPATH gồm src và thư mục gốc. Công cụ đối chiếu mã băm TAM, đích, loại thay đổi và mã băm cấu hình sau sửa với bộ ca đã lưu. Chiều dự đoán phải phù hợp với kỳ vọng cho phép hoặc từ chối.
+
+Kết quả cho thấy bộ ca có cả thay đổi tác động nhiều quan hệ cùng lúc. Chưa biết thăm dò có ghi nhận đủ từng quan hệ trong các ca đó hay không. [Lượt triển khai trước](../docs/experiments/replica-demand.md) dừng trước khi tạo ứng dụng. [Kế hoạch thử ba ca](../docs/experiments/train-ticket-pilot.md) tập trung vào một dịch vụ và hai quan hệ. Sau khi xác nhận cấu hình nền, cần kiểm tra thêm ca làm thay đổi nhiều quan hệ để đánh giá việc bỏ sót một phần. Các kết nối chưa khai báo vẫn nằm ngoài phạm vi đánh giá.
 
 [240 tổ hợp sửa hai chính sách](../docs/experiments/rq2-paired.md) và [thử nghiệm đổi tên, tách không gian tên](../docs/experiments/rq2-synthetic.md) kiểm tra cách chọn quan hệ ngoài hai đích đã đo. Cần tiếp tục đo trên các đích khác để đánh giá khả năng áp dụng. Không cộng các phép tính ngoại tuyến vào số ca đo thực tế.
 

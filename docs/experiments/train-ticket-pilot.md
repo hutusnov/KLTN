@@ -53,3 +53,12 @@ Trước khi đo, `schedule.json` lưu `caseDigest`, mã băm của ba ca kèm n
 Sau khi xác minh từng cặp, xem `diagnostic.comparisons` trong `ticket-summary.json`. Hai cờ `fullAlertsMatch` và `selectedAlertsMatch` cho biết tập cảnh báo và chiều sai lệch có trùng với nhãn dự kiến hay không. `missedByBoth` liệt kê sai lệch dự kiến mà cả hai đều không báo. `untestedExpectedDrift` ghi các sai lệch dự kiến nằm ngoài tập được S2 thử.
 
 Ví dụ giả định, nếu cả hai không phát cảnh báo trong ca peer-mismatch, chúng đồng thuận nhưng cùng bỏ sót r110 theo nhãn dự kiến. Trong ca đối chứng equivalent-peer, tập cảnh báo rỗng phù hợp với kỳ vọng. Khi S2 chỉ thử hai quan hệ, 214 quan hệ còn lại vẫn được đếm trong `untestedCount`. Chúng không được tính là đã quan sát thành công. Kết quả đối chiếu này chỉ dùng để chẩn đoán và luôn mang cờ `mainEvaluationEligible=false`.
+
+## Ca bổ sung đề xuất sau thử nghiệm ba ca
+
+Trong [204 thay đổi ngoại tuyến](../../research-design/evidence-scope.md#phạm-vi-kiểm-chứng-trên-train-ticket), chọn ca có nhiều quan hệ sai lệch dự đoán nhất trên TAM gốc để kiểm tra khả năng phát hiện thiếu một phần. Đây là ca được chọn theo kết quả phân tích tĩnh, cần báo cáo riêng với sáu cặp đã lên lịch. Chưa chạy trên cụm.
+
+- Xóa quy tắc theo ca `missing-rule` của `app-ts-station-service`. Đối chiếu trường afterSha256 với `e573d896cad667e17505c7d59cb757d43f36f2f72926111f8e0fdef84efeb494` trong [bảng lập kế hoạch](train-ticket-static.csv).
+- [NP-Guard](npguard-ticket.csv) dự đoán thiếu quyền tại r004, r016, r034, r042, r044, r053, r064, r073, r077, r094 và r138. S2 chọn 12 quan hệ, gồm 11 quan hệ trên và r200. Kiểm tra riêng r200 vì dự đoán kết nối này giữ nguyên.
+- Sau khi nền khớp TAM, chạy toàn ma trận và S2 trên cùng thay đổi, khôi phục nền và đảo thứ tự ở lượt kế tiếp. Lưu kết quả chưa xác định riêng. Đối chiếu toàn ma trận với dự đoán trước khi diễn giải bất đồng.
+- Với RQ2, lấy số quan hệ có cùng sai lệch và cùng chiều ở hai chiến lược chia cho số quan hệ sai lệch toàn ma trận ghi nhận. Nếu mẫu số bằng 0, ghi không áp dụng. Liệt kê cả cảnh báo chỉ có ở S2. Ví dụ giả định, nếu toàn ma trận ghi nhận 11 sai lệch nhưng S2 chỉ khớp 10 thì cả hai đều báo lỗi ở cấp ca, còn độ bao phủ theo quan hệ là 10/11 (90,91%).

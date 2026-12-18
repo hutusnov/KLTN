@@ -2,7 +2,30 @@ import csv
 import json
 import unittest
 
+from scripts.ticket_coverage import audit, coverage
+
 from scripts.compare_npguard_ticket import ROOT, load, review_tam
+
+
+class TicketCoverageTests(unittest.TestCase):
+    def test_archived_counts(self):
+        report = audit()
+        for name, total, zero, one in (("static", 216, 75, 105), ("review", 225, 70, 109)):
+            result = report[name]
+            self.assertEqual(result["distinct"], total)
+            self.assertFalse(result["repeated"] or result["untouched"])
+            self.assertEqual(result["directions"]["over-permission"], 68)
+            self.assertEqual(result["affectedPerCase"][0], zero)
+            self.assertEqual(result["affectedPerCase"][1], one)
+
+    def test_repetition_and_direction(self):
+        tam = {"relations": [dict(id="a", expected="deny"), dict(id="b", expected="allow")]}
+        row = dict(drift='{"train-ticket/a":"over-permission"}')
+        result = coverage(tam, [row, row])
+        self.assertEqual(result["repeated"], {"train-ticket/a": 2})
+        self.assertEqual(result["untouched"], ["train-ticket/b"])
+        with self.assertRaises(ValueError):
+            coverage(tam, [dict(drift='{"train-ticket/a":"under-permission"}')])
 
 
 class TicketComparisonTests(unittest.TestCase):
