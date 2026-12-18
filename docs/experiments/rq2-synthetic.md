@@ -59,3 +59,24 @@ Ca remove xóa chính sách chiều vào của alpha. Bốn thành phần cùng 
 Lệnh probe cũng nhận hai tùy chọn --strategy change-aware và --selection-rule relation-endpoints-v1. Nếu bỏ tùy chọn thứ hai, quy tắc vẫn là S1. Chỉ thử S2 khi đã kiểm chứng cấu hình gốc bằng toàn ma trận, các Deployment ổn định và ảnh cấu hình phản ánh đúng nhãn Pod. Khi thiếu TAM gốc, TAM thay đổi hoặc gặp thay đổi ngoài chính sách, kế hoạch chọn toàn bộ quan hệ. Kiểm tra fallbackReason trong logical-plan.json.
 
 Bài kiểm thử thay bộ thăm dò bằng hàm giả lập, xác nhận 4 luồng được chuyển tới hàm và cố ý ngắt trước khi gửi gói tin. Mã thoát 3 trong phép thử này biểu thị thiếu bằng chứng. Để đánh giá RQ2 trên cụm cần thu riêng kết quả toàn ma trận và S2 với cùng cấu hình, đối chiếu từng mã quan hệ và lưu cả những ca không đủ bằng chứng. Không ghép vào 180 cặp EC2 của S1.
+
+## Đối chiếu S2 với nhãn Pod đã quan sát
+
+Kế hoạch dùng nhãn trong mẫu Deployment. Để kiểm tra giả định này, nhóm tính lại tập quan hệ từ các Pod trong originalInventory. Với chính sách được sửa, xét bộ chọn trước và sau thay đổi trong đúng không gian tên. Nếu ít nhất một bản sao khớp, lấy các quan hệ đi đến thành phần đó đối với Ingress hoặc đi từ thành phần đó đối với Egress. So sánh với tập mã quan hệ S2 đã chọn. Bước này không dùng nhãn sai lệch RQ1.
+
+| Quy mô | Cặp | Danh sách Pod toàn ma trận | Danh sách Pod S2 | Lượt ghi nhận Pod | Danh sách cho tập quan hệ khác kế hoạch |
+|---|---:|---:|---:|---:|---:|
+| [Nhỏ, năm vòng](s2-live-small.json) | 90 | 180 | 90 | 3.780 | 0 |
+| [Vừa, vòng đầu](s2-live-medium.json) | 18 | 36 | 18 | 1.782 | 0 |
+
+Trong mỗi cặp, toàn ma trận ghi danh sách Pod của hai ứng dụng. S2 chỉ chạy trên ứng dụng có quan hệ được chọn. Với ứng dụng còn lại, nhóm chỉ đối chiếu được bằng danh sách từ toàn ma trận. Một Pod có thể xuất hiện trong nhiều lượt. Cả 5.562 lượt đều khác mẫu Deployment ở nhãn pod-template-hash và không có khác biệt nhãn nào khác. Các bộ chọn đích của 18 ca này không phụ thuộc vào nhãn đó.
+
+Đây là kiểm tra thành viên của bộ chọn tại thời điểm đo trên cấu hình sau thay đổi. Cả bộ chọn cũ và mới đều được đối chiếu trên cùng danh sách Pod của từng lượt. Kết quả không chứng minh trạng thái Pod trước thay đổi, không xác nhận chính sách đã có hiệu lực và không bảo đảm S2 luôn chọn đủ quan hệ.
+
+Chạy trên các thư mục đã giải nén và xác minh trước đó, dùng tên đầu ra mới. Đợt đầu quy mô vừa chỉ dùng sáu ca có verified.json, ca bị ngắt được lấy từ đợt sau.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.s2_live_scope small live-small.json r1/out r2/out r3a/out r3b/out r4/out r5/out
+python -m scripts.s2_live_scope medium live-medium.json recovered/out m06/out m10/out m14/out
+~~~
