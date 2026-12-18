@@ -1,14 +1,10 @@
 name: Synthetic Kubernetes check
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/synthetic-kind.yml]
 permissions:
   contents: read
 jobs:
   trial:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Validate namespace changes, combined policies and empty plans on kind'
     strategy:
       fail-fast: false
       matrix:

@@ -199,7 +199,7 @@ Tập lệnh tạo namespace mới, ghi UID và kiểm tra lại trước khi ch
 
 Sau khi bắt đầu áp thay đổi, tập lệnh cố gắng trả về nền kể cả khi đo lỗi. Nếu bị ngắt cưỡng bức hoặc khôi phục thất bại, giữ nhật ký và kiểm tra cụm trước khi dùng lại. Tập lệnh giữ namespace sau phép đo để đối chiếu, không tự xóa cụm. Dùng cụm thử mới cho ca tiếp theo sau khi lưu kết quả và dọn cụm thử cũ.
 
-Đã tạo kế hoạch cho 20 ca, thử luồng CLI không chọn quan hệ với kubeconfig không tồn tại và kiểm thử mô phỏng các nhánh lỗi. Đã chạy split/remove trên cụm tạm, còn 19 ca chưa có bằng chứng thực thi.
+Đã tạo kế hoạch cho 20 ca, thử luồng CLI không chọn quan hệ với kubeconfig không tồn tại và kiểm thử mô phỏng các nhánh lỗi. Đã chạy bốn ca tách namespace trên cụm tạm. Sáu ca tách namespace khác và mười ca chung namespace chưa có bằng chứng thực thi.
 
 ### Khi hai chiến lược cùng cho kết quả khác dự đoán
 
@@ -219,11 +219,34 @@ Ngày 18/12/2026, [lượt 50297452322](https://github.com/hutusnov/KLTN/actions
 | Giữ nguyên thay đổi, S2 | 4 | 1 khớp, 3 thừa quyền, 5 chưa thử | 26,98 |
 | Khôi phục chính sách | 9 | 9 khớp | 45,15 |
 
-Sau khi xóa chính sách chiều vào của alpha, client kết nối được tới TCP 8081 và guest kết nối được tới TCP 8080 và 8081 trái với TAM. Cả hai chiến lược phát hiện đúng ba quan hệ trên. Năm quan hệ S2 không thử đều khớp khi đo toàn ma trận. Số lần thử chính giảm 5/9 (55,56%). Một lần chạy theo thứ tự cố định chỉ chứng minh luồng kiểm thử hoạt động trong ca này. Không gộp thời gian với EC2 hoặc suy ra hiệu quả cho 19 ca còn lại.
+Sau khi xóa chính sách chiều vào của alpha, client kết nối được tới TCP 8081 và guest kết nối được tới TCP 8080 và 8081 trái với TAM. Cả hai chiến lược phát hiện đúng ba quan hệ trên. Năm quan hệ S2 không thử đều khớp khi đo toàn ma trận. Số lần thử chính giảm 5/9 (55,56%). Một lần chạy theo thứ tự cố định chỉ chứng minh luồng kiểm thử hoạt động trong ca này. Không gộp thời gian với EC2 hoặc suy ra hiệu quả cho các ca khác.
 
 [Tóm tắt gốc](synthetic-50297452322.json) · [Workflow](../../.github/workflows/synthetic-kind.yml). Tệp NetPolGuard-synthetic-50297452322.zip có SHA-256 d912dfeb586608c8d17cc8eccb17ca8f6afd9d5bd089e7b44217e7611845f79e. Sau khi giải nén, dùng thư mục trial để kiểm tra lại dữ liệu từng giai đoạn mà không cần cụm.
 
 ~~~powershell
 $env:PYTHONPATH = 'src;.'
 python -m scripts.replay_synthetic_lab split remove ./trial
+~~~
+
+## Thay đổi nhãn, thay đổi hai chiều và ca đối chứng
+
+[Lượt 50298689584](https://github.com/hutusnov/KLTN/actions/runs/50298689584) tại commit 7ec5c45f chạy ba ca trên ba cụm riêng, cùng cấu hình một nút Kubernetes 1.33.0 và Cilium 1.18.3. Trong từng ca, cả chín quan hệ khớp ở bước mở kết nối, kiểm tra nền và khôi phục theo TAM tương ứng. [Dữ liệu tổng hợp và mã băm tệp gốc](synthetic-50298689584.json) lưu kết quả theo từng ca.
+
+| Ca | Số lần thử toàn ma trận / S2 | Quan sát | Thời gian CLI toàn ma trận / S2 (giây) |
+|---|---:|---|---:|
+| namespace-label | 9 / 9 | Hai chiến lược cùng ghi nhận 2 thiếu quyền | 81,07 / 52,04 |
+| combined | 9 / 7 | Hai chiến lược cùng ghi nhận 3 thiếu quyền và 2 thừa quyền | 55,69 / 47,03 |
+| unchanged | 9 / 0 | Toàn ma trận khớp 9 quan hệ. S2 không đo | 47,15 / 0,16 |
+
+Khi nhãn namespace thay đổi, S2 chuyển sang đo toàn ma trận vì có thay đổi ngoài chính sách. Client mất quyền kết nối tới alpha và beta tại TCP 8080. Chênh lệch thời gian trong ca này xuất hiện dù số lần thử bằng nhau. Với một lượt theo thứ tự cố định, chưa thể quy chênh lệch cho thuật toán lựa chọn.
+
+Khi thay đổi đồng thời Ingress và Egress, S2 bỏ qua hai quan hệ mà toàn ma trận xác nhận khớp. Khi không có thay đổi, S2 trả mã 3 và trạng thái not-run. Khoảng 0,16 giây là thời gian xử lý lệnh, không có quan sát mới để xác nhận chín quan hệ. Không tính tỷ lệ phát hiện cho ca không có sai lệch.
+
+Để tái lập, giải nén từng tệp vào thư mục riêng theo tên ca rồi chạy từ thư mục gốc dự án.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+foreach ($case in 'namespace-label','combined','unchanged') {
+    python -m scripts.replay_synthetic_lab split $case "./$case/trial"
+}
 ~~~
