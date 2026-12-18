@@ -180,3 +180,21 @@ python -m scripts.check_medium_recovery recovered/out policies-live.json --pods 
 ```
 
 Công cụ chỉ đọc dữ liệu. Nó kiểm tra mã lượt thăm dò, UID nguồn từ lần khôi phục liền trước, nhãn, nút, ảnh và lệnh chạy. Nếu UID nguồn đã đổi hoặc thông tin không khớp, dừng để kiểm tra lại. Không dùng tên hoặc tiền tố làm điều kiện duy nhất để xóa. Trước thao tác thật phải đối chiếu lại UID và resourceVersion. Chỉ tiếp tục đo sau khi xác minh toàn bộ chính sách nền và kiểm tra kết nối.
+
+## Dự toán vòng 2–5 sau khi đối chiếu đủ vòng đầu
+
+[Lịch dự kiến](s2-medium-schedule.json) giữ thứ tự của 72 cặp đã ấn định. Mỗi vòng có chín ca chạy toàn ma trận trước và chín ca chạy S2 trước. Mỗi đợt bắt đầu bằng ba lượt đo nền. Mỗi ca vẫn có cả hai chiến lược và một lượt đo sau khôi phục.
+
+| Giới hạn mỗi đợt | Số cặp theo thứ tự trong mỗi vòng | Tổng số đợt | Giờ đo dự kiến |
+|---|---|---:|---:|
+| 4 giờ | 4, 4, 4, 4, 2 | 20 | 51,70 |
+| 8 giờ | 9, 9 | 8 | 42,93 |
+
+Thời gian mỗi ca tính từ khi kết thúc đo nền hoặc khôi phục trước đó đến khi kết thúc khôi phục của ca này, dùng đồng hồ đơn điệu trong cùng đợt. Dự toán dùng thời gian từng ca ở vòng đầu và trung vị thời gian ba lượt nền của bốn đợt. Mức chênh dự kiến 8,77 giờ đến từ 12 đợt đo nền bớt đi. Đây là ước lượng tổ chức thí nghiệm, không tính vào mức giảm thời gian của S2 trong RQ2. Chưa bao gồm khởi động, xuất dữ liệu hay sự cố.
+
+Để kiểm tra giới hạn, lấy mức lớn nhất từng phần của vòng đầu, cộng thêm 10% và làm tròn lên theo giây, dành thêm 25 phút cho chuẩn bị và thu hồi. Chín cặp cần dự trù 24.116 giây, vượt hẹn giờ bốn tiếng. Trước khi đo phải xác nhận hạn dừng thực tế. Nếu đổi độ dài đợt, ghi rõ mốc đổi, vị trí ca trong đợt và so sánh từng vòng riêng vì trạng thái cụm có thể thay đổi theo thời gian chạy. Chưa chạy vòng 2–5.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.s2_medium_schedule recovered/out m06/out m10/out m14/out schedule-new.json
+~~~
