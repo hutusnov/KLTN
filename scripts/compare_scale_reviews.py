@@ -147,7 +147,12 @@ if __name__ == "__main__":
     for key in ("root", "left", "right", "output"):
         parser.add_argument(key, type=Path)
     parser.add_argument("--e4", action="store_true", help="Require all three E4 applications")
+    parser.add_argument("--worksheet", action="store_true", help="Prepare disputed RQ1 cells only")
     args = parser.parse_args()
+    require(not (args.worksheet and args.e4), "RQ1 only")
     report = review(args.root, args.left, args.right, e4=args.e4)
+    if args.worksheet:
+        from scripts.replay_rq1_reviews import worksheet
+        report = worksheet(args.root, report)
     with args.output.open("x", encoding="utf8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)

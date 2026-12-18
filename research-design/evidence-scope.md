@@ -82,10 +82,29 @@ python -m scripts.compare_scale_reviews ../../NetPolGuard-RQ1-Phieu-1712 phan-ho
 python -m scripts.replay_rq1_reviews ../../NetPolGuard-RQ1-Phieu-1712 phan-hoi-1 phan-hoi-2 ../reconcile-main/results rq1-cho-duyet.json
 ~~~
 
-Lệnh thứ hai kiểm tra lại hai bộ phiếu và dừng nếu có ô thiếu, bất đồng hoặc cờ cần xem xét. Nếu người đọc đã tiếp xúc với nhãn dự kiến, giữ nguyên khai báo và báo cáo giới hạn này. Không xóa cờ để chạy lệnh. Trường hợp cần phân xử phải lưu quyết định và lý do riêng. Công cụ hiện chỉ tính cho trường hợp đồng thuận hoàn toàn và không có cờ.
+Lệnh thứ hai kiểm tra lại hai bộ phiếu và dừng nếu có ô thiếu, bất đồng hoặc cờ cần xem xét. Nếu người đọc đã tiếp xúc với nhãn dự kiến, giữ nguyên khai báo và báo cáo giới hạn này. Không xóa cờ để chạy lệnh. Trường hợp cần phân xử phải lưu quyết định và lý do riêng. Khi không cung cấp phiếu phân xử, công cụ chỉ tính cho trường hợp đồng thuận hoàn toàn và không có cờ.
 
 Mỗi cặp gồm mã ứng dụng và mã băm bộ chính sách sau thay đổi liên kết phiếu với dữ liệu đã lưu. Chương trình kiểm tra lại thống kê cũ bằng nhãn sơ bộ trước khi tổng hợp kết quả theo phiếu. 432 ô là 9 × 21 của TeaStore và 9 × 27 của Online Boutique. Các ô thuộc ứng dụng còn lại trong mỗi lượt vẫn dùng giả định không thay đổi quyền. Vì vậy không mô tả toàn bộ 8.640 lượt quan hệ là 8.640 nhãn do người đọc xác nhận.
 
 Kết quả mới lưu mã băm từng phản hồi và luôn có decision=pending, evaluationEligible=false. Sự đồng thuận không chứng minh người đọc làm việc độc lập. Người phụ trách cần kiểm tra cách thu phiếu và lập luận trước khi công bố. Không đưa kết quả cho người đọc khi chưa kết thúc quá trình thu phiếu.
 
 Kiểm tra kỹ thuật ngày 18/12/2026 dùng lại chính nhãn sơ bộ trong kho ở cả hai đường tính. Sau khi bỏ qua tên nguồn nhãn, kết quả của 360 OAM trùng với [bảng sơ bộ](../docs/experiments/rq1-replay.json). Kiểm thử xử lý phiếu dùng dữ liệu giả lập trong thư mục tạm. Chưa có phiếu thực tế được chấm qua bước này.
+
+### Khi hai người đánh giá khác nhau về một quan hệ
+
+Sau khi đã lưu hai bộ trả lời độc lập và bản đối chiếu, dùng lệnh sau để tạo phiếu chỉ chứa các ô bất đồng. Lệnh này không đọc OAM hay nhãn sơ bộ.
+
+~~~powershell
+python -m scripts.compare_scale_reviews ../../NetPolGuard-RQ1-Phieu-1712 phan-hoi-1 phan-hoi-2 phan-xu-trong.json --worksheet
+Copy-Item phan-xu-trong.json phan-xu-da-ghi.json
+~~~
+
+Người phụ trách ghi tên người tham gia phân xử vào resolvedBy và thời điểm vào resolvedAt. Với từng ô, đọc lại chính sách sau thay đổi, nhãn nguồn và đích, cổng và quyền mong muốn. Ghi nhãn đã thống nhất vào resolvedLabel và lý do vào reasoning. Giữ nguyên thứ tự các dòng, thông tin gốc và mã băm. Nếu chưa thống nhất thì để trống và chưa tính lại. Không dùng kết quả thăm dò để chọn đáp án.
+
+Chỉ áp dụng khi hai câu trả lời đều đủ và phù hợp với chiều quyền trong TAM. Nếu có cờ về tiếp xúc trước với nhãn, bất đồng về loại lỗi, thiếu căn cứ hay chính sách không hợp lệ, giữ hồ sơ riêng để xem xét. Không ép chọn nhãn nhằm hoàn thành bảng.
+
+~~~powershell
+python -m scripts.replay_rq1_reviews ../../NetPolGuard-RQ1-Phieu-1712 phan-hoi-1 phan-hoi-2 ../reconcile-main/results rq1-sau-phan-xu.json --resolution phan-xu-da-ghi.json
+~~~
+
+Bảng kết quả giữ riêng số ô đồng thuận ban đầu (agreed) và số ô đã phân xử (resolved). Lưu phiếu phân xử cùng hai bộ phản hồi và kết quả. Trường resolutionDigest là mã băm nội dung JSON đã chuẩn hóa. Mọi thay đổi ở tệp phản hồi gốc làm mất liên kết với phiếu phân xử cũ. Công cụ không xác nhận chất lượng lập luận hoặc tự duyệt nhãn. Hồ sơ cá nhân lưu ngoài Git.
