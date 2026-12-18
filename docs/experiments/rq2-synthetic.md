@@ -120,3 +120,27 @@ Trong ba ca sửa đồng thời, S2 chọn đủ 18 quan hệ thiếu quyền m
 python -m scripts.rq2_overlap /path/to/netpolicy overlap-new
 python -m unittest discover -s tests -p "test_rq2_overlap.py"
 ~~~
+
+## Bộ cấu hình Kubernetes cho 20 ca độc lập ứng dụng
+
+Chạy từ gốc kho mã với thư mục đầu ra mới. Tập lệnh chỉ tạo tệp trên máy cá nhân.
+
+~~~sh
+python -m scripts.synthetic_lab lab-input
+python -m unittest discover -s tests -p "*synthetic*.py"
+~~~
+
+Mỗi cách bố trí (single, split) có mười ca. Mỗi ca gồm bốn Deployment ứng dụng, một nguồn kiểm tra cổng đích (witness) và một đích đối chứng (sentinel), mỗi Deployment yêu cầu một bản sao. Cổng TCP 80 và 81 trong mô hình chuyển thành 8080 và 8081 để tiến trình chạy với người dùng không đặc quyền. Mã quan hệ giữ hậu tố cũ để so sánh với mô hình. Dùng trường port của TAM khi đọc kết quả. Kiểm tra trực tiếp địa chỉ Pod, không qua Service.
+
+| Giai đoạn | Tệp cấu hình | Cách kiểm chứng dự kiến |
+|---|---|---|
+| Trước chính sách ứng dụng | opened.json, open_tam.json | Cả chín kết nối phải thông. Giữ chính sách đối chứng trên sentinel. |
+| Nền | before.json, tam.json | Cả chín quan hệ phải khớp khi kiểm tra toàn ma trận. |
+| Thay đổi | after.json, tam.json, plan.json | Đo toàn ma trận và S2 trên cùng trạng thái. plan.json chỉ ghi kế hoạch tĩnh. |
+| Khôi phục | before.json, tam.json | Trả đúng tập tài nguyên về nền rồi kiểm tra lại toàn ma trận. |
+
+Dùng controls.json ở mọi giai đoạn. Nguồn witness cùng không gian tên với hai máy chủ. Quy tắc cho witness nằm trong chính sách ứng dụng để khi xóa chính sách cuối cùng ở đích, quy tắc bổ sung không vô tình duy trì trạng thái cô lập. Khi chặn lưu lượng đi của client, vẫn cho phép đường tới sentinel. Sentinel cho phép TCP 8090 và chặn TCP 8091.
+
+Chỉ dùng trên cụm thử nghiệm biệt lập, mỗi lần một ca với không gian tên mới. Các tệp là ảnh chụp đầy đủ. Chỉ chạy kubectl apply sẽ giữ lại đối tượng đã biến mất khỏi ảnh sau, ví dụ chính sách one trong ca remove. Khi chuyển trạng thái phải đối chiếu danh sách tài nguyên, xử lý đúng đối tượng đã bỏ và xác nhận lại trước khi đo.
+
+Kiểm tra tĩnh đối chiếu chín quan hệ, năm đường kiểm tra cổng đích và bốn đường tới sentinel trong từng trạng thái. Kế hoạch S2 khớp mô hình ban đầu ở 20/20 ca. Thử bỏ ngoại lệ tới sentinel trong ca egress làm kiểm tra đối chứng thất bại dù chín quan hệ ứng dụng giữ nguyên. Chưa xác nhận bằng Kubernetes API, chưa đo trên cụm và chưa tính vào kết quả RQ1/RQ2.
