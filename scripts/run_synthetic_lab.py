@@ -7,7 +7,8 @@ import sys
 import time
 
 from scripts.audit_s2_pair import CONFIG, FULL, RULE, S2, build_plan, check, differences, index, measure
-from scripts.prepare_s2 import save
+from scripts.prepare_s2 import read, save
+from scripts.s2_endpoint_identity import endpoints
 from scripts.synthetic_lab import generate
 
 CONTEXT = "kind-npg-synthetic"
@@ -108,6 +109,7 @@ class Trial:
         labels, count, inventory = measure(path, self.files[step["tam"]], step["plan"],
                                            self.files[step["snapshot"]]["items"])
         if inventory:
+            inventory["endpointIdentities"] = endpoints(read(path / "evidence.json"))
             check(inventory["controlConfig"] == self.files["controls"], "Controls changed")
             for obj in self.files[step["snapshot"]]["items"]:
                 if obj["kind"] == "Namespace":

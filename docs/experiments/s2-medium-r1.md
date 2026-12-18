@@ -251,3 +251,21 @@ Mỗi vòng có 18 cặp. Ba cột thời gian ghi tổng số giây trong vòng
 | medium | 1 | 4 | 15831,573 | 1946,415 | 26129,679 | 87,71 | 33,09 |
 
 Vòng nhỏ thứ ba chia thành hai đợt nên phải kiểm tra nền hai lần, mỗi lần gồm ba lượt. Vòng vừa chia thành bốn đợt với tổng cộng 12 lượt kiểm tra nền. Vì số đợt khác nhau, chưa thể quy chênh lệch ở cột cuối cho số Pod. Các tỷ lệ này không bao gồm thời gian khởi động máy, triển khai ứng dụng và các khoảng chờ ngoài phép đo. Không dùng chúng để suy ra mức giảm chi phí hóa đơn AWS.
+
+### Danh tính mạng giữa hai lượt đo
+
+Nhóm đọc lại 648 tệp evidence.json của 108 cặp, gồm hai ứng dụng và ba giai đoạn toàn ma trận, S2 và sau khôi phục. Với mỗi UID Pod gốc và Pod đối chứng sentinel, nhóm so sánh tên nút, UID của Pod Cilium trên nút, mã điểm cuối và mã danh tính mạng. Trong từng lượt có đo, bản ghi trước và sau phải trùng nhau và phiên bản chính sách tại điểm cuối phải đạt phiên bản kho chính sách của nút. Pod thăm dò được tạo riêng ở mỗi lượt nên không yêu cầu chúng có cùng UID qua hai lượt.
+
+| Quy mô | Cặp | Lượt điểm cuối so giữa toàn ma trận và S2 | Lượt điểm cuối so giữa toàn ma trận và sau khôi phục |
+|---|---:|---:|---:|
+| Nhỏ | 90 | 1.350 | 2.700 |
+| Vừa | 18 | 612 | 1.224 |
+
+Cả 1.962 lượt đối chiếu giữa hai chiến lược và 3.924 lượt đối chiếu sau khôi phục đều trùng khớp. Cột thứ ba chỉ tính ứng dụng được sửa. Trong 108 lượt còn lại của S2, ứng dụng không bị sửa có kế hoạch rỗng và không được đo. Cột cuối tính cả hai ứng dụng vì bước khôi phục chạy toàn ma trận. Một Pod có thể xuất hiện nhiều lần. Các con số này không phải số Pod riêng biệt hay số lần kết nối.
+
+Kết quả giúp loại trừ chênh lệch danh tính quan sát được ở các mốc kiểm tra. Chưa thể loại trừ biến động giữa các mốc hoặc khác biệt tải máy. Đây là phân tích hồi cứu trên cùng 108 cặp. [Bảng từng cặp](s2-endpoint-identity.csv) dùng các đợt gốc theo thứ tự DIRS trong [tập lệnh](../../scripts/s2_endpoint_identity.py), mỗi thư mục có dạng s2-MÃ_ĐỢT/out/caseNN. Vòng nhỏ thứ ba chỉ lấy ca 00–11 ở đợt đầu và 12–17 ở đợt tiếp theo.
+
+~~~sh
+python -m scripts.s2_endpoint_identity /path/to/raw-parent endpoints-new.csv
+python -m unittest discover -s tests -p "test_s2_endpoint_identity.py"
+~~~
