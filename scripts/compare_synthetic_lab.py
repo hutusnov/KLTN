@@ -36,6 +36,8 @@ def compare(binary, out):
                             for r in tam["relations"] if r["expected"] != actual[r["id"]]}
                 check(predicted == expected, (layout, case, stage, predicted, expected))
                 check(stage == "after" or not predicted, stage)
+            check(predicted == {rid: label for rid, label in files["static_labels"].items()
+                                if label != "match"}, (layout, case, "static labels"))
             rows.append(dict(layout=layout, case=case, snapshots=snapshots, drift=predicted,
                              missed=sorted(set(predicted) - set(files["plan"]["selected"])),
                              fallback=files["plan"]["fallbackReason"]))

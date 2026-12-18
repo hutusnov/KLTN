@@ -200,3 +200,9 @@ Tập lệnh tạo namespace mới, ghi UID và kiểm tra lại trước khi ch
 Sau khi bắt đầu áp thay đổi, tập lệnh cố gắng trả về nền kể cả khi đo lỗi. Nếu bị ngắt cưỡng bức hoặc khôi phục thất bại, giữ nhật ký và kiểm tra cụm trước khi dùng lại. Tập lệnh giữ namespace sau phép đo để đối chiếu, không tự xóa cụm. Dùng cụm thử mới cho ca tiếp theo sau khi lưu kết quả và dọn cụm thử cũ.
 
 Đã tạo kế hoạch cho 20 ca, thử luồng CLI không chọn quan hệ với kubeconfig không tồn tại và kiểm thử mô phỏng các nhánh lỗi. Chưa chạy lệnh có --execute-kind trên cụm.
+
+### Khi hai chiến lược cùng cho kết quả khác dự đoán
+
+Trước khi đo, static_labels.json lưu phân loại dự kiến của chín quan hệ sau thay đổi. Chạy lại scripts.compare_synthetic_lab với NP-Guard cho cùng danh sách sai lệch và cùng chiều ở 20 ca. Trong mỗi bố trí, 90 lượt quan hệ gồm 67 khớp, 14 thừa quyền và 9 thiếu quyền theo mô hình. Hai bố trí lặp cùng mười kịch bản. Đây là dự đoán tĩnh, chưa phải kết quả RQ1 trên cụm.
+
+Sau khi khôi phục thành công, đọc staticVsFull trong comparison.json để xem từng quan hệ mà toàn ma trận khác dự đoán. Nếu cả hai chiến lược cùng báo khớp trong khi dự đoán là thiếu quyền, disagreementOnTested vẫn rỗng nhưng staticVsFull ghi nhận khác biệt. Cần xem lại chính sách, mô hình và bằng chứng thăm dò trước khi quy nguyên nhân. Phép tính RQ2 vẫn dùng toàn ma trận làm tham chiếu. Khi toàn ma trận không thấy sai lệch, sameDirectionRecall là null.

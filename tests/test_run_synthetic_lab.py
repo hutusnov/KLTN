@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -64,3 +65,20 @@ class SyntheticTrialTests(unittest.TestCase):
             self.trial.execute(self.sequence)
         self.trial.probe.assert_called_with(self.sequence[4])
         self.assertFalse((self.path / "comparison.json").exists())
+
+    def test_shared_error_is_visible_even_if_strategies_agree(self):
+        self.trial.preflight = Mock()
+        self.trial.transition = Mock()
+        labels = self.trial.files["static_labels"]
+        full = dict.fromkeys(labels, "match")
+        subset = {rid: full[rid] for rid in self.trial.files["plan"]["selected"]}
+        self.trial.probe = Mock(side_effect=[None, None, (full, 27, "same"),
+                                            (subset, len(subset) * 3, "same"), None])
+        self.trial.execute(self.sequence)
+        result = json.loads((self.path / "comparison.json").read_text())
+        self.assertFalse(result["disagreementOnTested"])
+        self.assertIsNone(result["sameDirectionRecall"])
+        self.assertTrue(result["staticVsFull"])
+        self.assertEqual(result["staticVsFull"], {
+            rid: {"predicted": label, "observed": "match"}
+            for rid, label in labels.items() if label != "match"})

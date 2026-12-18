@@ -115,7 +115,15 @@ def generate(split):
             rel["expected"] = "allow"
         open_tam["metadata"]["revision"] = "open"
         verify(opened, open_tam, sentinel, {r["id"]: "allow" for r in open_tam["relations"]})
-        yield case, dict(tam=tam, controls=controls, plan=plan, opened=resource_list(opened), open_tam=open_tam,
+        expected = {r["id"]: r["expected"] for r in tam["relations"]}
+        if model(old, original) != expected:
+            raise ValueError(f"Baseline differs from intent: {case}")
+        predicted = model(new, original)
+        labels = {rid: ("match" if value == expected[rid] else
+                        "over-permission" if value == "allow" else "under-permission")
+                  for rid, value in predicted.items()}
+        yield case, dict(tam=tam, controls=controls, plan=plan, static_labels=labels,
+                         opened=resource_list(opened), open_tam=open_tam,
                          before=resource_list(before), after=resource_list(after))
 
 

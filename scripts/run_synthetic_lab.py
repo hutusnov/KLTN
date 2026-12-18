@@ -134,8 +134,12 @@ class Trial:
         finally:
             self.transition(sequence[4])
             self.probe(sequence[4])
+        predicted = self.files["static_labels"]
+        check(predicted.keys() == full.keys(), "Incomplete static comparison")
+        mismatch = {rid: dict(predicted=label, observed=full[rid])
+                    for rid, label in predicted.items() if label != full[rid]}
         save(self.root / "comparison.json", dict(fullAttempts=n, selectedAttempts=m,
-                                                  **differences(full, selected)))
+                                                  staticVsFull=mismatch, **differences(full, selected)))
 
 
 if __name__ == "__main__":
