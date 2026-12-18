@@ -10,6 +10,7 @@ from scripts.audit_scale_policies import compare as compare_policies, index
 
 from scripts.prepare_s2 import CONFIG, FULL, SIZES, TICKET, build_plan, check, digest, load, read, ROOT, save
 from scripts.run_s2_block import Block, measure
+from scripts.benchmark_ports import audit as audit_ports
 
 
 def prepare_open(profile):
@@ -44,7 +45,8 @@ def prepare_open(profile):
             paths[relation["expected"]] += replicas[relation["source"]] * replicas[relation["destination"]]
         counts[app] = dict(replicas=replicas, paths=dict(paths), relations=dict(
             Counter(r["expected"] for r in tam["relations"])))
-        inputs[app] = dict(app=manifest, controls=controls, tam=tam, sentinel=sentinel)
+        inputs[app] = dict(app=manifest, controls=controls, tam=tam, sentinel=sentinel,
+                           ports=audit_ports(manifest, tam))
         before.extend(manifest["items"] + [sentinel])
     return dict(inputs=inputs, before=before, counts=counts, profile=profile)
 

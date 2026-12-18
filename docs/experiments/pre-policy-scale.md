@@ -53,3 +53,17 @@ Chương trình kiểm tra cả hai không gian tên trước khi tạo tài ngu
 Tệp deployment.json ghi giờ UTC, UID của không gian tên và Deployment, số bản sao, thời hạn và các khoảng thời gian đo bằng đồng hồ đơn điệu. Chỉ sử dụng deploymentSeconds khi complete bằng true. createSeconds là thời gian tính từ cùng mốc tới khi tạo xong đối tượng cuối. observedReadySeconds là mốc lần đầu quan sát từng ứng dụng sẵn sàng tính từ lúc bắt đầu chung. Các thời gian này chồng lấn, không cộng lại. Khoảng đo bao gồm chi phí gọi kubectl tuần tự và thời gian chờ, không bao gồm tạo máy, cụm, không gian tên, chính sách sentinel hay thăm dò kết nối. Chưa kiểm soát tình trạng lưu sẵn ảnh container trên nút.
 
 Nếu tạo dở hoặc không chờ được đủ bản sao, giữ nhật ký và dọn môi trường thử nghiệm riêng sau khi thu bằng chứng. Chương trình không ghi đè các đối tượng có sẵn hay tự xóa không gian tên. Một lượt triển khai hoàn tất vẫn cần kiểm tra kết nối trước chính sách và xác nhận cấu hình nền. Không thay thế các mốc setup.json trong [24 đợt lịch sử](s1-setup.md) bằng phép đo mới.
+
+## Đối chiếu cổng trước triển khai
+
+Chạy `python -m scripts.benchmark_ports` từ gốc kho mã. Bước chuẩn bị của pre_policy_scale cũng tự kiểm tra cấu hình và lưu ports.json trong thư mục đầu vào từng ứng dụng. Các phép kiểm tra áp dụng cho ba bộ thử TCP có Service, một Deployment đích cho mỗi Service và một quan hệ từ npg-outsider dự kiến bị từ chối ở mỗi đích. Đây là quy ước của bộ thử, không áp đặt lên TAM của người dùng.
+
+| Ứng dụng | Deployment kể cả hỗ trợ | Tham chiếu ảnh khác nhau có SHA-256 | Quan hệ TAM | Cổng đích theo Deployment | Kiểm tra sẵn sàng tại cổng đích |
+|---|---:|---:|---:|---:|---|
+| TeaStore | 10 | 8 | 21 | 7 | 7 TCP |
+| Online Boutique | 15 | 13 | 27 | 11 | 9 gRPC, 1 HTTP, 1 TCP |
+| Train Ticket | 71 | 47 | 216 | 68 | 68 TCP |
+
+Cấu hình nhỏ và vừa của hai ứng dụng đầu cho cùng ánh xạ. Đích được tính theo Deployment và cổng TCP. Online Boutique có hai Service frontend và frontend-external cùng chuyển từ 80 đến 8080 trên một đích. Service emailservice chuyển từ 5000 đến 8080. Thăm dò trực tiếp Pod dùng cổng 8080 ở cả hai đích. Kiểm tra gRPC và HTTP trong bảng thuộc cấu hình sẵn sàng của ứng dụng. Các phép thử TAM ở đây đều kết nối TCP.
+
+Trên Train Ticket, hai nguồn hỗ trợ npg-witness và npg-outsider không có readinessProbe. Nguồn đối chứng được kiểm tra qua các kết nối thực tế khi đo. Việc khai báo đúng cổng và mã băm ảnh chưa xác nhận được khả năng tải ảnh, khởi động dịch vụ hay kết nối. Phải chạy bước kiểm tra trên cụm trước khi chấp nhận nền. Tái lập kiểm thử bằng `python -m unittest discover -s tests -p test_benchmark_ports.py` và `python -m unittest discover -s tests -p test_pre_policy_scale.py`.
