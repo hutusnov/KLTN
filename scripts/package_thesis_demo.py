@@ -63,6 +63,29 @@ def package_s2(source, out):
     s2_case(path)
 
 
+def package_protocol(s2, replay, out):
+    import json
+    from scripts.demo_thesis import protocol_example
+    dest = out / "data/protocol"
+    dest.mkdir(parents=True)
+    for key in ("tam", "oam"):
+        copy(s2 / f"case03/full-matrix/teastore/{key}.json", dest / f"{key}.json")
+    docs = json.loads((s2 / "case03/after.json").read_bytes())
+    policy, = [p for p in docs if p["kind"] == "NetworkPolicy"
+               and p["metadata"]["name"] == "app-teastore-auth"
+               and p["metadata"]["namespace"] == "kltn-s4-teastore"]
+    (dest / "policy.json").write_text(json.dumps(policy, indent=2), encoding="utf8")
+    snapshots = {}
+    for stage in ("baseline", "before", "after"):
+        path = replay / stage if stage == "baseline" else replay / "case03" / stage
+        rows = json.loads((path / "connections.json").read_bytes())
+        snapshots[stage], = [r for r in rows if r["src"] == "kltn-s4-teastore/teastore-webui[Deployment]"
+                             and r["dst"] == "kltn-s4-teastore/teastore-auth[Deployment]"]
+    (dest / "connections.json").write_text(json.dumps(snapshots, indent=2), encoding="utf8")
+    copy(ROOT / "docs/experiments/rq3-rule-replay.json", out / "docs/experiments/rq3-rule-replay.json")
+    protocol_example(dest)
+
+
 def package(reference, model, out, ec2=None, s2=None, shared=None):
     if s2 and not ec2:
         raise ValueError("--s2 requires --ec2")
@@ -119,7 +142,12 @@ if __name__ == "__main__":
     parser.add_argument("--s2", type=Path)
     parser.add_argument("--verify-s2-followup", nargs=3, type=Path, metavar=("R2", "R3A", "R3B"))
     parser.add_argument("--shared", type=Path)
+    parser.add_argument("--rule-replay", type=Path)
     args = parser.parse_args()
+    if args.rule_replay and not (args.s2 and args.shared):
+        parser.error("--rule-replay requires --s2 and --shared")
     if args.verify_s2_followup:
         verify_followup(args.verify_s2_followup)
     package(args.reference, args.model, args.output, args.ec2, args.s2, args.shared)
+    if args.rule_replay:
+        package_protocol(args.s2, args.rule_replay, args.output)

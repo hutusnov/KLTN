@@ -343,6 +343,36 @@ def rollback_case(folder, app):
               f" | {len(oam['attempts'])} lần thử")
 
 
+def protocol_example(folder):
+    tam, oam, policy = (read(folder / f"{key}.json") for key in ("tam", "oam", "policy"))
+    case = "teastore/protocol-mismatch"
+    row, = [x for x in read(DOCS / "rq3-rule-replay.json")["cases"] if x["case"] == case]
+    check(digest(oam) == row["oamSha256"] and row["observed"] == {"teastore/r010": "under-permission"},
+          "Unexpected measured input")
+    proposal = propose_rule(tam, oam, policy, "r010")
+    _, after = validate_proposal(proposal, tam)
+    check(digest(after) == row["afterSha256"] and row["staticAfter"] == {}, "Changed candidate")
+    relation, = [r for r in tam["relations"] if r["id"] == "r010"]
+    src, dst = relation["source"], relation["destination"]
+    check((src, dst, relation["protocol"], relation["port"]) ==
+          ("teastore-webui", "teastore-auth", "TCP", 8080), "Changed TAM")
+    records = read(folder / "connections.json")
+    values = []
+    for stage in ("baseline", "before", "after"):
+        record = records[stage]
+        check(record["src"] == f"kltn-s4-teastore/{src}[Deployment]" and
+              record["dst"] == f"kltn-s4-teastore/{dst}[Deployment]", "Wrong workload pair")
+        values.append(record["conn"])
+    check(values == ["TCP 8080", "UDP 8080", "TCP 8080,UDP 8080"], "Changed static result")
+    print(f"\nCA RIÊNG | TeaStore r010 | {src} -> {dst}")
+    print("  TAM yêu cầu TCP 8080. OAM trước sửa ghi nhận THIẾU QUYỀN.")
+    print("  Đã tạo lại bản vá theo quy tắc. Dự đoán của NP-Guard cho cặp này")
+    for label, value in zip(("Nền", "Trước sửa", "Sau sửa"), values):
+        print(f"    {label:10} | {value}")
+    print("  TCP được khôi phục theo dự đoán. UDP đã có trước khi vá và nằm ngoài TAM.")
+    print("  Cần rà soát quyền UDP. Chưa kiểm chứng bản vá này trên cụm.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
@@ -358,6 +388,8 @@ def main():
         for app in ("teastore", "online-boutique"):
             rollback_case(args.data / "rollback" / app, app)
         print("Khôi phục để kiểm chứng lỗi xuất hiện lại. Không tự động triển khai bản vá.")
+        if (args.data / "protocol").is_dir():
+            protocol_example(args.data / "protocol")
         return
     if args.case == 'ec2':
         ec2_case(args.data / 'ec2.json')

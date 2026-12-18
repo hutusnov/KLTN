@@ -1,11 +1,19 @@
 from contextlib import redirect_stdout
 from io import StringIO
 import unittest
+from unittest.mock import patch
 
 from scripts.demo_thesis import ROOT, grants, read, selection, totals, s2_totals
 
 
 class DemoTests(unittest.TestCase):
+    def test_protocol_demo_rejects_wrong_observation(self):
+        from scripts.demo_thesis import protocol_example
+        values = [{}, {"runId": "other"}, {}, read(ROOT / "docs/experiments/rq3-rule-replay.json")]
+        with patch("scripts.demo_thesis.read", side_effect=values), self.assertRaisesRegex(
+                ValueError, "Unexpected measured input"):
+            protocol_example(ROOT)
+
     def test_policy_display_keeps_individual_rules(self):
         p = read(ROOT / "examples/runtime/model-proposals/blocked/proposal.json")
         self.assertEqual(grants(p["before"]), "[control] -> api:8080/TCP")

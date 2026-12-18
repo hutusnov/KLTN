@@ -113,3 +113,15 @@ Khi chuyển sang Demo-RQ2.cmd, giải thích rằng lần này câu hỏi là c
 ## Đọc số liệu quy mô vừa trong Demo-RQ2.cmd
 
 Vòng đầu có 18 cặp chia thành bốn đợt. Mỗi chiến lược ghi nhận 12 lượt thiếu quyền và 4 lượt thừa quyền. Hai ca đối chứng đều không phát cảnh báo. Hai đợt đầu có tỷ lệ ca TeaStore và Online Boutique khác nhau. Không dùng chênh lệch giữa các trung vị để kết luận thuật toán đã cải thiện theo thời gian. Phần này đọc dữ liệu tổng hợp đã lưu, không gửi kết nối mới tới cụm.
+
+## RQ3 – Khi nào cần rà soát quyền ngoài TAM?
+
+Mở `Demo-RQ3.cmd`. Hai ví dụ đầu phát lại dữ liệu đo trên cụm sau sửa và sau hoàn tác. Đến dòng CA RIÊNG, chuyển sang ví dụ phân tích tĩnh. Dù cùng mã r010, đây là lần thử khác trên TeaStore.
+
+Lời trình bày khoảng 30 giây
+
+> Từ giao diện đến dịch vụ xác thực, ứng dụng cần TCP 8080. Khi chính sách chuyển nhầm sang UDP, phép đo trên cụm cho thấy TCP bị chặn. Chương trình vừa tạo lại bản vá theo quy tắc từ dữ liệu đó. Theo phân tích cấu hình, bản vá mở lại TCP nhưng vẫn giữ UDP. Quyền UDP đã tồn tại trước khi sửa và nằm ngoài yêu cầu đã khai báo. Nhóm cần hỏi người quản lý ứng dụng có cần quyền này hay không và đo lại trên cụm trước khi chấp nhận bản vá.
+
+Có thể mở `data/protocol/connections.json` để xem ba kết quả NP-Guard đã lưu. Dữ liệu cục bộ chứa thông tin lab, chỉ dùng nội bộ.
+
+Để đóng gói thêm ví dụ này, dùng `--rule-replay` trỏ đến thư mục kết quả của scripts.rq3_rule_replay cùng `--s2` trỏ đến vòng nhỏ đầu tiên và `--shared` trỏ đến dữ liệu hoàn tác. Tệp OAM đầu vào và chính sách phải tạo lại đúng mã băm của đề xuất lưu trong rq3-rule-replay.json.
