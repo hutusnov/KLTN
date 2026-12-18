@@ -88,3 +88,19 @@ python -m scripts.ticket_node_fit input-new.json --extract /path/to/raw-parent
 python -m scripts.ticket_node_fit fit-new.json
 python -m unittest discover -s tests -p "test_ticket*.py"
 ~~~
+
+## Kiến trúc và dung lượng ảnh Train Ticket
+
+Ngày 18/12/2026, nhóm đọc danh sách lớp và cấu hình ảnh theo mã băm từ Docker Hub trên máy cá nhân. Nút của đợt s2-1812-m14 ghi linux/amd64. Cả 47 cấu hình ảnh đều xác nhận hệ điều hành Linux và kiến trúc amd64. Với danh sách nhiều kiến trúc, nhóm chọn bản linux/amd64 rồi xác minh lại mã băm của bản đó và tệp cấu hình. Yêu cầu đầu tiên cho ts-admin-user-service hết giờ. Lần sau dùng lại dữ liệu đã xác minh và lấy phần còn thiếu.
+
+[Bảng tổng hợp](ticket-layer-summary.json) ghi 446 lượt tham chiếu lớp nén gzip. Nếu tính riêng từng ảnh, tổng dung lượng lớp là 7.626.827.436 byte (7,103 GiB). Khi chỉ tính một lần cho mỗi mã băm, 135 lớp riêng biệt chiếm 2.377.918.012 byte (2,215 GiB). Đây là dung lượng nén theo thông tin của kho ảnh. Chưa tải lớp ảnh hoặc đo lưu lượng thực tế.
+
+Nút thử có dung lượng lưu trữ tạm có thể cấp phát 29.378.688 KiB (28,018 GiB). Đây không phải số byte trống khi triển khai. Cần kiểm tra dung lượng trống trên máy chủ và trong nút kind, phần ảnh sau giải nén, dữ liệu cơ sở dữ liệu và nhật ký. Không kết luận đủ đĩa chỉ từ kích thước nén.
+
+Gói cục bộ NetPolGuard-Ticket-descriptors-1812.zip chứa dữ liệu gốc và hai lần đọc, SHA-256 `d00f483d3b7332fb30f6ede899bf8bb27be9372e064eb59137e8bb27bebb318b`. Từ thư mục gốc kho mã, dùng lệnh đầu với thư mục metadata đã giải nén để tính lại, không cần truy cập mạng. Lệnh thứ hai lấy lại thông tin công khai khi cần, có thể tiêu thụ hạn mức của Docker Hub. Không tải lớp ảnh. Giữ thông tin cấu hình ảnh thô ngoài Git.
+
+~~~sh
+python -m scripts.ticket_layers metadata replay-new.json --offline
+python -m scripts.ticket_layers new-cache fetched-new.json
+python -m unittest discover -s tests -p "test_ticket_layers.py"
+~~~
