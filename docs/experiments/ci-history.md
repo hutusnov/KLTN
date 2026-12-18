@@ -84,3 +84,26 @@ python -m unittest discover -s tests -p test_ci_summary.py
 ## Kiểm thử tích hợp bằng dữ liệu mô phỏng
 
 Chạy `python -m unittest discover -s tests -p test_gate_integration.py` với PYTHONPATH trỏ tới src. [Kịch bản](../../tests/test_gate_integration.py) tạo bốn lượt trong thư mục tạm, dùng TAM mẫu và OAM tổng hợp. Cổng nhận đủ hồ sơ thì đạt, từ chối khi thiếu từng tệp trong 12 tệp của bốn lượt, đối chứng không đạt, tráo OAM, thiếu gói xuất hoặc gói không khớp. Cổng kiểm tra số byte, SHA-256 và nội dung 12 tệp cùng verification.json trong gói cục bộ. Chưa kiểm tra tải lại từ GitHub. Đây là kiểm thử phần mềm, không cộng vào số phiên CI hay số đo RQ1.
+
+## Đối chiếu lịch sử công bố trạng thái PR ngày 18/12/2026
+
+[Danh sách 24 phiên](ci-status-history.json) của aws-runtime-lab.yml gồm 15 phiên thành công, 7 thất bại và 2 bị hủy. Tất cả do người dùng khởi chạy. Có năm phiên lưu biên nhận trạng thái PR. Với mỗi phiên, nhóm kiểm tra trạng thái GitHub theo mã commit, tên cổng và đường dẫn phiên chạy. Thời gian dưới đây tính từ lúc GitHub ghi nhận pending tới khi nhận trạng thái cuối cùng. Khoảng này bao gồm cả công việc ngoài thăm dò.
+
+| Phiên | Bước chạy lab | Trạng thái PR | Thời gian chờ (giây) |
+|---|---|---|---:|
+| [43598058782](https://github.com/hutusnov/KLTN/actions/runs/43598058782) | Đạt | Đạt | 885 |
+| [44004421617](https://github.com/hutusnov/KLTN/actions/runs/44004421617) | Lỗi | Không đạt | 1.495 |
+| [44039653230](https://github.com/hutusnov/KLTN/actions/runs/44039653230) | Đạt | Đạt | 1.781 |
+| [44660099443](https://github.com/hutusnov/KLTN/actions/runs/44660099443) | Đạt | Đạt | 1.191 |
+| [45544745976](https://github.com/hutusnov/KLTN/actions/runs/45544745976) | Đạt | Không đạt | 2.091 |
+
+Ở phiên cuối, GitHub ghi nhận trạng thái failure với mã 59838652570 trùng biên nhận pr-status.json. [Mã cổng tại phiên đó](https://github.com/hutusnov/KLTN/blob/85aed08c4a97a8322970d6223bf72e4d77b44a29/scripts/pr_gate.py) trả mã 1 sau khi đã công bố kết quả không đạt. Gói lab ghi passed=true tại remediation-multiport/verification.json. Nhánh xét khắc phục của cổng lại đọc remediation/verification.json và đòi đủ blocked, open. Gói không có tệp này. Do đó [kết quả kiểm tra hai cổng TCP](port-history.md) không đủ để cổng chấp nhận phiên. Không kết luận đây là lỗi kết nối hoặc lỗi gửi trạng thái.
+
+Năm phiên gồm nhiều mục đích và phiên bản. Phiên 43598058782 đã có ở bảng đầu. Không cộng trùng, không dùng tỷ lệ 3/5 làm độ chính xác của NetPolGuard hoặc xem đây là ba lượt lặp cùng kịch bản E3. Các phiên này chưa kiểm chứng phiên bản cổng hiện tại.
+
+[Tính lại](../../scripts/ci_status_history.py) từ thư mục chứa runs.json (danh sách workflow_runs), {id}.json (job runtime) và status-{id}.json (hai trạng thái của commit có cùng context và target_url). Nguồn lần lượt là các đường dẫn GitHub REST actions/workflows/aws-runtime-lab.yml/runs, actions/runs/{id}/jobs và commits/{sha}/statuses trong kho hutusnov/KLTN. Mã băm SHA-256 gói PR của phiên cuối là f0ee51d557c2ae890fc8a2c24c852a4efa8ebb6abbbfa92767cbc2d36f8d8e62, gói lab là 814833f373145575c6f8bea9494ca5dfc38ec0e5bd8308f92432ff45c837d886.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.ci_status_history ../ci-job-1812 ci-local.json
+~~~
