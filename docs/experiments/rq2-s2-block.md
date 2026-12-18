@@ -1,16 +1,14 @@
 # Đợt đo riêng cho S2 trên cụm một nút
 
-## Lịch sau khôi phục ngày 18/12/2026
+## Lịch sau đợt đo chỉ số 6–9 ngày 18/12/2026
 
-Đối chiếu 90 cặp nhỏ và [sáu cặp vừa](s2-medium-r1.md) theo lịch năm vòng mỗi quy mô. Còn 84 vị trí ở quy mô vừa, gồm 12 vị trí cuối vòng 1 và bốn vòng đủ 18 vị trí. Khối lượng dự kiến là 39.732 lần thử chính toàn ma trận và 1.980 lần theo S2, chưa tính đo nền và khôi phục. Giữ riêng 180 cặp S1.
+Đã kiểm tra 90 cặp nhỏ và [10 cặp vừa](s2-medium-r1.md) theo lịch năm vòng mỗi quy mô. Còn tám vị trí cuối vòng 1 và bốn vòng đủ 18 vị trí. Tổng 80 cặp còn lại dự kiến cần 37.840 lần thử chính toàn ma trận và 1.920 lần theo S2, chưa tính nền và khôi phục. Giữ riêng 180 cặp S1.
 
-Ca đầu cần đo lại là Online Boutique extra-peer (vòng 1, chỉ số 6, S2 trước). Khôi phục chính sách và kiểm tra Pod của lần đo bị ngắt trước khi chạy lại cả hai chiến lược. Nếu đủ thời gian cho bốn cặp, dùng `--round 1 --offset 6 --count 4`. Ba ca kế tiếp là Online Boutique peer-mismatch, Online Boutique protocol-mismatch và TeaStore port-mismatch.
-
-Dựng lại lịch từ các thư mục gốc đã giải nén bằng lệnh sau với thư mục đầu ra mới. Vòng nhỏ 4 và 5 tách riêng vì dung lượng bộ nhớ ghi nhận ở nút khác nhau. Thao tác này chỉ xác định vị trí còn thiếu.
+Ca tiếp theo là TeaStore equivalent-peer (đối chứng). Nếu đủ thời gian cho bốn cặp, dùng `--round 1 --offset 10 --count 4`. Đối chiếu chính sách nền và kiểm tra trạng thái cụm trước khi đo. Hai đợt vừa có khác biệt về bộ nhớ nút nên chỉ tổng hợp số vị trí đã hoàn thành.
 
 ~~~powershell
 $env:PYTHONPATH = "src"
-python -m scripts.remaining_s2 plan-after-recovery --batch small ../verify-s2-1612/out --batch small ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out --interrupted ../verify-s2-1712-r3a/out --batch small ../verify-s2-1712-r4/out --batch small ../verify-s2-1712-r5/out --batch medium ../med18-combined/out --recovered-medium-r1 ../med18-combined/out
+python -m scripts.remaining_s2 plan-10 --batch small ../verify-s2-1612/out --batch small ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out --interrupted ../verify-s2-1712-r3a/out --batch small ../verify-s2-1712-r4/out --batch small ../verify-s2-1712-r5/out --batch medium ../med18-combined/out --recovered-medium-r1 ../med18-combined/out --batch medium ../verify-m06-1812/out
 ~~~
 
 Mục tiêu là đo trực tiếp chi phí của `relation-endpoints-v1` và mức phát hiện so với toàn ma trận trên cùng một thay đổi. S2 đã được khảo sát trên các ca này khi phát lại dữ liệu. Vì vậy, đây là phép đo chi phí trên tập đã biết, chưa chứng minh khả năng khái quát sang ứng dụng mới. Giữ nhãn RQ1 ở mức sơ bộ.

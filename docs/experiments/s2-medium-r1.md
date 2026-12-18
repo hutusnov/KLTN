@@ -8,7 +8,28 @@ Hai không gian tên có 35 và 33 Pod sẵn sàng trước khi đo, gồm 32 Po
 
 Lệnh gốc yêu cầu 18 cặp. Sau lượt nền đầu tiên và trước khi thử bất kỳ thay đổi nào, nhóm giới hạn đợt này ở mười cặp đầu theo lịch để dành thời gian khôi phục trong giới hạn tám giờ. Mỗi cặp có một lần kiểm tra toàn ma trận, một lần chạy S2 và một lần kiểm tra toàn ma trận sau khôi phục. Với 18 cặp, riêng 36 lần toàn ma trận và ba lượt nền đã cần khoảng 9,72 giờ nếu mỗi lượt kéo dài như lần đầu.
 
-## Kết quả tạm thời ngày 18/12
+## Đợt tiếp theo ngày 18/12, chỉ số 6–9
+
+Đợt này hoàn thành bốn cặp từ 04:26 đến 07:20 giờ Việt Nam trên một máy m7i-flex.2xlarge. Máy đã dừng. Nhóm khôi phục chính sách app-adservice và dọn 32 Pod thăm dò đã xác minh trước khi chạy. Lệnh đo giữ nguyên mã nguồn của đợt đầu, sử dụng `--round 1 --offset 6 --count 4`. Gói đầu vào gồm 18 tệp đã được lưu riêng ngay trong lần kiểm tra nền đầu tiên. Ba lượt nền có đủ 48 quan hệ khớp và 473 lần thử mỗi lượt. Sau từng ca, toàn bộ 48 quan hệ lại khớp.
+
+| Ca | Toàn ma trận (giây) | S2 (giây) | Lần thử chính | Kết quả chung |
+|---|---:|---:|---:|---|
+| Online Boutique, thêm nguồn | 877,83 | 46,50 | 473 → 6 | r017 thừa quyền |
+| Online Boutique, sai bộ chọn nguồn | 880,72 | 53,92 | 473 → 6 | r008 thiếu quyền |
+| Online Boutique, sai giao thức | 876,81 | 54,13 | 473 → 6 | r008 thiếu quyền |
+| TeaStore, sai cổng | 922,97 | 183,68 | 473 → 42 | r010 thiếu quyền |
+
+[Số liệu bốn cặp](s2-medium-06-09.json) cho thấy số lần thử chính giảm từ 1.892 xuống 60 (96,83%). Trung vị mức giảm thời gian toàn nhánh là 93,85%. Ba trong bốn ca thuộc Online Boutique. Dung lượng bộ nhớ nút lần này là 32.309.380 KiB, đợt đầu là 32.309.368 KiB. Giữ riêng kết quả thời gian của hai đợt. Cả mười cặp đều là ca lỗi, không đủ căn cứ để ước lượng tỷ lệ cảnh báo nhầm. Ca extra-peer chạy lại trọn vẹn, chỉ tính một lần.
+
+Gói NetPolGuard-S2-medium-R1-06-09.zip có SHA-256 `3ef19520b5af32fecfbce39c7387e65d7fa818ddcc7ffa88523e66644badca9d`. Để kiểm tra lại, đặt tệp tại thư mục gốc và dùng đường dẫn đầu ra mới.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m scripts.extract_s2 NetPolGuard-S2-medium-R1-06-09.zip docs/experiments/s2-medium-06-09.sha256 replay06
+python -m scripts.summarize_s2 medium replay06/summary.json replay06/out
+```
+
+## Đợt đầu, chỉ số 0–5 và ca bị ngắt
 
 Nhật ký lần khởi động trước ghi netpolguard-stop.timer hoạt động lúc 16:52:43 UTC ngày 17/12 và netpolguard-stop.service hoàn tất lúc 20:52:43 UTC, đúng bốn giờ theo [cấu hình](s2-medium-timer.json). Đợt khôi phục chỉ đọc dữ liệu, không chạy thêm ca. Máy đã dừng sau 136 giây tính từ lúc yêu cầu mở lại.
 
@@ -25,7 +46,7 @@ Ba lượt nền khớp toàn bộ 48 quan hệ trong 897,174 giây, 856,800 gi�
 
 Đã khôi phục block.json, cấu hình cụm, đầu vào, operations.jsonl và dữ liệu dở dang. Đã đối chiếu mã băm của chín gói cũ với bản trên máy. Sáu cặp đầu đạt kiểm tra dữ liệu, tổng số lần thử chính giảm từ 2.838 còn 180 (93,66%), trung vị giảm thời gian toàn nhánh 80,20%. Chưa có ca đối chứng trong sáu cặp, chưa đủ một vòng và chưa có hai lượt đọc nhãn độc lập. Kết quả chỉ mô tả sáu cặp này.
 
-**Trước khi đo tiếp**, xử lý ca 07 (chỉ số 6, online-boutique/extra-peer). Máy dừng trong lượt toàn ma trận sau khi S2 đã chạy. Tệp chụp sau khởi động khớp chính sách lỗi app-adservice, chưa trở về nền. Trong TeaStore còn 32 Pod mang tiền tố npg-bc4f6d446f1e-. Phải xác minh quyền sở hữu Pod, khôi phục chính sách chuẩn, dọn riêng Pod của lượt bị ngắt và kiểm tra lại nền trước khi đo. Còn 84 vị trí, gồm ca này. Không dùng kết quả lẻ của S2 để ghép với một lần đo khác.
+**Tình trạng trước khi khôi phục**. Cần xử lý ca 07 (chỉ số 6, online-boutique/extra-peer). Máy dừng trong lượt toàn ma trận sau khi S2 đã chạy. Tệp chụp sau khởi động khớp chính sách lỗi app-adservice, chưa trở về nền. Trong TeaStore còn 32 Pod mang tiền tố npg-bc4f6d446f1e-. Phải xác minh quyền sở hữu Pod, khôi phục chính sách chuẩn, dọn riêng Pod của lượt bị ngắt và kiểm tra lại nền trước khi đo. Tại thời điểm đó còn 84 vị trí, gồm ca này. Không dùng kết quả lẻ của S2 để ghép với một lần đo khác.
 
 ### Tái lập sau khôi phục
 
