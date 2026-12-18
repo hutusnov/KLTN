@@ -47,3 +47,11 @@ class DemoTests(unittest.TestCase):
         with patch("scripts.demo_thesis.read", side_effect=altered), redirect_stdout(out):
             s2_totals()
         self.assertIn("17/18, 17/18, 17/18, 17/18, 17/18", out.getvalue())
+
+    def test_medium_summary(self):
+        from scripts.demo_thesis import medium_totals
+        out = StringIO()
+        with redirect_stdout(out):
+            medium_totals()
+        for expected in ("80,20%", "93,85%", "8 lượt thiếu quyền", "2 lượt thừa quyền"):
+            self.assertIn(expected, out.getvalue())

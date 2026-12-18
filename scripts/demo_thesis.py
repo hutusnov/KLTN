@@ -254,7 +254,40 @@ def s2_totals():
     print("  Cùng 18 ca lặp lại. Đối chiếu tĩnh không thay thế rà soát nhãn độc lập.")
     print("  Qua năm vòng, S2 chỉ chọn 4/48 quan hệ khác nhau trên hai dịch vụ đích.")
     print("  Một quan hệ có thể cần nhiều lần kết nối giữa các bản sao Pod.")
+    medium_totals()
     return example_rows
+
+
+def medium_totals():
+    from collections import Counter
+    from math import isclose
+
+    first = read(DOCS / "s2-medium-fragments.json")["fragments"]
+    second = read(DOCS / "s2-medium-06-09.json")["pairs"]
+    expected = read(DOCS / "s2-direction-counts.json")["medium"]
+    cases, directions = set(), Counter()
+    print("\nS2 quy mô vừa | Phát lại số liệu đã lưu, tách riêng hai đợt")
+    for i, rows in enumerate((first, second), 1):
+        full = selected = 0
+        reductions = []
+        for row in rows:
+            key = row.get("case") or row["key"]
+            check(key not in cases and row["referenceDrift"] == row["selectedDrift"], "Medium case mismatch")
+            cases.add(key)
+            directions.update(row["referenceDrift"].values())
+            wall = row["strategyWallSeconds"]
+            reduction = 100 * (1 - wall["change-aware"] / wall["full-matrix"])
+            check(isclose(reduction, row["timeReductionPct"], abs_tol=1e-8), "Medium timing")
+            reductions.append(reduction)
+            full += row["attempts"]["full-matrix"]
+            selected += row["attempts"]["change-aware"]
+        print(f"  Đợt {i} gồm {len(rows)} cặp, {full} → {selected} lần thử chính."
+              f" Trung vị giảm thời gian {median(reductions):.2f}%".replace(".", ","))
+    check(len(cases) == expected["slots"] == expected["distinctCases"]
+          and directions == expected["sameDirectionHits"] and expected["controlSlots"] == 0,
+          "Medium counts changed")
+    print(f"  Cùng phát hiện {directions['under-permission']} lượt thiếu quyền và"
+          f" {directions['over-permission']} lượt thừa quyền. Chưa có ca đối chứng trong hai đợt này.")
 
 
 def s2_case(path):

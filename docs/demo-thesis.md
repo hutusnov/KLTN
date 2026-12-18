@@ -109,3 +109,7 @@ Mở Demo-RQ1.cmd trong gói đã tạo với tùy chọn `--ec2`. Có thể dù
 4. Giới hạn quan trọng là 16 sai lệch chỉ tập trung ở bốn quan hệ. Nhãn chưa được hai người rà soát độc lập. Vòng minh họa đã nằm trong 180 cặp EC2, không cộng thêm vào tổng.
 
 Khi chuyển sang Demo-RQ2.cmd, giải thích rằng lần này câu hỏi là có thể giảm bao nhiêu lần thử và thời gian khi chỉ kiểm tra các quan hệ có khả năng chịu ảnh hưởng.
+
+## Đọc số liệu quy mô vừa trong Demo-RQ2.cmd
+
+Bản ngày 18/12 minh họa 10 cặp của hai đợt đầu ở quy mô vừa. Đợt đầu có bốn ca TeaStore, hai ca Online Boutique. Đợt sau có một ca TeaStore, ba ca Online Boutique. Không dùng chênh lệch giữa hai trung vị để kết luận thuật toán đã cải thiện theo thời gian. Hai đợt đều dùng cùng chiến lược và đều chưa có ca đối chứng. Phần này đọc dữ liệu đã tổng hợp, không gửi kết nối mới tới cụm.
