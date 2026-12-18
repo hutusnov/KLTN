@@ -7,6 +7,19 @@
 | TeaStore | 21 | 20 | teastore-auth |
 | Online Boutique | 27 | 27 | adservice |
 
+## Quy mô vừa, vòng 1 ngày 18/12/2026
+
+Đã chạy lại NP-Guard v1.4.4 trên cấu hình nền và 18 cấu hình sau thay đổi ở quy mô vừa. Dữ liệu thực thi lấy từ [bốn đợt đo đã lưu](s2-medium-r1.md), chỉ dùng kết quả toàn ma trận. Trên 47/48 quan hệ có thể đối chiếu, cấu hình nền không có sai lệch và [18/18 ca](npguard-medium-r1.json) trùng tập quan hệ sai lệch lẫn chiều sai lệch. Có 12 ca thiếu quyền, 4 ca thừa quyền và 2 ca đối chứng khớp. Quan hệ tự kết nối TeaStore r008 bị loại khỏi so sánh và không có sai lệch trong dữ liệu thực thi.
+
+Việc tăng số bản sao giữ nguyên 18 thay đổi chính sách. Đây là phép kiểm tra lại trên quy mô khác với cùng hai ứng dụng. Chưa có bằng chứng về lợi thế phát hiện thêm lỗi của thăm dò trong tập này. Nhãn RQ1 vẫn sơ bộ.
+
+Dùng thư mục đầu ra mới và bốn thư mục dữ liệu đã giải nén theo thứ tự chỉ số 0–5, 6–9, 10–13, 14–17. Gói cục bộ `NetPolGuard-NPGuard-medium-R1-1812.zip` có SHA-256 `4e40365c160e8e7fa7bcc4512a7c568ec1ba0837e2caf8969d99309c9168a8ad`. Tệp metadata.json ghi mã băm công cụ, mã nguồn và các tệp đầu vào, đầu ra. Trường runtimeExecuted bằng false vì bước này dùng lại dữ liệu cụm.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.compare_npguard ./netpolicy.exe medium-new --profile medium --medium-blocks recovered/out m06/out m10/out m14/out
+~~~
+
 ## Phương pháp
 
 Dùng [NP-Guard netpol-analyzer v1.4.4, mục List command](https://github.com/np-guard/netpol-analyzer/blob/v1.4.4/README.md#list-command). Lệnh list liệt kê kết nối được phép và loại kết nối nội bộ cùng thành phần. Vì vậy, loại TeaStore r008 từ teastore-recommender đến chính thành phần này khỏi cả hai phía khi đối chiếu. Online Boutique r008 vẫn được giữ. Phép đo gốc vẫn gồm đủ 48 quan hệ. Đây là nguồn tài liệu phần mềm, không phải bài báo.

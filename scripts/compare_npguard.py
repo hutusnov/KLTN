@@ -50,15 +50,32 @@ def compare_runtime(predicted):
     path = ROOT.parent / "docs/experiments/s2-small-r1/pairs.csv"
     with path.open(encoding="utf8") as f:
         rows = list(csv.DictReader(f))
+    return path, compare_rows(predicted, rows)
+
+
+def medium_rows(plan, roots):
+    from scripts.s2_matched_round import slots
+    from scripts.summarize_s2 import collect
+
+    blocks = [collect(plan, [root], recovered=[root] if i == 0 else [])
+              for i, root in enumerate(roots)]
+    pairs = slots([p for block in blocks for p in block["pairs"]])
+    return [dict(case=pairs[i]["key"], referenceDrift=json.dumps(pairs[i]["referenceDrift"], sort_keys=True))
+            for i in range(18)]
+
+
+def compare_rows(predicted, rows):
     check(len(rows) == len(predicted) and {r["case"] for r in rows} == predicted.keys(), "Case mismatch")
     results = []
     for row in rows:
         key = row["case"]
         static = predicted[key]
         observed = json.loads(row["referenceDrift"])
-        observed.pop("teastore/r008", None)
+        excluded = observed.pop("teastore/r008", None)
         results.append(dict(case=key, static=static, fullMatrix=observed, agrees=static == observed))
-    return path, results
+        if excluded is not None:
+            results[-1]["excludedTeaStoreR008"] = excluded
+    return results
 
 
 def compare_model(plan, predicted, rows, excluded):
@@ -83,7 +100,8 @@ def compare_model(plan, predicted, rows, excluded):
     return results
 
 
-def run(binary, dest, profile="small"):
+def run(binary, dest, profile="small", medium_blocks=None):
+    check((profile == "medium") == bool(medium_blocks), "Medium requires four runtime blocks only for medium")
     plan = prepare(profile)
     dest.mkdir()
     excluded = [app + "/" + r["id"] for app, data in plan["inputs"].items()
@@ -114,6 +132,11 @@ def run(binary, dest, profile="small"):
     predicted = {key: analyze(key.replace("/", "_"), case["after"]) for key, case in plan["cases"].items()}
     if profile == "small":
         path, results = compare_runtime(predicted)
+    elif profile == "medium":
+        path = dest / "reference.json"
+        rows = medium_rows(plan, medium_blocks)
+        path.write_text(json.dumps(rows, indent=2), encoding="utf8")
+        results = compare_rows(predicted, rows)
     else:
         path = ROOT.parent / "docs/experiments/rq2-pilot.csv"
         with path.open(encoding="utf8") as stream:
@@ -130,6 +153,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=["small", "extended-small", "extended-medium"], default="small")
+    parser.add_argument("--profile", choices=["small", "medium", "extended-small", "extended-medium"], default="small")
+    parser.add_argument("--medium-blocks", type=Path, nargs=4)
     args = parser.parse_args()
-    run(args.binary.resolve(strict=True), args.output, args.profile)
+    run(args.binary.resolve(strict=True), args.output, args.profile, args.medium_blocks)

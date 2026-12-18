@@ -1,8 +1,19 @@
 import unittest
-from scripts.compare_npguard import permits, project
+from scripts.compare_npguard import compare_rows, permits, project
 
 
 class StaticComparisonTests(unittest.TestCase):
+    def test_only_teastore_self_relation_excluded(self):
+        row = dict(case="a", referenceDrift='{"teastore/r008":"over","online-boutique/r008":"under"}')
+        result, = compare_rows({"a": {"online-boutique/r008": "under"}}, [row])
+        self.assertTrue(result["agrees"])
+        self.assertEqual(result["excludedTeaStoreR008"], "over")
+        self.assertFalse(compare_rows({"a": {"online-boutique/r008": "over"}}, [row])[0]["agrees"])
+
+    def test_duplicate_reference(self):
+        with self.assertRaises(ValueError):
+            compare_rows({"a": {}, "b": {}}, [dict(case="a", referenceDrift="{}")] * 2)
+
     def test_tcp_ports_and_unknown_format(self):
         self.assertTrue(permits("TCP 80,8080-8082", 8081))
         self.assertFalse(permits("UDP 8080", 8080))
