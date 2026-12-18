@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 from ..diff import compare
 from ..runtime.audit import replay as replay_raw
@@ -59,7 +60,8 @@ def verdict(before, after, target):
             'completeEvidence': qualified(before) and qualified(after)}
 
 
-def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
+def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, *, probe_timeout=900):
+    require(type(probe_timeout) is int and probe_timeout > 0, 'Expected positive probe timeout in seconds')
     proposal, tam, controls = map(load_document, (proposal_path, tam_path, controls_path))
     before_policy, after_policy = validate_proposal(proposal, tam)
     ns = before_policy['metadata']['namespace']
@@ -80,18 +82,25 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
               'startedAt': datetime.now(timezone.utc).isoformat(), 'context': context,
               'namespace': ns, 'targetRelationId': proposal['targetRelationId'],
               'candidateSha256': proposal['afterSha256'], 'apiAccepted': False,
+              'probeTimeoutSeconds': probe_timeout,
               'restored': False, 'restoredStateProbed': False, 'restoredStateMatches': False}
     touched, original = False, None
 
     def execute(args, name, document=None, timeout=90, allow_drift=False):
+        started = time.monotonic()
+        timed_out = False
         try:
             response = subprocess.run(args, input=json.dumps(document) if document else None,
                 capture_output=True, text=True, encoding='utf-8', timeout=timeout)
             code, stdout, stderr = response.returncode, response.stdout, response.stderr
         except (OSError, subprocess.TimeoutExpired) as exc:
+            timed_out = isinstance(exc, subprocess.TimeoutExpired)
             code, stdout, stderr = 124, '', str(exc)
+            if timed_out and allow_drift:
+                result['probeCleanupUnconfirmed'] = True
         (out / (name + '.txt')).write_text(stdout + '\n' + stderr, encoding='utf-8')
-        commands.append({'step': name, 'exitCode': code})
+        commands.append({'step': name, 'exitCode': code, 'timeoutSeconds': timeout,
+                         'timedOut': timed_out, 'elapsedSeconds': round(time.monotonic() - started, 6)})
         require(code in ((0, 1) if allow_drift else (0,)), name + ' failed')
         return stdout
 
@@ -105,7 +114,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output):
         execute([sys.executable, '-m', 'netpolguard', 'probe', '--tam', str(out / 'tam.json'),
                  '--controls', str(out / 'controls.json'), '--context', context, '--kubeconfig', kubeconfig,
                  '--strategy', 'full-matrix', '--output', str(out / name), '--attempts', '3'],
-                'probe-' + name, timeout=900, allow_drift=True)
+                'probe-' + name, timeout=probe_timeout, allow_drift=True)
         report = load_document(out / name / 'report.json', max_bytes=64 * 1024 * 1024)
         oam = load_document(out / name / 'oam.json', max_bytes=64 * 1024 * 1024)
         replay_measurement(report, oam, tam, proposal, runs, commands[-1]['exitCode'], name)

@@ -83,10 +83,15 @@ def audit(case, folder, source, method, extended):
     if extended:
         stages["restored"] = target
     runs = set()
+    windows = {}
     for stage in stages:
         directory = folder / stage
         oam = read(directory / "oam.json")
         raw = read(directory / "evidence.json")
+        intervals = [(datetime.fromisoformat(x["startedAt"].replace("Z", "+00:00")),
+                      datetime.fromisoformat(x["endedAt"].replace("Z", "+00:00"))) for x in raw["samples"]]
+        check(intervals and all(a.tzinfo and b.tzinfo and a <= b for a, b in intervals), directory)
+        windows[stage] = round((max(b for _, b in intervals) - min(a for a, _ in intervals)).total_seconds(), 3)
         rebuilt = to_oam(tam, raw, oam["config"])
         check(rebuilt == oam, f"Raw observations differ at {directory}")
         replay_measurement(read(directory / "report.json"), rebuilt, tam, q, runs,
@@ -97,7 +102,7 @@ def audit(case, folder, source, method, extended):
             measurements[key] = observe(folder.parent / key, tam, expect)
     elapsed = datetime.fromisoformat(v["finishedAt"]) - datetime.fromisoformat(v["startedAt"])
     return dict(case=case, method=method, startedAt=v["startedAt"], verificationSeconds=round(
-        elapsed.total_seconds(), 3), relations=len(tam["relations"]), observations=measurements,
+        elapsed.total_seconds(), 3), relations=len(tam["relations"]), observations=measurements, sampleSpanSeconds=windows,
         target=target, apiAccepted=v["apiAccepted"], fixed=v["targetFixed"], newDrift=v["newDrift"],
         restoredPolicy=v["restored"], rollbackProbed=extended, humanReviewRequired=True,
         bindings={k: q[k] for k in ("beforeSha256","afterSha256","tamSha256","oamSha256")})

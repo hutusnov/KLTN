@@ -124,7 +124,27 @@ class RemediationTests(unittest.TestCase):
         after['summary']['inconclusive'] = 1
         self.assertFalse(verdict(before, after, 'target')['completeEvidence'])
 
-    def exercise_verifier(self, restore_fails=False, after_fails=False, marked=True, rollback=None):
+    def test_timeout_rejects_candidate_and_preserves_rollback(self):
+        for stage in ('before', 'after', 'restored'):
+            with self.subTest(stage=stage):
+                result, changes = self.exercise_verifier(rollback='timeout-' + stage, probe_timeout=1200)
+                self.assertFalse(result['accepted'])
+                self.assertTrue(result['probeCleanupUnconfirmed'])
+                self.assertEqual(result['probeTimeoutSeconds'], 1200)
+                timed, = [c for c in result['commands'] if c['timedOut']]
+                self.assertEqual(timed['step'], 'probe-' + stage)
+                self.assertEqual(timed['timeoutSeconds'], 1200)
+                self.assertGreaterEqual(timed['elapsedSeconds'], 0)
+                self.assertEqual(len(changes), 0 if stage == 'before' else 2)
+                self.assertEqual(result['restored'], stage != 'before')
+                self.assertEqual(result['restoredStateMatches'], stage == 'after')
+
+    def test_invalid_probe_timeout_before_io(self):
+        for value in (0, -1, True, 1.5):
+            with self.assertRaisesRegex(ValueError, 'positive probe timeout'):
+                verify(None, None, None, None, None, None, probe_timeout=value)
+
+    def exercise_verifier(self, restore_fails=False, after_fails=False, marked=True, rollback=None, probe_timeout=900):
         ns = 'npg-remediation-test'
         tam = deepcopy(self.tam)
         for workload in tam['workloads']:
@@ -141,6 +161,10 @@ class RemediationTests(unittest.TestCase):
             nonlocal state
             if 'probe' in args:
                 path = Path(args[args.index('--output') + 1])
+                self.assertEqual(kwargs['timeout'], probe_timeout)
+                if rollback == 'timeout-' + path.name:
+                    import subprocess
+                    raise subprocess.TimeoutExpired(args, probe_timeout)
                 if after_fails and path.name == 'after':
                     return SimpleNamespace(returncode=3, stdout='', stderr='probe infrastructure failure')
                 if path.name == 'after' and rollback in ('annotation', 'recreated', 'changed-spec'):
@@ -229,7 +253,7 @@ class RemediationTests(unittest.TestCase):
                 (root / (name + '.json')).write_text(json.dumps(value))
             with patch('netpolguard.remediation.verify.subprocess.run', side_effect=execute):
                 result = verify(root / 'proposal.json', root / 'tam.json', root / 'controls.json',
-                                'lab', 'lab-config', root / 'result')
+                                'lab', 'lab-config', root / 'result', probe_timeout=probe_timeout)
             self.assertTrue((root / 'result/verification.json').exists())
         return result, mutations
 

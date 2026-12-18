@@ -250,3 +250,16 @@ Khi chạy lại lệnh audit_remediation_history ở trên, nhóm đã kiểm t
 Hàm replay trong runtime/audit.py kiểm tra phạm vi toàn ma trận, trạng thái danh sách Pod và biên nhận thu hồi Pod thăm dò, sau đó dựng lại OAM từ mẫu kết nối và tham số trong evidence.json. Kết quả của sáu lượt trùng [bảng tổng hợp đã lưu](rq3-history.json). Bốn lượt đầu không có phép đo sau hoàn tác. Một thư mục trước sửa của phiên 44004421617 có thể đọc lại riêng nhưng không đủ cặp trước và sau, nên không bổ sung vào sáu lượt trên.
 
 Từ phiên bản này, bộ kiểm chứng chạy lại bước trên ở từng giai đoạn before, after và restored. Trường rawReplays của verification.json lưu mã từng lượt dựng lại thành công. Khi sửa riêng điều kiện đối chứng trong mẫu gốc của một giai đoạn và giữ nguyên báo cáo cùng OAM, bộ kiểm thử từ chối đề xuất ở cả ba tình huống mô phỏng. Chưa có lượt áp dụng bản vá mới trên cụm với thay đổi này.
+
+## Thời gian xác minh và xử lý hết giờ
+
+Trường sampleSpanSeconds trong [bảng kết quả](rq3-history.json) tính từ thời điểm bắt đầu mẫu kết nối đầu tiên đến khi kết thúc mẫu cuối cùng của từng lượt. Chương trình audit_remediation_history đọc trực tiếp startedAt và endedAt của samples trong evidence.json. Tổng cộng có 14 lượt trong sáu lần xác minh. Bốn lần ở bộ phát triển chỉ có hai lượt mỗi lần.
+
+| Ứng dụng | Trước sửa (giây) | Sau sửa (giây) | Sau hoàn tác (giây) | Toàn bộ xác minh (giây) |
+|---|---:|---:|---:|---:|
+| TeaStore | 279,791 | 273,863 | 280,115 | 950,538 |
+| Online Boutique | 358,206 | 365,053 | 358,880 | 1.212,295 |
+
+Ba cột đầu gồm khoảng nghỉ giữa các mẫu, chưa bao gồm thời gian chuẩn bị và dọn dẹp ngoài khoảng lấy mẫu. Cột cuối gồm cả ba lượt, thao tác với Kubernetes API và các bước kiểm tra. Mặc định 900 giây áp dụng riêng cho từng lệnh thăm dò. Không thể lấy tổng thời gian xác minh để kết luận một lệnh đã vượt hạn. Các lượt cũ dùng 63 mẫu trên TeaStore và 81 mẫu trên Online Boutique mỗi lượt. Không suy ra giới hạn phù hợp cho cấu hình có số bản sao khác từ các lượt này.
+
+Từ bản cập nhật này, lệnh verify nhận --probe-timeout theo giây. Tệp verification.json ghi probeTimeoutSeconds và thời gian thực thi từng lệnh trong commands. Nếu lệnh thăm dò hết giờ, timedOut và probeCleanupUnconfirmed được đặt thành true. Cần kiểm tra Pod thăm dò còn lại trước khi chạy tiếp. Hết giờ ở bước trước sửa sẽ ngăn áp bản vá. Hết giờ sau sửa vẫn dẫn tới nỗ lực hoàn tác. Nếu hết giờ khi kiểm tra sau hoàn tác, việc trả lại cấu hình chưa đủ để xác nhận kết nối đã trở về trạng thái ban đầu. Cả ba tình huống đều bị loại khỏi nhóm bản vá thành công. Các tình huống hết giờ được kiểm thử bằng mô phỏng.

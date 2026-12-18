@@ -21,6 +21,8 @@ def main(argv=None):
     parser.add_argument('--policy')
     parser.add_argument('--relation')
     parser.add_argument('--response', help='Model response JSON containing explanation and policy')
+    parser.add_argument('--probe-timeout', type=int, default=900,
+                        help='Seconds per full-matrix verification command, including readiness and cleanup')
     parser.add_argument('--proposal')
     parser.add_argument('--controls')
     parser.add_argument('--context')
@@ -31,7 +33,8 @@ def main(argv=None):
         if args.action == 'verify':
             if not all((args.proposal, args.controls, args.context, args.kubeconfig)):
                 parser.error('verify requires proposal, controls, context and kubeconfig')
-            result = verify(args.proposal, args.tam, args.controls, args.context, args.kubeconfig, args.output)
+            result = verify(args.proposal, args.tam, args.controls, args.context, args.kubeconfig, args.output,
+                            probe_timeout=args.probe_timeout)
             print(json.dumps(result, indent=2))
             return result['exitCode']
         if not all((args.oam, args.policy, args.relation)):
