@@ -70,7 +70,7 @@ class LabAcceptanceTests(unittest.TestCase):
                 path.write_text(json.dumps(doc))
                 self.assertFalse(lab.assess_case('baseline', 0, path)['passed'])
 
-    def run_lab(self, output, mode):
+    def run_lab(self, output, mode, extra=()):
         def execute(command, **kwargs):
             if 'netpolguard.runtime.preflight' in command and mode == 'preflight':
                 return Mock(returncode=3, stdout='', stderr='not ready')
@@ -80,6 +80,8 @@ class LabAcceptanceTests(unittest.TestCase):
                     raise subprocess.TimeoutExpired(command, 600, output=b'partial evidence', stderr=b'timed out')
                 path.mkdir()
                 case = path.name
+                if case == 'baseline' and mode == 'bad-pr':
+                    case = 'blocked'
                 if case == 'restored':
                     case = 'open' if mode == 'drift' else 'baseline'
                 doc = report_for(case)
@@ -94,7 +96,7 @@ class LabAcceptanceTests(unittest.TestCase):
             return Mock(returncode=0, stdout='', stderr='')
         self.baseline_calls = 0
         with patch.object(lab.subprocess, 'run', side_effect=execute) as run, redirect_stdout(io.StringIO()):
-            code = lab.main(['--context', 'lab', '--kubeconfig', 'explicit.config', '--output', str(output)])
+            code = lab.main(['--context', 'lab', '--kubeconfig', 'explicit.config', '--output', str(output), *extra])
         return code, run
 
     def test_preflight_failure_never_changes_cluster(self):
@@ -144,3 +146,23 @@ class LabAcceptanceTests(unittest.TestCase):
                 self.assertTrue(report['restoredBaselineProbed'])
                 self.assertEqual(report['restoreCheck']['passed'], mode == 'success')
                 self.assertEqual(code, int(mode != 'success'))
+
+    def test_bad_pr_recovers_with_controller_policy_but_still_fails(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            trusted = root / 'approved.yaml'
+            trusted.write_bytes((lab.ROOT / 'examples/runtime/baseline.yaml').read_bytes())
+            sha = hashlib.sha256(trusted.read_bytes()).hexdigest()
+            out = root / 'output'
+            code, run = self.run_lab(out, 'bad-pr', ['--restore-policy', str(trusted), '--restore-sha256', sha])
+            report = json.loads((out / 'verification.json').read_bytes())
+            self.assertEqual(code, 1)
+            self.assertEqual(report['failure'], 'Unexpected result for baseline')
+            self.assertTrue(report['restoreCheck']['passed'])
+            self.assertFalse(report['passed'])
+            self.assertEqual(report['restorePolicySha256'], sha)
+            applied = [c.args[0][-1] for c in run.call_args_list if 'apply' in c.args[0]]
+            self.assertEqual(applied[-2], 'examples/runtime/baseline.yaml')
+            self.assertEqual(applied[-1], str(out / 'controller-baseline.yaml'))
+            self.assertEqual(Path(applied[-1]).read_bytes(), trusted.read_bytes())

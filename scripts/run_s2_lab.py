@@ -1,5 +1,6 @@
 """Run real cluster cases with explicit readiness and fail-closed acceptance."""
 import argparse
+import hashlib
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -77,12 +78,12 @@ def assess_case(case, code, path):
     return check
 
 
-def assess_restore(root, code):
+def assess_restore(root, code, completed=EXPECTED):
     result = assess_case("baseline", code, root / "restored/report.json")
     result["case"] = "restored"
     try:
         ids = [json.loads((root / name / "report.json").read_text(encoding="utf8"))["runId"]
-               for name in (*EXPECTED, "restored")]
+               for name in (*completed, "restored")]
         if not all(isinstance(x, str) and x.strip() for x in ids) or len(set(ids)) != len(ids):
             raise ValueError("Duplicate measurement")
     except (OSError, KeyError, TypeError, ValueError):
@@ -95,7 +96,16 @@ def main(argv=None):
     parser.add_argument("--context", required=True)
     parser.add_argument("--kubeconfig", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--restore-policy", type=Path)
+    parser.add_argument("--restore-sha256")
     args = parser.parse_args(argv)
+    if (args.restore_policy is None) != (args.restore_sha256 is None):
+        parser.error("Specify both restore policy and digest")
+    restore_path = "examples/runtime/baseline.yaml"
+    if args.restore_policy is not None:
+        restore_path = str(args.restore_policy.resolve())
+        if hashlib.sha256(Path(restore_path).read_bytes()).hexdigest() != args.restore_sha256:
+            parser.error("Controller restore policy digest mismatch")
     if not args.context.strip():
         parser.error("context must be non-empty")
     out = Path(args.output).resolve()
@@ -137,6 +147,7 @@ def main(argv=None):
                 "probe-" + case, 600)
 
     restore_check = None
+    completed = []
     try:
         if execute([sys.executable, "-m", "netpolguard.runtime.preflight", "--context", args.context,
                     "--kubeconfig", args.kubeconfig, "--output", str(out / "preflight")], "preflight", 100):
@@ -151,6 +162,7 @@ def main(argv=None):
             if execute(kube + ["apply", "-f", "examples/runtime/" + case + ".yaml"], "apply-" + case):
                 raise RuntimeError("Policy apply failed")
             code = probe(case)
+            completed.append(case)
             checks.append(assess_case(case, code, out / case / "report.json"))
             if not checks[-1]["passed"]:
                 raise RuntimeError("Unexpected result for " + case)
@@ -158,19 +170,30 @@ def main(argv=None):
         failure = str(exc)
     finally:
         if touched:
-            restored = execute(kube + ["apply", "-f", "examples/runtime/baseline.yaml"], "restore-baseline") == 0
+            try:
+                if args.restore_policy is not None:
+                    raw = Path(restore_path).read_bytes()
+                    if hashlib.sha256(raw).hexdigest() != args.restore_sha256:
+                        raise ValueError("Controller restore policy changed")
+                    copy = out / "controller-baseline.yaml"
+                    with copy.open("xb") as stream:
+                        stream.write(raw)
+                    restore_path = str(copy)
+                restored = execute(kube + ["apply", "-f", restore_path], "restore-baseline") == 0
+            except (OSError, ValueError) as exc:
+                failure = failure or str(exc)
             if not restored and failure is None:
                 failure = "Baseline restoration failed"
-            if restored and failure is None and len(checks) == len(EXPECTED):
-                restore_check = assess_restore(out, probe("restored"))
+            if restored and completed and (failure is None or args.restore_policy is not None):
+                restore_check = assess_restore(out, probe("restored"), completed)
                 if not restore_check["passed"]:
-                    failure = "Restored baseline connectivity not confirmed"
+                    failure = failure or "Restored baseline connectivity not confirmed"
             execute(kube + ["get", "pods", "-n", "kltn-s2", "-o", "json"], "pods-after")
         passed = (failure is None and restored and restore_check is not None and restore_check["passed"]
                   and len(checks) == len(EXPECTED) and all(c["passed"] for c in checks))
         report = {"startedAt": started, "timeUTC": datetime.now(timezone.utc).isoformat(),
                   "python": platform.python_version(), "context": args.context, "steps": records, "checks": checks,
-                  "baselineRestoreSucceeded": restored, "restoredBaselineProbed": restore_check is not None,
+                  "restorePolicySha256": args.restore_sha256, "baselineRestoreSucceeded": restored, "restoredBaselineProbed": restore_check is not None,
                   "restoreCheck": restore_check,
                   "failure": failure, "passed": passed, "exitCode": 0 if passed else 1}
         (out / "verification.json").write_text(json.dumps(report, indent=2), encoding="utf-8")

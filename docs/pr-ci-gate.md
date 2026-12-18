@@ -55,6 +55,14 @@ Ví dụ, ở [PR số 2](https://github.com/hutusnov/KLTN/pull/2), mã điều 
 
 Khi PR chỉ sửa chính sách bên ngoài examples/runtime, trạng thái thành công của bộ ca mẫu không xác nhận ứng dụng đó vẫn đáp ứng TAM. Chưa chạy quy trình mới trên GitHub Actions. Việc ghi phạm vi đầu vào không thay đổi tiêu chí đánh giá kết nối.
 
+## Khôi phục khi chính sách nền của PR gây lỗi
+
+Trong bộ regression trên lab CI, lần kiểm tra đầu áp dụng examples/runtime/baseline.yaml của commit PR. Khi kết thúc, chương trình áp dụng bản baseline.yaml từ mã điều phối đã được người vận hành chọn. Cần chạy quy trình từ phiên bản điều phối tin cậy. Nếu mã điều phối trùng mã PR thì hai bản có thể giống nhau. Cơ chế này dành cho các thay đổi quy tắc của cùng chính sách api-ingress trong kltn-s2. Việc áp dụng lại một tệp không xóa tài nguyên khác do PR tạo, cũng không khôi phục toàn bộ trạng thái cụm.
+
+Gói bằng chứng giữ runtime/controller-baseline.yaml và trường restorePolicySha256 trong runtime/verification.json. Khi xét trạng thái thành công, cổng đối chiếu bản lưu với nội dung từ mã điều phối, kiểm tra mã băm và kiểm tra tệp trong gói xuất. Chạy trực tiếp run_s2_lab.py mà không truyền cặp tham số --restore-policy và --restore-sha256 vẫn dùng chính sách trong thư mục hiện tại.
+
+Trong kiểm thử mô phỏng, khi lần đo nền cho thấy frontend bị chặn, chương trình dừng các ca tiếp theo, áp dụng bản điều phối rồi thăm dò lại. Kết quả restoreCheck.passed cho biết lần đo khôi phục riêng có đạt hay không. Bộ kiểm thử vẫn thất bại vì PR đã làm mất kết nối. Báo cáo tổng hợp chỉ xác nhận đầy đủ chuỗi khôi phục khi có đủ bốn lượt đo. Chưa kiểm chứng đường khôi phục này trên cụm thật.
+
 ## Giới hạn
 
 Tính đúng của TAM vẫn cần con người xem xét. Bộ kiểm thử không thay thế review mã.

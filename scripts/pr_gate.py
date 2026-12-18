@@ -143,6 +143,14 @@ def archive_matches(evidence):
         for name in ('tam', 'oam', 'report')
     }
     try:
+        verification = read(evidence / 'evidence/runtime/verification.json')
+        if 'restorePolicySha256' in verification:
+            key = 'runtime/controller-baseline.yaml'
+            trusted = (Path(__file__).resolve().parents[1] / 'examples/runtime/baseline.yaml').read_bytes()
+            if ((evidence / 'evidence' / key).read_bytes() != trusted
+                    or verification['restorePolicySha256'] != hashlib.sha256(trusted).hexdigest()):
+                return False
+            required.add(key)
         if archive.stat().st_size != receipt.get('bytes'):
             return False
         with archive.open('rb') as stream:
@@ -182,6 +190,9 @@ def decision(outcome, current_sha, metadata, evidence):
         summary = build(evidence, 'runtime')
         if summary.get('source', {}).get('commit') != current_sha:
             return 'error', 'Runtime evidence missing or bound to a different commit'
+        if 'fixtureScope' in metadata and not read(
+                evidence / 'evidence/runtime/verification.json').get('restorePolicySha256'):
+            return 'failure', 'Missing controller policy recovery evidence'
         if summary['suiteAccepted']:
             if not replay_suite(evidence):
                 return 'failure', 'Missing or inconsistent TAM/OAM evidence for the runtime suite'

@@ -165,7 +165,15 @@ def execute_lab(instance_id, suite='regression'):
     runner = 'run_remediation_lab.py' if suite.startswith('remediation') else 'run_s2_lab.py'
     destination = REMOTE + '/runtime/remediation' if suite.startswith('remediation') else REMOTE + '/runtime'
     extra = ' --proposals examples/runtime/model-proposals' if suite == 'remediation-model' else ''
+    recovery = ""
+    if suite == "regression":
+        baseline = (ROOT / "examples/runtime/baseline.yaml").read_bytes()
+        sha = hashlib.sha256(baseline).hexdigest()
+        encoded = base64.b64encode(baseline).decode()
+        recovery = f"printf '%s' '{encoded}' | base64 -d > {REMOTE}/controller-baseline.yaml"
+        extra = f" --restore-policy {REMOTE}/controller-baseline.yaml --restore-sha256 {sha}"
     command = f'''set -eu
+{recovery}
 cd {REMOTE}/source
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock > {REMOTE}/install.log 2>&1

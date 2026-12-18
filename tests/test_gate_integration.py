@@ -80,6 +80,22 @@ class GateIntegration(unittest.TestCase):
         save(self.root / "export-verified.json", dict(bytes=self.archive.stat().st_size,
              sha256=hashlib.sha256(self.archive.read_bytes()).hexdigest()))
 
+    def test_controller_policy_must_match_even_after_repacking(self):
+        approved = Path(__file__).resolve().parents[1] / "examples/runtime/baseline.yaml"
+        path = self.runtime / "controller-baseline.yaml"
+        verification = self.runtime / "verification.json"
+        data = json.loads(verification.read_bytes())
+        for content, expected in ((approved.read_bytes(), "success"),
+                                  (approved.with_name("blocked.yaml").read_bytes(), "failure")):
+            path.write_bytes(content)
+            data["restorePolicySha256"] = hashlib.sha256(content).hexdigest()
+            save(verification, data)
+            with tarfile.open(self.archive, "w:gz") as tar:
+                tar.add(self.runtime, arcname="runtime")
+            save(self.root / "export-verified.json", dict(bytes=self.archive.stat().st_size,
+                 sha256=hashlib.sha256(self.archive.read_bytes()).hexdigest()))
+            self.assertEqual(self.state(), expected)
+
     def test_export_required_and_consistent(self):
         path = self.runtime / "verification.json"
         original = path.read_bytes()
