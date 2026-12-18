@@ -71,3 +71,21 @@ python -m scripts.compare_scale_reviews ../../NetPolGuard-RQ1-review phan-hoi-1 
 Mỗi ứng dụng có số ô đồng thuận (agreed), danh sách cần xử lý (unresolved), cờ rà soát (flags) và mã băm phản hồi (responseHashes). Tổng số ô đồng thuận và chưa giải quyết phải bằng 189 cho TeaStore và 243 cho Online Boutique. Mỗi ô chỉ tính một lần dù cả hai phiếu cùng sai chiều.
 
 Nếu TAM yêu cầu cho phép, sai lệch chỉ có thể là thiếu quyền. Nếu TAM yêu cầu từ chối, sai lệch chỉ có thể là thừa quyền. Khi gặp nhãn trái với hướng này, công cụ ghi cờ direction, giữ cả hai câu trả lời và chỉ ra phiếu cần kiểm tra trong incompatible. Chiều hợp lệ chưa chứng minh chính sách thực sự gây sai lệch. Hai người cần đối chiếu lập luận về chính sách và ghi nhận cách giải quyết bất đồng. Nếu đã xem kết quả trước khi điền, phải khai báo mức tiếp xúc. Trạng thái vẫn là pending và evaluationEligible vẫn là false cho đến khi người phụ trách xem xét độc lập.
+
+## Tính lại RQ1 khi nhận đủ hai bộ phiếu
+
+Chỉ thực hiện sau khi hai người đã gửi riêng từng bộ phiếu. Mỗi thư mục phản hồi chứa teastore.json và online-boutique.json. Giữ nguyên các tệp gốc. Dùng thư mục bộ đề có cả forms và inputs. Tham số thứ tư là thư mục chứa các đợt EC2 đã giải nén.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.compare_scale_reviews ../../NetPolGuard-RQ1-Phieu-1712 phan-hoi-1 phan-hoi-2 doi-chieu-moi.json
+python -m scripts.replay_rq1_reviews ../../NetPolGuard-RQ1-Phieu-1712 phan-hoi-1 phan-hoi-2 ../reconcile-main/results rq1-cho-duyet.json
+~~~
+
+Lệnh thứ hai kiểm tra lại hai bộ phiếu và dừng nếu có ô thiếu, bất đồng hoặc cờ cần xem xét. Nếu người đọc đã tiếp xúc với nhãn dự kiến, giữ nguyên khai báo và báo cáo giới hạn này. Không xóa cờ để chạy lệnh. Trường hợp cần phân xử phải lưu quyết định và lý do riêng. Công cụ hiện chỉ tính cho trường hợp đồng thuận hoàn toàn và không có cờ.
+
+Mỗi cặp gồm mã ứng dụng và mã băm bộ chính sách sau thay đổi liên kết phiếu với dữ liệu đã lưu. Chương trình kiểm tra lại thống kê cũ bằng nhãn sơ bộ trước khi tổng hợp kết quả theo phiếu. 432 ô là 9 × 21 của TeaStore và 9 × 27 của Online Boutique. Các ô thuộc ứng dụng còn lại trong mỗi lượt vẫn dùng giả định không thay đổi quyền. Vì vậy không mô tả toàn bộ 8.640 lượt quan hệ là 8.640 nhãn do người đọc xác nhận.
+
+Kết quả mới lưu mã băm từng phản hồi và luôn có decision=pending, evaluationEligible=false. Sự đồng thuận không chứng minh người đọc làm việc độc lập. Người phụ trách cần kiểm tra cách thu phiếu và lập luận trước khi công bố. Không đưa kết quả cho người đọc khi chưa kết thúc quá trình thu phiếu.
+
+Kiểm tra kỹ thuật ngày 18/12/2026 dùng lại chính nhãn sơ bộ trong kho ở cả hai đường tính. Sau khi bỏ qua tên nguồn nhãn, kết quả của 360 OAM trùng với [bảng sơ bộ](../docs/experiments/rq1-replay.json). Kiểm thử xử lý phiếu dùng dữ liệu giả lập trong thư mục tạm. Chưa có phiếu thực tế được chấm qua bước này.

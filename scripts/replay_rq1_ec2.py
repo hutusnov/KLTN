@@ -1,4 +1,4 @@
-"""Replay the current comparator on archived full-matrix OAMs, provisional labels only."""
+"""Replay the current comparator on archived full-matrix OAMs, provisional labels or a separate review sensitivity analysis."""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -53,7 +53,9 @@ def stability(observations):
     return {"byApplicationRole": dict(counts), "referenceDriftUnits": dict(drift)}
 
 
-def replay(source):
+def replay(source, *, reviewed=None):
+    from netpolguard.mutations.corpus import digest
+    used = set()
     from scripts.replay_s2_ec2 import APPS, INPUT, match_archive, records
     hashes = {p: read(ROOT / (p + "-archives.json"))["archives"] for p in ("small", "medium")}
     with (ROOT / "pairs.csv").open(encoding="utf8") as f:
@@ -73,6 +75,13 @@ def replay(source):
         match_archive(path, hashes[row["profile"]][block][name])
         saved = records(path, "out/" + name + "/")
         counts = Counter()
+        archived = Counter()
+        if reviewed is not None:
+            key = (app, spec["afterSha256"])
+            check(key in reviewed and digest([p for p in saved["after.json"]
+                  if p["kind"] == "NetworkPolicy" and p["metadata"]["namespace"] == "kltn-s4-" + app
+                  and p["metadata"]["name"].startswith("app-")]) == key[1], "Wrong reviewed policy")
+            used.add(key)
         for a in APPS:
             prefix = "full-matrix/" + a + "/"
             tam, oam = saved[prefix + "tam.json"], saved[prefix + "oam.json"]
@@ -84,17 +93,22 @@ def replay(source):
             expected = (spec["expected"]["labels"] if a == app else
                         {r["id"]: "match" for r in tam["relations"]})
             actual = {r["relationId"]: r["classification"] for r in report["relations"]}
+            archived.update(score(expected, actual))
+            if reviewed is not None and a == app:
+                expected = reviewed[key]
             counts.update(score(expected, actual))
             for relation, label in expected.items():
                 slots = observations[app, case, a, relation]
                 slot = row["profile"], row["round"]
                 check(slot not in slots, "Duplicate scale and round")
                 slots[slot] = label, actual[relation]
-        check(all(counts[k] == int(row["full_" + k]) for k in counts), path)
+        check(all(archived[k] == int(row["full_" + k]) for k in archived), path)
         counts["pairs"] = 1
         groups[case].update(counts)
         total.update(counts)
-    return {"labels": "preliminary", "runtimeExecuted": False, "fullMatrixOams": len(runs),
+    if reviewed is not None:
+        check(used == reviewed.keys() and len(used) == 18, "Incomplete reviewed case coverage")
+    return {"labels": "preliminary" if reviewed is None else "paired-review-pending", "runtimeExecuted": False, "fullMatrixOams": len(runs),
             "repeatAudit": stability(observations),
             "overall": metrics(total), "byMutation": {k: metrics(v) for k, v in sorted(groups.items())}}
 
