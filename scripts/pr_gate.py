@@ -44,6 +44,34 @@ def status(sha, state, message):
         os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['GITHUB_RUN_ID']})
 
 
+FIXTURE = tuple('examples/runtime/' + f for f in (
+    'app.yaml', 'controls-app.yaml', 'tam.yaml', 'controls.json',
+    'baseline.yaml', 'blocked.yaml', 'open.yaml'))
+
+
+def fixture_blobs(commit):
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise ValueError('Invalid fixture commit')
+    lines = subprocess.check_output(['git', 'ls-tree', '-r', '--full-tree', commit, '--', *FIXTURE],
+                                    text=True, timeout=30)
+    blobs = {}
+    for line in lines.splitlines():
+        info, path = line.split('\t', 1)
+        mode, kind, sha = info.split()
+        if mode not in ('100644', '100755') or kind != 'blob' or path not in FIXTURE:
+            raise ValueError('Expected regular regression inputs')
+        blobs[path] = sha
+    if set(blobs) != set(FIXTURE):
+        raise ValueError('Incomplete regression fixture')
+    return blobs
+
+
+def fixture_scope(base, head):
+    before, after = fixture_blobs(base), fixture_blobs(head)
+    return {'baseBlobs': before, 'headBlobs': after,
+            'changedFromBase': [p for p in FIXTURE if before[p] != after[p]]}
+
+
 def prepare(number, sha, output, suite):
     if suite not in ('regression', 'remediation', 'remediation-model'):
         raise ValueError('Unknown validation suite')
@@ -58,6 +86,14 @@ def prepare(number, sha, output, suite):
     metadata = {'suite': suite, 'number': number, 'headSha': sha, 'baseSha': pr['base']['sha'],
                 'repository': os.environ['GITHUB_REPOSITORY'], 'url': pr['html_url'],
                 'controllerCommit': os.environ['GITHUB_SHA']}
+    if suite == 'regression':
+        base = metadata['baseSha']
+        if not re.fullmatch(r'[0-9a-f]{40}', base):
+            raise ValueError('Invalid base commit')
+        if base != metadata['controllerCommit']:
+            subprocess.run(['git', 'fetch', '--no-tags', '--depth=1', 'origin', base],
+                           check=True, timeout=120)
+        metadata['fixtureScope'] = fixture_scope(base, sha)
     with Path(output).open('x', encoding='utf-8') as stream:
         json.dump(metadata, stream, indent=2)
     if suite == 'regression':
@@ -151,7 +187,7 @@ def decision(outcome, current_sha, metadata, evidence):
                 return 'failure', 'Missing or inconsistent TAM/OAM evidence for the runtime suite'
             if not archive_matches(evidence):
                 return 'failure', 'Retained archive missing or inconsistent with the runtime evidence'
-            return 'success', 'Runtime cases passed; evidence saved and AWS lab removed'
+            return 'success', 'examples/runtime regression cases passed; other application policies not assessed'
     return ('failure' if outcome != 'cancelled' else 'error'), 'Runtime validation or evidence/cleanup did not complete successfully'
 
 

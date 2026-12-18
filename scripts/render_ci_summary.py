@@ -51,6 +51,8 @@ def build(evidence, mode):
     runtime = evidence / 'evidence' / 'runtime'
     verification = read(runtime / 'verification.json')
     steps = {str(s.get('step')): s for s in objects(verification.get('steps'))}
+    pr = read(evidence / 'pr-source.json')
+    scope = pr.get('fixtureScope') if pr.get('suite') == 'regression' else None
     cases = []
     for case in EXPECTED:
         step = steps.get('probe-' + case, {})
@@ -80,7 +82,7 @@ def build(evidence, mode):
                  and assess_restore(runtime, steps.get("probe-restored", {}).get("exitCode"))["passed"])
     accepted = ((legacy or confirmed) and verification.get('passed') is True and verification.get('exitCode') == 0
                 and verification.get('failure') is None and restored and all(c['accepted'] for c in cases))
-    return {'renderMode': mode, 'suiteAccepted': accepted,
+    return {'fixtureScope': scope, 'renderMode': mode, 'suiteAccepted': accepted,
             'source': read(evidence / 'source.json'), 'export': read(evidence / 'export-verified.json'),
             'clusterTiming': cluster_timing(read(runtime.parent / 'bootstrap/cluster-timing.json')),
             'durationSeconds': elapsed(verification.get('startedAt'), verification.get('timeUTC')),
@@ -98,6 +100,13 @@ def markdown(summary):
     lines = ['# NetPolGuard — kết quả kiểm thử CI', '']
     if summary['renderMode'] == 'historical-replay':
         lines += ['**Đọc lại bằng chứng đã lưu; không chạy thăm dò hoặc tạo lab mới.**', '']
+    lines += ['Phạm vi kiểm thử là bộ ca trong `examples/runtime`. Kết quả không xác nhận '
+              'các chính sách của ứng dụng khác trong PR.', '']
+    scope = summary.get('fixtureScope')
+    if isinstance(scope, dict) and isinstance(scope.get('changedFromBase'), list):
+        names = scope['changedFromBase']
+        lines += [('Đầu vào khác với commit nhánh đích gồm ' + ', '.join(cell(n) for n in names) + '.'
+                   if names else 'Bảy tệp đầu vào giống commit nhánh đích.'), '']
     timing = summary.get('clusterTiming')
     if timing:
         lines += [f"Dựng cụm đến khi nút sẵn sàng mất {timing['clusterCreationSeconds']} giây "

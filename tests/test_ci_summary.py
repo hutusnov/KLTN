@@ -111,3 +111,14 @@ class CiSummaryTests(unittest.TestCase):
                              'ciliumAndReadinessSeconds': 3.75, 'clusterCreationSeconds': 5.0})
             self.assertIn('5.0', markdown(result))
             self.assertTrue(result['suiteAccepted'])
+
+    def test_changed_policy_is_identified_without_affecting_verdict(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.fixture(root)
+            path = 'examples/runtime/blocked.yaml'
+            (root / 'pr-source.json').write_text(json.dumps({
+                'suite': 'regression', 'fixtureScope': {'changedFromBase': [path]}}))
+            summary = build(root, 'historical-replay')
+            self.assertTrue(summary['suiteAccepted'])
+            self.assertIn(path, markdown(summary))

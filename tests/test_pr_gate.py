@@ -19,7 +19,8 @@ class PrGateTests(unittest.TestCase):
             state, _ = decision('success', self.sha, self.metadata, Path('.'))
             self.assertEqual(state, 'failure')
 
-    def test_diagnostics_freeze_source_without_posting_status(self):
+    @patch('scripts.pr_gate.fixture_scope', return_value={'changedFromBase': []})
+    def test_diagnostics_freeze_source_without_posting_status(self, scope):
         for suite in ('regression', 'remediation', 'remediation-model'):
             with self.subTest(suite=suite), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
@@ -35,6 +36,8 @@ class PrGateTests(unittest.TestCase):
                     self.assertEqual(saved['suite'], suite)
                     self.assertIn('source_ref=' + self.sha, (root / 'outputs').read_text())
                     if suite == 'regression':
+                        scope.assert_called_once_with('b'*40, self.sha)
+                        self.assertIn('fixtureScope', saved)
                         status.assert_called_once()
                     else:
                         self.assertEqual(decision('success', self.sha, saved, root)[0], 'error')
@@ -123,3 +126,17 @@ class EvidenceReplayTests(unittest.TestCase):
             self.assertFalse(replay_suite(Path('.')))
             self.assertEqual([c.args[0].name for c in replay.call_args_list],
                              ['baseline', 'blocked', 'open', 'restored'])
+
+    def test_fixture_comparison_checks_all_seven_paths(self):
+        from scripts.pr_gate import FIXTURE, fixture_scope
+        def tree(changed):
+            return ''.join('100644 blob ' + ('c' if p == changed else 'a') * 40 + '\t' + p + '\n'
+                           for p in FIXTURE)
+        path = 'examples/runtime/baseline.yaml'
+        with patch('subprocess.check_output', side_effect=[tree(None), tree(path)]):
+            scope = fixture_scope('1'*40, '2'*40)
+        self.assertEqual(scope['changedFromBase'], [path])
+        self.assertEqual(len(scope['headBlobs']), 7)
+        for broken in ('', tree(None).replace('100644', '120000', 1)):
+            with patch('subprocess.check_output', return_value=broken), self.assertRaises(ValueError):
+                fixture_scope('1'*40, '2'*40)

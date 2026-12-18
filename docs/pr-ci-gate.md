@@ -41,6 +41,20 @@ NetPolGuard và fixture đi kèm, chưa phải triển khai tùy ý mọi ứng 
 Artifact `aws-lab-*` lưu `pr-source.json`, nguồn, báo cáo; `pr-status-*` lưu biên nhận
 trạng thái; `aws-cleanup-*` lưu biên nhận thu hồi. Giữ raw trước khi hết hạn artifact.
 
+## Đọc phạm vi kiểm thử của một PR
+
+Khi chuẩn bị bộ regression, chương trình đối chiếu trực tiếp hai cây Git tại baseSha và headSha. Trong pr-source.json, fixtureScope giữ mã đối tượng Git của bảy tệp đầu vào trong examples/runtime ở cả hai phiên bản. Danh sách changedFromBase ghi tệp có nội dung khác nhau. Đây là so sánh hai trạng thái, có thể bao gồm thay đổi trên nhánh đích sau khi tách nhánh PR. Nếu thiếu tệp hoặc gặp liên kết tượng trưng, bước chuẩn bị dừng trước khi mở lab. Bảng kê chỉ mô tả đầu vào dự kiến. Cần xem riêng báo cáo thăm dò để biết đã thực thi những gì.
+
+| Tệp | Vai trò |
+|---|---|
+| app.yaml, controls-app.yaml | Ứng dụng thử nghiệm và thành phần đối chứng |
+| tam.yaml, controls.json | Kỳ vọng kết nối và cấu hình kiểm tra điều kiện đo |
+| baseline.yaml, blocked.yaml, open.yaml | Chính sách nền, trường hợp thiếu quyền và trường hợp thừa quyền |
+
+Ví dụ, ở [PR số 2](https://github.com/hutusnov/KLTN/pull/2), mã điều phối và mã PR cùng là 95da5c7f. Khi đối chiếu lại với nhánh đích ad4837c6, cả bảy tệp đều giống nhau. Nhóm đã kiểm tra nội dung bảy tệp trong source.tar.gz của phiên 43598058782 trùng mã đối tượng Git tại headSha. [Bảng kê tái lập](experiments/pr2-inputs.json) được tạo sau phiên chạy. Phiên này cho thấy bộ ca cố định đã được chạy trên mã PR, chưa kiểm chứng một PR thay đổi chính sách ứng dụng. Có thể tính lại phần so sánh bằng hàm fixture_scope trong scripts/pr_gate.py với hai mã đầy đủ trong bảng kê.
+
+Khi PR chỉ sửa chính sách bên ngoài examples/runtime, trạng thái thành công của bộ ca mẫu không xác nhận ứng dụng đó vẫn đáp ứng TAM. Chưa chạy quy trình mới trên GitHub Actions. Việc ghi phạm vi đầu vào không thay đổi tiêu chí đánh giá kết nối.
+
 ## Giới hạn
 
 Tính đúng của TAM vẫn cần con người xem xét. Bộ kiểm thử không thay thế review mã.
