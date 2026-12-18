@@ -89,3 +89,25 @@ class CiSummaryTests(unittest.TestCase):
             data['steps'][-2:] = reversed(data['steps'][-2:])
             path.write_text(json.dumps(data))
             self.assertFalse(build(root, 'runtime')['suiteAccepted'])
+
+    def test_bootstrap_times_are_optional_and_separate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.fixture(root)
+            folder = root / 'evidence/bootstrap'
+            folder.mkdir()
+            path = folder / 'cluster-timing.json'
+            for data in ({}, {'startNs': 1, 'kindEndNs': 2},
+                         {'startNs': 3, 'kindEndNs': 2, 'readyEndNs': 4},
+                         {'startNs': True, 'kindEndNs': 2, 'readyEndNs': 4}):
+                path.write_text(json.dumps(data))
+                result = build(root, 'historical-replay')
+                self.assertIsNone(result['clusterTiming'])
+                self.assertTrue(result['suiteAccepted'])
+            path.write_text(json.dumps({'startNs': 1000000000, 'kindEndNs': 2250000000,
+                                        'readyEndNs': 6000000000}))
+            result = build(root, 'historical-replay')
+            self.assertEqual(result['clusterTiming'], {'kindSeconds': 1.25,
+                             'ciliumAndReadinessSeconds': 3.75, 'clusterCreationSeconds': 5.0})
+            self.assertIn('5.0', markdown(result))
+            self.assertTrue(result['suiteAccepted'])

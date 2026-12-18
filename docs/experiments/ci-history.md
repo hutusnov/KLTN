@@ -22,6 +22,20 @@ Ngày 18/12/2026, nhóm đọc lại bootstrap/nodes.json và runtime/verificati
 - **Triển khai.** Tính từ đầu bước apply-app.yaml đến khi readiness kết thúc, gồm cả triển khai thành phần đối chứng. Hai phiên dùng ứng dụng kiểm thử nhỏ tại examples/runtime. Không dùng các số này làm thời gian triển khai TeaStore, Online Boutique hoặc Train Ticket.
 - **Kiểm tra.** Đo toàn bộ từng lệnh probe, gồm cả chuẩn bị và thu dọn Pod. Các lệnh này và thời gian triển khai đã nằm trong thời gian bộ kiểm tra ở bảng trên. Không cộng lại vào tổng và không so trực tiếp với riêng khoảng thăm dò của S2.
 
+### Đo thời gian dựng cụm ở phiên CI tiếp theo
+
+[Tập lệnh khởi tạo](../../infra/aws/bootstrap-lab.sh) ghi ba mốc trên cùng máy bằng time.monotonic_ns() vào bootstrap/cluster-timing.json trong gói bằng chứng. Mốc đầu nằm ngay trước lệnh tạo cụm kind, mốc thứ hai sau khi lệnh này hoàn tất và mốc cuối sau khi lệnh chờ tất cả các nút Ready thành công.
+
+| Trường trong clusterTiming của báo cáo CI | Phạm vi |
+|---|---|
+| kindSeconds | Từ mốc đầu đến mốc thứ hai, bao gồm thời gian tải ảnh nút nếu có |
+| ciliumAndReadinessSeconds | Từ mốc thứ hai đến mốc cuối, gồm chuẩn bị kho Helm, cài Cilium và chờ nút |
+| clusterCreationSeconds | Từ mốc đầu đến mốc cuối, đã bao gồm cả hai phần trên |
+
+Các khoảng này không bao gồm khởi động máy ảo, cài công cụ trước khi tạo cụm, triển khai ứng dụng hoặc thu hồi tài nguyên. [Bộ tổng hợp](../../scripts/render_ci_summary.py) để clusterTiming ở giá trị null nếu thiếu tệp hoặc thứ tự mốc không hợp lệ. Chỉ số này không quyết định kết quả cổng hồi quy.
+
+Đã kiểm tra ngoại tuyến đoạn đo với lệnh kind, helm và kubectl giả lập. Khi chờ nút thất bại, đoạn đo không xuất thời gian hoàn tất. Cần xác minh gói bằng chứng của phiên mới thực sự chứa ba mốc, đối chiếu với báo cáo CI và ghi lại mã phiên trước khi sử dụng số đo trong khóa luận. Không điền ngược vào hai phiên cũ.
+
 ## Vì sao kiểm thử có mã 1 nhưng bộ kiểm tra đạt?
 
 Mỗi phiên có ba cấu hình cố định. Từng cấu hình đo ba quan hệ với 18 lần thử chính. Trạng thái nền phải khớp cả ba quan hệ và trả mã 0. Ca blocked phải phát hiện thiếu quyền frontend tới api. Ca open phải phát hiện thừa quyền outsider tới api. Cả hai ca gây lỗi phải trả mã 1 và hai quan hệ còn lại phải khớp.

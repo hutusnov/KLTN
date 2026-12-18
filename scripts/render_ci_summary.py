@@ -36,6 +36,17 @@ def elapsed(start, finish):
         return None
 
 
+def cluster_timing(data):
+    """Read only complete ordered monotonic markers from the same bootstrap run."""
+    start, kind, ready = (data.get(k) for k in ('startNs', 'kindEndNs', 'readyEndNs'))
+    if not (all(type(v) is int and 0 < v < 2**63 for v in (start, kind, ready))
+            and start < kind < ready):
+        return None
+    return {'kindSeconds': round((kind - start) / 1e9, 3),
+            'ciliumAndReadinessSeconds': round((ready - kind) / 1e9, 3),
+            'clusterCreationSeconds': round((ready - start) / 1e9, 3)}
+
+
 def build(evidence, mode):
     runtime = evidence / 'evidence' / 'runtime'
     verification = read(runtime / 'verification.json')
@@ -71,6 +82,7 @@ def build(evidence, mode):
                 and verification.get('failure') is None and restored and all(c['accepted'] for c in cases))
     return {'renderMode': mode, 'suiteAccepted': accepted,
             'source': read(evidence / 'source.json'), 'export': read(evidence / 'export-verified.json'),
+            'clusterTiming': cluster_timing(read(runtime.parent / 'bootstrap/cluster-timing.json')),
             'durationSeconds': elapsed(verification.get('startedAt'), verification.get('timeUTC')),
             'baselineRestored': restored, 'restoredConnectivityConfirmed': confirmed,
             'restoredBaselineProbed': verification.get('restoredBaselineProbed') is True,
@@ -86,6 +98,13 @@ def markdown(summary):
     lines = ['# NetPolGuard — kết quả kiểm thử CI', '']
     if summary['renderMode'] == 'historical-replay':
         lines += ['**Đọc lại bằng chứng đã lưu; không chạy thăm dò hoặc tạo lab mới.**', '']
+    timing = summary.get('clusterTiming')
+    if timing:
+        lines += [f"Dựng cụm đến khi nút sẵn sàng mất {timing['clusterCreationSeconds']} giây "
+                  f"(kind {timing['kindSeconds']} giây, chuẩn bị Cilium và chờ nút "
+                  f"{timing['ciliumAndReadinessSeconds']} giây).", '']
+    else:
+        lines += ['Chưa đủ mốc thời gian để tính thời gian dựng cụm.', '']
     lines += ['Kết quả bộ kiểm thử: **' + ('ĐẠT KỲ VỌNG' if summary['suiteAccepted'] else 'KHÔNG ĐẠT / THIẾU BẰNG CHỨNG') + '**.',
               '', 'Các ca chặn sai và mở thừa là lỗi được tạo có chủ đích. Bộ kiểm thử đạt khi nhận diện đúng lỗi; '
               'điều đó không có nghĩa mọi chính sách đều phù hợp TAM.', '',
