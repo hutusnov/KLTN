@@ -1,0 +1,176 @@
+{
+  "modelExecuted": false,
+  "runtimeExecuted": false,
+  "cases": [
+    {
+      "folder": "case00",
+      "case": "teastore/missing-rule",
+      "rule": "proposed",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "0ce28a037b7ef5ff265c271a85ccfc2910a065c21a4dd4aaa1c15aa26bdf1cd4",
+      "beforeSha256": "66a39d3d15d2abe8cee35fe1e617d0af684b92611cf8055b1f52cd3633f47d64",
+      "target": "r010",
+      "requestSha256": "6adb047d8ca11630d9f0b4490eb10badec4286213ba426b0a7497648c5b269bd"
+    },
+    {
+      "folder": "case01",
+      "case": "online-boutique/target-mismatch",
+      "rule": "selector-mismatch",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "79efda5992f4de3e3eaab43a122938ac71bd309b7c2ce2db3116db99288e746e",
+      "beforeSha256": "4a3af286ec90b129b35686fa543f2663a29c6172c5ed09b1c760fda7de8ed2d4",
+      "target": "r008",
+      "requestSha256": "bc10719c35aa507a9cc8e776edd9db71942a81e772de117294f1342fb3c64fb6"
+    },
+    {
+      "folder": "case02",
+      "case": "teastore/target-mismatch",
+      "rule": "selector-mismatch",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "0c45a1958e49c5a241ab4267ea3fe5a6a9b5daa79cc6a9c5ab4a9e075076bab4",
+      "beforeSha256": "c385fe1886db19dcfd65073b345e3cdb74cc796b4b1dc5e9a5efa84928bbb2d5",
+      "target": "r010",
+      "requestSha256": "9bb24ed3079b8c13abf16dfcdb71799ac24a676018e686f8309f32fd5f50de3d"
+    },
+    {
+      "folder": "case03",
+      "case": "teastore/protocol-mismatch",
+      "rule": "proposed",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "fac406af1da8f4795567051cdcbf2b47d6257a9839a2539f9ab1e2b86cbf660e",
+      "beforeSha256": "b49c7522f41a4183f0cabfdb5416c58e288f97abc9c188b0911227b6fcd41681",
+      "target": "r010",
+      "requestSha256": "15f7eaf19bc5f53c8b3ee80ce50476fadebc58a84a121744f939a01c29244cfb"
+    },
+    {
+      "folder": "case04",
+      "case": "teastore/missing-app-policy",
+      "rule": "absent-policy",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "7aaf746cab76896f460ca5ae958b50968c7c65854fe5743d3b1508d5d6a6d565",
+      "skip": "absent-policy"
+    },
+    {
+      "folder": "case05",
+      "case": "online-boutique/extra-open-rule",
+      "rule": "unsupported-rule",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "b7262eb1fae367d3c47e875c1265a500bc9b55a1cda1b5624bdd388c16764203",
+      "beforeSha256": "5ad9d20936e448972b46ee6e8c25f4380bf84c41a75c136abd2415f73cec1520",
+      "skip": "unsupported-rule"
+    },
+    {
+      "folder": "case06",
+      "case": "online-boutique/extra-peer",
+      "rule": "proposed",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "eb886b063d59847218510c47821b4c732cfc506af2814300973a0f43dca4c060",
+      "beforeSha256": "b080dce2cd9bbd8b5ff584efb500fff906753fed9928505e9e210971314e8559",
+      "target": "r017",
+      "requestSha256": "38efecd6db11e30fc6b46944bd9d17a0469e3894b916f4320060870ce7a00e79"
+    },
+    {
+      "folder": "case07",
+      "case": "online-boutique/peer-mismatch",
+      "rule": "proposed",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "9ab4f60a780aa828c2b8e24b5ca08633a84292015e4b7d44c3f5415d0208dd8c",
+      "beforeSha256": "ca3a3ccbda099583456f4c8813cca110b52eff90b459debbe92d62a5c88d936f",
+      "target": "r008",
+      "requestSha256": "4af4a2381a2d877a42ceea8bf81ac64730102157967f84bbb674e26b34cd7265"
+    },
+    {
+      "folder": "case08",
+      "case": "online-boutique/protocol-mismatch",
+      "rule": "proposed",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "ac282a6cee15f3a6fcabba7d34631127ef194165600e53b8865a54f16f2c2de9",
+      "beforeSha256": "da0ab4812a991108728a712f66b3893d46b05e3aca2270f7f987630d4e82f31a",
+      "target": "r008",
+      "requestSha256": "bd649a3d781ee136c11791d66128a571d77287fa6b27aa8f11dec8084ac4f961"
+    },
+    {
+      "folder": "case09",
+      "case": "teastore/port-mismatch",
+      "rule": "proposed",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "3067c09bb563b0f92010c0ff02fb91ae1de7e478b12066df5c4c7c316f055ce5",
+      "beforeSha256": "ab6f68f93020e1d374bc079624c2f3f2b80e20624033d0d58972efffe8a000ba",
+      "target": "r010",
+      "requestSha256": "edf33bc5d4be5edb4c7952336049b1f5e765316ececf6183b4abc467ac9dad1b"
+    },
+    {
+      "folder": "case10",
+      "case": "teastore/equivalent-peer",
+      "rule": "control",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "f96ae03b404295a91f9f5b7e83de088b3b97e7841dd4c753f4448775f7a9b042",
+      "skip": "control"
+    },
+    {
+      "folder": "case11",
+      "case": "online-boutique/missing-rule",
+      "rule": "proposed",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "c96321eec88b80a6f49ec1b73ca011d8aa92a23beac82225df32ede6cc56808f",
+      "beforeSha256": "8a8c8b372baad7d8984761e0c94a46a6111fd59764cd114c62c8b484132e9f7b",
+      "target": "r008",
+      "requestSha256": "5e63becd08b53e3455a9d39f4b76d4bf15c3cab635911187f09165a42afdb0e7"
+    },
+    {
+      "folder": "case12",
+      "case": "teastore/extra-peer",
+      "rule": "proposed",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "31e5a15c2f4a5ec2cbaa0bc57c2c46097807dabf04b2db25e9080d13fb5da3a0",
+      "beforeSha256": "ced2de63ee849dcae62bfbe001bd12985136d21d70113cb48eb5e9cedac4bdbb",
+      "target": "r015",
+      "requestSha256": "f39fae2d31fac54568fb85a925aa1a7e3073886c6d085736e5e4c9b6bd23fe9d"
+    },
+    {
+      "folder": "case13",
+      "case": "online-boutique/port-mismatch",
+      "rule": "proposed",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "f39e7b3899b8094b00af5d97076714265ab0ef6553935e886f61dc6814e51529",
+      "beforeSha256": "6b18be8f508c5dc8fe85b6f865a78457aee2e71343b2535c2aa15545d072384a",
+      "target": "r008",
+      "requestSha256": "993db3dae18d5d169cf0970b97fe4dc107f6d0e9ac5c9d660bb127a0a13248a7"
+    },
+    {
+      "folder": "case14",
+      "case": "teastore/peer-mismatch",
+      "rule": "proposed",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "10c14656ef2e74586465a49fb45349ad6c0d1683c1a7c3f4cf76ff662d083016",
+      "beforeSha256": "c154ca83cb36d1c65ac29f868bb686f8b049eab293e2cd125c1aaf93561b1587",
+      "target": "r010",
+      "requestSha256": "2246c67efc44b86de15a23baf696cae0b2065033f8792bcdd0f22aaf64c67d58"
+    },
+    {
+      "folder": "case15",
+      "case": "teastore/extra-open-rule",
+      "rule": "unsupported-rule",
+      "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "oamSha256": "96a1544784e844247ca43a876899d47edd8871c130c2e3b783f06fcc30c33524",
+      "beforeSha256": "2aeff301746e940a47ef484e9ab23b9dfea2963068bd82b78de8e1410400d492",
+      "skip": "unsupported-rule"
+    },
+    {
+      "folder": "case16",
+      "case": "online-boutique/missing-app-policy",
+      "rule": "absent-policy",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "5c27b3562d37b470653df28b1519317d634ea53899d66deb62a45f429ae2a430",
+      "skip": "absent-policy"
+    },
+    {
+      "folder": "case17",
+      "case": "online-boutique/equivalent-peer",
+      "rule": "control",
+      "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "oamSha256": "bab59bd5efb5a376de853410df9945ccff929d2297a37c01410baae73a59377e",
+      "skip": "control"
+    }
+  ]
+}

@@ -188,3 +188,16 @@ $env:PYTHONPATH = "src;."
 python -m scripts.rq3_rule_delta ../../NetPolGuard-RQ3-rule-baseline-1812.zip delta-new.json
 python -m unittest discover -s tests -p "test_rq3*.py"
 ~~~
+
+## Chuẩn bị đầu vào cho mô hình cục bộ
+
+[Bảng kê](rq3-local-inputs.json) giữ đủ 18 ca theo thứ tự vòng nhỏ đầu tiên. Hai ca đối chứng không cần sửa, hai ca mất chính sách nên thiếu đối tượng thay thế, hai ca mở quá rộng bị bộ kiểm tra đầu vào từ chối. Có 12 yêu cầu tạo được. Trong đó 10 ca có mã băm TAM, OAM, chính sách lỗi và mã quan hệ mục tiêu trùng đầu vào của đề xuất theo quy tắc. Hai ca sai bộ chọn đích cần tách riêng vì yêu cầu hiện tại buộc mô hình giữ nguyên bộ chọn.
+
+Đây là bước chuẩn bị. Chưa có phản hồi mô hình trên 12 yêu cầu này. Khi đánh giá, cần công bố số ca bị loại ở từng bước trong 16 ca có sai lệch, tránh chỉ tính trên các ca tạo được bản vá. Các ca được dùng lại từ RQ2 nên không phải tập kiểm tra độc lập.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.rq3_local_replay ../verify-s2-1612/out inputs-new
+~~~
+
+Lệnh mặc định chỉ chuẩn bị tệp cục bộ. Gói NetPolGuard-RQ3-inputs-1812.zip chứa OAM của cụm nên lưu ngoài Git. SHA-256 là 0ae2365386b12969089545fc5c953711120b5db425b912f82f9a4f6dfd54cdeb.
