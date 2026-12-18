@@ -1,10 +1,18 @@
 name: Synthetic Kubernetes check
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/synthetic-kind.yml]
 permissions:
   contents: read
 jobs:
   trial:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Validate namespace changes, combined policies and empty plans on kind'
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [namespace-label, combined, unchanged]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -61,7 +69,8 @@ jobs:
       - name: Check open access, baseline, mutation, selection and restoration
         env:
           PYTHONPATH: src:.
-        run: python -m scripts.run_synthetic_lab split remove evidence/trial --execute-kind "$KUBECONFIG"
+          SCENARIO: ${{ matrix.scenario }}
+        run: python -m scripts.run_synthetic_lab split "$SCENARIO" evidence/trial --execute-kind "$KUBECONFIG"
       - name: Record status and remove cluster
         if: always() && env.KUBECONFIG != ''
         run: |
@@ -70,6 +79,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: synthetic-${{ github.run_id }}-${{ github.run_attempt }}
+          name: synthetic-${{ matrix.scenario }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           retention-days: 14
