@@ -8,7 +8,11 @@ from scripts.prepare_s2 import read, check
 
 
 def replay(root, layout, case):
-    files = dict(generate(layout == "split"))[case]
+    if case == "injected-label":
+        from scripts.run_label_trial import inputs
+        files = inputs(layout == "split")
+    else:
+        files = dict(generate(layout == "split"))[case]
     for k, v in files.items():
         check(read(root / (k + ".json")) == v, k)
     seq = list(steps(files))
@@ -37,6 +41,23 @@ def replay(root, layout, case):
     mismatch = {rid: dict(predicted=v, observed=full[rid]) for rid, v in predicted.items() if full[rid] != v}
     result = dict(fullAttempts=n, selectedAttempts=m, staticVsFull=mismatch, **differences(full, selected))
     check(result == read(root / "comparison.json"), "comparison")
+    if case == "injected-label":
+        from scripts.audit_s2_pair import replay_guard
+        uid = read(root / "beta.json")["metadata"]["uid"]
+        for stage in ("open", "baseline", "reference", "restore"):
+            beta, = obs[stage][2]["originalInventory"]["beta"]
+            check(beta["uid"] == uid and beta["labels"].get("injected") ==
+                  (None if stage == "open" else "yes"), stage)
+        guarded = read(root / "guard/evidence.json")
+        report = read(root / "guard/report.json")
+        check(guarded["emptyScopeInventory"] == a["originalInventory"], "Changed Pods")
+        check(not guarded.get("samples") and not report["runtimeExecuted"] and
+              report["orchestration"]["exitCode"] == 3, "Expected no probe")
+        mode, missing = replay_guard(files["tam"], files["before"]["items"],
+                                     files["after"]["items"], set(), guarded)
+        check(mode == "emptyScopeChecked" and missing == sorted(
+            r["id"] for r in files["tam"]["relations"] if r["destination"] == "beta"), mode)
+        result.update(guardScope=missing, betaUid=uid, commit=read(root / "run.json")["commit"])
     return result
 
 

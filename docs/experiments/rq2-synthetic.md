@@ -325,7 +325,7 @@ Phép phân tích tĩnh riêng này không thuộc 20 lần chạy trên cụm. 
 
 Để NP-Guard mô hình hóa cùng nhãn Pod, nhóm bổ sung nhãn vào mẫu beta trong **cả hai** đầu vào trước và sau của công cụ đối chiếu. Trong cả bố trí một và hai namespace, NP-Guard dự đoán cấu hình nền khớp TAM và sau thay đổi có hai quan hệ thừa quyền từ client và guest đến beta. [Kết quả ngoại tuyến](s2-injected-labels.json) cho thấy S2 chỉ đọc mẫu gốc chọn 0/9 quan hệ. Khi truyền danh sách Pod mô phỏng vào hàm chọn, S2 chọn 4/9 quan hệ, bao gồm cả hai quan hệ trên.
 
-Với kế hoạch rỗng, lệnh thăm dò bỏ qua bước đọc Pod và trả về not-run, mã 3. Vì vậy hai sai lệch dự đoán chưa được kiểm tra. Không được coi kế hoạch rỗng là bằng chứng hệ thống an toàn. Nếu chính sách thay đổi mà không chọn được quan hệ nào và chưa xác nhận nhãn thực tế, cần chạy toàn ma trận. Chưa có quan sát trên cụm cho trường hợp này.
+Với kế hoạch rỗng, lệnh thăm dò bỏ qua bước đọc Pod và trả về not-run, mã 3. Vì vậy hai sai lệch dự đoán chưa được kiểm tra. Không được coi kế hoạch rỗng là bằng chứng hệ thống an toàn. Nếu chính sách thay đổi mà không chọn được quan hệ nào và chưa xác nhận nhãn thực tế, cần chạy toàn ma trận. Kết quả chạy riêng trên cụm được trình bày bên dưới.
 
 Tái lập từ gốc kho mã bằng phiên bản NP-Guard đã khóa và thư mục đầu ra mới. Các thư mục single-base, single-change, split-base và split-change lưu đầu vào và kết quả đối chiếu.
 
@@ -343,4 +343,27 @@ Khi chạy `netpolguard probe` với `--strategy change-aware --selection-rule r
 - Nếu kế hoạch vẫn rỗng, trạng thái là not-run, mã 3. Không tính lần kiểm tra nhãn này là một lần đo kết nối.
 - Nếu không đọc được Pod, kiểm tra trường error. Không suy luận quyền truy cập từ lỗi đọc thông tin.
 
-Trường `emptyScopeInventory` lưu thông tin Pod dùng để kiểm tra lại phạm vi. Dữ liệu chỉ phản ánh thời điểm đọc. Bộ kiểm thử CLI mô phỏng phản hồi của Kubernetes. Chưa đo chi phí truy vấn trên cụm. Các lần đo cũ giữ nguyên cấu hình mặc định không dùng tùy chọn này.
+Trường `emptyScopeInventory` lưu thông tin Pod dùng để kiểm tra lại phạm vi. Dữ liệu chỉ phản ánh thời điểm đọc. Chi phí đọc nhãn chưa được tách riêng để so sánh thời gian. Các lần đo cũ giữ nguyên cấu hình mặc định không dùng tùy chọn này.
+
+
+### Kiểm chứng trên Kubernetes khi chỉ Pod mang nhãn bổ sung
+
+[Đợt chạy 50439178083](https://github.com/hutusnov/KLTN/actions/runs/50439178083) tại phiên bản 891747cc dùng hai cụm kind tạm, mỗi cụm một nút Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi bố trí chạy một lần. Bốn workload client, guest, alpha, beta có một bản sao mỗi workload. Mỗi quan hệ được thử một lần, thời gian chờ TCP một giây. [Tệp kết quả](s2-label-runtime.json) lưu thông số, mã băm hai gói dữ liệu và UID của beta.
+
+Sau khi kiểm tra kết nối mở, nhóm gắn nhãn injected=yes lên Pod beta, giữ nguyên mẫu Deployment. Nhãn đã có khi đo cấu hình nền. Thay đổi được đánh giá là thêm chính sách extra-access cho phép truy cập TCP 8081 đến Pod có nhãn này. UID của beta không đổi từ khi mở kết nối đến sau khôi phục.
+
+| Bố trí | Khớp nền | Thừa quyền theo toàn ma trận | S2 mặc định đã đo | Phạm vi cảnh báo khi đọc Pod | Khớp sau khôi phục |
+|---|---:|---:|---:|---:|---:|
+| Chung namespace | 9/9 | 2 | 0/9 | 4/9 | 9/9 |
+| Tách namespace nguồn và đích | 9/9 | 2 | 0/9 | 4/9 | 9/9 |
+
+Toàn ma trận ghi nhận client và guest đều kết nối được tới beta qua TCP 8081 dù TAM yêu cầu từ chối. S2 mặc định bỏ qua cả hai quan hệ, trả mã 3 vì chưa đo. Kiểm tra nhãn Pod xác định bốn quan hệ cần đo tới beta trên hai cổng 8080 và 8081, rồi dừng với mã 3. Chỉ kết quả toàn ma trận xác nhận hai sai lệch. Trong thử nghiệm này toàn ma trận được chạy trước S2 để làm tham chiếu.
+
+Đây là phản ví dụ cho giả định nhãn trên Deployment luôn đủ để chọn quan hệ. Hai lần chạy cùng một kịch bản được báo cáo riêng với 20 ca ban đầu. Không tính kế hoạch rỗng là tiết kiệm 100% chi phí, không tính cảnh báo phạm vi là phát hiện đúng sai lệch và không suy rộng tần suất bỏ sót từ hai bố trí này.
+
+Sau khi giải nén từng gói, chạy từ thư mục gốc với đường dẫn tương ứng. Lệnh đối chiếu lại OAM, nhãn và UID của Pod, phạm vi kiểm tra, chính sách và kết quả khôi phục.
+
+~~~powershell
+python -m scripts.replay_synthetic_lab single injected-label ../label-50439178083-single/trial
+python -m scripts.replay_synthetic_lab split injected-label ../label-50439178083-split/trial
+~~~

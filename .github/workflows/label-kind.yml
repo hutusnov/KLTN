@@ -1,9 +1,6 @@
 name: Pod label scope check
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/label-kind.yml]
 permissions:
   contents: read
 jobs:
