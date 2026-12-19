@@ -74,3 +74,7 @@ Trong 108 cặp đã đo, thời gian riêng của S2 đều ngắn hơn toàn m
 Mỗi ứng dụng có chín ca. Khi ghép theo tên ca qua năm vòng quy mô nhỏ, chênh lệch lớn nhất giữa mức giảm cao nhất và thấp nhất của cùng một ca là 0,94 điểm phần trăm ở TeaStore (extra-peer) và 0,72 điểm ở Online Boutique (equivalent-peer). Quy mô vừa mới có một vòng nên chưa đánh giá được độ dao động giữa các lần chạy. Các lần lặp không đại diện cho các loại lỗi mới.
 
 Tái lập bằng lệnh `python -m scripts.s2_app_medians --spread`. Cột notFaster đếm số cặp S2 mất thời gian bằng hoặc lâu hơn toàn ma trận.
+
+### Minh họa xác nhận tự động
+
+Khi S2 kiểm tra bốn trong chín quan hệ và chưa thấy sai lệch, tùy chọn `--confirm-partial` tự chạy toàn ma trận một lần trong hạn mức còn lại. Trên hai cụm kind, cả chín quan hệ đều khớp sau xác nhận. [Thời gian của một lệnh và cách đọc kết quả](rq2-synthetic.md#xác-nhận-tự-động-bằng-một-lệnh-cli) được ghi riêng với số liệu EC2.

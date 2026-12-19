@@ -437,3 +437,31 @@ SHA-256 của các gói gốc
 
 - single `de09d4c23ebfa43b60e841ba38a2bcfdd7f0a3d1393df40813222c40f9991b5d`
 - split `a9b939cf919aa5c4cd4e2bbe2ece050e123ada55177bdbf9eb9969c556ba4d6b`
+
+## Xác nhận tự động bằng một lệnh CLI
+
+Từ phiên bản `55f6a542`, lệnh `probe` hỗ trợ tùy chọn `--confirm-partial`. Chỉ dùng cùng `--strategy change-aware --selection-rule relation-endpoints-v1` và danh sách `--allowed-namespaces` tường minh. Nếu bỏ tùy chọn này, cách chạy và cấu trúc đầu ra cũ giữ nguyên.
+
+Khi S2 hoàn thành một phần TAM, mọi quan hệ đã thử đều khớp, tập Pod ổn định và đã dọn Pod thăm dò, công cụ có thể chạy toàn ma trận đúng một lần. Lượt sau chỉ được dùng phần hạn mức còn lại. Nếu không đủ, công cụ không cấp thêm hạn mức. Không kích hoạt khi S2 đã phát hiện lỗi, không có phép đo, cảnh báo phạm vi nhãn Pod hoặc gặp sự cố thực thi. Khi Pod gốc, chính sách hoặc đối chứng khác giữa hai lượt, kết quả khớp của lượt sau không đủ để trả mã 0.
+
+Đọc mã thoát của tiến trình và `decision.json` ở thư mục đầu ra. Tệp này chỉ đến báo cáo được dùng để quyết định. Xem `selected/` để kiểm tra S2 và `full/` nếu đã chạy xác nhận. Không dùng riêng mã của báo cáo con để quyết định CI. Lỗi đầu vào hoặc ghi tệp có thể trả mã 2 trước khi tạo quyết định.
+
+[Lượt 50450321116](https://github.com/hutusnov/KLTN/actions/runs/50450321116) chạy ca đối chứng overlap trên hai cụm kind riêng. Mỗi bố trí đo một lần với Kubernetes 1.33.0, Cilium 1.18.3, một lần thử mỗi quan hệ, giới hạn chờ một giây.
+
+| Bố trí | S2 (giây) | Xác nhận (giây) | Toàn tiến trình CLI (giây) |
+|---|---:|---:|---:|
+| Một namespace | 32,845 | 49,152 | 82,182 |
+| Hai namespace | 36,447 | 54,192 | 90,877 |
+
+Cả hai lượt đều đi từ 4/9 quan hệ khớp (mã 3) tới 9/9 khớp (mã 0). Hạn mức lượt sau còn 97 Pod, 9.996 lần thử chính và 59.976 lần thử kể cả đối chứng. Đây là giới hạn cho phép, không phải mức tiêu thụ. Mỗi bố trí thực hiện 13 lần thử chính. Thời gian toàn tiến trình gồm khởi động, lập kế hoạch và ghi kết quả, chưa gồm dựng cụm, kiểm tra nền và khôi phục. Các số liệu này tách riêng với thí nghiệm hai lệnh và phép ước tính EC2. Chưa đo trường hợp CLI tự xác nhận rồi phát hiện sai lệch trên cụm.
+
+Giải nén hai gói vào single và split. Đối chiếu [kết quả](s2-cli-confirmation.json) bằng lệnh sau.
+
+```sh
+python -m scripts.audit_cli_confirmation single/trial split/trial replay.json
+```
+
+SHA-256 của các gói gốc
+
+- single `2fe39cbae5981b3f9c97f1aea13b69acf5dab51649449d08ff8311235017fecc`
+- split `68d945ab24592d60dfd583d7fb57cc46c80fc0b3cd7558c0e0f308652d5c9d23`

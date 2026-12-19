@@ -1,4 +1,4 @@
-name: Full matrix after scope warning
+name: Full matrix confirmation on kind
 on:
   workflow_dispatch:
     inputs:
@@ -6,9 +6,6 @@ on:
         type: choice
         options: [warning, overlap, cli]
         default: warning
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/scope-retry.yml]
 permissions:
   contents: read
 jobs:
