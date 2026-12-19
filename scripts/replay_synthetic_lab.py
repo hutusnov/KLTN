@@ -8,7 +8,7 @@ from scripts.prepare_s2 import read, check
 
 
 def replay(root, layout, case):
-    if case in ("ticket-config", "ticket-station"):
+    if case.startswith("ticket-"):
         from scripts.run_ticket_slice import inputs
         check(layout == "single", "Train Ticket uses a single namespace")
         files = inputs(case.removeprefix("ticket-"))

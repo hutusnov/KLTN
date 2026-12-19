@@ -1,9 +1,11 @@
 name: Train Ticket service slice
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/ticket-slice.yml]
+    inputs:
+      profile:
+        type: choice
+        options: [web, database]
+        default: web
 permissions:
   contents: read
 jobs:
@@ -12,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: [peer-mismatch, extra-peer, equivalent-peer]
+        layout: ${{ fromJSON(inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

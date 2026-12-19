@@ -1,6 +1,6 @@
 # Train Ticket – thử nghiệm ghép cặp trên một nút
 
-Kế hoạch toàn ứng dụng chưa chạy trên cụm. Nhóm đã kiểm tra riêng [sáu quan hệ trên hai dịch vụ và hai cơ sở dữ liệu](#kiểm-thử-sáu-quan-hệ-trên-cụm-kind). Dùng bộ [Train Ticket đã cố định](../../benchmarks/applications/train-ticket/generated/profile.json), TAM gốc 216 quan hệ và ba ca từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json). Bộ 225 quan hệ đề xuất và 204 thay đổi mô phỏng thuộc phân tích riêng.
+Kế hoạch toàn ứng dụng chưa chạy trên cụm. Nhóm đã đo [13 quan hệ giữa các dịch vụ và cơ sở dữ liệu](#kiểm-thử-đường-truy-cập-dịch-vụ-quản-trị) và kiểm tra riêng [sáu quan hệ trên hai dịch vụ và hai cơ sở dữ liệu](#kiểm-thử-sáu-quan-hệ-trên-cụm-kind). Dùng bộ [Train Ticket đã cố định](../../benchmarks/applications/train-ticket/generated/profile.json), TAM gốc 216 quan hệ và ba ca từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json). Bộ 225 quan hệ đề xuất và 204 thay đổi mô phỏng thuộc phân tích riêng.
 
 ## Câu hỏi và phạm vi
 
@@ -135,7 +135,7 @@ Thời gian trong bảng chỉ tính lệnh thăm dò khi có lỗi. Toàn ma tr
 
 ### Tái lập kết quả của hai dịch vụ
 
-Chạy quy trình `Train Ticket database slice` trên GitHub Actions. Để kiểm tra lại [kết quả từng bước](ticket-slice.json), giải nén hai gói gốc vào config và station. Từ gốc kho mã, chạy các lệnh sau.
+Chạy quy trình `Train Ticket service slice` với lựa chọn `database` trên GitHub Actions. Để kiểm tra lại [kết quả từng bước](ticket-slice.json), giải nén hai gói gốc vào config và station. Từ gốc kho mã, chạy các lệnh sau.
 
 ```powershell
 $env:PYTHONPATH = 'src;.'
@@ -147,3 +147,35 @@ SHA-256 của các gói gốc
 
 - config `fc2af4e74a6b644de7ecbc7fa81d73dcab78d0b65d56e4c91f56507d6c593ff5`
 - station `0db504c445f01f2c8723b260a55a10d90001fe69f2a4fe74dfac59bd4dc9d184`
+
+## Kiểm thử đường truy cập dịch vụ quản trị
+
+[Lượt 50487524663](https://github.com/hutusnov/KLTN/actions/runs/50487524663), phiên bản `63068a79`, áp dụng ba thay đổi từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json) cho chính sách app-ts-admin-basic-info-service. Mỗi ca chạy trên một cụm kind một nút riêng, Kubernetes 1.33.0, Cilium 1.18.3. Mỗi quan hệ thử một lần với thời hạn TCP một giây, chờ sẵn sàng tối đa 240 giây, kiểm tra mỗi hai giây và giới hạn CPU mỗi Pod thăm dò 1000m.
+
+Nhóm giữ bốn thành phần của lần thử cơ sở dữ liệu, thêm ts-ui-dashboard và ts-admin-basic-info-service. Mỗi thành phần và mỗi công cụ hỗ trợ có một bản sao. Khi dọn xong Pod thăm dò, mỗi cụm còn 21 Pod gồm 6 Pod ứng dụng, 3 Pod hỗ trợ và 12 Pod hệ thống. Nhóm tạo 68 Service nội bộ để giữ tên dịch vụ. Chỉ sáu thành phần ứng dụng có Deployment đang chạy. TAM con giữ nguyên 13 quan hệ gốc có cả hai đầu trong tập triển khai, bao gồm sáu quan hệ đã thử trước đó.
+
+| Ca | Kết quả trên TCP 18767 | Toàn ma trận | S2 |
+|---|---|---:|---:|
+| peer-mismatch | r110 thiếu quyền từ ts-ui-dashboard | 78,44 giây | 32,03 giây |
+| extra-peer | r150 thừa quyền từ npg-outsider | 69,61 giây | 28,00 giây |
+| equivalent-peer | Lặp lại cùng nguồn được phép, không ghi nhận sai lệch | 72,30 giây | 31,15 giây |
+
+Toàn ma trận dùng 6 Pod thăm dò cho 13 quan hệ. S2 dùng 3 Pod cho r110 và r150, giảm 84,62% số lần thử chính. Hai chiến lược cùng trả mã 1 ở hai ca lỗi. Ở ca đối chứng, toàn ma trận trả mã 0 và S2 trả mã 3 vì 11 quan hệ chưa được thử. Không bật xác nhận tự động trong lần đo này.
+
+Mỗi cụm ghi 54 lần thử chính gồm 13 lần trước chính sách, 13 lần ở cấu hình cơ sở, 13 lần toàn ma trận và 2 lần S2 sau thay đổi, cuối cùng 13 lần sau khôi phục. Cả ba cụm đều khớp 13/13 khi kiểm tra cơ sở và sau khôi phục. Thời gian chỉ tính từng lệnh khi thử thay đổi. Toàn ma trận luôn chạy trước. Mỗi ca chỉ có một cặp. Chưa đo chiều đảo thứ tự, giao dịch nghiệp vụ hoặc toàn bộ 216 quan hệ.
+
+### Bằng chứng và lần chạy bị loại
+
+Hai lượt trước dừng khi tạo Service ([50486798973](https://github.com/hutusnov/KLTN/actions/runs/50486798973)) và khi đọc danh sách điểm cuối rỗng ([50487092273](https://github.com/hutusnov/KLTN/actions/runs/50487092273)). Cả hai được giữ riêng và không tính vào số liệu. Bộ kiểm tra hiện đọc từng phản hồi tạo Service, bỏ qua danh sách điểm cuối null và tiếp tục kiểm tra các danh sách có dữ liệu.
+
+Chọn `web` trong quy trình `Train Ticket service slice`. Để đối chiếu [kết quả](ticket-web.json), giải nén ba gói theo tên ca và chạy từ gốc kho mã.
+
+```sh
+python -m scripts.audit_ticket_slice peer-mismatch/trial extra-peer/trial equivalent-peer/trial replay.json
+```
+
+SHA-256 của ba gói gốc
+
+- peer-mismatch `20e6b0282cef0f215951b828e65102df3a1b476bc59adcbef3a09aad2a7ab115`
+- extra-peer `761e8baa92eb95ea8cd2c7c04d2f565a6d81e53bfbf1638c2f909f86403de014`
+- equivalent-peer `e6648931acad782dcc32fa4617d0afd99ef9891d59ecc5122181f1d57f63d686`
