@@ -65,6 +65,9 @@ class Trial:
                 self.owned[obj["metadata"]["name"]] = ns["metadata"]["uid"]
                 save(self.root / (obj["metadata"]["name"] + ".json"), ns)
 
+    def managed_service(self, obj):
+        return False
+
     def transition(self, step):
         for ns in self.spaces:
             check(self.kube("get", "ns", ns)["metadata"]["uid"] == self.owned[ns], "Namespace replaced")
@@ -75,6 +78,8 @@ class Trial:
             self.kube("delete", "networkpolicy", name, "-n", ns, "--ignore-not-found=true")
         for obj in self.files[step["snapshot"]]["items"]:
             meta = obj["metadata"]
+            if obj["kind"] == "Service" and self.managed_service(obj):
+                continue
             if obj["kind"] == "Namespace":
                 patch = json.dumps({"metadata": {"labels": meta["labels"]}})
                 self.kube("patch", "namespace", meta["name"], "--type=merge", "-p", patch)
@@ -117,7 +122,7 @@ class Trial:
                     check(inventory["policySnapshot"]["namespaceLabels"][meta["name"]]["zone"]
                           == meta["labels"]["zone"], "Unexpected namespace labels")
         if step["stage"] in ("open", "baseline", "restore"):
-            check(len(labels) == 9 and set(labels.values()) == {"match"}, stage)
+            check(len(labels) == len(self.files[step["tam"]]["relations"]) and set(labels.values()) == {"match"}, stage)
         return labels, count, inventory
 
     def execute(self, sequence):
