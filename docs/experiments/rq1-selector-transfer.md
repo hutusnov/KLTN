@@ -16,6 +16,21 @@ Hai ứng dụng có cùng chín dạng thay đổi. Tệp cases.json của [Tea
 
 Nguồn bài báo là Bufalino và cộng sự, [Inside Job](https://doi.org/10.1145/3749220), Proceedings of the ACM on Networking, CoNEXT 2025, §3.3, tr. 7–8. Không dùng số lỗi mạng nói chung để suy ra tần suất các dạng đột biến NetworkPolicy.
 
+## Mức độ sử dụng dữ liệu công bố
+
+Đối chiếu trường `operator` và `id` trong hai tệp cases.json cho thấy mỗi dạng có một ca trên mỗi ứng dụng. Chín dạng được chia theo nguồn thiết kế như sau.
+
+| Căn cứ | Toán tử | Số ca trong 18 ca |
+|---|---|---:|
+| Có mẫu cùng trường cấu hình trong bộ dữ liệu Zenodo, đối chiếu sau khi thiết kế | M01, M08 | 4 |
+| Vận dụng nhận xét của Inside Job về chính sách và cổng dịch vụ | M22, M14 | 4 |
+| Nhóm thiết kế để thay đổi quyền theo các cách khác nhau | M18, M05, EXT02, EXT03 | 8 |
+| Đối chứng giữ nguyên kết quả kỳ vọng trên TAM | C04-style | 2 |
+
+Bốn ca đầu dùng chính sách của TeaStore và Online Boutique do nhóm chuẩn bị. Bốn phép áp dụng bộ chọn lấy từ Zenodo ở mục sau là một phân tích riêng. Không có ca nào trong 18 ca được chạy nguyên trạng từ tệp YAML của Zenodo.
+
+Zhang, Paul, d’Amorim và Rahman, [Configuration Defects in Kubernetes](https://doi.org/10.1109/TSE.2026.3659785), IEEE Transactions on Software Engineering, 2026, [bản tác giả](../../literature/papers/configuration-defects-author-2026.pdf), §5.1.2.3, tr. 12, dòng 17–24, phân biệt cảnh báo Checkov về Pod thiếu NetworkPolicy với lỗi trực tiếp quan sát trong tập dữ liệu. Vì vậy, nhóm không dùng bài này để khẳng định M22 tái hiện một sự cố của tác giả. Trong M22, chính sách cho nguồn đối chứng vẫn chọn Pod đích sau khi xóa chính sách ứng dụng. [Kết quả thiếu quyền](rq1-replay.md) phụ thuộc vào cấu hình đó.
+
 ## Thử áp dụng hai bộ chọn từ dữ liệu công bố
 
 Nguồn dữ liệu là Haeun Eom và Sungjae Hwang, [An Empirical Study and Benchmark of Kubernetes Misconfiguration Scanners](https://doi.org/10.5281/zenodo.21288745), Zenodo, 10/07/2026. Tên tác giả theo siêu dữ liệu của bộ dữ liệu. Các vị trí sau thuộc tệp misconfiguration_benchmark.zip. Số bản ghi CSV tính cả tiêu đề. Một trường chứa xuống dòng nên số dòng văn bản khác số bản ghi.
