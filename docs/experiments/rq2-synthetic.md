@@ -367,3 +367,25 @@ Sau khi giải nén từng gói, chạy từ thư mục gốc với đường d�
 python -m scripts.replay_synthetic_lab single injected-label ../label-50439178083-single/trial
 python -m scripts.replay_synthetic_lab split injected-label ../label-50439178083-split/trial
 ~~~
+
+
+### Có thể dùng lại nhãn đã lưu nếu UID của Pod không đổi không?
+
+Nhóm [lập lại kế hoạch từ 22 gói dữ liệu](s2-inventory-age.jsonl), giữ nguyên TAM và cặp chính sách của từng ca. Hai lần đọc nhãn đều diễn ra trước khi áp chính sách gây lỗi. Kết quả toàn ma trận sau thay đổi chỉ dùng để kiểm tra quan hệ nào nằm ngoài kế hoạch.
+
+| Dữ liệu dùng để chọn | 20 lượt ban đầu, số quan hệ chọn | Hai lượt gắn nhãn, số quan hệ chọn | Sai lệch ngoài kế hoạch ở hai lượt gắn nhãn |
+|---|---:|---:|---:|
+| Mẫu Deployment | 116/180 | 0/18 | 4/4 |
+| Nhãn khi mở kết nối | 116/180 | 0/18 | 4/4 |
+| Nhãn khi kiểm tra cấu hình nền | 116/180 | 8/18 | 0/4 |
+
+Ở 20 lượt ban đầu, ba cách chọn cùng tập quan hệ, bao gồm 46 lượt sai lệch. Trong hai lượt bổ sung, UID của từng Pod vẫn giữ nguyên giữa hai lần đọc. Chỉ beta có thêm nhãn injected=yes. Nếu dùng lại nhãn cũ chỉ vì UID không đổi, kế hoạch vẫn rỗng ở cả hai bố trí. Nhãn tại thời điểm kiểm tra cấu hình nền giúp chọn bốn quan hệ mỗi bố trí, gồm cả hai quan hệ thừa quyền.
+
+Đây là phép phát lại ngoại tuyến. Không có thêm lần thăm dò nào. Phạm vi bao phủ đủ trên dữ liệu đã lưu không bảo đảm nhãn sẽ giữ nguyên sau khi kiểm tra cấu hình nền. Vì vậy, khi tái sử dụng thông tin Pod, cần xác nhận lại các nhãn mà chính sách dùng để chọn Pod.
+
+Từ gốc kho mã, đặt 20 tệp ZIP trong [danh sách gốc](synthetic-study-manifest.json) và hai tệp NetPolGuard-label-{single,split}-50439178083-1.zip trong cùng thư mục. Thay đường dẫn đầu vào cho phù hợp.
+
+~~~powershell
+python -m scripts.s2_inventory_age ../.. inventory-local.jsonl
+git diff --no-index --ignore-cr-at-eol docs/experiments/s2-inventory-age.jsonl inventory-local.jsonl
+~~~
