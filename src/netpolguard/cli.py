@@ -24,6 +24,8 @@ def main(argv=None) -> int:
     runtime.add_argument('--context', required=True)
     runtime.add_argument('--kubeconfig')
     runtime.add_argument('--strategy', choices=('full-matrix', 'change-aware'), default='full-matrix')
+    runtime.add_argument('--check-empty-scope', action='store_true',
+                         help='Read Pod labels for empty S2 plans without starting probes')
     runtime.add_argument('--before', nargs='+')
     runtime.add_argument('--after', nargs='+')
     runtime.add_argument('--baseline-tam')
@@ -109,9 +111,12 @@ def main(argv=None) -> int:
             baseline = load_tam(args.baseline_tam) if args.baseline_tam else None
             logical_plan = build_plan(tam, args.strategy, before, after, baseline,
                                       args.default_namespace, selection_rule=args.selection_rule)
+            if args.check_empty_scope and (args.strategy != "change-aware" or
+                                           args.selection_rule != "relation-endpoints-v1"):
+                raise ValidationError("--check-empty-scope requires change-aware relation-endpoints-v1")
             scope_check = None
             if (args.selection_rule == "relation-endpoints-v1" and logical_plan["omittedRelationIds"]
-                    and logical_plan["selectedRelations"]):
+                    and (logical_plan["selectedRelations"] or args.check_empty_scope)):
                 from .probe_planner.relation_pilot import plan_relations
 
                 def scope_check(inventory):

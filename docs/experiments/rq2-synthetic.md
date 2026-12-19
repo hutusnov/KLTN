@@ -333,3 +333,14 @@ Tái lập từ gốc kho mã bằng phiên bản NP-Guard đã khóa và thư m
 python -m scripts.s2_injected_labels ../npguard-compare/deps/bin/netpolicy.exe ./label-check
 python -m unittest discover -s tests -p test_s2_injected_labels.py
 ~~~
+
+
+### Kiểm tra bổ sung khi kế hoạch rỗng
+
+Khi chạy `netpolguard probe` với `--strategy change-aware --selection-rule relation-endpoints-v1`, thêm `--check-empty-scope` để kiểm tra nhãn Pod ngay cả khi kế hoạch rỗng. Tùy chọn này đọc trạng thái workload trong TAM sau khi kiểm tra giới hạn namespace. Không tạo Pod thăm dò khi kế hoạch rỗng.
+
+- Nếu xuất hiện quan hệ cần đo, xem `liveScope.missing` trong evidence.json. Lệnh trả trạng thái failed, mã 3. Chạy lại toàn ma trận để xác định quyền thực tế.
+- Nếu kế hoạch vẫn rỗng, trạng thái là not-run, mã 3. Không tính lần kiểm tra nhãn này là một lần đo kết nối.
+- Nếu không đọc được Pod, kiểm tra trường error. Không suy luận quyền truy cập từ lỗi đọc thông tin.
+
+Trường `emptyScopeInventory` lưu thông tin Pod dùng để kiểm tra lại phạm vi. Dữ liệu chỉ phản ánh thời điểm đọc. Bộ kiểm thử CLI mô phỏng phản hồi của Kubernetes. Chưa đo chi phí truy vấn trên cụm. Các lần đo cũ giữ nguyên cấu hình mặc định không dùng tùy chọn này.

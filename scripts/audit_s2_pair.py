@@ -99,6 +99,18 @@ def probe_window(evidence, elapsed):
 
 def replay_guard(tam, before, after, selected, evidence, *, require_guard=False):
     """A retrospective check is not evidence that the runtime guard executed."""
+    if not selected and "emptyScopeInventory" in evidence:
+        inventory = evidence["emptyScopeInventory"]
+        check(inventory.keys() == {w["id"] for w in tam["workloads"]}, "Incomplete empty scope")
+        live = plan_relations(tam, before, after, tam, inventory=inventory)
+        check(evidence.get("liveScope") == dict(missing=live["selected"], fallbackReason=live["fallbackReason"]),
+              "Empty scope disagrees with replay")
+        if live["selected"]:
+            check(evidence["status"] == "failed", "Expected guard failure")
+        else:
+            check(evidence["status"] == "not-run" and evidence.get("reason") == "empty-logical-plan",
+                  "Expected empty plan")
+        return "emptyScopeChecked", live["selected"]
     if not selected:
         check(evidence["status"] == "not-run" and evidence.get("reason") == "empty-logical-plan"
               and not evidence.get("originalInventory") and "liveScope" not in evidence,

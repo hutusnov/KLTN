@@ -203,6 +203,12 @@ def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interv
                             max_total_attempts=max_total_attempts, probe_cpu_limit=probe_cpu_limit,
                             scope_check=scope_check)
         else:
+            if scope_check is not None:
+                from .safety import validate_scope
+                validate_scope(legacy, allowed_namespaces, getattr(client, 'control_config', None))
+                inventory = {w['id']: client.pods(w) for w in legacy['workloads']}
+                evidence['emptyScopeInventory'] = inventory
+                scope_check(inventory)
             evidence.update(status='not-run', reason='empty-logical-plan')
     except ValidationError as exc:
         evidence.update(status='failed', error=str(exc))

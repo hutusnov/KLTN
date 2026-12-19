@@ -114,3 +114,59 @@ class SelectorTests(unittest.TestCase):
             self.assertEqual(evidence["liveScope"]["missing"], expected)
             self.assertEqual(evidence["status"], "failed")
             client.run.assert_not_called()
+
+    def test_empty_scope_read_only(self):
+        from copy import deepcopy
+        from scripts.audit_s2_pair import replay_guard
+        _, tam, old, _ = next(scenarios(True))
+        extra = deepcopy(old[-1])
+        extra["metadata"]["name"] = "live-only"
+        extra["spec"]["podSelector"] = {"matchLabels": {"extra": "yes"}}
+        extra["spec"]["ingress"] = [{}]
+        new = old + [extra]
+        for enabled, injected in ((False, True), (True, False), (True, True)):
+            with self.subTest(enabled=enabled, injected=injected), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                output = root / "out"
+                args = ["probe", "--strategy", "change-aware", "--selection-rule", S2,
+                        "--context", "test-only", "--output", str(output)]
+                if enabled:
+                    args.append("--check-empty-scope")
+                for key, data in (("tam", tam), ("baseline-tam", tam), ("before", old),
+                                  ("after", new), ("controls", {})):
+                    path = root / (key + ".json")
+                    path.write_text(json.dumps(data))
+                    args.extend(["--" + key, str(path)])
+                client = Mock(controls=[], control_config=None)
+                inventory = {w["id"]: [dict(namespace=w["namespace"], labels=dict(w["matchLabels"]))]
+                             for w in tam["workloads"]}
+                if injected:
+                    inventory["beta"][0]["labels"]["extra"] = "yes"
+                client.pods.side_effect = lambda w: inventory[w["id"]]
+                with (patch("netpolguard.runtime.runner.RuntimeClient", return_value=client),
+                      patch("netpolguard.runtime.runner.dedicated_probe") as backend, redirect_stdout(io.StringIO())):
+                    self.assertEqual(main(args), 3)
+                backend.assert_not_called()
+                self.assertEqual(client.pods.call_count, len(inventory) if enabled else 0)
+                evidence = json.loads((output / "evidence.json").read_text())
+                mode, missing = replay_guard(tam, old, new, set(), evidence)
+                self.assertEqual(mode, "emptyScopeChecked" if enabled else "noS2Inventory")
+                self.assertEqual(evidence["status"], "failed" if enabled and injected else "not-run")
+                self.assertEqual(len(missing), 4 if enabled and injected else 0)
+                if enabled:
+                    evidence["liveScope"]["missing"] = ["fake"]
+                    with self.assertRaisesRegex(ValueError, "disagrees"):
+                        replay_guard(tam, old, new, set(), evidence)
+
+    def test_empty_scope_checks_namespace_before_reading(self):
+        from netpolguard.runtime.runner import run
+        _, tam, _, _ = next(scenarios(True))
+        client = Mock(controls=[], control_config=None)
+        guard = Mock()
+        _, report, evidence = run(tam, client, "test-only", strategy="change-aware",
+                                  relation_ids=[], allowed_namespaces=["outside"], scope_check=guard)
+        client.pods.assert_not_called()
+        guard.assert_not_called()
+        self.assertEqual(evidence["status"], "failed")
+        self.assertIn("namespace", evidence["error"])
+        self.assertEqual(report["orchestration"]["exitCode"], 3)
