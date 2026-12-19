@@ -174,3 +174,23 @@ python -m scripts.s2_joint small
 python -m scripts.s2_joint medium
 python -m unittest discover -s tests -p test_s2_joint.py
 ~~~
+
+## Đối chứng bổ sung trên Online Boutique tại đích productcatalogservice
+
+Trong [48 ca mô phỏng](rq2-pilot.csv), xóa quy tắc tại productcatalogservice cho số quan hệ dự kiến thiếu quyền cao nhất trong Online Boutique. Nhóm chọn có chủ đích ca này để kiểm tra liệu một thay đổi có thể làm hỏng nhiều kết nối cùng lúc. Đích này khác adservice của bộ 18 ca. Kết quả riêng trên kind không cộng vào 180 cặp EC2 hay thay thế phiếu rà soát độc lập.
+
+[GitHub Actions 50513193296](https://github.com/hutusnov/KLTN/actions/runs/50513193296), ngày 19/12/2026 UTC, commit ea8d421d. Cụm kind đơn nút, Kubernetes 1.33.0, Cilium 1.18.3, 2 vCPU, bộ nhớ có thể phân bổ 8.121.948 KiB. Không gian tên kltn-s4-online-boutique gồm 12 Pod ứng dụng và 3 Pod hỗ trợ, mỗi Deployment một bản sao. Có 12 Service nội bộ, 11 ServiceAccount khai báo riêng và 13 NetworkPolicy ở nền. Mỗi lần thăm dò thử một lần, giới hạn một giây. Chờ sẵn sàng tối đa 240 giây, kiểm tra mỗi hai giây. Giới hạn CPU của Pod thăm dò là 1000m.
+
+| Theo thứ tự thực hiện | Lần thử chính | Thời gian lệnh (giây) | Mã thoát |
+|---|---:|---:|---:|
+| Kiểm tra mở kết nối | 27 | 165,20 | 0 |
+| Chính sách nền | 27 | 129,92 | 0 |
+| Xóa quy tắc, S2 | 4 | 53,88 | 1 |
+| Giữ nguyên lỗi, toàn ma trận | 27 | 131,62 | 1 |
+| Khôi phục chính sách nền | 27 | 128,60 | 0 |
+
+Cả hai chiến lược ghi nhận checkoutservice (r006), frontend (r012) và recommendationservice (r016) không kết nối được tới productcatalogservice qua TCP 3550 dù TAM yêu cầu cho phép. Nguồn npg-outsider (r024) vẫn bị chặn đúng yêu cầu. S2 dùng 5 Pod thăm dò, toàn ma trận dùng 7 theo sourceMapping. S2 giảm 23/27 lần thử chính (85,19%). Chỉ toàn ma trận xác nhận 23 quan hệ còn lại khớp. Đây là một cặp đo, S2 chạy trước, chưa đủ để ước lượng mức giảm thời gian ổn định.
+
+[Lượt đầu 50512501168](https://github.com/hutusnov/KLTN/actions/runs/50512501168) tại 4fc3455d dừng khi cartservice còn Pending, độ bao phủ 0/27. Không đủ dữ liệu để quy nguyên nhân cho CPU. Lượt sau giới hạn mức yêu cầu CPU của mỗi container Deployment ở 50m, giữ nguyên yêu cầu thấp hơn và giới hạn CPU. Cả hai lượt đã dọn cụm. Gói đầu NetPolGuard-Catalog-retry-shop-50512501168-1.zip có SHA-256 f3b08834a2fa7f66e783113e2a3faada91cb1c277b9f4fd9ade0a56dc735d55c.
+
+[Mã băm, mã lượt và kết quả](catalog-runtime.json). Giải nén NetPolGuard-Catalog-retry-shop-50513193296-1.zip, đặt PYTHONPATH gồm src và thư mục dự án rồi chạy `python -m scripts.tea_recommender_trial trial --catalog` tại thư mục chứa trial. Tham số thứ hai là đường dẫn kubeconfig chỉ dùng khi đo mới trên cụm tạm. Các tệp before.json, after.json, tam.json, accounts.json và controls.json trong trial lưu cấu hình và phiên bản ảnh. Để đo mới, chọn catalog trong quy trình Full matrix confirmation on kind.

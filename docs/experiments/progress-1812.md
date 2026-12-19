@@ -128,3 +128,7 @@ Khi xóa một quy tắc của teastore-recommender, [ca kiểm chứng trên ki
 ### Đối chứng khi đổi yêu cầu kết nối
 
 [Chuyển cổng TCP 8080 sang 8081](intent-reference.md#khi-yêu-cầu-kết-nối-thay-đổi) trên hai cụm kind cho cùng kết quả. Khi chỉ đổi TAM hoặc chỉ đổi chính sách, hệ thống phát hiện một quan hệ thừa quyền và một quan hệ thiếu quyền. Khi cả hai cùng cập nhật, cả 9 quan hệ đều khớp. S2 kiểm tra đủ 9 quan hệ khi TAM thay đổi. Tách riêng 16 lượt này khỏi số liệu EC2.
+
+### Một thay đổi làm hỏng ba kết nối
+
+[Online Boutique trên kind](rq1-replay.md#đối-chứng-bổ-sung-trên-online-boutique-tại-đích-productcatalogservice) có ba dịch vụ mất quyền tới danh mục sản phẩm khi xóa một quy tắc. S2 thử 4 trong 27 quan hệ và phát hiện cả ba sai lệch giống toàn ma trận. Sau khôi phục, 27/27 quan hệ khớp. Đây là một đích bổ sung ngoài bộ EC2, chỉ đo một lần.

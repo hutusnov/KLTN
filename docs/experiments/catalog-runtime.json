@@ -1,0 +1,94 @@
+{
+  "sha256": "85889370de90c3af6e527c81df027609fa5d2c9eb2a9ca30ae5763cf93a61362",
+  "run": {
+    "commit": "ea8d421defe5a7fa17be783762592adf258d10bf",
+    "started": 1797699014.9524977,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    }
+  },
+  "stages": {
+    "open": {
+      "relations": 27,
+      "attempts": 27,
+      "runId": "228d5dec779548d38e1701a9b9e1e448",
+      "exitCode": 0,
+      "seconds": 165.20426002899998
+    },
+    "baseline": {
+      "relations": 27,
+      "attempts": 27,
+      "runId": "dc82083eaf5548feabb807c1cefb576e",
+      "exitCode": 0,
+      "seconds": 129.92346918099997
+    },
+    "reference": {
+      "relations": 27,
+      "attempts": 27,
+      "runId": "d1d348da20b3491f9190f28042b0221e",
+      "exitCode": 1,
+      "seconds": 131.62020539999997
+    },
+    "selected": {
+      "relations": 4,
+      "attempts": 4,
+      "runId": "c68dd27c278747838c9e1d9a6fffe5f7",
+      "exitCode": 1,
+      "seconds": 53.875422963999995
+    },
+    "restore": {
+      "relations": 27,
+      "attempts": 27,
+      "runId": "b22d7a0dc1df4923a749a533df83c7de",
+      "exitCode": 0,
+      "seconds": 128.60473046000004
+    }
+  },
+  "comparison": {
+    "referenceDrift": {
+      "r006": "under-permission",
+      "r012": "under-permission",
+      "r016": "under-permission"
+    },
+    "selectedDrift": {
+      "r006": "under-permission",
+      "r012": "under-permission",
+      "r016": "under-permission"
+    },
+    "omittedDrift": [],
+    "disagreementOnTested": [],
+    "untested": [
+      "r001",
+      "r002",
+      "r003",
+      "r004",
+      "r005",
+      "r007",
+      "r008",
+      "r009",
+      "r010",
+      "r011",
+      "r013",
+      "r014",
+      "r015",
+      "r017",
+      "r018",
+      "r019",
+      "r020",
+      "r021",
+      "r022",
+      "r023",
+      "r025",
+      "r026",
+      "r027"
+    ],
+    "sameDirectionRecall": 1.0
+  },
+  "predictionMatches": true
+}
