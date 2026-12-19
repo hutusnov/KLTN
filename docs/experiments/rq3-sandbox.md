@@ -1,5 +1,29 @@
 # RQ3 – Kiểm chứng bản vá trên ứng dụng nhiều dịch vụ
 
+## Kết quả kiểm chứng trên TeaStore
+
+Ngày 18/12/2026, [lượt 50320021994](https://github.com/hutusnov/KLTN/actions/runs/50320021994) chạy case00 trên một nút kind, Kubernetes 1.33.0 và Cilium 1.18.3. Đây là ca phát triển của phương pháp theo quy tắc. Không tính vào số bản vá của mô hình. [Bảng dữ liệu](rq3-teastore-50320021994.json) lưu mã Git, mã băm bản vá, cấu hình và mã từng lượt đo.
+
+| Giai đoạn | Quan hệ khớp | Sai lệch | Thời gian đo (giây) |
+|---|---:|---|---:|
+| Nền | 21/21 | Không | 1.062,863 |
+| Xóa quy tắc chiều vào | 20/21 | Thiếu quyền r010 | 979,507 |
+| Đo lại trước khi áp dụng | 20/21 | Thiếu quyền r010 | 966,283 |
+| Áp dụng bản vá đã qua kiểm tra API | 21/21 | Không | 940,750 |
+| Hoàn tác bản vá về chính sách lỗi | 20/21 | Thiếu quyền r010 | 959,764 |
+| Khôi phục chính sách nền | 21/21 | Không | 932,664 |
+
+Mỗi lần đo gồm 56 cặp điểm cuối × 3 lần thử và 840 phép đối chứng. Cả sáu lần có 1.008 lần thử chính và 5.040 phép đối chứng. Tổng thời gian đo là 5.841,831 giây, không bao gồm triển khai cụm và các thao tác giữa hai lần đo. Cụm tạm đã được dọn.
+
+Bản vá cho phép teastore-webui kết nối đến teastore-auth qua TCP 8080. Chính sách nền cho phép nguồn có nhãn npg-application=teastore, rộng hơn bộ chọn của bản vá. [Phân tích tĩnh trên ca nguồn](rq3-rule-delta.json) ghi nhận năm quyền ngoài TAM chưa trở lại như nền. Phép đo này chỉ xác nhận không có sai lệch mới trên 21 quan hệ đã khai báo. Cần người phát triển xem xét trước khi sử dụng bản vá.
+
+Để tái lập, giải nén NetPolGuard-rq3-50320021994.zip vào trial và chạy từ thư mục gốc với PYTHONPATH đã thiết lập. Đối chiếu phần stages với replay.json trong gói. Sáu OAM được dựng lại từ bằng chứng thô. Các tệp của bước nền khớp từng byte với gói nền tải riêng.
+
+~~~sh
+python -m scripts.audit_rq3_trial trial case00
+python -m scripts.rq3_window trial/verify/after
+~~~
+
 Trong 16 ca có sai lệch của vòng nhỏ đầu tiên, phương pháp theo quy tắc tạo được 10 đề xuất. Sáu ca còn lại được giữ trong [bảng kết quả gốc](rq3-rule-replay.json). Mỗi ứng dụng có bốn ca thiếu quyền và một ca thừa quyền có đề xuất. Bộ này dùng lại các ca phát triển, chưa phải tập đánh giá độc lập.
 
 ## Đã kiểm tra ngoại tuyến
@@ -74,4 +98,4 @@ python -c "from pathlib import Path; from scripts.bind_rq3_sandbox import read,r
 
 Lượt thứ hai dừng trước khi tạo lỗi do vượt ngưỡng 540 giây. Tệp NetPolGuard-rq3-50315862820.zip có SHA-256 09e07333651fda19f0882d9137d741e665b9cb684c4bf9ee5801b94773de3afd. Tái lập từng dòng bằng `python -m scripts.rq3_window trial/base` sau khi giải nén từng gói riêng. [Kết quả chi tiết](rq3-windows.json).
 
-Workflow thủ công dự kiến dùng 1000m ở cả sáu phép đo, ngưỡng nền 1.200 giây, thời hạn mỗi lệnh thăm dò của bộ xác minh 1.800 giây, tối đa 150 phút toàn lượt. Đây là giới hạn dự kiến, chưa chứng minh đủ thời gian. Khi có đầy đủ dữ liệu, chạy `python -m scripts.audit_rq3_trial trial case00` để đối chiếu sáu giai đoạn. Không ghép các lần đo thuộc hai cụm khác nhau.
+Workflow dùng 1000m ở cả sáu phép đo, ngưỡng nền 1.200 giây, thời hạn mỗi lệnh thăm dò của bộ xác minh 1.800 giây, tối đa 150 phút toàn lượt. Các giới hạn này đủ cho lượt 50320021994. Khi có đầy đủ dữ liệu, chạy `python -m scripts.audit_rq3_trial trial case00` để đối chiếu sáu giai đoạn. Không ghép các lần đo thuộc hai cụm khác nhau.

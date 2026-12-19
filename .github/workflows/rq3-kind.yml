@@ -1,14 +1,10 @@
 name: Isolated rule verification
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/rq3-kind.yml]
 permissions:
   contents: read
 jobs:
   trial:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Replay six TeaStore stages before accepting a verified rule proposal'
     env:
       PYTHONPATH: src:.
       CASE_ID: case00
