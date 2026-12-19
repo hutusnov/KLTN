@@ -1,0 +1,63 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>NetPolGuard · Kiểm chứng trên Kubernetes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#142f42;font:16px/1.45 'Segoe UI',sans-serif}
+main{max-width:1130px;margin:auto;padding:20px}header,nav,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}b{font-size:23px;letter-spacing:-.6px}b span{color:#00776f}
+small,footer{color:#516477;font-size:14px}button,select{background:white;color:inherit;border:1px solid #cbd6df;padding:9px 14px;border-radius:7px;font:inherit;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#163950;color:white;border-color:#163950}h1{font-size:25px;margin:18px 0 10px}
+p{margin:12px 0}.box{overflow:auto;border-radius:10px;border:1px solid #d8e1e8;background:white}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}td,th{padding:7px 13px;border-bottom:1px solid #e7edf1}
+th{background:#e4edf2;font-size:14px}tr:last-child td{border:0}tr.focus{background:#fff3dc}
+.match{color:#046f68}.untested{color:#657487}.bad{color:#9f380c;font-weight:600}
+#message{background:#dfefee;border-left:4px solid #00776f;padding:10px 14px}
+footer{margin-top:14px;overflow-wrap:anywhere}pre{background:#173349;color:white;padding:12px;overflow:auto}summary{cursor:pointer;margin-top:10px}
+</style>
+<main>
+<header><b>NetPol<span>Guard</span></b><small>Phát lại ngoại tuyến · Kubernetes 1.33.0 · Cilium 1.18.3</small></header>
+<nav><button id="study">01　Phát hiện sai lệch</button><button id="fix">02　Kiểm chứng bản vá TeaStore</button></nav>
+<h1 id="title"></h1>
+<div class="bar" id="choices"><select id="scenario" aria-label="Kịch bản"></select>
+<select id="layout" aria-label="Không gian tên"><option value="split">Tách nguồn và đích</option><option value="single">Chung không gian tên</option></select></div>
+<div class="bar" id="steps"></div>
+<p id="message" aria-live="polite"></p><div class="box"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<p id="note"></p><details id="patch"><summary>Xem quy tắc chiều vào sau sửa</summary><pre></pre></details>
+<footer id="source"></footer>
+</main>
+<script>
+const data=__STUDY__;
+const el=id=>document.getElementById(id), desc={remove:'Xóa chính sách của alpha',overlap:'Hai chính sách chồng lấn',retarget:'Chuyển đích từ alpha sang beta','many-targets':'Một bộ chọn cho hai đích',egress:'Chặn kết nối đi từ client',combined:'Đổi cả chiều vào và chiều ra','peer-namespace':'Đổi bộ chọn không gian tên','namespace-label':'Đổi nhãn không gian tên','pod-label':'Đổi nhãn Pod',unchanged:'Giữ nguyên cấu hình'};
+const labels={match:'Khớp',untested:'Chưa thử','over-permission':'Thừa quyền','under-permission':'Thiếu quyền',allow:'Cho phép',deny:'Từ chối'};
+const phases=['Nền','Tạo lỗi','Trước sửa','Sau sửa','Hoàn tác','Trả về nền'];
+for(const [k,v] of Object.entries(desc))el('scenario').add(new Option(v,k));
+let mode=false,step=1;
+phases.forEach((v,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' · '+v;b.onclick=()=>{step=i;render()};el('steps').append(b)});
+function fill(row,v,cls=''){const c=row.insertCell(); c.textContent=v;c.className=cls}
+function mark(row,v){fill(row,labels[v],['match','untested'].includes(v)?v:'bad')}
+function render(){
+const item=data.trials[el('layout').value+'/'+el('scenario').value], stage=data.stages[step];
+el('study').setAttribute('aria-pressed',!mode);el('fix').setAttribute('aria-pressed',mode);
+el('steps').style.display=mode?'flex':'none';el('choices').style.display=mode?'none':'flex';
+Array.from(el('steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',step===i));
+el('patch').hidden=!mode;el('title').textContent=mode?'Giao diện web có gọi được dịch vụ xác thực?':'S2 kiểm tra những kết nối nào?';
+const all=mode?stage.rows:item.reference;
+const cols=mode?['Mã','Nguồn → Đích','TCP','TAM','Kết quả','Cặp Pod']:['Nguồn → Đích','TCP','TAM','Toàn ma trận','S2'];
+el('head').replaceChildren();const h=el('head').insertRow();for(const col of cols){const t=document.createElement('th');t.textContent=col;h.append(t)}
+const body=el('rows');body.replaceChildren();let n=0,issues=0,hits=0;
+const keys=Object.keys(all);if(mode)keys.unshift(...keys.splice(keys.indexOf('r010'),1));
+for(const k of keys){
+ const [a,b,port,want,state,count]=all[k],r=body.insertRow();
+ if(state!=='match')issues++;
+ if(mode&&k==='r010'||state!=='match')r.className='focus';
+ if(mode)fill(r,k);fill(r,a+' → '+b);fill(r,port);fill(r,labels[want]);mark(r,state);
+ if(mode)fill(r,count);else{const s=item.selected[k][4];mark(r,s);if(s!=='untested')n++;if(s===state&&s!=='match')hits++}
+}
+el('message').textContent=mode?(keys.length-issues)+'/21 quan hệ khớp · r010 — '+labels[all.r010[4]]+' · '+stage.seconds.toLocaleString('vi-VN')+' giây · 168 lần thử chính': 'S2 đo '+n+'/9 quan hệ. '+(issues?'Phát hiện đúng chiều '+hits+'/'+issues+' sai lệch so với toàn ma trận.':'Toàn ma trận không ghi nhận sai lệch.')+(item.plan?' Đổi nhãn ngoài chính sách nên S2 đo toàn bộ.':n===0?' S2 không chạy, không kết luận đạt.':'');
+el('note').textContent=mode?'Hoàn tác đưa chính sách về trạng thái lỗi. Trả về nền khôi phục chính sách ban đầu. Bản vá theo quy tắc chỉ được xác nhận trong phạm vi TAM.':'TAM ghi quyền mong muốn. Thừa quyền là kết nối được dù phải bị chặn. Thiếu quyền là bị chặn dù phải được phép. Chưa thử không đồng nghĩa với khớp.';
+el('source').textContent=mode?'TeaStore · case00 · GitHub Actions 50320021994 · '+phases[step]:'Nguồn dữ liệu · '+item.archive;
+}
+el('study').onclick=()=>{mode=false;render()};el('fix').onclick=()=>{mode=true;render()};
+el('scenario').onchange=el('layout').onchange=render;
+document.querySelector('pre').textContent=JSON.stringify(data.patch,null,2);render();
+</script></html>
