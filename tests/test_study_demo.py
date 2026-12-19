@@ -22,3 +22,14 @@ class DemoTests(unittest.TestCase):
                 (Path(folder) / f"NetPolGuard-RQ2-retry-{layout}-50493697089-1.zip").write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "Partial archive"):
                 partial_views(Path(folder))
+
+    def test_revision_archive_digest_before_extraction(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.study_demo import revision_views
+
+        with TemporaryDirectory() as folder:
+            for layout in ("single", "split"):
+                (Path(folder) / f"NetPolGuard-Intent-retry-{layout}-50509485882-1.zip").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Revision archive"):
+                revision_views(Path(folder))

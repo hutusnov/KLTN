@@ -40,11 +40,37 @@ def partial_views(directory):
     return views
 
 
+def revision_views(directory):
+    from scripts.intent_revision_trial import replay
+    views = {}
+    for layout, meta in read(DOCS / "intent-revision-runtime.json").items():
+        path = directory / f"NetPolGuard-Intent-retry-{layout}-50509485882-1.zip"
+        check(hashlib.sha256(path.read_bytes()).hexdigest() == meta["sha256"], "Revision archive")
+        with TemporaryDirectory() as folder, ZipFile(path) as z:
+            root = Path(folder).resolve()
+            check(all((root / n).resolve().is_relative_to(root) for n in z.namelist()), "Unsafe path")
+            z.extractall(root)
+            trial = root / "trial"
+            result = replay(trial, layout)
+            check(result == {k: meta[k] for k in ("run", "stages")}, "Revision changed")
+            for phase, old in (("before", "baseline"), ("migrated", "old-intent")):
+                selected = phase + "-change-aware"
+                previous, reference, subset = [
+                    compact(read(trial / stage / "synthetic/report.json"))
+                    for stage in (old, phase + "-full-matrix", selected)]
+                check(reference == subset, "Revision strategies disagree")
+                views[layout + "/revision-" + phase] = dict(
+                    previous=previous, reference=reference, selected=subset,
+                    archive=path.name, plan=result["stages"][selected]["fallback"])
+    return views
+
+
 def build(directory):
     manifest = read(DOCS / "synthetic-study-manifest.json")
     results = collect(directory, manifest)
     check(results == read(DOCS / "synthetic-study-results.json"), "Synthetic study changed")
     trials = partial_views(directory)
+    trials.update(revision_views(directory))
     for entry in manifest:
         layout, case = entry["layout"], entry["case"]
         with ZipFile(directory / entry["archive"]) as z:

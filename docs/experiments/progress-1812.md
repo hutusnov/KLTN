@@ -34,10 +34,12 @@ Mỗi vòng S2 phát hiện đủ 16 sai lệch mà toàn ma trận ghi nhận. 
 
 ## Demo và công việc tiếp theo
 
-Mở NetPolGuard-Demo-50493697089.html bằng trình duyệt. Dữ liệu thực nghiệm đã được nhúng trong tệp. Không cần mạng hoặc cụm đang chạy.
+Mở NetPolGuard-Demo-50509485882.html bằng trình duyệt. Dữ liệu thực nghiệm đã được nhúng trong tệp. Không cần mạng hoặc cụm đang chạy.
 
 ### Lời dẫn trong một phút
 
+- **Đổi cổng 1** — “Giả sử nhóm phát triển yêu cầu chuyển kết nối từ client đến beta sang cổng 8081. Chính sách đang dùng vẫn đúng với yêu cầu cũ. Theo yêu cầu mới, cổng 8080 còn mở nên thừa quyền, còn cổng 8081 bị chặn nên thiếu quyền.”
+- **Đổi cổng 2** — “Sau khi sửa chính sách, cả chín quan hệ khớp với yêu cầu mới. Nếu vẫn dùng yêu cầu cũ, ta sẽ báo lỗi cho chính thay đổi đã được duyệt. Ở cả hai bước, S2 kiểm tra đủ chín quan hệ vì TAM thay đổi.” Hai cột đo đủ là hai lượt riêng cho cùng cấu hình. Có thể đổi cách bố trí không gian tên để kiểm tra lại.
 - **Hồ sơ 1 · Chỉ biết chiều ra** — “Nhóm áp hai thay đổi lên cụm. Cột TAM là quyền mong muốn, cột toàn ma trận là kết quả đo đủ chín kết nối. S2 chỉ nhận thông tin thay đổi chiều ra nên thử năm kết nối. Hệ thống phát hiện ba lỗi và chặn thay đổi. Tuy nhiên, hai dòng guest đến beta cho thấy khách vẫn truy cập được cả hai cổng dù lẽ ra phải bị chặn.”
 - **Hồ sơ 2 · Chỉ biết chiều vào** — “Giữ nguyên chính sách trên cụm, nhóm đổi thông tin đầu vào. Lúc này S2 phát hiện hai kết nối thừa quyền, nhưng bỏ sót hai kết nối hợp lệ bị chặn.”
 - **Hồ sơ 3 · Đủ cả hai chiều** — “Khi biết cả hai thay đổi, S2 thử bảy trong chín kết nối và phát hiện đủ năm lỗi trong ca này. Cả ba lần đều trả mã 1. Vì vậy, biết cần dừng triển khai chưa cho biết đã tìm đủ lỗi để sửa.”
@@ -51,7 +53,7 @@ Mở NetPolGuard-Demo-50493697089.html bằng trình duyệt. Dữ liệu thực
 3. Chọn đổi nhãn không gian tên. S2 quay về đo cả chín quan hệ. Chọn giữ nguyên cấu hình để minh họa trường hợp không có kết quả mới từ S2.
 4. Chuyển sang TeaStore, theo dõi dòng r010 qua sáu bước. Khi xóa quy tắc, giao diện web mất quyền gọi dịch vụ xác thực. Bản vá theo quy tắc khôi phục quyền. Hoàn tác tái hiện lỗi và trả về nền khôi phục đủ 21 quan hệ. Mở phần quy tắc chiều vào để xem bộ chọn và cổng. Chưa thể kết luận bản vá giữ nguyên mọi quyền ngoài TAM.
 
-Tạo lại tệp từ thư mục chứa 20 ZIP trong [bảng kê](synthetic-study-manifest.json), hai ZIP NetPolGuard-label-{single,split}-50439178083-1.zip, hai ZIP NetPolGuard-RQ2-retry-{single,split}-50493697089-1.zip và NetPolGuard-rq3-50320021994.zip bằng lệnh `python -m scripts.study_demo ./archives demo.html` với PYTHONPATH gồm src và thư mục dự án. Chương trình kiểm tra lại dữ liệu gốc trước khi xuất. Tên đầu ra phải mới.
+Tạo lại tệp từ thư mục chứa 20 ZIP trong [bảng kê](synthetic-study-manifest.json), hai ZIP NetPolGuard-label-{single,split}-50439178083-1.zip, hai ZIP NetPolGuard-Intent-retry-{single,split}-50509485882-1.zip, hai ZIP NetPolGuard-RQ2-retry-{single,split}-50493697089-1.zip và NetPolGuard-rq3-50320021994.zip bằng lệnh `python -m scripts.study_demo ./archives demo.html` với PYTHONPATH gồm src và thư mục dự án. Chương trình kiểm tra lại dữ liệu gốc trước khi xuất. Tên đầu ra phải mới.
 
 Nếu cần trình bày bằng dòng lệnh, giải nén gói NetPolGuard-Demo-RQ1-RQ2-RQ3-1812.zip. Chạy Demo-RQ1.cmd để xem phân loại, Demo-RQ2.cmd để xem ca TeaStore và Demo-RQ3.cmd để xem kết quả trước và sau sửa. Đây là phát lại dữ liệu đã lưu.
 

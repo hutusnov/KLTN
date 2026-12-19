@@ -27,7 +27,7 @@ footer{margin-top:14px;overflow-wrap:anywhere}pre{background:#173349;color:white
 </main>
 <script>
 const data=__STUDY__;
-const el=id=>document.getElementById(id), desc={'profile-egress-only':'Hồ sơ 1 · Chỉ biết chiều ra','profile-ingress-only':'Hồ sơ 2 · Chỉ biết chiều vào','profile-selected':'Hồ sơ 3 · Đủ cả hai chiều','injected-label':'Nhãn chỉ có trên Pod beta',remove:'Xóa chính sách của alpha',overlap:'Hai chính sách chồng lấn',retarget:'Chuyển đích từ alpha sang beta','many-targets':'Một bộ chọn cho hai đích',egress:'Chặn kết nối đi từ client',combined:'Đổi cả chiều vào và chiều ra','peer-namespace':'Đổi bộ chọn không gian tên','namespace-label':'Đổi nhãn không gian tên','pod-label':'Đổi nhãn Pod',unchanged:'Giữ nguyên cấu hình'};
+const el=id=>document.getElementById(id), desc={'revision-before':'Đổi cổng 1 · Chính sách vẫn mở 8080','revision-migrated':'Đổi cổng 2 · Chính sách đã mở 8081','profile-egress-only':'Hồ sơ 1 · Chỉ biết chiều ra','profile-ingress-only':'Hồ sơ 2 · Chỉ biết chiều vào','profile-selected':'Hồ sơ 3 · Đủ cả hai chiều','injected-label':'Nhãn chỉ có trên Pod beta',remove:'Xóa chính sách của alpha',overlap:'Hai chính sách chồng lấn',retarget:'Chuyển đích từ alpha sang beta','many-targets':'Một bộ chọn cho hai đích',egress:'Chặn kết nối đi từ client',combined:'Đổi cả chiều vào và chiều ra','peer-namespace':'Đổi bộ chọn không gian tên','namespace-label':'Đổi nhãn không gian tên','pod-label':'Đổi nhãn Pod',unchanged:'Giữ nguyên cấu hình'};
 const labels={match:'Khớp',untested:'Chưa thử','over-permission':'Thừa quyền','under-permission':'Thiếu quyền',allow:'Cho phép',deny:'Từ chối'};
 const phases=['Nền','Tạo lỗi','Trước sửa','Sau sửa','Hoàn tác','Trả về nền'];
 for(const [k,v] of Object.entries(desc))el('scenario').add(new Option(v,k));
@@ -43,19 +43,31 @@ Array.from(el('steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',st
 el('patch').hidden=!mode;el('title').textContent=mode?'Giao diện web có gọi được dịch vụ xác thực?':'S2 kiểm tra những kết nối nào?';
 const all=mode?stage.rows:item.reference;
 const cols=mode?['Mã','Nguồn → Đích','TCP','TAM','Kết quả','Cặp Pod']:['Nguồn → Đích','TCP','TAM','Toàn ma trận','S2'];
+if(!mode&&item.previous){
+ el('title').textContent='Chuyển kết nối client → beta từ TCP 8080 sang 8081';
+ cols.splice(2,3,'TAM cũ','Đo đủ · cũ','TAM mới','Đo đủ · mới','S2 · mới');
+}
 if(!mode&&item.guard)cols.push('Đọc nhãn Pod');
 el('head').replaceChildren();const h=el('head').insertRow();for(const col of cols){const t=document.createElement('th');t.textContent=col;h.append(t)}
 const body=el('rows');body.replaceChildren();let n=0,issues=0,hits=0;
 const keys=Object.keys(all);if(mode)keys.unshift(...keys.splice(keys.indexOf('r010'),1));
+const changed=k=>!mode&&item.previous&&item.previous[k][3]!==all[k][3];
+if(!mode&&item.previous)keys.sort((a,b)=>Number(changed(b))-Number(changed(a))||all[a][2]-all[b][2]);
 for(const k of keys){
  const [a,b,port,want,state,count]=all[k],r=body.insertRow();
  if(state!=='match')issues++;
- if(mode&&k==='r010'||state!=='match')r.className='focus';
- if(mode)fill(r,k);fill(r,a+' → '+b);fill(r,port);fill(r,labels[want]);mark(r,state);
+ if(mode&&k==='r010'||state!=='match'||changed(k))r.className='focus';
+ if(mode)fill(r,k);fill(r,a+' → '+b);fill(r,port);
+ if(!mode&&item.previous){fill(r,labels[item.previous[k][3]]);mark(r,item.previous[k][4])}
+ fill(r,labels[want]);mark(r,state);
  if(mode)fill(r,count);else{const s=item.selected[k][4];mark(r,s);if(item.guard)fill(r,item.guard.includes(k)?'Cần đo':'—');if(s!=='untested')n++;if(s===state&&s!=='match')hits++}
 }
 el('message').textContent=mode?(keys.length-issues)+'/21 quan hệ khớp · r010 — '+labels[all.r010[4]]+' · '+stage.seconds.toLocaleString('vi-VN')+' giây · 168 lần thử chính': 'S2 đo '+n+'/9 quan hệ. '+(issues?'Phát hiện đúng chiều '+hits+'/'+issues+' sai lệch so với toàn ma trận.':'Toàn ma trận không ghi nhận sai lệch.')+(item.plan?' Đổi nhãn ngoài chính sách nên S2 đo toàn bộ.':n===0?' S2 không chạy, không kết luận đạt.':'');
 el('note').textContent=mode?'Hoàn tác đưa chính sách về trạng thái lỗi. Trả về nền khôi phục chính sách ban đầu. Bản vá theo quy tắc chỉ được xác nhận trong phạm vi TAM.':'TAM ghi quyền mong muốn. Thừa quyền là kết nối được dù phải bị chặn. Thiếu quyền là bị chặn dù phải được phép. Chưa thử không đồng nghĩa với khớp.';
+if(!mode&&item.previous){
+ el('message').textContent=issues?'Chính sách cũ cho phép 8080 và chặn 8081. Theo TAM mới, cả hai đều sai.':'Chính sách mới chặn 8080 và cho phép 8081. Cả 9 quan hệ khớp TAM mới.';
+ el('note').textContent='Hai lượt đo toàn ma trận dùng cùng chính sách nhưng khác TAM. Khi TAM thay đổi, S2 đo đủ '+n+'/9 quan hệ ('+item.plan+'). Hai dòng đầu là các yêu cầu đã đổi.';
+}
 if(!mode&&item.profile){
  const missed=keys.filter(k=>all[k][4]!=='match'&&item.selected[k][4]==='untested');
  el('title').textContent='CI phát hiện lỗi, nhưng đã tìm đủ chưa?';
