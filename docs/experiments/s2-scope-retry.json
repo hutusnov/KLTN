@@ -1,0 +1,78 @@
+{
+  "single": {
+    "commit": "de5e75a829e61b90fc789462b25f7a181fd6287e",
+    "started": 1797657459.347987,
+    "fullConfig": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "betaUid": "37084eed-225d-41c2-b8d2-04ffb04f7ac9",
+    "warned": [
+      "client-beta-80",
+      "client-beta-81",
+      "guest-beta-80",
+      "guest-beta-81"
+    ],
+    "reference": {
+      "client-alpha-80": "match",
+      "client-alpha-81": "match",
+      "guest-alpha-80": "match",
+      "guest-alpha-81": "match",
+      "client-beta-80": "match",
+      "client-beta-81": "over-permission",
+      "guest-beta-80": "match",
+      "guest-beta-81": "over-permission",
+      "other": "match"
+    },
+    "seconds": {
+      "guard": 1.286816147,
+      "validation": 0.004618377,
+      "retry": 47.555610329,
+      "fullCLI": 47.54078944400004,
+      "total": 48.847044853
+    }
+  },
+  "split": {
+    "commit": "de5e75a829e61b90fc789462b25f7a181fd6287e",
+    "started": 1797657426.7402244,
+    "fullConfig": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "betaUid": "d1a455b5-8766-4602-b6bf-59377fb9fd70",
+    "warned": [
+      "client-beta-80",
+      "client-beta-81",
+      "guest-beta-80",
+      "guest-beta-81"
+    ],
+    "reference": {
+      "client-alpha-80": "match",
+      "client-alpha-81": "match",
+      "guest-alpha-80": "match",
+      "guest-alpha-81": "match",
+      "client-beta-80": "match",
+      "client-beta-81": "over-permission",
+      "guest-beta-80": "match",
+      "guest-beta-81": "over-permission",
+      "other": "match"
+    },
+    "seconds": {
+      "guard": 1.400197428,
+      "validation": 0.004987971,
+      "retry": 48.484106541,
+      "fullCLI": 48.46608834599999,
+      "total": 49.88929194
+    }
+  }
+}

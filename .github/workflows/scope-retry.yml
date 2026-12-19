@@ -1,9 +1,6 @@
 name: Full matrix after scope warning
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/scope-retry.yml]
 permissions:
   contents: read
 jobs:

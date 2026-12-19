@@ -389,3 +389,27 @@ Từ gốc kho mã, đặt 20 tệp ZIP trong [danh sách gốc](synthetic-study
 python -m scripts.s2_inventory_age ../.. inventory-local.jsonl
 git diff --no-index --ignore-cr-at-eol docs/experiments/s2-inventory-age.jsonl inventory-local.jsonl
 ~~~
+
+## Chạy toàn ma trận sau cảnh báo phạm vi
+
+[Lượt 50447850768](https://github.com/hutusnov/KLTN/actions/runs/50447850768) trên kind, mã nguồn `de5e75a8`, một lần mỗi bố trí. Khi nhãn `injected=yes` chỉ xuất hiện trên Pod beta, S2 lập kế hoạch rỗng. Tùy chọn `--check-empty-scope` phát hiện 4 quan hệ tới beta cần xem lại. Lệnh trả mã 3, chưa thăm dò quan hệ nào. Kịch bản thử nghiệm gọi riêng lệnh toàn ma trận. Bản thân S2 chưa tự chạy lại.
+
+Ở cả hai bố trí, 7/9 quan hệ khớp. Hai nguồn client và guest đều kết nối được tới beta qua TCP/8081 dù yêu cầu từ chối. Pod beta giữ nguyên UID. Trước khi thay đổi và sau khi khôi phục chính sách, cả 9 quan hệ đều khớp.
+
+| Bố trí | Kiểm tra phạm vi (s) | Xác minh cảnh báo (s) | Chạy lại và kiểm tra kết quả (s) | Tổng (s) |
+|---|---:|---:|---:|---:|
+| Một namespace | 1,287 | 0,005 | 47,556 | 48,847 |
+| Hai namespace | 1,400 | 0,005 | 48,484 | 49,889 |
+
+Tổng tính từ lúc gọi lệnh kiểm tra phạm vi đến khi đọc và kiểm tra kết quả toàn ma trận, trước khi khôi phục. Các cột làm tròn độc lập. Thời gian riêng của lệnh toàn ma trận (47,541 và 48,466 giây) đã nằm trong cột chạy lại. Mỗi quan hệ thử một lần, giới hạn chờ 1 giây. Hai quan sát này không đủ để ước lượng chi phí tăng thêm so với chạy toàn ma trận ngay từ đầu. Không gộp vào 20 ca tổng hợp hoặc chuỗi EC2.
+
+Để đối chiếu [số liệu](s2-scope-retry.json), giải nén hai gói của lượt chạy vào thư mục single và split rồi chạy từ gốc kho mã.
+
+```sh
+python -m scripts.audit_scope_retry single/trial split/trial replay.json
+```
+
+SHA-256 của gói gốc theo thứ tự single, split
+
+- `4e0392ac8bbc34251539fa1e19f2d8908f16e77684c349a663c757c56234b3bd`
+- `58b7c5f03e0e6cfa8707731df4419ec45740f34d8dee55a64cf21a9ab3a123e2`
