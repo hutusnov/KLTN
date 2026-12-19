@@ -96,3 +96,7 @@ Trong [thử nghiệm mở rộng](train-ticket-pilot.md#kiểm-thử-đường-
 Đối chiếu [năm ca Train Ticket](train-ticket-pilot.md#rq1-và-phạm-vi-kết-luận-từ-cấu-hình-rút-gọn) cho thấy OAM toàn ma trận khớp dự đoán NP-Guard trên các quan hệ đã đo. Ví dụ, khi thay sai bộ chọn nguồn, mô hình đầy đủ dự đoán 67 quyền bị mất nhưng TAM chỉ yêu cầu một quyền trong số đó. Các quyền ngoài TAM cần được người phát triển xem xét trước khi coi là lỗi.
 
 [Trên Train Ticket](ticket-rule.md), cả bốn bản vá theo quy tắc đều khôi phục kết nối trong TAM con. Hoàn tác tái hiện lỗi cũ ở cả bốn ca. Hai bản vá vẫn thiếu quyền ngoài TAM theo phân tích tĩnh. Đây là kết quả của phương pháp đối chứng, chưa đánh giá mô hình trên các ca này.
+
+### Đầu vào thử bản vá Train Ticket
+
+Đã tách bốn đầu vào từ lần chạy 50491173750. Kiểm tra ngoại tuyến loại bốn đối chứng âm, gồm hai ca chưa sửa được lỗi và hai ca gây mất kết nối khác. Chưa có kết quả mô hình cho bốn ca này. Xem [bảng đối chứng](ticket-rule.md).

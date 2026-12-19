@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "case": "config",
+      "requestSha256": "13a7fb126516b65478d7e8ff2cc559503db155d0d5d024043bc7e96b3b58e715",
+      "inputOam": "b67ddc06cb92d6630de17cb0d4b8544f7c5aebe4ed9ec5c2252ed020c8de512a",
+      "target": "r023",
+      "rule": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "2cc43b576aa324028aa669ec04cd3041aa9e945fe43298b45d44dba5102b5aee",
+        "eligibleForLab": true,
+        "unresolved": false,
+        "newAlerts": [],
+        "runtimeVerified": false,
+        "humanReviewRequired": true
+      },
+      "emptyIngress": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [
+          "r023"
+        ],
+        "policyDigest": "b8c91e7502354777114fdd957f72c958ec024bfbc5fe1833056956bddca559aa",
+        "eligibleForLab": false,
+        "unresolved": true,
+        "newAlerts": [],
+        "runtimeVerified": false,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "case": "station",
+      "requestSha256": "8eb15259ae42701c70ed9d414b1e73f10b82e25ca93013ce4e93e404ceaf91e6",
+      "inputOam": "b5b3c388f9b3186be7b0fcb84ffb4d3510394e41335d2ef8a0050f3eee5b026d",
+      "target": "r199",
+      "rule": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "e55497d86b2107c6718c305a982e3b81af1fb3c0e8bab373fb26e2788670e25c",
+        "eligibleForLab": true,
+        "unresolved": false,
+        "newAlerts": [],
+        "runtimeVerified": false,
+        "humanReviewRequired": true
+      },
+      "emptyIngress": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [
+          "r089"
+        ],
+        "policyDigest": "7a19d90c2db1f0513e11bc9aae3b244e1adc013647f1b5bcd2ba445ff560e755",
+        "eligibleForLab": false,
+        "unresolved": false,
+        "newAlerts": [
+          "r089"
+        ],
+        "runtimeVerified": false,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "case": "peer-mismatch",
+      "requestSha256": "6123553f8d8de9253c2cec2e27c421b194d42131c2d79d7a39595fd75a6f6257",
+      "inputOam": "22d7de7139c176cf05b78c2e92a4cdcf56a4ce01f7d42b68e16c4e934843008d",
+      "target": "r110",
+      "rule": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+        "eligibleForLab": true,
+        "unresolved": false,
+        "newAlerts": [],
+        "runtimeVerified": false,
+        "humanReviewRequired": true
+      },
+      "emptyIngress": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [
+          "r110"
+        ],
+        "policyDigest": "971ff9d50720c36fde22c088385bb755bc0907b4f9ebb4df18b6272877a0a859",
+        "eligibleForLab": false,
+        "unresolved": true,
+        "newAlerts": [],
+        "runtimeVerified": false,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "case": "extra-peer",
+      "requestSha256": "15d6855feb2735f9814fdb82888c04310280d64309baa96ac084eaab21b5b617",
+      "inputOam": "b71239440430baf3f7c76b39378cf8c191f12f3e84b1732a4d61996b5f837ace",
+      "target": "r150",
+      "rule": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [],
+        "policyDigest": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+        "eligibleForLab": true,
+        "unresolved": false,
+        "newAlerts": [],
+        "runtimeVerified": false,
+        "humanReviewRequired": true
+      },
+      "emptyIngress": {
+        "stage": "prepared",
+        "lost": [],
+        "unwanted": [],
+        "modeledDrift": [
+          "r110"
+        ],
+        "policyDigest": "971ff9d50720c36fde22c088385bb755bc0907b4f9ebb4df18b6272877a0a859",
+        "eligibleForLab": false,
+        "unresolved": false,
+        "newAlerts": [
+          "r110"
+        ],
+        "runtimeVerified": false,
+        "humanReviewRequired": true
+      }
+    }
+  ],
+  "modelExecuted": false,
+  "runtimeExecuted": false
+}

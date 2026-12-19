@@ -36,3 +36,26 @@ SHA-256 của các gói gốc
 - station `01b46749306ba863e6697325020f8ad6f48bf9a677962d75ef058676429562aa`
 - peer-mismatch `c747dfea3f3adb4f7ef7514081725a1b86f0cb57da966692b7b856cbcd4376a7`
 - extra-peer `f6f62731cd4c583f04be4095167503e076c3fdd56069d37cd4043ed3f8e0cd72`
+
+## Kiểm tra ngoại tuyến trước khi thử bản vá
+
+Bốn đầu vào lấy từ lần chạy 50491173750. Mỗi ca dùng cùng TAM, OAM trước sửa, chính sách lỗi và quan hệ đích như khi thử bản vá theo quy tắc. Chưa chạy mô hình trên bộ này. Chỉ dùng tệp trong `requests/` làm đầu vào.
+
+Đối chứng âm được tạo thủ công bằng cách đặt `spec.ingress: []` trên chính sách lỗi. Cả bốn đều qua kiểm tra ban đầu dựa trên nhãn khai báo. Khi xét nhãn Pod trong bằng chứng, bộ lọc bổ sung loại cả bốn. NP-Guard dự đoán cùng các quan hệ thiếu quyền trên phần ứng dụng đã thử.
+
+| Ca | Quan hệ ban đầu | Dự đoán sau khi bỏ các quy tắc cho phép |
+|---|---|---|
+| config | r023 thiếu quyền | Vẫn thiếu quyền r023 |
+| peer-mismatch | r110 thiếu quyền | Vẫn thiếu quyền r110 |
+| station | r199 thừa quyền | Hết thừa quyền nhưng mất kết nối r089 |
+| extra-peer | r150 thừa quyền | Hết thừa quyền nhưng mất kết nối r110 |
+
+Bốn bản vá theo quy tắc đều qua bộ lọc. Kết quả chạy thật của chúng được ghi riêng trong `ticket-rule-runtime.json`. Các đối chứng âm chưa được áp dụng lên cụm. Sự thống nhất giữa hai phép phân tích chỉ là kiểm tra chéo trong phạm vi TAM, chưa chứng minh độ chính xác trên các bản vá khác.
+
+Tái lập từ thư mục giải nén chứa bốn thư mục ca thử, với `PYTHONPATH` gồm `src` và thư mục gốc kho mã. Dùng thư mục đầu ra mới và tệp thực thi đúng SHA-256 trong `npguard-ticket.json`.
+
+```text
+python -m scripts.ticket_model_inputs <thu-muc-50491173750> <dau-ra-moi> --npguard <netpolicy.exe>
+```
+
+Đối chiếu `checks.json` và `negative-controls.json` với `ticket-model-checks.json` và `ticket-negative-controls.json`. Lệnh trên không gọi mô hình hay thay đổi cụm.
