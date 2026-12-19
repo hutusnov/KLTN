@@ -519,3 +519,20 @@ SHA-256 của hai gói gốc
 
 - single `af70ca22597b7539bc26fdfed0d9e6ecec889d832759d8e1ae8e2f119531bb15`
 - split `32758d5586f0455bbec9b546274bea2aeab46a1545aad458af78f742ec723390`
+
+### Có cảnh báo nhưng còn bỏ sót quan hệ nào?
+
+Ở ca `combined`, chính sách chiều vào của beta được mở rộng đồng thời với việc giới hạn chiều ra của client. Toàn ma trận đã ghi nhận ba quan hệ thiếu quyền và hai quan hệ thừa quyền trong mỗi bố trí. Kết quả trùng với [dự đoán của NP-Guard](npguard-synthetic.json).
+
+Giữ nguyên [kết quả quan sát](synthetic-study-results.json), nhóm thay đổi thông tin cung cấp cho bộ lập kế hoạch rồi lấy giao của tập được chọn với năm quan hệ sai lệch. Cả hai bố trí một và nhiều không gian tên cho kết quả giống nhau. Bảng trình bày từng bố trí, không cộng hai lần.
+
+| Thay đổi được khai báo | Quan hệ được chọn | Sai lệch nằm trong tập chọn | Sai lệch ngoài tập chọn |
+|---|---:|---:|---|
+| Cả hai | 7/9 | 5/5 | Không có |
+| Chỉ chiều vào | 4/9 | 3/5 | Thiếu quyền ở client-alpha-80 và other |
+| Chỉ chiều ra | 5/9 | 3/5 | Thừa quyền ở guest-beta-80 và guest-beta-81 |
+| Giữ nguyên hồ sơ cũ | 0/9 | 0/5 | Cả năm |
+
+Với thông tin chỉ một chiều, nếu các quan sát giữ nguyên thì S2 có đủ bằng chứng để từ chối thay đổi nhưng chỉ phát hiện 60% quan hệ sai lệch. Ví dụ, nếu chỉ biết thay đổi chiều ra, người sửa có thể thấy ba kết nối bị chặn mà chưa biết guest được phép truy cập beta trên cả hai cổng. Khi cần lập danh sách lỗi để sửa, nên kiểm tra toàn ma trận nếu hồ sơ có thể thiếu thay đổi. Tập chọn rỗng không đủ để kết luận đạt.
+
+Chỉ dòng đầu có lần đo S2 thực tế cho ca này. Ba dòng còn lại là phân tích ngoại tuyến, không phát sinh lượt đo mới, không dùng để tính thời gian hay gộp vào 18 ca EC2. Chạy `python -m scripts.replay_partial_inputs` để tái lập [danh sách theo từng quan hệ](s2-partial-inputs.json).
