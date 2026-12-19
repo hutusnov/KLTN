@@ -140,6 +140,19 @@ git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-same-input.json loca
 python -m unittest discover -s tests -p test_rq3_same_input.py
 ~~~
 
+### Hai cách viết có cấp cùng quyền vào không?
+
+[Đối chiếu bốn bản vá đã lưu](rq3-ingress.json) cho thấy ở ca blocked, Qwen3 4B gộp hai nguồn vào một quy tắc, còn phương pháp theo quy tắc tách thành hai quy tắc cùng cổng. Ở ca open, hai đối tượng chính sách sau sửa giống nhau. Cả hai ca đều cho phép Pod mang nhãn app=frontend hoặc app=control trong cùng không gian tên npg-remediation-runtime truy cập Pod mang nhãn app=api qua TCP 8080. Quyền này áp dụng cả với Pod khác có cùng nhãn, kể cả khi Pod đó không có tên trong TAM.
+
+Căn cứ là [Kubernetes API, NetworkPolicySpec.ingress và NetworkPolicyIngressRule.from, ports](https://kubernetes.io/docs/reference/kubernetes-api/networking/network-policy-v1/). Với từng quy tắc, nhóm ghép mỗi nguồn với từng cổng của chính quy tắc đó rồi lấy hợp các cặp. Khi so sánh, nhóm giữ cả không gian tên và nhãn đích. Thay đổi cách nhóm các nguồn không làm thay đổi quyền được cấp trong hai trường hợp này.
+
+Phép kiểm tra chỉ áp dụng cho chính sách chiều vào dùng nhãn app chính xác, nguồn cùng không gian tên và cổng TCP dạng số. Kết quả mô tả quyền do riêng chính sách này cấp. Các chính sách khác cũng có thể cho phép kết nối. Hai ca phát triển chưa đủ để kết luận mô hình tốt hơn hay kém hơn phương pháp theo quy tắc.
+
+~~~powershell
+python -m scripts.rq3_ingress ../../NetPolGuard-Demo-Doichieu-1712/data local-ingress.json
+python -m unittest discover -s tests -p test_rq3_ingress.py
+~~~
+
 ## Đo lại sau hoàn tác trên cụm cục bộ ngày 17–18/12
 
 [Hồ sơ thí điểm](https://github.com/hutusnov/KLTN/tree/d094b85d846ee4f5ba7fd66ff23419a3a3060c22/docs/sprint-8/local-lab) bổ sung phép đo kết nối sau hoàn tác còn thiếu trong hai ca nhỏ ở bảng trên. Mỗi phương pháp có hai lượt, tương ứng với hai ca phát triển. Cả bốn lượt ghi nhận đúng sai lệch ban đầu, khớp 3/3 quan hệ sau sửa và tái hiện sai lệch ban đầu sau khi trả về chính sách lỗi. Ca blocked mất quyền của frontend, ca open cấp thừa quyền cho outsider.
