@@ -1,9 +1,6 @@
 name: Verify Train Ticket rule patches
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/ticket-rule.yml]
 permissions:
   contents: read
 jobs:

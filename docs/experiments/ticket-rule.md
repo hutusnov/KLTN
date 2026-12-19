@@ -1,0 +1,38 @@
+# Train Ticket – kiểm chứng bản vá theo quy tắc
+
+[Lượt 50491173750](https://github.com/hutusnov/KLTN/actions/runs/50491173750), phiên bản `ffdd0d89`. Phép thử phương pháp đối chứng của RQ3 sử dụng chính sách lỗi đã biết qua phần thay đổi giữa hai cấu hình. Không đánh giá khả năng tự tìm nguyên nhân.
+
+| Ca | Lỗi trước sửa và sau hoàn tác | Khớp sau sửa | Thời gian thăm dò sau sửa |
+|---|---|---:|---:|
+| config | r023 thiếu quyền | 6/6 | 38,12 giây |
+| station | r199 thừa quyền | 6/6 | 48,60 giây |
+| peer-mismatch | r110 thiếu quyền | 13/13 | 82,23 giây |
+| extra-peer | r150 thừa quyền | 13/13 | 75,48 giây |
+
+Mỗi ca chạy một lần trên một cụm kind một nút riêng với Kubernetes 1.33.0 và Cilium 1.18.3. Hai ca cơ sở dữ liệu dùng bốn Pod ứng dụng, hai ca dịch vụ dùng sáu Pod ứng dụng. Mỗi thành phần có một bản sao. Mỗi cụm có thêm ba Pod hỗ trợ. Mỗi quan hệ thử TCP một lần, thời hạn một giây, chờ sẵn sàng tối đa 240 giây và kiểm tra mỗi hai giây. Giới hạn CPU mỗi Pod thăm dò là 1000m.
+
+Nhóm đo toàn ma trận trước chính sách, ở cấu hình cơ sở, khi gây lỗi, sau sửa, sau hoàn tác và khi trả về cấu hình cơ sở. Tổng cộng có 24 lượt đo với 228 lần thử chính, chưa tính lưu lượng đối chứng. Thời gian trong bảng chỉ gồm lệnh thăm dò sau sửa.
+
+Từ tám OAM toàn ma trận của [các lượt đo trước](train-ticket-pilot.md), sáu lượt có sai lệch tạo ra bốn bản vá phân biệt. Hai lượt đối chứng không tạo đề xuất. Trên cụm mới, bộ quy tắc tạo lại bản vá từ OAM mới và chỉ thực hiện nếu mã băm nội dung trùng với đề xuất đã lưu. Cả bốn tệp YAML đọc lại đúng nội dung, Kubernetes chấp nhận chính sách, lỗi đích biến mất và không phát sinh sai lệch trong TAM con. Hoàn tác tái hiện đúng lỗi ban đầu. Khi trả về cấu hình cơ sở, mọi quan hệ đã khai báo đều khớp.
+
+## Giới hạn
+
+Hai bản vá thu hồi quyền của nguồn ngoài trùng với chính sách cơ sở. Hai bản vá cấp lại quyền chỉ khôi phục quan hệ đích. Trên cấu hình đủ 68 thành phần, NP-Guard dự đoán cả bốn bản vá khớp 216 quan hệ. Tuy nhiên, so với cấu hình cơ sở, ca config còn thiếu 65 quyền ngoài TAM và peer-mismatch còn thiếu 66 quyền ngoài TAM. Các quyền này đã mất khi gây lỗi. Không phát hiện quyền bị mất thêm hoặc cấp thêm do bản vá trong đối chiếu tĩnh. Chưa xác định các quyền ngoài TAM có cần thiết cho nghiệp vụ hay không.
+
+Kết quả trên cụm chỉ áp dụng cho hai tập 6 và 13 quan hệ. Bốn ca đã chọn trước đều nằm trong phạm vi bộ quy tắc hỗ trợ. Không dùng kết quả này làm tỷ lệ thành công của mô hình hoặc tỷ lệ khắc phục chung.
+
+## Tái lập
+
+- [Phân tích ngoại tuyến](ticket-rule-replay.json) dùng `python -m scripts.ticket_rule_replay` với các đối số như lệnh `scripts.ticket_projection` trong [hướng dẫn Train Ticket](train-ticket-pilot.md), chọn thư mục đầu ra mới.
+- [Kết quả trên cụm](ticket-rule-runtime.json) được dựng lại từ gói bằng chứng. Chạy từ gốc kho mã với PYTHONPATH gồm src và thư mục gốc. Thay các đường dẫn bằng vị trí giải nén tương ứng.
+
+```sh
+python -m scripts.audit_ticket_rule config/trial station/trial peer-mismatch/trial extra-peer/trial replay.json
+```
+
+SHA-256 của các gói gốc
+
+- config `c1908a65a2f19d3a39e3a4b80b4cf73bdc59584d75b210200f9b85fd2bb69c82`
+- station `01b46749306ba863e6697325020f8ad6f48bf9a677962d75ef058676429562aa`
+- peer-mismatch `c747dfea3f3adb4f7ef7514081725a1b86f0cb57da966692b7b856cbcd4376a7`
+- extra-peer `f6f62731cd4c583f04be4095167503e076c3fdd56069d37cd4043ed3f8e0cd72`
