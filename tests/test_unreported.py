@@ -1,13 +1,14 @@
 import unittest
 
 from netpolguard.probe_planner.relation_pilot import plan_relations
-from scripts.run_overlap_retry import inputs
+from scripts.run_overlap_retry import complete_plan, inputs
 
 
 class UnreportedTests(unittest.TestCase):
     def test_same_planner_different_inputs(self):
         for split in (True, False):
             f = inputs(split, True)
+            self.assertEqual(complete_plan(f)["omittedRelationIds"], ["other"])
             control = inputs(split)
             self.assertEqual(control, {k: f[k] for k in control})
             changed = [a for a, b in zip(f["applied"]["items"], f["after"]["items"]) if a != b]

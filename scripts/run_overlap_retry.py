@@ -5,7 +5,7 @@ import subprocess
 import sys
 import time
 
-from scripts.run_synthetic_lab import CONFIG, RULE, S2, measure, Trial, check, generate, read, save, steps
+from scripts.run_synthetic_lab import build_plan, CONFIG, RULE, S2, measure, Trial, check, generate, read, save, steps
 
 
 def partial(report, labels):
@@ -47,7 +47,41 @@ def verify_cli(root, files):
     check(inventories[0] == inventories[1], "Context changed")
 
 
+def complete_plan(files):
+    return build_plan(files["tam"], S2, files["before"]["items"], files["applied"]["items"],
+                      files["tam"], selection_rule=RULE)
+
+
+def verify_pair(root, files):
+    verify_cli(root, files)
+    folder = root / "reported"
+    check(read(folder / "decision.json") == dict(selectedExitCode=1, confirmed=False,
+          finalReport="selected/report.json", exitCode=1) and not (folder / "full").exists(),
+          "Expected direct rejection without retry")
+    labels, n, inv = measure(folder / "selected", files["tam"], complete_plan(files),
+                             files["applied"]["items"])
+    check(n == len(labels) == 8 and labels == {k: v for k, v in files["expectedApplied"].items()
+                                               if k != "other"}, "Unexpected observed labels")
+    previous = read(root / "confirmation/selected/evidence.json")
+    check(all(previous[key] == value for key, value in inv.items()), "Context changed between commands")
+
+
 class CliTrial(Trial):
+    paired = False
+
+    def invoke(self, args, reported):
+        cmd = list(args)
+        prefix = "reported" if reported else "cli"
+        if reported:
+            cmd[cmd.index("--after")+1] = str(self.root / "applied.json")
+            cmd[cmd.index("--output")+1] = str(self.root / "reported")
+        save(self.root / (prefix + "-command.json"), cmd)
+        start = time.monotonic()
+        with (self.root / (prefix + ".log")).open("x") as log:
+            code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
+        save(self.root / (prefix + "-time.json"), dict(exit=code, elapsed=time.monotonic()-start))
+        check(code == int("applied" in self.files), "Unexpected CLI exit")
+
     def execute(self, sequence):
         self.preflight()
         for step in sequence[:2]:
@@ -63,13 +97,14 @@ class CliTrial(Trial):
                    "--wait-timeout", "240", "--interval", "2", "--probe-cpu-limit", "1000m"]
             for key in ("before", "after", "tam", "controls", "baseline-tam"):
                 cmd.extend(["--" + key, str(self.root / (("tam" if key == "baseline-tam" else key) + ".json"))])
-            save(self.root / "cli-command.json", cmd)
-            start = time.monotonic()
-            with (self.root / "cli.log").open("x") as log:
-                code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
-            save(self.root / "cli-time.json", dict(exit=code, elapsed=time.monotonic()-start))
-            check(code == int(applied), "Unexpected CLI exit")
-            verify_cli(self.root, self.files)
+            if self.paired:
+                order = self.files["commandOrder"]
+                for name in order:
+                    self.invoke(cmd, name == "reported")
+                verify_pair(self.root, self.files)
+            else:
+                self.invoke(cmd, False)
+                verify_cli(self.root, self.files)
         finally:
             self.transition(sequence[4])
             self.probe(sequence[4])
@@ -100,16 +135,20 @@ class OverlapTrial(Trial):
 
 if __name__ == "__main__":
     layout, output, config, *opts = sys.argv[1:]
-    check(opts in ([], ["--cli"], ["--unreported"]), "Unknown option")
+    check(opts in ([], ["--cli"], ["--unreported"], ["--paired"]), "Unknown option")
     check(layout in ("single", "split"), layout)
     root = Path(output)
-    files = inputs(layout == "split", opts == ["--unreported"])
+    files = inputs(layout == "split", opts in (["--unreported"], ["--paired"]))
+    if opts == ["--paired"]:
+        files["commandOrder"] = (["reported", "cli"] if layout == "single" else ["cli", "reported"])
     sequence = list(steps(files))
     root.mkdir()
     for name, obj in files.items():
         save(root / (name + ".json"), obj)
-    save(root / "order.json", ["open", "baseline", "selected", "reference", "restore"])
+    save(root / "order.json", ["open", "baseline", *files.get("commandOrder", ["selected", "reference"]), "restore"])
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     save(root / "run.json", dict(commit=sha, started=time.time(), config=CONFIG))
     trial = CliTrial if opts else OverlapTrial
-    trial(root, files, Path(config).resolve(strict=True)).execute(sequence)
+    instance = trial(root, files, Path(config).resolve(strict=True))
+    instance.paired = opts == ["--paired"]
+    instance.execute(sequence)

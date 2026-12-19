@@ -4,8 +4,11 @@ on:
     inputs:
       scenario:
         type: choice
-        options: [warning, overlap, cli, unreported]
+        options: [warning, overlap, cli, unreported, paired]
         default: warning
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/scope-retry.yml]
 permissions:
   contents: read
 jobs:
@@ -72,9 +75,11 @@ jobs:
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-          SCENARIO: ${{ inputs.scenario || 'unreported' }}
+          SCENARIO: ${{ inputs.scenario || 'paired' }}
         run: |
-          if [ "$SCENARIO" = unreported ]; then
+          if [ "$SCENARIO" = paired ]; then
+            python -m scripts.run_overlap_retry "$LAYOUT" evidence/trial "$KUBECONFIG" --paired
+          elif [ "$SCENARIO" = unreported ]; then
             python -m scripts.run_overlap_retry "$LAYOUT" evidence/trial "$KUBECONFIG" --unreported
           elif [ "$SCENARIO" = cli ]; then
             python -m scripts.run_overlap_retry "$LAYOUT" evidence/trial "$KUBECONFIG" --cli
