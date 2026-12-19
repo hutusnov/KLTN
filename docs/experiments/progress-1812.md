@@ -53,3 +53,19 @@ Nếu cần trình bày bằng dòng lệnh, giải nén gói NetPolGuard-Demo-R
 - [20 ca độc lập ứng dụng](rq2-synthetic.md) · [Kết quả sửa lỗi](rq3-history.md) · [Kiểm chứng bản vá TeaStore](rq3-sandbox.md)
 
 Chạy `python -m scripts.s2_app_medians` từ gốc kho mã để tính lại bảng. Mỗi cặp có mức giảm bằng 100 × (thời gian toàn ma trận − thời gian S2) / thời gian toàn ma trận. Mỗi dòng đầu ra ghi quy mô, vòng, ứng dụng, hai trung vị thời gian tính bằng giây và trung vị của chín tỷ lệ. Khoảng ở quy mô nhỏ là giá trị thấp nhất và cao nhất trong năm trung vị.
+
+
+### S2 có chậm hơn ở ca nào không?
+
+Trong 108 cặp đã đo, thời gian riêng của S2 đều ngắn hơn toàn ma trận. Bảng dưới tính trực tiếp trên từng cặp, chưa cộng thời gian kiểm tra cấu hình cơ sở và khôi phục dùng chung. Tên ứng dụng chỉ nơi thay đổi chính sách.
+
+| Quy mô | Ứng dụng | Cặp | Mức giảm thấp nhất – cao nhất | Trung vị mức giảm | Trung vị số giây tiết kiệm |
+|---|---|---:|---:|---:|---:|
+| Nhỏ | TeaStore | 45 | 75,50–79,40% | 76,08% | 148,52 |
+| Nhỏ | Online Boutique | 45 | 82,16–83,81% | 82,77% | 158,58 |
+| Vừa | TeaStore | 9 | 79,83–84,54% | 80,22% | 722,33 |
+| Vừa | Online Boutique | 9 | 93,83–94,70% | 93,87% | 822,68 |
+
+Mỗi ứng dụng có chín ca. Khi ghép theo tên ca qua năm vòng quy mô nhỏ, chênh lệch lớn nhất giữa mức giảm cao nhất và thấp nhất của cùng một ca là 0,94 điểm phần trăm ở TeaStore (extra-peer) và 0,72 điểm ở Online Boutique (equivalent-peer). Quy mô vừa mới có một vòng nên chưa đánh giá được độ dao động giữa các lần chạy. Các lần lặp không đại diện cho các loại lỗi mới.
+
+Tái lập bằng lệnh `python -m scripts.s2_app_medians --spread`. Cột notFaster đếm số cặp S2 mất thời gian bằng hoặc lâu hơn toàn ma trận.

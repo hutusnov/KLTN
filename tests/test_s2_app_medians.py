@@ -21,3 +21,23 @@ class AppMedians(unittest.TestCase):
         with patch("scripts.s2_app_medians.reference", return_value=rows):
             with self.assertRaises(ValueError):
                 list(summarize())
+
+    def test_spread_by_case(self):
+        from scripts.s2_app_medians import spread
+        rows = list(spread())
+        self.assertEqual([r[2:4] for r in rows], [(45, 0), (45, 0), (9, 0), (9, 0)])
+        self.assertEqual([round(r[10], 2) for r in rows[:2]], [0.94, 0.72])
+        self.assertTrue(all(r[10:] == (None, None) for r in rows[2:]))
+
+    def test_changed_case(self):
+        from scripts.s2_app_medians import spread
+
+        def changed(n, medium):
+            rows = reference(n, medium)
+            if n == 2:
+                rows[0]["case"] = rows[0]["case"].split("/")[0] + "/unknown"
+            return rows
+
+        with patch("scripts.s2_app_medians.reference", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "Changed cases"):
+                list(spread())
