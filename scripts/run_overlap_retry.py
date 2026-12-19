@@ -1,4 +1,5 @@
 """Confirm a partial S2 result on the overlapping-rule control in a disposable lab."""
+from copy import deepcopy
 from pathlib import Path
 import subprocess
 import sys
@@ -13,16 +14,35 @@ def partial(report, labels):
           and len(labels) == 4 and set(labels.values()) == {"match"}, "Expected partial control")
 
 
+def inputs(split, unreported=False):
+    files = dict(generate(split))["overlap"]
+    if unreported:
+        files["applied"] = deepcopy(files["after"])
+        policy, = [obj for obj in files["applied"]["items"] if obj["kind"] == "NetworkPolicy"
+                   and obj["metadata"]["name"].endswith("-two")]
+        port, = policy["spec"]["ingress"][0]["ports"]
+        check(port == {"protocol": "TCP", "port": 8080}, "Unexpected baseline")
+        port["port"] = 8081
+        files["expectedApplied"] = dict(files["static_labels"])
+        files["expectedApplied"].update({"client-beta-80": "under-permission",
+                                         "client-beta-81": "over-permission"})
+    return files
+
+
 def verify_cli(root, files):
     folder = root / "confirmation"
-    check(read(folder / "decision.json") == dict(selectedExitCode=3, confirmed=True, exitCode=0,
+    check(read(folder / "decision.json") == dict(selectedExitCode=3, confirmed=True, exitCode=int("applied" in files),
           finalReport="full/report.json", sameContext=True), "Unexpected confirmation")
     inventories = []
     sequence = list(steps(files))
     for name, index, size in (("selected", 3, 4), ("full", 2, 9)):
         labels, count, inv = measure(folder / name, files["tam"], sequence[index]["plan"],
-                                     files["after"]["items"])
-        check(count == len(labels) == size and set(labels.values()) == {"match"}, name)
+                                     files.get("applied", files["after"])["items"])
+        check(count == len(labels) == size, name)
+        if name == "selected":
+            partial(read(folder / name / "report.json"), labels)
+        else:
+            check(labels == files.get("expectedApplied", files["static_labels"]), "Unexpected full result")
         inventories.append(inv)
     check(inventories[0] == inventories[1], "Context changed")
 
@@ -34,7 +54,8 @@ class CliTrial(Trial):
             self.transition(step)
             self.probe(step)
         try:
-            self.transition(sequence[2])
+            applied = "applied" in self.files
+            self.transition(dict(sequence[2], snapshot="applied") if applied else sequence[2])
             cmd = [sys.executable, "-m", "netpolguard", "probe", *self.flags,
                    "--strategy", S2, "--selection-rule", RULE, "--confirm-partial",
                    "--allowed-namespaces", *self.spaces, "--output", str(self.root / "confirmation"),
@@ -47,7 +68,7 @@ class CliTrial(Trial):
             with (self.root / "cli.log").open("x") as log:
                 code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
             save(self.root / "cli-time.json", dict(exit=code, elapsed=time.monotonic()-start))
-            check(code == 0, "Unexpected CLI exit")
+            check(code == int(applied), "Unexpected CLI exit")
             verify_cli(self.root, self.files)
         finally:
             self.transition(sequence[4])
@@ -79,10 +100,10 @@ class OverlapTrial(Trial):
 
 if __name__ == "__main__":
     layout, output, config, *opts = sys.argv[1:]
-    check(opts in ([], ["--cli"]), "Unknown option")
+    check(opts in ([], ["--cli"], ["--unreported"]), "Unknown option")
     check(layout in ("single", "split"), layout)
     root = Path(output)
-    files = dict(generate(layout == "split"))["overlap"]
+    files = inputs(layout == "split", opts == ["--unreported"])
     sequence = list(steps(files))
     root.mkdir()
     for name, obj in files.items():

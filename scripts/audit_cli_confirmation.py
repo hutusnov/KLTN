@@ -3,11 +3,11 @@ from pathlib import Path
 import sys
 
 from netpolguard.runtime.confirmation import remaining, same_context
-from scripts.run_overlap_retry import CONFIG, check, generate, measure, read, save, steps, verify_cli
+from scripts.run_overlap_retry import CONFIG, check, inputs, measure, read, save, steps, verify_cli
 
 
-def audit(root, split):
-    files = dict(generate(split))["overlap"]
+def audit(root, split, unreported=False):
+    files = inputs(split, unreported)
     for key, value in files.items():
         check(read(root / (key + ".json")) == value, key)
     run = read(root / "run.json")
@@ -30,13 +30,16 @@ def audit(root, split):
     cli = read(root / "cli-time.json")
     a, b = (read(folder / (s + ".time.json"))["elapsed"] for s in ("selected", "full"))
     wall = read(folder / "elapsed.json")["wallSeconds"]
-    check(cli["exit"] == 0 and 0 < a+b <= wall <= cli["elapsed"], "Timing or exit")
-    return dict(**run, decision=read(folder / "decision.json"), remainingLimits=dict(zip(keys, limits)),
+    check(cli["exit"] == int(unreported) and 0 < a+b <= wall <= cli["elapsed"], "Timing or exit")
+    return dict(**run, **({"appliedLabels": files["expectedApplied"]} if unreported else {}),
+                decision=read(folder / "decision.json"), remainingLimits=dict(zip(keys, limits)),
                 seconds=dict(selected=a, full=b, internal=wall, process=cli["elapsed"]))
 
 
 if __name__ == "__main__":
-    single, split, output = map(Path, sys.argv[1:])
-    result = dict(single=audit(single, False), split=audit(split, True))
+    single, split, output = map(Path, sys.argv[1:4])
+    check(sys.argv[4:] in ([], ["--unreported"]), "Unknown option")
+    mode = bool(sys.argv[4:])
+    result = dict(single=audit(single, False, mode), split=audit(split, True, mode))
     check(result["single"]["commit"] == result["split"]["commit"], "Revision mismatch")
     save(output, result)
