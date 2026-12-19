@@ -1,8 +1,5 @@
 name: Full matrix confirmation on kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/scope-retry.yml]
   workflow_dispatch:
     inputs:
       scenario:
@@ -17,9 +14,9 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: ${{ fromJSON(contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'tea-patch') && '["tea"]' || '["single","split"]') }}
+        layout: ${{ fromJSON(contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'warning') && '["tea"]' || '["single","split"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ (inputs.scenario || 'tea-patch') == 'tea-patch' && 90 || inputs.scenario == 'recommender' && 65 || 20 }}
+    timeout-minutes: ${{ (inputs.scenario || 'warning') == 'tea-patch' && 90 || inputs.scenario == 'recommender' && 65 || 20 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -71,11 +68,11 @@ jobs:
             --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
           kubectl -n kube-system rollout status daemonset/cilium --timeout=240s
           kubectl wait --for=condition=Ready node --all --timeout=180s
-      - name: Check open access, baseline, S2 decision, full retry and restoration
+      - name: Run isolated connectivity scenario and verify restoration
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-          SCENARIO: ${{ inputs.scenario || 'tea-patch' }}
+          SCENARIO: ${{ inputs.scenario || 'warning' }}
         run: |
           if [ "$SCENARIO" = tea-patch ]; then
             python -m scripts.tea_patch_trial evidence/trial "$KUBECONFIG"

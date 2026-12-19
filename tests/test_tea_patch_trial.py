@@ -1,0 +1,47 @@
+import unittest
+
+from scripts.tea_patch_trial import prepare
+
+
+class TeaPatchTrialTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files, cls.seq = prepare()
+
+    def test_distinct_scope(self):
+        tam = self.files["tam"]
+        extra = self.files["extra"]
+        self.assertEqual(len(tam["relations"]), 21)
+        self.assertEqual(len(extra["relations"]), 5)
+        self.assertEqual(extra["workloads"], tam["workloads"])
+        self.assertEqual({r["source"] for r in extra["relations"]},
+                         {"teastore-" + n for n in ("db", "registry", "auth", "persistence", "image")})
+        for relation in extra["relations"]:
+            self.assertEqual(relation["destination"], "teastore-recommender")
+            self.assertEqual(relation["expected"], "allow")
+            self.assertFalse(any(r["source"] == relation["source"] and
+                                 r["destination"] == relation["destination"] for r in tam["relations"]))
+
+    def test_rollback_and_restoration(self):
+        self.assertEqual([s["snapshot"] for s in self.seq],
+                         ["opened", "before", "before", "after", "after",
+                          "patched", "patched", "after", "before", "before"])
+        self.assertEqual([len(s["plan"]["selectedRelations"]) for s in self.seq],
+                         [21, 21, 5, 21, 5, 21, 5, 21, 21, 5])
+        self.assertTrue(all(s["strategy"] == "full-matrix" for s in self.seq))
+
+    def test_recorded_scope_comparison(self):
+        from scripts.tea_patch_trial import DOCS, read
+        result = read(DOCS / "tea-patch-runtime.json")
+        rows = result["stages"]
+        self.assertEqual(result["afterSha256"], read(DOCS / "tea-patch-screens.json")["both"]["afterSha256"])
+        self.assertEqual(len({r["runId"] for r in rows.values()}), 10)
+        self.assertEqual(sum(r["attempts"] for r in rows.values()), 400)
+        self.assertEqual(rows["reference"]["drift"], rows["rollback"]["drift"])
+        self.assertEqual(set(rows["reference"]["drift"]), {"r008", "r013"})
+        self.assertEqual(rows["fixed"]["drift"], {})
+        self.assertEqual(rows["fixed-extra"]["drift"], rows["reference-extra"]["drift"])
+        self.assertEqual(rows["fixed-extra"]["drift"], {
+            r["id"]: "under-permission" for r in self.files["extra"]["relations"]})
+        for stage in ("baseline", "baseline-extra", "restore", "restore-extra"):
+            self.assertEqual(rows[stage]["exitCode"], 0)

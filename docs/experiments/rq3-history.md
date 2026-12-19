@@ -289,7 +289,7 @@ python -m scripts.audit_teastore_single lab/evidence/runtime/teastore-remediatio
 
 ## TeaStore – Khi một chính sách gây hai sai lệch
 
-Dùng lại OAM toàn ma trận của [ca xóa quy tắc tại teastore-recommender](npguard-comparison.md#kiểm-chứng-r008-trên-cụm-kind). Hai kết nối TCP 8080 từ teastore-recommender và teastore-webui đều bị chặn nhầm. Nhóm tạo hai đề xuất riêng bằng quy tắc hiện có. Đề xuất thứ ba ghép hai quyền này trong cùng chính sách. Cả ba dùng chung OAM, TAM và chính sách lỗi. Đây là đối chứng ngoại tuyến, chưa chạy mô hình sinh bản vá hoặc áp đề xuất lên cụm.
+Dùng lại OAM toàn ma trận của [ca xóa quy tắc tại teastore-recommender](npguard-comparison.md#kiểm-chứng-r008-trên-cụm-kind). Hai kết nối TCP 8080 từ teastore-recommender và teastore-webui đều bị chặn nhầm. Nhóm tạo hai đề xuất riêng bằng quy tắc hiện có. Đề xuất thứ ba ghép hai quyền này trong cùng chính sách. Cả ba dùng chung OAM, TAM và chính sách lỗi. Ở bước này, nhóm chỉ sàng lọc ngoại tuyến. Sau đó nhóm thử riêng bản gộp trên cụm như trình bày bên dưới. Cả ba đề xuất đều được tạo theo quy tắc.
 
 | Quyền bổ sung | Dự đoán đã sửa | Lỗi cũ còn lại | Lỗi mới trong TAM | Sàng lọc |
 |---|---|---|---|---|
@@ -307,3 +307,23 @@ python -m scripts.tea_patch_delta path/to/netpolicy.exe path/to/trial patches de
 ```
 
 Gói NetPolGuard-TeaStore-RQ3-50497948753.zip lưu các đề xuất, kết quả và tệp phân tích. SHA-256 `284d82d234cc20f0808310b700dfdfe637736bdbb0c6f844b11b54fe9e0ecf55`.
+
+### Đối chiếu phạm vi bản vá trên Kubernetes
+
+[Lần chạy 50500956968](https://github.com/hutusnov/KLTN/actions/runs/50500956968) dùng commit `3b98c950`, cụm kind tạm một nút, Kubernetes 1.33.0, Cilium 1.18.3, 2 CPU, 8.122.960 KiB bộ nhớ và giới hạn 110 Pod. [Bố trí TeaStore](npguard-comparison.md#kiểm-chứng-r008-trên-cụm-kind) gồm 12 Pod ứng dụng và 3 Pod hỗ trợ. Mỗi cặp Pod thử một lần, thời hạn một giây. Cụm đã được xóa sau khi đo.
+
+Nhóm giữ nguyên TAM gốc và đo riêng năm kết nối mà phân tích tĩnh dự đoán có khác biệt. Cả năm đều tới teastore-recommender qua TCP 8080. Ma trận bổ sung lấy quyền theo chính sách nền làm mốc. Nó không bổ sung yêu cầu nghiệp vụ vào TAM. Mỗi giai đoạn đo hai phạm vi liên tiếp, đối chiếu cùng chính sách, danh sách Pod và cấu hình đối chứng. Nội dung bản vá gộp trùng mã băm đã lưu trước thử nghiệm.
+
+| Giai đoạn | Quan hệ khớp TAM | Kết nối bổ sung được phép | Diễn giải |
+|---|---:|---:|---|
+| Chính sách nền | 21/21 | 5/5 | Xác nhận trạng thái ban đầu |
+| Xóa quy tắc | 19/21 | 0/5 | r008 và r013 bị chặn nhầm |
+| Áp bản vá gộp | 21/21 | 0/5 | Khôi phục hai quyền đã khai báo |
+| Hoàn tác bản vá | 19/21 | Chưa đo | Tái hiện đúng r008 và r013 |
+| Trả về chính sách nền | 21/21 | 5/5 | Khôi phục cả hai phạm vi |
+
+Sau sửa, 16 cặp Pod từ auth (4), db (2), image (4), persistence (4) và registry (2) vẫn bị chặn. Quyền này đã mất từ khi xóa quy tắc. Bản vá không gây thêm năm sai lệch mới so với trạng thái lỗi. Kết quả cho thấy có thể khôi phục toàn bộ yêu cầu trong TAM mà chưa khôi phục đầy đủ quyền theo chính sách nền. Chưa xác định năm quyền đó có cần cho nghiệp vụ hay không.
+
+Tổng cộng 400 lần thử chính, gồm 6 lượt × 56 cặp trên phạm vi chính (kể cả lượt mở kết nối trước khi áp nền) và 4 lượt × 16 cặp bổ sung. [Bảng số liệu](tea-patch-runtime.json) ghi mã lượt, thời gian lệnh, mã thoát và từng sai lệch. Mã 0 của lượt sau sửa trên TAM và mã 1 của lượt kiểm tra bổ sung thuộc hai ma trận khác nhau. Đây là một ca theo quy tắc được chọn có chủ đích, không tính vào tỷ lệ thành công của mô hình.
+
+Chọn `tea-patch` trong quy trình `Full matrix confirmation on kind` để đo mới. Để kiểm tra lại, giải nén `NetPolGuard-TeaStore-retry-tea-50500956968-1.zip` (SHA-256 `448bb53b6094d34d465547ef6b721c1d2fe8d054b3a409846404282f1753f6f5`) rồi chạy `python -m scripts.tea_patch_trial path/to/trial` với src trong PYTHONPATH. Chỉ truyền đường dẫn thư mục bằng chứng khi kiểm tra ngoại tuyến.

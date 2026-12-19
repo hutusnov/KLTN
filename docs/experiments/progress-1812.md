@@ -118,3 +118,7 @@ Trong [thử nghiệm hai bố trí trên kind](rq2-synthetic.md#kiểm-chứng-
 ### RQ1 và RQ2 – Một thay đổi làm mất hai kết nối hợp lệ
 
 Khi xóa một quy tắc của teastore-recommender, [ca kiểm chứng trên kind](npguard-comparison.md#kiểm-chứng-r008-trên-cụm-kind) cho thấy cả S2 và toàn ma trận phát hiện đúng chiều hai quan hệ bị chặn nhầm, gồm cả kết nối giữa các Pod mang cùng nhãn thành phần. S2 thử 10 cặp Pod thay vì 56. Sau khôi phục, toàn bộ 21 quan hệ khớp. Đây là một ca bổ sung, tách khỏi chuỗi đo EC2.
+
+### RQ3 – Bản vá khớp TAM nhưng chưa khôi phục mọi quyền ban đầu
+
+[Thử nghiệm TeaStore trên kind](rq3-history.md#đối-chiếu-phạm-vi-bản-vá-trên-kubernetes) xác nhận bản vá theo quy tắc khôi phục 21/21 quan hệ đã khai báo. Năm kết nối ngoài TAM được phép ở trạng thái nền vẫn bị chặn sau sửa. Khi trả về chính sách nền, cả năm hoạt động trở lại. Đây là một ca kiểm tra phạm vi, chưa đánh giá mô hình sinh bản vá.

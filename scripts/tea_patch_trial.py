@@ -53,11 +53,19 @@ def replay(root):
     check(proposal == read(root / "proposal.json"), "Proposal mismatch")
     for key, value in files.items():
         check(read(root / (key + ".json")) == value, key)
-    rows, seen, inventories = {}, set(), {}
+    rows, seen, inventories, snapshots = {}, set(), {}, {}
+    last_end = 0
     for step in sequence:
         name = step["stage"]
         path = root / name / "synthetic"
         labels, count, inv = measure(path, files[step["tam"]], step["plan"], files[step["snapshot"]]["items"])
+        timing = read(root / name / "synthetic.time.json")
+        check(last_end <= timing["start"] < timing["end"], "Unexpected stage order")
+        last_end = timing["end"]
+        if name.endswith("-extra"):
+            check(snapshots[name[:-6]] == inv, "Different scope check context")
+        else:
+            snapshots[name] = inv
         run = read(path / "evidence.json")["runId"]
         check(run not in seen and inv["controlConfig"] == files["controls"], name)
         seen.add(run)
