@@ -9,14 +9,14 @@ from scripts.compare_npguard_ticket import ROOT, analyzer, check, digest, read
 from scripts.synthetic_lab import generate, helper, model, verify
 
 
-def compare(binary, out):
+def compare(binary, out, cases=generate):
     sha = hashlib.sha256(binary.read_bytes()).hexdigest()
     check(sha == read(ROOT.parent / "docs/experiments/npguard-ticket.json")["binarySha256"], "Binary mismatch")
     out.mkdir()
     cache, rows = {}, []
     start = datetime.now(timezone.utc).isoformat()
     for layout in ("single", "split"):
-        for case, files in generate(layout == "split"):
+        for case, files in cases(layout == "split"):
             sentinel = helper("sentinel", files["controls"]["sentinel"]["namespace"])
             snapshots = {}
             for stage in ("opened", "before", "after"):

@@ -1,0 +1,86 @@
+{
+  "single": {
+    "commit": "bad75edc43f91726e6490798abc185e11a1029e4",
+    "started": 1797659564.153569,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "appliedLabels": {
+      "client-alpha-80": "match",
+      "client-alpha-81": "match",
+      "guest-alpha-80": "match",
+      "guest-alpha-81": "match",
+      "client-beta-80": "under-permission",
+      "client-beta-81": "over-permission",
+      "guest-beta-80": "match",
+      "guest-beta-81": "match",
+      "other": "match"
+    },
+    "decision": {
+      "selectedExitCode": 3,
+      "confirmed": true,
+      "finalReport": "full/report.json",
+      "sameContext": true,
+      "exitCode": 1
+    },
+    "remainingLimits": {
+      "maxProbePods": 97,
+      "maxMeasurementAttempts": 9996,
+      "maxTotalAttempts": 59976
+    },
+    "seconds": {
+      "selected": 36.63622558600002,
+      "full": 53.15438996700004,
+      "internal": 89.793994124,
+      "process": 89.98635520100001
+    }
+  },
+  "split": {
+    "commit": "bad75edc43f91726e6490798abc185e11a1029e4",
+    "started": 1797659573.089583,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "appliedLabels": {
+      "client-alpha-80": "match",
+      "client-alpha-81": "match",
+      "guest-alpha-80": "match",
+      "guest-alpha-81": "match",
+      "client-beta-80": "under-permission",
+      "client-beta-81": "over-permission",
+      "guest-beta-80": "match",
+      "guest-beta-81": "match",
+      "other": "match"
+    },
+    "decision": {
+      "selectedExitCode": 3,
+      "confirmed": true,
+      "finalReport": "full/report.json",
+      "sameContext": true,
+      "exitCode": 1
+    },
+    "remainingLimits": {
+      "maxProbePods": 97,
+      "maxMeasurementAttempts": 9996,
+      "maxTotalAttempts": 59976
+    },
+    "seconds": {
+      "selected": 29.071008159,
+      "full": 44.12864771799997,
+      "internal": 73.20178255399998,
+      "process": 73.325722111
+    }
+  }
+}

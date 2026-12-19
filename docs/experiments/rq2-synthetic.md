@@ -465,3 +465,30 @@ SHA-256 của các gói gốc
 
 - single `2fe39cbae5981b3f9c97f1aea13b69acf5dab51649449d08ff8311235017fecc`
 - split `68d945ab24592d60dfd583d7fb57cc46c80fc0b3cd7558c0e0f308652d5c9d23`
+
+## Khi hồ sơ thay đổi thiếu một chính sách đã sửa
+
+[Lượt 50451078905](https://github.com/hutusnov/KLTN/actions/runs/50451078905) dùng mã nguồn `bad75edc` trên kind, Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi bố trí chạy một lần với một lần thử cho mỗi quan hệ, thời hạn một giây. Chính sách cơ sở cho phép client kết nối tới beta qua TCP 8080 và từ chối TCP 8081. Hồ sơ đưa cho bộ lập kế hoạch chỉ ghi thay đổi ở alpha như ca đối chứng overlap. Khi triển khai, nhóm đổi thêm cổng được phép ở beta từ 8080 sang 8081. Hai lượt thăm dò dùng cùng Pod và cùng chính sách thực tế.
+
+| Bố trí | S2 với hồ sơ thiếu | Toàn ma trận tự động | Mã cuối | Thời gian tiến trình |
+|---|---|---|---:|---:|
+| Một namespace | 4 khớp, 5 chưa thử | 7 khớp, 1 thiếu quyền, 1 thừa quyền | 1 | 89,986 giây |
+| Hai namespace | 4 khớp, 5 chưa thử | 7 khớp, 1 thiếu quyền, 1 thừa quyền | 1 | 73,326 giây |
+
+S2 chỉ thử tới alpha và trả mã 3. Nhờ `--confirm-partial`, toàn ma trận phát hiện client mất quyền tới beta qua TCP 8080 và thừa quyền qua TCP 8081. CLI trả mã 1 đúng như kỳ vọng nên bài kiểm thử trên GitHub Actions thành công. Cả hai cụm đều khớp 9/9 quan hệ trước thay đổi và sau khôi phục. Thời gian trên chưa tính dựng cụm, kiểm tra cơ sở và khôi phục.
+
+NP-Guard dự đoán không có sai lệch theo hồ sơ khai báo và dự đoán đúng hai sai lệch theo cấu hình đã áp dụng. Khi lập kế hoạch ngoại tuyến với cấu hình đầy đủ, S2 chọn 8/9 quan hệ, gồm cả hai quan hệ trên. Chưa đo trực tiếp nhánh 8 quan hệ này. Ca thử chỉ ra rủi ro khi hồ sơ đầu vào thiếu thay đổi. Không dùng ca này để ước lượng tỷ lệ bỏ sót với đầu vào đầy đủ hoặc gộp với 108 cặp EC2.
+
+### Kiểm tra lại bằng chứng
+
+Giải nén hai gói vào single và split. So sánh [kết quả thực thi](s2-unreported.json) với [phân tích tĩnh](npguard-unreported.json). Dùng đúng tệp thực thi NP-Guard có mã SHA-256 ghi trong kết quả.
+
+```sh
+python -m scripts.audit_cli_confirmation single/trial split/trial replay.json --unreported
+python -m scripts.check_unreported path/to/netpolicy.exe new-output
+```
+
+SHA-256 của các gói gốc
+
+- single `871a1f7cbf4b2fb4a1ee77764a14ea741709b3fe23358f3ffa1119964f6f7f25`
+- split `a4eeb507bcbc9f3bf422e280aa9cc2073542b7b7256d04e8c93800c019f64c67`
