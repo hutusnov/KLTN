@@ -1,9 +1,6 @@
 name: Selector transfer on kind
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/selector-kind.yml]
 permissions:
   contents: read
 jobs:

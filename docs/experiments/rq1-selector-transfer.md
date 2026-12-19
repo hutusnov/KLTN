@@ -44,7 +44,7 @@ Ngày 17/12/2026, nhóm kiểm tra mã băm gói, đọc hai bộ chọn và tha
 
 **Kết quả.** Cả hai mẫu đều dẫn đến dự đoán thiếu quyền ở r010 của TeaStore và r008 của Online Boutique. Trong cả bốn phép đối chiếu, mã băm chính sách khác ca gốc nhưng quyền dự đoán trùng trên toàn TAM tương ứng. Hai dạng lỗi tập trung vào cùng quan hệ ở mỗi ứng dụng, nên chưa mở rộng phạm vi đích. Không cộng bốn phép đối chiếu này vào 18 ca thực nghiệm, không dùng làm nhãn độc lập hoặc bằng chứng đo trên Kubernetes.
 
-## Tái lập
+## Tái lập phần phân tích tĩnh
 
 Tải [gói ZIP](https://zenodo.org/records/21288745/files/misconfiguration_benchmark.zip) về thư mục cha của kho mã với tên zenodo-21288745.zip. MD5 công bố là 29814a3f322a830547d97a9a494a803c. [Kết quả](rq1-selector-transfer.json) lưu SHA-256 của gói và hai tệp YAML. Lệnh chỉ đọc dữ liệu, không thực thi mã trong gói.
 
@@ -54,3 +54,35 @@ python -m scripts.rq1_selector_transfer ../zenodo-21288745.zip local-selector-tr
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq1-selector-transfer.json local-selector-transfer.json
 python -m unittest discover -s tests -p test_rq1_selector_transfer.py
 ~~~
+
+
+## Kiểm chứng hai bộ chọn trên Kubernetes
+
+[Đợt 50443680412](https://github.com/hutusnov/KLTN/actions/runs/50443680412) chạy ba cấu hình trên ba cụm kind riêng, mỗi cụm một nút Kubernetes 1.33.0, Cilium 1.18.3. Mỗi cấu hình dùng một không gian tên, bốn thành phần client, guest, alpha, beta với một bản sao mỗi thành phần, hai thành phần đối chứng witness và sentinel. Mỗi quan hệ được thử một lần, thời gian chờ TCP một giây. [Thông số và kết quả](rq1-selector-runtime.json) ghi phiên bản mã, thời điểm và kết quả từng ca.
+
+Nhóm kiểm tra lại mã băm gói Zenodo và trích xuất hai bộ chọn của mẫu A và B. Chỉ giá trị bộ chọn được đưa vào chính sách của ứng dụng tự dựng. Đây là ba phép đo bổ sung, tách khỏi 18 ca EC2 và bốn phép đối chiếu tĩnh trên ứng dụng mẫu.
+
+| Ca | Thay đổi | Toàn ma trận | S2 |
+|---|---|---|---|
+| target-only | Mẫu A khiến chính sách duy nhất chọn alpha mất hiệu lực trên alpha | Thừa quyền từ client qua TCP 8081 và guest qua TCP 8080, 8081 | Đo 4/9, phát hiện 3/3 |
+| target-retained | Cũng dùng A nhưng còn một chính sách riêng chỉ cho phép witness đến alpha | Thiếu quyền từ client đến alpha qua TCP 8080 | Đo 4/9, phát hiện 1/1 |
+| peer | Mẫu B thay bộ chọn nguồn trong quy tắc cho phép client | Thiếu quyền từ client đến alpha qua TCP 8080 | Đo 4/9, phát hiện 1/1 |
+
+Ở hai ca đầu, chính sách bổ sung đã có từ lúc đo nền của ca thứ hai và được giữ nguyên khi gây lỗi. Khi không còn chính sách chiều vào chọn alpha, các nguồn vốn bị chặn kết nối được. Khi vẫn còn chính sách cho witness, client mất quyền truy cập. Do đó, nhãn thừa hay thiếu quyền phải xét cả tập chính sách còn hiệu lực.
+
+Cả ba ca đều khớp 9/9 quan hệ khi mở kết nối theo TAM mở, khi áp chính sách nền và sau khôi phục theo TAM kiểm thử. NP-Guard 1.4.4 dự đoán đúng tập sai lệch ghi nhận trong ba lượt. S2 đo 12/27 lượt quan hệ, phát hiện cùng chiều cả năm lượt sai lệch. Mỗi cấu hình chỉ chạy một lần. Không dùng kết quả này để ước lượng tần suất lỗi thực tế hoặc thay thế rà soát độc lập.
+
+### Phát lại dữ liệu gốc
+
+Giải nén từng ZIP vào thư mục con cùng tên ca bên dưới thư mục selector-50443680412. Mỗi thư mục con chứa trial. Dùng thư mục đầu ra mới và đối chiếu summary.json với tệp kết quả đã lưu.
+
+~~~powershell
+python -m scripts.compare_selector_trial ../npguard-compare/deps/bin/netpolicy.exe ./selector-output --archives ../selector-50443680412
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq1-selector-runtime.json selector-output/summary.json
+~~~
+
+| Tên ca trong tệp NetPolGuard-selector-{ca}-50443680412-1.zip | SHA-256 |
+|---|---|
+| target-only | a9eaa5c8d730af3a256d1895185742c6173d4af09f71e7b9c4f4bc866491c76f |
+| target-retained | f6850c52b5750feddad6205891de68fa2e97105c84f159c0425840418d537126 |
+| peer | d5aa5e7a112ec4ef045bdc578e77f07907fbfee692373b8831f201c9015f645d |
