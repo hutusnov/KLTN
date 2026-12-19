@@ -126,3 +126,24 @@ $env:PYTHONPATH = "src;."
 python -m scripts.recheck_npguard_small ../../NetPolGuard-NPGuard-static-1712.zip static-five-local.json
 python -m unittest discover -s tests -p "test_npguard*.py"
 ~~~
+
+## Đối chiếu bổ sung TeaStore r008 bằng Pod nguồn riêng
+
+Trong TAM, teastore-recommender vừa là nguồn vừa là đích của r008 qua TCP 8080. Phép chiếu trực tiếp ban đầu bỏ qua cặp có cùng định danh Deployment, nên giữ nguyên mẫu số 47/48. Khi đo thật, [Pod thăm dò và Pod đích có UID và IP khác nhau](ec2-identities.md).
+
+Nhóm tạo thêm một đối tượng Pod nguồn trong **bản sao ngoại tuyến** của từng cấu hình. Pod này cùng không gian tên và nhãn mẫu với teastore-recommender. Chương trình kiểm tra nhãn trên tất cả bản sao nguồn và đích, chỉ bỏ qua pod-template-hash sau khi kiểm tra không có chính sách nào dùng nhãn này. Không áp đối tượng bổ sung lên cụm. Với mỗi cấu hình, chạy NP-Guard trước và sau khi thêm Pod, kiểm tra mọi kết nối cũ giữ nguyên, rồi đọc quyền từ Pod mới tới Deployment qua TCP 8080.
+
+| Vòng đầu | Lượt đo toàn ma trận | Cặp Pod của r008 mỗi lượt | Dự đoán và quan sát cùng cho phép |
+|---|---:|---:|---:|
+| Nhỏ | 18 | 4 | 18/18 |
+| Vừa | 18 | 36 | 18/18 |
+
+[Đối chiếu từng lượt](npguard-probe-identity.json) gồm 720 cặp Pod trong 36 lượt quan sát lại cùng một quan hệ. Các thay đổi trong vòng đầu không nhắm vào teastore-recommender. Kết quả này chỉ kiểm tra trường hợp quyền được giữ nguyên. Ở ca bổ sung xóa quy tắc của teastore-recommender, phép chiếu dự đoán thiếu quyền ở r008 và r013, trùng dự đoán của bộ diễn giải. Chưa có kết quả thực thi của ca bổ sung. Không dùng phép chiếu thay cho rà soát nhãn độc lập.
+
+Tái lập với tệp thực thi NP-Guard đã khóa mã băm, thư mục mới và năm thư mục bằng chứng theo thứ tự sau.
+
+```text
+python -m scripts.project_probe_identity netpolicy.exe output small/out recovered/out m06/out m10/out m14/out
+```
+
+Gói lưu cục bộ `NetPolGuard-NPGuard-r008-5f114c69.zip` gồm mã phân tích, cấu hình, kết quả và nhật ký cho 74 lần gọi công cụ. SHA-256 của gói là `3b9869fa459f8a516a067bbcfc010804f93b66f8f5b7e80cf326d6d04cfe381e`.
