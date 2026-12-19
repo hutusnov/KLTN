@@ -34,7 +34,7 @@ Mỗi vòng S2 phát hiện đủ 16 sai lệch mà toàn ma trận ghi nhận. 
 
 ## Demo và công việc tiếp theo
 
-Mở NetPolGuard-Demo-50509485882.html bằng trình duyệt. Dữ liệu thực nghiệm đã được nhúng trong tệp. Không cần mạng hoặc cụm đang chạy.
+Mở NetPolGuard-Demo-Scope-50493697089.html bằng trình duyệt. Dữ liệu thực nghiệm đã được nhúng trong tệp. Không cần mạng hoặc cụm đang chạy.
 
 ### Lời dẫn trong một phút
 

@@ -155,6 +155,10 @@ def main(argv=None) -> int:
                     allowed_namespaces=args.allowed_namespaces, max_probe_pods=pods,
                     max_measurement_attempts=measurements, max_total_attempts=total,
                     probe_cpu_limit=args.probe_cpu_limit, scope_check=guard)
+                if (strategy == 'change-aware' and plan['omittedRelationIds']
+                        and after is not None and 'policySnapshot' in data):
+                    from .runtime.policy_scope import policy_gap
+                    data['policyScope'] = policy_gap(tam, after, data['policySnapshot'], args.default_namespace)
                 for name, value in [('tam', tam), ('oam', matrix), ('report', result), ('evidence', data)]:
                     (folder / (name + '.json')).write_text(
                         json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')

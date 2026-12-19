@@ -20,6 +20,7 @@ def compact(report):
 
 def partial_views(directory):
     from scripts.run_partial_inputs import audit as verify
+    from netpolguard.runtime.policy_scope import policy_gap
     views = {}
     for layout, meta in read(DOCS / "s2-partial-runtime.json").items():
         path = directory / f"NetPolGuard-RQ2-retry-{layout}-50493697089-1.zip"
@@ -34,9 +35,12 @@ def partial_views(directory):
             reference = compact(read(trial / "reference/synthetic/report.json"))
             for name in ("selected", "ingress-only", "egress-only"):
                 report = read(trial / name / "synthetic/report.json")
+                observed = read(trial / name / "synthetic/evidence.json")["policySnapshot"]
+                manifest = "after" if name == "selected" else name
+                gap = policy_gap(read(trial / "tam.json"), read(trial / (manifest + ".json"))["items"], observed)
                 views[layout + "/profile-" + name] = dict(
                     reference=reference, selected=compact(report), archive=path.name,
-                    profile=name, code=report["exitCode"], plan=None)
+                    profile=name, gap=gap, code=report["exitCode"], plan=None)
     return views
 
 

@@ -84,6 +84,14 @@ def render_markdown(report, *, evidence=None):
                   "", f"Runtime samples recorded: {samples}.",
                   "", f"Connectivity comparison: **{report['status']}** (code: {report['exitCode']}).", ""]
         if evidence is not None:
+            gaps = evidence.get("policyScope", {})
+            if any(gaps.values()):
+                lines += ["**Scope warning:** observed NetworkPolicies differ from the supplied after snapshot.", ""]
+                for key, title in (("onlyInCluster", "Only in cluster"), ("onlyInManifest", "Only in manifest"),
+                                   ("changed", "Different specification")):
+                    if gaps.get(key):
+                        lines.append(title + ": " + ", ".join(map(cell, gaps[key])))
+                lines += ["", "Review the snapshot and rerun the full matrix. This is not a connectivity verdict.", ""]
             missing = evidence.get("liveScope", {}).get("missing", [])
             if missing:
                 lines += ["Pod labels indicate additional relations to test: " + ", ".join(map(cell, missing)),

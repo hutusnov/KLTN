@@ -107,3 +107,13 @@ Khi phải xác nhận bằng toàn ma trận, thời gian chạy S2 trước đ
 Ví dụ, nếu S2 báo lỗi ở 20% lượt và phải kiểm tra lại 80% còn lại, mô hình quy mô nhỏ dự báo tiết kiệm thời gian cho Online Boutique nhưng tăng thời gian cho TeaStore trong cả năm vòng. Mức gộp 19,39–19,68% che khuất khác biệt này. Các khoảng trong bảng là cực trị giữa các vòng. Ở quy mô vừa, S2 chạy trước ở ca đối chứng TeaStore và chạy sau ở Online Boutique. Một vòng chưa tách được ảnh hưởng của thứ tự chạy và ứng dụng. Cả hai quy mô chỉ có một loại thay đổi tương đương nên chưa thể suy rộng cho mọi thay đổi hợp lệ.
 
 Để tái lập [số liệu từng vòng](s2-retry-targets.json), dùng lệnh trên với `python -m scripts.s2_retry_cost --targets` và giữ nguyên danh sách thư mục. Trường `selectedFirst` trong từng nhóm bằng 1 khi S2 chạy trước ở ca đối chứng.
+
+### Đối chiếu đầu vào với chính sách thực tế
+
+Khi chiến lược nhận biết thay đổi bỏ qua một phần TAM và đã ghi được chính sách trên cụm, lệnh probe so sánh các NetworkPolicy trong không gian tên của TAM với tệp sau thay đổi. Trường policyScope trong evidence.json ghi chính sách chỉ có ở cụm, chỉ có trong tệp hoặc khác đặc tả. Khi có khác biệt, report.md đề nghị kiểm tra lại đầu vào và đo toàn ma trận. So sánh bỏ qua thứ tự quy tắc, quy ước TCP mặc định và một số trường rỗng. Khác biệt về cách viết vẫn có thể tạo cảnh báo dù quyền tương đương.
+
+Khi phát lại [lượt 50493697089](https://github.com/hutusnov/KLTN/actions/runs/50493697089) ở hai bố trí không gian tên, cả hai hồ sơ chỉ khai báo chiều vào đều thiếu chính sách chiều ra. Cả hai hồ sơ chỉ khai báo chiều ra đều khác đặc tả của chính sách chiều vào. Hai hồ sơ đầy đủ không có cảnh báo. Lúc đo, mỗi hồ sơ thiếu thông tin chỉ phát hiện 3/5 sai lệch. Cảnh báo bổ sung sau phép đo không làm thay đổi kết quả này, mã thoát hoặc số lần thử.
+
+Trong 90 cặp nhỏ và 18 cặp vừa trên EC2, cả 108 bản ghi chính sách của ứng dụng được đo đều khớp. 108 lượt ở ứng dụng còn lại không chạy nên chưa thể đối chiếu. Kiểm tra này không xác nhận tính đầy đủ của cấu hình trước thay đổi, nhãn thực tế hay yêu cầu nghiệp vụ. Khi kế hoạch rỗng, kiểm tra nhãn bằng `--check-empty-scope` vẫn là bước riêng.
+
+Để tái lập, thay `python -m scripts.s2_decisions` trong lệnh ở trên bằng `python -m scripts.replay_policy_scope ./archives`. Thư mục archives chứa hai gói NetPolGuard-RQ2-retry-{single,split}-50493697089-1.zip.

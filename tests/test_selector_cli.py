@@ -58,12 +58,18 @@ class SelectorTests(unittest.TestCase):
             plan = json.loads(buf.getvalue())
             output = root / "run"
             controls = Path(__file__).resolve().parents[1] / "examples/runtime/controls.json"
+            def stop(*args, **kwargs):
+                kwargs["evidence"]["policySnapshot"] = {"policies": []}
+                raise ValidationError("stop")
+
             with patch("netpolguard.runtime.runner.RuntimeClient", return_value=Mock(controls=[])), \
-                 patch("netpolguard.runtime.runner.dedicated_probe", side_effect=ValidationError("stop")) as backend, \
+                 patch("netpolguard.runtime.runner.dedicated_probe", side_effect=stop) as backend, \
                  redirect_stdout(io.StringIO()):
                 code = main(["probe", *args, "--controls", str(controls), "--context", "test-only",
                              "--output", str(output)])
             self.assertEqual(code, 3)
+            self.assertIn("Scope warning", (output / "report.md").read_text())
+            self.assertTrue(json.loads((output / "evidence.json").read_text())["policyScope"]["onlyInManifest"])
             self.assertEqual(json.loads((output / "logical-plan.json").read_text()), plan)
             with redirect_stdout(io.StringIO()):
                 replay = root / "replay"

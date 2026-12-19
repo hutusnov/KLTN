@@ -73,7 +73,9 @@ if(!mode&&item.profile){
  el('title').textContent='CI phát hiện lỗi, nhưng đã tìm đủ chưa?';
  el('message').textContent='Mã '+item.code+' · Từ chối thay đổi. S2 thử '+n+'/'+keys.length+' quan hệ và phát hiện '+hits+'/'+issues+' sai lệch.'+
    (missed.length?' Bỏ sót '+missed.length+' quan hệ '+labels[all[missed[0]][4]].toLowerCase()+'.':' Phát hiện đủ trong ca này.');
- el('note').textContent='Cụm luôn áp cả hai thay đổi. Chỉ hồ sơ gửi cho S2 thay đổi. Ô “Bỏ sót” đánh dấu quan hệ mà toàn ma trận phát hiện lỗi nhưng S2 chưa thử. Mỗi bố trí được đo một lần.';
+ const gap=item.gap;
+ const details=[...gap.onlyInCluster.map(x=>'cụm có thêm '+x),...gap.onlyInManifest.map(x=>'cụm thiếu '+x),...gap.changed.map(x=>'khác nội dung '+x)];
+ el('note').textContent='Đối chiếu lại cấu hình đã lưu. '+(details.length?'Cảnh báo phạm vi kiểm tra vì '+details.join(', ')+'. Cần kiểm tra toàn ma trận.':'Các chính sách trong hồ sơ khớp với bản ghi trên cụm.');
  for(const k of missed){
    const cell=body.rows[keys.indexOf(k)].cells[4];
    cell.textContent='Bỏ sót · Chưa thử';cell.className='miss';
