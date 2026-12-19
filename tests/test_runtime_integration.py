@@ -413,7 +413,7 @@ class IntegrationTests(unittest.TestCase):
         slice_ = {'metadata': {'namespace': 'kltn-s2', 'name': 'frontend'},
                   'endpoints': [{'targetRef': {'uid': 'probe'}, 'addresses': ['10.0.0.9'],
                                  'conditions': {'ready': True}}]}
-        client.run = Mock(side_effect=[{'items': [slice_]}, raw])
+        client.run = Mock(side_effect=[{'items': [dict(slice_, endpoints=None), slice_]}, raw])
         with self.assertRaisesRegex(ValidationError, 'ready Service endpoint'):
             client.verify_probe_safety({'frontend': [original]}, {'frontend': [probe]}, 'run')
 
@@ -427,7 +427,7 @@ class IntegrationTests(unittest.TestCase):
         slice_ = {'metadata': {'namespace': 'kltn-s2', 'name': 'frontend'},
                   'endpoints': [{'targetRef': {'uid': 'probe'}, 'addresses': ['10.0.0.9'],
                                  'conditions': {'ready': False}}]}
-        client.run = Mock(side_effect=[{'items': [slice_]}, raw])
+        client.run = Mock(side_effect=[{'items': [dict(slice_, endpoints=None), slice_]}, raw])
         records = client.verify_probe_safety({'frontend': [original]}, {'frontend': [probe]}, 'run')
         self.assertFalse(records[0]['readyServiceMember'])
         self.assertEqual(records[0]['endpointSlices'][0]['conditions'], {'ready': False})

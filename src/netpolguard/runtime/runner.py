@@ -113,7 +113,11 @@ class RuntimeClient(Kubectl):
                 for group in slices:
                     if group['metadata']['namespace'] != probe['namespace']:
                         continue
-                    for endpoint in group.get('endpoints', []):
+                    entries = group.get('endpoints', [])
+                    if entries is None:  # Empty EndpointSlice returned by Kubernetes.
+                        continue
+                    require(isinstance(entries, list), 'Invalid EndpointSlice entries')
+                    for endpoint in entries:
                         if endpoint.get('targetRef', {}).get('uid') == probe['uid'] or probe['ip'] in endpoint.get('addresses', []):
                             require(endpoint.get('conditions', {}).get('ready') is False, 'Probe published as a ready Service endpoint')
                             endpoints.append({'slice': group['metadata']['name'], 'conditions': endpoint.get('conditions', {})})
