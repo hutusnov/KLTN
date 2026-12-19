@@ -327,3 +327,17 @@ Sau sửa, 16 cặp Pod từ auth (4), db (2), image (4), persistence (4) và re
 Tổng cộng 400 lần thử chính, gồm 6 lượt × 56 cặp trên phạm vi chính (kể cả lượt mở kết nối trước khi áp nền) và 4 lượt × 16 cặp bổ sung. [Bảng số liệu](tea-patch-runtime.json) ghi mã lượt, thời gian lệnh, mã thoát và từng sai lệch. Mã 0 của lượt sau sửa trên TAM và mã 1 của lượt kiểm tra bổ sung thuộc hai ma trận khác nhau. Đây là một ca theo quy tắc được chọn có chủ đích, không tính vào tỷ lệ thành công của mô hình.
 
 Chọn `tea-patch` trong quy trình `Full matrix confirmation on kind` để đo mới. Để kiểm tra lại, giải nén `NetPolGuard-TeaStore-retry-tea-50500956968-1.zip` (SHA-256 `448bb53b6094d34d465547ef6b721c1d2fe8d054b3a409846404282f1753f6f5`) rồi chạy `python -m scripts.tea_patch_trial path/to/trial` với src trong PYTHONPATH. Chỉ truyền đường dẫn thư mục bằng chứng khi kiểm tra ngoại tuyến.
+
+### Bản vá có giữ lại quy tắc gây lỗi không?
+
+Trong 10 đề xuất theo quy tắc, sáu bản giữ nguyên một quy tắc chiều vào có trong cấu hình lỗi và không có ở nền. Bảng dưới đối chiếu nội dung quy tắc với [quyền còn dư do NP-Guard dự đoán](rq3-rule-delta.json). Mỗi ô ghi giao thức, cổng và số quyền còn dư so với nền.
+
+| Loại lỗi | TeaStore | Online Boutique |
+|---|---|---|
+| Sai giao thức | UDP 8080, 6 | UDP 9555, 11 |
+| Sai cổng | TCP 65535, 6 | TCP 65535, 11 |
+| Sai nguồn | TCP 8080, 0 | TCP 9555, 0 |
+
+Ví dụ, bản vá TeaStore cho phép webui kết nối tới auth qua TCP 8080 nhưng giữ quy tắc UDP 8080. Sáu quyền UDP đã tồn tại trước khi sửa. Trong hai ca sai nguồn, quy tắc vẫn còn nhưng NP-Guard không liệt kê quyền dư trên tập tải đang xét. Khi duyệt, cần xem cả quy tắc còn lại và các nguồn mà bộ chọn thực sự chọn. Không tự động xóa quyền ngoài TAM khi chưa xác nhận yêu cầu nghiệp vụ.
+
+Đây là đối chiếu tĩnh. Tổng 34 là số lượt quyền cộng qua các ca, chưa xác nhận dịch vụ lắng nghe hoặc kết nối thành công. [Chi tiết từng bộ chọn](rq3-retained.json) được tạo bằng `python -m scripts.rq3_retained_rules <thư-mục-chứa-manifest.json> result.json` từ [bộ ca cô lập](rq3-sandbox.md). Chương trình kiểm tra mã băm của tài nguyên nền, chính sách lỗi và bản vá, rồi so sánh nguyên cấu trúc từng quy tắc. Quy tắc viết khác nhưng tương đương có thể không được tính.
