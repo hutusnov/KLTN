@@ -1,0 +1,152 @@
+{
+  "modelExecuted": false,
+  "patchRuntimeVerified": false,
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "distinctFaultCases": 4,
+  "cases": [
+    {
+      "case": "config",
+      "first": "reference",
+      "observed": {
+        "r023": "under-permission"
+      },
+      "proposed": true,
+      "oamSha256": "a76b4a02f5849dd90732dbabdf8b678cb6a206274354b92da746e39a53089524",
+      "patchSha256": "2cc43b576aa324028aa669ec04cd3041aa9e945fe43298b45d44dba5102b5aee",
+      "identicalToBaseline": false,
+      "sliceAfter": "362f22dc59f7e2766c91a09d09b885d74433bb7d0f698ea0fcb83329c4301656",
+      "fullAfter": "be5c0753125a6879846b412511a9393f78ac171b75caa07ef4b355d37d65da9b",
+      "sliceAlerts": {},
+      "fullAlerts": {},
+      "counts": {
+        "restored": 1,
+        "remainingMissing": 65,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      }
+    },
+    {
+      "case": "station",
+      "first": "reference",
+      "observed": {
+        "r199": "over-permission"
+      },
+      "proposed": true,
+      "oamSha256": "03f998a9f8bf69a9144eb50390eba4953412cbf143a1d6a6e4a4833006057611",
+      "patchSha256": "e55497d86b2107c6718c305a982e3b81af1fb3c0e8bab373fb26e2788670e25c",
+      "identicalToBaseline": true,
+      "sliceAfter": "99561bd928d9e105dc0ee90f10984802678d311c069fb36516fa642fbfb536d2",
+      "fullAfter": "4d0f517574a4150508b77feea61e8764b5c96548b9ef5f5c714082f45d055710",
+      "sliceAlerts": {},
+      "fullAlerts": {},
+      "counts": {
+        "restored": 1,
+        "remainingMissing": 0,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      }
+    },
+    {
+      "case": "peer-mismatch",
+      "first": "reference",
+      "observed": {
+        "r110": "under-permission"
+      },
+      "proposed": true,
+      "oamSha256": "3171c684dd411bc1ca3b3a4ecb8519949e5c9dee088d99d1631cda05725ccbcd",
+      "patchSha256": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+      "identicalToBaseline": false,
+      "sliceAfter": "b970cf5717b5b6d5203e55568ac15e65ab1f53518956f943aba9f27f4f36a907",
+      "fullAfter": "2f4485c3ba992f8d9a2d52891ceabd01b90f6d93e1b3565d79940431b6739912",
+      "sliceAlerts": {},
+      "fullAlerts": {},
+      "counts": {
+        "restored": 1,
+        "remainingMissing": 66,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      }
+    },
+    {
+      "case": "extra-peer",
+      "first": "reference",
+      "observed": {
+        "r150": "over-permission"
+      },
+      "proposed": true,
+      "oamSha256": "ce73e230c4b88970d6cce30797b68c01832ab14dbff0fcb672b1a1c3441e8373",
+      "patchSha256": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+      "identicalToBaseline": true,
+      "sliceAfter": "75d1aa79f2b2f377da1fc99c09b904210ace29bb0154a0fbb3508952064d171d",
+      "fullAfter": "4d0f517574a4150508b77feea61e8764b5c96548b9ef5f5c714082f45d055710",
+      "sliceAlerts": {},
+      "fullAlerts": {},
+      "counts": {
+        "restored": 1,
+        "remainingMissing": 0,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      }
+    },
+    {
+      "case": "equivalent-peer",
+      "first": "reference",
+      "observed": {},
+      "proposed": false
+    },
+    {
+      "case": "peer-mismatch",
+      "first": "selected",
+      "observed": {
+        "r110": "under-permission"
+      },
+      "proposed": true,
+      "oamSha256": "03e595f57a7ad382b1d19e44d99d24dad76665ba4df94d6f3be9509961177032",
+      "patchSha256": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+      "identicalToBaseline": false,
+      "sliceAfter": "b970cf5717b5b6d5203e55568ac15e65ab1f53518956f943aba9f27f4f36a907",
+      "fullAfter": "2f4485c3ba992f8d9a2d52891ceabd01b90f6d93e1b3565d79940431b6739912",
+      "sliceAlerts": {},
+      "fullAlerts": {},
+      "counts": {
+        "restored": 1,
+        "remainingMissing": 66,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      }
+    },
+    {
+      "case": "extra-peer",
+      "first": "selected",
+      "observed": {
+        "r150": "over-permission"
+      },
+      "proposed": true,
+      "oamSha256": "17098bd354d39f062cc647c26b1b8210c6e369c025bfad74b86e9a86ae0f24b7",
+      "patchSha256": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+      "identicalToBaseline": true,
+      "sliceAfter": "75d1aa79f2b2f377da1fc99c09b904210ace29bb0154a0fbb3508952064d171d",
+      "fullAfter": "4d0f517574a4150508b77feea61e8764b5c96548b9ef5f5c714082f45d055710",
+      "sliceAlerts": {},
+      "fullAlerts": {},
+      "counts": {
+        "restored": 1,
+        "remainingMissing": 0,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      }
+    },
+    {
+      "case": "equivalent-peer",
+      "first": "selected",
+      "observed": {},
+      "proposed": false
+    }
+  ]
+}
