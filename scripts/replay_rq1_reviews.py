@@ -1,10 +1,9 @@
 """Recompute a pending RQ1 sensitivity analysis only after comparing two completed forms."""
 import argparse
-from hashlib import sha256
 from pathlib import Path
 
 from netpolguard.mutations.corpus import digest
-from scripts.compare_scale_reviews import review, load, filled
+from scripts.compare_scale_reviews import review, load, filled, load_with_hash
 from scripts.prepare_s2 import save
 from scripts.replay_rq1_ec2 import check, replay, ROOT
 
@@ -56,8 +55,8 @@ def responses(root, left, right, resolution=None):
         forms = []
         for directory, expected in zip((left, right), report["responseHashes"], strict=True):
             path = directory / (app + ".json")
-            form = load(path)
-            check(sha256(path.read_bytes()).hexdigest() == expected, "Response changed")
+            form, fingerprint = load_with_hash(path)
+            check(fingerprint == expected, "Response changed")
             forms.append({c["caseId"]: c["independentLabels"] for c in form["cases"]})
         for issue in report["unresolved"]:
             case, rid = issue["case"], issue["relation"]

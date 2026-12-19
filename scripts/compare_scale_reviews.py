@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import unicodedata
 from pathlib import Path
 
 
@@ -14,12 +15,21 @@ def filled(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def load(path):
+def reviewer_id(name):
+    return " ".join(unicodedata.normalize("NFC", name).casefold().split())
+
+
+def load_with_hash(path):
+    raw = path.read_bytes()
     def unique(entries):
         result = dict(entries)
         require(len(entries) == len(result), f"Duplicate key in {path}")
         return result
-    return json.loads(path.read_bytes().decode("utf-8-sig"), object_pairs_hook=unique)
+    return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique), hashlib.sha256(raw).hexdigest()
+
+
+def load(path):
+    return load_with_hash(path)[0]
 
 
 def compare(template, left, right, *, intent=None):
@@ -60,7 +70,7 @@ def compare(template, left, right, *, intent=None):
             if c["uncertainties"]:
                 flags.append(key + "/uncertainty")
         forms.append(cases)
-    require(left["reviewer"].strip().casefold() != right["reviewer"].strip().casefold(),
+    require(reviewer_id(left["reviewer"]) != reviewer_id(right["reviewer"]),
             "Same reviewer")
     issues = []
     agreed = 0
@@ -112,8 +122,9 @@ def review(root, left, right, *, e4=False):
         template = load(root/"forms"/"slot-1"/name)
         inputs = root/"inputs"/app
         manifest = inputs/"input-hashes.json"
-        require(hashlib.sha256(manifest.read_bytes()).hexdigest() == template["inputManifestSha256"], app)
-        for item, sha in load(manifest).items():
+        entries, fingerprint = load_with_hash(manifest)
+        require(fingerprint == template["inputManifestSha256"], app)
+        for item, sha in entries.items():
             p = (inputs/item).resolve()
             require(p.is_relative_to(inputs.resolve()) and hashlib.sha256(p.read_bytes()).hexdigest() == sha, item)
         relations = load(inputs / "tam.json")["relations"]
@@ -125,7 +136,7 @@ def review(root, left, right, *, e4=False):
             require(template["application"] == app and len(template["cases"]) == 10 and
                     {c["caseId"] for c in template["cases"]} == expected, app)
             require(all(set(c["independentLabels"]) == ids for c in template["cases"]), app)
-            require(set(load(manifest)) == {k + ".json" for k in
+            require(set(entries) == {k + ".json" for k in
                     expected | {"baseline", "tam", "control-policies", "labels"}}, app)
         else:
             expected = {f"case-{i:02}" for i in range(1, 10)}
@@ -133,11 +144,11 @@ def review(root, left, right, *, e4=False):
                     {c["caseId"] for c in template["cases"]} == expected, app)
             require(len(ids) == {"teastore": 21, "online-boutique": 27}[app] and
                     all(set(c["independentLabels"]) == ids for c in template["cases"]), app)
-            require(set(load(manifest)) == {k + "/after.json" for k in expected} |
+            require(set(entries) == {k + "/after.json" for k in expected} |
                     {"app.json", "tam.json", "baseline.json", "controls.json", "control-policies.json"}, app)
-        forms = [load(d/name) for d in (left, right)]
+        forms, hashes = zip(*(load_with_hash(d/name) for d in (left, right)))
         result = compare(template, *forms, intent=intent)
-        result["responseHashes"] = [hashlib.sha256((d/name).read_bytes()).hexdigest() for d in (left,right)]
+        result["responseHashes"] = list(hashes)
         results.append(result)
     return results
 

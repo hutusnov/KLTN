@@ -13,6 +13,27 @@ class TestReviewComparison(unittest.TestCase):
                       independentLabels={"r1":"match"})])
         self.b = dict(deepcopy(self.a), reviewer="B")
 
+    def test_unicode_reviewer_identity(self):
+        import unicodedata
+        self.a["reviewer"] = "Hữu Tú"
+        self.b["reviewer"] = unicodedata.normalize("NFD", " HỮU   TÚ ")
+        with self.assertRaisesRegex(ValueError, "Same reviewer"):
+            compare(self.a, self.a, self.b)
+        self.b["reviewer"] = "Hữu Tư"
+        self.assertFalse(compare(self.a, self.a, self.b)["evaluationEligible"])
+
+    def test_response_hash_uses_exact_parsed_bytes(self):
+        from hashlib import sha256
+        from unittest.mock import Mock
+        from scripts.compare_scale_reviews import load_with_hash
+        path = Mock()
+        raw = '{"reviewer":"Tú"}'.encode("utf-8-sig")
+        path.read_bytes.side_effect = [raw, b"{}"]
+        form, fingerprint = load_with_hash(path)
+        self.assertEqual(form["reviewer"], "Tú")
+        self.assertEqual(fingerprint, sha256(raw).hexdigest())
+        path.read_bytes.assert_called_once_with()
+
     def test_agreement_keeps_pending(self):
         r = compare(self.a, self.a, self.b)
         self.assertEqual(r["agreed"], 1)

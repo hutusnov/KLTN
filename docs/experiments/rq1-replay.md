@@ -103,6 +103,8 @@ python -m unittest discover -s tests -p test_rq1_sensitivity.py
 
 ## Đối chiếu phiếu độc lập với dữ liệu EC2
 
+Khi đối chiếu phiếu, chương trình so tên người đọc sau khi chuẩn hóa Unicode NFC, khoảng trắng và chữ hoa, chữ thường. Dấu tiếng Việt được giữ nguyên. Mã SHA-256 của mỗi phiếu được tính trên chính dữ liệu đã đọc để đối chiếu. Hai tên khác nhau chưa chứng minh hai người đọc độc lập. Cần lưu phiếu gốc, khai báo việc đã xem nhãn dự kiến và ghi lý do xử lý từng bất đồng trước khi xem xét sử dụng kết quả.
+
 Ngày 18/12/2026, hai gói phiếu trong NetPolGuard-RQ1-Phieu-1712 có cùng dữ liệu đầu vào. JSON nhúng trong từng trang HTML khớp với phiếu và tệp cấu hình trong gói. Các ô nhãn độc lập ban đầu đều trống. Gói NetPolGuard-RQ1-Viet-1712.zip có cùng các tệp như slot-2.zip, chỉ khác nội dung README.md.
 
 Với mỗi ca ẩn tên, ghép chính sách sau thay đổi của ứng dụng đang xét với chính sách nền của ứng dụng kia và chính sách hỗ trợ của cả hai. Đối chiếu toàn bộ nội dung NetworkPolicy, bỏ qua thứ tự tài nguyên và thứ tự khóa JSON. Mỗi tập cấu hình xác định duy nhất một trong 18 ca. Cả 180 tệp lưu của S1 khớp với ca tương ứng qua năm vòng ở hai quy mô. Hai TAM trong mỗi cặp đều trùng với đầu vào rà soát (360/360 lượt đối chiếu).
