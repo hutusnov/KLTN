@@ -203,3 +203,35 @@ SHA-256 của các gói đảo thứ tự
 - peer-mismatch `b50f3fbf449a4ba0886dd9512ed60bd85bb0791a0457960b81d637661f87a3ab`
 - extra-peer `866748224a71bbdaa3b31a72926d703afcd5436abeb3419c4b24c30f3d841207`
 - equivalent-peer `5a3e6b8b43cfd6f1b05f4aaa717f87f77204e60ee29e3df0afca32e53bdd47cb`
+
+## RQ1 và phạm vi kết luận từ cấu hình rút gọn
+
+Nhóm dùng NP-Guard để dự đoán kết nối theo cấu hình đã triển khai và theo cấu hình đủ 68 thành phần ứng dụng với cùng thay đổi chính sách. Với từng ca, nhóm đối chiếu mã quan hệ và chiều sai lệch với OAM toàn ma trận dựng lại từ phép đo trên cụm rút gọn. Không tính các lượt kiểm tra trước chính sách, cấu hình cơ sở hoặc khôi phục vào bảng này.
+
+| Phạm vi đo | Số ca | Lượt quan hệ | Sai lệch đúng chiều | Khớp kỳ vọng ở cả hai cách |
+|---|---:|---:|---:|---:|
+| 6 quan hệ, hai cơ sở dữ liệu | 2 | 12 | 2 | 10 |
+| 13 quan hệ, toàn ma trận trước | 3 | 39 | 2 | 37 |
+| 13 quan hệ, S2 trước | 3 | 39 | 2 | 37 |
+
+Ba dòng gồm năm ca khác nhau. Dòng cuối lặp lại ba ca ở dòng thứ hai. Trong từng nhóm, nếu lấy dự đoán NP-Guard làm tham chiếu, độ chính xác của cảnh báo, độ bao phủ sai lệch và F1 đều đạt 1, tỷ lệ dương tính giả bằng 0. Mỗi nhóm chỉ có hai lượt sai lệch. Cả hai phương pháp dùng chung TAM và cấu hình đầu vào. Kết quả thể hiện mức đồng thuận với mô hình tĩnh, chưa thay thế đánh giá bằng nhãn độc lập.
+
+Trên TAM đủ 216 quan hệ, mô hình không dự đoán thêm sai lệch nào ngoài các quan hệ đã đo cho năm ca này. Tuy nhiên, khi xét cả các quyền ngoài TAM, hai thay đổi thu hẹp quyền có phạm vi ảnh hưởng lớn hơn.
+
+| Ca | Quyền TCP thay đổi theo mô hình đầy đủ | Trong TAM | Ngoài TAM |
+|---|---:|---|---:|
+| config | Mất 66 | r023 | 65 |
+| station | Thêm 1 | r199 | 0 |
+| peer-mismatch | Mất 67 | r110 | 66 |
+| extra-peer | Thêm 1 | r150 | 0 |
+| equivalent-peer | 0 | Không có | 0 |
+
+Mỗi quyền được đếm theo nguồn, đích, giao thức và cổng. Chẳng hạn, trước ca peer-mismatch, chính sách cho phép các nguồn ứng dụng khác truy cập dịch vụ quản trị qua TCP 18767. Bộ chọn mới không khớp nguồn nào trong nhóm đó. Trong 67 quyền bị mất, TAM chỉ yêu cầu kết nối từ ts-ui-dashboard. Chưa có căn cứ xem 66 quyền ngoài TAM là nhu cầu nghiệp vụ hay lỗi bị bỏ sót. Các con số ngoài TAM là dự đoán tĩnh, chưa được đo trên cụm đủ 68 thành phần.
+
+### Tái lập đối chiếu RQ1
+
+Dùng đúng tệp NP-Guard có mã SHA-256 trong [kết quả từng ca](ticket-projection.json). Giải nén hai gói cơ sở dữ liệu và sáu gói dịch vụ theo cấu trúc ở trên. Chạy lệnh sau từ gốc kho mã với thư mục đầu ra mới. Chương trình lưu cấu hình YAML, nhật ký, bảng kết nối và scores.json.
+
+```sh
+python -m scripts.ticket_projection path/to/netpolicy.exe new-output config/trial station/trial reference/peer-mismatch/trial reference/extra-peer/trial reference/equivalent-peer/trial selected/peer-mismatch/trial selected/extra-peer/trial selected/equivalent-peer/trial
+```

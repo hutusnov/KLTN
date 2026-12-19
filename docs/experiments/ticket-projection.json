@@ -1,0 +1,350 @@
+{
+  "reference": "NP-Guard",
+  "independentReview": false,
+  "fullRuntimeExecuted": false,
+  "fullBaseline": "4d0f517574a4150508b77feea61e8764b5c96548b9ef5f5c714082f45d055710",
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "totals": {
+    "database": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 10,
+      "wrongDirection": 0,
+      "over": 1,
+      "under": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0
+    },
+    "webReferenceFirst": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 37,
+      "wrongDirection": 0,
+      "over": 1,
+      "under": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0
+    },
+    "webSelectedFirst": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 37,
+      "wrongDirection": 0,
+      "over": 1,
+      "under": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0
+    }
+  },
+  "cases": [
+    {
+      "case": "config",
+      "fullPolicyDelta": {
+        "under-permission": {
+          "changed": 66,
+          "declared": [
+            "r023"
+          ],
+          "undeclared": 65
+        },
+        "over-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        }
+      },
+      "first": "reference",
+      "commit": "6e1045d2d9858d5e6140d0740b18c46ad662f948",
+      "relations": 6,
+      "sliceBefore": "99561bd928d9e105dc0ee90f10984802678d311c069fb36516fa642fbfb536d2",
+      "sliceAfter": "6af373cdbdf1b12fa2e29a4bd149e1fdc68f6a58458a110deca4b77af76fa099",
+      "fullAfter": "9b2d26c7a85e48ee75d6197fd1e68d942be8d5b9004203bf23357841de0515ba",
+      "predicted": {
+        "r023": "under-permission"
+      },
+      "observed": {
+        "r023": "under-permission"
+      },
+      "counts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "outsideSlice": {}
+    },
+    {
+      "case": "station",
+      "fullPolicyDelta": {
+        "under-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        },
+        "over-permission": {
+          "changed": 1,
+          "declared": [
+            "r199"
+          ],
+          "undeclared": 0
+        }
+      },
+      "first": "reference",
+      "commit": "6e1045d2d9858d5e6140d0740b18c46ad662f948",
+      "relations": 6,
+      "sliceBefore": "99561bd928d9e105dc0ee90f10984802678d311c069fb36516fa642fbfb536d2",
+      "sliceAfter": "06b4d16353c7887861c536caab0dc9f6f42e47baca5dbf9e0938c3d3dcab32a3",
+      "fullAfter": "ae199d954c4c5b5037e8745cdb84e4cfbc7711ea6ae2b758576b8a5e429d129b",
+      "predicted": {
+        "r199": "over-permission"
+      },
+      "observed": {
+        "r199": "over-permission"
+      },
+      "counts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0
+      },
+      "outsideSlice": {}
+    },
+    {
+      "case": "peer-mismatch",
+      "fullPolicyDelta": {
+        "under-permission": {
+          "changed": 67,
+          "declared": [
+            "r110"
+          ],
+          "undeclared": 66
+        },
+        "over-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        }
+      },
+      "first": "reference",
+      "commit": "63068a790ed33f70475ad11b935ff0c7136e16b2",
+      "relations": 13,
+      "sliceBefore": "75d1aa79f2b2f377da1fc99c09b904210ace29bb0154a0fbb3508952064d171d",
+      "sliceAfter": "8cb6f4bb0b62c2154ea6aa9b10698c75f221ddc9931436d471fe405be5070599",
+      "fullAfter": "be06bab2b465195b96b820be5f7325948335c72f7e30ac79012972897f56aa9f",
+      "predicted": {
+        "r110": "under-permission"
+      },
+      "observed": {
+        "r110": "under-permission"
+      },
+      "counts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "outsideSlice": {}
+    },
+    {
+      "case": "extra-peer",
+      "fullPolicyDelta": {
+        "under-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        },
+        "over-permission": {
+          "changed": 1,
+          "declared": [
+            "r150"
+          ],
+          "undeclared": 0
+        }
+      },
+      "first": "reference",
+      "commit": "63068a790ed33f70475ad11b935ff0c7136e16b2",
+      "relations": 13,
+      "sliceBefore": "75d1aa79f2b2f377da1fc99c09b904210ace29bb0154a0fbb3508952064d171d",
+      "sliceAfter": "790acd8fb31b1093af67407033586e822bb7a19683dc1d02d78a1681fbebdc88",
+      "fullAfter": "e1ef39620af585b5de6ec95ae2f62a1bdec05dd4bd3c139d5b353432952c6914",
+      "predicted": {
+        "r150": "over-permission"
+      },
+      "observed": {
+        "r150": "over-permission"
+      },
+      "counts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0
+      },
+      "outsideSlice": {}
+    },
+    {
+      "case": "equivalent-peer",
+      "fullPolicyDelta": {
+        "under-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        },
+        "over-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        }
+      },
+      "first": "reference",
+      "commit": "63068a790ed33f70475ad11b935ff0c7136e16b2",
+      "relations": 13,
+      "sliceBefore": "75d1aa79f2b2f377da1fc99c09b904210ace29bb0154a0fbb3508952064d171d",
+      "sliceAfter": "b96ab8edefa5b34c5169b5db8d11a9c4628f80f72b726ec69b7e0185c339bca4",
+      "fullAfter": "e9c22b4ac939f2e76f3b989427fdeef5e62bf42f257d39140eec178c12208a68",
+      "predicted": {},
+      "observed": {},
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 13,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 0
+      },
+      "outsideSlice": {}
+    },
+    {
+      "case": "peer-mismatch",
+      "fullPolicyDelta": {
+        "under-permission": {
+          "changed": 67,
+          "declared": [
+            "r110"
+          ],
+          "undeclared": 66
+        },
+        "over-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        }
+      },
+      "first": "selected",
+      "commit": "915681994fc699ede7a190fd0c015a36b000bc78",
+      "relations": 13,
+      "sliceBefore": "75d1aa79f2b2f377da1fc99c09b904210ace29bb0154a0fbb3508952064d171d",
+      "sliceAfter": "8cb6f4bb0b62c2154ea6aa9b10698c75f221ddc9931436d471fe405be5070599",
+      "fullAfter": "be06bab2b465195b96b820be5f7325948335c72f7e30ac79012972897f56aa9f",
+      "predicted": {
+        "r110": "under-permission"
+      },
+      "observed": {
+        "r110": "under-permission"
+      },
+      "counts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 1
+      },
+      "outsideSlice": {}
+    },
+    {
+      "case": "extra-peer",
+      "fullPolicyDelta": {
+        "under-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        },
+        "over-permission": {
+          "changed": 1,
+          "declared": [
+            "r150"
+          ],
+          "undeclared": 0
+        }
+      },
+      "first": "selected",
+      "commit": "915681994fc699ede7a190fd0c015a36b000bc78",
+      "relations": 13,
+      "sliceBefore": "75d1aa79f2b2f377da1fc99c09b904210ace29bb0154a0fbb3508952064d171d",
+      "sliceAfter": "790acd8fb31b1093af67407033586e822bb7a19683dc1d02d78a1681fbebdc88",
+      "fullAfter": "e1ef39620af585b5de6ec95ae2f62a1bdec05dd4bd3c139d5b353432952c6914",
+      "predicted": {
+        "r150": "over-permission"
+      },
+      "observed": {
+        "r150": "over-permission"
+      },
+      "counts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "wrongDirection": 0,
+        "over": 1,
+        "under": 0
+      },
+      "outsideSlice": {}
+    },
+    {
+      "case": "equivalent-peer",
+      "fullPolicyDelta": {
+        "under-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        },
+        "over-permission": {
+          "changed": 0,
+          "declared": [],
+          "undeclared": 0
+        }
+      },
+      "first": "selected",
+      "commit": "915681994fc699ede7a190fd0c015a36b000bc78",
+      "relations": 13,
+      "sliceBefore": "75d1aa79f2b2f377da1fc99c09b904210ace29bb0154a0fbb3508952064d171d",
+      "sliceAfter": "b96ab8edefa5b34c5169b5db8d11a9c4628f80f72b726ec69b7e0185c339bca4",
+      "fullAfter": "e9c22b4ac939f2e76f3b989427fdeef5e62bf42f257d39140eec178c12208a68",
+      "predicted": {},
+      "observed": {},
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 13,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 0
+      },
+      "outsideSlice": {}
+    }
+  ]
+}
