@@ -82,3 +82,7 @@ Khi S2 kiểm tra bốn trong chín quan hệ và chưa thấy sai lệch, tùy 
 Trong [ca hồ sơ thiếu thay đổi](rq2-synthetic.md#khi-hồ-sơ-thay-đổi-thiếu-một-chính-sách-đã-sửa), S2 cũng thấy 4/9 quan hệ khớp. Lần này toàn ma trận phát hiện client mất quyền tới beta ở cổng 8080 và thừa quyền ở cổng 8081. CLI trả mã 1 ở cả hai bố trí. Ví dụ này giải thích vì sao không thể coi bốn quan hệ khớp là đủ để cho phép triển khai.
 
 Khi [giữ nguyên cụm và chỉ đổi hồ sơ đầu vào](rq2-synthetic.md#so-sánh-hai-hồ-sơ-trên-cùng-cấu-hình-thực-tế), S2 phát hiện cả hai lỗi ngay sau 8 lần thử nếu biết thay đổi ở beta. Nếu hồ sơ thiếu thay đổi này, hệ thống cần 4 lần thử ban đầu và 9 lần thử xác nhận. Cả hai đều từ chối thay đổi trong hai bố trí đã thử.
+
+### RQ3 có thể xử lý những ca nào?
+
+Trong 16 ca gây lỗi, hệ thống tạo được 12 yêu cầu. Hai yêu cầu liên quan đến bộ chọn Pod đích mà bản vá bị giới hạn không được sửa. Còn 10 ca có thể biểu diễn chính sách cơ sở theo định dạng cho phép. [Kết quả này đo phạm vi hỗ trợ](rq3-pilot.md#phạm-vi-sửa-được-của-định-dạng-bản-vá), chưa đo tỷ lệ mô hình sửa thành công.

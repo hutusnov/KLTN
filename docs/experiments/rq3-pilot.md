@@ -37,3 +37,24 @@ $env:PYTHONPATH = "src"
 python -m scripts.audit_local_pilot ../reconcile-main/results ../../KLTN/results/remediation-runtime-20261117-44039653230/aws-lab-44039653230-1/evidence/runtime/remediation ../../aws-lab-44660099443-1/evidence/runtime/remediation rq3-pilot-local.json
 Compare-Object (Get-Content docs/experiments/rq3-pilot.json) (Get-Content rq3-pilot-local.json) -SyncWindow 0
 ```
+
+## Phạm vi sửa được của định dạng bản vá
+
+Phân tích riêng 18 ca TeaStore và Online Boutique ở vòng đầu quy mô nhỏ. Hai ca đối chứng không cần sửa. Với 16 ca có lỗi, nhóm kiểm tra liệu định dạng đầu ra của mô hình và bộ kiểm tra bản vá có cho phép khôi phục chính sách cơ sở hay không. Nhóm chỉ dùng chính sách cơ sở để kiểm tra giới hạn của định dạng, không đưa đáp án này vào yêu cầu gửi mô hình.
+
+| Nhóm | Ca | Hệ quả |
+|---|---:|---|
+| Chính sách đã bị xóa | 2 | Không có đối tượng hiện hữu để thay thế |
+| Quy tắc quá rộng ngoài phạm vi hỗ trợ | 2 | Không qua kiểm tra đầu vào |
+| Bộ chọn Pod đích sai | 2 | Tạo được yêu cầu nhưng không thể thay đổi bộ chọn |
+| Có thể biểu diễn chính sách cơ sở | 10 | Qua kiểm tra cấu trúc, phạm vi và bảo toàn quyền khai báo |
+
+Trong 12 ca tạo được yêu cầu, nhóm dựng lại OAM từ bằng chứng toàn ma trận và kiểm tra nhãn trên các Pod đích cùng lượt. Ở hai ca `target-mismatch`, bộ chọn hiện tại khớp 0/1 Pod đích của Online Boutique và 0/2 Pod đích của TeaStore. Bộ chọn cơ sở khớp lần lượt 1/1 và 2/2. Cả lược đồ phản hồi lẫn hàm kiểm tra bản vá đều cố định `spec.podSelector`. Chỉ thay đổi các quy tắc cho phép lưu lượng vào không thể khắc phục hai ca này vì chính sách không chọn Pod đích.
+
+**Cách đọc số liệu.** 12/16 là tỷ lệ tạo được yêu cầu. 10/16 (62,5%) là tỷ lệ ca có thể biểu diễn bản khôi phục đã biết theo giới hạn hiện hành. Đây là kết quả kiểm tra ngoại tuyến. Không có lần sinh mới và không có bản vá nào được triển khai trong phép kiểm tra này. Khi đánh giá hiệu quả đầu cuối, giữ cả 16 ca gây lỗi và tách các nguyên nhân không hỗ trợ. Nếu so sánh riêng trên 10 ca chung thì báo cáo thêm kết quả trên toàn bộ tập. Không gộp 14 phản hồi phát triển ở phần trên vào tập này.
+
+Tái lập từ thư mục kết quả đã giải nén của S2 vòng 1 quy mô nhỏ và đối chiếu [kết quả từng ca](rq3-contract-scope.json) với [danh sách đầu vào cố định](rq3-local-inputs.json).
+
+```sh
+python -m scripts.rq3_contract_scope ../verify-s2-1612/out replay-contract.json
+```
