@@ -477,7 +477,7 @@ SHA-256 của các gói gốc
 
 S2 chỉ thử tới alpha và trả mã 3. Nhờ `--confirm-partial`, toàn ma trận phát hiện client mất quyền tới beta qua TCP 8080 và thừa quyền qua TCP 8081. CLI trả mã 1 đúng như kỳ vọng nên bài kiểm thử trên GitHub Actions thành công. Cả hai cụm đều khớp 9/9 quan hệ trước thay đổi và sau khôi phục. Thời gian trên chưa tính dựng cụm, kiểm tra cơ sở và khôi phục.
 
-NP-Guard dự đoán không có sai lệch theo hồ sơ khai báo và dự đoán đúng hai sai lệch theo cấu hình đã áp dụng. Khi lập kế hoạch ngoại tuyến với cấu hình đầy đủ, S2 chọn 8/9 quan hệ, gồm cả hai quan hệ trên. Chưa đo trực tiếp nhánh 8 quan hệ này. Ca thử chỉ ra rủi ro khi hồ sơ đầu vào thiếu thay đổi. Không dùng ca này để ước lượng tỷ lệ bỏ sót với đầu vào đầy đủ hoặc gộp với 108 cặp EC2.
+NP-Guard dự đoán không có sai lệch theo hồ sơ khai báo và dự đoán đúng hai sai lệch theo cấu hình đã áp dụng. Khi lập kế hoạch ngoại tuyến với cấu hình đầy đủ, S2 chọn 8/9 quan hệ, gồm cả hai quan hệ trên. Lượt này chỉ lập kế hoạch cho nhánh 8 quan hệ. Phép đo ghép cặp bên dưới kiểm tra trực tiếp nhánh đó. Ca thử chỉ ra rủi ro khi hồ sơ đầu vào thiếu thay đổi. Không dùng ca này để ước lượng tỷ lệ bỏ sót với đầu vào đầy đủ hoặc gộp với 108 cặp EC2.
 
 ### Kiểm tra lại bằng chứng
 
@@ -492,3 +492,30 @@ SHA-256 của các gói gốc
 
 - single `871a1f7cbf4b2fb4a1ee77764a14ea741709b3fe23358f3ffa1119964f6f7f25`
 - split `a4eeb507bcbc9f3bf422e280aa9cc2073542b7b7256d04e8c93800c019f64c67`
+
+## So sánh hai hồ sơ trên cùng cấu hình thực tế
+
+[Lượt 50451769911](https://github.com/hutusnov/KLTN/actions/runs/50451769911), mã nguồn `4f1bd43e`. Mỗi bố trí dùng một cụm kind một nút, Kubernetes 1.33.0 và Cilium 1.18.3. Nhóm triển khai thay đổi ở alpha và đổi cổng được phép ở beta từ TCP 8080 sang 8081. Sau đó nhóm chạy hai lệnh trên cùng cụm, giữ nguyên TAM, Pod, chính sách, cấu hình đối chứng và tùy chọn `--confirm-partial`. Hai lệnh chỉ khác tệp `--after` và thư mục đầu ra. Mỗi quan hệ được thử một lần trong mỗi lượt thăm dò, giới hạn chờ một giây.
+
+| Bố trí | Hồ sơ chạy trước | Thời gian với hồ sơ đủ | Thời gian với hồ sơ thiếu |
+|---|---|---:|---:|
+| Một namespace | Đủ | 47,07 giây | 84,25 giây |
+| Hai namespace | Thiếu | 46,16 giây | 83,11 giây |
+
+- Với hồ sơ đầy đủ, S2 thử 8/9 quan hệ. Sáu quan hệ khớp, client thiếu quyền đến beta qua TCP 8080 và thừa quyền qua TCP 8081. Công cụ trả mã 1 ngay, không chạy thêm. Quan hệ thứ chín chưa được S2 kiểm tra.
+- Với hồ sơ thiếu thay đổi ở beta, cả bốn quan hệ đến alpha đều khớp. Mã 3 kích hoạt kiểm tra cả chín quan hệ, phát hiện đúng hai sai lệch trên và trả mã 1. Tổng cộng có 13 lần thử chính, trong đó bốn quan hệ được thử hai lần.
+
+Trước thay đổi và sau khôi phục, cả chín quan hệ đều khớp. Các thời gian trên tính cho tiến trình CLI, không gồm tạo cụm, kiểm tra cơ sở và khôi phục. Mỗi bố trí chỉ có một cặp, chưa thể suy ra mức tiết kiệm thời gian điển hình. Hai nhánh cùng từ chối thay đổi nhưng khác phạm vi bằng chứng. Kết quả không bảo đảm S2 phát hiện mọi lỗi khi hồ sơ đầy đủ.
+
+### Tái lập phép so sánh
+
+Chọn kịch bản `paired` trong quy trình `Full matrix confirmation on kind`. Để kiểm tra lại [số liệu đã lưu](s2-input-pair.json), giải nén hai gói gốc vào single và split, sau đó chạy từ gốc kho mã.
+
+```sh
+python -m scripts.audit_input_pair single/trial split/trial replay.json
+```
+
+SHA-256 của hai gói gốc
+
+- single `af70ca22597b7539bc26fdfed0d9e6ecec889d832759d8e1ae8e2f119531bb15`
+- split `32758d5586f0455bbec9b546274bea2aeab46a1545aad458af78f742ec723390`

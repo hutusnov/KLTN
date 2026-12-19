@@ -80,3 +80,5 @@ Tái lập bằng lệnh `python -m scripts.s2_app_medians --spread`. Cột notF
 Khi S2 kiểm tra bốn trong chín quan hệ và chưa thấy sai lệch, tùy chọn `--confirm-partial` tự chạy toàn ma trận một lần trong hạn mức còn lại. Trên hai cụm kind, cả chín quan hệ đều khớp sau xác nhận. [Thời gian của một lệnh và cách đọc kết quả](rq2-synthetic.md#xác-nhận-tự-động-bằng-một-lệnh-cli) được ghi riêng với số liệu EC2.
 
 Trong [ca hồ sơ thiếu thay đổi](rq2-synthetic.md#khi-hồ-sơ-thay-đổi-thiếu-một-chính-sách-đã-sửa), S2 cũng thấy 4/9 quan hệ khớp. Lần này toàn ma trận phát hiện client mất quyền tới beta ở cổng 8080 và thừa quyền ở cổng 8081. CLI trả mã 1 ở cả hai bố trí. Ví dụ này giải thích vì sao không thể coi bốn quan hệ khớp là đủ để cho phép triển khai.
+
+Khi [giữ nguyên cụm và chỉ đổi hồ sơ đầu vào](rq2-synthetic.md#so-sánh-hai-hồ-sơ-trên-cùng-cấu-hình-thực-tế), S2 phát hiện cả hai lỗi ngay sau 8 lần thử nếu biết thay đổi ở beta. Nếu hồ sơ thiếu thay đổi này, hệ thống cần 4 lần thử ban đầu và 9 lần thử xác nhận. Cả hai đều từ chối thay đổi trong hai bố trí đã thử.

@@ -1,6 +1,7 @@
 import unittest
 
 from netpolguard.probe_planner.relation_pilot import plan_relations
+from scripts.audit_input_pair import normalize
 from scripts.run_overlap_retry import complete_plan, inputs
 
 
@@ -21,3 +22,12 @@ class UnreportedTests(unittest.TestCase):
                 selected = set(plan["selected"])
                 self.assertEqual(len(selected), count)
                 self.assertEqual(selected & missing, missing if key == "applied" else set())
+
+    def test_comparison_preserves_other_flags(self):
+        a = ["--after", "lab/after.json", "--output", "lab/confirmation", "--attempts", "1"]
+        b = ["--after", "lab/applied.json", "--output", "lab/reported", "--attempts", "1"]
+        control = normalize(a, "after.json", "confirmation")
+        self.assertEqual(control, normalize(b, "applied.json", "reported"))
+        self.assertNotEqual(control, normalize(b[:-1] + ["2"], "applied.json", "reported"))
+        with self.assertRaises(ValueError):
+            normalize(a, "applied.json", "reported")
