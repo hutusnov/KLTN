@@ -45,3 +45,25 @@ class TeaPatchTrialTests(unittest.TestCase):
             r["id"]: "under-permission" for r in self.files["extra"]["relations"]})
         for stage in ("baseline", "baseline-extra", "restore", "restore-extra"):
             self.assertEqual(rows[stage]["exitCode"], 0)
+
+
+class CatalogPatchTests(unittest.TestCase):
+    def test_separate_diagnostic_scope(self):
+        from scripts.tea_patch_trial import prepare
+        files, steps = prepare(True)
+        self.assertEqual([len(step["plan"]["selectedRelations"]) for step in steps],
+                         [27, 27, 9, 27, 9, 27, 9, 27, 27, 9])
+        original = {(r["source"], r["destination"]) for r in files["tam"]["relations"]}
+        extra = {(r["source"], r["destination"]) for r in files["extra"]["relations"]}
+        self.assertEqual(len(extra), 9)
+        self.assertFalse(original & extra)
+
+    def test_screen_rejects_partial_repair(self):
+        from scripts.catalog_patch_screen import DOCS, IDS, read
+        results = read(DOCS / "catalog-patch-screens.json")
+        self.assertEqual(len(results), 7)
+        for key, row in results.items():
+            missing = sorted(set(IDS) - set(key.split("+")))
+            self.assertEqual(row["remainingAlerts"], missing)
+            self.assertEqual(row["status"], "rejected" if missing else "prepared-unverified")
+            self.assertFalse(row["newAlerts"] or row["runtimeExecuted"])

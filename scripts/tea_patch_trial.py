@@ -1,7 +1,9 @@
-"""Verify a frozen paired grant in a fresh TeaStore kind lab, with separate scope checks."""
+"""Verify frozen grants in a fresh kind lab, with separate scope checks."""
 from pathlib import Path
 import subprocess
-import sys
+import argparse
+
+from scripts import catalog_patch_screen as shop
 import time
 
 from netpolguard.probe_planner import build_plan
@@ -11,15 +13,22 @@ from scripts.tea_patch_screen import proposals
 from scripts.tea_recommender_trial import (CONFIG, DOCS, TeaTrial, check, inputs, measure, read, save, steps)
 
 
-def prepare():
-    files = inputs()
-    sources = read(DOCS / "tea-patch-delta.json")["comparisons"]["both"]["lostOutsideTam"]
-    target = "teastore-recommender"
+def prepare(catalog=False):
+    files = inputs(catalog)
     tam = files["tam"]
-    check(len(set(sources)) == len(sources) == 5 and not any(
+    if catalog:
+        target, port, size = shop.TARGET, 3550, 9
+        listed = {r["source"] for r in tam["relations"] if r["destination"] == target}
+        sources = sorted(o["metadata"]["name"] for o in files["before"]["items"]
+                         if o["kind"] == "Deployment" and o["metadata"]["name"] not in listed
+                         and o["spec"]["template"]["metadata"]["labels"].get("npg-application") == "online-boutique")
+    else:
+        target, port, size = "teastore-recommender", 8080, 5
+        sources = read(DOCS / "tea-patch-delta.json")["comparisons"]["both"]["lostOutsideTam"]
+    check(len(set(sources)) == len(sources) == size and not any(
         r["destination"] == target and r["source"] in sources for r in tam["relations"]), "Diagnostic overlap")
-    files["extra"] = dict(tam, metadata=dict(name="teastore-extra", revision="1"), relations=[
-        dict(id=f"extra-{i}", source=name, destination=target, protocol="TCP", port=8080, expected="allow")
+    files["extra"] = dict(tam, metadata=dict(name="catalog-extra" if catalog else "teastore-extra", revision="1"), relations=[
+        dict(id=f"extra-{i}", source=name, destination=target, protocol="TCP", port=port, expected="allow")
         for i, name in enumerate(sources)])
     check(not validate_tam(files["extra"]), "Invalid diagnostic TAM")
     opened, base, fault, _, restore = list(steps(files))
@@ -37,18 +46,24 @@ def bind(root, files):
     folder = root / "reference/synthetic"
     tam, oam = files["tam"], read(folder / "oam.json")
     docs = files["after"]["items"]
-    old, = [x for x in docs if x["metadata"]["name"] == "app-teastore-recommender"]
-    proposal = dict(proposals(tam, oam, old))["both"]
+    catalog = "accounts" in files
+    target = shop.TARGET if catalog else "teastore-recommender"
+    old, = [x for x in docs if x["metadata"]["name"] == "app-" + target and x["kind"] == "NetworkPolicy"]
+    ids = list(shop.IDS) if catalog else ["r008", "r013"]
+    key = "+".join(ids) if catalog else "both"
+    screens = "catalog-patch-screens.json" if catalog else "tea-patch-screens.json"
+    generate = shop.proposals if catalog else proposals
+    proposal = dict(generate(tam, oam, old))[key]
     verdict = assess(tam, oam, read(folder / "evidence.json"), proposal)
-    check(verdict["status"] == "prepared-unverified" and verdict["resolvedAlerts"] == ["r008", "r013"]
-          and proposal["afterSha256"] == read(DOCS / "tea-patch-screens.json")["both"]["afterSha256"],
+    check(verdict["status"] == "prepared-unverified" and verdict["resolvedAlerts"] == ids
+          and proposal["afterSha256"] == read(DOCS / screens)[key]["afterSha256"],
           "Unexpected proposal")
     files["patched"] = dict(files["after"], items=[proposal["after"] if obj == old else obj for obj in docs])
     return proposal
 
 
-def replay(root):
-    files, sequence = prepare()
+def replay(root, catalog=False):
+    files, sequence = prepare(catalog)
     proposal = bind(root, files)
     check(proposal == read(root / "proposal.json"), "Proposal mismatch")
     for key, value in files.items():
@@ -73,7 +88,7 @@ def replay(root):
         group = step["tam"]
         check(inventories.setdefault(group, identity) == identity, "Inventory changed")
         if name in ("reference", "rollback"):
-            check(labels == files["static_labels"], "Expected both faults")
+            check(labels == files["static_labels"], "Expected original faults")
         elif name != "fixed-extra" and name != "reference-extra":
             check(set(labels.values()) == {"match"}, name)
         rows[name] = dict(runId=run, attempts=count, relations=len(labels),
@@ -81,11 +96,11 @@ def replay(root):
                           exitCode=read(path / "report.json")["exitCode"],
                           seconds=read(root / name / "elapsed.json")["wallSeconds"])
     return dict(run=read(root / "run.json"), afterSha256=proposal["afterSha256"], stages=rows,
-                humanReviewRequired=True, method="paired-rule")
+                humanReviewRequired=True, method="catalog-rule" if catalog else "paired-rule")
 
 
-def execute(root, config):
-    files, seq = prepare()
+def execute(root, config, catalog=False):
+    files, seq = prepare(catalog)
     root.mkdir()
     for k, v in files.items():
         save(root / (k + ".json"), v)
@@ -116,12 +131,16 @@ def execute(root, config):
         trial.transition(seq[8])
         trial.probe(seq[8])
         trial.probe(seq[9])
-    save(root / "verified.json", replay(root))
+    save(root / "verified.json", replay(root, catalog))
 
 
 if __name__ == "__main__":
-    root = Path(sys.argv[1])
-    if len(sys.argv) == 3:
-        execute(root, Path(sys.argv[2]).resolve(strict=True))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("config", nargs="?", type=Path)
+    parser.add_argument("--catalog", action="store_true")
+    args = parser.parse_args()
+    if args.config:
+        execute(args.root, args.config.resolve(strict=True), args.catalog)
     else:
-        check(replay(root) == read(root / "verified.json"), "Replay mismatch")
+        check(replay(args.root, args.catalog) == read(args.root / "verified.json"), "Replay mismatch")
