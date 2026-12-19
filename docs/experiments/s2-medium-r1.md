@@ -289,7 +289,7 @@ Chạy `python -m scripts.s2_window_savings` từ thư mục gốc để tính l
 
 [Lịch 72 cặp](s2-medium-remaining.csv) là kế hoạch, chưa có kết quả đo. Trong mỗi vòng, chỉ số bắt đầu từ 0. Cột first và second giữ thứ tự hai nhánh. Cột offset4h và offset8h là vị trí bắt đầu của đợt theo từng phương án. Chọn một cách chia, không chạy cả hai. Sau gián đoạn phải đối chiếu những cặp đã có đủ bằng chứng trước khi dùng lại lịch.
 
-Gói nguồn lưu cục bộ ban đầu thiếu `scripts/replay_s2_ec2.py` khi thử trong thư mục trống. Thiếu tệp trong gói lưu không chứng minh môi trường đo ban đầu thiếu tệp. Nhóm dựng gói mới từ commit 6029999e, giữ 64 tệp mã và dữ liệu, loại năm tệp desktop.ini và bổ sung đúng mô-đun còn thiếu. [Bảng băm](s2-source-lock.json) sử dụng kết thúc dòng LF. Cần lịch sử Git chứa commit này nếu muốn dựng lại gói.
+Bản rời `s2-src-6029999e.tar.gz` thiếu `scripts/replay_s2_ec2.py`. Hai gói `source.tar.gz` lưu cùng vòng 1 quy mô nhỏ và vừa **đều có tệp này** và cùng SHA-256 `c46342c4fdfe53c739e46f43726d0e6d3ef698717bbe8760d31a846498c90701`. Đã chạy kiểm tra gói gốc quy mô vừa và gói dựng từ Git. Cả hai cho cùng tệp lịch 72 cặp. Gói dựng lại giữ đủ 64 tệp mã và dữ liệu của gói gốc sau khi chuẩn hóa xuống dòng, bỏ năm tệp desktop.ini. [Bảng băm](s2-source-lock.json) sử dụng kết thúc dòng LF. Cần lịch sử Git chứa commit này nếu muốn dựng lại gói.
 
 ```powershell
 $env:PYTHONPATH = 'src;.'
@@ -299,3 +299,15 @@ python -m scripts.preflight_s2_medium NetPolGuard-S2-6029999e.tar.gz remaining.c
 Bỏ `--build` để kiểm tra gói có sẵn, dùng tên CSV mới. Lệnh kiểm tra từng tệp trước khi nạp, thử mở trợ giúp của lệnh chạy đợt và lệnh thăm dò rồi dựng lịch trong thư mục tạm. Lịch 90 vị trí trùng với bốn bản lưu vòng 1, gồm một bản dự kiến và ba bản xuất theo đợt. Cả hai cách chia bao phủ đúng 72 vị trí còn lại. Gói dùng để kiểm tra ngoại tuyến, không chứa lịch sử Git hay môi trường Kubernetes. Khi chạy thật cần dùng đúng bản Git ở đầu mục vì chương trình đo ghi lại HEAD.
 
 Theo [ước lượng từ vòng 1](s2-medium-schedule.json), 20 đợt ngắn cần khoảng 51,70 giờ đo, tám đợt dài cần 42,93 giờ do giảm số lần kiểm tra nền. Chênh lệch 8,77 giờ là dự báo chi phí tổ chức thí nghiệm, không tính vào mức giảm thời gian của S2. Không gộp các lượt đo khi thay phiên bản, cách bấm giờ hoặc cấu hình.
+
+### Đối chiếu các vị trí đã hoàn thành
+
+[Đối chiếu bốn gói bằng chứng](s2-medium-completion.json) xác nhận lần lượt 6, 4, 4 và 4 cặp. Ở đợt đầu, máy dừng trong lúc đo toàn ma trận của ca Online Boutique extra-peer (chỉ số 6). Không ghép kết quả S2 trước gián đoạn với lần chạy sau. Cặp ở chỉ số 6 lấy trọn từ đợt thứ hai.
+
+Tổng số 132 mã lượt chạy riêng biệt gồm 24 lượt kiểm tra nền (4 đợt × 3 lượt × 2 ứng dụng) và 108 lượt trong các cặp (18 cặp × 3 bước × 2 ứng dụng). Ba bước gồm hai chiến lược và kiểm tra sau khôi phục. Mỗi mã ứng với một lượt đo của một ứng dụng. Đơn vị phân tích vẫn là 18 cặp.
+
+Kubernetes ghi nhận dung lượng bộ nhớ của nút lần lượt là 32.309.368, 32.309.380, 32.309.364 và 32.309.380 KiB. Giữ nguyên thông số từng đợt và kiểm tra riêng, không gộp thời gian. Công cụ từ chối nếu trùng mã lượt chạy hoặc trùng vị trí trong cùng vòng. Sau khi giải nén và xác minh từng gói bằng `scripts.extract_s2`, chạy lệnh sau với tên đầu ra mới.
+
+```powershell
+python -m scripts.audit_s2_completion completion.json recovered/out m06/out m10/out m14/out --recovered recovered/out
+```

@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 from scripts.prepare_s2 import check, read
 
 DOCS = Path(__file__).resolve().parents[1] / "docs/experiments"
+ORIGINAL = "c46342c4fdfe53c739e46f43726d0e6d3ef698717bbe8760d31a846498c90701"
 LOCK = "03feb3b78d9be93ad9813774bfa8901f00ffb23d2dd15900b91975860a79ecd3"
 SCHEDULE = "d1d5cf238343eb75f399e63fbbce1a300efa5d2780c27991c9c1b74c2dcf7167"
 
@@ -41,11 +42,17 @@ def build(archive):
 
 def frozen(archive):
     expected = manifest()["files"]
-    with TemporaryDirectory() as tmp, tarfile.open(archive, "r:gz") as bundle:
+    raw = archive.read_bytes()
+    original = hashlib.sha256(raw).hexdigest() == ORIGINAL
+    with TemporaryDirectory() as tmp, tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as bundle:
         root = Path(tmp)
         for member in bundle:
+            if original and (member.isdir() or member.name.endswith("/desktop.ini")):
+                continue
             check(member.isfile() and member.name in expected, "Unexpected archive member")
             data = bundle.extractfile(member).read()
+            if original:
+                data = data.replace(b"\r\n", b"\n")
             check(hashlib.sha256(data).hexdigest() == expected.pop(member.name), "Source changed")
             path = root / member.name
             path.parent.mkdir(exist_ok=True, parents=True)
