@@ -1,6 +1,14 @@
 name: Full matrix after scope warning
 on:
   workflow_dispatch:
+    inputs:
+      scenario:
+        type: choice
+        options: [warning, overlap]
+        default: warning
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/scope-retry.yml]
 permissions:
   contents: read
 jobs:
@@ -63,11 +71,17 @@ jobs:
             --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
           kubectl -n kube-system rollout status daemonset/cilium --timeout=240s
           kubectl wait --for=condition=Ready node --all --timeout=180s
-      - name: Check open access, baseline, scope warning, full retry and restoration
+      - name: Check open access, baseline, S2 decision, full retry and restoration
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-        run: python -m scripts.run_scope_retry "$LAYOUT" evidence/trial "$KUBECONFIG"
+          SCENARIO: ${{ inputs.scenario || 'overlap' }}
+        run: |
+          if [ "$SCENARIO" = overlap ]; then
+            python -m scripts.run_overlap_retry "$LAYOUT" evidence/trial "$KUBECONFIG"
+          else
+            python -m scripts.run_scope_retry "$LAYOUT" evidence/trial "$KUBECONFIG"
+          fi
       - name: Record status and remove cluster
         if: always() && env.KUBECONFIG != ''
         run: |
