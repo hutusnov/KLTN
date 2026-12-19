@@ -54,3 +54,25 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(sum(int(r["full_tp"]) == 0 for r in subset), 2)
         for key, total in {"tp": 16, "fp": 0, "tn": 848, "fn": 0, "wrongDirection": 0}.items():
             self.assertEqual(sum(int(r["full_" + key]) for r in subset), total)
+
+class CaseAuditTests(unittest.TestCase):
+    def test_alert_does_not_prove_exact_match(self):
+        from scripts.replay_rq1_ec2 import case_audit
+        a, b = ("small", "1"), ("medium", "1")
+        result = case_audit({
+            ("a", "fault", "a", "r1"): {a: ("under-permission", "over-permission"),
+                                         b: ("under-permission", "match")},
+            ("a", "fault", "b", "r1"): {a: ("match", "match"), b: ("match", "over-permission")},
+            ("a", "control", "b", "r1"): {a: ("match", "over-permission"), b: ("match", "match")},
+        })
+        self.assertEqual(result["byTrial"]["tp"], 2)
+        self.assertEqual(result["byTrial"]["falsePositiveRate"], 0.5)
+        self.assertEqual(result["byTrial"]["exact"], 1)
+        self.assertEqual(result["cases"]["a/fault"]["exact"], 0)
+
+    def test_missing_relation(self):
+        from scripts.replay_rq1_ec2 import case_audit
+        pair = ("match", "match")
+        with self.assertRaisesRegex(ValueError, "missing relation"):
+            case_audit({("a", "c", "a", "r1"): {1: pair, 2: pair},
+                        ("a", "c", "a", "r2"): {1: pair}})

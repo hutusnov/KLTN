@@ -25,6 +25,16 @@ Hai cấu hình đều giữ chính sách npg-witness-access chọn các Pod ứ
 
 Trong [kết quả từng dạng](rq1-replay.json), lớp dương là có sai lệch. Phân loại sai chiều được đếm riêng. Tổng hợp có 160 dương tính đúng, 8.480 âm tính đúng, không có dương tính giả, âm tính giả hoặc sai chiều so với nhãn sơ bộ. Precision, Recall và F1 đều bằng 1 trên tám nhóm có sai lệch. Nhóm equivalent-peer có tỷ lệ dương tính giả bằng 0/960, ba chỉ số còn lại không xác định. Chỉ bốn quan hệ khác nhau từng có sai lệch. Lặp cùng ca không làm tăng số dạng lỗi độc lập. Chưa thể suy rộng sang ứng dụng hoặc chính sách khác.
 
+## Nếu mỗi lượt kiểm thử chỉ đưa ra một quyết định thì sao?
+
+Một lượt được tính là có cảnh báo nếu có ít nhất một quan hệ thừa hoặc thiếu quyền trong 48 quan hệ của hai ứng dụng. Để kiểm tra cảnh báo có chỉ đúng lỗi hay không, nhóm còn so sánh nhãn của từng quan hệ với nhãn tham chiếu sơ bộ. Báo nhầm đích hoặc nhầm chiều vẫn có thể phát hiện được sự tồn tại của lỗi nhưng không đạt phép so sánh chi tiết này.
+
+[Kết quả theo ca](rq1-cases.json) được tính lại từ 360 OAM toàn ma trận của S1. Cả 16 ca có lỗi đều phát hiện đúng trong 10 lượt mỗi ca. Hai ca equivalent-peer không phát sinh cảnh báo trong 10 lượt mỗi ca. Tất cả 180 lượt đều khớp đủ 48 nhãn, kể cả ứng dụng không thay đổi. Đây là kết quả phát lại dữ liệu, chưa bao gồm lỗi vận hành của quy trình CI.
+
+Tỷ lệ cảnh báo giả theo lượt là 0/20, còn theo quan hệ là 0/8.480. Mẫu số thứ hai bao gồm cả các quan hệ vốn không bị ảnh hưởng trong lượt có lỗi. Hai ca đối chứng cùng thuộc một dạng thay đổi trên hai ứng dụng nên chưa đủ để ước lượng tỷ lệ cảnh báo giả trên các thay đổi hợp lệ khác.
+
+Chạy lại bằng `python -m scripts.replay_rq1_ec2 ../reconcile-main/results rq1-cases-local.json --cases-only`.
+
 ## 18 ca phản ánh bao nhiêu kết quả khác nhau?
 
 Nhóm đối chiếu lại vòng đầu của S2 ở từng quy mô, tách khỏi 180 cặp S1. [Bảng phân nhóm](rq1-effects.json) cho cùng kết quả ở quy mô nhỏ và vừa. Mỗi ca được tính một lần trong từng quy mô.

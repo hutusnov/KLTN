@@ -53,7 +53,36 @@ def stability(observations):
     return {"byApplicationRole": dict(counts), "referenceDriftUnits": dict(drift)}
 
 
-def replay(source, *, reviewed=None):
+def case_audit(observations):
+    """Count alerts per trial and exact agreement over all repeats of each case."""
+    cases = defaultdict(lambda: defaultdict(dict))
+    for (changed, case, app, relation), records in observations.items():
+        for slot, pair in records.items():
+            cases[changed + "/" + case][slot][app, relation] = pair
+    totals = Counter(dict.fromkeys(("tp", "fp", "fn", "tn", "exact"), 0))
+    results = {}
+    for key, trials in sorted(cases.items()):
+        baseline = None
+        exact = alerts = 0
+        for pairs in trials.values():
+            expected = {k: v[0] for k, v in pairs.items()}
+            actual = {k: v[1] for k, v in pairs.items()}
+            score(expected, actual)
+            if baseline is None:
+                baseline = expected
+            check(expected == baseline, "Changed reference or missing relation")
+            positive = any(x != "match" for x in expected.values())
+            alert = any(x != "match" for x in actual.values())
+            totals[("tp" if positive else "fp") if alert else ("fn" if positive else "tn")] += 1
+            alerts += alert
+            exact += expected == actual
+        totals["exact"] += exact
+        results[key] = {"expectedAlert": positive, "trials": len(trials),
+                        "alerts": alerts, "exact": exact}
+    return {"byTrial": metrics(totals), "cases": results}
+
+
+def replay(source, *, reviewed=None, cases_only=False):
     from netpolguard.mutations.corpus import digest
     used = set()
     from scripts.replay_s2_ec2 import APPS, INPUT, match_archive, records
@@ -108,8 +137,13 @@ def replay(source, *, reviewed=None):
         total.update(counts)
     if reviewed is not None:
         check(used == reviewed.keys() and len(used) == 18, "Incomplete reviewed case coverage")
+    repeat = stability(observations)
+    if cases_only:
+        check(len(observations) == 18 * 48, "Incomplete case coverage")
+        return {"labels": "preliminary" if reviewed is None else "paired-review-pending",
+                "runtimeExecuted": False, **case_audit(observations)}
     return {"labels": "preliminary" if reviewed is None else "paired-review-pending", "runtimeExecuted": False, "fullMatrixOams": len(runs),
-            "repeatAudit": stability(observations),
+            "repeatAudit": repeat,
             "overall": metrics(total), "byMutation": {k: metrics(v) for k, v in sorted(groups.items())}}
 
 
@@ -117,8 +151,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--cases-only", action="store_true")
     args = parser.parse_args()
-    result = replay(args.source)
+    result = replay(args.source, cases_only=args.cases_only)
     with args.output.open("x", encoding="utf8", newline="") as f:
         json.dump(result, f, indent=2)
         f.write("\n")
