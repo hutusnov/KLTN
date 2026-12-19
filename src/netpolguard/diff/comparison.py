@@ -86,9 +86,9 @@ def render_markdown(report, *, evidence=None):
         if evidence is not None:
             gaps = evidence.get("policyScope", {})
             if any(gaps.values()):
-                lines += ["**Scope warning:** observed NetworkPolicies differ from the supplied after snapshot.", ""]
+                lines += ["**Scope warning:** NetworkPolicies differ or could not be compared with the after snapshot.", ""]
                 for key, title in (("onlyInCluster", "Only in cluster"), ("onlyInManifest", "Only in manifest"),
-                                   ("changed", "Different specification")):
+                                   ("changed", "Different specification"), ("uncompared", "Unable to compare")):
                     if gaps.get(key):
                         lines.append(title + ": " + ", ".join(map(cell, gaps[key])))
                 lines += ["", "Review the snapshot and rerun the full matrix. This is not a connectivity verdict.", ""]

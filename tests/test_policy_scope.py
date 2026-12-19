@@ -24,3 +24,17 @@ class PolicyScopeTests(unittest.TestCase):
         gap = policy_gap(self.tam, [desired], dict(policies=[actual]), "a")
         self.assertFalse(any(gap.values()))
         self.assertNotIn("protocol", desired["spec"]["ingress"][0]["ports"][0])
+
+    def test_uncomparable_rules_are_not_mismatches(self):
+        for rules in (None, {}, [None], [{"ports": None}], [{"ports": ["bad"]}]):
+            with self.subTest(rules=rules):
+                after = [obj("a", ingress=rules), obj("b", policyTypes=["Egress"])]
+                result = policy_gap(self.tam, after, dict(policies=[obj("a"), obj("b")]))
+                self.assertEqual(result["uncompared"], ["a/a"])
+                self.assertEqual(result["changed"], ["a/b"])
+
+    def test_ambiguous_resource_and_missing_spec(self):
+        result = policy_gap(self.tam, [obj("a"), obj("a"), {"metadata": {"name": "b"}}],
+                            dict(policies=[]), "a")
+        self.assertEqual(result["uncompared"], ["a/a", "a/b"])
+        self.assertFalse(result["onlyInManifest"])

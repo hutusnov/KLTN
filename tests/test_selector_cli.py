@@ -43,6 +43,34 @@ class SelectorTests(unittest.TestCase):
         self.assertEqual(len(plan["selectedRelations"]), 4)
         self.assertEqual(build_plan(*args, tam, "front")["selectionRule"], "namespace-endpoints-v1")
 
+    def test_uncomparable_scope_still_writes_evidence(self):
+        _, tam, old, new = next(scenarios(False))
+        policy, = [x for x in new if x["kind"] == "NetworkPolicy"]
+        policy["spec"]["ingress"] = None
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            output = root / "run"
+            controls = Path(__file__).resolve().parents[1] / "examples/runtime/controls.json"
+            args = ["probe", "--strategy", "change-aware", "--selection-rule", S2,
+                    "--controls", str(controls), "--context", "test-only", "--output", str(output)]
+            for key, data in (("tam", tam), ("baseline-tam", tam), ("before", old), ("after", new)):
+                path = root / (key + ".json")
+                path.write_text(json.dumps(data))
+                args.extend(["--" + key, str(path)])
+
+            def stop(*args, **kwargs):
+                kwargs["evidence"]["policySnapshot"] = {"policies": []}
+                raise ValidationError("stop")
+
+            with patch("netpolguard.runtime.runner.RuntimeClient", return_value=Mock(controls=[])), \
+                 patch("netpolguard.runtime.runner.dedicated_probe", side_effect=stop), redirect_stdout(io.StringIO()):
+                self.assertEqual(main(args), 3)
+            self.assertIn("Unable to compare", (output / "report.md").read_text())
+            self.assertEqual(json.loads((output / "evidence.json").read_text())["policyScope"]["uncompared"],
+                             ["front/two"])
+            for name in ("oam", "report", "tam", "logical-plan"):
+                self.assertTrue(json.loads((output / (name + ".json")).read_text()))
+
     def test_cli_sends_only_affected_flows(self):
         _, tam, old, new = next(scenarios(False))
         with tempfile.TemporaryDirectory() as folder:

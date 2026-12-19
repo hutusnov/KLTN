@@ -117,3 +117,5 @@ Khi phát lại [lượt 50493697089](https://github.com/hutusnov/KLTN/actions/r
 Trong 90 cặp nhỏ và 18 cặp vừa trên EC2, cả 108 bản ghi chính sách của ứng dụng được đo đều khớp. 108 lượt ở ứng dụng còn lại không chạy nên chưa thể đối chiếu. Kiểm tra này không xác nhận tính đầy đủ của cấu hình trước thay đổi, nhãn thực tế hay yêu cầu nghiệp vụ. Khi kế hoạch rỗng, kiểm tra nhãn bằng `--check-empty-scope` vẫn là bước riêng.
 
 Để tái lập, thay `python -m scripts.s2_decisions` trong lệnh ở trên bằng `python -m scripts.replay_policy_scope ./archives`. Thư mục archives chứa hai gói NetPolGuard-RQ2-retry-{single,split}-50493697089-1.zip.
+
+Nếu cấu trúc đầu vào không cho phép đối chiếu, ví dụ `ingress: null`, tên chính sách nằm trong `policyScope.uncompared` và báo cáo ghi “Unable to compare”. Không tính chính sách này vào nhóm khác đặc tả hay nhóm chỉ có ở một phía. Đây là cảnh báo về dữ liệu đầu vào. Trạng thái kết nối và mã thoát vẫn do phép đo quyết định. Kiểm thử hồi quy dùng bộ thăm dò giả lập dừng với mã 3 để kiểm tra việc lưu TAM, OAM, kế hoạch, bằng chứng và báo cáo ngay cả khi chưa có mẫu.
