@@ -11,6 +11,10 @@ def replay(root, layout, case):
     if case == "injected-label":
         from scripts.run_label_trial import inputs
         files = inputs(layout == "split")
+    elif case in ("target-only", "target-retained", "peer"):
+        from scripts.run_selector_trial import inputs
+        check(layout == "single", "Expected a single namespace")
+        files = inputs(case)
     else:
         files = dict(generate(layout == "split"))[case]
     for k, v in files.items():
