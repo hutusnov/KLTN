@@ -114,7 +114,9 @@ class TicketTrial(Trial):
 
 
 if __name__ == "__main__":
-    case, output, config = sys.argv[1:]
+    case, output, config, *args = sys.argv[1:]
+    check(args in ([], ["selected"], ["reference"]), "Unexpected strategy order")
+    first = args[0] if args else "reference"
     files = inputs(case)
     root = Path(output)
     root.mkdir()
@@ -123,8 +125,8 @@ if __name__ == "__main__":
     seq = list(steps(files))
     save(root / "sequence.json", seq)
     save(root / "run.json", dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"],
-         text=True).strip(), case=case, started=time.time(), config=CONFIG))
-    TicketTrial(root, files, Path(config).resolve(strict=True)).execute(seq)
+         text=True).strip(), case=case, first=first, started=time.time(), config=CONFIG))
+    TicketTrial(root, files, Path(config).resolve(strict=True)).execute(seq, selected_first=first == "selected")
     result = read(root / "comparison.json")
     check(not result["staticVsFull"] and not result["omittedDrift"] and
           result["referenceDrift"] == result["selectedDrift"], "Unexpected outcome")

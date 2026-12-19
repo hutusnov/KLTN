@@ -125,16 +125,19 @@ class Trial:
             check(len(labels) == len(self.files[step["tam"]]["relations"]) and set(labels.values()) == {"match"}, stage)
         return labels, count, inventory
 
-    def execute(self, sequence):
+    def execute(self, sequence, *, selected_first=False):
         self.preflight()
         for step in sequence[:2]:
             self.transition(step)
             self.probe(step)
         try:
             self.transition(sequence[2])
-            full, n, original = self.probe(sequence[2])
-            self.transition(sequence[3])
-            selected, m, current = self.probe(sequence[3])
+            first, second = (3, 2) if selected_first else (2, 3)
+            pair = {first: self.probe(sequence[first])}
+            self.transition(sequence[3])  # Check namespace ownership without reapplying the mutation.
+            pair[second] = self.probe(sequence[second])
+            full, n, original = pair[2]
+            selected, m, current = pair[3]
             check(current == original if selected else current is None, "Paired inventory changed")
         finally:
             self.transition(sequence[4])

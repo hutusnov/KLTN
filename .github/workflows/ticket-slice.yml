@@ -6,6 +6,13 @@ on:
         type: choice
         options: [web, database]
         default: web
+      first:
+        type: choice
+        options: [reference, selected]
+        default: reference
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/ticket-slice.yml]
 permissions:
   contents: read
 jobs:
@@ -71,8 +78,9 @@ jobs:
       - name: Check Train Ticket service connectivity and probe isolation
         env:
           PYTHONPATH: src:.
+          FIRST: ${{ inputs.first || 'selected' }}
           CASE: ${{ matrix.layout }}
-        run: python -m scripts.run_ticket_slice "$CASE" evidence/trial "$KUBECONFIG"
+        run: python -m scripts.run_ticket_slice "$CASE" evidence/trial "$KUBECONFIG" "$FIRST"
       - name: Record status and remove cluster
         if: always() && env.KUBECONFIG != ''
         run: |

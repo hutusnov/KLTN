@@ -19,7 +19,10 @@ def audit(root, case):
     size = len(inputs(case)["tam"]["relations"])
     stages = {}
     end = 0
-    for stage in ("open", "baseline", "reference", "selected", "restore"):
+    first = run.get("first", "reference")
+    check(first in ("reference", "selected"), "Bad order")
+    order = ("reference", "selected") if first == "reference" else ("selected", "reference")
+    for stage in ("open", "baseline", *order, "restore"):
         folder = root / stage
         time = read(folder / "synthetic.time.json")
         ev = read(folder / "synthetic/evidence.json")

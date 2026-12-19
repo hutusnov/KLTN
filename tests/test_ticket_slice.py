@@ -34,3 +34,24 @@ class TicketSliceTests(unittest.TestCase):
         services = [c.kwargs["body"] for c in trial.kube.call_args_list if c.args[0] == "create"]
         self.assertEqual(len(services), 68)
         self.assertTrue(all(s["kind"] == "Service" for s in services))
+
+    def test_both_orders_one_mutation_and_restoration(self):
+        from unittest.mock import patch
+        files = inputs("extra-peer")
+        sequence = list(steps(files))
+        for reverse in (False, True):
+            trial = TicketTrial(None, files, "lab")
+            events = []
+            trial.preflight = Mock()
+            trial.transition = lambda step: events.append(("apply", step["stage"]))
+            def observe(step):
+                events.append(("observe", step["stage"]))
+                return files["static_labels"], 13, {"stable": True}
+            trial.probe = observe
+            with patch("scripts.run_synthetic_lab.save"):
+                trial.root = SOURCE
+                trial.execute(sequence, selected_first=reverse)
+            self.assertEqual([name for kind, name in events if kind == "observe"],
+                ["open", "baseline", *(["selected", "reference"] if reverse else ["reference", "selected"]), "restore"])
+            self.assertEqual([name for kind, name in events if kind == "apply"],
+                             ["open", "baseline", "reference", "selected", "restore"])
