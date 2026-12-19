@@ -66,7 +66,7 @@ jobs:
             --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
           kubectl -n kube-system rollout status daemonset/cilium --timeout=240s
           kubectl wait --for=condition=Ready node --all --timeout=180s
-      - name: Check Train Ticket service paths
+      - name: Check Train Ticket paths after individual Service creation
         env:
           PYTHONPATH: src:.
           CASE: ${{ matrix.layout }}

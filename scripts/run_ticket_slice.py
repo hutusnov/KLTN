@@ -107,15 +107,9 @@ class TicketTrial(Trial):
         if step["stage"] == "open":
             check(self.kube("get", "namespace", NS)["metadata"]["uid"] == self.owned[NS], NS)
             services = [obj for obj in self.files["opened"]["items"] if obj["kind"] == "Service"]
-            if len(services) > 4:
-                check(all(obj["metadata"]["namespace"] == NS and obj["spec"]["type"] == "ClusterIP"
-                          for obj in services), NS)
-                self.kube("create", "-f", "-", body=dict(apiVersion="v1", kind="List", items=services))
-                services = []
             for obj in services:
-                if obj["kind"] == "Service":
-                    check(obj["metadata"]["namespace"] == NS and obj["spec"]["type"] == "ClusterIP", NS)
-                    self.kube("create", "-f", "-", body=obj)
+                check(obj["metadata"]["namespace"] == NS and obj["spec"]["type"] == "ClusterIP", NS)
+                self.kube("create", "-f", "-", body=obj)
         super().transition(step)
 
 
