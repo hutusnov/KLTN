@@ -269,3 +269,18 @@ Kết quả giúp loại trừ chênh lệch danh tính quan sát được ở c
 python -m scripts.s2_endpoint_identity /path/to/raw-parent endpoints-new.csv
 python -m unittest discover -s tests -p "test_s2_endpoint_identity.py"
 ~~~
+
+### Phần thời gian thăm dò tiết kiệm được đến từ đâu?
+
+Trong cả 18 cặp ở vòng 1, chênh lệch lớn nhất trong khoảng thăm dò của ứng dụng có thay đổi đến từ các bước kiểm tra trước và sau từng lần thử. S2 chọn ít quan hệ hơn nên số lần phải thực hiện các bước này cũng giảm.
+
+| Ứng dụng | Số cặp | Trung vị thời gian thăm dò tiết kiệm | Tỷ trọng trung vị của kiểm tra trước và sau | Khoảng tỷ trọng quan sát được |
+|---|---:|---:|---:|---:|
+| TeaStore | 9 | 640,84 giây | 84,47% | 84,24–84,65% |
+| Online Boutique | 9 | 254,69 giây | 77,52% | 77,26–77,64% |
+
+Với từng ca, lấy thời gian toàn ma trận trừ thời gian S2 cho từng thành phần. Chia chênh lệch của các bước kiểm tra trước và sau cho chênh lệch của cả khoảng thăm dò, sau đó lấy trung vị của chín tỷ lệ theo ứng dụng. Phần còn lại gồm thời gian thử chính và thời gian chưa quy vào hai thành phần trên.
+
+Các tỷ lệ này mô tả cơ cấu thời gian tiết kiệm trong ứng dụng có thay đổi. Không dùng chúng làm mức giảm thời gian của toàn bộ CI hoặc cộng thời gian hai ứng dụng chạy song song. Cả hai chiến lược đều giữ các bước kiểm tra trước và sau. Thí nghiệm chưa đánh giá tác động của việc bỏ các bước này.
+
+Chạy `python -m scripts.s2_window_savings` từ thư mục gốc để tính lại [kết quả từng cặp](s2-window-savings.json) từ [bảng thời gian](s2-medium-stages.csv). Số thứ tự đợt đo được giữ riêng cho từng cặp.
