@@ -15,7 +15,54 @@ APPS = {"ts-config-service", "ts-config-mongo", "ts-station-service", "ts-statio
 NAMES = APPS | {"npg-sentinel", "npg-witness", "npg-outsider"}
 
 
+ADMIN = "ts-admin-basic-info-service"
+WEB = {"peer-mismatch": ("r110", "under-permission"), "extra-peer": ("r150", "over-permission"),
+       "equivalent-peer": (None, None)}
+
+
+def web_inputs(case):
+    files = inputs("config")
+    names = NAMES | {ADMIN, "ts-ui-dashboard"}
+    tam = read(SOURCE / "tam.json")
+    tam["metadata"] = dict(name="ticket-web", revision="web-1")
+    tam["workloads"] = [w for w in tam["workloads"] if w["id"] in names]
+    tam["relations"] = [r for r in tam["relations"] if {r["source"], r["destination"]} <= names]
+    check(len(tam["relations"]) == 13, "Web scope changed")
+    files["tam"] = tam
+    files["open_tam"] = deepcopy(tam)
+    for r in files["open_tam"]["relations"]:
+        r["expected"] = "allow"
+    objects = [o for o in read(SOURCE / "app.json")["items"]
+               if o["kind"] == "Service" or o["metadata"]["name"] in names]
+    check(len(objects) == 77, "Unexpected service inventory")
+    for stage in ("opened", "before"):
+        items = files[stage]["items"]
+        files[stage]["items"] = [items[0], *objects, *(o for o in items if o["kind"] == "NetworkPolicy")]
+    extra = [o for o in read(SOURCE / "baseline.json")["items"]
+             if o["metadata"]["name"] in {"app-" + ADMIN, "app-ts-ui-dashboard"}]
+    check(len(extra) == 2, "Missing policy")
+    before = files["before"]["items"]
+    before.extend(extra)
+    files["after"] = deepcopy(files["before"])
+    after = files["after"]["items"]
+    change, = [r["mutation"] for r in read(SOURCE / "cases.json") if r["id"] == case]
+    policy, = [o for o in after if o["metadata"]["name"] == "app-" + ADMIN]
+    rule, = policy["spec"]["ingress"]
+    check(change["resource"] == f"NetworkPolicy/{NS}/app-{ADMIN}" and change["action"] == "replace"
+          and change["path"] == ["spec", "ingress", 0, "from"] and change["before"] == rule["from"], case)
+    rule["from"] = change["after"]
+    files["plan"] = plan_relations(tam, before, after, tam)
+    expected = {r["id"]: "match" for r in tam["relations"]}
+    rid, label = WEB[case]
+    if rid:
+        expected[rid] = label
+    files["static_labels"] = expected
+    return files
+
+
 def inputs(case):
+    if case in WEB:
+        return web_inputs(case)
     check(case in ("config", "station"), case)
     tam = read(SOURCE / "tam.json")
     tam["metadata"] = dict(name="ticket-slice", revision="slice-1")
@@ -59,7 +106,13 @@ class TicketTrial(Trial):
     def transition(self, step):
         if step["stage"] == "open":
             check(self.kube("get", "namespace", NS)["metadata"]["uid"] == self.owned[NS], NS)
-            for obj in self.files["opened"]["items"]:
+            services = [obj for obj in self.files["opened"]["items"] if obj["kind"] == "Service"]
+            if len(services) > 4:
+                check(all(obj["metadata"]["namespace"] == NS and obj["spec"]["type"] == "ClusterIP"
+                          for obj in services), NS)
+                self.kube("create", "-f", "-", body=dict(apiVersion="v1", kind="List", items=services))
+                services = []
+            for obj in services:
                 if obj["kind"] == "Service":
                     check(obj["metadata"]["namespace"] == NS and obj["spec"]["type"] == "ClusterIP", NS)
                     self.kube("create", "-f", "-", body=obj)

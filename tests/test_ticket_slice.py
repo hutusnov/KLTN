@@ -14,3 +14,12 @@ class TicketSliceTests(unittest.TestCase):
             self.assertTrue(all(x in read(SOURCE / "app.json")["items"] for x in f["opened"]["items"]
                                 if x["kind"] in ("Service", "Deployment")))
             self.assertEqual(sum(a != b for a, b in zip(f["before"]["items"], f["after"]["items"])), 1)
+
+    def test_service_inputs(self):
+        for case, drift in (("peer-mismatch", ["r110"]), ("extra-peer", ["r150"]), ("equivalent-peer", [])):
+            f = inputs(case)
+            self.assertEqual(f["plan"]["selected"], ["r110", "r150"])
+            self.assertEqual([k for k, v in f["static_labels"].items() if v != "match"], drift)
+            self.assertEqual([len(s["plan"]["selectedRelations"]) for s in steps(f)], [13, 13, 13, 2, 13])
+            self.assertEqual(sum(o["kind"] == "Deployment" for o in f["opened"]["items"]), 9)
+            self.assertEqual(sum(a != b for a, b in zip(f["before"]["items"], f["after"]["items"])), 1)

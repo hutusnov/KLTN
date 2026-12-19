@@ -1,6 +1,9 @@
-name: Train Ticket database slice
+name: Train Ticket service slice
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/ticket-slice.yml]
 permissions:
   contents: read
 jobs:
@@ -9,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: [config, station]
+        layout: [peer-mismatch, extra-peer, equivalent-peer]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -63,7 +66,7 @@ jobs:
             --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
           kubectl -n kube-system rollout status daemonset/cilium --timeout=240s
           kubectl wait --for=condition=Ready node --all --timeout=180s
-      - name: Check Train Ticket database paths
+      - name: Check Train Ticket service paths
         env:
           PYTHONPATH: src:.
           CASE: ${{ matrix.layout }}
