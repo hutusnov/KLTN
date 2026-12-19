@@ -24,6 +24,8 @@ def main(argv=None) -> int:
     runtime.add_argument('--context', required=True)
     runtime.add_argument('--kubeconfig')
     runtime.add_argument('--strategy', choices=('full-matrix', 'change-aware'), default='full-matrix')
+    runtime.add_argument('--confirm-partial', action='store_true',
+                         help='Confirm a clean partial S2 result once using the remaining probe budget')
     runtime.add_argument('--check-empty-scope', action='store_true',
                          help='Read Pod labels for empty S2 plans without starting probes')
     runtime.add_argument('--before', nargs='+')
@@ -126,24 +128,65 @@ def main(argv=None) -> int:
                     evidence["liveScope"] = {"missing": missing, "fallbackReason": live["fallbackReason"]}
                     if missing:
                         raise ValidationError("Live Pod scope exceeds S2 selection. Rerun full-matrix.")
+            if args.confirm_partial and (args.strategy != "change-aware" or
+                                         args.selection_rule != "relation-endpoints-v1"
+                                         or not args.allowed_namespaces):
+                raise ValidationError("--confirm-partial requires S2 and explicit --allowed-namespaces")
+            controls = load_tam(args.controls)
             output = Path(args.output)
             output.mkdir(parents=True, exist_ok=False)
-            (output / 'logical-plan.json').write_text(json.dumps(logical_plan, indent=2), encoding='utf-8')
-            evidence['planning'] = {'tamSha256': logical_plan['tamSha256'],
-                                    'manifestDigests': logical_plan['manifestDigests'],
-                                    'selectionRule': logical_plan['selectionRule']}
-            client = RuntimeClient(tam, args.context, args.kubeconfig, controls=load_tam(args.controls))
-            oam, report, evidence = run(tam, client, args.context, attempts=args.attempts,
-                timeout=args.timeout, wait_timeout=args.wait_timeout,
-                interval=args.interval, trial_interval=args.trial_interval, evidence=evidence,
-                relation_ids=[r['relationId'] for r in logical_plan['selectedRelations']], strategy=args.strategy,
-                allowed_namespaces=args.allowed_namespaces, max_probe_pods=args.max_probe_pods,
-                max_measurement_attempts=args.max_measurement_attempts,
-                max_total_attempts=args.max_total_attempts, probe_cpu_limit=args.probe_cpu_limit,
-                scope_check=scope_check)
-            for name, value in [('tam', tam), ('oam', oam), ('report', report), ('evidence', evidence)]:
-                (output / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
-            (output / 'report.md').write_text(render_markdown(report, evidence=evidence), encoding='utf-8')
+
+            import time
+            started = time.monotonic()
+
+            def execute(folder, plan, strategy, budget, data, guard):
+                pods, measurements, total = budget
+                tick = time.monotonic()
+                if folder != output:
+                    folder.mkdir()
+                (folder / 'logical-plan.json').write_text(json.dumps(plan, indent=2), encoding='utf-8')
+                data['planning'] = {k: plan[k] for k in ('tamSha256', 'manifestDigests', 'selectionRule')}
+                client = RuntimeClient(tam, args.context, args.kubeconfig, controls=controls)
+                matrix, result, data = run(
+                    tam, client, args.context, attempts=args.attempts,
+                    timeout=args.timeout, wait_timeout=args.wait_timeout,
+                    interval=args.interval, trial_interval=args.trial_interval, evidence=data,
+                    relation_ids=[r['relationId'] for r in plan['selectedRelations']], strategy=strategy,
+                    allowed_namespaces=args.allowed_namespaces, max_probe_pods=pods,
+                    max_measurement_attempts=measurements, max_total_attempts=total,
+                    probe_cpu_limit=args.probe_cpu_limit, scope_check=guard)
+                for name, value in [('tam', tam), ('oam', matrix), ('report', result), ('evidence', data)]:
+                    (folder / (name + '.json')).write_text(
+                        json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
+                (folder / 'report.md').write_text(render_markdown(result, evidence=data), encoding='utf-8')
+                if args.confirm_partial:
+                    timing = dict(elapsed=time.monotonic() - tick, exit=result['orchestration']['exitCode'])
+                    (output / (folder.name + '.time.json')).write_text(json.dumps(timing), encoding='utf-8')
+                return result, data
+
+            limits = (args.max_probe_pods, args.max_measurement_attempts, args.max_total_attempts)
+            first = output / 'selected' if args.confirm_partial else output
+            report, evidence = execute(first, logical_plan, args.strategy, limits, evidence, scope_check)
+            if args.confirm_partial:
+                from .runtime.confirmation import remaining, same_context
+                budget = remaining(report, evidence)
+                decision = dict(selectedExitCode=report['orchestration']['exitCode'], confirmed=False,
+                                finalReport='selected/report.json')
+                if budget:
+                    report, second = execute(output / 'full', build_plan(tam), 'full-matrix', budget, {}, None)
+                    decision.update(finalReport='full/report.json', sameContext=same_context(evidence, second))
+                    decision['confirmed'] = (decision['sameContext'] and second['status'] == 'complete'
+                                             and report['orchestration']['exitCode'] in (0, 1))
+                code = report['orchestration']['exitCode']
+                if budget and code == 0 and not decision['confirmed']:
+                    code = 3
+                elapsed = dict(wallSeconds=time.monotonic() - started)
+                (output / 'elapsed.json').write_text(json.dumps(elapsed), encoding='utf-8')
+                decision['exitCode'] = code
+                text = json.dumps(decision, indent=2)
+                (output / 'decision.json').write_text(text, encoding='utf-8')
+                print(text)
+                return code
         except (TamInputError, ValidationError, OSError) as exc:
             print(json.dumps({'status': 'invalid', 'exitCode': 2, 'message': str(exc)}))
             return 2

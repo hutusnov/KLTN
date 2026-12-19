@@ -4,13 +4,54 @@ import subprocess
 import sys
 import time
 
-from scripts.run_synthetic_lab import CONFIG, Trial, check, generate, read, save, steps
+from scripts.run_synthetic_lab import CONFIG, RULE, S2, measure, Trial, check, generate, read, save, steps
 
 
 def partial(report, labels):
     check(report["exitCode"] == 3 and report["runtimeStatus"] == "complete"
           and report["runtimeExecuted"] and report["summary"]["untested"] == 5
           and len(labels) == 4 and set(labels.values()) == {"match"}, "Expected partial control")
+
+
+def verify_cli(root, files):
+    folder = root / "confirmation"
+    check(read(folder / "decision.json") == dict(selectedExitCode=3, confirmed=True, exitCode=0,
+          finalReport="full/report.json", sameContext=True), "Unexpected confirmation")
+    inventories = []
+    sequence = list(steps(files))
+    for name, index, size in (("selected", 3, 4), ("full", 2, 9)):
+        labels, count, inv = measure(folder / name, files["tam"], sequence[index]["plan"],
+                                     files["after"]["items"])
+        check(count == len(labels) == size and set(labels.values()) == {"match"}, name)
+        inventories.append(inv)
+    check(inventories[0] == inventories[1], "Context changed")
+
+
+class CliTrial(Trial):
+    def execute(self, sequence):
+        self.preflight()
+        for step in sequence[:2]:
+            self.transition(step)
+            self.probe(step)
+        try:
+            self.transition(sequence[2])
+            cmd = [sys.executable, "-m", "netpolguard", "probe", *self.flags,
+                   "--strategy", S2, "--selection-rule", RULE, "--confirm-partial",
+                   "--allowed-namespaces", *self.spaces, "--output", str(self.root / "confirmation"),
+                   "--attempts", "1", "--timeout", "1", "--trial-interval", "0.2",
+                   "--wait-timeout", "240", "--interval", "2", "--probe-cpu-limit", "1000m"]
+            for key in ("before", "after", "tam", "controls", "baseline-tam"):
+                cmd.extend(["--" + key, str(self.root / (("tam" if key == "baseline-tam" else key) + ".json"))])
+            save(self.root / "cli-command.json", cmd)
+            start = time.monotonic()
+            with (self.root / "cli.log").open("x") as log:
+                code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
+            save(self.root / "cli-time.json", dict(exit=code, elapsed=time.monotonic()-start))
+            check(code == 0, "Unexpected CLI exit")
+            verify_cli(self.root, self.files)
+        finally:
+            self.transition(sequence[4])
+            self.probe(sequence[4])
 
 
 class OverlapTrial(Trial):
@@ -37,7 +78,8 @@ class OverlapTrial(Trial):
 
 
 if __name__ == "__main__":
-    layout, output, config = sys.argv[1:]
+    layout, output, config, *opts = sys.argv[1:]
+    check(opts in ([], ["--cli"]), "Unknown option")
     check(layout in ("single", "split"), layout)
     root = Path(output)
     files = dict(generate(layout == "split"))["overlap"]
@@ -48,4 +90,5 @@ if __name__ == "__main__":
     save(root / "order.json", ["open", "baseline", "selected", "reference", "restore"])
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     save(root / "run.json", dict(commit=sha, started=time.time(), config=CONFIG))
-    OverlapTrial(root, files, Path(config).resolve(strict=True)).execute(sequence)
+    trial = CliTrial if opts else OverlapTrial
+    trial(root, files, Path(config).resolve(strict=True)).execute(sequence)
