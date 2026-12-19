@@ -43,3 +43,37 @@ class SnapshotTests(unittest.TestCase):
         self.evidence['policySnapshot']['policies'][0]['spec']['ingress'] = []
         with self.assertRaises(ValueError):
             self.drift(self.base)
+
+    def test_empty_rules_omitted_by_api(self):
+        empty = deepcopy(self.policy)
+        empty['spec']['ingress'] = []
+        observed = deepcopy(empty)
+        del observed['spec']['ingress']
+        self.evidence['policySnapshot']['policies'] = [observed]
+        self.assertEqual(modeled_drift(self.tam, self.evidence, empty, self.base), [])
+        with self.assertRaises(ValueError):
+            self.drift(self.base)
+
+    def test_target_fixed_but_other_alert_remains(self):
+        from netpolguard.remediation.snapshot import classify
+        result = classify('a', ['a', 'b'], ['b', 'c'])
+        self.assertFalse(result['unresolved'])
+        self.assertEqual(result['status'], 'rejected')
+        self.assertEqual(result['remainingAlerts'], ['b'])
+        self.assertEqual(result['resolvedAlerts'], ['a'])
+        self.assertEqual(result['newAlerts'], ['c'])
+
+    def test_tea_patch_comparison(self):
+        import json
+        docs = Path(__file__).resolve().parents[1] / 'docs/experiments'
+        screens = json.loads((docs / 'tea-patch-screens.json').read_text())
+        delta = json.loads((docs / 'tea-patch-delta.json').read_text())['comparisons']
+        self.assertEqual(screens['both']['status'], 'prepared-unverified')
+        self.assertEqual(len(delta['both']['lostOutsideTam']), 5)
+        for key, missing in [('r008', ['r013']), ('r013', ['r008']), ('both', [])]:
+            self.assertEqual(screens[key]['remainingAlerts'], missing)
+            self.assertEqual(delta[key]['drift'], missing)
+            self.assertFalse(screens[key]['runtimeExecuted'])
+            self.assertEqual(screens[key]['newAlerts'], [])
+            if missing:
+                self.assertEqual(screens[key]['status'], 'rejected')

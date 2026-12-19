@@ -1,0 +1,53 @@
+{
+  "runtimeExecuted": false,
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "baselineSources": [
+    "npg-witness",
+    "teastore-auth",
+    "teastore-db",
+    "teastore-image",
+    "teastore-persistence",
+    "teastore-recommender",
+    "teastore-registry",
+    "teastore-webui"
+  ],
+  "comparisons": {
+    "r008": {
+      "drift": [
+        "r013"
+      ],
+      "lostOutsideTam": [
+        "teastore-auth",
+        "teastore-db",
+        "teastore-image",
+        "teastore-persistence",
+        "teastore-registry"
+      ],
+      "addedOutsideTam": []
+    },
+    "r013": {
+      "drift": [
+        "r008"
+      ],
+      "lostOutsideTam": [
+        "teastore-auth",
+        "teastore-db",
+        "teastore-image",
+        "teastore-persistence",
+        "teastore-registry"
+      ],
+      "addedOutsideTam": []
+    },
+    "both": {
+      "drift": [],
+      "lostOutsideTam": [
+        "teastore-auth",
+        "teastore-db",
+        "teastore-image",
+        "teastore-persistence",
+        "teastore-registry"
+      ],
+      "addedOutsideTam": []
+    }
+  }
+}

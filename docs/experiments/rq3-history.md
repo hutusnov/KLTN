@@ -286,3 +286,24 @@ Lệnh tạo đề xuất theo quy tắc mất 0,193 giây. Lệnh xác minh m�
 ~~~sh
 python -m scripts.audit_teastore_single lab/evidence/runtime/teastore-remediation-under single-new.json
 ~~~
+
+## TeaStore – Khi một chính sách gây hai sai lệch
+
+Dùng lại OAM toàn ma trận của [ca xóa quy tắc tại teastore-recommender](npguard-comparison.md#kiểm-chứng-r008-trên-cụm-kind). Hai kết nối TCP 8080 từ teastore-recommender và teastore-webui đều bị chặn nhầm. Nhóm tạo hai đề xuất riêng bằng quy tắc hiện có. Đề xuất thứ ba ghép hai quyền này trong cùng chính sách. Cả ba dùng chung OAM, TAM và chính sách lỗi. Đây là đối chứng ngoại tuyến, chưa chạy mô hình sinh bản vá hoặc áp đề xuất lên cụm.
+
+| Quyền bổ sung | Dự đoán đã sửa | Lỗi cũ còn lại | Lỗi mới trong TAM | Sàng lọc |
+|---|---|---|---|---|
+| Chỉ nguồn teastore-recommender | r008 | r013 | Không | Loại |
+| Chỉ nguồn teastore-webui | r013 | r008 | Không | Loại |
+| Cả hai nguồn | r008 và r013 | Không | Không | Chờ thử trên cụm |
+
+[Bộ lọc](tea-patch-screens.json) kiểm tra lại bằng chứng của 21 quan hệ trước khi dự đoán. [NP-Guard](tea-patch-delta.json) cho cùng tập sai lệch trên ba quan hệ tới đích được sửa. Với chính sách nền, nhóm nguồn mang nhãn npg-application=teastore được phép truy cập. Đề xuất gộp chỉ cấp quyền cho hai nguồn cụ thể. So với nền, năm nguồn auth, db, image, persistence và registry vẫn thiếu quyền tới đích này theo phân tích tĩnh. TAM không quy định năm kết nối đó. Chưa xác định chúng có cần cho nghiệp vụ hay không. Do đó không thể suy ra tương đương chính sách từ việc khớp TAM.
+
+Để tái lập, giải nén gói của lần chạy 50497948753 và dùng hai thư mục đầu ra mới. Lệnh đầu kiểm tra lại dữ liệu gốc trước khi tạo đề xuất. Lệnh sau dùng cùng phiên bản NP-Guard như phép chiếu r008.
+
+```text
+python -m scripts.tea_patch_screen path/to/trial patches
+python -m scripts.tea_patch_delta path/to/netpolicy.exe path/to/trial patches delta
+```
+
+Gói NetPolGuard-TeaStore-RQ3-50497948753.zip lưu các đề xuất, kết quả và tệp phân tích. SHA-256 `284d82d234cc20f0808310b700dfdfe637736bdbb0c6f844b11b54fe9e0ecf55`.

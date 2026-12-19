@@ -6,7 +6,8 @@ from ..diff import compare
 from ..mutations.model import evaluate
 from ..runtime.dedicated import canonical
 from ..runtime.runner import to_oam
-from .core import candidate, require
+from .core import candidate, digest, require
+from .verify import live_digest
 
 
 def modeled_drift(tam, evidence, original, replacement):
@@ -24,7 +25,9 @@ def modeled_drift(tam, evidence, original, replacement):
     replaced = 0
     for item in snap["policies"]:
         if all(item["metadata"][k] == original["metadata"][k] for k in ("name", "namespace")):
-            require(item["spec"] == original["spec"], "Observed policy differs from input")
+            observed = dict(item, kind="NetworkPolicy", apiVersion="networking.k8s.io/v1")
+            require(live_digest(observed, original, original) == digest(original),
+                    "Observed policy differs from input")
             docs.append(replacement)
             replaced += 1
         else:
@@ -53,13 +56,22 @@ def assess(tam, oam, evidence, proposal):
     require(to_oam(tam, evidence, config, relation_ids=set(ids), strategy="full-matrix") == oam,
             "OAM differs from evidence")
     measured = compare(tam, oam)["relations"]
-    require([r["relationId"] for r in measured if r["classification"] != "match"] == [target],
-            "Only single-drift observations are supported")
+    require(all(r["classification"] in ("match", "under-permission", "over-permission")
+                for r in measured), "Inconclusive observation")
+    observed = sorted(r["relationId"] for r in measured if r["classification"] != "match")
     initial = modeled_drift(tam, evidence, before, before)
-    require(initial == [target], "Expected one reproducible target")
+    require(initial == observed and target in initial, "Cannot reproduce all observed drift")
     drift = modeled_drift(tam, evidence, before, after)
-    return dict(status="rejected" if drift else "prepared-unverified", target=target,
-                unresolved=target in drift, newAlerts=[r for r in drift if r != target],
+    return dict(**classify(target, initial, drift),
                 runId=evidence["runId"], policySnapshotSha256=evidence["policySnapshotSha256"],
                 afterSha256=proposal["afterSha256"], oamSha256=proposal["oamSha256"],
                 runtimeExecuted=False, humanReviewRequired=True)
+
+
+def classify(target, initial, drift):
+    """Separate old and new alerts, even when the named target is resolved."""
+    before, after = set(initial), set(drift)
+    require(target in before, "Unknown initial drift")
+    return dict(status="rejected" if after else "prepared-unverified", target=target,
+                unresolved=target in after, remainingAlerts=sorted(before & after),
+                resolvedAlerts=sorted(before - after), newAlerts=sorted(after - before))
