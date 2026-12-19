@@ -24,8 +24,19 @@ def inputs(catalog=False):
                 and x["metadata"].get("namespace") == ns_name]
 
     def snapshot(items):
-        return dict(apiVersion="v1", kind="List", items=[ns] + [
+        result = dict(apiVersion="v1", kind="List", items=[ns] + [
             x for x in items if x["metadata"].get("namespace") == ns_name and x["kind"] != "ServiceAccount"])
+
+        if catalog:
+            result = deepcopy(result)
+            for item in result["items"]:
+                if item["kind"] == "Deployment":
+                    for container in item["spec"]["template"]["spec"]["containers"]:
+                        requests = container["resources"]["requests"]
+                        cpu = requests["cpu"]
+                        check(cpu.endswith("m") and cpu[:-1].isdigit(), cpu)
+                        requests["cpu"] = str(min(50, int(cpu[:-1]))) + "m"
+        return result
 
     before = snapshot(plan["before"])
     after = snapshot(plan["cases"][key]["after"])

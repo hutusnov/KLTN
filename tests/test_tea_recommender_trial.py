@@ -40,6 +40,8 @@ class CatalogTrialTests(unittest.TestCase):
         self.assertEqual(len(accounts), 11)
         for obj in objects:
             if obj["kind"] == "Deployment":
+                cpu = obj["spec"]["template"]["spec"]["containers"][0]["resources"]["requests"]["cpu"]
+                self.assertIn(cpu, ("5m", "50m"))
                 name = obj["spec"]["template"]["spec"].get("serviceAccountName", "default")
                 self.assertIn(name, accounts | {"default"})
             if obj["kind"] == "Service":
