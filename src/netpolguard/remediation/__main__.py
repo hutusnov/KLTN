@@ -10,7 +10,7 @@ from .verify import verify
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Propose or verify bounded NetworkPolicy remediation')
-    parser.add_argument('action', choices=['rule', 'request', 'import', 'verify', 'local', 'auto'])
+    parser.add_argument('action', choices=['rule', 'request', 'import', 'verify', 'screen', 'local', 'auto'])
     parser.add_argument('--model')
     parser.add_argument('--endpoint', default='http://127.0.0.1:11439')
     parser.add_argument('--model-timeout', type=int, default=300)
@@ -25,12 +25,24 @@ def main(argv=None):
     parser.add_argument('--probe-timeout', type=int, default=900,
                         help='Seconds per full-matrix verification command, including readiness and cleanup')
     parser.add_argument('--proposal')
+    parser.add_argument('--evidence')
     parser.add_argument('--controls')
     parser.add_argument('--context')
     parser.add_argument('--kubeconfig')
     parser.add_argument('--output', required=True)
     args = parser.parse_args(argv)
     try:
+        if args.action == 'screen':
+            from .snapshot import assess
+            if not all((args.proposal, args.oam, args.evidence)):
+                parser.error('screen requires proposal, oam and evidence')
+            result = assess(*map(load_document, (args.tam, args.oam, args.evidence, args.proposal)))
+            out = Path(args.output)
+            out.mkdir(parents=True, exist_ok=False)
+            text = json.dumps(result, indent=2)
+            (out / 'screen.json').write_text(text, encoding='utf-8')
+            print(text)
+            return 0 if result['status'] == 'prepared-unverified' else 2
         if args.action == 'verify':
             if not all((args.proposal, args.controls, args.context, args.kubeconfig)):
                 parser.error('verify requires proposal, controls, context and kubeconfig')

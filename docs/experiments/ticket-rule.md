@@ -59,3 +59,21 @@ python -m scripts.ticket_model_inputs <thu-muc-50491173750> <dau-ra-moi> --npgua
 ```
 
 Đối chiếu `checks.json` và `negative-controls.json` với `ticket-model-checks.json` và `ticket-negative-controls.json`. Lệnh trên không gọi mô hình hay thay đổi cụm.
+
+### Sàng lọc một đề xuất bằng dữ liệu quan sát
+
+Lệnh `screen` dùng chung cho đề xuất theo quy tắc và đề xuất đã nhập từ mô hình. Ví dụ với ca station, đặt thư mục làm việc tại gốc kho mã và thay đường dẫn gói đã giải nén. Dùng thư mục kết quả mới.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+$t = 'path/to/50491173750/station/trial'
+$r = "$t/reference/synthetic"
+python -m netpolguard.remediation screen --tam "$t/tam.json" --oam "$r/oam.json" --evidence "$r/evidence.json" --proposal "$t/proposal.json" --output screen-station
+```
+
+Chương trình dựng lại OAM từ dữ liệu thăm dò và đối chiếu với OAM dùng để tạo đề xuất. Tiếp theo, chương trình dùng nhãn Pod và các chính sách tại thời điểm đo để tái hiện sai lệch ban đầu. Bước cuối chỉ thay chính sách đích trong bộ nhớ và kiểm tra lại toàn bộ TAM. Phép kiểm tra yêu cầu toàn ma trận có đúng một sai lệch, các bản sao cùng nhãn và chính sách nằm trong phạm vi bộ phân tích hỗ trợ.
+
+- Mã 0 và `prepared-unverified` cho phép chuyển sang bước thử nghiệm cô lập. Chưa có kết luận bản vá hoạt động trên cụm.
+- Mã 2 biểu thị đề xuất bị loại hoặc dữ liệu không đủ điều kiện. Khi có `screen.json`, trường `unresolved` cho biết lỗi ban đầu còn tồn tại hay không. Trường `newAlerts` liệt kê các sai lệch mới dự đoán. Nếu đầu vào bị từ chối trước khi tạo tệp, xem thông báo trên đầu ra chuẩn.
+
+Đã chạy lệnh trên bốn bản vá theo quy tắc và bốn đối chứng âm từ cùng dữ liệu. Cả tám kết quả trùng bảng trên. Lệnh tạo bộ đầu vào ở mục trước cũng kiểm tra lại cả tám trường hợp. Đây là phép kiểm tra tính nhất quán, không tăng số ca độc lập. Việc đối chiếu mã băm không xác thực nguồn gốc dữ liệu. Cần dùng gói bằng chứng đáng tin cậy và kiểm chứng lại bằng thăm dò trước khi duyệt bản vá.

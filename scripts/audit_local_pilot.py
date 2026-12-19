@@ -6,36 +6,13 @@ from pathlib import Path
 
 import yaml
 
-from netpolguard.mutations.model import evaluate
+from netpolguard.remediation.snapshot import modeled_drift
 from netpolguard.remediation.core import candidate, digest, propose_rule
 from netpolguard.remediation.screen import lost_declared_grants, unwanted_declared_grants
 from scripts.score_single_node import check, read
 
 RUNS = ("20261119-01", "20261119-02", "20261119-03", "20261119-04",
         "20261119-05", "20261119-06", "20261120-02")
-
-
-def modeled_drift(tam, evidence, original, replacement):
-    """Use the observed labels only when replicas agree, keeping all other policies."""
-    snap = evidence["policySnapshot"]
-    docs = [{"kind": "Namespace", "metadata": {"name": k, "labels": v}}
-            for k, v in snap["namespaceLabels"].items()]
-    for w in tam["workloads"]:
-        pods = evidence["originalInventory"][w["id"]]
-        labels = pods[0]["labels"]
-        check(all(p["namespace"] == w["namespace"] and p["labels"] == labels for p in pods), w["id"])
-        docs.append({"kind": "Pod", "metadata": {"name": w["name"], "namespace": w["namespace"], "labels": labels}})
-    replaced = 0
-    for item in snap["policies"]:
-        if all(item["metadata"][k] == original["metadata"][k] for k in ("name", "namespace")):
-            check(item["spec"] == original["spec"], "Observed policy differs from input")
-            docs.append(replacement)
-            replaced += 1
-        else:
-            docs.append(dict(item, kind="NetworkPolicy"))
-    check(replaced == 1, "Missing or ambiguous policy")
-    observed = evaluate(docs, tam)
-    return sorted(r["id"] for r in tam["relations"] if observed[r["id"]] != r["expected"])
 
 
 def screen(tam, oam, before, target, response, evidence):

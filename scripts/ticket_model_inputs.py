@@ -4,8 +4,9 @@ from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 
-from netpolguard.remediation.core import digest, model_request
+from netpolguard.remediation.core import candidate, digest, model_request
 from netpolguard.remediation.local import generate
+from netpolguard.remediation.snapshot import assess as snapshot_check
 from scripts.audit_local_pilot import modeled_drift, screen
 from scripts.audit_ticket_rule import CASES, audit, check, read, save
 from scripts.ticket_rule_replay import DOCS, inputs, predict, replace
@@ -41,6 +42,12 @@ def prepare(root, dest):
         negative = deepcopy(args[2])
         negative["spec"]["ingress"] = []
         control = assess(args, evidence, dict(explanation="Negative control", policy=negative))
+        rejected = candidate(*args, negative, "rule-based", "Constructed negative control")
+        for proposal, expected in ((before, rule), (rejected, control)):
+            verdict = snapshot_check(args[0], args[1], evidence, proposal)
+            check((verdict["status"] == "prepared-unverified") == expected["eligibleForLab"]
+                  and verdict["newAlerts"] == expected["newAlerts"]
+                  and verdict["unresolved"] == expected["unresolved"], "Snapshot check mismatch")
         rows.append(dict(case=case, requestSha256=digest(request), inputOam=source["oamSha256"],
                          target=args[3], rule=rule, emptyIngress=control))
         jobs.append((case, request, args, evidence))
@@ -81,6 +88,7 @@ def infer(root, dest, endpoint):
             check(read(folder / "request.json") == request, "Unexpected model input")
             proposal = read(folder / "proposal.json")
             check(proposal["before"] == args[2] and proposal["targetRelationId"] == args[3], case)
+            row["snapshot"] = snapshot_check(args[0], args[1], evidence, proposal)
             policy = proposal["after"]
             row["screen"] = assess(args, evidence, dict(explanation=proposal["explanation"], policy=policy))
         results.append(row)
