@@ -1,8 +1,7 @@
-"""Single-application kind check of the same-workload TeaStore relation."""
+"""Single-application kind check of TeaStore recommender or Online Boutique catalog."""
 from copy import deepcopy
 from pathlib import Path
 import subprocess
-import sys
 import time
 
 from netpolguard.probe_planner.relation_pilot import plan_relations
@@ -13,29 +12,47 @@ from scripts.run_synthetic_lab import Trial, CONFIG, check, read, save, steps, m
 NS = "kltn-s4-teastore"
 
 
-def inputs():
+def inputs(catalog=False):
+    app = "online-boutique" if catalog else "teastore"
+    ns_name = "kltn-s4-" + app
+    key = "online-boutique/app-productcatalogservice/missing-rule" if catalog else CONTROL
     plan = prepare("extended-small")
-    data = plan["inputs"]["teastore"]
-    ns = dict(apiVersion="v1", kind="Namespace", metadata=dict(name=NS, labels=dict(zone="tea")))
+    data = plan["inputs"][app]
+    ns = dict(apiVersion="v1", kind="Namespace", metadata=dict(name=ns_name, labels=dict(zone="shop" if catalog else "tea")))
+
+    accounts = [x for x in plan["before"] if x["kind"] == "ServiceAccount"
+                and x["metadata"].get("namespace") == ns_name]
 
     def snapshot(items):
         return dict(apiVersion="v1", kind="List", items=[ns] + [
-            x for x in items if x["metadata"].get("namespace") == NS])
+            x for x in items if x["metadata"].get("namespace") == ns_name and x["kind"] != "ServiceAccount"])
 
     before = snapshot(plan["before"])
-    after = snapshot(plan["cases"][CONTROL]["after"])
+    after = snapshot(plan["cases"][key]["after"])
     opened = snapshot([x for x in before["items"] if x["kind"] != "NetworkPolicy"
                        or x["metadata"]["name"] == "npg-sentinel-ingress"])
     tam = data["tam"]
     open_tam = deepcopy(tam)
     for relation in open_tam["relations"]:
         relation["expected"] = "allow"
-    predicted = read(DOCS / "npguard-probe-identity.json")["staticOnly"]
-    check(predicted["case"] == CONTROL, "Control changed")
-    labels = {r["id"]: predicted["predicted"].get("teastore/" + r["id"], "match") for r in tam["relations"]}
+    if catalog:
+        import csv
+        with (DOCS / "rq2-pilot.csv").open(encoding="utf8") as stream:
+            row, = [r for r in csv.DictReader(stream) if r["profile"] == "small"
+                    and "/".join((app, r["target"], r["mutation"])) == key]
+        alerts = set(row["modeledDrift"].split())
+        labels = {r["id"]: "under-permission" if app + "/" + r["id"] in alerts else "match"
+                  for r in tam["relations"]}
+    else:
+        predicted = read(DOCS / "npguard-probe-identity.json")["staticOnly"]
+        check(predicted["case"] == CONTROL, "Control changed")
+        labels = {r["id"]: predicted["predicted"].get("teastore/" + r["id"], "match") for r in tam["relations"]}
     selection = plan_relations(tam, before["items"], after["items"], tam)
-    return dict(tam=tam, open_tam=open_tam, before=before, after=after, opened=opened,
+    files = dict(tam=tam, open_tam=open_tam, before=before, after=after, opened=opened,
                 controls=data["controls"], plan=selection, static_labels=labels)
+    if catalog:
+        files["accounts"] = accounts
+    return files
 
 
 class TeaTrial(Trial):
@@ -44,14 +61,18 @@ class TeaTrial(Trial):
 
     def preflight(self):
         super().preflight()
+        for account in self.files.get("accounts", []):
+            check(account["kind"] == "ServiceAccount" and account["metadata"]["namespace"] in self.spaces,
+                  "ServiceAccount scope")
+            self.kube("create", "-f", "-", body=account)
         for obj in self.files["opened"]["items"]:
             if obj["kind"] == "Service":
-                check(obj["metadata"]["namespace"] == NS, "Service namespace")
+                check(obj["metadata"]["namespace"] in self.spaces, "Service namespace")
                 self.kube("create", "-f", "-", body=obj)
 
 
-def replay(root):
-    files = inputs()
+def replay(root, catalog=False):
+    files = inputs(catalog)
     for key, value in files.items():
         check(value == read(root / (key + ".json")), key)
     sequence = list(steps(files))
@@ -65,11 +86,12 @@ def replay(root):
         ev = read(folder / "evidence.json")
         check(ev["runId"] not in runs and inv["controlConfig"] == files["controls"], stage)
         runs.add(ev["runId"])
-        source(docs, ev)
+        if not catalog:
+            source(docs, ev)
         contexts[stage] = (inv, endpoints(ev))
         labels[stage] = observed
         if stage not in ("selected", "reference"):
-            check(len(observed) == 21 and set(observed.values()) == {"match"}, stage)
+            check(len(observed) == len(files["tam"]["relations"]) and set(observed.values()) == {"match"}, stage)
         rows[stage] = dict(relations=len(observed), attempts=count, runId=ev["runId"],
                            exitCode=read(folder / "report.json")["exitCode"],
                            seconds=read(root / stage / "elapsed.json")["wallSeconds"])
@@ -82,9 +104,15 @@ def replay(root):
 
 
 if __name__ == "__main__":
-    root = Path(sys.argv[1])
-    if len(sys.argv) == 3:
-        files = inputs()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("config", nargs="?", type=Path)
+    parser.add_argument("--catalog", action="store_true")
+    args = parser.parse_args()
+    root = args.root
+    if args.config:
+        files = inputs(args.catalog)
         root.mkdir()
         for name, value in files.items():
             save(root / (name + ".json"), value)
@@ -92,7 +120,7 @@ if __name__ == "__main__":
         save(root / "sequence.json", sequence)
         sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         save(root / "run.json", dict(commit=sha, started=time.time(), config=CONFIG))
-        TeaTrial(root, files, Path(sys.argv[2]).resolve(strict=True)).execute(sequence, selected_first=True)
-        save(root / "verified.json", replay(root))
+        TeaTrial(root, files, args.config.resolve(strict=True)).execute(sequence, selected_first=True)
+        save(root / "verified.json", replay(root, args.catalog))
     else:
-        check(replay(root) == read(root / "verified.json"), "Replay mismatch")
+        check(replay(root, args.catalog) == read(root / "verified.json"), "Replay mismatch")

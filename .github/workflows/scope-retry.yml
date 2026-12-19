@@ -1,10 +1,13 @@
 name: Full matrix confirmation on kind
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/scope-retry.yml]
   workflow_dispatch:
     inputs:
       scenario:
         type: choice
-        options: [warning, overlap, cli, unreported, paired, partial, recommender, tea-patch, revision]
+        options: [warning, overlap, cli, unreported, paired, partial, recommender, tea-patch, revision, catalog]
         default: warning
 permissions:
   contents: read
@@ -14,9 +17,9 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: ${{ fromJSON(contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'warning') && '["tea"]' || '["single","split"]') }}
+        layout: ${{ fromJSON((inputs.scenario || 'catalog') == 'catalog' && '["shop"]' || contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'catalog') && '["tea"]' || '["single","split"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ (inputs.scenario || 'warning') == 'tea-patch' && 90 || inputs.scenario == 'recommender' && 65 || 20 }}
+    timeout-minutes: ${{ (inputs.scenario || 'catalog') == 'tea-patch' && 90 || contains(fromJSON('["recommender","catalog"]'), inputs.scenario || 'catalog') && 65 || 20 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -72,9 +75,11 @@ jobs:
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-          SCENARIO: ${{ inputs.scenario || 'warning' }}
+          SCENARIO: ${{ inputs.scenario || 'catalog' }}
         run: |
-          if [ "$SCENARIO" = revision ]; then
+          if [ "$SCENARIO" = catalog ]; then
+            python -m scripts.tea_recommender_trial evidence/trial "$KUBECONFIG" --catalog
+          elif [ "$SCENARIO" = revision ]; then
             python -m scripts.intent_revision_trial "$LAYOUT" evidence/trial "$KUBECONFIG"
           elif [ "$SCENARIO" = tea-patch ]; then
             python -m scripts.tea_patch_trial evidence/trial "$KUBECONFIG"

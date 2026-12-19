@@ -30,3 +30,23 @@ class TeaTrialTests(unittest.TestCase):
                          {"r008", "r013"})
         self.assertEqual(self.files["static_labels"]["r019"], "match")
         self.assertEqual(list(steps(self.files))[-1]["snapshot"], "before")
+
+
+class CatalogTrialTests(unittest.TestCase):
+    def test_catalog_scope_and_restore(self):
+        files = inputs(catalog=True)
+        objects = files["opened"]["items"]
+        accounts = {a["metadata"]["name"] for a in files["accounts"]}
+        self.assertEqual(len(accounts), 11)
+        for obj in objects:
+            if obj["kind"] == "Deployment":
+                name = obj["spec"]["template"]["spec"].get("serviceAccountName", "default")
+                self.assertIn(name, accounts | {"default"})
+            if obj["kind"] == "Service":
+                self.assertEqual(obj["spec"]["type"], "ClusterIP")
+        self.assertEqual(files["plan"]["selected"], ["r006", "r012", "r016", "r024"])
+        self.assertEqual([k for k, v in files["static_labels"].items() if v == "under-permission"],
+                         ["r006", "r012", "r016"])
+        seq = list(steps(files))
+        self.assertEqual([len(s["plan"]["selectedRelations"]) for s in seq], [27, 27, 27, 4, 27])
+        self.assertEqual(seq[-1]["snapshot"], "before")
