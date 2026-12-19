@@ -1,9 +1,30 @@
 import unittest
 
-from scripts.replay_rq1_ec2 import ROOT, metrics, read, score
+from scripts.replay_rq1_ec2 import ROOT, destination_scope, metrics, read, score
 
 
 class ReplayTests(unittest.TestCase):
+    def test_baseline_destination_uses_namespace_and_label_subset(self):
+        spec = {"mutation": {"resource": "NetworkPolicy/a/access"}}
+        selector = {"matchLabels": {"app": "api"}}
+        policy = dict(kind="NetworkPolicy", metadata=dict(name="access", namespace="a"),
+                      spec=dict(podSelector=selector))
+        tam = dict(workloads=[dict(id=k, namespace=ns, matchLabels=dict(app=app, version="1"))
+                             for k, ns, app in (("d", "a", "api"), ("e", "b", "api"), ("f", "a", "db"))],
+                   relations=[dict(id=k, destination=k) for k in "def"])
+        self.assertEqual(destination_scope(spec, dict(items=[policy]), tam), {"d"})
+        selector["matchExpressions"] = []
+        with self.assertRaises(ValueError):
+            destination_scope(spec, dict(items=[policy]), tam)
+
+    def test_destination_subtotals(self):
+        split = read(ROOT.parent / "rq1-destination.json")["byDestination"]
+        overall = read(ROOT.parent / "rq1-replay.json")["overall"]
+        for key in ("tp", "fp", "tn", "fn", "wrongDirection", "under", "over"):
+            self.assertEqual(sum(row[key] for row in split.values()), overall[key])
+        self.assertEqual(split["sameDestination"]["tn"], 200)
+        self.assertIsNone(split["otherApplication"]["recall"])
+
     def test_direction_and_binary_classification(self):
         expected = dict(a="match", b="over-permission", c="under-permission", d="match")
         actual = dict(a="over-permission", b="match", c="over-permission", d="match")

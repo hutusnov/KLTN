@@ -25,6 +25,20 @@ Hai cấu hình đều giữ chính sách npg-witness-access chọn các Pod ứ
 
 Trong [kết quả từng dạng](rq1-replay.json), lớp dương là có sai lệch. Phân loại sai chiều được đếm riêng. Tổng hợp có 160 dương tính đúng, 8.480 âm tính đúng, không có dương tính giả, âm tính giả hoặc sai chiều so với nhãn sơ bộ. Precision, Recall và F1 đều bằng 1 trên tám nhóm có sai lệch. Nhóm equivalent-peer có tỷ lệ dương tính giả bằng 0/960, ba chỉ số còn lại không xác định. Chỉ bốn quan hệ khác nhau từng có sai lệch. Lặp cùng ca không làm tăng số dạng lỗi độc lập. Chưa thể suy rộng sang ứng dụng hoặc chính sách khác.
 
+## Có báo nhầm ở chính đích đang thay đổi không?
+
+Trong 8.480 lượt quan hệ được gán nhãn khớp, chỉ 200 lượt cùng đích với chính sách bị sửa (2,36%). Nhóm phát lại 360 OAM toàn ma trận và chia theo bộ chọn đích của chính sách **trước thay đổi**. Cách này giữ được đích ban đầu khi chính sách bị xóa hoặc bộ chọn bị sửa sai. Việc chia nhóm dùng không gian tên và nhãn trong TAM, độc lập với kết quả quan sát và kế hoạch S2.
+
+| Phạm vi | Lượt quan hệ | Phát hiện đúng sai lệch | Báo nhầm / lượt dự kiến khớp |
+|---|---:|---:|---:|
+| Cùng đích theo chính sách nền | 360 | 160 | 0/200 |
+| Đích khác trong cùng ứng dụng | 3.960 | 0 | 0/3.960 |
+| Ứng dụng còn lại | 4.320 | 0 | 0/4.320 |
+
+Mỗi lượt kiểm thử có hai quan hệ tới đích đang xét. Trong 160 lượt có lỗi, một quan hệ sai và một quan hệ khớp. Trong 20 lượt đối chứng, cả hai đều khớp. Vì vậy mẫu số tại cùng đích là 160 + 20 × 2 = 200. Trong nhóm này, hệ thống phát hiện đúng chiều 40 lượt thừa quyền và 120 lượt thiếu quyền. Hai nhóm còn lại không có sai lệch theo nhãn sơ bộ nên không tính được độ bao phủ phát hiện lỗi cho hai nhóm đó.
+
+Kết quả chỉ xét hai đích teastore-auth và adservice với các lần đo lặp. Chưa thể suy ra tỷ lệ báo nhầm trên đích mới. [Số liệu theo đích](rq1-destination.json) dùng lại đúng 180 lượt EC2. Tái lập bằng `python -m scripts.replay_rq1_ec2 ../reconcile-main/results destination-new.json --by-destination`.
+
 ## Nếu mỗi lượt kiểm thử chỉ đưa ra một quyết định thì sao?
 
 Một lượt được tính là có cảnh báo nếu có ít nhất một quan hệ thừa hoặc thiếu quyền trong 48 quan hệ của hai ứng dụng. Để kiểm tra cảnh báo có chỉ đúng lỗi hay không, nhóm còn so sánh nhãn của từng quan hệ với nhãn tham chiếu sơ bộ. Báo nhầm đích hoặc nhầm chiều vẫn có thể phát hiện được sự tồn tại của lỗi nhưng không đạt phép so sánh chi tiết này.

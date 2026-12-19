@@ -82,7 +82,20 @@ def case_audit(observations):
     return {"byTrial": metrics(totals), "cases": results}
 
 
-def replay(source, *, reviewed=None, cases_only=False):
+def destination_scope(spec, baseline, tam):
+    policy, = [p for p in baseline["items"] if
+               "/".join((p["kind"], p["metadata"]["namespace"], p["metadata"]["name"]))
+               == spec["mutation"]["resource"]]
+    selector = policy["spec"]["podSelector"]
+    check(set(selector) == {"matchLabels"} and selector["matchLabels"], "Unsupported selector")
+    targets = {w["id"] for w in tam["workloads"]
+               if w["namespace"] == policy["metadata"]["namespace"]
+               and selector["matchLabels"].items() <= w["matchLabels"].items()}
+    check(targets, "Missing baseline destination")
+    return {r["id"] for r in tam["relations"] if r["destination"] in targets}
+
+
+def replay(source, *, reviewed=None, cases_only=False, by_destination=False):
     from netpolguard.mutations.corpus import digest
     used = set()
     from scripts.replay_s2_ec2 import APPS, INPUT, match_archive, records
@@ -91,6 +104,7 @@ def replay(source, *, reviewed=None, cases_only=False):
         rows = list(csv.DictReader(f))
     check(len(rows) == len({(r["block"], r["index"]) for r in rows}) == 180, "Pair count")
     groups, runs, total = defaultdict(Counter), set(), Counter()
+    scopes = defaultdict(Counter)
     observations = defaultdict(dict)
     for row in rows:
         app, case, block = row["application"], row["case"], row["block"]
@@ -100,6 +114,10 @@ def replay(source, *, reviewed=None, cases_only=False):
         with tarfile.open(folder / "input.tgz") as archive:
             spec, = [x for x in json.load(archive.extractfile(app + "/cases.json")) if x["id"] == case]
             tams = {a: json.load(archive.extractfile(a + "/tam.json")) for a in APPS}
+            if by_destination:
+                baseline = json.load(archive.extractfile(app + "/baseline.json"))
+                scope = destination_scope(spec, baseline, tams[app])
+                check(scope, "No relation at baseline destination")
         path = folder / name / "data.tar.xz"
         match_archive(path, hashes[row["profile"]][block][name])
         saved = records(path, "out/" + name + "/")
@@ -127,6 +145,10 @@ def replay(source, *, reviewed=None, cases_only=False):
                 expected = reviewed[key]
             counts.update(score(expected, actual))
             for relation, label in expected.items():
+                if by_destination:
+                    role = "otherApplication" if a != app else (
+                        "sameDestination" if relation in scope else "otherDestination")
+                    scopes[role].update(score({relation: label}, {relation: actual[relation]}))
                 slots = observations[app, case, a, relation]
                 slot = row["profile"], row["round"]
                 check(slot not in slots, "Duplicate scale and round")
@@ -138,6 +160,12 @@ def replay(source, *, reviewed=None, cases_only=False):
     if reviewed is not None:
         check(used == reviewed.keys() and len(used) == 18, "Incomplete reviewed case coverage")
     repeat = stability(observations)
+    if by_destination:
+        combined = sum(scopes.values(), Counter())
+        check(all(combined[k] == total[k] for k in total if k != "pairs"), "Scope mismatch")
+        return dict(labels="preliminary" if reviewed is None else "paired-review-pending",
+                    runtimeExecuted=False, fullMatrixOams=len(runs),
+                    byDestination={k: metrics(v) for k, v in sorted(scopes.items())})
     if cases_only:
         check(len(observations) == 18 * 48, "Incomplete case coverage")
         return {"labels": "preliminary" if reviewed is None else "paired-review-pending",
@@ -151,9 +179,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--cases-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cases-only", action="store_true")
+    mode.add_argument("--by-destination", action="store_true")
     args = parser.parse_args()
-    result = replay(args.source, cases_only=args.cases_only)
+    result = replay(args.source, cases_only=args.cases_only, by_destination=args.by_destination)
     with args.output.open("x", encoding="utf8", newline="") as f:
         json.dump(result, f, indent=2)
         f.write("\n")
