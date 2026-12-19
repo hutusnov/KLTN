@@ -42,7 +42,7 @@ Rút gọn ngày 02/10/2026 từ lần rà soát 28/09/2026. Mục tiêu: xác �
 
 ## 3. Trọng tâm phù hợp với NetPolGuard
 
-1. **RQ1.** Tách kỳ vọng nghiệp vụ trong TAM khỏi chính sách đang sửa. Nếu sinh kỳ vọng chỉ từ chính sách đã sửa, sai sót trong chính sách có thể trở thành kết quả mong đợi. Đây là lý do chọn đầu vào riêng, không phải kết luận về độ chính xác của illuminatio [L1, §3.3, tr. 32–33]. [Nhãn của 18 ca](../docs/experiments/rq1-replay.md) vẫn sơ bộ.
+1. **RQ1.** Tách kỳ vọng nghiệp vụ trong TAM khỏi chính sách đang sửa. Nếu sinh kỳ vọng chỉ từ chính sách đã sửa, sai sót trong chính sách có thể trở thành kết quả mong đợi. Đây là lý do chọn đầu vào riêng, không phải kết luận về độ chính xác của illuminatio [L1, §3.3, tr. 32–33]. [Nhãn của 18 ca](../docs/experiments/rq1-replay.md) vẫn sơ bộ. [Phép đối chiếu ba mốc của nhóm](../docs/experiments/intent-reference.md) minh họa sự khác nhau giữa thực thi đúng chính sách và đáp ứng kỳ vọng.
 2. **RQ2.** Kubesonde đã thăm dò lại khi khả năng kết nối có thể thay đổi [P7, §2.4, tr. 4]. ATPG giảm tập gói theo độ bao phủ quy tắc [P10, §4.1.1, tr. 4–5]. NetPolGuard đánh giá chi phí và sai lệch bỏ sót khi chọn quan hệ TAM từ thay đổi cấu hình. [S2 chỉ chọn bốn quan hệ khác nhau trên hai đích](../docs/experiments/s2-small-r45/README.md). Việc phát hiện đủ sai lệch trong tập này chưa bảo đảm kết quả tương tự ở đích khác.
 3. **RQ3.** Đối chiếu bản vá với phương pháp theo quy tắc. Kiểm tra cả việc sửa đúng quan hệ mục tiêu và việc giữ nguyên các quyền hợp lệ. [Hai ca có kết quả của cả hai phương pháp](../docs/experiments/rq3-history.md) chưa đủ để kết luận phương pháp nào tốt hơn.
 

@@ -6,7 +6,7 @@ Xem [đối chiếu kế hoạch và bằng chứng thực nghiệm](evidence-sc
 
 ## 1. Bài toán và trọng tâm
 
-**TAM → kiểm tra đầu vào → triển khai/chờ sẵn sàng → thăm dò → OAM → so sánh → báo cáo/CI.** TAM là kỳ vọng do nhà phát triển khai báo; OAM là quan sát. Full-matrix là chiến lược tham chiếu, không phải ground truth.
+**TAM → kiểm tra đầu vào → triển khai/chờ sẵn sàng → thăm dò → OAM → so sánh → báo cáo/CI.** TAM là kỳ vọng do nhà phát triển khai báo; OAM là quan sát. Full-matrix là chiến lược tham chiếu, không phải ground truth. [Phân tích bổ sung RQ1](../docs/experiments/intent-reference.md) giữ nguyên OAM và thay chuẩn đối chiếu giữa TAM, quyền theo chính sách nền và quyền theo chính sách sau thay đổi. Kết quả này không dùng để xác lập nhãn.
 
 **Khoảng trống trong các nguồn đã rà soát:** chưa tìm thấy đánh giá trực tiếp việc chọn quan hệ thăm dò từ thay đổi NetworkPolicy/manifest theo TAM ứng dụng, so với full-matrix, đồng thời đo chi phí và khả năng bỏ sót trên mutation có nhãn độc lập. Không khẳng định không tồn tại công trình tương tự. Cơ sở: Kubesonde có kỳ vọng/tái thăm dò [P7, §2.4–2.5, tr. 4]; NPV có cập nhật mô hình [P1, §VI.E, tr. 10]; ATPG giảm probe và nêu giới hạn bỏ sót [P10, §4.1, tr. 5; §7.4, tr. 10; §8.2, tr. 11]. ID và DOI tại [ma trận công trình](../literature/related-work-matrix.md).
 

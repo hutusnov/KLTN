@@ -1,0 +1,605 @@
+{
+  "runtimeExecuted": false,
+  "small": {
+    "scope": 47,
+    "baselineVsIntent": {},
+    "archiveSha256": "9450517de6cffebf914c587c78b536c76ed9b986b3b0ccff46bf53466fe18f9c",
+    "cases": [
+      {
+        "case": "teastore/missing-rule",
+        "runIds": {
+          "teastore": "run-761245290ce74dfba4cdc31bc7254d36",
+          "online-boutique": "run-bdae45722e6a43d9b577efdea70b4411"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "online-boutique/target-mismatch",
+        "runIds": {
+          "teastore": "run-8c874fccc47f4bd4b1a1ec2eb40c7a91",
+          "online-boutique": "run-02fddbf50782479f99f7a165536282e2"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/target-mismatch",
+        "runIds": {
+          "teastore": "run-9fd6f20f8e8d4688bdde1587dca4c31c",
+          "online-boutique": "run-596a0a4b417e4c12b03fec69364196b5"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/protocol-mismatch",
+        "runIds": {
+          "teastore": "run-f5d56b0a756c4c81864734ba43a352b9",
+          "online-boutique": "run-2cdd64e3b8c24fea84560b30fc853f16"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/missing-app-policy",
+        "runIds": {
+          "teastore": "run-3a7bb80020fe4586b571542a82a5e4df",
+          "online-boutique": "run-c089448deef54d40b0bfd05ecaca70e9"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "online-boutique/extra-open-rule",
+        "runIds": {
+          "teastore": "run-b4e4003136894aae9cef1e63ec97d1bd",
+          "online-boutique": "run-3e71eb6c40ab4d7080e22e0543439918"
+        },
+        "tam": {
+          "online-boutique/r017": "over-permission"
+        },
+        "baseline": {
+          "online-boutique/r017": "over-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r017": "over-permission"
+        }
+      },
+      {
+        "case": "online-boutique/extra-peer",
+        "runIds": {
+          "teastore": "run-81ac49b077b44c27bb454717932db6ba",
+          "online-boutique": "run-7e850dd1cc07485a940e212f7c894dd8"
+        },
+        "tam": {
+          "online-boutique/r017": "over-permission"
+        },
+        "baseline": {
+          "online-boutique/r017": "over-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r017": "over-permission"
+        }
+      },
+      {
+        "case": "online-boutique/peer-mismatch",
+        "runIds": {
+          "teastore": "run-fab6afed10e542f6adcdd7d45a08a218",
+          "online-boutique": "run-c02e58a83a244720b75b7399a2ad2dc3"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "online-boutique/protocol-mismatch",
+        "runIds": {
+          "teastore": "run-f0a81f32f7aa46f1a3e37b827bf296fa",
+          "online-boutique": "run-4a13fbfba7bd4f328d575a79de43e917"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/port-mismatch",
+        "runIds": {
+          "teastore": "run-64d29e70125b46288aaf9a1f90d2e938",
+          "online-boutique": "run-3656262d189e4e92b8013f75b13abff2"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/equivalent-peer",
+        "runIds": {
+          "teastore": "run-c10b7ce8b3ae47aabedfec434dbb6a43",
+          "online-boutique": "run-73000dbaee8d40859eba94106a888414"
+        },
+        "tam": {},
+        "baseline": {},
+        "changed": {},
+        "policyVsIntent": {}
+      },
+      {
+        "case": "online-boutique/missing-rule",
+        "runIds": {
+          "teastore": "run-50e471f4d3ec43c9a43d7835923717fb",
+          "online-boutique": "run-1fb54f9aad934fff83cf9857c3e4a1b4"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/extra-peer",
+        "runIds": {
+          "teastore": "run-e31b637ff39a4d318354e89a389a3f26",
+          "online-boutique": "run-461ad37420704c6cbfd30ef9958da6ed"
+        },
+        "tam": {
+          "teastore/r015": "over-permission"
+        },
+        "baseline": {
+          "teastore/r015": "over-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r015": "over-permission"
+        }
+      },
+      {
+        "case": "online-boutique/port-mismatch",
+        "runIds": {
+          "teastore": "run-9c9a8e5528984276bf35418f09e06e57",
+          "online-boutique": "run-29cdadb5a69b40d78944006b7d81d627"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/peer-mismatch",
+        "runIds": {
+          "teastore": "run-e91397c2b34e4344802b8cf7e27f05b4",
+          "online-boutique": "run-32416101b0bd446eb81ed5acb8fe3cf1"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/extra-open-rule",
+        "runIds": {
+          "teastore": "run-f5ce4481481b4ebe95aa1fee41c301c3",
+          "online-boutique": "run-1c4a739b861947389251454b7d3e1362"
+        },
+        "tam": {
+          "teastore/r015": "over-permission"
+        },
+        "baseline": {
+          "teastore/r015": "over-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r015": "over-permission"
+        }
+      },
+      {
+        "case": "online-boutique/missing-app-policy",
+        "runIds": {
+          "teastore": "run-fc370247d05f45acbe83d32e0a033458",
+          "online-boutique": "run-baaa72d60541443d80a98181e0df1fd6"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "online-boutique/equivalent-peer",
+        "runIds": {
+          "teastore": "run-c73598be2f814d1e829fc2c8a5c16245",
+          "online-boutique": "run-09805955f51c44408a7468f138f75488"
+        },
+        "tam": {},
+        "baseline": {},
+        "changed": {},
+        "policyVsIntent": {}
+      }
+    ]
+  },
+  "medium": {
+    "scope": 47,
+    "baselineVsIntent": {},
+    "archiveSha256": "4e40365c160e8e7fa7bcc4512a7c568ec1ba0837e2caf8969d99309c9168a8ad",
+    "cases": [
+      {
+        "case": "teastore/missing-rule",
+        "runIds": {
+          "teastore": "run-e8ca3c307e70431db1b2e4ccebcb3b12",
+          "online-boutique": "run-faa12b393ee043f899ec8d2155df8810"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "online-boutique/target-mismatch",
+        "runIds": {
+          "teastore": "run-56329a24619f4d79ba35ace1e76371dd",
+          "online-boutique": "run-d9b91d6ca16844ceae1ca954fbd35ffc"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/target-mismatch",
+        "runIds": {
+          "teastore": "run-b38bafdea44041e9b8ecacc7b7dd48eb",
+          "online-boutique": "run-a428fed75b9048cbbe6433bdba7e5555"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/protocol-mismatch",
+        "runIds": {
+          "teastore": "run-75ffc5b77d2e4aacaac97be0ce9cbefe",
+          "online-boutique": "run-aee7d25cb4ed41a9b2169774e1b20218"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/missing-app-policy",
+        "runIds": {
+          "teastore": "run-eb4c2d0748524d60bcd727794b1d0064",
+          "online-boutique": "run-098240389fa748d8a8d2182ad1a1bef5"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "online-boutique/extra-open-rule",
+        "runIds": {
+          "teastore": "run-a70838b39e164f8ab53ed6b59d1bc0c4",
+          "online-boutique": "run-a9b028e856e4447ab7dba42b622d4137"
+        },
+        "tam": {
+          "online-boutique/r017": "over-permission"
+        },
+        "baseline": {
+          "online-boutique/r017": "over-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r017": "over-permission"
+        }
+      },
+      {
+        "case": "online-boutique/extra-peer",
+        "runIds": {
+          "teastore": "run-465272c4225a40af8471b1e0db74fe27",
+          "online-boutique": "run-afd6665da71642958776012495e807db"
+        },
+        "tam": {
+          "online-boutique/r017": "over-permission"
+        },
+        "baseline": {
+          "online-boutique/r017": "over-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r017": "over-permission"
+        }
+      },
+      {
+        "case": "online-boutique/peer-mismatch",
+        "runIds": {
+          "teastore": "run-706c952003b4453fbb004280a7804c60",
+          "online-boutique": "run-4eb9e228eba142dcb57e27181c5e1f93"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "online-boutique/protocol-mismatch",
+        "runIds": {
+          "teastore": "run-c6fc01e1355244e8bce13a243a07dc30",
+          "online-boutique": "run-20daea8736c9449faa97f28d8c4f972d"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/port-mismatch",
+        "runIds": {
+          "teastore": "run-e258c39c3a9b4ba1bfba3c12a8505449",
+          "online-boutique": "run-efc7245ee01e4e0192da3cf32959b7ca"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/equivalent-peer",
+        "runIds": {
+          "teastore": "run-31bbd4a204144ed695f5e5f58021c968",
+          "online-boutique": "run-e9acff58f3e54e85b0959409cc5cba23"
+        },
+        "tam": {},
+        "baseline": {},
+        "changed": {},
+        "policyVsIntent": {}
+      },
+      {
+        "case": "online-boutique/missing-rule",
+        "runIds": {
+          "teastore": "run-65c85a78d93146baa0bee3aa95020386",
+          "online-boutique": "run-c4e3e6304c404593b38fa8202f40b783"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/extra-peer",
+        "runIds": {
+          "teastore": "run-1d7da3510943417b9579a59ffcb70b21",
+          "online-boutique": "run-699f45af8a414bdd89c6bd2eec3ea87f"
+        },
+        "tam": {
+          "teastore/r015": "over-permission"
+        },
+        "baseline": {
+          "teastore/r015": "over-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r015": "over-permission"
+        }
+      },
+      {
+        "case": "online-boutique/port-mismatch",
+        "runIds": {
+          "teastore": "run-0834a598f469423ca682be3d22e5daec",
+          "online-boutique": "run-91f910de733d45aba8d2eab95b948639"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/peer-mismatch",
+        "runIds": {
+          "teastore": "run-095564c539644970810caccdcfe59c64",
+          "online-boutique": "run-a90a62f082a8436487ca61c21f1f3ec8"
+        },
+        "tam": {
+          "teastore/r010": "under-permission"
+        },
+        "baseline": {
+          "teastore/r010": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      {
+        "case": "teastore/extra-open-rule",
+        "runIds": {
+          "teastore": "run-17847c4f8c754bcfab93c2d7ce32f9ce",
+          "online-boutique": "run-ce90abc8c9734997a50f68df95bdf6ff"
+        },
+        "tam": {
+          "teastore/r015": "over-permission"
+        },
+        "baseline": {
+          "teastore/r015": "over-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "teastore/r015": "over-permission"
+        }
+      },
+      {
+        "case": "online-boutique/missing-app-policy",
+        "runIds": {
+          "teastore": "run-6e335ba39a4f4809816a2de7c434f7a1",
+          "online-boutique": "run-6e2f5415c84641b7a322038209a1ffc4"
+        },
+        "tam": {
+          "online-boutique/r008": "under-permission"
+        },
+        "baseline": {
+          "online-boutique/r008": "under-permission"
+        },
+        "changed": {},
+        "policyVsIntent": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      {
+        "case": "online-boutique/equivalent-peer",
+        "runIds": {
+          "teastore": "run-5b9d1f3dda2f4ac4a0fc8e16e0a6a9f3",
+          "online-boutique": "run-b0591703ddcf49a293a69c9ae9849993"
+        },
+        "tam": {},
+        "baseline": {},
+        "changed": {},
+        "policyVsIntent": {}
+      }
+    ]
+  }
+}
