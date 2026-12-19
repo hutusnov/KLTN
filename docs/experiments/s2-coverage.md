@@ -92,3 +92,18 @@ Nếu S2 phát hiện lỗi thì tiết kiệm trung bình A giây so với toà
 Để tái lập [bảng kết quả](s2-retry-cost.json), thay `scripts.s2_decisions` bằng `scripts.s2_retry_cost` trong lệnh ở trên. Chương trình kiểm tra lại quyết định, thứ tự và tổng thời gian từng vòng với [bảng chi phí](s2-shared-costs.csv).
 
 [Thử nghiệm riêng trên kind](rq2-synthetic.md#đo-trực-tiếp-khi-s2-kiểm-tra-một-phần-và-chưa-thấy-lỗi) đã đo trực tiếp trường hợp S2 trả mã 3 và toàn ma trận trả mã 0. Dữ liệu này không tham gia phép tính EC2.
+
+### Ảnh hưởng của ứng dụng có chính sách thay đổi
+
+Khi phải xác nhận bằng toàn ma trận, thời gian chạy S2 trước đó trở thành phần chi phí tăng thêm. Phân nhóm theo ứng dụng có chính sách thay đổi, mỗi vòng có tám ca phát hiện sai lệch và một ca đối chứng `equivalent-peer` cho mỗi ứng dụng. Thời gian đo bao gồm cả nhánh kiểm tra trên cụm dùng chung.
+
+| Quy mô | Ứng dụng thay đổi | Thời gian tăng thêm ở ca đối chứng (giây) | Tỷ lệ S2 báo lỗi để hòa vốn |
+|---|---|---:|---:|
+| Nhỏ, 5 vòng | TeaStore | 41,82–42,97 | 21,82–22,39% |
+| Nhỏ, 5 vòng | Online Boutique | 31,81–32,79 | 16,73–16,97% |
+| Vừa, vòng 1 | TeaStore | 141,03 | 16,30% |
+| Vừa, vòng 1 | Online Boutique | 47,92 | 5,53% |
+
+Ví dụ, nếu S2 báo lỗi ở 20% lượt và phải kiểm tra lại 80% còn lại, mô hình quy mô nhỏ dự báo tiết kiệm thời gian cho Online Boutique nhưng tăng thời gian cho TeaStore trong cả năm vòng. Mức gộp 19,39–19,68% che khuất khác biệt này. Các khoảng trong bảng là cực trị giữa các vòng. Ở quy mô vừa, S2 chạy trước ở ca đối chứng TeaStore và chạy sau ở Online Boutique. Một vòng chưa tách được ảnh hưởng của thứ tự chạy và ứng dụng. Cả hai quy mô chỉ có một loại thay đổi tương đương nên chưa thể suy rộng cho mọi thay đổi hợp lệ.
+
+Để tái lập [số liệu từng vòng](s2-retry-targets.json), dùng lệnh trên với `python -m scripts.s2_retry_cost --targets` và giữ nguyên danh sách thư mục. Trường `selectedFirst` trong từng nhóm bằng 1 khi S2 chạy trước ở ca đối chứng.
