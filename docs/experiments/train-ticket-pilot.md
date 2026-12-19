@@ -1,6 +1,6 @@
 # Train Ticket – thử nghiệm ghép cặp trên một nút
 
-Đây là kế hoạch chưa chạy trên cụm. Dùng bộ [Train Ticket đã cố định](../../benchmarks/applications/train-ticket/generated/profile.json), TAM gốc 216 quan hệ và ba ca từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json). Bộ 225 quan hệ đề xuất và 204 thay đổi mô phỏng thuộc phân tích riêng.
+Kế hoạch toàn ứng dụng chưa chạy trên cụm. Nhóm đã kiểm tra riêng [sáu quan hệ trên hai dịch vụ và hai cơ sở dữ liệu](#kiểm-thử-sáu-quan-hệ-trên-cụm-kind). Dùng bộ [Train Ticket đã cố định](../../benchmarks/applications/train-ticket/generated/profile.json), TAM gốc 216 quan hệ và ba ca từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json). Bộ 225 quan hệ đề xuất và 204 thay đổi mô phỏng thuộc phân tích riêng.
 
 ## Câu hỏi và phạm vi
 
@@ -117,3 +117,33 @@ Tại thư mục gốc, chạy `python -m scripts.ticket_trace train-ticket-216.
 Có 253 vị trí tham chiếu trong 46 tệp cho 148 quan hệ dự kiến cho phép. Chẳng hạn, [nginx.conf, dòng 343](https://github.com/FudanSELab/train-ticket/blob/350f62000e6658e0e543730580c599d8558253e7/ts-ui-dashboard/nginx.conf#L343) và bốn dòng khác cùng dẫn đến ts-admin-basic-info-service qua TCP 18767. Cả năm chỉ tạo một quan hệ r110 từ ts-ui-dashboard. Ca r150 giữ nguyên đích và cổng nhưng đổi nguồn thành npg-outsider.
 
 Việc dựng lại xác nhận tính nhất quán với mã nguồn đã lưu. Một địa chỉ có trong cấu hình chưa chứng minh ứng dụng thực sự gọi dịch vụ đó hoặc nghiệp vụ yêu cầu quyền này. Cần rà soát ý định và đo toàn ma trận trên cụm trước khi chấp nhận cấu hình cơ sở. Bộ 225 quan hệ đề xuất được xét riêng.
+
+## Kiểm thử sáu quan hệ trên cụm kind
+
+[Lượt 50485946444](https://github.com/hutusnov/KLTN/actions/runs/50485946444) chạy mã nguồn `6e1045d2` trên hai cụm tạm độc lập. Mục tiêu là kiểm tra xem quy trình TAM, thăm dò, OAM và so sánh có hoạt động với một phần triển khai thật của ứng dụng thứ ba hay không. Nhóm giữ nguyên các Deployment, Service, ảnh đã cố định theo mã băm và chính sách cơ sở của các thành phần được chọn. TAM con giữ nguyên mã và kỳ vọng của sáu quan hệ gốc, gồm hai quan hệ cho phép dịch vụ truy cập MongoDB và bốn quan hệ từ chối nguồn npg-outsider đến bốn đích.
+
+Mỗi cụm kind 0.28.0 có một nút Kubernetes 1.33.0, Cilium 1.18.3. Nút báo 2 CPU, khoảng 7,59 GiB bộ nhớ có thể phân bổ và giới hạn 110 Pod. Trong không gian tên kltn-s4-train-ticket có bảy Deployment, mỗi Deployment một bản sao. Bốn Pod ứng dụng gồm ts-config-service, ts-station-service và hai MongoDB tương ứng. Ba Pod hỗ trợ là npg-witness, npg-outsider và npg-sentinel. Danh sách cuối mỗi lượt ghi 19 Pod toàn cụm sau khi dọn Pod thăm dò. Trong mỗi phép đo, toàn ma trận tạo thêm bốn Pod thăm dò, S2 tạo ba. Mỗi quan hệ thử một lần, thời hạn TCP một giây, chờ sẵn sàng tối đa 240 giây, kiểm tra mỗi hai giây, giới hạn CPU mỗi Pod thăm dò 1000m.
+
+| Chính sách bị thay đổi | Sai lệch cùng phát hiện | Quan hệ S2 chọn | Toàn ma trận | S2 |
+|---|---|---|---:|---:|
+| MongoDB cấu hình chỉ cho phép nguồn ứng dụng ts-station-service thay cho nhóm dịch vụ | r023 thiếu quyền từ ts-config-service | r023, r162 | 40,15 giây | 25,01 giây |
+| MongoDB nhà ga cho phép thêm npg-outsider | r199 thừa quyền từ npg-outsider | r089, r199 | 37,09 giây | 23,05 giây |
+
+Cả hai sai lệch liên quan đến TCP 27017. Trước khi áp dụng chính sách hạn chế, cả sáu kết nối đều thành công. Cấu hình cơ sở và cấu hình sau khôi phục đều khớp 6/6. Ở mỗi ca, S2 thử hai quan hệ thay vì sáu, giảm 66,67% số lần thử chính. Bốn quan hệ còn lại chưa được S2 xác nhận. Mỗi cụm thực hiện 6 + 6 + 6 + 2 + 6 = 26 lần thử chính qua năm bước, chưa tính lưu lượng đối chứng.
+
+Thời gian trong bảng chỉ tính lệnh thăm dò khi có lỗi. Toàn ma trận chạy trước S2 ở cả hai ca. Mỗi ca chỉ chạy một lần. Các phép đo kiểm tra khả năng kết nối TCP, chưa kiểm tra giao dịch nghiệp vụ hay đủ 216 quan hệ. Không gộp với chuỗi EC2, không dùng để kết luận hiệu năng của Train Ticket ở quy mô lớn.
+
+### Tái lập kết quả của hai dịch vụ
+
+Chạy quy trình `Train Ticket database slice` trên GitHub Actions. Để kiểm tra lại [kết quả từng bước](ticket-slice.json), giải nén hai gói gốc vào config và station. Từ gốc kho mã, chạy các lệnh sau.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+python -m unittest discover -s tests -p test_ticket_slice.py
+python -m scripts.audit_ticket_slice config/trial station/trial replay.json
+```
+
+SHA-256 của các gói gốc
+
+- config `fc2af4e74a6b644de7ecbc7fa81d73dcab78d0b65d56e4c91f56507d6c593ff5`
+- station `0db504c445f01f2c8723b260a55a10d90001fe69f2a4fe74dfac59bd4dc9d184`

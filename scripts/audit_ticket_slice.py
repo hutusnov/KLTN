@@ -1,0 +1,40 @@
+"""Rebuild Train Ticket slice results from the two extracted trial folders."""
+from pathlib import Path
+import sys
+
+from scripts.replay_synthetic_lab import replay
+from scripts.run_ticket_slice import CONFIG, check, inputs, read, save
+
+
+def audit(root, case):
+    run = read(root / "run.json")
+    check(run["case"] == case and run["config"] == CONFIG, case)
+    cluster = read(root / "cluster.json")
+    version = cluster["server"]["serverVersion"]["gitVersion"]
+    image = cluster["cilium"]["spec"]["template"]["spec"]["containers"][0]["image"]
+    check(version == "v1.33.0" and len(cluster["nodes"]["items"]) == 1 and ":v1.18.3@" in image, image)
+    result = replay(root, "single", "ticket-" + case)
+    check(not result["staticVsFull"] and result["referenceDrift"] == result["selectedDrift"]
+          and len(result["referenceDrift"]) == 1, "Unexpected drift")
+    stages = {}
+    end = 0
+    for stage in ("open", "baseline", "reference", "selected", "restore"):
+        folder = root / stage
+        time = read(folder / "synthetic.time.json")
+        ev = read(folder / "synthetic/evidence.json")
+        check(end <= time["start"] < time["end"], "Stage order")
+        end = time["end"]
+        check(all(x["deleted"] for x in ev["cleanup"]) and len(ev["cleanup"]) ==
+              ev["safetyBudget"]["probePods"] > 0, "Cleanup")
+        check(len(ev["samples"]) == (2 if stage == "selected" else 6), stage)
+        stages[stage] = dict(seconds=time["elapsed"], exitCode=time["exit"],
+                             attempts=len(ev["samples"]), probePods=len(ev["cleanup"]))
+    return dict(**run, kubernetes=version, cilium=image, stages=stages,
+                selected=inputs(case)["plan"]["selected"], comparison=result)
+
+
+if __name__ == "__main__":
+    a, b, out = map(Path, sys.argv[1:])
+    result = dict(config=audit(a, "config"), station=audit(b, "station"))
+    check(result["config"]["commit"] == result["station"]["commit"], "Commit mismatch")
+    save(out, result)

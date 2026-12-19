@@ -45,7 +45,7 @@ Tạo lại tệp từ thư mục chứa 20 ZIP trong [bảng kê](synthetic-stu
 
 Nếu cần trình bày bằng dòng lệnh, giải nén gói NetPolGuard-Demo-RQ1-RQ2-RQ3-1812.zip. Chạy Demo-RQ1.cmd để xem phân loại, Demo-RQ2.cmd để xem ca TeaStore và Demo-RQ3.cmd để xem kết quả trước và sau sửa. Đây là phát lại dữ liệu đã lưu.
 
-Ưu tiên rà soát nhãn và đo thêm 72 cặp để hoàn thành lịch năm vòng S2 quy mô vừa. Thiết kế nghiên cứu đặt mục tiêu mười lần lặp cho mỗi cấu hình. Phần mở rộng Train Ticket và chín ca sửa lỗi còn lại cần được xác minh trên cụm.
+Ưu tiên rà soát nhãn và đo thêm 72 cặp để hoàn thành lịch năm vòng S2 quy mô vừa. Thiết kế nghiên cứu đặt mục tiêu mười lần lặp cho mỗi cấu hình. Cần kiểm tra đủ 216 quan hệ Train Ticket và chín ca sửa lỗi còn lại trên cụm.
 
 ## Nguồn kiểm tra
 
@@ -86,3 +86,7 @@ Khi [giữ nguyên cụm và chỉ đổi hồ sơ đầu vào](rq2-synthetic.md
 ### RQ3 có thể xử lý những ca nào?
 
 Trong 16 ca gây lỗi, hệ thống tạo được 12 yêu cầu. Hai yêu cầu liên quan đến bộ chọn Pod đích mà bản vá bị giới hạn không được sửa. Còn 10 ca có thể biểu diễn chính sách cơ sở theo định dạng cho phép. [Kết quả này đo phạm vi hỗ trợ](rq3-pilot.md#phạm-vi-sửa-được-của-định-dạng-bản-vá), chưa đo tỷ lệ mô hình sửa thành công.
+
+### Kết quả đầu tiên trên một phần Train Ticket
+
+Nhóm đã chạy hai dịch vụ Train Ticket và hai MongoDB trên cụm kind. Với sáu quan hệ được chọn từ TAM gốc, cả hai chiến lược đều phát hiện đúng lỗi chặn nhầm dịch vụ cấu hình và lỗi cho phép nhầm nguồn ngoài truy cập cơ sở dữ liệu nhà ga. S2 thử hai quan hệ mỗi ca, toàn ma trận thử sáu. [Hai ca này](train-ticket-pilot.md#kiểm-thử-sáu-quan-hệ-trên-cụm-kind) chưa đại diện cho toàn ứng dụng.

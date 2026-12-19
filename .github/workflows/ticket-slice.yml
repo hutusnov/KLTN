@@ -1,9 +1,6 @@
 name: Train Ticket database slice
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/ticket-slice.yml]
 permissions:
   contents: read
 jobs:

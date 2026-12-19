@@ -8,7 +8,11 @@ from scripts.prepare_s2 import read, check
 
 
 def replay(root, layout, case):
-    if case == "injected-label":
+    if case in ("ticket-config", "ticket-station"):
+        from scripts.run_ticket_slice import inputs
+        check(layout == "single", "Train Ticket uses a single namespace")
+        files = inputs(case.removeprefix("ticket-"))
+    elif case == "injected-label":
         from scripts.run_label_trial import inputs
         files = inputs(layout == "split")
     elif case in ("target-only", "target-retained", "peer"):
@@ -35,7 +39,7 @@ def replay(root, layout, case):
                     check(inv["policySnapshot"]["namespaceLabels"][meta["name"]]["zone"]
                           == meta["labels"]["zone"], name)
         if name in ("open", "baseline", "restore"):
-            check(len(labels) == 9 and set(labels.values()) == {"match"}, name)
+            check(len(labels) == len(files["tam"]["relations"]) and set(labels.values()) == {"match"}, name)
         obs[name] = labels, count, inv
     full, n, a = obs["reference"]
     selected, m, b = obs["selected"]
