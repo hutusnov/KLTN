@@ -143,7 +143,7 @@ def main(argv=None) -> int:
                 scope_check=scope_check)
             for name, value in [('tam', tam), ('oam', oam), ('report', report), ('evidence', evidence)]:
                 (output / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
-            (output / 'report.md').write_text(render_markdown(report), encoding='utf-8')
+            (output / 'report.md').write_text(render_markdown(report, evidence=evidence), encoding='utf-8')
         except (TamInputError, ValidationError, OSError) as exc:
             print(json.dumps({'status': 'invalid', 'exitCode': 2, 'message': str(exc)}))
             return 2

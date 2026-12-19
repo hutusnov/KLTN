@@ -392,7 +392,7 @@ class Experiment:
                                        interval=2, trial_interval=0.2, evidence=evidence, probe_cpu_limit=self.probe_cpu_limit)
             for key, value in [('tam', tam), ('oam', oam), ('report', report)]:
                 save(dest / (key + '.json'), value)
-            (dest / 'report.md').write_text(render_markdown(report), encoding='utf-8')
+            (dest / 'report.md').write_text(render_markdown(report, evidence=evidence), encoding='utf-8')
             valid = qualified_result(tam, oam, report, evidence, baseline=baseline)
             result = {'artifact': dest.relative_to(self.out).as_posix(), 'qualified': valid, 'exitCode': report['orchestration']['exitCode'],
                       'durationSeconds': time.monotonic() - started, 'mainAttempts': len(oam['attempts']), 'plannedProbes': len(oam['plan']),

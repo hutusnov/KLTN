@@ -149,6 +149,15 @@ class SelectorTests(unittest.TestCase):
                 backend.assert_not_called()
                 self.assertEqual(client.pods.call_count, len(inventory) if enabled else 0)
                 evidence = json.loads((output / "evidence.json").read_text())
+                text = (output / "report.md").read_text()
+                self.assertNotIn("offline validation", text)
+                self.assertIn("Runtime samples recorded: no", text)
+                self.assertIn("exit code: 3", text)
+                if enabled and injected:
+                    self.assertIn("Rerun the full matrix", text)
+                    self.assertIn("client-beta-81", text)
+                else:
+                    self.assertIn("Connectivity was not measured", text)
                 mode, missing = replay_guard(tam, old, new, set(), evidence)
                 self.assertEqual(mode, "emptyScopeChecked" if enabled else "noS2Inventory")
                 self.assertEqual(evidence["status"], "failed" if enabled and injected else "not-run")
