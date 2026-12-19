@@ -284,3 +284,18 @@ Với từng ca, lấy thời gian toàn ma trận trừ thời gian S2 cho từ
 Các tỷ lệ này mô tả cơ cấu thời gian tiết kiệm trong ứng dụng có thay đổi. Không dùng chúng làm mức giảm thời gian của toàn bộ CI hoặc cộng thời gian hai ứng dụng chạy song song. Cả hai chiến lược đều giữ các bước kiểm tra trước và sau. Thí nghiệm chưa đánh giá tác động của việc bỏ các bước này.
 
 Chạy `python -m scripts.s2_window_savings` từ thư mục gốc để tính lại [kết quả từng cặp](s2-window-savings.json) từ [bảng thời gian](s2-medium-stages.csv). Số thứ tự đợt đo được giữ riêng cho từng cặp.
+
+### Kiểm tra trước vòng 2–5
+
+[Lịch 72 cặp](s2-medium-remaining.csv) là kế hoạch, chưa có kết quả đo. Trong mỗi vòng, chỉ số bắt đầu từ 0. Cột first và second giữ thứ tự hai nhánh. Cột offset4h và offset8h là vị trí bắt đầu của đợt theo từng phương án. Chọn một cách chia, không chạy cả hai. Sau gián đoạn phải đối chiếu những cặp đã có đủ bằng chứng trước khi dùng lại lịch.
+
+Gói nguồn lưu cục bộ ban đầu thiếu `scripts/replay_s2_ec2.py` khi thử trong thư mục trống. Thiếu tệp trong gói lưu không chứng minh môi trường đo ban đầu thiếu tệp. Nhóm dựng gói mới từ commit 6029999e, giữ 64 tệp mã và dữ liệu, loại năm tệp desktop.ini và bổ sung đúng mô-đun còn thiếu. [Bảng băm](s2-source-lock.json) sử dụng kết thúc dòng LF. Cần lịch sử Git chứa commit này nếu muốn dựng lại gói.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.preflight_s2_medium NetPolGuard-S2-6029999e.tar.gz remaining.csv --build
+```
+
+Bỏ `--build` để kiểm tra gói có sẵn, dùng tên CSV mới. Lệnh kiểm tra từng tệp trước khi nạp, thử mở trợ giúp của lệnh chạy đợt và lệnh thăm dò rồi dựng lịch trong thư mục tạm. Lịch 90 vị trí trùng với bốn bản lưu vòng 1, gồm một bản dự kiến và ba bản xuất theo đợt. Cả hai cách chia bao phủ đúng 72 vị trí còn lại. Gói dùng để kiểm tra ngoại tuyến, không chứa lịch sử Git hay môi trường Kubernetes. Khi chạy thật cần dùng đúng bản Git ở đầu mục vì chương trình đo ghi lại HEAD.
+
+Theo [ước lượng từ vòng 1](s2-medium-schedule.json), 20 đợt ngắn cần khoảng 51,70 giờ đo, tám đợt dài cần 42,93 giờ do giảm số lần kiểm tra nền. Chênh lệch 8,77 giờ là dự báo chi phí tổ chức thí nghiệm, không tính vào mức giảm thời gian của S2. Không gộp các lượt đo khi thay phiên bản, cách bấm giờ hoặc cấu hình.
