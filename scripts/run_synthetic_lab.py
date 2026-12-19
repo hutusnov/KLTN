@@ -102,7 +102,7 @@ class Trial:
             cmd.extend(["--" + flag, str(CONFIG[key])])
         if strategy == S2:
             cmd.extend(["--selection-rule", RULE, "--before", str(self.root / "before.json"),
-                        "--after", str(self.root / "after.json"), "--baseline-tam", str(self.root / "tam.json")])
+                        "--after", str(self.root / (step.get("declared", "after") + ".json")), "--baseline-tam", str(self.root / "tam.json")])
         save(stage / "command.json", cmd)
         start, tick = time.time(), time.monotonic()
         with (stage / "probe.log").open("x") as log:

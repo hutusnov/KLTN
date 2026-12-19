@@ -1,10 +1,13 @@
 name: Full matrix confirmation on kind
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/scope-retry.yml]
   workflow_dispatch:
     inputs:
       scenario:
         type: choice
-        options: [warning, overlap, cli, unreported, paired]
+        options: [warning, overlap, cli, unreported, paired, partial]
         default: warning
 permissions:
   contents: read
@@ -72,9 +75,11 @@ jobs:
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-          SCENARIO: ${{ inputs.scenario || 'paired' }}
+          SCENARIO: ${{ inputs.scenario || 'partial' }}
         run: |
-          if [ "$SCENARIO" = paired ]; then
+          if [ "$SCENARIO" = partial ]; then
+            python -m scripts.run_partial_inputs "$LAYOUT" evidence/trial "$KUBECONFIG"
+          elif [ "$SCENARIO" = paired ]; then
             python -m scripts.run_overlap_retry "$LAYOUT" evidence/trial "$KUBECONFIG" --paired
           elif [ "$SCENARIO" = unreported ]; then
             python -m scripts.run_overlap_retry "$LAYOUT" evidence/trial "$KUBECONFIG" --unreported
