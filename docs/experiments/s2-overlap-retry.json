@@ -1,0 +1,84 @@
+{
+  "single": {
+    "commit": "d3228a06f43b55c83439bb003ff2a173e283dd92",
+    "started": 1797658510.8386545,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "order": [
+      "open",
+      "baseline",
+      "selected",
+      "reference",
+      "restore"
+    ],
+    "exitCodes": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "seconds": {
+      "selectedCLI": 29.292104475999963,
+      "fullCLI": 43.12286684399999,
+      "total": 72.433574528,
+      "outsideCLI": 0.018603208000044447,
+      "decisionCheck": 7.6681e-05
+    },
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "fullMatches": 9
+  },
+  "split": {
+    "commit": "d3228a06f43b55c83439bb003ff2a173e283dd92",
+    "started": 1797658517.411312,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "order": [
+      "open",
+      "baseline",
+      "selected",
+      "reference",
+      "restore"
+    ],
+    "exitCodes": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "seconds": {
+      "selectedCLI": 33.99296346599999,
+      "fullCLI": 49.140544011999964,
+      "total": 83.155414385,
+      "outsideCLI": 0.021906907000044384,
+      "decisionCheck": 9.0796e-05
+    },
+    "selected": [
+      "client-alpha-80",
+      "client-alpha-81",
+      "guest-alpha-80",
+      "guest-alpha-81"
+    ],
+    "fullMatches": 9
+  }
+}

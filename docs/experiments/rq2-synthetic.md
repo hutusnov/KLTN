@@ -413,3 +413,27 @@ SHA-256 của gói gốc theo thứ tự single, split
 
 - `4e0392ac8bbc34251539fa1e19f2d8908f16e77684c349a663c757c56234b3bd`
 - `58b7c5f03e0e6cfa8707731df4419ec45740f34d8dee55a64cf21a9ab3a123e2`
+
+## Đo trực tiếp khi S2 kiểm tra một phần và chưa thấy lỗi
+
+[Lượt 50449484019](https://github.com/hutusnov/KLTN/actions/runs/50449484019), mã nguồn `d3228a06`, dùng ca `overlap` có các chính sách chồng lấp nhưng giữ nguyên quyền kết nối. Cả hai cụm kind dùng Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi bố trí chạy một lần, mỗi quan hệ thử một lần với giới hạn chờ một giây.
+
+S2 kiểm tra hai nguồn client và guest đến alpha ở hai cổng. Cả bốn quan hệ đều khớp. Năm quan hệ còn lại chưa được kiểm tra nên lệnh trả mã 3. Kịch bản thử nghiệm gọi toàn ma trận trên cùng tập Pod và chính sách. Cả chín quan hệ đều khớp, lệnh trả mã 0. Sau khôi phục, chín quan hệ tiếp tục khớp. Hai lượt chạy liên tiếp cần 13 lần thử chính, trong đó bốn quan hệ được kiểm tra hai lần.
+
+| Bố trí | Lệnh S2 (giây) | Lệnh toàn ma trận sau S2 (giây) | Ngoài hai lệnh (giây) | Tổng (giây) |
+|---|---:|---:|---:|---:|
+| Một namespace | 29,292 | 43,123 | 0,019 | 72,434 |
+| Hai namespace | 33,993 | 49,141 | 0,022 | 83,155 |
+
+Tổng được đo từ lúc bắt đầu bước S2 tới lúc xác minh kết quả toàn ma trận. Phần ngoài hai lệnh gồm chuẩn bị lệnh, ghi và đọc lại bằng chứng, kiểm tra điều kiện chạy tiếp và đối chiếu kết quả. Các cột làm tròn độc lập. Không tính dựng cụm, kiểm tra ban đầu hay khôi phục. Không có lượt toàn ma trận độc lập trên cùng cụm để ước tính mức tăng so với chạy riêng. Hai quan sát xác nhận được đường đi từ mã 3 đến mã 0 trong kịch bản này. Không dùng chúng để suy ra thời gian trên EC2 hay tần suất cần chạy lại trong thực tế.
+
+Để tái lập [số liệu](s2-overlap-retry.json), giải nén các gói bằng chứng vào hai thư mục rồi chạy từ gốc kho mã.
+
+```sh
+python -m scripts.audit_overlap_retry single/trial split/trial replay.json
+```
+
+SHA-256 của các gói gốc
+
+- single `de09d4c23ebfa43b60e841ba38a2bcfdd7f0a3d1393df40813222c40f9991b5d`
+- split `a9b939cf919aa5c4cd4e2bbe2ece050e123ada55177bdbf9eb9969c556ba4d6b`

@@ -90,3 +90,5 @@ Nếu S2 phát hiện lỗi thì tiết kiệm trung bình A giây so với toà
 Đây là phép tính hồi cứu từ thời gian từng nhánh, chưa đo quy trình chuyển tiếp tự động. Trong 12 lượt đối chứng, 6 lượt chạy S2 trước, 6 lượt chạy toàn ma trận trước. Mô hình bỏ qua chi phí chuyển tiếp và giả định thời gian chạy lại bằng thời gian toàn ma trận trong cùng cặp. Mỗi vòng chỉ có hai ca đối chứng, cùng nhóm ca được lặp lại. Không dùng ngưỡng này làm quy tắc triển khai chung. Tỷ lệ 16/18 do thiết kế thí nghiệm quyết định, không đại diện cho tần suất lỗi ở doanh nghiệp.
 
 Để tái lập [bảng kết quả](s2-retry-cost.json), thay `scripts.s2_decisions` bằng `scripts.s2_retry_cost` trong lệnh ở trên. Chương trình kiểm tra lại quyết định, thứ tự và tổng thời gian từng vòng với [bảng chi phí](s2-shared-costs.csv).
+
+[Thử nghiệm riêng trên kind](rq2-synthetic.md#đo-trực-tiếp-khi-s2-kiểm-tra-một-phần-và-chưa-thấy-lỗi) đã đo trực tiếp trường hợp S2 trả mã 3 và toàn ma trận trả mã 0. Dữ liệu này không tham gia phép tính EC2.

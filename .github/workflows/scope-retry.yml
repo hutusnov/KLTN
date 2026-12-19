@@ -6,9 +6,6 @@ on:
         type: choice
         options: [warning, overlap]
         default: warning
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/scope-retry.yml]
 permissions:
   contents: read
 jobs:
