@@ -317,3 +317,19 @@ python -m scripts.score_synthetic_study ./archives ./netpolicy.exe ./cross-check
 git diff --no-index --ignore-cr-at-eol docs/experiments/synthetic-study-scores.json ./cross-check/scores.json
 python -m unittest discover -s tests -p '*synthetic*.py'
 ~~~
+
+
+## Giới hạn khi Pod có thêm nhãn ngoài mẫu Deployment
+
+Phép phân tích tĩnh riêng này không thuộc 20 lần chạy trên cụm. Giả sử Pod của beta có thêm nhãn `injected=yes` từ trước khi thay đổi chính sách. Mẫu Deployment cung cấp cho S2 không chứa nhãn này. Thay đổi duy nhất là thêm một NetworkPolicy cho phép truy cập TCP 8081 đến Pod mang nhãn đó. Các mã quan hệ có hậu tố 81 tương ứng cổng 8081 trong cấu hình triển khai.
+
+Để NP-Guard mô hình hóa cùng nhãn Pod, nhóm bổ sung nhãn vào mẫu beta trong **cả hai** đầu vào trước và sau của công cụ đối chiếu. Trong cả bố trí một và hai namespace, NP-Guard dự đoán cấu hình nền khớp TAM và sau thay đổi có hai quan hệ thừa quyền từ client và guest đến beta. [Kết quả ngoại tuyến](s2-injected-labels.json) cho thấy S2 chỉ đọc mẫu gốc chọn 0/9 quan hệ. Khi truyền danh sách Pod mô phỏng vào hàm chọn, S2 chọn 4/9 quan hệ, bao gồm cả hai quan hệ trên.
+
+Với kế hoạch rỗng, lệnh thăm dò bỏ qua bước đọc Pod và trả về not-run, mã 3. Vì vậy hai sai lệch dự đoán chưa được kiểm tra. Không được coi kế hoạch rỗng là bằng chứng hệ thống an toàn. Nếu chính sách thay đổi mà không chọn được quan hệ nào và chưa xác nhận nhãn thực tế, cần chạy toàn ma trận. Chưa có quan sát trên cụm cho trường hợp này.
+
+Tái lập từ gốc kho mã bằng phiên bản NP-Guard đã khóa và thư mục đầu ra mới. Các thư mục single-base, single-change, split-base và split-change lưu đầu vào và kết quả đối chiếu.
+
+~~~powershell
+python -m scripts.s2_injected_labels ../npguard-compare/deps/bin/netpolicy.exe ./label-check
+python -m unittest discover -s tests -p test_s2_injected_labels.py
+~~~
