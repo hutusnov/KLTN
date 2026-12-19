@@ -341,3 +341,21 @@ Trong 10 đề xuất theo quy tắc, sáu bản giữ nguyên một quy tắc c
 Ví dụ, bản vá TeaStore cho phép webui kết nối tới auth qua TCP 8080 nhưng giữ quy tắc UDP 8080. Sáu quyền UDP đã tồn tại trước khi sửa. Trong hai ca sai nguồn, quy tắc vẫn còn nhưng NP-Guard không liệt kê quyền dư trên tập tải đang xét. Khi duyệt, cần xem cả quy tắc còn lại và các nguồn mà bộ chọn thực sự chọn. Không tự động xóa quyền ngoài TAM khi chưa xác nhận yêu cầu nghiệp vụ.
 
 Đây là đối chiếu tĩnh. Tổng 34 là số lượt quyền cộng qua các ca, chưa xác nhận dịch vụ lắng nghe hoặc kết nối thành công. [Chi tiết từng bộ chọn](rq3-retained.json) được tạo bằng `python -m scripts.rq3_retained_rules <thư-mục-chứa-manifest.json> result.json` từ [bộ ca cô lập](rq3-sandbox.md). Chương trình kiểm tra mã băm của tài nguyên nền, chính sách lỗi và bản vá, rồi so sánh nguyên cấu trúc từng quy tắc. Quy tắc viết khác nhưng tương đương có thể không được tính.
+
+### Duyệt cấu hình trước khi thử bản vá
+
+Có thể cung cấp một NetworkPolicy nền đã được duyệt qua `--baseline-policy`. Tên, không gian tên và bộ chọn Pod đích phải trùng với chính sách đang sửa. Người duyệt chịu trách nhiệm chọn đúng phiên bản nền. Ví dụ với [gói TeaStore 50320021994](rq3-sandbox.md) đã giải nén, từ thư mục dự án chạy như sau trong PowerShell.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+$t = './trial'
+python -m netpolguard.remediation screen --tam $t/fault/tam.json --oam $t/fault/oam.json --evidence $t/fault/evidence.json --proposal $t/proposal.json --baseline-policy $t/input/case00/restore.json --output review-r010
+```
+
+Trong `screen.json`, phần `baselineReview` đối chiếu từng tổ hợp nhãn nguồn, giao thức và cổng của một chính sách Ingress. Mỗi tổ hợp được tính một lần kể cả khi tách hoặc gộp quy tắc. TCP là mặc định nếu bỏ trống giao thức. Cả OAM và bằng chứng dạng JSON được đọc tối đa 64 MiB mỗi tệp. Tệp chính sách, TAM, đề xuất và YAML vẫn giới hạn 1 MiB.
+
+- `retainedOutsideBaseline` liệt kê tổ hợp không có ở nền nhưng có cả trước và sau sửa.
+- `addedOutsideBaseline` liệt kê tổ hợp mới xuất hiện sau sửa so với cả nền và cấu hình lỗi.
+- `missingFromBaselineSet` liệt kê tổ hợp ở nền nhưng vắng mặt sau sửa.
+
+Trong lượt phát lại r010, danh sách đầu rỗng. Hai danh sách sau lần lượt ghi bộ chọn webui và bộ chọn chung của TeaStore trên TCP 8080. Pod webui có thể thỏa cả hai bộ chọn nên một tổ hợp mới chưa chứng minh có quyền mới. Việc đối chiếu không xét hợp các chính sách hoặc Pod thực tế. Trạng thái `prepared-unverified` vẫn cần xác minh trên cụm cô lập và người duyệt quyết định. Không cộng lượt phát lại này vào số lần đo.

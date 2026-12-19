@@ -19,6 +19,7 @@ def main(argv=None):
     parser.add_argument('--tam', required=True)
     parser.add_argument('--oam')
     parser.add_argument('--policy')
+    parser.add_argument('--baseline-policy', help='screen only: compare one reference ingress policy')
     parser.add_argument('--relation')
     parser.add_argument('--response', help='Model response JSON containing explanation and policy')
     parser.add_argument('--probe-cpu-limit', choices=('100m', '500m', '1000m'), default='100m')
@@ -31,12 +32,23 @@ def main(argv=None):
     parser.add_argument('--kubeconfig')
     parser.add_argument('--output', required=True)
     args = parser.parse_args(argv)
+    if args.baseline_policy and args.action != 'screen':
+        parser.error('--baseline-policy requires screen')
     try:
         if args.action == 'screen':
             from .snapshot import assess
             if not all((args.proposal, args.oam, args.evidence)):
                 parser.error('screen requires proposal, oam and evidence')
-            result = assess(*map(load_document, (args.tam, args.oam, args.evidence, args.proposal)))
+            proposal = load_document(args.proposal)
+            def observation(path):
+                limit = 64 * 1024 * 1024 if Path(path).suffix.lower() == '.json' else 1024 * 1024
+                return load_document(path, max_bytes=limit)
+
+            result = assess(load_document(args.tam), observation(args.oam), observation(args.evidence), proposal)
+            if args.baseline_policy:
+                from .screen import baseline_review
+                result['baselineReview'] = baseline_review(
+                    load_document(args.baseline_policy), proposal['before'], proposal['after'])
             out = Path(args.output)
             out.mkdir(parents=True, exist_ok=False)
             text = json.dumps(result, indent=2)

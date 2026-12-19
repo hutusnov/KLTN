@@ -3,7 +3,7 @@
 This checks declared labels and one policy's grants, not effective cluster reachability.
 Overlapping policies could make a removed grant redundant; runtime verification remains required.
 """
-from .core import policy
+from .core import digest, policy, require
 
 
 def declared_grants(tam, document, expected):
@@ -28,3 +28,28 @@ def lost_declared_grants(tam, before, after):
 
 def unwanted_declared_grants(tam, after):
     return sorted(declared_grants(tam, after, 'deny'))
+
+
+def baseline_review(baseline, before, after):
+    """Compare selector/transport tuples, without inferring effective access."""
+    base, old, new = map(policy, (baseline, before, after))
+    for doc in (old, new):
+        require(doc['metadata'] == base['metadata'] and
+                doc['spec']['podSelector'] == base['spec']['podSelector'],
+                'Baseline policy identity or destination differs')
+
+    def entries(doc):
+        return {(tuple(sorted(peer['podSelector']['matchLabels'].items())),
+                 port.get('protocol', 'TCP'), port['port'])
+                for rule in doc['spec'].get('ingress', [])
+                for peer in rule['from'] for port in rule['ports']}
+
+    def render(items):
+        return [dict(sourceMatchLabels=dict(labels), protocol=protocol, port=port)
+                for labels, protocol, port in sorted(items)]
+
+    expected, previous, current = map(entries, (base, old, new))
+    return dict(baselineSha256=digest(base), effectiveAccessVerified=False,
+                retainedOutsideBaseline=render((current & previous) - expected),
+                addedOutsideBaseline=render(current - previous - expected),
+                missingFromBaselineSet=render(expected - current))
