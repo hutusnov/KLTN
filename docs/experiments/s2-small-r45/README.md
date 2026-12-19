@@ -14,7 +14,7 @@ Tính 100 × (1 − thời gian S2 / thời gian toàn ma trận) cho từng c�
 
 Mỗi vòng giảm từ 1.494 xuống 72 lần thử TCP chính (95,18%). Trong từng ca, S2 chọn hai trong 48 quan hệ của hai ứng dụng. Số lần thử phụ thuộc số cặp Pod. S2 quan sát 36/864 tổ hợp ca và quan hệ mỗi vòng. Trong đó 20 khớp, 4 thừa quyền và 12 thiếu quyền. 828 tổ hợp còn lại chưa được S2 kiểm tra. Cả 16 sai lệch đều cùng chiều với toàn ma trận, hai ca đối chứng không phát sinh cảnh báo. Xem [vòng 4](summary-r4.json) và [vòng 5](summary-r5.json).
 
-**Giới hạn.** Năm vòng lặp lại cùng 18 ca đã khảo sát ngoại tuyến. S2 chỉ chọn bốn quan hệ khác nhau trên hai dịch vụ đích. Chưa có hai lượt rà soát nhãn độc lập cho RQ1. Kết quả sơ bộ này chưa chứng minh S2 giữ nguyên khả năng phát hiện trên thay đổi mới. Lịch thử nhỏ đã đủ năm vòng, mục tiêu nghiên cứu là mười lần lặp mỗi cấu hình. Còn 90 cặp theo lịch quy mô vừa. Giữ riêng 180 cặp S1.
+**Giới hạn.** Năm vòng lặp lại cùng 18 ca đã khảo sát ngoại tuyến. S2 chỉ chọn bốn quan hệ khác nhau trên hai dịch vụ đích. Chưa có hai lượt rà soát nhãn độc lập cho RQ1. Kết quả sơ bộ này chưa chứng minh S2 giữ nguyên khả năng phát hiện trên thay đổi mới. Lịch thử nhỏ đã đủ năm vòng, mục tiêu nghiên cứu là mười lần lặp mỗi cấu hình. Đã có [18 cặp vòng đầu quy mô vừa](../s2-medium-r1.md), còn 72 cặp trong lịch năm vòng. Giữ riêng 180 cặp S1.
 
 ## Thiết lập và tái lập
 
@@ -56,3 +56,25 @@ Mỗi vòng có chín cặp chạy toàn ma trận trước và chín cặp ch�
 Với năm vòng, mỗi ca có hai lượt theo một thứ tự và ba lượt theo thứ tự còn lại. Khi loại vòng 3 từng bị gián đoạn, mỗi ca còn hai lượt cho mỗi thứ tự. Trong cả hai cách tính, độ lớn chênh lệch trung vị dưới 0,05 điểm phần trăm ở từng ứng dụng. Giá trị +0.000 đã làm tròn. Thứ tự thay đổi theo vòng nên chưa thể tách riêng ảnh hưởng của thứ tự chạy và biến động môi trường. Kết quả chỉ mô tả 18 ca nhỏ, không dùng để hiệu chỉnh thời gian đo.
 
 Chạy `python scripts/s2_order_sensitivity.py` từ thư mục gốc để tính lại từ năm tệp CSV của các vòng 1–5. Phép tính giữ nguyên thời gian từng nhánh và không dùng dữ liệu S1.
+
+## Kiểm tra ảnh hưởng của thời gian chờ
+
+Ở [bộ thử tự dựng](../rq2-synthetic.md), toàn ma trận luôn chạy trước. Có ca cả hai nhánh thử đủ chín quan hệ nhưng thời gian chờ khác nhau đáng kể. Với 90 cặp EC2 nhỏ, nhóm dùng thứ tự đã đảo để kiểm tra riêng thời gian thăm dò của ứng dụng bị sửa. Cửa sổ này gồm cả các phép đối chứng. Phần chờ gồm hai giai đoạn workloadReadiness và probeReadinessAndPolicy. Không cộng thời gian của hai ứng dụng chạy đồng thời.
+
+Với mỗi ca và mỗi thứ tự, lấy trung vị mức giảm trong cửa sổ thăm dò. Cột 3 và 4 là trung vị của chín ca theo từng thứ tự. Cột 5 là trung vị của chín hiệu tính theo từng ca, lấy thứ tự toàn ma trận trước trừ thứ tự S2 trước. Cột 6 làm tương tự với số giây chờ của toàn ma trận trừ số giây chờ của S2.
+
+| Vòng | Ứng dụng | Toàn ma trận trước | S2 trước | Chênh lệch theo ca (điểm %) | Chênh lệch thời gian chờ theo ca (giây) |
+|---|---|---:|---:|---:|---:|
+| 1–5 | TeaStore | 83,559% | 83,475% | +0,074 | +0,083 |
+| 1–5 | Online Boutique | 85,712% | 85,488% | +0,016 | −0,068 |
+| 1, 2, 4, 5 | TeaStore | 83,549% | 83,513% | −0,007 | +0,060 |
+| 1, 2, 4, 5 | Online Boutique | 85,712% | 85,472% | −0,043 | −0,080 |
+
+Mức giảm trong cửa sổ thăm dò vẫn trên 83% ở cả hai thứ tự theo các trung vị trên. Khi loại vòng 3 từng gián đoạn, chênh lệch theo ca đổi dấu nhưng vẫn dưới 0,05 điểm phần trăm về độ lớn. Chỉ có hai hoặc ba lần đo mỗi ca theo từng thứ tự. Chưa thể loại trừ ảnh hưởng do thứ tự chạy hoặc suy rộng sang quy mô vừa mới có một vòng.
+
+[Bảng từng ca](../s2-stage-order.csv) được dựng lại từ sáu thư mục giải nén theo thứ tự vòng 1, 2, hai phần vòng 3, vòng 4 và 5. Lệnh sau chạy từ gốc kho mã.
+
+~~~powershell
+python -m scripts.s2_stage_order order-local.csv ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out
+git diff --no-index --ignore-cr-at-eol docs/experiments/s2-stage-order.csv order-local.csv
+~~~

@@ -26,7 +26,7 @@ def parts(data, totals, wall):
                 stability=stages["stabilityChecks"], comparison=stages["oamAndDiff"])
 
 
-def analyze(r1, r2, r3a, r3b, *later):
+def analyze(r1, r2, r3a, r3b, *later, include_order=False):
     check(len(later) in (0, 2), "Supply both rounds 4 and 5 or neither")
     rows, seen = [], set()
     for n in range(1, 4 + len(later)):
@@ -43,6 +43,8 @@ def analyze(r1, r2, r3a, r3b, *later):
                   (n, i, pair["case"], pair["first"]), folder)
             app = pair["case"].split("/")[0]
             row = dict(round=n, case=pair["case"])
+            if include_order:
+                row["first"] = pair["first"]
             for key, method in METHODS.items():
                 ev = folder / method / app / "evidence.json"
                 data = read(ev)
@@ -55,6 +57,9 @@ def analyze(r1, r2, r3a, r3b, *later):
                       totals["samples"] == ({"teastore": 56, "online-boutique": 27}[app]
                                             if key == "full" else int(pair["s2Attempts"])), ev)
                 row[key] = parts(data, totals, wall)
+                if include_order:
+                    stages = data["stageSeconds"]
+                    row[key]["readiness"] = stages["workloadReadiness"] + stages["probeReadinessAndPolicy"]
             rows.append(row)
     return rows
 
