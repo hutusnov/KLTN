@@ -1,0 +1,129 @@
+{
+  "sha256": "92729a99f943946c479eb06cb5833e4fbf11a6de888f3a60518689785bdd0488",
+  "run": {
+    "commit": "ea1595eda082a25bfc70469da4f49eb2eb3df958",
+    "started": 1797701024.6450233,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    }
+  },
+  "afterSha256": "478f61fc6307c8ed8619d3b0f289f016c77d31b612782541648071b0aebbded2",
+  "stages": {
+    "open": {
+      "runId": "fefaa5f7e0d54a489f9c5098ff4b3f3c",
+      "attempts": 27,
+      "relations": 27,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 170.67899824699998
+    },
+    "baseline": {
+      "runId": "14900592715b45e0bac8205954ba23f7",
+      "attempts": 27,
+      "relations": 27,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 126.11847928199995
+    },
+    "baseline-extra": {
+      "runId": "6e39d7250749461d9a35b1aebf4e5221",
+      "attempts": 9,
+      "relations": 9,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 79.42350881499993
+    },
+    "reference": {
+      "runId": "90fe9d1ebde14680ac8e640d7648fd91",
+      "attempts": 27,
+      "relations": 27,
+      "drift": {
+        "r006": "under-permission",
+        "r012": "under-permission",
+        "r016": "under-permission"
+      },
+      "exitCode": 1,
+      "seconds": 128.73111454799994
+    },
+    "reference-extra": {
+      "runId": "0c24f3a6356a422598cb371e5c1ddbb6",
+      "attempts": 9,
+      "relations": 9,
+      "drift": {
+        "extra-0": "under-permission",
+        "extra-1": "under-permission",
+        "extra-2": "under-permission",
+        "extra-3": "under-permission",
+        "extra-4": "under-permission",
+        "extra-5": "under-permission",
+        "extra-6": "under-permission",
+        "extra-7": "under-permission",
+        "extra-8": "under-permission"
+      },
+      "exitCode": 1,
+      "seconds": 88.98227872099994
+    },
+    "fixed": {
+      "runId": "65ec05b839b4414bbf929616b13bd0f6",
+      "attempts": 27,
+      "relations": 27,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 126.85325384400005
+    },
+    "fixed-extra": {
+      "runId": "a75329afe6aa4291b26e4a910731181d",
+      "attempts": 9,
+      "relations": 9,
+      "drift": {
+        "extra-0": "under-permission",
+        "extra-1": "under-permission",
+        "extra-2": "under-permission",
+        "extra-3": "under-permission",
+        "extra-4": "under-permission",
+        "extra-5": "under-permission",
+        "extra-6": "under-permission",
+        "extra-7": "under-permission",
+        "extra-8": "under-permission"
+      },
+      "exitCode": 1,
+      "seconds": 90.45643192300008
+    },
+    "rollback": {
+      "runId": "7d00312fc5244291ab36873250e29c6e",
+      "attempts": 27,
+      "relations": 27,
+      "drift": {
+        "r006": "under-permission",
+        "r012": "under-permission",
+        "r016": "under-permission"
+      },
+      "exitCode": 1,
+      "seconds": 129.66143272700015
+    },
+    "restore": {
+      "runId": "66af88db978e452cb790108559c31db7",
+      "attempts": 27,
+      "relations": 27,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 126.85611829899995
+    },
+    "restore-extra": {
+      "runId": "0a18cde3d807458f9f87fded95a3449f",
+      "attempts": 9,
+      "relations": 9,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 81.44469079600003
+    }
+  },
+  "humanReviewRequired": true,
+  "method": "catalog-rule"
+}

@@ -67,3 +67,20 @@ class CatalogPatchTests(unittest.TestCase):
             self.assertEqual(row["remainingAlerts"], missing)
             self.assertEqual(row["status"], "rejected" if missing else "prepared-unverified")
             self.assertFalse(row["newAlerts"] or row["runtimeExecuted"])
+
+    def test_catalog_evidence_and_rollback(self):
+        from scripts.catalog_patch_screen import DOCS, IDS, read
+        trial = read(DOCS / "catalog-patch-runtime.json")
+        selected = read(DOCS / "catalog-patch-screens.json")["+".join(IDS)]
+        self.assertEqual(trial["afterSha256"], selected["afterSha256"])
+        stages = trial["stages"]
+        self.assertEqual(len({s["runId"] for s in stages.values()}), 10)
+        self.assertEqual(sum(s["attempts"] for s in stages.values()), 198)
+        for name, row in stages.items():
+            expected = []
+            if name in ("reference", "rollback"):
+                expected = IDS
+            if name in ("reference-extra", "fixed-extra"):
+                expected = [f"extra-{i}" for i in range(9)]
+            self.assertEqual(row["drift"], dict.fromkeys(expected, "under-permission"))
+            self.assertEqual(row["exitCode"], int(bool(expected)))

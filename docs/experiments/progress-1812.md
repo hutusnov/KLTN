@@ -132,3 +132,7 @@ Khi xóa một quy tắc của teastore-recommender, [ca kiểm chứng trên ki
 ### Một thay đổi làm hỏng ba kết nối
 
 [Online Boutique trên kind](rq1-replay.md#đối-chứng-bổ-sung-trên-online-boutique-tại-đích-productcatalogservice) có ba dịch vụ mất quyền tới danh mục sản phẩm khi xóa một quy tắc. S2 thử 4 trong 27 quan hệ và phát hiện cả ba sai lệch giống toàn ma trận. Sau khôi phục, 27/27 quan hệ khớp. Đây là một đích bổ sung ngoài bộ EC2, chỉ đo một lần.
+
+### Bản vá có khôi phục đủ quyền không?
+
+[Thử trên Online Boutique](rq3-history.md#online-boutique--khôi-phục-ba-kết-nối-tới-danh-mục-sản-phẩm), bản vá theo quy tắc khôi phục ba kết nối tới danh mục sản phẩm, đạt 27/27 quan hệ trong TAM. Chín kết nối ngoài TAM đã mất khi tạo lỗi vẫn bị chặn sau sửa. Chỉ khi khôi phục nền thì cả chín mới hoạt động trở lại. Vì vậy cần duyệt phạm vi TAM trước khi kết luận đã khôi phục đầy đủ.

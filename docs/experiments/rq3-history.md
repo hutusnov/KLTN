@@ -359,3 +359,33 @@ Trong `screen.json`, phần `baselineReview` đối chiếu từng tổ hợp nh
 - `missingFromBaselineSet` liệt kê tổ hợp ở nền nhưng vắng mặt sau sửa.
 
 Trong lượt phát lại r010, danh sách đầu rỗng. Hai danh sách sau lần lượt ghi bộ chọn webui và bộ chọn chung của TeaStore trên TCP 8080. Pod webui có thể thỏa cả hai bộ chọn nên một tổ hợp mới chưa chứng minh có quyền mới. Việc đối chiếu không xét hợp các chính sách hoặc Pod thực tế. Trạng thái `prepared-unverified` vẫn cần xác minh trên cụm cô lập và người duyệt quyết định. Không cộng lượt phát lại này vào số lần đo.
+
+## Online Boutique – khôi phục ba kết nối tới danh mục sản phẩm
+
+Từ [ca xóa quy tắc ở productcatalogservice](rq1-replay.md#đối-chứng-bổ-sung-trên-online-boutique-tại-đích-productcatalogservice), nhóm thử từng tập con khác rỗng của ba nguồn mất quyền TCP 3550. Trong [bảy phương án theo quy tắc](catalog-patch-screens.json), ba phương án sửa một nguồn còn hai cảnh báo, ba phương án sửa hai nguồn còn một cảnh báo. Chỉ phương án gộp r006, r012 và r016 được chọn để thử trên cụm. Sáu phương án còn lại chỉ qua phân tích tĩnh. Cả bảy cùng xuất phát từ một lỗi.
+
+[GitHub Actions 50516726071](https://github.com/hutusnov/KLTN/actions/runs/50516726071), commit ea1595ed, ngày 19/12/2026 UTC. Cụm kind mới có một nút, Kubernetes 1.33.0, Cilium 1.18.3, 2 vCPU và bộ nhớ phân bổ 8.121.948 KiB. Cấu hình như lượt 50513193296 với 12 Pod ứng dụng, 3 Pod hỗ trợ, mỗi Deployment một bản sao. Mức yêu cầu CPU tối đa 50m cho mỗi container Deployment. Pod thăm dò có giới hạn CPU 1000m. Mỗi cặp thử một lần, thời hạn một giây, chờ sẵn sàng tối đa 240 giây. Cụm đã được dọn sau khi đo.
+
+| Giai đoạn | Khớp TAM chính | Kết nối bổ sung được phép | Thời gian lệnh chính / bổ sung (giây) |
+|---|---:|---:|---:|
+| Trước khi áp nền, kỳ vọng cho phép | 27/27 | Chưa đo | 170,68 / — |
+| Chính sách nền | 27/27 | 9/9 | 126,12 / 79,42 |
+| Xóa quy tắc | 24/27 | 0/9 | 128,73 / 88,98 |
+| Áp ba quy tắc theo từng nguồn | 27/27 | 0/9 | 126,85 / 90,46 |
+| Hoàn tác bản vá | 24/27 | Chưa đo | 129,66 / — |
+| Khôi phục nền | 27/27 | 9/9 | 126,86 / 81,44 |
+
+Sau sửa, checkoutservice, frontend và recommendationservice truy cập được danh mục qua TCP 3550. Nguồn npg-outsider vẫn bị chặn. Chính sách nền cho phép mọi nguồn có nhãn npg-application=online-boutique. Nhóm đo riêng chín nguồn có nhãn này chưa khai báo tới đích trên trong TAM chính, kể cả Pod thăm dò mô phỏng chính productcatalogservice. Tất cả đã mất quyền khi xóa quy tắc và vẫn bị chặn sau sửa. Chưa có căn cứ xác định nghiệp vụ cần cả chín quyền. Hoàn tác tái hiện đúng ba lỗi ban đầu, còn khôi phục nền trả lại kết nối cho cả hai phạm vi.
+
+[198 lần thử chính qua 10 lượt](catalog-patch-runtime.json) gồm 6 × 27 và 4 × 9. Hiện tượng khớp TAM nhưng khác chính sách nền cũng xuất hiện ở TeaStore. Đây là hai ca chọn có chủ đích, không tính vào tỷ lệ thành công của mô hình hoặc số cặp EC2.
+
+### Phát lại từ gói gốc
+
+Giải nén NetPolGuard-Catalog-retry-shop-50513193296-1.zip vào catalog và NetPolGuard-CatalogPatch-retry-shop-50516726071-1.zip vào patch. Đặt PYTHONPATH gồm src và thư mục dự án. Từ gốc dự án chạy hai lệnh sau với thư mục đầu ra mới.
+
+```text
+python -m scripts.catalog_patch_screen catalog/trial screens-new
+python -m scripts.tea_patch_trial patch/trial --catalog
+```
+
+Bước đầu dựng lại bảy phương án. Bước sau kiểm tra mã băm chính sách được chọn, cấu hình ứng dụng và bằng chứng của từng lượt. Để đo mới, chọn catalog-patch trong quy trình Full matrix confirmation on kind.
