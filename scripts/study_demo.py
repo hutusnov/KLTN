@@ -17,11 +17,34 @@ def compact(report):
                               r["classification"], len(r["probes"])] for r in report["relations"]}
 
 
+
+def partial_views(directory):
+    from scripts.run_partial_inputs import audit as verify
+    views = {}
+    for layout, meta in read(DOCS / "s2-partial-runtime.json").items():
+        path = directory / f"NetPolGuard-RQ2-retry-{layout}-50493697089-1.zip"
+        check(hashlib.sha256(path.read_bytes()).hexdigest() == meta["sha256"], "Partial archive")
+        with TemporaryDirectory() as folder, ZipFile(path) as z:
+            root = Path(folder).resolve()
+            check(all((root / n).resolve().is_relative_to(root) for n in z.namelist()), "Unsafe path")
+            z.extractall(root)
+            trial = root / "trial"
+            result = verify(trial, layout)
+            check(result == {k: v for k, v in meta.items() if k != "sha256"}, "Partial evidence changed")
+            reference = compact(read(trial / "reference/synthetic/report.json"))
+            for name in ("selected", "ingress-only", "egress-only"):
+                report = read(trial / name / "synthetic/report.json")
+                views[layout + "/profile-" + name] = dict(
+                    reference=reference, selected=compact(report), archive=path.name,
+                    profile=name, code=report["exitCode"], plan=None)
+    return views
+
+
 def build(directory):
     manifest = read(DOCS / "synthetic-study-manifest.json")
     results = collect(directory, manifest)
     check(results == read(DOCS / "synthetic-study-results.json"), "Synthetic study changed")
-    trials = {}
+    trials = partial_views(directory)
     for entry in manifest:
         layout, case = entry["layout"], entry["case"]
         with ZipFile(directory / entry["archive"]) as z:
