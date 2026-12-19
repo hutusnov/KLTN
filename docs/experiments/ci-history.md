@@ -140,3 +140,26 @@ Năm phiên gồm nhiều mục đích và phiên bản. Phiên 43598058782 đã
 $env:PYTHONPATH = "src;."
 python -m scripts.ci_status_history ../ci-job-1812 ci-local.json
 ~~~
+
+
+## Xác nhận kết nối sau khôi phục trên kind
+
+[Phiên 50444975840](https://github.com/hutusnov/KLTN/actions/runs/50444975840) chạy bộ examples/runtime tại b00b3f79 trên GitHub Actions, Ubuntu 24.04, kind một nút, Kubernetes 1.33.0 và Cilium 1.18.3. Không cấp EC2, không gửi trạng thái về PR. Mã nguồn chạy kiểm thử và bản sao chính sách dùng để khôi phục cùng lấy từ một commit. Phiên này kiểm tra đường chạy hồi quy và khôi phục, chưa kiểm tra việc tách mã điều phối khỏi mã PR.
+
+Mỗi trạng thái gồm ba nguồn kết nối đến hai bản sao api qua TCP 8080. Mỗi cặp Pod được thử ba lần, thời gian chờ 1,5 giây và khoảng cách 0,2 giây giữa các lần thử. [Kết quả phát lại](ci-kind-50444975840.json) lưu bốn mã lượt đo khác nhau và tổng cộng 72 lần thử chính.
+
+| Trạng thái | Kết quả so với TAM | Mã thoát | Thời gian lệnh thăm dò (giây) |
+|---|---|---:|---:|
+| Nền | Khớp 3/3 | 0 | 229,513 |
+| Chặn nhầm | frontend thiếu quyền tới api | 1 | 240,471 |
+| Mở thừa | outsider thừa quyền tới api | 1 | 219,388 |
+| Khôi phục | Khớp 3/3 | 0 | 233,463 |
+
+Dựng cụm tới khi nút sẵn sàng mất 101,291 giây. Bộ kiểm thử mất 939,705 giây, gồm triển khai, chờ ứng dụng, đổi chính sách và đo lại sau khôi phục. Hai mã 1 là kết quả dự kiến khi chủ động gây lỗi. Phiên đạt vì cả bốn trạng thái đều đúng kỳ vọng. Bước xóa cụm thành công theo nhật ký Actions. Không cộng các lượt này vào RQ1 hoặc RQ2 trên ứng dụng mẫu.
+
+Gói NetPolGuard-regression-50444975840-1.zip có SHA-256 `428f6b9819628b051586deb1538085a8fbb992e6b3c47ac138ec472757455bb8`. Bản tổng hợp gốc dùng mẫu AWS, nên tra commit.txt và nhật ký Actions thay cho các tệp thu hồi AWS. Sau khi giải nén, chạy từ gốc kho mã để dựng lại OAM từ dữ liệu từng lần thử, so sánh TAM và kiểm tra thứ tự áp chính sách.
+
+~~~powershell
+python -m scripts.audit_kind_gate ../ci-50444975840 ci-kind-local.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/ci-kind-50444975840.json ci-kind-local.json
+~~~

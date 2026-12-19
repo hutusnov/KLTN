@@ -145,10 +145,15 @@ def markdown(summary):
         lines += ['', 'Lỗi thực thi: ' + cell(summary['failure'])]
     lines += ['', '## Bằng chứng', '',
               '- `evidence/runtime/<ca>/`: TAM, OAM, báo cáo và nhật ký thăm dò.',
-              '- `evidence/runtime/verification.json`: kết luận theo từng ca và nhật ký điều phối.',
-              '- `source.json`, `source.tar.gz`: mã commit, bản nguồn và mã băm.',
-              '- `export-verified.json`: mã băm bản xuất; biên nhận thu hồi nằm trong artifact `aws-cleanup-*`.',
-              '', 'Kết quả chỉ kiểm chứng ba ca chức năng trên cụm nhỏ; không phải số liệu RQ1/RQ2 trên các ứng dụng đánh giá.', '']
+              '- `evidence/runtime/verification.json`: kết luận theo từng ca và nhật ký điều phối.']
+    if summary['source'].get('environment') == 'kind-local':
+        lines += ['- `commit.txt` ghi phiên bản mã nguồn. Xem `kind.yaml` để kiểm tra cấu hình cụm.',
+                  '- `evidence/bootstrap/cluster-timing.json` ghi các mốc dựng cụm.',
+                  '- Xem bước Record status and remove cluster trong GitHub Actions để xác nhận thu hồi.']
+    else:
+        lines += ['- `source.json`, `source.tar.gz` ghi mã commit, bản nguồn và mã băm.',
+                  '- `export-verified.json` ghi mã băm bản xuất. Biên nhận thu hồi nằm trong gói `aws-cleanup-*`.']
+    lines += ['', 'Phạm vi gồm ba ca chức năng trên cụm nhỏ. Kết quả ứng dụng đánh giá được báo cáo riêng.', '']
     return '\n'.join(lines)
 
 

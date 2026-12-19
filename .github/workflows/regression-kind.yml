@@ -1,9 +1,6 @@
 name: Regression restoration on kind
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/regression-kind.yml]
 permissions:
   contents: read
 jobs:
@@ -73,6 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD > evidence/commit.txt
+          printf '{"commit":"%s","environment":"kind-local"}\n' "$(cat evidence/commit.txt)" > evidence/source.json
           cp examples/runtime/baseline.yaml "$RUNNER_TEMP/restore.yaml"
           digest=$(sha256sum "$RUNNER_TEMP/restore.yaml" | cut -d ' ' -f1)
           python -m scripts.run_s2_lab --context kind-npg-synthetic --kubeconfig "$KUBECONFIG" \

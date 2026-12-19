@@ -1,0 +1,111 @@
+{
+  "commit": "b00b3f79898bebcc3a0b77e52bf676944b7571b5",
+  "started": "2026-12-19T04:47:02.641089+00:00",
+  "timing": {
+    "kindSeconds": 48.713,
+    "ciliumAndReadinessSeconds": 52.577,
+    "clusterCreationSeconds": 101.291
+  },
+  "seconds": 939.705,
+  "stepSeconds": {
+    "preflight": 0.382,
+    "apply-app.yaml": 1.095,
+    "apply-controls-app.yaml": 0.464,
+    "readiness": 14.426,
+    "apply-baseline": 0.072,
+    "probe-baseline": 229.513,
+    "apply-blocked": 0.155,
+    "probe-blocked": 240.471,
+    "apply-open": 0.106,
+    "probe-open": 219.388,
+    "restore-baseline": 0.104,
+    "probe-restored": 233.463,
+    "pods-after": 0.063
+  },
+  "restorePolicySha256": "af0d20d07a173ba632bc716555820b1c9e944583839eb532b5657400c46d587a",
+  "kubernetes": "v1.33.0",
+  "nodes": 1,
+  "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+  "cases": {
+    "baseline": {
+      "status": "pass",
+      "exitCode": 0,
+      "runId": "run-520ff38a12db4ffa85687b39d4199cfe",
+      "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 3,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "drift": {}
+    },
+    "blocked": {
+      "status": "drift",
+      "exitCode": 1,
+      "runId": "run-918358eab81a43eb9e7c15e1d079d9e8",
+      "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 2,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "drift": {
+        "frontend-to-api": "under-permission"
+      }
+    },
+    "open": {
+      "status": "drift",
+      "exitCode": 1,
+      "runId": "run-71e4059033af4c53a08afdf226c26c85",
+      "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 2,
+        "over-permission": 1,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "drift": {
+        "outsider-to-api": "over-permission"
+      }
+    },
+    "restored": {
+      "status": "pass",
+      "exitCode": 0,
+      "runId": "run-b9f5f6b9d4fc4945bf41f342f6d3cadc",
+      "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+      "summary": {
+        "totalRelations": 3,
+        "fullyObservedRelations": 3,
+        "coverage": 1.0,
+        "plannedProbes": 6,
+        "attemptCount": 18,
+        "match": 3,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      },
+      "drift": {}
+    }
+  }
+}
