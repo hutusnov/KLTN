@@ -46,3 +46,26 @@ Nhóm đối chiếu lại [từng ca của ba vòng đầu](s2-labels.json) và
 Bảng trình bày một vòng vì cả năm vòng cho cùng kết quả ở từng ca. Không phát hiện sai lệch dự kiến nào mà cả hai cùng bỏ sót. Một quan hệ chưa thử nhưng có sai lệch dự kiến vẫn được tính là bỏ sót. Nếu cảnh báo sai chiều, chương trình ghi riêng vào wrongDirection. Không dùng số liệu này để khẳng định độ chính xác trên nhãn đã rà soát độc lập.
 
 Để tái lập, thêm `--labels` sau `scripts.coverage_s2_small` trong lệnh trên, chọn tên đầu ra mới và so với `s2-labels.json`. Kiểm tra phiên bản bộ ca bằng `git diff 6029999e HEAD -- benchmarks/extended-candidates-v2`. Tệp kết quả lưu mã băm nhãn tại lúc đối chiếu, không bổ sung dữ liệu vào phiên đo cũ.
+
+## Phát hiện sai lệch và kết luận đạt
+
+Trong 108 cặp đo EC2, mỗi chiến lược xuất một báo cáo cho mỗi ứng dụng. Đối chiếu 432 báo cáo cho thấy S2 phát hiện đúng chiều cả 96 lượt sai lệch toàn ma trận quan sát được. Tuy nhiên, **cả 12 lượt đối chứng đều chưa đủ bằng chứng để kết luận đạt bằng S2**. Đây là hai ca đối chứng lặp lại qua sáu vòng đo ở hai quy mô.
+
+| Quy mô | Cặp | Ứng dụng có thay đổi, cả hai báo sai lệch | Ứng dụng có thay đổi, toàn ma trận đạt nhưng S2 chưa kết luận | Ứng dụng còn lại, S2 không thăm dò |
+|---|---:|---:|---:|---:|
+| Nhỏ, 5 vòng | 90 | 80 | 10 | 90 |
+| Vừa, 1 vòng | 18 | 16 | 2 | 18 |
+
+Cột cuối mô tả ứng dụng thứ hai trong cùng cặp. Với ứng dụng có thay đổi, S2 quan sát 216/2.592 lượt quan hệ. Với ứng dụng còn lại, S2 quan sát 0/2.592. Tổng cộng S2 kiểm tra 216/5.184 lượt quan hệ (4,17%). Con số này đếm mỗi quan hệ một lần trong mỗi cặp, khác với số lần thử kết nối giữa các Pod và số quan hệ phân biệt trong TAM.
+
+Một sai lệch đã xác nhận đủ để báo lỗi (mã 1). Khi các quan hệ đã thử đều khớp nhưng còn quan hệ chưa thử, báo cáo trả mã 3. Ứng dụng chưa được thăm dò cũng nhận mã 3. Vì vậy, nếu quy trình tích hợp yêu cầu mã 0 cho cả hai ứng dụng, các lượt đối chứng cần kiểm tra bổ sung. Mức giảm thời gian đã đo cho S2 chưa bao gồm bước đó. Chưa thể dùng mức giảm này để dự báo thời gian có kết luận cuối cùng của quy trình tích hợp.
+
+### Tái lập
+
+Chạy từ gốc kho mã với các thư mục kết quả đã giải nén, theo thứ tự các đợt nhỏ rồi vừa. Đối chiếu với [kết quả tổng hợp](s2-decisions.json).
+
+```sh
+python -m scripts.s2_decisions ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
+```
+
+Chỉ xét cặp có `verified.json`. Kiểm tra đủ 18 chỉ số và 18 mã ca mỗi vòng, cùng TAM và cùng mã quan hệ giữa hai chiến lược. Kết quả đo lại thay thế lần bị ngắt. Phép đối chiếu dùng toàn ma trận làm tham chiếu cho RQ2, không xác nhận nhãn chuẩn của RQ1.
