@@ -28,7 +28,7 @@ Kiểm tra toàn ma trận gồm 21 quan hệ của TeaStore và 27 của Online
 
 Mỗi vòng S2 phát hiện đủ 16 sai lệch mà toàn ma trận ghi nhận. Bảng chỉ tính thời gian chạy từng chiến lược. Nếu phân bổ cả thời gian kiểm tra nền và sau khôi phục cho mỗi phương án, mức giảm tính trên tổng thời gian vòng vừa ước đạt 33,09%. Chưa thể suy ra mức tiết kiệm hóa đơn đám mây.
 
-**Kiểm tra ngoài ứng dụng mẫu.** Nhóm chạy 10 kịch bản ở hai cách bố trí không gian tên. Toàn ma trận khớp NP-Guard trên 46 lượt sai lệch và 134 lượt đúng kỳ vọng. Trong 18 ca có thay đổi, S2 giảm từ 162 xuống 116 lần thử (28,40%) và giữ đủ 46 lượt sai lệch. Hai ca không thay đổi không có phép đo S2.
+**Kiểm tra ngoài ứng dụng mẫu.** Nhóm chạy 10 kịch bản ở hai cách bố trí không gian tên. Toàn ma trận khớp NP-Guard trên 46 lượt sai lệch và 134 lượt đúng kỳ vọng. Trong 18 ca có thay đổi, S2 giảm từ 162 xuống 116 lần thử (28,40%) và giữ đủ 46 lượt sai lệch. Hai ca không thay đổi không có phép đo S2. Do toàn ma trận luôn chạy trước và có thể phải chờ ứng dụng sẵn sàng lâu hơn, nhóm chỉ dùng số lần thử để so sánh chi phí ở bộ này.
 
 **RQ3.** Trên hai ca phát triển, cả Qwen3 4B và phương pháp theo quy tắc đều có bản vá khôi phục đủ ba quan hệ. Trên TeaStore, bản vá theo quy tắc khôi phục 21/21 quan hệ. Hoàn tác làm lỗi r010 xuất hiện lại. Chưa đủ dữ liệu để so sánh hai phương pháp trên ứng dụng này.
 

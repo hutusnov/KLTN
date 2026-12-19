@@ -14,6 +14,24 @@ Trong 18 ca có thăm dò ở cả hai nhánh, S2 giảm 46/162 lần thử chí
 
 Kết quả cho thấy công cụ có thể kiểm tra các workload tự dựng ngoài TeaStore và Online Boutique trong phạm vi chín quan hệ TCP đã khai báo. Các ca dùng thứ tự cố định, toàn ma trận trước S2. Không gộp thời gian với phép đo EC2 có đảo thứ tự. Không suy rộng sang mọi chính sách hoặc coi dự đoán tĩnh là nhãn độc lập của RQ1.
 
+### RQ2 – Ảnh hưởng của thời gian chờ
+
+Trong bốn ca đổi nhãn, cả hai chiến lược thử đủ chín quan hệ. Dù số lần thử bằng nhau, trung vị mức giảm thời gian toàn lệnh là 38,49%. Nếu chỉ xét cửa sổ thăm dò, mức giảm tương ứng là 0,70%. Hai trung vị được tính riêng, không lấy hiệu để ước lượng chi phí chờ.
+
+Ở ca đổi nhãn Pod trong cùng không gian tên, nhánh toàn ma trận chờ ứng dụng sẵn sàng 34,23 giây, còn S2 chờ 1,08 giây. Thời gian thăm dò lần lượt là 29,83 và 29,91 giây. Ở ca đổi nhãn không gian tên khi tách nguồn và đích, thời gian chờ Pod thăm dò và chính sách là 32,63 và 4,54 giây. Thứ tự chạy cố định có thể khiến nhánh đầu chịu phần lớn thời gian chờ sau thay đổi.
+
+| Lần thử S2 trên 9 | Số ca | Trung vị mức giảm toàn lệnh | Trung vị mức giảm trong cửa sổ thăm dò |
+|---:|---:|---:|---:|
+| 4 | 6 | 32,25% | 50,58% |
+| 5 | 2 | 34,08% | 41,64% |
+| 7 | 2 | 14,71% | 22,39% |
+| 8 | 4 | 6,64% | 9,25% |
+| 9 | 4 | 38,49% | 0,70% |
+
+[Bảng theo ca](synthetic-windows.csv) lấy thời gian toàn lệnh từ synthetic.time.json và thời gian từng giai đoạn từ stageSeconds trong evidence.json. Trong từng nhóm, tính 100 × (1 − thời gian S2 / thời gian toàn ma trận) cho từng cặp rồi lấy trung vị. Hai ca không thăm dò có ô thời gian thăm dò trống. Các nhóm khác nhau về loại thay đổi, số kết nối bị chặn và số quan hệ được chọn. Bảng chỉ mô tả các lượt đã đo. Không dùng để suy ra mức tăng tốc do thuật toán, hiệu chỉnh kết quả EC2 hay trừ thời gian chờ khỏi số đo gốc.
+
+Chạy `python -m scripts.synthetic_windows ./archives windows-local.csv` với bộ ZIP gốc để dựng lại bảng. Lệnh in bốn cột theo thứ tự như trên.
+
 ### RQ1 – Đối chiếu bổ sung với NP-Guard
 
 Nhóm chạy lại NP-Guard trên các cấu hình đã lưu và dựng lại OAM từ 20 gói thực nghiệm. Mỗi ca chỉ lấy lần đo toàn ma trận sau thay đổi, kể cả hai ca đối chứng giữ nguyên đầu vào. Với từng quan hệ, nhóm so quyền do NP-Guard dự đoán với TAM để xác định sai lệch dự kiến, sau đó đối chiếu với phân loại từ OAM. Dữ liệu S2 không tham gia phép tính này.
