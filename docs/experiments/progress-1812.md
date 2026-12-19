@@ -100,3 +100,7 @@ Trong [thử nghiệm mở rộng](train-ticket-pilot.md#kiểm-thử-đường-
 ### Đầu vào thử bản vá Train Ticket
 
 Đã tách bốn đầu vào từ lần chạy 50491173750. Kiểm tra ngoại tuyến loại bốn đối chứng âm, gồm hai ca chưa sửa được lỗi và hai ca gây mất kết nối khác. Chưa có kết quả mô hình cho bốn ca này. Xem [bảng đối chứng](ticket-rule.md).
+
+### RQ2 – Cảnh báo đúng nhưng có thể bỏ sót lỗi
+
+Trong [thử nghiệm hai bố trí trên kind](rq2-synthetic.md#kiểm-chứng-trên-cụm-khi-hồ-sơ-thiếu-một-chiều-thay-đổi), S2 phát hiện 5/5 sai lệch khi nhận đủ thay đổi và 3/5 khi chỉ biết chiều vào hoặc chiều ra. Cả ba lượt đều trả mã 1. Vì vậy, khi cần xác định đủ quan hệ để khắc phục, cần lưu ý mức độ đầy đủ của hồ sơ đầu vào. Đây là một kịch bản tổng hợp, chưa thể suy rộng tỷ lệ bỏ sót sang ứng dụng khác.

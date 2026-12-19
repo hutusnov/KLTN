@@ -1,0 +1,180 @@
+{
+  "single": {
+    "sha256": "6de2ae6af2384093f16819d3ab3af2d1ae75f65c6610b1c04b67177252fa5af4",
+    "run": {
+      "commit": "1395d9a0d29a42de70d6d61ea5873e3a35b50d3a",
+      "started": 1797687362.19787,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      }
+    },
+    "order": [
+      "open",
+      "baseline",
+      "reference",
+      "selected",
+      "ingress-only",
+      "egress-only",
+      "restore"
+    ],
+    "stages": {
+      "open": {
+        "attempts": 9,
+        "drift": {},
+        "exitCode": 0,
+        "seconds": 55.47322128500002
+      },
+      "baseline": {
+        "attempts": 9,
+        "drift": {},
+        "exitCode": 0,
+        "seconds": 48.06998095099999
+      },
+      "reference": {
+        "attempts": 9,
+        "drift": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission",
+          "other": "under-permission"
+        },
+        "exitCode": 1,
+        "seconds": 49.95607716500001
+      },
+      "selected": {
+        "attempts": 7,
+        "drift": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission",
+          "other": "under-permission"
+        },
+        "exitCode": 1,
+        "seconds": 42.11392615599999
+      },
+      "ingress-only": {
+        "attempts": 4,
+        "drift": {
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission"
+        },
+        "exitCode": 1,
+        "seconds": 32.08744984499998
+      },
+      "egress-only": {
+        "attempts": 5,
+        "drift": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "other": "under-permission"
+        },
+        "exitCode": 1,
+        "seconds": 35.11576572599995
+      },
+      "restore": {
+        "attempts": 9,
+        "drift": {},
+        "exitCode": 0,
+        "seconds": 48.06246186300001
+      }
+    }
+  },
+  "split": {
+    "sha256": "6ff811478ba270fb3a4550fe5d961066d9b448b712e7c2d31a787e901636f1a9",
+    "run": {
+      "commit": "1395d9a0d29a42de70d6d61ea5873e3a35b50d3a",
+      "started": 1797687363.020465,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      }
+    },
+    "order": [
+      "open",
+      "baseline",
+      "egress-only",
+      "ingress-only",
+      "selected",
+      "reference",
+      "restore"
+    ],
+    "stages": {
+      "open": {
+        "attempts": 9,
+        "drift": {},
+        "exitCode": 0,
+        "seconds": 56.983704836000015
+      },
+      "baseline": {
+        "attempts": 9,
+        "drift": {},
+        "exitCode": 0,
+        "seconds": 49.95611588600002
+      },
+      "egress-only": {
+        "attempts": 5,
+        "drift": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "other": "under-permission"
+        },
+        "exitCode": 1,
+        "seconds": 34.820992198
+      },
+      "ingress-only": {
+        "attempts": 4,
+        "drift": {
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission"
+        },
+        "exitCode": 1,
+        "seconds": 33.10896642399996
+      },
+      "selected": {
+        "attempts": 7,
+        "drift": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission",
+          "other": "under-permission"
+        },
+        "exitCode": 1,
+        "seconds": 44.13676291500008
+      },
+      "reference": {
+        "attempts": 9,
+        "drift": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission",
+          "other": "under-permission"
+        },
+        "exitCode": 1,
+        "seconds": 51.16071305000003
+      },
+      "restore": {
+        "attempts": 9,
+        "drift": {},
+        "exitCode": 0,
+        "seconds": 49.88378109300004
+      }
+    }
+  }
+}

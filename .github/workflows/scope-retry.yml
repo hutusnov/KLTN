@@ -1,8 +1,5 @@
 name: Full matrix confirmation on kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/scope-retry.yml]
   workflow_dispatch:
     inputs:
       scenario:
@@ -75,7 +72,7 @@ jobs:
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-          SCENARIO: ${{ inputs.scenario || 'partial' }}
+          SCENARIO: ${{ inputs.scenario || 'warning' }}
         run: |
           if [ "$SCENARIO" = partial ]; then
             python -m scripts.run_partial_inputs "$LAYOUT" evidence/trial "$KUBECONFIG"

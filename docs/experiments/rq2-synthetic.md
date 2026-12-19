@@ -535,4 +535,30 @@ Giữ nguyên [kết quả quan sát](synthetic-study-results.json), nhóm thay 
 
 Với thông tin chỉ một chiều, nếu các quan sát giữ nguyên thì S2 có đủ bằng chứng để từ chối thay đổi nhưng chỉ phát hiện 60% quan hệ sai lệch. Ví dụ, nếu chỉ biết thay đổi chiều ra, người sửa có thể thấy ba kết nối bị chặn mà chưa biết guest được phép truy cập beta trên cả hai cổng. Khi cần lập danh sách lỗi để sửa, nên kiểm tra toàn ma trận nếu hồ sơ có thể thiếu thay đổi. Tập chọn rỗng không đủ để kết luận đạt.
 
-Chỉ dòng đầu có lần đo S2 thực tế cho ca này. Ba dòng còn lại là phân tích ngoại tuyến, không phát sinh lượt đo mới, không dùng để tính thời gian hay gộp vào 18 ca EC2. Chạy `python -m scripts.replay_partial_inputs` để tái lập [danh sách theo từng quan hệ](s2-partial-inputs.json).
+Tại thời điểm phát lại, chỉ dòng đầu có lần đo S2 thực tế cho ca này. Ba dòng còn lại là phân tích ngoại tuyến, không phát sinh lượt đo mới, không dùng để tính thời gian hay gộp vào 18 ca EC2. Chạy `python -m scripts.replay_partial_inputs` để tái lập [danh sách theo từng quan hệ](s2-partial-inputs.json).
+
+### Kiểm chứng trên cụm khi hồ sơ thiếu một chiều thay đổi
+
+[Lần chạy 50493697089](https://github.com/hutusnov/KLTN/actions/runs/50493697089) tại `1395d9a0` dùng hai cụm kind một nút, Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi bố trí chạy một lần. Nhóm áp cả hai thay đổi rồi giữ nguyên chính sách và danh tính điểm cuối trong bốn lượt so sánh. Chỉ hồ sơ cung cấp cho bộ lập kế hoạch khác nhau. Bố trí tách không gian tên chạy bốn lượt theo thứ tự ngược lại.
+
+| Phương án trên mỗi cụm | Lần thử chính | Thiếu quyền | Thừa quyền | Mã thoát |
+|---|---:|---:|---:|---:|
+| Toàn ma trận | 9 | 3 | 2 | 1 |
+| S2 đủ hồ sơ | 7 | 3 | 2 | 1 |
+| S2 chỉ biết chiều vào | 4 | 1 | 2 | 1 |
+| S2 chỉ biết chiều ra | 5 | 3 | 0 | 1 |
+
+Cả hai bố trí đều cho kết quả như bảng. Các quan hệ bị bỏ sót trùng với dự đoán ngoại tuyến. Mã 1 cho biết đã phát hiện sai lệch, không cho biết đã tìm đủ lỗi. Chỉ khai báo chiều ra khiến cả hai kết nối thừa quyền bị bỏ sót dù CI đã từ chối thay đổi. Mức 3/5 chỉ áp dụng cho ca này. Hồ sơ không thay đổi vẫn chỉ được phân tích ngoại tuyến.
+
+Mỗi cụm có thêm ba lượt kiểm tra khi mở kết nối, khi áp chính sách nền và sau khôi phục. Mỗi lượt đều khớp 9/9 với ma trận tương ứng, mã 0. Tổng cộng 104 lần thử chính trên hai cụm, mỗi quan hệ thử một lần, thời hạn một giây. Cả hai cụm đã được xóa. Số liệu được tách riêng khỏi các lượt EC2.
+
+Chọn `partial` trong quy trình `Full matrix confirmation on kind`. [Bản tổng hợp](s2-partial-runtime.json) lưu SHA-256 hai gói, cấu hình, thứ tự và kết quả từng lượt. Sau khi giải nén vào single và split, chạy từ gốc kho mã với `src` trong PYTHONPATH để dựng lại OAM từ bằng chứng và đối chiếu.
+
+```python
+from scripts.run_partial_inputs import DOCS, Path, audit, read
+for layout, expected in read(DOCS / "s2-partial-runtime.json").items():
+    root = Path(layout) / "trial"
+    assert audit(root, layout) == read(root / "verified.json") == {
+        k: v for k, v in expected.items() if k != "sha256"
+    }
+```
