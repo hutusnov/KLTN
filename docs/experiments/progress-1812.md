@@ -56,6 +56,10 @@ Nếu cần trình bày bằng dòng lệnh, giải nén gói NetPolGuard-Demo-R
 Chạy `python -m scripts.s2_app_medians` từ gốc kho mã để tính lại bảng. Mỗi cặp có mức giảm bằng 100 × (thời gian toàn ma trận − thời gian S2) / thời gian toàn ma trận. Mỗi dòng đầu ra ghi quy mô, vòng, ứng dụng, hai trung vị thời gian tính bằng giây và trung vị của chín tỷ lệ. Khoảng ở quy mô nhỏ là giá trị thấp nhất và cao nhất trong năm trung vị.
 
 
+### Khi cần kết luận đạt, S2 còn tiết kiệm thời gian không?
+
+S2 phát hiện đủ 96 lượt sai lệch so với toàn ma trận. Ở 12 lượt đối chứng, S2 chỉ kiểm tra một phần và trả mã 3. Nếu gặp sai lệch thì dừng, còn khi chưa đủ bằng chứng thì kiểm tra lại toàn ma trận, mức giảm thời gian ước tính còn **29,59–31,83% ở quy mô nhỏ và 28,96% ở quy mô vừa**, kể cả bước kiểm tra cơ sở và khôi phục. Bộ thử cố ý gây lỗi ở 16/18 ca mỗi vòng. Nếu phần lớn thay đổi đều đúng, việc chạy hai lần có thể tốn thêm thời gian. [Cách tính và giới hạn](s2-coverage.md#ước-tính-chi-phí-khi-cần-kết-luận-đạt).
+
 ### S2 có chậm hơn ở ca nào không?
 
 Trong 108 cặp đã đo, thời gian riêng của S2 đều ngắn hơn toàn ma trận. Bảng dưới tính trực tiếp trên từng cặp, chưa cộng thời gian kiểm tra cấu hình cơ sở và khôi phục dùng chung. Tên ứng dụng chỉ nơi thay đổi chính sách.

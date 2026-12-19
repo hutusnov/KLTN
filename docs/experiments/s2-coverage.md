@@ -69,3 +69,24 @@ python -m scripts.s2_decisions ../verify-s2-1612/out ../verify-s2-1712-r2/out ..
 ```
 
 Chỉ xét cặp có `verified.json`. Kiểm tra đủ 18 chỉ số và 18 mã ca mỗi vòng, cùng TAM và cùng mã quan hệ giữa hai chiến lược. Kết quả đo lại thay thế lần bị ngắt. Phép đối chiếu dùng toàn ma trận làm tham chiếu cho RQ2, không xác nhận nhãn chuẩn của RQ1.
+
+## Ước tính chi phí khi cần kết luận đạt
+
+Xét quy trình giả định chạy S2 trước trên cả hai ứng dụng. Khi có sai lệch đã xác nhận, quy trình từ chối thay đổi. Nếu cả hai báo cáo trả mã 3 do chưa kiểm tra hết, quy trình chạy toàn ma trận trên cả hai ứng dụng. Cách này phục vụ quyết định đạt hay không đạt. Khi cần liệt kê mọi sai lệch, dừng ở sai lệch đầu tiên có thể thiếu thông tin.
+
+Mỗi vòng có 16 lượt báo lỗi và 2 lượt cần chạy lại. Gọi F là tổng thời gian toàn ma trận, S là tổng thời gian S2 và R là thời gian toàn ma trận của riêng hai lượt chưa kết luận. H gồm kiểm tra cơ sở và khôi phục, tính một lần cho mỗi phương án. Mức giảm ước tính bằng (F − S − R)/(F + H). Khi chỉ tính thời gian hai chiến lược, bỏ H khỏi mẫu số.
+
+| Quy mô và vòng | R (giây) | Giảm khi bỏ H | Giảm khi tính H | Tỷ lệ báo lỗi hòa vốn |
+|---|---:|---:|---:|---:|
+| Nhỏ 1 | 377,20 | 68,91% | 31,83% | 19,41% |
+| Nhỏ 2 | 383,06 | 68,78% | 31,72% | 19,45% |
+| Nhỏ 3 | 387,43 | 68,78% | 29,59% | 19,53% |
+| Nhỏ 4 | 382,06 | 68,85% | 31,50% | 19,39% |
+| Nhỏ 5 | 387,23 | 68,53% | 31,70% | 19,68% |
+| Vừa 1 | 1.733,03 | 76,76% | 28,96% | 10,91% |
+
+Nếu S2 phát hiện lỗi thì tiết kiệm trung bình A giây so với toàn ma trận. Nếu cần chạy lại thì tốn thêm trung bình B giây, bằng thời gian S2 ở các lượt đó. Khi giữ cố định hai mức trung bình này, tỷ lệ lượt S2 báo lỗi để hòa vốn là B/(A+B). Ví dụ, ở quy mô vừa A = 771,317 giây và B = 94,472 giây. Nếu chỉ 5% lượt báo lỗi và 95% phải chạy lại, quy trình ước tính chậm hơn khoảng 51 giây mỗi lượt.
+
+Đây là phép tính hồi cứu từ thời gian từng nhánh, chưa đo quy trình chuyển tiếp tự động. Trong 12 lượt đối chứng, 6 lượt chạy S2 trước, 6 lượt chạy toàn ma trận trước. Mô hình bỏ qua chi phí chuyển tiếp và giả định thời gian chạy lại bằng thời gian toàn ma trận trong cùng cặp. Mỗi vòng chỉ có hai ca đối chứng, cùng nhóm ca được lặp lại. Không dùng ngưỡng này làm quy tắc triển khai chung. Tỷ lệ 16/18 do thiết kế thí nghiệm quyết định, không đại diện cho tần suất lỗi ở doanh nghiệp.
+
+Để tái lập [bảng kết quả](s2-retry-cost.json), thay `scripts.s2_decisions` bằng `scripts.s2_retry_cost` trong lệnh ở trên. Chương trình kiểm tra lại quyết định, thứ tự và tổng thời gian từng vòng với [bảng chi phí](s2-shared-costs.csv).
