@@ -162,7 +162,7 @@ Nhóm giữ bốn thành phần của lần thử cơ sở dữ liệu, thêm ts
 
 Toàn ma trận dùng 6 Pod thăm dò cho 13 quan hệ. S2 dùng 3 Pod cho r110 và r150, giảm 84,62% số lần thử chính. Hai chiến lược cùng trả mã 1 ở hai ca lỗi. Ở ca đối chứng, toàn ma trận trả mã 0 và S2 trả mã 3 vì 11 quan hệ chưa được thử. Không bật xác nhận tự động trong lần đo này.
 
-Mỗi cụm ghi 54 lần thử chính gồm 13 lần trước chính sách, 13 lần ở cấu hình cơ sở, 13 lần toàn ma trận và 2 lần S2 sau thay đổi, cuối cùng 13 lần sau khôi phục. Cả ba cụm đều khớp 13/13 khi kiểm tra cơ sở và sau khôi phục. Thời gian chỉ tính từng lệnh khi thử thay đổi. Toàn ma trận luôn chạy trước. Mỗi ca chỉ có một cặp. Chưa đo chiều đảo thứ tự, giao dịch nghiệp vụ hoặc toàn bộ 216 quan hệ.
+Mỗi cụm ghi 54 lần thử chính gồm 13 lần trước chính sách, 13 lần ở cấu hình cơ sở, 13 lần toàn ma trận và 2 lần S2 sau thay đổi, cuối cùng 13 lần sau khôi phục. Cả ba cụm đều khớp 13/13 khi kiểm tra cơ sở và sau khôi phục. Thời gian chỉ tính từng lệnh khi thử thay đổi. Toàn ma trận luôn chạy trước. Bảng trên chỉ ghi lượt toàn ma trận chạy trước. Lượt đảo thứ tự trình bày bên dưới. Chưa kiểm tra giao dịch nghiệp vụ hoặc toàn bộ 216 quan hệ.
 
 ### Bằng chứng và lần chạy bị loại
 
@@ -179,3 +179,27 @@ SHA-256 của ba gói gốc
 - peer-mismatch `20e6b0282cef0f215951b828e65102df3a1b476bc59adcbef3a09aad2a7ab115`
 - extra-peer `761e8baa92eb95ea8cd2c7c04d2f565a6d81e53bfbf1638c2f909f86403de014`
 - equivalent-peer `e6648931acad782dcc32fa4617d0afd99ef9891d59ecc5122181f1d57f63d686`
+
+## Kiểm tra khi đảo thứ tự thăm dò
+
+[Lượt 50488921820](https://github.com/hutusnov/KLTN/actions/runs/50488921820), phiên bản `91568199`, chạy S2 trước trên ba cụm mới. Nhóm đối chiếu từng cặp với lượt 50487524663, gồm TAM, cấu hình đối chứng, chính sách trước và sau thay đổi, kế hoạch chọn quan hệ, phiên bản Kubernetes và Cilium. Thứ tự thực tế được xác nhận từ thời điểm bắt đầu và kết thúc của từng lệnh. Không áp dụng lại chính sách giữa hai chiến lược trong cùng cặp.
+
+| Ca | S2 chạy trước (giây) | Toàn ma trận chạy sau (giây) | Kết quả ở cả hai thứ tự |
+|---|---:|---:|---|
+| peer-mismatch | 26,74 | 66,20 | Cùng báo thiếu quyền r110 |
+| extra-peer | 27,45 | 70,23 | Cùng báo thừa quyền r150 |
+| equivalent-peer | 32,97 | 82,31 | S2 chưa kết luận, toàn ma trận đạt |
+
+Sáu cặp đo gồm ba ca lặp lại theo hai thứ tự. S2 phát hiện đủ bốn lượt sai lệch so với toàn ma trận, thuộc hai quan hệ phân biệt. Hai lượt đối chứng có mã 3 ở S2 và mã 0 ở toàn ma trận. Cả sáu lần khôi phục đều khớp 13/13. Tổng số lần thử chính trên cấu hình đã thay đổi là 12 với S2 và 78 với toàn ma trận. Tính cả các bước kiểm tra ban đầu, cấu hình cơ sở và khôi phục, sáu cụm thực hiện 324 lần thử chính. Các cụm chạy trên máy khác nhau, mỗi thứ tự chỉ đo một lần mỗi ca nên không thể tách ảnh hưởng thứ tự khỏi khác biệt giữa các máy.
+
+Để chạy lại, chọn hồ sơ `web` và lần lượt chọn `reference` rồi `selected` cho trường `first`. Để tái lập [bảng đối chiếu](ticket-order.json), giải nén các gói vào thư mục theo thứ tự và tên ca, sau đó chạy từ gốc kho mã.
+
+```sh
+python -m scripts.ticket_order reference/peer-mismatch/trial reference/extra-peer/trial reference/equivalent-peer/trial selected/peer-mismatch/trial selected/extra-peer/trial selected/equivalent-peer/trial replay.json
+```
+
+SHA-256 của các gói đảo thứ tự
+
+- peer-mismatch `b50f3fbf449a4ba0886dd9512ed60bd85bb0791a0457960b81d637661f87a3ab`
+- extra-peer `866748224a71bbdaa3b31a72926d703afcd5436abeb3419c4b24c30f3d841207`
+- equivalent-peer `5a3e6b8b43cfd6f1b05f4aaa717f87f77204e60ee29e3df0afca32e53bdd47cb`

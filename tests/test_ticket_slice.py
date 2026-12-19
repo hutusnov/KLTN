@@ -55,3 +55,15 @@ class TicketSliceTests(unittest.TestCase):
                 ["open", "baseline", *(["selected", "reference"] if reverse else ["reference", "selected"]), "restore"])
             self.assertEqual([name for kind, name in events if kind == "apply"],
                              ["open", "baseline", "reference", "selected", "restore"])
+
+    def test_order_comparison_rejects_duplicates_and_changed_decisions(self):
+        from copy import deepcopy
+        from scripts.ticket_order import compare
+        row = read(SOURCE.parents[3] / "docs/experiments/ticket-web.json")["equivalent-peer"]
+        with self.assertRaises(ValueError):
+            compare(row, dict(row, first="reference"))
+        other = dict(deepcopy(row), first="selected")
+        self.assertEqual(compare(row, other)["selectedExit"], 3)
+        other["stages"]["selected"]["exitCode"] = 0
+        with self.assertRaises(ValueError):
+            compare(row, other)
