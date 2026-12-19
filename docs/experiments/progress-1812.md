@@ -114,3 +114,7 @@ Trong [thử nghiệm mở rộng](train-ticket-pilot.md#kiểm-thử-đường-
 ### RQ2 – Cảnh báo đúng nhưng có thể bỏ sót lỗi
 
 Trong [thử nghiệm hai bố trí trên kind](rq2-synthetic.md#kiểm-chứng-trên-cụm-khi-hồ-sơ-thiếu-một-chiều-thay-đổi), S2 phát hiện 5/5 sai lệch khi nhận đủ thay đổi và 3/5 khi chỉ biết chiều vào hoặc chiều ra. Cả ba lượt đều trả mã 1. Vì vậy, khi cần xác định đủ quan hệ để khắc phục, cần lưu ý mức độ đầy đủ của hồ sơ đầu vào. Đây là một kịch bản tổng hợp, chưa thể suy rộng tỷ lệ bỏ sót sang ứng dụng khác.
+
+### RQ1 và RQ2 – Một thay đổi làm mất hai kết nối hợp lệ
+
+Khi xóa một quy tắc của teastore-recommender, [ca kiểm chứng trên kind](npguard-comparison.md#kiểm-chứng-r008-trên-cụm-kind) cho thấy cả S2 và toàn ma trận phát hiện đúng chiều hai quan hệ bị chặn nhầm, gồm cả kết nối giữa các Pod mang cùng nhãn thành phần. S2 thử 10 cặp Pod thay vì 56. Sau khôi phục, toàn bộ 21 quan hệ khớp. Đây là một ca bổ sung, tách khỏi chuỗi đo EC2.

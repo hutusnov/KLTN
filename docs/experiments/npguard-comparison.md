@@ -97,7 +97,7 @@ python -m scripts.ticket_scope <output> <new-file.csv>
 
 Cả hai quy mô cho [cùng kết quả theo từng ca](npguard-extended.json). Hai phương pháp phân tích tĩnh thống nhất về tập quan hệ và chiều sai lệch ở 48/48 ca trong phạm vi này. Có 31 ca được dự đoán gây sai lệch và 17 ca giữ nguyên quyền theo TAM. Có 27 quan hệ thiếu quyền và 16 quan hệ thừa quyền. S2 chọn đủ 43 quan hệ đó trong các ca tương ứng. Hai quy mô dùng lại cùng thay đổi nên chỉ tính 48 ca.
 
-**Ngoại lệ cần kiểm tra trên cụm.** Khi xóa quy tắc của teastore-recommender, bộ diễn giải dự đoán thiếu quyền ở cả r008 và r013 của TeaStore. NP-Guard chỉ cho phép đối chiếu r013 vì r008 có cùng thành phần nguồn và đích. Tệp kết quả giữ riêng r008 trong trường `excludedModel`. S2 vẫn chọn r008. Cần xem OAM của toàn ma trận và của S2 ở ca này để xác định kết quả thực tế.
+**Ngoại lệ của phép chiếu trực tiếp.** Khi xóa quy tắc của teastore-recommender, bộ diễn giải dự đoán thiếu quyền ở cả r008 và r013 của TeaStore. NP-Guard chỉ cho phép đối chiếu r013 vì r008 có cùng thành phần nguồn và đích. Tệp kết quả giữ riêng r008 trong trường `excludedModel`. S2 vẫn chọn r008. Kết quả trên kind được trình bày riêng ở cuối tài liệu.
 
 Hai phương pháp sử dụng cùng cấu hình đầu vào và cùng kỳ vọng TAM. Sự thống nhất chỉ là bằng chứng về tính nhất quán của dự đoán, chưa xác nhận tính đúng đắn của kỳ vọng hoặc khả năng phát hiện trên Kubernetes. Không tính vào chỉ số RQ1 hay số cặp đã đo của RQ2.
 
@@ -138,7 +138,7 @@ Nhóm tạo thêm một đối tượng Pod nguồn trong **bản sao ngoại tu
 | Nhỏ | 18 | 4 | 18/18 |
 | Vừa | 18 | 36 | 18/18 |
 
-[Đối chiếu từng lượt](npguard-probe-identity.json) gồm 720 cặp Pod trong 36 lượt quan sát lại cùng một quan hệ. Các thay đổi trong vòng đầu không nhắm vào teastore-recommender. Kết quả này chỉ kiểm tra trường hợp quyền được giữ nguyên. Ở ca bổ sung xóa quy tắc của teastore-recommender, phép chiếu dự đoán thiếu quyền ở r008 và r013, trùng dự đoán của bộ diễn giải. Chưa có kết quả thực thi của ca bổ sung. Không dùng phép chiếu thay cho rà soát nhãn độc lập.
+[Đối chiếu từng lượt](npguard-probe-identity.json) gồm 720 cặp Pod trong 36 lượt quan sát lại cùng một quan hệ. Các thay đổi trong vòng đầu không nhắm vào teastore-recommender. Kết quả này chỉ kiểm tra trường hợp quyền được giữ nguyên. Ở ca bổ sung xóa quy tắc của teastore-recommender, phép chiếu dự đoán thiếu quyền ở r008 và r013, trùng dự đoán của bộ diễn giải. Ca bổ sung sau đó đã được kiểm tra riêng trên kind, xem mục dưới. Không dùng phép chiếu thay cho rà soát nhãn độc lập.
 
 Tái lập với tệp thực thi NP-Guard đã khóa mã băm, thư mục mới và năm thư mục bằng chứng theo thứ tự sau.
 
@@ -147,3 +147,29 @@ python -m scripts.project_probe_identity netpolicy.exe output small/out recovere
 ```
 
 Gói lưu cục bộ `NetPolGuard-NPGuard-r008-5f114c69.zip` gồm mã phân tích, cấu hình, kết quả và nhật ký cho 74 lần gọi công cụ. SHA-256 của gói là `3b9869fa459f8a516a067bbcfc010804f93b66f8f5b7e80cf326d6d04cfe381e`.
+
+## Kiểm chứng r008 trên cụm kind
+
+[Lần chạy 50497948753](https://github.com/hutusnov/KLTN/actions/runs/50497948753) ngày 19/12/2026, commit `f6baceab`. Nhóm triển khai riêng TeaStore 1.4.2 trong không gian tên kltn-s4-teastore. Cụm kind một nút dùng Kubernetes 1.33.0, Cilium 1.18.3, 2 CPU, bộ nhớ 8.122.960 KiB và giới hạn 110 Pod. Hai thành phần db và registry có một bản sao mỗi thành phần. Năm thành phần còn lại có hai bản sao mỗi thành phần, tổng cộng 12 Pod ứng dụng và 3 Pod hỗ trợ. Mỗi cặp Pod được thử một lần, thời hạn một giây.
+
+Nhóm xóa một quy tắc cho phép trong app-teastore-recommender. Cả hai chiến lược đều ghi nhận cùng kết quả trên ba quan hệ TCP 8080 dưới đây. Tên nguồn chỉ danh tính mà Pod thăm dò mô phỏng.
+
+| Quan hệ | Nguồn → teastore-recommender | Cặp Pod mỗi chiến lược | Kỳ vọng | Sau thay đổi |
+|---|---|---:|---|---|
+| r008 | teastore-recommender | 4 | Cho phép | Thiếu quyền |
+| r013 | teastore-webui | 4 | Cho phép | Thiếu quyền |
+| r019 | npg-outsider | 2 | Từ chối | Khớp |
+
+Hai bản sao nguồn của r008 được mô phỏng bằng hai Pod thăm dò riêng. Mỗi Pod thăm dò kết nối đến cả hai IP đích. Thí nghiệm không kiểm tra lưu lượng vòng lại trong cùng Pod.
+
+| Thứ tự đo | Quan hệ | Lần thử chính | Thời gian lệnh (giây) | Mã thoát |
+|---|---:|---:|---:|---:|
+| Mở kết nối ứng dụng | 21 | 56 | 412,54 | 0 |
+| Chính sách nền | 21 | 56 | 276,17 | 0 |
+| S2 sau thay đổi | 3 | 10 | 88,48 | 1 |
+| Toàn ma trận sau thay đổi | 21 | 56 | 263,30 | 1 |
+| Khôi phục nền | 21 | 56 | 258,44 | 0 |
+
+S2 giảm 46/56 lần thử chính (82,14%) và phát hiện cả hai quan hệ sai lệch. S2 chạy trước, mỗi chiến lược chỉ đo một lần. Không dùng chênh lệch thời gian này để ước lượng mức giảm điển hình. Kết quả củng cố phép chiếu bổ sung cho r008 trong ca cụ thể này. Không tính vào 18 ca EC2, 72 cặp còn thiếu hoặc các lượt đọc nhãn độc lập.
+
+Để chạy lại, chọn `recommender` trong quy trình `Full matrix confirmation on kind`. Để xác minh ngoại tuyến, giải nén `NetPolGuard-TeaStore-retry-tea-50497948753-1.zip` (SHA-256 `d0b25149ab12e659818a14cd086feb77d2f946ca8d95c7390ea5b7c2dc63a67a`) và chạy `python -m scripts.tea_recommender_trial path/to/trial` với thư mục src trong PYTHONPATH. [Kết quả đã đối chiếu](tea-recommender-runtime.json) ghi thời gian và mã của năm lượt. Thứ tự thực tế xem trường start trong từng tệp synthetic.time.json. Cụm đã được xóa sau khi đo.
