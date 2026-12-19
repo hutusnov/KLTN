@@ -101,3 +101,19 @@ Tái lập từ mã nền 4eaa11fe kèm tập lệnh trong cùng bản cập nh�
 python -m scripts.ticket_cycle /path/to/netpolicy ticket-cycle-new
 python -m unittest discover -s tests -p "test_ticket_cycle.py"
 ```
+
+
+## Truy nguồn 216 quan hệ trước khi đo
+
+Tại thư mục gốc, chạy `python -m scripts.ticket_trace train-ticket-216.csv` với tên tệp mới. Chương trình đối chiếu SHA-256 của 55 tệp với [bản khóa v0.2.1](../../benchmarks/applications/train-ticket/source-lock.json), dựng lại cấu hình trong thư mục tạm rồi so sánh app.json, tam.json và connectivity.json với bản đã lưu. Mỗi dòng CSV tương ứng một quan hệ của TAM s4-candidate-1.
+
+| Căn cứ | Số quan hệ | Cách đọc |
+|---|---:|---|
+| Địa chỉ dịch vụ trong mã hoặc cấu hình | 128 | Cột links trỏ tới dòng chứa địa chỉ và cổng. |
+| Cấu hình MongoDB | 18 | Xem khóa spring.data.mongodb trong application.yml. |
+| Giá trị mặc định MongoDB | 2 | Cần kiểm tra lại nếu thay biến môi trường khi triển khai. |
+| Đối chứng từ npg-outsider | 68 | Nhóm đặt kỳ vọng từ chối cho từng đích và cổng. |
+
+Có 253 vị trí tham chiếu trong 46 tệp cho 148 quan hệ dự kiến cho phép. Chẳng hạn, [nginx.conf, dòng 343](https://github.com/FudanSELab/train-ticket/blob/350f62000e6658e0e543730580c599d8558253e7/ts-ui-dashboard/nginx.conf#L343) và bốn dòng khác cùng dẫn đến ts-admin-basic-info-service qua TCP 18767. Cả năm chỉ tạo một quan hệ r110 từ ts-ui-dashboard. Ca r150 giữ nguyên đích và cổng nhưng đổi nguồn thành npg-outsider.
+
+Việc dựng lại xác nhận tính nhất quán với mã nguồn đã lưu. Một địa chỉ có trong cấu hình chưa chứng minh ứng dụng thực sự gọi dịch vụ đó hoặc nghiệp vụ yêu cầu quyền này. Cần rà soát ý định và đo toàn ma trận trên cụm trước khi chấp nhận cấu hình cơ sở. Bộ 225 quan hệ đề xuất được xét riêng.
