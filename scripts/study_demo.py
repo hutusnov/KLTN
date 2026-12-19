@@ -31,6 +31,20 @@ def build(directory):
             trial["archive"] = entry["archive"]
             trial["status"] = json.loads(z.read("trial/selected/synthetic/report.json"))["runtimeStatus"]
             trials[layout + "/" + case] = trial
+    from scripts.replay_synthetic_lab import replay
+    for layout, meta in read(DOCS / "s2-label-runtime.json").items():
+        path = directory / f"NetPolGuard-label-{layout}-50439178083-1.zip"
+        check(hashlib.sha256(path.read_bytes()).hexdigest() == meta["sha256"], "Label archive")
+        with TemporaryDirectory() as folder, ZipFile(path) as z:
+            root = Path(folder)
+            check(all((root / n).resolve().is_relative_to(root.resolve()) for n in z.namelist()), "Unsafe path")
+            z.extractall(root)
+            result = replay(root / "trial", layout, "injected-label")
+            check(all(meta[k] == v for k, v in result.items()), "Label evidence changed")
+            trial = {stage: compact(read(root / "trial" / stage / "synthetic/report.json"))
+                     for stage in ("reference", "selected")}
+            trial.update(guard=result["guardScope"], plan=None, archive=path.name)
+            trials[layout + "/injected-label"] = trial
     meta = read(DOCS / "rq3-teastore-50320021994.json")
     path = directory / "NetPolGuard-rq3-50320021994.zip"
     check(hashlib.sha256(path.read_bytes()).hexdigest() == meta["archiveSha256"], "TeaStore archive")

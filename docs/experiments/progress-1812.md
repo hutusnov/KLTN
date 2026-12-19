@@ -34,13 +34,14 @@ Mỗi vòng S2 phát hiện đủ 16 sai lệch mà toàn ma trận ghi nhận. 
 
 ## Demo và công việc tiếp theo
 
-Mở NetPolGuard-Demo-1912.html bằng trình duyệt. Dữ liệu thực nghiệm đã được nhúng trong tệp. Không cần mạng hoặc cụm đang chạy.
+Mở NetPolGuard-Demo-S2-50439178083.html bằng trình duyệt. Dữ liệu thực nghiệm đã được nhúng trong tệp. Không cần mạng hoặc cụm đang chạy.
 
-1. Giữ ca xóa chính sách của alpha. Chỉ ra kết nối client đến alpha cổng 8081 bị yêu cầu chặn nhưng lại kết nối được. S2 thử 4/9 quan hệ, phát hiện cả ba lượt thừa quyền. Năm dòng chưa thử không thể dùng để xác nhận kết nối.
-2. Chọn đổi nhãn không gian tên. S2 quay về đo cả chín quan hệ. Chọn giữ nguyên cấu hình để minh họa trường hợp không có kết quả mới từ S2.
-3. Chuyển sang TeaStore, theo dõi dòng r010 qua sáu bước. Khi xóa quy tắc, giao diện web mất quyền gọi dịch vụ xác thực. Bản vá theo quy tắc khôi phục quyền. Hoàn tác tái hiện lỗi và trả về nền khôi phục đủ 21 quan hệ. Mở phần quy tắc chiều vào để xem bộ chọn và cổng. Chưa thể kết luận bản vá giữ nguyên mọi quyền ngoài TAM.
+1. Mở ca “Nhãn chỉ có trên Pod beta”. TAM yêu cầu chặn hai kết nối đến beta ở cổng 8081 nhưng cả hai đều thành công. S2 mặc định không chạy vì nhãn thiếu trong mẫu Deployment. Mã 3 nghĩa là chưa thể kết luận đạt. Cột “Đọc nhãn Pod” chỉ ra bốn quan hệ cần đo. Hai dòng màu cam là sai lệch đã được toàn ma trận xác nhận.
+2. Chọn ca xóa chính sách của alpha. Chỉ ra kết nối client đến alpha cổng 8081 bị yêu cầu chặn nhưng lại kết nối được. S2 thử 4/9 quan hệ, phát hiện cả ba lượt thừa quyền. Năm dòng chưa thử không thể dùng để xác nhận kết nối.
+3. Chọn đổi nhãn không gian tên. S2 quay về đo cả chín quan hệ. Chọn giữ nguyên cấu hình để minh họa trường hợp không có kết quả mới từ S2.
+4. Chuyển sang TeaStore, theo dõi dòng r010 qua sáu bước. Khi xóa quy tắc, giao diện web mất quyền gọi dịch vụ xác thực. Bản vá theo quy tắc khôi phục quyền. Hoàn tác tái hiện lỗi và trả về nền khôi phục đủ 21 quan hệ. Mở phần quy tắc chiều vào để xem bộ chọn và cổng. Chưa thể kết luận bản vá giữ nguyên mọi quyền ngoài TAM.
 
-Tạo lại tệp từ thư mục chứa 20 ZIP trong [bảng kê](synthetic-study-manifest.json) và NetPolGuard-rq3-50320021994.zip bằng lệnh `python -m scripts.study_demo ./archives demo.html` với PYTHONPATH gồm src và thư mục dự án. Chương trình kiểm tra lại dữ liệu gốc trước khi xuất. Tên đầu ra phải mới.
+Tạo lại tệp từ thư mục chứa 20 ZIP trong [bảng kê](synthetic-study-manifest.json), hai ZIP NetPolGuard-label-{single,split}-50439178083-1.zip và NetPolGuard-rq3-50320021994.zip bằng lệnh `python -m scripts.study_demo ./archives demo.html` với PYTHONPATH gồm src và thư mục dự án. Chương trình kiểm tra lại dữ liệu gốc trước khi xuất. Tên đầu ra phải mới.
 
 Nếu cần trình bày bằng dòng lệnh, giải nén gói NetPolGuard-Demo-RQ1-RQ2-RQ3-1812.zip. Chạy Demo-RQ1.cmd để xem phân loại, Demo-RQ2.cmd để xem ca TeaStore và Demo-RQ3.cmd để xem kết quả trước và sau sửa. Đây là phát lại dữ liệu đã lưu.
 
