@@ -14,6 +14,19 @@ Trong 18 ca có thăm dò ở cả hai nhánh, S2 giảm 46/162 lần thử chí
 
 Kết quả cho thấy công cụ có thể kiểm tra các workload tự dựng ngoài TeaStore và Online Boutique trong phạm vi chín quan hệ TCP đã khai báo. Các ca dùng thứ tự cố định, toàn ma trận trước S2. Không gộp thời gian với phép đo EC2 có đảo thứ tự. Không suy rộng sang mọi chính sách hoặc coi dự đoán tĩnh là nhãn độc lập của RQ1.
 
+### RQ1 – Đối chiếu bổ sung với NP-Guard
+
+Nhóm chạy lại NP-Guard trên các cấu hình đã lưu và dựng lại OAM từ 20 gói thực nghiệm. Mỗi ca chỉ lấy lần đo toàn ma trận sau thay đổi, kể cả hai ca đối chứng giữ nguyên đầu vào. Với từng quan hệ, nhóm so quyền do NP-Guard dự đoán với TAM để xác định sai lệch dự kiến, sau đó đối chiếu với phân loại từ OAM. Dữ liệu S2 không tham gia phép tính này.
+
+| Bố trí | Thừa quyền | Thiếu quyền | Khớp TAM | Báo sai | Bỏ sót | Sai chiều |
+|---|---:|---:|---:|---:|---:|---:|
+| Chung không gian tên | 14 | 9 | 67 | 0 | 0 | 0 |
+| Tách nguồn và đích | 14 | 9 | 67 | 0 | 0 | 0 |
+
+Trên 180 lượt quan hệ, độ chính xác của cảnh báo là 46/46, độ bao phủ sai lệch là 46/46, F1 bằng 1 và tỷ lệ dương tính giả là 0/134. Đối với ba kịch bản không có sai lệch ở cả hai bố trí, các chỉ số có mẫu số bằng 0 được ghi là null. [Chi tiết theo dạng thay đổi](synthetic-study-scores.json).
+
+Các kết quả này đo mức nhất quán với một công cụ phân tích tĩnh trên mười kịch bản tự dựng. Hai công cụ dùng chung cấu hình đầu vào và TAM. NP-Guard đã được dùng để kiểm tra các kịch bản trước khi chạy. Vì vậy, kết quả không chứng minh TAM phản ánh đúng nhu cầu nghiệp vụ và không thay cho hai lượt đọc nhãn độc lập của bộ 18 ca EC2. Không gộp 180 lượt quan hệ này với 180 cặp đo EC2.
+
 ### Kiểm tra lại dữ liệu gốc
 
 [Danh sách 20 tệp và SHA-256](synthetic-study-manifest.json) · [Kết quả từng ca](synthetic-study-results.json) · [Chương trình đọc lại](../../scripts/replay_synthetic_study.py). Đặt các ZIP gốc trong cùng thư mục và dùng tên tệp đầu ra mới. Chương trình kiểm tra từng giai đoạn trước khi tổng hợp.
@@ -275,4 +288,14 @@ $env:PYTHONPATH = 'src;.'
 foreach ($case in 'namespace-label','combined','unchanged') {
     python -m scripts.replay_synthetic_lab split $case "./$case/trial"
 }
+~~~
+
+### Tái lập phép đối chiếu RQ1
+
+Đặt 20 ZIP trong archives, dùng tệp thực thi NP-Guard đã ghim mã băm trong npguard-ticket.json và thư mục đầu ra mới. Lệnh đối chiếu lại các đầu vào tĩnh, kiểm tra mã băm gói gốc, dựng lại các phép đo rồi tính chỉ số.
+
+~~~powershell
+python -m scripts.score_synthetic_study ./archives ./netpolicy.exe ./cross-check
+git diff --no-index --ignore-cr-at-eol docs/experiments/synthetic-study-scores.json ./cross-check/scores.json
+python -m unittest discover -s tests -p '*synthetic*.py'
 ~~~

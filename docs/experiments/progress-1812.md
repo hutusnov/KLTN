@@ -28,18 +28,20 @@ Kiểm tra toàn ma trận gồm 21 quan hệ của TeaStore và 27 của Online
 
 Mỗi vòng S2 phát hiện đủ 16 sai lệch mà toàn ma trận ghi nhận. Bảng chỉ tính thời gian chạy từng chiến lược. Nếu phân bổ cả thời gian kiểm tra nền và sau khôi phục cho mỗi phương án, mức giảm tính trên tổng thời gian vòng vừa ước đạt 33,09%. Chưa thể suy ra mức tiết kiệm hóa đơn đám mây.
 
-**RQ3.** Trên hai ca phát triển, cả Qwen3 4B và phương pháp theo quy tắc đều có bản vá khôi phục đủ ba quan hệ. Chừng đó chưa đủ để kết luận phương pháp nào tốt hơn.
+**Kiểm tra ngoài ứng dụng mẫu.** Nhóm chạy 10 kịch bản ở hai cách bố trí không gian tên. Toàn ma trận khớp NP-Guard trên 46 lượt sai lệch và 134 lượt đúng kỳ vọng. Trong 18 ca có thay đổi, S2 giảm từ 162 xuống 116 lần thử (28,40%) và giữ đủ 46 lượt sai lệch. Hai ca không thay đổi không có phép đo S2.
+
+**RQ3.** Trên hai ca phát triển, cả Qwen3 4B và phương pháp theo quy tắc đều có bản vá khôi phục đủ ba quan hệ. Trên TeaStore, bản vá theo quy tắc khôi phục 21/21 quan hệ. Hoàn tác làm lỗi r010 xuất hiện lại. Chưa đủ dữ liệu để so sánh hai phương pháp trên ứng dụng này.
 
 ## Demo và công việc tiếp theo
 
 Giải nén gói NetPolGuard-Demo-RQ1-RQ2-RQ3-1812.zip. Chạy Demo-RQ1.cmd để xem phân loại, Demo-RQ2.cmd để xem ca TeaStore và Demo-RQ3.cmd để xem kết quả trước và sau sửa. Đây là phát lại dữ liệu đã lưu.
 
-Ưu tiên rà soát nhãn và đo thêm 72 cặp để hoàn thành lịch năm vòng S2 quy mô vừa. Thiết kế nghiên cứu đặt mục tiêu mười lần lặp cho mỗi cấu hình. Bộ 20 ca độc lập ứng dụng, phần mở rộng Train Ticket và mười đề xuất sửa lỗi mới chỉ được đối chiếu tĩnh, còn cần xác minh trên cụm.
+Ưu tiên rà soát nhãn và đo thêm 72 cặp để hoàn thành lịch năm vòng S2 quy mô vừa. Thiết kế nghiên cứu đặt mục tiêu mười lần lặp cho mỗi cấu hình. Phần mở rộng Train Ticket và chín ca sửa lỗi còn lại cần được xác minh trên cụm.
 
 ## Nguồn kiểm tra
 
 - [Nhãn và 180 cặp RQ1](rq1-replay.md) · [S1 theo từng ứng dụng](ec2-case-statistics.md)
 - [Ca minh họa ở dòng đầu](s2-matched-r1.csv) · [Thời gian kiểm tra chung](s2-medium-r1.md) · [Danh tính mạng](s2-endpoint-identity.csv)
-- [20 ca độc lập ứng dụng](rq2-synthetic.md) · [Kết quả sửa lỗi](rq3-history.md) · [Mười đề xuất chờ xác minh](rq3-sandbox.md)
+- [20 ca độc lập ứng dụng](rq2-synthetic.md) · [Kết quả sửa lỗi](rq3-history.md) · [Kiểm chứng bản vá TeaStore](rq3-sandbox.md)
 
 Chạy `python -m scripts.s2_app_medians` từ gốc kho mã để tính lại bảng. Mỗi cặp có mức giảm bằng 100 × (thời gian toàn ma trận − thời gian S2) / thời gian toàn ma trận. Mỗi dòng đầu ra ghi quy mô, vòng, ứng dụng, hai trung vị thời gian tính bằng giây và trung vị của chín tỷ lệ. Khoảng ở quy mô nhỏ là giá trị thấp nhất và cao nhất trong năm trung vị.
