@@ -1,8 +1,5 @@
 name: Full matrix confirmation on kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/scope-retry.yml]
   workflow_dispatch:
     inputs:
       scenario:
@@ -17,9 +14,9 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: ${{ fromJSON(contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'revision') && '["tea"]' || '["single","split"]') }}
+        layout: ${{ fromJSON(contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'warning') && '["tea"]' || '["single","split"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ (inputs.scenario || 'revision') == 'tea-patch' && 90 || inputs.scenario == 'recommender' && 65 || 20 }}
+    timeout-minutes: ${{ (inputs.scenario || 'warning') == 'tea-patch' && 90 || inputs.scenario == 'recommender' && 65 || 20 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -75,7 +72,7 @@ jobs:
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-          SCENARIO: ${{ inputs.scenario || 'revision' }}
+          SCENARIO: ${{ inputs.scenario || 'warning' }}
         run: |
           if [ "$SCENARIO" = revision ]; then
             python -m scripts.intent_revision_trial "$LAYOUT" evidence/trial "$KUBECONFIG"

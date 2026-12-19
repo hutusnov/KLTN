@@ -122,3 +122,7 @@ Khi xóa một quy tắc của teastore-recommender, [ca kiểm chứng trên ki
 ### RQ3 – Bản vá khớp TAM nhưng chưa khôi phục mọi quyền ban đầu
 
 [Thử nghiệm TeaStore trên kind](rq3-history.md#đối-chiếu-phạm-vi-bản-vá-trên-kubernetes) xác nhận bản vá theo quy tắc khôi phục 21/21 quan hệ đã khai báo. Năm kết nối ngoài TAM được phép ở trạng thái nền vẫn bị chặn sau sửa. Khi trả về chính sách nền, cả năm hoạt động trở lại. Đây là một ca kiểm tra phạm vi, chưa đánh giá mô hình sinh bản vá.
+
+### Đối chứng khi đổi yêu cầu kết nối
+
+[Chuyển cổng TCP 8080 sang 8081](intent-reference.md#khi-yêu-cầu-kết-nối-thay-đổi) trên hai cụm kind cho cùng kết quả. Khi chỉ đổi TAM hoặc chỉ đổi chính sách, hệ thống phát hiện một quan hệ thừa quyền và một quan hệ thiếu quyền. Khi cả hai cùng cập nhật, cả 9 quan hệ đều khớp. S2 kiểm tra đủ 9 quan hệ khi TAM thay đổi. Tách riêng 16 lượt này khỏi số liệu EC2.

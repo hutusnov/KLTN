@@ -29,3 +29,25 @@ python -m scripts.compare_intent_reference archives result.json small/out recove
 ```
 
 Chương trình kiểm tra SHA-256 của hai gói, đối chiếu cấu hình đã phân tích với từng ca, dựng lại OAM từ bằng chứng, yêu cầu các cặp Pod của mỗi quan hệ cho cùng kết quả rồi mới thay chuẩn so sánh. [Kết quả từng ca](intent-reference.json) lưu mã lượt đo của từng ứng dụng và chênh lệch theo TAM, nền, cấu hình mới và so sánh tĩnh giữa cấu hình mới với TAM. Không gọi cụm trong bước này.
+
+## Khi yêu cầu kết nối thay đổi
+
+Giả sử nhóm phát triển duyệt việc chuyển kết nối từ client đến beta từ TCP 8080 sang TCP 8081. Bảy quan hệ còn lại giữ nguyên. Nếu chỉ so với trạng thái trước, việc chuyển đúng cổng vẫn tạo ra hai khác biệt. TAM cho biết khác biệt nào phù hợp với yêu cầu đang áp dụng.
+
+| TAM | Cổng chính sách cho phép | TCP 8080 | TCP 8081 |
+|---|---|---|---|
+| Cũ | 8080 | Khớp | Khớp |
+| Mới | 8080 | Thừa quyền | Thiếu quyền |
+| Cũ | 8081 | Thiếu quyền | Thừa quyền |
+| Mới | 8081 | Khớp | Khớp |
+
+[Lượt chạy 50509485882](https://github.com/hutusnov/KLTN/actions/runs/50509485882) tại 9b3c4e60 dùng hai cụm kind đơn nút, Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi cách bố trí (chung hoặc tách không gian tên) có tám lượt gồm kiểm tra khi mở kết nối, xác nhận nền, hai chiến lược với TAM mới trước và sau chuyển cổng, kiểm tra chính sách mới với TAM cũ và khôi phục nền. Thứ tự hai chiến lược đảo giữa hai cụm. Tổng cộng 16 lượt × 9 quan hệ = 144 lần thăm dò, mỗi quan hệ thử một lần, giới hạn một giây.
+
+Cả hai cách bố trí cho kết quả như bảng. Trong cả bốn lượt S2, thay đổi TAM khiến bộ lập kế hoạch kiểm tra đủ 9/9 quan hệ (`tam-changed`), nên mức giảm số lần thăm dò là 0%. Hai lượt khôi phục đều khớp. Đây là tình huống tổng hợp riêng, không cộng vào 18 ca EC2. Kết quả phụ thuộc vào việc người khai báo cập nhật đúng TAM.
+
+[Thông số, mã lượt và SHA-256](intent-revision-runtime.json). Sau khi giải nén từng gói vào thư mục tương ứng, kiểm tra lại bằng các lệnh sau.
+
+```text
+python -m scripts.intent_revision_trial single single/trial
+python -m scripts.intent_revision_trial split split/trial
+```
