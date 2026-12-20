@@ -40,3 +40,11 @@ Phép tính này chỉ loại bớt quan sát đã thu thập. S2 chọn quan h�
 Khi lấy danh sách Pod rồi đọc lại từng Pod để xác minh chủ sở hữu, chương trình kiểm tra thêm trạng thái Running, điều kiện Ready, địa chỉ IP và số lần khởi động lại của từng container. Bước này dùng chính phản hồi đọc Pod hiện có. Nếu một replica thiếu hoặc thay đổi, lần kiểm tra danh sách đó không hợp lệ. Khi chờ sẵn sàng, chương trình có thể thử lại trong thời hạn cấu hình. Không coi thay đổi của Pod là bằng chứng bị chính sách chặn.
 
 Các ca trong `test_second_replica_changes_between_list_and_get` dùng phản hồi Kubernetes mô phỏng. Chạy `python -m unittest discover -s tests -p test_runtime_integration.py` với PYTHONPATH gồm src và thư mục gốc. Kiểm tra tại các thời điểm đọc không loại trừ mọi thay đổi thoáng qua giữa hai lần đọc. Phần bổ sung này chưa được dùng trong bảy lượt thực nghiệm đã lưu.
+
+### Chạy lại với hai replica nguồn sau khi bổ sung kiểm tra Pod
+
+[Lượt 50649908936](https://github.com/hutusnov/KLTN/actions/runs/50649908936) tại c8af5cb7 dùng lại tám tệp đầu vào giống từng byte với [lượt 50638240547](https://github.com/hutusnov/KLTN/actions/runs/50638240547). Hai replica nguồn nằm trên hai nút làm việc của cùng cụm kind. Khi một nguồn bị chặn còn nguồn kia vẫn kết nối được, S2 và toàn ma trận cùng báo thiếu quyền từ frontend tới API. Khi mở thêm quyền cho nguồn ngoài, cả hai cùng báo thừa quyền. Cấu hình chuẩn và hai lần khôi phục đều khớp.
+
+Mỗi lượt gồm năm lần toàn ma trận và hai lần S2, tổng cộng 28 phép thử chính, 140 phép đối chứng và 28 Pod thăm dò đã kiểm tra dọn dẹp. Kết quả theo nút và phân loại giống nhau giữa hai phiên bản. Lượt mới kiểm tra hoạt động trên cụm ổn định. Chưa chủ động gây khởi động lại hoặc đổi IP giữa hai lần đọc. Không cộng lượt xác minh này vào bảy lượt gốc.
+
+Giải nén NetPolGuard-Replica-Guard-50649908936.zip rồi chạy `python -m scripts.replay_replica_guard raw guard-new.json`, thay raw bằng thư mục chứa hai ZIP. [Kết quả](replica-guard.json) lưu mã băm, hai phiên bản và kết quả chung của từng giai đoạn.
