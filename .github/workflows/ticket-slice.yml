@@ -1,5 +1,8 @@
 name: Train Ticket service slice
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: ['.github/workflows/ticket-slice.yml']
   workflow_dispatch:
     inputs:
       profile:
@@ -7,7 +10,7 @@ on:
         options: [web, database, fares, wide, confirmation]
         default: web
       first:
-        description: Ignored for confirmation, which always runs S2 first
+        description: First command in the paired comparison
         type: choice
         options: [reference, selected]
         default: reference
@@ -19,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: ${{ fromJSON((inputs.profile == 'confirmation') && '["equivalent-peer","price-equivalent","price-wide"]' || inputs.profile == 'wide' && '["price-wide"]' || inputs.profile == 'fares' && '["price-peer","train-extra","price-equivalent"]' || inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
+        layout: ${{ fromJSON((github.event_name == 'push' || inputs.profile == 'confirmation') && '["equivalent-peer","price-equivalent","price-wide"]' || inputs.profile == 'wide' && '["price-wide"]' || inputs.profile == 'fares' && '["price-peer","train-extra","price-equivalent"]' || inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -76,12 +79,12 @@ jobs:
       - name: Check Train Ticket service connectivity and probe isolation
         env:
           PYTHONPATH: src:.
-          FIRST: ${{ inputs.first }}
+          FIRST: ${{ inputs.first || 'reference' }}
           CASE: ${{ matrix.layout }}
-          CONFIRM: ${{ inputs.profile == 'confirmation' }}
+          CONFIRM: ${{ github.event_name == 'push' || inputs.profile == 'confirmation' }}
         run: |
           if [[ "$CONFIRM" == true ]]; then
-            python -m scripts.ticket_confirmation "$CASE" evidence/trial "$KUBECONFIG"
+            python -m scripts.ticket_confirmation "$CASE" evidence/trial "$KUBECONFIG" "$FIRST"
           else
             python -m scripts.run_ticket_slice "$CASE" evidence/trial "$KUBECONFIG" "$FIRST"
           fi

@@ -1,6 +1,6 @@
 import unittest
 from pathlib import Path
-from scripts.ticket_confirmation import CASES, ConfirmTrial, decision, inputs, steps
+from scripts.ticket_confirmation import CASES, ConfirmTrial, decision, inputs, steps, ordered
 
 
 class ConfirmTests(unittest.TestCase):
@@ -25,3 +25,9 @@ class ConfirmTests(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--selection-rule")+1], "relation-endpoints-v1")
         self.assertEqual(cmd[cmd.index("--output")+1], "output")
         self.assertNotIn("--confirm-partial", cmd)
+
+    def test_confirmation_order(self):
+        self.assertEqual(ordered("reference", 2, 1), (1, 2))
+        self.assertEqual(ordered("selected", 2, 1), (2, 1))
+        with self.assertRaises(ValueError):
+            ordered("unknown", 2, 1)

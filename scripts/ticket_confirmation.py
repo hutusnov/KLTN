@@ -18,6 +18,11 @@ def decision(case):
     return dict(selectedExitCode=3, confirmed=True, exitCode=0, finalReport="full/report.json", sameContext=True)
 
 
+def ordered(first, gate, reference):
+    check(first in ("selected", "reference"), "Unexpected first strategy")
+    return (gate, reference) if first == "selected" else (reference, gate)
+
+
 def audit(root, case):
     files = inputs(case)
     seq = list(steps(files))
@@ -58,7 +63,7 @@ def audit(root, case):
     reference = read(root / "reference/synthetic.time.json")
     last = 0
     for t in (read(root / "open/synthetic.time.json"), read(root / "baseline/synthetic.time.json"),
-              clock, reference, read(root / "restore/synthetic.time.json")):
+              *ordered(info.get("first", "selected"), clock, reference), read(root / "restore/synthetic.time.json")):
         check(last <= t["start"] < t["end"] and abs(t["end"] - t["start"] - t["elapsed"]) < 0.1, "Timing")
         last = t["end"]
     return dict(run=info, decision=expected, attempts=counts, gateSeconds=clock["elapsed"],
@@ -67,7 +72,15 @@ def audit(root, case):
 
 
 class ConfirmTrial(TicketTrial):
-    def run_gate(self, seq):
+    def confirm(self, seq):
+        cmd = self.probe_command(seq[3], self.root / "confirmation") + ["--confirm-partial"]
+        start, tick = time.time(), time.monotonic()
+        with (self.root / "confirmation.log").open("x") as log:
+            code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
+        save(self.root / "confirmation.time.json", dict(start=start, end=time.time(),
+             elapsed=time.monotonic()-tick, exit=code, cmd=cmd))
+
+    def run_gate(self, seq, first):
         self.preflight()
         for step in seq[:2]:
             self.transition(step)
@@ -75,28 +88,26 @@ class ConfirmTrial(TicketTrial):
             check(set(labels.values()) == {"match"}, "Baseline")
         try:
             self.transition(seq[2])
-            cmd = self.probe_command(seq[3], self.root / "confirmation") + ["--confirm-partial"]
-            start, tick = time.time(), time.monotonic()
-            with (self.root / "confirmation.log").open("x") as log:
-                code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
-            save(self.root / "confirmation.time.json", dict(start=start, end=time.time(),
-                 elapsed=time.monotonic()-tick, exit=code, cmd=cmd))
-            self.transition(seq[3])
-            self.probe(seq[2])
+            for i, run in enumerate(ordered(first, lambda: self.confirm(seq), lambda: self.probe(seq[2]))):
+                if i:
+                    self.transition(seq[3])
+                run()
         finally:
             self.transition(seq[4])
             self.probe(seq[4])
 
 
 if __name__ == "__main__":
-    case, output, config = sys.argv[1:]
+    case, output, config, *order = sys.argv[1:]
+    first, = order or ["selected"]
+    ordered(first, None, None)
     decision(case)
     root = Path(output)
     root.mkdir()
     files = inputs(case)
     for key, obj in files.items():
         save(root / (key + ".json"), obj)
-    save(root / "run.json", dict(case=case, config=CONFIG, started=time.time(),
+    save(root / "run.json", dict(case=case, first=first, config=CONFIG, started=time.time(),
          commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()))
-    ConfirmTrial(root, files, Path(config).resolve(strict=True)).run_gate(list(steps(files)))
+    ConfirmTrial(root, files, Path(config).resolve(strict=True)).run_gate(list(steps(files)), first)
     save(root / "verified.json", audit(root, case))
