@@ -261,3 +261,26 @@ $env:PYTHONPATH = 'src;.'
 python -m scripts.ticket_fare_replay raw fares-new.json
 python -m unittest discover -s tests -p test_ticket_fares.py
 ~~~
+
+### Phạm vi ảnh hưởng khi khôi phục đủ dịch vụ
+
+[Đối chiếu NP-Guard](ticket-projection-extended.json) giữ nguyên tám lượt trước và bổ sung sáu lượt ở nhóm giá vé và tàu. Với từng lượt, chương trình kiểm tra TAM và hai bộ tài nguyên trước, sau thay đổi trong hồ sơ gốc. Hai nhóm web và giá vé mỗi nhóm có 13 quan hệ, trùng ba quan hệ nên chỉ bao phủ 23 quan hệ khác nhau. Trong cả 14 lượt kể cả hai lượt cơ sở dữ liệu, dự đoán trong phạm vi từng cấu hình trùng với sai lệch quan sát bằng toàn ma trận của cấu hình đó.
+
+| Ca bổ sung | Quan sát trên cụm rút gọn ở cả hai thứ tự | Dự đoán thêm trong TAM 216 quan hệ |
+|---|---|---|
+| price-peer | Thiếu quyền r003 | Thiếu quyền r014 |
+| train-extra | Thừa quyền r205 | Không có |
+| price-equivalent | Không có sai lệch | Không có |
+
+Cả r003 và r014 đều yêu cầu kết nối tới ts-price-service qua TCP 16579. Cụm rút gọn có nguồn ts-admin-basic-info-service của r003 nhưng thiếu nguồn ts-basic-service của r014. Vì vậy, chưa thể tính r014 là lỗi S2 bỏ sót. Cần bổ sung nguồn này, kiểm tra cấu hình chuẩn rồi lặp lại cùng thay đổi với cả hai chiến lược. Chưa chạy đủ 216 quan hệ trên cụm.
+
+Để tái lập, giữ nguyên tám thư mục đầu vào của lệnh ticket_projection ở trên, dùng thư mục đầu ra mới rồi nối thêm sáu đường dẫn theo thứ tự dưới đây. Mỗi đường dẫn trỏ tới thư mục trial sau giải nén.
+
+~~~powershell
+$extra = foreach ($run in '50642984717','50641534152') {
+    foreach ($case in 'price-peer','train-extra','price-equivalent') {
+        "raw/ticket-$case-$run-1/trial"
+    }
+}
+python -m scripts.ticket_projection path/to/netpolicy.exe extended-output config/trial station/trial reference/peer-mismatch/trial reference/extra-peer/trial reference/equivalent-peer/trial selected/peer-mismatch/trial selected/extra-peer/trial selected/equivalent-peer/trial @extra
+~~~

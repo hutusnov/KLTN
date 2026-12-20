@@ -8,7 +8,7 @@ from scripts.audit_ticket_slice import audit
 from scripts.compare_npguard_ticket import analyzer, digest
 from scripts.rq3_rule_delta import classify
 from scripts.replay_rq1_ec2 import score, metrics
-from scripts.run_ticket_slice import SOURCE, WEB, inputs, read, check, save
+from scripts.run_ticket_slice import SOURCE, WEB, FARES, inputs, read, check, save
 
 DOCS = Path(__file__).resolve().parents[1] / "docs/experiments"
 
@@ -45,6 +45,16 @@ def permission_delta(tam, baseline, changed, predicted):
     return summary
 
 
+def check_subset(full, tam):
+    names = {w["id"] for w in tam["workloads"]}
+    for field, subset in (
+        ("workloads", [w for w in full["workloads"] if w["id"] in names]),
+        ("relations", [r for r in full["relations"] if {r["source"], r["destination"]} <= names]),
+    ):
+        check(sorted(tam[field], key=lambda x: x["id"]) == sorted(subset, key=lambda x: x["id"]),
+              "TAM projection " + field)
+
+
 def run(binary, out, roots):
     sha = sha256(binary.read_bytes()).hexdigest()
     check(sha == read(DOCS / "npguard-ticket.json")["binarySha256"], "Binary mismatch")
@@ -56,11 +66,17 @@ def run(binary, out, roots):
     baseline, drift = predict(binary, out, cache, full, common + base)
     check(not drift and len(full["relations"]) == 216, "Full baseline")
     rows = []
-    for case, folder in zip(["config", "station", *WEB, *WEB], roots, strict=True):
+    groups = {"database": ["config", "station"], "webReferenceFirst": WEB, "webSelectedFirst": WEB}
+    if len(roots) == 14:
+        groups.update(fareReferenceFirst=FARES, fareSelectedFirst=FARES)
+    cases = [case for group in groups.values() for case in group]
+    for case, folder in zip(cases, roots, strict=True):
         evidence = audit(folder, case)
         files = inputs(case)
+        for key in ("before", "after", "tam"):
+            check(read(folder / (key + ".json")) == files[key], "Archived input mismatch: " + key)
         tam = files["tam"]
-        check(all(r in full["relations"] for r in tam["relations"]), "TAM projection")
+        check_subset(full, tam)
         before = files["before"]["items"]
         after = files["after"]["items"]
         (old, new), = [(a, b) for a, b in zip(before, after, strict=True) if a != b]
@@ -81,9 +97,11 @@ def run(binary, out, roots):
                          predicted=predicted, observed=observed, counts=counts,
                          outsideSlice={k: v for k, v in complete.items() if k not in ids}))
     totals = {}
-    for name, group in (("database", rows[:2]), ("webReferenceFirst", rows[2:5]),
-                        ("webSelectedFirst", rows[5:])):
-        check(all(r["first"] == ("selected" if name == "webSelectedFirst" else "reference")
+    offset = 0
+    for name, cohort in groups.items():
+        group = rows[offset:offset + len(cohort)]
+        offset += len(cohort)
+        check(all(r["first"] == ("selected" if name.endswith("SelectedFirst") else "reference")
                   for r in group), "Wrong run order")
         counts = Counter()
         for row in group:

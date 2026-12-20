@@ -1,5 +1,6 @@
+from copy import deepcopy
 import unittest
-from scripts.ticket_projection import permission_delta, project_labels
+from scripts.ticket_projection import check_subset, permission_delta, project_labels
 
 
 class ProjectionTests(unittest.TestCase):
@@ -19,3 +20,14 @@ class ProjectionTests(unittest.TestCase):
             permission_delta(self.tam, self.grants, [], {"r": "over-permission"})
         with self.assertRaises(ValueError):
             project_labels(self.tam, {"unknown": "over-permission"})
+
+    def test_identifiers_alone_do_not_prove_projection(self):
+        check_subset(self.tam, self.tam)
+        for field, key, value in (("relations", "port", 81), ("relations", "id", "new"),
+                                  ("workloads", "labels", {"role": "changed"})):
+            changed = deepcopy(self.tam)
+            changed[field][0][key] = value
+            with self.assertRaisesRegex(ValueError, "TAM projection"):
+                check_subset(self.tam, changed)
+        with self.assertRaisesRegex(ValueError, "TAM projection"):
+            check_subset(self.tam, dict(self.tam, relations=[]))
