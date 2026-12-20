@@ -53,7 +53,7 @@ python -m unittest discover -s tests -p test_s2_worker_requests.py
 | EC2 nhỏ, 90 cặp | 1.710 | 315 |
 | EC2 vừa, 18 cặp | 810 | 99 |
 
-Cả 3.009 lượt tạo Pod thăm dò đều khớp vị trí nguồn và có bản ghi xóa thành công. Đây là số lượt cộng dồn, khác với số Pod tồn tại đồng thời và số lần thử TCP. Trong các lượt kind, nguồn đều ở cùng một nút trong từng bố trí dù đích có thể ở nút khác. Chưa có bằng chứng thực nghiệm cho trường hợp các bản sao nguồn phân bố trên nhiều nút. Không dùng kết quả này để xác nhận sức chứa cụm quy mô lớn.
+Cả 3.009 lượt tạo Pod thăm dò đều khớp vị trí nguồn và có bản ghi xóa thành công. Đây là số lượt cộng dồn, khác với số Pod tồn tại đồng thời và số lần thử TCP. Trong các lượt kind, nguồn đều ở cùng một nút trong từng bố trí dù đích có thể ở nút khác. Nhóm đã kiểm tra riêng [hai bản sao nguồn trên hai nút](multinode.md#hai-bản-sao-nguồn-nằm-trên-hai-nút) ở lượt tiếp theo. Không dùng kết quả này để xác nhận sức chứa cụm quy mô lớn.
 
 Đặt các thư mục multinode-<mã lượt>/trial dưới thư mục cha truyền vào đầu tiên, sau đó dùng các thư mục đã giải nén của 108 cặp S2 theo thứ tự dưới đây. Tệp kết quả phải chưa tồn tại.
 

@@ -159,3 +159,24 @@ python -m unittest discover -s tests -p test_selector_cli.py
 ~~~
 
 Hai lần đọc không tạo ảnh chụp nguyên tử của cụm. Thay đổi sau lần đọc thứ hai hoặc thay đổi rồi quay về giá trị ban đầu giữa hai lần đọc vẫn có thể không được phát hiện. Đây là kiểm thử mã, không cộng vào số lượt kind hay EC2 đã đo.
+
+## Hai bản sao nguồn nằm trên hai nút
+
+[Lượt 50635787116](https://github.com/hutusnov/KLTN/actions/runs/50635787116) tại 4c563e9d ngày 20/12/2026 dùng kind 0.28.0, Kubernetes 1.33.0 và Cilium 1.18.3. Một nút điều khiển và ba nút làm việc dùng chung máy chạy GitHub Actions. Hai bản sao frontend ở nút A và B, một API ở B. Nguồn đối chứng và nguồn ngoài ở A. Mỗi giai đoạn có ba quan hệ TAM, bốn lần thử TCP chính, mỗi lần thử đúng một lần với thời hạn hai giây và năm phép đối chứng. Ba Pod thăm dò ở A và một ở B. Đối chiếu UID, nút, danh tính Cilium và việc thu hồi đủ 20 lượt Pod thăm dò.
+
+| Giai đoạn | frontend A đến API B | frontend B đến API B | Sai lệch so với TAM |
+|---|---|---|---|
+| Chính sách nền | Kết nối được | Kết nối được | Không |
+| Chặn frontend | Hết thời gian chờ | Hết thời gian chờ | Thiếu quyền ở frontend-to-api |
+| Khôi phục | Kết nối được | Kết nối được | Không |
+| Mở cho nguồn ngoài | Kết nối được | Kết nối được | Thừa quyền ở outsider-to-api |
+| Khôi phục | Kết nối được | Kết nối được | Không |
+
+[Phát lại năm giai đoạn](multinode-spread-source.json) khớp cả 20 lần thử chính và 100 phép đối chứng. Hai lần hết thời gian chờ thuộc cùng một quan hệ. Kết luận thiếu quyền dựa trên đối chứng hợp lệ và phép đo trước, sau thay đổi. Chưa thử trường hợp chỉ một bản sao nguồn bị chặn. Đây là lượt toàn ma trận trên ứng dụng mô phỏng, tách khỏi 108 cặp EC2 và tập 457 báo cáo trước đó.
+
+Chọn spread_source trong placement-kind, tắt các tùy chọn khác. ZIP placement-50635787116-1 có SHA-256 7a43e9c8adbebd4c3c875b32a5811396947017697422e408fbff32be500a5865. Từ gốc kho, thay evidence bằng thư mục giải nén và dùng tên đầu ra mới.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.audit_multinode evidence/trial/inputs evidence/trial source-replay-new.json
+~~~

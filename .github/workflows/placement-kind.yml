@@ -1,8 +1,5 @@
 name: Pod placement on disposable kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: ['.github/workflows/placement-kind.yml']
   workflow_dispatch:
     inputs:
       spread_source:
@@ -95,7 +92,7 @@ jobs:
           PYTHONPATH: src:.
           GUARD: ${{ inputs.guard }}
           ONE_API: ${{ inputs.one_api }}
-          SPREAD_SOURCE: ${{ github.event_name == 'push' || inputs.spread_source }}
+          SPREAD_SOURCE: ${{ inputs.spread_source }}
           SPREAD: ${{ inputs.spread }}
         run: |
           set -euo pipefail
