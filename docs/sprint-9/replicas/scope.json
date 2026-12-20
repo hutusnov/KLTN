@@ -1,0 +1,797 @@
+{
+  "50627749355": {
+    "sha256": "bc1e52e342072f4b3c9c365a8b15128cc129b349c1c8e1f00f2bb0a290eeea21",
+    "layout": "spread-api",
+    "workers": [
+      "npg-synthetic-worker",
+      "npg-synthetic-worker2"
+    ],
+    "mainAttempts": 30,
+    "controls": 150,
+    "stages": {
+      "baseline": {
+        "runId": "29871f6c4ef44c6bb1e89d70d4e1ce22",
+        "startedAt": "2026-12-20T12:56:17.584648+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      },
+      "blocked": {
+        "runId": "4290d0a01cb64eccb8a305c912991867",
+        "startedAt": "2026-12-20T12:58:42.558621+00:00",
+        "full": {
+          "frontend-to-api": "under-permission"
+        },
+        "byReplica": {
+          "A": {
+            "frontend-to-api": "under-permission"
+          },
+          "B": {
+            "frontend-to-api": "under-permission"
+          }
+        },
+        "plannerInput": {
+          "frontend": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "frontend",
+                "pod-template-hash": "7bf67b5856"
+              },
+              "namespace": "npg-remediation-spread-api"
+            }
+          ],
+          "outsider": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "outsider",
+                "pod-template-hash": "56cc8f99d9"
+              },
+              "namespace": "npg-remediation-spread-api"
+            }
+          ],
+          "control": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "control",
+                "pod-template-hash": "6b896bbff9"
+              },
+              "namespace": "npg-remediation-spread-api"
+            }
+          ],
+          "api": [
+            {
+              "node": "npg-synthetic-worker2",
+              "labels": {
+                "app": "api",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-spread-api"
+            },
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "api",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-spread-api"
+            }
+          ]
+        },
+        "offlinePlans": {
+          "template": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "both": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "A": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "B": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "noAPI": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": "missing-live-workload",
+            "outsideSelection": []
+          }
+        }
+      },
+      "restored-blocked": {
+        "runId": "f508c2e945c94a95a6d2ef75f3c3ed2d",
+        "startedAt": "2026-12-20T13:00:43.871413+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      },
+      "open": {
+        "runId": "3884fc3cb16a42a3a19bedf7a1aad8ed",
+        "startedAt": "2026-12-20T13:02:37.158063+00:00",
+        "full": {
+          "outsider-to-api": "over-permission"
+        },
+        "byReplica": {
+          "A": {
+            "outsider-to-api": "over-permission"
+          },
+          "B": {
+            "outsider-to-api": "over-permission"
+          }
+        },
+        "plannerInput": {
+          "frontend": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "frontend",
+                "pod-template-hash": "7bf67b5856"
+              },
+              "namespace": "npg-remediation-spread-api"
+            }
+          ],
+          "outsider": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "outsider",
+                "pod-template-hash": "56cc8f99d9"
+              },
+              "namespace": "npg-remediation-spread-api"
+            }
+          ],
+          "control": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "control",
+                "pod-template-hash": "6b896bbff9"
+              },
+              "namespace": "npg-remediation-spread-api"
+            }
+          ],
+          "api": [
+            {
+              "node": "npg-synthetic-worker2",
+              "labels": {
+                "app": "api",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-spread-api"
+            },
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "api",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-spread-api"
+            }
+          ]
+        },
+        "offlinePlans": {
+          "template": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "both": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "A": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "B": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "noAPI": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": "missing-live-workload",
+            "outsideSelection": []
+          }
+        }
+      },
+      "restored-open": {
+        "runId": "fcef34b87e6049ef8f5c154ea84066ed",
+        "startedAt": "2026-12-20T13:04:25.469604+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      }
+    }
+  },
+  "50629282661": {
+    "sha256": "d5fd55990884a9415d0bf3463840cad5b09aa341d49bdf6b07e954729c1679dc",
+    "layout": "one-api",
+    "workers": [
+      "npg-synthetic-worker",
+      "npg-synthetic-worker2"
+    ],
+    "mainAttempts": 30,
+    "controls": 150,
+    "stages": {
+      "baseline": {
+        "runId": "64777279c13545f39ea10e612720185e",
+        "startedAt": "2026-12-20T13:11:51.323503+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      },
+      "blocked": {
+        "runId": "3f37151273a74f58829d85ef2a604484",
+        "startedAt": "2026-12-20T13:13:25.469752+00:00",
+        "full": {
+          "frontend-to-api": "under-permission"
+        },
+        "byReplica": {
+          "A": {},
+          "B": {
+            "frontend-to-api": "under-permission"
+          }
+        },
+        "plannerInput": {
+          "frontend": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "frontend",
+                "pod-template-hash": "7bf67b5856"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "outsider": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "outsider",
+                "pod-template-hash": "56cc8f99d9"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "control": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "control",
+                "pod-template-hash": "6b896bbff9"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "api": [
+            {
+              "node": "npg-synthetic-worker2",
+              "labels": {
+                "app": "api",
+                "netpolguard.io/replica": "b",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-one-api"
+            },
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "api",
+                "netpolguard.io/replica": "a",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ]
+        },
+        "offlinePlans": {
+          "template": {
+            "selected": [],
+            "fallback": null,
+            "outsideSelection": [
+              "frontend-to-api"
+            ]
+          },
+          "both": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "A": {
+            "selected": [],
+            "fallback": null,
+            "outsideSelection": [
+              "frontend-to-api"
+            ]
+          },
+          "B": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "noAPI": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": "missing-live-workload",
+            "outsideSelection": []
+          }
+        }
+      },
+      "restored-blocked": {
+        "runId": "0d82740702b540c9ba5b630ee9ac91e5",
+        "startedAt": "2026-12-20T13:14:44.636211+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      },
+      "open": {
+        "runId": "e2b2b4940c9d4243ba0849254fc4b2ab",
+        "startedAt": "2026-12-20T13:16:02.794331+00:00",
+        "full": {
+          "outsider-to-api": "over-permission"
+        },
+        "byReplica": {
+          "A": {},
+          "B": {
+            "outsider-to-api": "over-permission"
+          }
+        },
+        "plannerInput": {
+          "frontend": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "frontend",
+                "pod-template-hash": "7bf67b5856"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "outsider": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "outsider",
+                "pod-template-hash": "56cc8f99d9"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "control": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "control",
+                "pod-template-hash": "6b896bbff9"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "api": [
+            {
+              "node": "npg-synthetic-worker2",
+              "labels": {
+                "app": "api",
+                "netpolguard.io/replica": "b",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-one-api"
+            },
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "api",
+                "netpolguard.io/replica": "a",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ]
+        },
+        "offlinePlans": {
+          "template": {
+            "selected": [],
+            "fallback": null,
+            "outsideSelection": [
+              "outsider-to-api"
+            ]
+          },
+          "both": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "A": {
+            "selected": [],
+            "fallback": null,
+            "outsideSelection": [
+              "outsider-to-api"
+            ]
+          },
+          "B": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "noAPI": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": "missing-live-workload",
+            "outsideSelection": []
+          }
+        }
+      },
+      "restored-open": {
+        "runId": "4c84857bb54140c999c50fc08f923c26",
+        "startedAt": "2026-12-20T13:17:18.946034+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      }
+    }
+  },
+  "50630682402": {
+    "sha256": "96bbcc1fb9be903fb731a6d697d9bcb132d49039f5d8faed3823e7aa5317c9f4",
+    "layout": "one-api",
+    "workers": [
+      "npg-synthetic-worker",
+      "npg-synthetic-worker2"
+    ],
+    "mainAttempts": 30,
+    "controls": 150,
+    "stages": {
+      "baseline": {
+        "runId": "35a743baf2a843148596aca89cf411bd",
+        "startedAt": "2026-12-20T13:25:24.087027+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      },
+      "blocked": {
+        "runId": "eec48ba4a10c48f383faab359a24f3a3",
+        "startedAt": "2026-12-20T13:27:09.287228+00:00",
+        "full": {
+          "frontend-to-api": "under-permission"
+        },
+        "byReplica": {
+          "A": {},
+          "B": {
+            "frontend-to-api": "under-permission"
+          }
+        },
+        "plannerInput": {
+          "frontend": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "frontend",
+                "pod-template-hash": "7bf67b5856"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "outsider": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "outsider",
+                "pod-template-hash": "56cc8f99d9"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "control": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "control",
+                "pod-template-hash": "6b896bbff9"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "api": [
+            {
+              "node": "npg-synthetic-worker2",
+              "labels": {
+                "app": "api",
+                "netpolguard.io/replica": "b",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-one-api"
+            },
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "api",
+                "netpolguard.io/replica": "a",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ]
+        },
+        "offlinePlans": {
+          "template": {
+            "selected": [],
+            "fallback": null,
+            "outsideSelection": [
+              "frontend-to-api"
+            ]
+          },
+          "both": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "A": {
+            "selected": [],
+            "fallback": null,
+            "outsideSelection": [
+              "frontend-to-api"
+            ]
+          },
+          "B": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "noAPI": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": "missing-live-workload",
+            "outsideSelection": []
+          }
+        },
+        "measuredGuard": {
+          "selected": [],
+          "missing": [
+            "control-to-api",
+            "frontend-to-api",
+            "outsider-to-api"
+          ],
+          "exitCode": 3,
+          "guardSeconds": 0.947906494140625,
+          "fullSeconds": 81.06019186973572
+        }
+      },
+      "restored-blocked": {
+        "runId": "502c7a7d1b4146629af282b62454d1d3",
+        "startedAt": "2026-12-20T13:28:30.498193+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      },
+      "open": {
+        "runId": "991ab532cfdc4c9ba54a27b466f5dbd0",
+        "startedAt": "2026-12-20T13:29:51.694108+00:00",
+        "full": {
+          "outsider-to-api": "over-permission"
+        },
+        "byReplica": {
+          "A": {},
+          "B": {
+            "outsider-to-api": "over-permission"
+          }
+        },
+        "plannerInput": {
+          "frontend": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "frontend",
+                "pod-template-hash": "7bf67b5856"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "outsider": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "outsider",
+                "pod-template-hash": "56cc8f99d9"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "control": [
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "control",
+                "pod-template-hash": "6b896bbff9"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ],
+          "api": [
+            {
+              "node": "npg-synthetic-worker2",
+              "labels": {
+                "app": "api",
+                "netpolguard.io/replica": "b",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-one-api"
+            },
+            {
+              "node": "npg-synthetic-worker",
+              "labels": {
+                "app": "api",
+                "netpolguard.io/replica": "a",
+                "pod-template-hash": "fd7fb97c7"
+              },
+              "namespace": "npg-remediation-one-api"
+            }
+          ]
+        },
+        "offlinePlans": {
+          "template": {
+            "selected": [],
+            "fallback": null,
+            "outsideSelection": [
+              "outsider-to-api"
+            ]
+          },
+          "both": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "A": {
+            "selected": [],
+            "fallback": null,
+            "outsideSelection": [
+              "outsider-to-api"
+            ]
+          },
+          "B": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": null,
+            "outsideSelection": []
+          },
+          "noAPI": {
+            "selected": [
+              "control-to-api",
+              "frontend-to-api",
+              "outsider-to-api"
+            ],
+            "fallback": "missing-live-workload",
+            "outsideSelection": []
+          }
+        },
+        "measuredGuard": {
+          "selected": [],
+          "missing": [
+            "control-to-api",
+            "frontend-to-api",
+            "outsider-to-api"
+          ],
+          "exitCode": 3,
+          "guardSeconds": 1.0472168922424316,
+          "fullSeconds": 77.95949959754944
+        }
+      },
+      "restored-open": {
+        "runId": "e2540586c9604525ad1cd0c459ead158",
+        "startedAt": "2026-12-20T13:31:09.794170+00:00",
+        "full": {},
+        "byReplica": {
+          "A": {},
+          "B": {}
+        }
+      }
+    }
+  }
+}

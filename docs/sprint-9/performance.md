@@ -26,3 +26,7 @@ S1 trên TeaStore quy mô vừa vẫn phải thực hiện 356 trong 473 lần t
 Trong [108 cặp S2](../experiments/s2-decisions.json), 96 lượt sai lệch có ở nhánh đầy đủ đều được phát hiện. S2 chỉ đo 216/5.184 lượt quan hệ. Với 12 lượt đối chứng, nhánh chọn lọc thiếu dữ liệu để kết luận toàn ứng dụng đạt. Khi cần xác nhận toàn TAM, phải đo bổ sung phạm vi bỏ qua.
 
 Chạy `python docs/sprint-9/analyze.py phan-tich-moi.json`, đối chiếu timing và S2 với [kết quả](metrics-01.json). Dùng `python docs/sprint-9/chart.py phan-tich-moi.json hinh-moi.svg` để dựng lại hình. [Mã tính](analyze.py) đối chiếu số lần thử toàn ma trận quy mô vừa theo cấu hình [EC2](../experiments/ec2-180/pairs.csv) vì bảng giai đoạn chỉ ghi số mẫu của ứng dụng đích. Giá trị toàn cụm được kiểm tra chéo với tổng công bố. Đây là phân tích hồi cứu, không xác lập quan hệ nhân quả giữa hai chiến lược.
+
+## Phụ lục kiểm tra theo bản sao
+
+[Độ nhạy của S2 với nhãn Pod](replicas/README.md) đối chiếu 30 kế hoạch ngoại tuyến với ba lượt kind. Khi chỉ một bản sao sai quyền, kiểm tra phạm vi rỗng phát hiện thiếu quan hệ và yêu cầu đo toàn ma trận.
