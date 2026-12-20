@@ -1,6 +1,7 @@
 """Offline policy check against one complete runtime observation."""
 import hashlib
 import json
+import re
 
 from ..diff import compare
 from ..mutations.model import evaluate
@@ -37,12 +38,26 @@ def modeled_drift(tam, evidence, original, replacement):
     return sorted(r["id"] for r in tam["relations"] if observed[r["id"]] != r["expected"])
 
 
+def check_binding(tam, oam, proposal):
+    expected = candidate(tam, oam, proposal["before"], proposal["targetRelationId"],
+                         proposal["after"], proposal["method"], proposal["explanation"])
+    if "provenance" in proposal:
+        info = proposal["provenance"]
+        require(expected["method"] == "model-import" and isinstance(info, dict)
+                and set(info) == {"provider", "model", "digest"} and info["provider"] == "ollama-local"
+                and isinstance(info["model"], str) and info["model"].strip()
+                and isinstance(info["digest"], str) and re.fullmatch("(?:sha256:)?[a-f0-9]{64}", info["digest"]),
+                "Invalid local model metadata")
+        # The source is self-reported. Only the proposal content is checked against the observation.
+        expected["provenance"] = info
+    require(expected == proposal, "Proposal binding mismatch")
+
+
 def assess(tam, oam, evidence, proposal):
     require(all(isinstance(x, dict) for x in (tam, oam, evidence, proposal)), "Expected object inputs")
     before, after = proposal["before"], proposal["after"]
     target = proposal["targetRelationId"]
-    require(candidate(tam, oam, before, target, after, proposal["method"],
-                      proposal["explanation"]) == proposal, "Proposal binding mismatch")
+    check_binding(tam, oam, proposal)
     require(evidence["status"] == "complete" and evidence["inventoryStable"] is True,
             "Incomplete or unstable observation")
     selection = evidence["selection"]

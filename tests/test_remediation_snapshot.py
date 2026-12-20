@@ -77,3 +77,28 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(screens[key]['newAlerts'], [])
             if missing:
                 self.assertEqual(screens[key]['status'], 'rejected')
+
+
+class LocalBindingTests(unittest.TestCase):
+    def test_only_local_metadata_can_extend_candidate(self):
+        from unittest.mock import patch
+        from netpolguard.remediation.snapshot import check_binding
+
+        original = dict(method="model-import", before={}, after={}, targetRelationId="r1",
+                        explanation="repair", oamSha256="original", humanReviewRequired=True)
+        info = dict(provider="ollama-local", model="test:1b", digest="a" * 64)
+        proposed = dict(original, provenance=info)
+        with patch("netpolguard.remediation.snapshot.candidate", side_effect=lambda *a: dict(original)):
+            check_binding({}, {}, proposed)
+            check_binding({}, {}, original)
+            for extra in (None, {}, dict(info, verified=True), dict(info, digest="bad"),
+                          dict(info, provider="remote"), dict(info, model=" ")):
+                with self.assertRaisesRegex(ValueError, "metadata"):
+                    check_binding({}, {}, dict(original, provenance=extra))
+            for edit in (dict(oamSha256="changed"), dict(humanReviewRequired=False),
+                         dict(after={"extra": True}), dict(verified=True)):
+                with self.assertRaisesRegex(ValueError, "binding"):
+                    check_binding({}, {}, dict(proposed, **edit))
+            original["method"] = "rule-based"
+            with self.assertRaisesRegex(ValueError, "metadata"):
+                check_binding({}, {}, dict(original, provenance=info))

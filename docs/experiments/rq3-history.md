@@ -389,3 +389,19 @@ python -m scripts.tea_patch_trial patch/trial --catalog
 ```
 
 Bước đầu dựng lại bảy phương án. Bước sau kiểm tra mã băm chính sách được chọn, cấu hình ứng dụng và bằng chứng của từng lượt. Để đo mới, chọn catalog-patch trong quy trình Full matrix confirmation on kind.
+
+## Đối chiếu đề xuất cục bộ với đúng lượt quan sát
+
+Tệp do lệnh local tạo có thêm trường provenance. Lệnh screen kiểm tra định dạng ba trường provider, model và digest cho đề xuất model-import. Các trường này do bên sinh đề xuất khai báo, chưa chứng minh nguồn gốc mô hình. Nội dung bản vá, yêu cầu người duyệt và liên kết với TAM, OAM vẫn phải khớp.
+
+Ở hai ca blocked và open, OAM dùng để sinh đề xuất nằm trong gói 44039653230. OAM đo lại khi xác minh ở gói 44660099443 có mã băm khác. Khi dùng đúng đầu vào, [cả bốn đề xuất](rq3-original-screens.json) của hai phương pháp đều đạt bước sàng lọc ngoại tuyến. Dùng OAM đo lại để thay thế OAM gốc khiến cả hai đề xuất mô hình bị từ chối. Kết quả phát lại không tăng số lượt suy luận hay xác minh trên cụm.
+
+```text
+python -m scripts.replay_rq3_same_input ../../NetPolGuard-Demo-RQ3-1712/data screens-new.json --evidence-root ../../KLTN/results/remediation-runtime-20261117-44039653230/aws-lab-44039653230-1/evidence/runtime/remediation
+```
+
+### Bộ đầu vào nhiều nguồn
+
+[Bảng kê](rq3-group-inputs.json) ghi mã băm của năm tệp mỗi ca. Tạo lại từ hai gói 50497948753 và 50513193296 đã giải nén bằng `python -m scripts.rq3_group_inputs tea/trial catalog/trial group-inputs`. Gói NetPolGuard-RQ3-group-inputs-937228e3.zip không chứa lời giải theo quy tắc.
+
+Yêu cầu phiên bản ingress-semantics-v3 nêu một quan hệ trọng tâm (r008 TeaStore hoặc r006 Online Boutique) và toàn bộ 21 hoặc 27 kỳ vọng. Mô hình không nhận danh sách đầy đủ các sai lệch đã quan sát. Phương pháp gộp quy tắc dùng các mã quan hệ đã biết. Hai phương pháp cùng nguồn quan sát nhưng khác lượng thông tin được cung cấp. Chỉ dùng hai ca này để khảo sát khả năng khôi phục nhiều quan hệ. Chưa chạy mô hình trên hai ca, chưa thể so sánh tỷ lệ thành công. Độ dài yêu cầu 10.757 và 12.340 ký tự thỏa giới hạn đầu vào cục bộ, chưa xác nhận số token thực tế.
