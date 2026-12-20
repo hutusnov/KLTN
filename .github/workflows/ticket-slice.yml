@@ -1,8 +1,5 @@
 name: Train Ticket service slice
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: ['.github/workflows/ticket-slice.yml']
   workflow_dispatch:
     inputs:
       profile:
@@ -21,8 +18,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        order: ${{ fromJSON(github.event_name == 'push' && '["reference","selected"]' || format('["{0}"]', inputs.first)) }}
-        layout: ${{ fromJSON((github.event_name == 'push' || inputs.profile == 'wide') && '["price-wide"]' || inputs.profile == 'fares' && '["price-peer","train-extra","price-equivalent"]' || inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
+        layout: ${{ fromJSON(inputs.profile == 'wide' && '["price-wide"]' || inputs.profile == 'fares' && '["price-peer","train-extra","price-equivalent"]' || inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -79,7 +75,7 @@ jobs:
       - name: Check Train Ticket service connectivity and probe isolation
         env:
           PYTHONPATH: src:.
-          FIRST: ${{ matrix.order }}
+          FIRST: ${{ inputs.first }}
           CASE: ${{ matrix.layout }}
         run: python -m scripts.run_ticket_slice "$CASE" evidence/trial "$KUBECONFIG" "$FIRST"
       - name: Record status and remove cluster
@@ -91,6 +87,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: ticket-${{ matrix.layout }}-${{ matrix.order }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ticket-${{ matrix.layout }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           retention-days: 14

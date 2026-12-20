@@ -272,7 +272,7 @@ python -m unittest discover -s tests -p test_ticket_fares.py
 | train-extra | Thừa quyền r205 | Không có |
 | price-equivalent | Không có sai lệch | Không có |
 
-Cả r003 và r014 đều yêu cầu kết nối tới ts-price-service qua TCP 16579. Cụm rút gọn có nguồn ts-admin-basic-info-service của r003 nhưng thiếu nguồn ts-basic-service của r014. Vì vậy, chưa thể tính r014 là lỗi S2 bỏ sót. Cần bổ sung nguồn này, kiểm tra cấu hình chuẩn rồi lặp lại cùng thay đổi với cả hai chiến lược. Chưa chạy đủ 216 quan hệ trên cụm.
+Cả r003 và r014 đều yêu cầu kết nối tới ts-price-service qua TCP 16579. Cụm rút gọn có nguồn ts-admin-basic-info-service của r003 nhưng thiếu nguồn ts-basic-service của r014. Vì vậy, chưa thể tính r014 là lỗi S2 bỏ sót. Thử nghiệm tiếp theo bổ sung nguồn này và giữ nguyên thay đổi chính sách. Chưa chạy đủ 216 quan hệ trên cụm.
 
 Để tái lập, giữ nguyên tám thư mục đầu vào của lệnh ticket_projection ở trên, dùng thư mục đầu ra mới rồi nối thêm sáu đường dẫn theo thứ tự dưới đây. Mỗi đường dẫn trỏ tới thư mục trial sau giải nén.
 
@@ -284,3 +284,16 @@ $extra = foreach ($run in '50642984717','50641534152') {
 }
 python -m scripts.ticket_projection path/to/netpolicy.exe extended-output config/trial station/trial reference/peer-mismatch/trial reference/extra-peer/trial reference/equivalent-peer/trial selected/peer-mismatch/trial selected/extra-peer/trial selected/equivalent-peer/trial @extra
 ~~~
+
+### Kiểm chứng r014 khi bổ sung ts-basic-service
+
+[Lượt 50645625007](https://github.com/hutusnov/KLTN/actions/runs/50645625007) tại `9a278afa` chạy trên hai cụm kind một nút độc lập, Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi cụm có bảy Deployment ứng dụng và ba Deployment hỗ trợ. So với price-peer, cấu hình price-wide thêm một Deployment, chính sách chuẩn tương ứng và bốn quan hệ r014, r017, r118, r160. Thay đổi ở app-ts-price-service giữ nguyên. S2 chọn r003, r014, r133 và r191.
+
+| Thứ tự | Toàn ma trận (17 lần thử, 7 Pod thăm dò) | S2 (4 lần thử, 5 Pod thăm dò) | Sai lệch cả hai cùng phát hiện |
+|---|---:|---:|---|
+| Toàn ma trận trước | 80,78 giây | 40,06 giây | Thiếu quyền r003 và r014 |
+| S2 trước | 84,24 giây | 41,60 giây | Thiếu quyền r003 và r014 |
+
+Cả hai cụm đều đạt khi mở kết nối, áp chính sách chuẩn và khôi phục. Sau thay đổi, cả hai chiến lược trả mã 1 đúng dự kiến. S2 giảm 13/17 lần thử (76,47%). Thời gian trong bảng chỉ tính từng lần chạy chiến lược. Hai lần đảo thứ tự trên một ca chưa đủ để suy rộng mức giảm thời gian cho Train Ticket. Kết quả xác nhận dự đoán về r014 trong cấu hình 17 quan hệ. Không gộp số liệu với đợt EC2 hoặc coi đây là phép đo toàn bộ ứng dụng.
+
+[Tệp kết quả](ticket-wide.json) lưu cấu hình, mã băm và từng giai đoạn. Đặt hai ZIP theo mẫu `NetPolGuard-TrainTicket-verified-ticket-price-wide-{reference|selected}-50645625007-1.zip` trong archives, giải nén từng ZIP vào raw theo tên gói GitHub bắt đầu bằng ticket-price-wide. Chạy `python -m scripts.ticket_wide_replay raw archives wide-new.json` với PYTHONPATH như trên.
