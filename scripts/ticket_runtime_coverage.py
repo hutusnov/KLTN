@@ -1,4 +1,5 @@
 """Audit unique relation coverage separately from repeated paired measurements."""
+from statistics import median
 from collections import Counter
 from pathlib import Path
 import sys
@@ -46,6 +47,43 @@ def summarize(rows, tam):
                 coverage={k: [full[k], selected[k], drift[k]] for k in sorted(full)})
 
 
+def timing(root, stage):
+    path = root / stage
+    clock = read(path / "synthetic.time.json")
+    evidence = read(path / "synthetic/evidence.json")
+    wall, window = clock["elapsed"], evidence["stageSeconds"]["probeWindow"]
+    cmd = clock["cmd"]
+    strategy = "full-matrix" if stage == "reference" else "change-aware"
+    check(cmd[cmd.index("--strategy") + 1] == strategy, "Wrong strategy")
+    check(0 < window <= wall and abs(clock["end"] - clock["start"] - wall) < 0.1
+          and abs(window - evidence["durationSeconds"]) < 0.01, "Invalid timing")
+    return dict(command=wall, probeWindow=window)
+
+
+def reductions(rows, field):
+    full = [row["reference"][field] for row in rows]
+    selected = [row["s2"][field] for row in rows]
+    retry = sum(a for a, row in zip(full, rows) if row["selectedExit"] == 3)
+    return dict(referenceSeconds=sum(full), selectedSeconds=sum(selected),
+                medianPairReductionPct=median(100 * (1 - b / a) for a, b in zip(full, selected)),
+                totalReductionPct=100 * (1 - sum(selected) / sum(full)),
+                hypotheticalExtraSeconds=retry,
+                hypotheticalConfirmedReductionPct=100 * (1 - (sum(selected) + retry) / sum(full)))
+
+
+def timing_summary(rows):
+    groups = {"all": rows, "fault": [r for r in rows if r["drift"]],
+              "control": [r for r in rows if not r["drift"]]}
+    for size in sorted({len(r["full"]) for r in rows}):
+        groups[str(size)] = [r for r in rows if len(r["full"]) == size]
+    paired = {r["case"] for r in rows if r["first"] == "reference"} & {
+        r["case"] for r in rows if r["first"] == "selected"}
+    for order in ("reference", "selected"):
+        groups[order + "FirstPaired"] = [r for r in rows if r["first"] == order and r["case"] in paired]
+    return {key: dict(pairs=len(group), command=reductions(group, "command"),
+                      probeWindow=reductions(group, "probeWindow")) for key, group in groups.items() if group}
+
+
 def replay(parent):
     tam = read(SOURCE / "tam.json")
     expected = read(DOCS / "ticket-projection-extended.json")["cases"]
@@ -72,8 +110,9 @@ def replay(parent):
             check(drift == ref["observed"], "Reference replay")
         rows.append(dict(run=run, case=case, first=order, commit=result["commit"],
                          full=full, selected=selected, drift=drift,
+                         reference=timing(root, "reference"), s2=timing(root, "selected"),
                          selectedExit=stages["selected"]["exitCode"]))
-    return dict(summary=summarize(rows, tam), trials=rows)
+    return dict(summary=summarize(rows, tam), timing=timing_summary(rows), trials=rows)
 
 
 if __name__ == "__main__":

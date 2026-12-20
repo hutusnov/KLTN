@@ -1,5 +1,5 @@
 import unittest
-from scripts.ticket_runtime_coverage import summarize
+from scripts.ticket_runtime_coverage import reductions, summarize
 
 
 class TicketCoverageTests(unittest.TestCase):
@@ -21,3 +21,13 @@ class TicketCoverageTests(unittest.TestCase):
                      [dict(self.row, full=["a", "d"])], [dict(self.row, selectedExit=0, drift={})]):
             with self.assertRaises(ValueError):
                 summarize(rows, self.tam)
+
+    def test_total_is_weighted_and_only_inconclusive_pairs_retry(self):
+        rows = [dict(reference={"command": a}, s2={"command": b}, selectedExit=rc)
+                for a, b, rc in [(10, 9, 3), (90, 9, 1)]]
+        result = reductions(rows, "command")
+        self.assertAlmostEqual(result["medianPairReductionPct"], 50)
+        self.assertAlmostEqual(result["totalReductionPct"], 82)
+        self.assertEqual(result["hypotheticalExtraSeconds"], 10)
+        self.assertAlmostEqual(result["hypotheticalConfirmedReductionPct"], 72)
+        self.assertAlmostEqual(reductions(rows[:1], "command")["hypotheticalConfirmedReductionPct"], -90)

@@ -311,3 +311,16 @@ Cả hai cụm đều đạt khi mở kết nối, áp chính sách chuẩn và 
 Hai chiến lược cùng ghi nhận 14 lượt sai lệch trên bảy quan hệ khác nhau trong 12 cặp gây lỗi. Bốn cặp đối chứng còn lại có toàn ma trận đạt nhưng S2 trả mã 3 do chưa đủ bằng chứng. Nếu chạy lại toàn ma trận cho bốn cặp này, cần thêm 52 lần thử, đưa tổng dự kiến lên 94 thay vì 42. Đây là phép tính từ kích thước từng TAM, chưa đo thời gian chạy lại. Mức giảm số lần thử tương ứng là 53,47% sau khi tính bước xác nhận giả định và 79,21% nếu chỉ tính S2. Các tỷ lệ này phụ thuộc vào tỷ trọng ca đối chứng.
 
 Còn 189 quan hệ chưa được đo trong 16 cặp này. Không dùng tỷ lệ phát hiện trên bảy quan hệ có sai lệch để kết luận về toàn bộ 216 quan hệ. Để tái lập, giải nén các gói vào thư mục raw theo tên trong hàm trials của [chương trình tổng hợp](../../scripts/ticket_runtime_coverage.py), chạy `python -m scripts.ticket_runtime_coverage raw coverage-new.json`. Mỗi dòng coverage ghi lần lượt số lượt toàn ma trận, số lượt S2 và số lượt ghi nhận sai lệch.
+
+### RQ2 theo thời gian của 16 cặp đo
+
+| Khoảng đo | Toàn ma trận | S2 | Mức giảm theo tổng | Trung vị mức giảm từng cặp |
+|---|---:|---:|---:|---:|
+| Lệnh kiểm thử | 1.138,76 giây | 528,97 giây | 53,55% | 52,42% |
+| Riêng giai đoạn thăm dò | 659,17 giây | 179,05 giây | 72,84% | 73,02% |
+
+Thời gian lệnh lấy từ `synthetic.time.json`, gồm cả chuẩn bị và dọn Pod thăm dò. Khoảng `stageSeconds.probeWindow` trong `synthetic/evidence.json` nằm trong thời gian lệnh. Cả hai đều loại thời gian dựng cụm, triển khai ứng dụng, kiểm tra cấu hình chuẩn và hoàn tác. Tổng thời gian là tổng các lệnh riêng, kể cả khi các cụm chạy song song.
+
+Với mỗi cặp, lấy thời gian toàn ma trận trừ thời gian S2 rồi chia cho thời gian toàn ma trận. Trung vị của 16 tỷ lệ này cho mỗi cặp trọng số như nhau. Mức giảm theo tổng dành trọng số lớn hơn cho cặp có thời gian toàn ma trận dài hơn. Trong bảy ca có đảo thứ tự, trung vị mức giảm thời gian lệnh là 52,66% khi chạy toàn ma trận trước và 53,19% khi chạy S2 trước. Hai ca cơ sở dữ liệu chỉ chạy một thứ tự nên được loại khỏi phép so sánh này.
+
+**Chi phí xác nhận giả định.** Nếu mỗi lượt S2 trả mã 3 phải chạy lại toàn ma trận, lấy thời gian toàn ma trận cùng cặp làm ước lượng cho lần chạy thêm. Bốn lượt cần thêm khoảng 293,86 giây. Tổng thời gian lệnh ước tính là 822,83 giây, giảm 27,74%. Riêng bốn lượt đối chứng, chạy cả hai bước sẽ lâu hơn khoảng 44,73% so với chỉ chạy toàn ma trận. Do đó, tỷ lệ thay đổi không gây sai lệch trong thực tế ảnh hưởng đến lợi ích của S2. Chưa đo trực tiếp quy trình xác nhận nối tiếp này.
