@@ -1,8 +1,5 @@
 name: S2 endpoint confirmation on kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: ['.github/workflows/confirmation-kind.yml']
   workflow_dispatch:
 permissions:
   contents: read
