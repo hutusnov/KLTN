@@ -353,3 +353,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Không tái lập được' }
 python -c "import json,sys,pathlib; d=pathlib.Path(sys.argv[1]); read=lambda n:json.loads((d/n).read_bytes()); sys.exit(read('replay.json') != read('expected.json'))" $raw
 if ($LASTEXITCODE -ne 0) { throw 'Kết quả khác bản lưu' }
 ~~~
+
+### Kiểm tra S2 có phụ thuộc vào tên ứng dụng hay không
+
+Từ 16 cặp đo, nhóm lấy nhãn Pod và không gian tên đã lưu, thay đồng bộ tên tài nguyên, mã định danh, khóa và giá trị nhãn trong TAM, Deployment và NetworkPolicy. Nhóm đảo thứ tự tài nguyên, quan hệ và danh sách Pod, giữ nguyên cổng, giao thức và quyền kỳ vọng. Sau khi quy đổi mã định danh về bản gốc, S2 chọn cùng tập quan hệ trong cả 16 lượt. Phân tích tĩnh dự đoán cùng các sai lệch đã quan sát trong từng cấu hình. Chương trình dừng nếu bộ lập kế hoạch phải chuyển về toàn ma trận do thiếu đầu vào.
+
+[Phép thử trên TAM gốc](ticket-rename.json) lặp lại cùng thay đổi chính sách trên 216 quan hệ, dùng nhãn từ mẫu Deployment. Ở ca train-extra, S2 chọn 6 quan hệ trên cấu hình đầy đủ so với 3 trên cấu hình rút gọn. Ở ca price-peer, S2 chọn 4 thay vì 3 và dự đoán thêm r014. Khi nhóm triển khai thêm ts-basic-service trong ca price-wide, cả hai chiến lược đã xác nhận r014.
+
+Kết quả cho thấy đổi tên đồng bộ không làm thay đổi lựa chọn ở các đầu vào đã xét. Phạm vi vẫn phụ thuộc vào cấu trúc liên kết của ứng dụng. Không triển khai các tài nguyên đã đổi tên, không kiểm tra phân giải DNS và không suy ra thời gian chạy của 216 quan hệ. Để tái lập sau khi giải nén gói 16 cặp, chạy `python -m scripts.ticket_rename $raw rename-new.json` từ thư mục gốc kho mã có [chương trình đối chiếu](../../scripts/ticket_rename.py).
