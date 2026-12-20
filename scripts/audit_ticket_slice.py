@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 from scripts.replay_synthetic_lab import replay
-from scripts.run_ticket_slice import CONFIG, WEB, check, inputs, read, save
+from scripts.run_ticket_slice import CONFIG, WEB, FARES, check, inputs, read, save
 
 
 def audit(root, case):
@@ -15,7 +15,7 @@ def audit(root, case):
     check(version == "v1.33.0" and len(cluster["nodes"]["items"]) == 1 and ":v1.18.3@" in image, image)
     result = replay(root, "single", "ticket-" + case)
     check(not result["staticVsFull"] and result["referenceDrift"] == result["selectedDrift"]
-          and len(result["referenceDrift"]) == int(case != "equivalent-peer"), "Unexpected drift")
+          and len(result["referenceDrift"]) == int(case not in ("equivalent-peer", "price-equivalent")), "Unexpected drift")
     size = len(inputs(case)["tam"]["relations"])
     stages = {}
     end = 0
@@ -30,10 +30,10 @@ def audit(root, case):
         end = time["end"]
         check(all(x["deleted"] for x in ev["cleanup"]) and len(ev["cleanup"]) ==
               ev["safetyBudget"]["probePods"] > 0, "Cleanup")
-        check(len(ev["samples"]) == (2 if stage == "selected" else size), stage)
+        check(len(ev["samples"]) == (len(inputs(case)["plan"]["selected"]) if stage == "selected" else size), stage)
         expected = 0
         if stage in ("reference", "selected"):
-            expected = (3 if stage == "selected" else 0) if case == "equivalent-peer" else 1
+            expected = (3 if stage == "selected" else 0) if case in ("equivalent-peer", "price-equivalent") else 1
         check(time["exit"] == expected, stage)
         stages[stage] = dict(seconds=time["elapsed"], exitCode=time["exit"],
                              attempts=len(ev["samples"]), probePods=len(ev["cleanup"]))
@@ -43,7 +43,7 @@ def audit(root, case):
 
 if __name__ == "__main__":
     *roots, out = map(Path, sys.argv[1:])
-    cases = list(WEB) if len(roots) == 3 else ["config", "station"]
+    cases = list(FARES) if roots and read(roots[0] / "run.json")["case"] in FARES else list(WEB) if len(roots) == 3 else ["config", "station"]
     result = {name: audit(root, name) for name, root in zip(cases, roots, strict=True)}
     check(len({v["commit"] for v in result.values()}) == 1, "Commit mismatch")
     save(out, result)

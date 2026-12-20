@@ -60,7 +60,54 @@ def web_inputs(case):
     return files
 
 
+FARES = {"price-peer": ("ts-price-service", "r003", "under-permission"),
+         "train-extra": ("ts-train-service", "r205", "over-permission"),
+         "price-equivalent": ("ts-price-service", None, None)}
+
+
+def fare_inputs(case):
+    target, rid, label = FARES[case]
+    apps = {ADMIN, "ts-ui-dashboard", "ts-price-service", "ts-price-mongo", "ts-train-service", "ts-train-mongo"}
+    names = apps | (NAMES - APPS)
+    tam = read(SOURCE / "tam.json")
+    tam["metadata"] = dict(name="ticket-fares", revision="fares-1")
+    tam["workloads"] = [w for w in tam["workloads"] if w["id"] in names]
+    tam["relations"] = [r for r in tam["relations"] if {r["source"], r["destination"]} <= names]
+    check(len(tam["relations"]) == 13, "Fare scope changed")
+    files = inputs("config")
+    files["tam"], files["open_tam"] = tam, deepcopy(tam)
+    for r in files["open_tam"]["relations"]:
+        r["expected"] = "allow"
+    objects = [o for o in read(SOURCE / "app.json")["items"]
+               if o["kind"] == "Service" or o["metadata"]["name"] in names]
+    policies = [o for o in read(SOURCE / "baseline.json")["items"] if o["metadata"]["name"][4:] in apps]
+    check(len(objects) == 77 and len(policies) == 6, "Fare resources changed")
+    for stage in ("opened", "before"):
+        ns = files[stage]["items"][0]
+        controls = [o for o in files[stage]["items"] if o["kind"] == "NetworkPolicy"
+                    and not o["metadata"]["name"].startswith("app-")]
+        files[stage]["items"] = [ns, *objects, *controls]
+    before = files["before"]["items"]
+    before.extend(policies)
+    files["after"] = deepcopy(files["before"])
+    after = files["after"]["items"]
+    policy, = [x for x in after if x["metadata"]["name"] == "app-" + target]
+    rule, = policy["spec"]["ingress"]
+    check(rule["from"] == [{"podSelector": {"matchLabels": {"npg-application": "train-ticket"}}}], case)
+    if case == "price-peer":
+        rule["from"] = [{"podSelector": {"matchLabels": {"app": "ts-ui-dashboard"}}}]
+    elif case == "train-extra":
+        rule["from"].append({"podSelector": {"matchLabels": {"npg-helper": "npg-outsider"}}})
+    else:
+        rule["from"].append({"podSelector": {"matchLabels": {"app": ADMIN, "npg-application": "train-ticket"}}})
+    files["plan"] = plan_relations(tam, before, after, tam)
+    files["static_labels"] = {r["id"]: label if r["id"] == rid else "match" for r in tam["relations"]}
+    return files
+
+
 def inputs(case):
+    if case in FARES:
+        return fare_inputs(case)
     if case in WEB:
         return web_inputs(case)
     check(case in ("config", "station"), case)
