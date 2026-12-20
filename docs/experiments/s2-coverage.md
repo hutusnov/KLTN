@@ -187,3 +187,26 @@ Dữ liệu [đầu vào](s2-retry-targets.json) gồm tám ca gây lỗi và ch
 python -m scripts.s2_ci_mix mix-new.csv
 python -m unittest discover -s tests -p test_s2_ci_mix.py
 ~~~
+
+## Chi phí xác nhận theo từng cặp
+
+Nếu S2 phát hiện sai lệch, quy trình có thể từ chối thay đổi ngay. Nếu chưa phát hiện sai lệch nhưng còn quan hệ chưa đo, quy trình cần xác nhận toàn ma trận trước khi kết luận đạt. Bảng dùng thời gian chạy lệnh trên EC2. Cột S2 là số đo sàng lọc. Hai cột cuối là ước tính khi tính thêm xác nhận.
+
+| Quy mô và nhóm | Cặp | Trung vị mức giảm với S2 | Trung vị mức giảm có xác nhận | Mức giảm tổng thời gian có xác nhận |
+|---|---:|---:|---:|---:|
+| Nhỏ, năm vòng | 90 | 80,78% | 78,78% | 68,77% |
+| Có sai lệch | 80 | 80,78% | 80,78% | 79,71% |
+| Đối chứng | 10 | 80,47% | −19,53% | −19,45% |
+| Vừa, một vòng | 18 | 89,19% | 84,49% | 76,76% |
+| Có sai lệch | 16 | 89,19% | 89,19% | 87,53% |
+| Đối chứng | 2 | 89,18% | −10,82% | −10,90% |
+
+Gọi F là thời gian toàn ma trận và S là thời gian S2 của cùng một cặp. Thời gian ước tính T bằng S khi phát hiện sai lệch, bằng S + F khi cần xác nhận. Trung vị lấy trên các giá trị 100 × (F − T) / F. Mức giảm tổng dùng 100 × (ΣF − ΣT) / ΣF. Số âm biểu thị thời gian tăng. Ví dụ nếu F bằng 80 giây và S bằng 20 giây, ca đối chứng cần 100 giây, tăng 25%.
+
+Cả 12 ca đối chứng đều tốn thêm thời gian theo mô hình. Trong mỗi vòng, 16/18 ca được thiết kế để gây sai lệch nên mức giảm chung phụ thuộc mạnh vào cơ cấu ca. Không dùng kết quả này để dự báo trực tiếp hiệu quả của một dự án CI. Mô hình dùng lại F đã đo ở cùng cặp, kể cả khi đo F trước S. Chưa tính chi phí chuyển bước, dựng nền hay khôi phục. Quy mô vừa mới có một vòng nên chưa đủ cơ sở kết luận về tác động của tăng quy mô.
+
+Để tái lập từ cùng các thư mục đã giải nén, đối chiếu đầu ra với [số liệu theo nhóm](s2-confirmation-pairs.json).
+
+```powershell
+python -m scripts.s2_confirmation_pairs ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
+```

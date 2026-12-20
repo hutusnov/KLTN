@@ -52,7 +52,7 @@ def verified_costs(raw, published):
     return {(a, b): tuple(map(float, (f, s, h))) for a, b, _, f, s, h, *_ in summarize(rows)}
 
 
-def replay(scale, roots, costs, targets=False):
+def paired_rows(scale, roots, costs):
     check(audit(roots, 5 if scale == "small" else 1) ==
           read(DOCS / "s2-decisions.json")[scale], "Unexpected decision counts")
     groups = defaultdict(list)
@@ -74,6 +74,11 @@ def replay(scale, roots, costs, targets=False):
         full, selected, shared = costs[scale, number]
         for name, expected in (("full", full), ("selected", selected)):
             check(abs(sum(r[name] for r in rows) - expected) < 0.003, "Timing mismatch")
+        yield number, rows, shared
+
+
+def replay(scale, roots, costs, targets=False):
+    for number, rows, shared in paired_rows(scale, roots, costs):
         result = dict(scale=scale, round=number, **estimate(rows, shared))
         if targets:
             result["targets"] = by_target(rows)
