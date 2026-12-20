@@ -375,3 +375,17 @@ Kết quả cho thấy đổi tên đồng bộ không làm thay đổi lựa ch
 Hai ca đối chứng chậm hơn 38,52% và 48,03%. Ca price-wide phát hiện thiếu quyền ở r003 và r014, nhanh hơn 51,00%. Cả ba mã cuối trùng với toàn ma trận độc lập. Tổng số phép thử chính giảm từ 43 xuống 35, nhưng tổng thời gian lệnh tăng từ 222,71 lên 232,29 giây (4,30%). Việc giảm số phép thử chính chưa đủ để kết luận giảm thời gian CI. Thời gian lệnh bao gồm cả chuẩn bị, đối chứng và dọn Pod, loại thời gian tạo cụm, triển khai và khôi phục.
 
 Mỗi ca chỉ đo một lần, luôn chạy S2 trước. Tỷ lệ hai ca đối chứng trên ba ca do nhóm lựa chọn. Không cộng vào 16 cặp ban đầu hoặc thay thế ước lượng 27,74% cho tập khác. Để chạy mới, chọn profile confirmation trong ticket-slice.yml. Để phát lại, giải nén NetPolGuard-TrainTicket-confirm-50651637186.zip rồi chạy `python -m scripts.replay_ticket_confirmation raw confirm-new.json` với raw là thư mục chứa ba ZIP. [Kết quả](ticket-confirmation.json) gồm mã băm gốc và thời gian từng bước. Hai lệnh đo riêng và bước khôi phục đều được kiểm tra lại từ dữ liệu thăm dò.
+
+### Đảo thứ tự kiểm thử có xác nhận tự động
+
+[Lượt 50652978078](https://github.com/hutusnov/KLTN/actions/runs/50652978078) tại 057d3ef1 chạy lệnh toàn ma trận độc lập trước lệnh S2 có xác nhận. Nhóm giữ nguyên ba ca, nội dung chính sách, TAM và thông số thăm dò. Lần đầu của price-equivalent gặp HTTP 429 khi tải ảnh từ Docker Hub. Pod chưa sẵn sàng nên lượt này dừng trước phép đo. Nhóm lưu cả gói lỗi và chỉ chạy lại ca đó. Không tính lượt lỗi vào thời gian kiểm thử hoặc số sai lệch.
+
+| Ca | Toàn ma trận chạy trước | S2 có xác nhận chạy sau | Chênh lệch thời gian của S2 |
+|---|---:|---:|---:|
+| equivalent-peer | 65,99 giây | 91,32 giây | Chậm hơn 38,39% |
+| price-equivalent | 70,66 giây | 105,32 giây | Chậm hơn 49,06% |
+| price-wide | 92,69 giây | 47,11 giây | Nhanh hơn 49,17% |
+
+Ở cả hai thứ tự, hai ca đối chứng chuyển từ mã 3 sang 0 và ca thiếu quyền dừng ở mã 1. Sáu cặp hợp lệ có cùng quyết định với toàn ma trận. Tính cả hai thứ tự, số phép thử chính giảm từ 86 xuống 70, nhưng thời gian tăng từ 452,04 lên 476,04 giây (5,31%). Đây là ba ca lặp ở hai thứ tự, chưa đủ để kết luận thứ tự không ảnh hưởng đến hiệu năng. Sáu cặp đã bao gồm ba cặp của lượt 50651637186 và được báo cáo riêng với 16 cặp không bật xác nhận.
+
+Giải nén NetPolGuard-TrainTicket-confirm-6pairs-50652978078.zip rồi chạy `python -m scripts.replay_ticket_confirmation raw orders-new.json --paired` với raw là thư mục chứa cả bảy ZIP. [Kết quả](ticket-confirmation-orders.json) giữ riêng hai thứ tự và lượt bị loại.

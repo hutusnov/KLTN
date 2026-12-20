@@ -1,0 +1,257 @@
+{
+  "selectedFirst": {
+    "run": 50651637186,
+    "sha256": {
+      "equivalent-peer": "3223b49c3d6608115f0453e99646029aa98b366dc571f72ccdd2998402ebd545",
+      "price-equivalent": "ce85526024b4e68a5f17d99ac6e28c633cb29d80dd036c0bd75d6ebb79c95c9d",
+      "price-wide": "a925bab5fae0d0fb85d57a2f21d5767dedd9280274ffbd84c11819e87677d09d"
+    },
+    "cases": {
+      "equivalent-peer": {
+        "run": {
+          "case": "equivalent-peer",
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 0.2,
+            "settleSeconds": 0,
+            "readinessTimeoutSeconds": 240.0,
+            "readinessPollSeconds": 2,
+            "probeCpuLimit": "1000m"
+          },
+          "started": 1797784897.033786,
+          "commit": "0dcdaba21168995ef14485f86841fffa14b5aa69"
+        },
+        "decision": {
+          "selectedExitCode": 3,
+          "confirmed": true,
+          "exitCode": 0,
+          "finalReport": "full/report.json",
+          "sameContext": true
+        },
+        "attempts": {
+          "open": 13,
+          "baseline": 13,
+          "selected": 2,
+          "full": 13,
+          "reference": 13,
+          "restore": 13
+        },
+        "gateSeconds": 86.08471400399992,
+        "referenceSeconds": 62.14756442500004,
+        "selectedSeconds": 23.738751230999924,
+        "retrySeconds": 62.19162025200001,
+        "gateAttempts": 15,
+        "reductionPct": -38.51663343603327
+      },
+      "price-equivalent": {
+        "run": {
+          "case": "price-equivalent",
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 0.2,
+            "settleSeconds": 0,
+            "readinessTimeoutSeconds": 240.0,
+            "readinessPollSeconds": 2,
+            "probeCpuLimit": "1000m"
+          },
+          "started": 1797784901.0212834,
+          "commit": "0dcdaba21168995ef14485f86841fffa14b5aa69"
+        },
+        "decision": {
+          "selectedExitCode": 3,
+          "confirmed": true,
+          "exitCode": 0,
+          "finalReport": "full/report.json",
+          "sameContext": true
+        },
+        "attempts": {
+          "open": 13,
+          "baseline": 13,
+          "selected": 3,
+          "full": 13,
+          "reference": 13,
+          "restore": 13
+        },
+        "gateSeconds": 100.94717937999997,
+        "referenceSeconds": 68.19305503099997,
+        "selectedSeconds": 32.496655687999976,
+        "retrySeconds": 68.26958692699998,
+        "gateAttempts": 16,
+        "reductionPct": -48.03146645081418
+      },
+      "price-wide": {
+        "run": {
+          "case": "price-wide",
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 0.2,
+            "settleSeconds": 0,
+            "readinessTimeoutSeconds": 240.0,
+            "readinessPollSeconds": 2,
+            "probeCpuLimit": "1000m"
+          },
+          "started": 1797784904.2070777,
+          "commit": "0dcdaba21168995ef14485f86841fffa14b5aa69"
+        },
+        "decision": {
+          "selectedExitCode": 1,
+          "confirmed": false,
+          "exitCode": 1,
+          "finalReport": "selected/report.json"
+        },
+        "attempts": {
+          "open": 17,
+          "baseline": 17,
+          "selected": 4,
+          "reference": 17,
+          "restore": 17
+        },
+        "gateSeconds": 45.256587491000005,
+        "referenceSeconds": 92.36864661199996,
+        "selectedSeconds": 45.05590361200001,
+        "retrySeconds": null,
+        "gateAttempts": 4,
+        "reductionPct": 51.00438389976307
+      }
+    }
+  },
+  "referenceFirst": {
+    "run": 50652978078,
+    "sha256": {
+      "equivalent-peer": "fd9878fb9a6720a40f310d6c62fec9b5e5639c74d89c87bec948848832e2e596",
+      "price-equivalent": "fabcae6e6bd00d6dd40a16036f6bc6a3ae49055ec4596287a1e9d820aafc988d",
+      "price-wide": "d77c12c9f36c4d5a8ce35832cc330be0e1a0d9f7e8010d04eaa0abe869a9cef0"
+    },
+    "cases": {
+      "equivalent-peer": {
+        "run": {
+          "case": "equivalent-peer",
+          "first": "reference",
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 0.2,
+            "settleSeconds": 0,
+            "readinessTimeoutSeconds": 240.0,
+            "readinessPollSeconds": 2,
+            "probeCpuLimit": "1000m"
+          },
+          "started": 1797785648.7178133,
+          "commit": "057d3ef156ad9c095418cda4751a4f9b913b11fb"
+        },
+        "decision": {
+          "selectedExitCode": 3,
+          "confirmed": true,
+          "exitCode": 0,
+          "finalReport": "full/report.json",
+          "sameContext": true
+        },
+        "attempts": {
+          "open": 13,
+          "baseline": 13,
+          "selected": 2,
+          "full": 13,
+          "reference": 13,
+          "restore": 13
+        },
+        "gateSeconds": 91.31905625900004,
+        "referenceSeconds": 65.98516735999999,
+        "selectedSeconds": 25.881256237000002,
+        "retrySeconds": 65.296790875,
+        "gateAttempts": 15,
+        "reductionPct": -38.3933085458193
+      },
+      "price-equivalent": {
+        "run": {
+          "case": "price-equivalent",
+          "first": "reference",
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 0.2,
+            "settleSeconds": 0,
+            "readinessTimeoutSeconds": 240.0,
+            "readinessPollSeconds": 2,
+            "probeCpuLimit": "1000m"
+          },
+          "started": 1797786331.994074,
+          "commit": "057d3ef156ad9c095418cda4751a4f9b913b11fb"
+        },
+        "decision": {
+          "selectedExitCode": 3,
+          "confirmed": true,
+          "exitCode": 0,
+          "finalReport": "full/report.json",
+          "sameContext": true
+        },
+        "attempts": {
+          "open": 13,
+          "baseline": 13,
+          "selected": 3,
+          "full": 13,
+          "reference": 13,
+          "restore": 13
+        },
+        "gateSeconds": 105.31673155800001,
+        "referenceSeconds": 70.65546133500004,
+        "selectedSeconds": 33.888963676,
+        "retrySeconds": 71.243405327,
+        "gateAttempts": 16,
+        "reductionPct": -49.05674602938315
+      },
+      "price-wide": {
+        "run": {
+          "case": "price-wide",
+          "first": "reference",
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 0.2,
+            "settleSeconds": 0,
+            "readinessTimeoutSeconds": 240.0,
+            "readinessPollSeconds": 2,
+            "probeCpuLimit": "1000m"
+          },
+          "started": 1797785652.9345462,
+          "commit": "057d3ef156ad9c095418cda4751a4f9b913b11fb"
+        },
+        "decision": {
+          "selectedExitCode": 1,
+          "confirmed": false,
+          "exitCode": 1,
+          "finalReport": "selected/report.json"
+        },
+        "attempts": {
+          "open": 17,
+          "baseline": 17,
+          "selected": 4,
+          "reference": 17,
+          "restore": 17
+        },
+        "gateSeconds": 47.11413659699997,
+        "referenceSeconds": 92.68918346400005,
+        "selectedSeconds": 46.90910606600005,
+        "retrySeconds": null,
+        "gateAttempts": 4,
+        "reductionPct": 49.16975763919764
+      }
+    }
+  },
+  "totals": {
+    "gateSeconds": 476.0384052889999,
+    "referenceSeconds": 452.03907822700006,
+    "gateAttempts": 70,
+    "referenceAttempts": 86,
+    "reductionPct": -5.309126625983462
+  },
+  "excluded": {
+    "sha256": "7a16e4f13ba8f9f83cb9082819a75117378b4d71355e1b1aa62678b7b719911a",
+    "run": 50652978078,
+    "case": "price-equivalent",
+    "attempt": 1,
+    "reason": "image pull 429 before measurement"
+  }
+}
