@@ -151,3 +151,17 @@ SHA-256 của hai gói đã kiểm tra với GitHub Actions
 
 - NetPolGuard-Scope-retry-single-50575322716-1.zip `20f44a65e2505b95f5f1ffc84fbd97fc96090fa284c6c218e4e1be5c5b5ff1cb`
 - NetPolGuard-Scope-retry-split-50575322716-1.zip `50a1fe4dc256332f824c093e9460d6f7450367ca23ef832b4cdfaa895d405736`
+
+### Thời gian đối chứng khi hai ứng dụng chạy song song
+
+[Bảng 18 ca](s2-concurrent-costs.csv) dùng lại dữ liệu [vòng 1 quy mô vừa](s2-medium-r1.md). Mỗi ca toàn ma trận có 473 phép thử chính trên hai ứng dụng. Để tái lập, dùng bốn thư mục theo đúng thứ tự của bảng phân rã thời gian và một tệp đầu ra mới.
+
+~~~powershell
+python -m scripts.s2_concurrent_costs recovered/out m06/out m10/out m14/out concurrent-new.csv
+~~~
+
+Mỗi nhóm đối chứng trước hoặc sau phép thử TCP được tính từ lúc bắt đầu phép đối chứng đầu tiên đến khi kết thúc phép cuối cùng trong nhóm. Chương trình đối chiếu kết quả với bảng phân rã đã công bố và yêu cầu chênh lệch giữa các mốc quy đổi từ đồng hồ đơn điệu sang giờ thực dưới 0,1 giây. Các cột thời gian dùng đơn vị giây.
+
+Ở ca teastore/missing-rule, toàn ma trận mất 897,94 giây (branch). TeaStore đối chứng trong 610,69 giây (target), Online Boutique trong 204,94 giây (other). Hai khoảng chồng lên nhau 177,73 giây (simultaneous). Tính từ mốc gốc trước khi làm tròn, có ít nhất một ứng dụng đối chứng trong 637,89 giây (anyControl). Trong đó 76,74 giây trùng với phép thử chính của ứng dụng kia (controlDuringPrimary), còn 561,15 giây không trùng phép thử chính nào (controlWithoutPrimary).
+
+S2 chỉ đo TeaStore ở ca này, mất 177,58 giây (s2Branch), gồm 71,26 giây đối chứng (s2Control). Phân tích này giữ nguyên thời gian đo của hai chiến lược. Muốn ước tính tác động của việc bỏ đối chứng cần thí nghiệm riêng.
