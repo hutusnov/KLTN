@@ -85,6 +85,8 @@ Mỗi vòng có 16 lượt báo lỗi và 2 lượt cần chạy lại. Gọi F 
 | Nhỏ 5 | 387,23 | 68,53% | 31,70% | 19,68% |
 | Vừa 1 | 1.733,03 | 76,76% | 28,96% | 10,91% |
 
+Trước khi ước tính chi phí chạy lại, `scripts.s2_retry_cost` tính lại thời gian từ 10 đợt đo gốc và đối chiếu từng dòng với `s2-shared-costs.csv` theo thứ tự đợt. Cả 30 lượt kiểm tra ban đầu (3 lượt mỗi đợt) và 108 lượt khôi phục đều được kiểm tra riêng. Chương trình dừng nếu bảng thiếu dòng, thừa dòng hoặc sai thành phần thời gian, kể cả khi tổng không đổi. Mức giảm trong bảng là ước tính từ các lần chạy ghép cặp. Nhóm chưa đo trực tiếp toàn bộ quy trình tự động chạy lại trên 108 cặp này.
+
 Nếu S2 phát hiện lỗi thì tiết kiệm trung bình A giây so với toàn ma trận. Nếu cần chạy lại thì tốn thêm trung bình B giây, bằng thời gian S2 ở các lượt đó. Khi giữ cố định hai mức trung bình này, tỷ lệ lượt S2 báo lỗi để hòa vốn là B/(A+B). Ví dụ, ở quy mô vừa A = 771,317 giây và B = 94,472 giây. Nếu chỉ 5% lượt báo lỗi và 95% phải chạy lại, quy trình ước tính chậm hơn khoảng 51 giây mỗi lượt.
 
 Đây là phép tính hồi cứu từ thời gian từng nhánh, chưa đo quy trình chuyển tiếp tự động. Trong 12 lượt đối chứng, 6 lượt chạy S2 trước, 6 lượt chạy toàn ma trận trước. Mô hình bỏ qua chi phí chuyển tiếp và giả định thời gian chạy lại bằng thời gian toàn ma trận trong cùng cặp. Mỗi vòng chỉ có hai ca đối chứng, cùng nhóm ca được lặp lại. Không dùng ngưỡng này làm quy tắc triển khai chung. Tỷ lệ 16/18 do thiết kế thí nghiệm quyết định, không đại diện cho tần suất lỗi ở doanh nghiệp.

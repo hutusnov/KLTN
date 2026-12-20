@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.s2_retry_cost import by_target, estimate, F, S
+from scripts.s2_retry_cost import verified_costs, by_target, estimate, F, S
 
 
 class RetryCostTests(unittest.TestCase):
@@ -14,6 +14,15 @@ class RetryCostTests(unittest.TestCase):
         self.assertEqual(result["branchSavingPct"], 30)
         self.assertEqual(result["withSharedSavingPct"], 20)
         self.assertEqual(result["breakEvenRejectPct"], 20)
+
+    def test_verify_shared_components_before_summing(self):
+        row = dict(profile="small", round=1, first=0, last=17, pairs=18,
+                   baselineSeconds=10, restoredSeconds=30, fullSeconds=100, selectedSeconds=50)
+        csv_row = {k: str(v) for k, v in row.items()}
+        self.assertEqual(verified_costs([row], [csv_row]), {("small", 1): (100, 50, 40)})
+        for bad in ([], [csv_row, csv_row], [dict(csv_row, baselineSeconds="11", restoredSeconds="29")]):
+            with self.assertRaises(ValueError):
+                verified_costs([row], bad)
 
     def test_missing_controls(self):
         with self.assertRaises(ValueError):

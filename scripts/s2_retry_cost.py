@@ -8,6 +8,7 @@ from statistics import mean
 
 from scripts.s2_decisions import audit, read, check
 from scripts.s2_round_costs import summarize
+from scripts.s2_shared_costs import audit as audit_times
 
 DOCS = Path(__file__).resolve().parents[1] / "docs/experiments"
 F, S = "full-matrix", "change-aware"
@@ -44,6 +45,13 @@ def by_target(rows):
     return result
 
 
+def verified_costs(raw, published):
+    """Compare each batch before aggregating so offsetting errors cannot cancel."""
+    rows = [{k: str(v) for k, v in row.items()} for row in raw]
+    check(rows and rows == list(published), "Shared timing CSV differs from raw batches")
+    return {(a, b): tuple(map(float, (f, s, h))) for a, b, _, f, s, h, *_ in summarize(rows)}
+
+
 def replay(scale, roots, costs, targets=False):
     check(audit(roots, 5 if scale == "small" else 1) ==
           read(DOCS / "s2-decisions.json")[scale], "Unexpected decision counts")
@@ -78,7 +86,7 @@ if __name__ == "__main__":
     args = args[int(targets):]
     i = args.index("--medium")
     with (DOCS / "s2-shared-costs.csv").open(encoding="utf8") as stream:
-        costs = {(a, b): tuple(map(float, (f, s, h))) for a, b, _, f, s, h, *_ in
-                 summarize(csv.DictReader(stream))}
+        roots = list(map(Path, args[:i] + args[i+1:]))
+        costs = verified_costs(audit_times(roots), csv.DictReader(stream))
     print(json.dumps([*replay("small", list(map(Path, args[:i])), costs, targets),
                       *replay("medium", list(map(Path, args[i+1:])), costs, targets)], indent=2))
