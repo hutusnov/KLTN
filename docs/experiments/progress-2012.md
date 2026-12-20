@@ -43,3 +43,5 @@ Khi chuyển quy tắc đối chứng vào chính sách ứng dụng, bốn ca t
 **Đo ghép cặp bổ sung.** Khi giữ nguyên các Pod trong từng ca, cả bốn ca đã chọn đều chuyển từ thiếu quyền sang thừa quyền theo cách bố trí quy tắc đối chứng. Nhãn cần gắn với bộ chính sách đầy đủ, kể cả chính sách phụ trợ. [Bảng 4 cặp và 28 giai đoạn](rq1-replay.md#so-sánh-ghép-cặp-trên-cùng-các-pod).
 
 **RQ2 khi cần xác nhận.** Ước tính từ 90 cặp nhỏ và 18 cặp vừa, trung vị mức giảm thời gian chạy lệnh lần lượt là 78,78% và 84,49%. Riêng 12 ca đối chứng đều chậm hơn do phải kiểm tra toàn ma trận. Đây là mô hình từ hai lệnh đo riêng trên EC2. [Cách tính và giới hạn](s2-coverage.md#chi-phí-xác-nhận-theo-từng-cặp).
+
+**RQ3, đối chiếu bằng NP-Guard.** Trên bốn bản vá, cả hai cách sửa đều được dự đoán khôi phục 4/4 sai lệch mục tiêu có thể đối chiếu, nhưng vẫn chặn 13/13 kết nối bổ sung cùng phạm vi. Hai quan hệ cùng Deployment bị loại khỏi so sánh. [Kết quả phân tích tĩnh và giới hạn](rq3-sandbox.md#đối-chiếu-tĩnh-bốn-bản-vá-theo-nhóm-sai-lệch).

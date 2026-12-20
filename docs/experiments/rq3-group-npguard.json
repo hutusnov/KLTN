@@ -1,0 +1,265 @@
+{
+  "runtimeExecuted": false,
+  "kubernetesAcceptance": null,
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "cases": {
+    "tea": {
+      "coverage": {
+        "tam": {
+          "comparable": 20,
+          "excludedSelf": [
+            "r008"
+          ]
+        },
+        "extra": {
+          "comparable": 5,
+          "excludedSelf": []
+        }
+      },
+      "configurations": {
+        "baseline": {
+          "snapshotSha256": "3268fb6f2301f65b38017bd21456449faad36f5d652fff175b86d99b750c6709",
+          "scopes": {
+            "tam": {
+              "local": {},
+              "npguard": {},
+              "agreeOnComparable": true
+            },
+            "extra": {
+              "local": {},
+              "npguard": {},
+              "agreeOnComparable": true
+            }
+          }
+        },
+        "fault": {
+          "snapshotSha256": "cd0b528d16052d2b9a5fd3f77f08929a768a6f661ca02de83c30522b97cda3f1",
+          "scopes": {
+            "tam": {
+              "local": {
+                "r008": "under-permission",
+                "r013": "under-permission"
+              },
+              "npguard": {
+                "tea/r013": "under-permission"
+              },
+              "agreeOnComparable": true
+            },
+            "extra": {
+              "local": {
+                "extra-0": "under-permission",
+                "extra-1": "under-permission",
+                "extra-2": "under-permission",
+                "extra-3": "under-permission",
+                "extra-4": "under-permission"
+              },
+              "npguard": {
+                "tea/extra-0": "under-permission",
+                "tea/extra-1": "under-permission",
+                "tea/extra-2": "under-permission",
+                "tea/extra-3": "under-permission",
+                "tea/extra-4": "under-permission"
+              },
+              "agreeOnComparable": true
+            }
+          }
+        },
+        "model": {
+          "snapshotSha256": "80b07fcafafeec564d1275a24f2a12e3683d46f27540ebc57b23225ae2fab7df",
+          "scopes": {
+            "tam": {
+              "local": {},
+              "npguard": {},
+              "agreeOnComparable": true
+            },
+            "extra": {
+              "local": {
+                "extra-0": "under-permission",
+                "extra-1": "under-permission",
+                "extra-2": "under-permission",
+                "extra-3": "under-permission",
+                "extra-4": "under-permission"
+              },
+              "npguard": {
+                "tea/extra-0": "under-permission",
+                "tea/extra-1": "under-permission",
+                "tea/extra-2": "under-permission",
+                "tea/extra-3": "under-permission",
+                "tea/extra-4": "under-permission"
+              },
+              "agreeOnComparable": true
+            }
+          }
+        },
+        "rule": {
+          "snapshotSha256": "95632b014fea97c64fe13b8976ceaa4178254ac3cfbf28ac091acba0811d5519",
+          "scopes": {
+            "tam": {
+              "local": {},
+              "npguard": {},
+              "agreeOnComparable": true
+            },
+            "extra": {
+              "local": {
+                "extra-0": "under-permission",
+                "extra-1": "under-permission",
+                "extra-2": "under-permission",
+                "extra-3": "under-permission",
+                "extra-4": "under-permission"
+              },
+              "npguard": {
+                "tea/extra-0": "under-permission",
+                "tea/extra-1": "under-permission",
+                "tea/extra-2": "under-permission",
+                "tea/extra-3": "under-permission",
+                "tea/extra-4": "under-permission"
+              },
+              "agreeOnComparable": true
+            }
+          }
+        }
+      }
+    },
+    "catalog": {
+      "coverage": {
+        "tam": {
+          "comparable": 27,
+          "excludedSelf": []
+        },
+        "extra": {
+          "comparable": 8,
+          "excludedSelf": [
+            "extra-6"
+          ]
+        }
+      },
+      "configurations": {
+        "baseline": {
+          "snapshotSha256": "2bbea5122e08b1b6e2f9979a2cd7cd2eaec05782504d387d6fe472b4d00c3e4b",
+          "scopes": {
+            "tam": {
+              "local": {},
+              "npguard": {},
+              "agreeOnComparable": true
+            },
+            "extra": {
+              "local": {},
+              "npguard": {},
+              "agreeOnComparable": true
+            }
+          }
+        },
+        "fault": {
+          "snapshotSha256": "528e2aff4995a689121a5ee6861d636bd66809d5c2f6e3248d0afeefb1c9689c",
+          "scopes": {
+            "tam": {
+              "local": {
+                "r006": "under-permission",
+                "r012": "under-permission",
+                "r016": "under-permission"
+              },
+              "npguard": {
+                "catalog/r006": "under-permission",
+                "catalog/r012": "under-permission",
+                "catalog/r016": "under-permission"
+              },
+              "agreeOnComparable": true
+            },
+            "extra": {
+              "local": {
+                "extra-0": "under-permission",
+                "extra-1": "under-permission",
+                "extra-2": "under-permission",
+                "extra-3": "under-permission",
+                "extra-4": "under-permission",
+                "extra-5": "under-permission",
+                "extra-6": "under-permission",
+                "extra-7": "under-permission",
+                "extra-8": "under-permission"
+              },
+              "npguard": {
+                "catalog/extra-0": "under-permission",
+                "catalog/extra-1": "under-permission",
+                "catalog/extra-2": "under-permission",
+                "catalog/extra-3": "under-permission",
+                "catalog/extra-4": "under-permission",
+                "catalog/extra-5": "under-permission",
+                "catalog/extra-7": "under-permission",
+                "catalog/extra-8": "under-permission"
+              },
+              "agreeOnComparable": true
+            }
+          }
+        },
+        "model": {
+          "snapshotSha256": "1f9858a6f9112d4be72ffb43c0e558da78b8a20b65b440dd1f20396d46d00442",
+          "scopes": {
+            "tam": {
+              "local": {},
+              "npguard": {},
+              "agreeOnComparable": true
+            },
+            "extra": {
+              "local": {
+                "extra-0": "under-permission",
+                "extra-1": "under-permission",
+                "extra-2": "under-permission",
+                "extra-3": "under-permission",
+                "extra-4": "under-permission",
+                "extra-5": "under-permission",
+                "extra-6": "under-permission",
+                "extra-7": "under-permission",
+                "extra-8": "under-permission"
+              },
+              "npguard": {
+                "catalog/extra-0": "under-permission",
+                "catalog/extra-1": "under-permission",
+                "catalog/extra-2": "under-permission",
+                "catalog/extra-3": "under-permission",
+                "catalog/extra-4": "under-permission",
+                "catalog/extra-5": "under-permission",
+                "catalog/extra-7": "under-permission",
+                "catalog/extra-8": "under-permission"
+              },
+              "agreeOnComparable": true
+            }
+          }
+        },
+        "rule": {
+          "snapshotSha256": "b0b40d7cec369373d0a79b287b03a2c0f4a3687973befe67e2046c1728839e80",
+          "scopes": {
+            "tam": {
+              "local": {},
+              "npguard": {},
+              "agreeOnComparable": true
+            },
+            "extra": {
+              "local": {
+                "extra-0": "under-permission",
+                "extra-1": "under-permission",
+                "extra-2": "under-permission",
+                "extra-3": "under-permission",
+                "extra-4": "under-permission",
+                "extra-5": "under-permission",
+                "extra-6": "under-permission",
+                "extra-7": "under-permission",
+                "extra-8": "under-permission"
+              },
+              "npguard": {
+                "catalog/extra-0": "under-permission",
+                "catalog/extra-1": "under-permission",
+                "catalog/extra-2": "under-permission",
+                "catalog/extra-3": "under-permission",
+                "catalog/extra-4": "under-permission",
+                "catalog/extra-5": "under-permission",
+                "catalog/extra-7": "under-permission",
+                "catalog/extra-8": "under-permission"
+              },
+              "agreeOnComparable": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

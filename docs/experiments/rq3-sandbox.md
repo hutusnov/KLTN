@@ -99,3 +99,24 @@ python -c "from pathlib import Path; from scripts.bind_rq3_sandbox import read,r
 Lượt thứ hai dừng trước khi tạo lỗi do vượt ngưỡng 540 giây. Tệp NetPolGuard-rq3-50315862820.zip có SHA-256 09e07333651fda19f0882d9137d741e665b9cb684c4bf9ee5801b94773de3afd. Tái lập từng dòng bằng `python -m scripts.rq3_window trial/base` sau khi giải nén từng gói riêng. [Kết quả chi tiết](rq3-windows.json).
 
 Workflow dùng 1000m ở cả sáu phép đo, ngưỡng nền 1.200 giây, thời hạn mỗi lệnh thăm dò của bộ xác minh 1.800 giây, tối đa 150 phút toàn lượt. Các giới hạn này đủ cho lượt 50320021994. Khi có đầy đủ dữ liệu, chạy `python -m scripts.audit_rq3_trial trial case00` để đối chiếu sáu giai đoạn. Không ghép các lần đo thuộc hai cụm khác nhau.
+
+## Đối chiếu tĩnh bốn bản vá theo nhóm sai lệch
+
+Nhóm dùng NP-Guard để đọc tám cấu hình. Mỗi ứng dụng có cấu hình nền, cấu hình lỗi và hai cấu hình thay đúng một NetworkPolicy bằng bản vá Qwen3 hoặc bản vá theo quy tắc. Hai cách phân tích dùng cùng đầu vào. Kết quả chỉ cho biết mức nhất quán của dự đoán trên phạm vi đã xét.
+
+| Ứng dụng | Quan hệ TAM đối chiếu được | Sai lệch trong TAM khi có lỗi | Còn sai lệch trong TAM sau mỗi cách sửa | Kết nối bổ sung vẫn bị chặn sau mỗi cách sửa |
+|---|---:|---:|---:|---:|
+| TeaStore | 20/21 | 1 | 0 | 5/5 |
+| Online Boutique | 27/27 | 3 | 0 | 8/8 |
+
+Hai công cụ cho cùng tập sai lệch và cùng chiều trên các quan hệ so sánh được ở cả bốn trạng thái. Các kết nối bổ sung được phép ở cấu hình nền, bị chặn khi gây lỗi và tiếp tục bị chặn sau sửa. Chúng nằm ngoài ý định khai báo trong TAM, nên chưa thể kết luận việc chặn chúng vi phạm yêu cầu nghiệp vụ.
+
+Phép đối chiếu bỏ qua quan hệ cùng Deployment. TeaStore r008 nằm trong năm sai lệch mục tiêu và Online Boutique extra-6 nằm trong 14 kết nối bổ sung. Do đó NP-Guard chỉ đối chiếu được 4/5 sai lệch và 13/14 kết nối bổ sung. Chưa có bằng chứng Kubernetes chấp nhận bốn bản vá này hoặc xác nhận bằng thăm dò sau khi áp dụng. Không cộng vào số bản vá đã kiểm chứng.
+
+Dùng bộ đề xuất tại commit 89c41ba8501faae1449537edfa27b5e0238f3f3f của nhánh work/viet-rq3-dec20. Đặt PYTHONPATH gồm src và thư mục gốc. Lệnh sau yêu cầu thư mục đầu ra mới.
+
+```powershell
+python -m scripts.rq3_group_npguard ../npguard-compare/deps/bin/netpolicy.exe ../viet-dec20-89c41ba8/docs/sprint-8/grouped/trial ../rq3-independent-new
+```
+
+[Chi tiết và mã băm công cụ](rq3-group-npguard.json). Gói NetPolGuard-RQ3-NPGuard-4b21f7e1.zip chứa tám bộ đầu vào, đầu ra, nhật ký và bản tổng hợp. SHA-256 của gói là `e7e8f126a98da2657d46e2375879e3c1123a490f22e9b1275ef23b739fe2c50c`.
