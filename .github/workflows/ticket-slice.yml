@@ -78,7 +78,7 @@ jobs:
       - name: Check Train Ticket service connectivity and probe isolation
         env:
           PYTHONPATH: src:.
-          FIRST: ${{ inputs.first || 'selected' }}
+          FIRST: ${{ inputs.first || 'reference' }}
           CASE: ${{ matrix.layout }}
         run: python -m scripts.run_ticket_slice "$CASE" evidence/trial "$KUBECONFIG" "$FIRST"
       - name: Record status and remove cluster
