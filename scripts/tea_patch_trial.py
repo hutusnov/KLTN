@@ -102,6 +102,41 @@ def bind_frozen(root, files, sequence, method):
     return wrapper
 
 
+def validate_receipt(receipt, expected, start, end):
+    check(receipt["requestSha256"] == digest(expected), "Wrong applied policy")
+    check(start <= receipt["receivedAt"] <= end, "Receipt outside patch interval")
+    response = receipt["response"]
+    meta = response["metadata"]
+    check(response["apiVersion"] == expected["apiVersion"] and response["kind"] == "NetworkPolicy"
+          and all(meta[k] == expected["metadata"][k] for k in ("namespace", "name"))
+          and response["spec"] == expected["spec"], "Unexpected admitted policy")
+    check(all(isinstance(meta[k], str) and meta[k] for k in ("uid", "resourceVersion"))
+          and type(meta["generation"]) is int and meta["generation"] > 0, "Missing server metadata")
+    return dict(policySha256=digest(expected), uid=meta["uid"], resourceVersion=meta["resourceVersion"],
+                generation=meta["generation"], receivedAt=receipt["receivedAt"])
+
+
+class FrozenTrial(TeaTrial):
+    pending_policy = None
+
+    def kube(self, *args, body=None):
+        response = super().kube(*args, body=body)
+        if self.pending_policy is not None and args == ("apply", "-f", "-") and body == self.pending_policy:
+            receipt = dict(requestSha256=digest(body), receivedAt=time.time(), response=response)
+            save(self.root / "patch-apply.json", receipt)
+            validate_receipt(receipt, body, 0, receipt["receivedAt"])
+        return response
+
+    def apply_candidate(self, step, policy):
+        check(step["stage"] == "fixed", "Wrong patch phase")
+        self.pending_policy = policy
+        try:
+            self.transition(step)
+            check((self.root / "patch-apply.json").is_file(), "Missing patch response")
+        finally:
+            self.pending_policy = None
+
+
 def replay(root, catalog=False, method=None):
     files, sequence = prepare(catalog)
     check((root / "frozen.json").exists() == bool(method), "Incorrect replay mode")
@@ -139,6 +174,10 @@ def replay(root, catalog=False, method=None):
     result = dict(run=read(root / "run.json"), afterSha256=proposal["afterSha256"], stages=rows,
                   humanReviewRequired=True, method="catalog-rule" if catalog else "paired-rule")
     if method:
+        result["apiAcceptance"] = validate_receipt(
+            read(root / "patch-apply.json"), proposal["after"],
+            read(root / "reference-extra/synthetic.time.json")["end"],
+            read(root / "fixed/synthetic.time.json")["start"])
         result.update(method="frozen-" + method, proposalDigest=digest(read(root / "frozen.json")),
                       stagedSnapshot=digest(files["patched"]), newInference=False)
     return result
@@ -157,7 +196,7 @@ def execute(root, config, catalog=False, method=None, archive=None):
         save(root / (k + ".json"), v)
     save(root / "run.json", dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"],
          text=True).strip(), started=time.time(), config=CONFIG))
-    trial = TeaTrial(root, files, config)
+    trial = (FrozenTrial if method else TeaTrial)(root, files, config)
     trial.preflight()
     for step in seq[:3]:
         if step["tam"] != "extra":
@@ -172,7 +211,10 @@ def execute(root, config, catalog=False, method=None, archive=None):
         save(root / "patched.json", files["patched"])
         trial.probe(seq[4])
         try:
-            trial.transition(seq[5])
+            if method:
+                trial.apply_candidate(seq[5], proposal["after"])
+            else:
+                trial.transition(seq[5])
             trial.probe(seq[5])
             trial.probe(seq[6])
         finally:

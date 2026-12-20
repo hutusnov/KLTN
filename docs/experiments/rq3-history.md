@@ -505,3 +505,9 @@ Mỗi cặp đề xuất sửa cùng một chính sách bị mất toàn bộ qu
 Hai bản vá của mỗi ca có cùng tập quyền trong phạm vi bộ chọn nhãn chính xác và cổng nêu trên. Cách nhóm quy tắc khác nhau chưa cho thấy lợi thế về khả năng sửa lỗi. [Phân tích ngoài TAM](rq3-group-scope.json) còn dự đoán cả hai cách đều để lại 5 kết nối bị chặn ở TeaStore và 9 ở Online Boutique so với cấu hình chuẩn. Các kết nối này đã bị chặn trước khi sửa. Cần người phụ trách xác nhận quyền nào thực sự cần thiết trước khi mở rộng TAM.
 
 Để tái lập, dùng bản nguồn đề xuất tại `89c41ba8` của nhánh `work/viet-rq3-dec20` trong thư mục bên cạnh tên viet. Từ kho mã thực nghiệm với PYTHONPATH gồm src và thư mục gốc, chạy `python -m scripts.rq3_group_grants ../viet/docs/sprint-8/grouped/trial grants-new.json`. Chương trình kiểm tra mã băm của cả bốn đề xuất và đối chiếu YAML của mô hình. Kết quả không thay thế việc áp dụng bản vá và đo kết nối trên cụm cô lập.
+
+### Bằng chứng Kubernetes chấp nhận bản vá
+
+Ở lượt dùng `--frozen-method`, chương trình lưu phản hồi JSON của lệnh áp dụng đúng NetworkPolicy mục tiêu trong `trial/patch-apply.json`. Khi phát lại, chương trình kiểm tra mã băm yêu cầu, loại tài nguyên, tên, không gian tên, nội dung spec, UID, resourceVersion và generation. Phản hồi phải được ghi sau khi đo reference-extra và trước khi đo fixed. Trường apiAcceptance trong verified.json tóm tắt bằng chứng này.
+
+Nếu Kubernetes trả về spec khác bản đề xuất, lượt thử cần được rà soát kể cả khi lệnh áp dụng thành công. Việc thiếu phản hồi chưa chứng minh API từ chối. Xem thêm lỗi của lệnh và giai đoạn cuối cùng đã chạy. Một phản hồi hợp lệ cũng chưa chứng minh kết nối đã được khôi phục. Cần đối chiếu riêng fixed, fixed-extra, rollback và restore. Hai lượt lịch sử 50500956968 và 50516726071 vẫn dùng định dạng cũ. Không bổ sung phản hồi giả định cho các lượt này.
