@@ -443,3 +443,15 @@ Các kết nối ngoài TAM được chọn vì đã mất quyền khi tạo l�
 $env:PYTHONPATH = 'src;.'
 python -m scripts.rq3_group_scope group-new ../viet/docs/sprint-8/grouped/trial tea-patch/trial catalog-patch/trial scope-new.json
 ```
+
+### Đối chiếu trên lần quan sát thứ hai
+
+Trước khi thử trên cụm, nhóm cố định mã băm toàn bộ bốn đề xuất của phiên bản 00a061f9. Khi đọc lại đề xuất của mô hình, chương trình đối chiếu chính sách trong candidate.yaml với chính sách trong proposal.json. Đổi nội dung đề xuất, kể cả phần giải thích, sẽ làm phép kiểm tra dừng.
+
+[Phép kiểm tra ngoại tuyến](rq3-group-transfer.json) dùng lại dữ liệu trước sửa của hai đợt thử quy tắc. Mỗi ứng dụng có hai lần quan sát khác mã lượt và khác OAM trên cùng TAM. Nhóm giữ nguyên chính sách lỗi, nội dung bản vá và thông tin nguồn, chỉ tạo cấu trúc tạm trong bộ nhớ để đối chiếu với OAM thứ hai. Cả bốn bản đều cho cùng tập cảnh báo dự kiến được khắc phục ở hai lần quan sát. Đây vẫn là hai ca được dùng lại, không phải bốn ca mới. Phép kiểm tra không cấp quyền áp dụng, không gọi lại mô hình và không xác minh khả năng Kubernetes chấp nhận bản vá.
+
+Dùng cùng bốn thư mục với lệnh trên và chọn tên đầu ra mới.
+
+```powershell
+python -m scripts.check_group_transfer group-new ../viet/docs/sprint-8/grouped/trial tea-patch/trial catalog-patch/trial transfer-new.json
+```
