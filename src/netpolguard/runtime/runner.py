@@ -64,6 +64,9 @@ class RuntimeClient(Kubectl):
         for record in records:
             raw = self.run(['get', 'pod', record['name'], '-n', record['namespace'], '-o', 'json'])
             require(raw['metadata']['uid'] == record['uid'], 'Pod replaced during resolution')
+            require(raw['metadata'].get('labels', {}) == record['labels'],
+                    'Pod labels changed during resolution')
+            require(not raw['metadata'].get('deletionTimestamp'), 'Pod terminating during resolution')
             if w['kind'] == 'Pod':
                 require(record['uid'] == uid, 'Selector matches a different Pod')
                 continue

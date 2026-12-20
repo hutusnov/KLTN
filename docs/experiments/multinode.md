@@ -146,3 +146,16 @@ print(len(runs), totals)
 Cả hai kết luận sai lệch do toàn ma trận đưa ra. Không tính là S2 tự phát hiện lỗi hoặc tiết kiệm thời gian. Mỗi thời gian tính từ lúc gọi đến khi tiến trình CLI kết thúc, một lượt mỗi ca. Không gộp với 108 cặp EC2. [Bảng kết quả](multinode-guard.json) ghi cả năm giai đoạn, 30 lần thử chính và 150 phép đối chứng. Đã xác nhận khôi phục và dọn cụm.
 
 Chọn guard trong quy trình thủ công hoặc chuẩn bị one-api như trên rồi thêm `--guard` khi chạy scripts.run_multinode. Tệp *-guard-command.json lưu lệnh S2. Phát lại bằng scripts.audit_multinode như trên. Gói NetPolGuard-Multinode-placement-50630682402-1.zip có SHA-256 `96bbcc1fb9be903fb731a6d697d9bcb132d49039f5d8faed3823e7aa5317c9f4`.
+
+### Tính nhất quán của nhãn trong lúc xác định bản sao
+
+Bộ chọn S2 đã kiểm tra phạm vi thiếu ngay cả khi kế hoạch ban đầu có chọn một phần quan hệ. Trước khi đưa danh sách Pod cho bộ chọn, RuntimeClient kiểm tra số bản sao mong muốn, UID và chủ sở hữu. Bổ sung so sánh nhãn giữa lần liệt kê Pod và lần đọc từng Pod để kiểm tra chủ sở hữu. Nếu nhãn thay đổi hoặc Pod bắt đầu bị xóa, danh sách đó bị loại. Bước này dùng lại hai phản hồi hiện có.
+
+Kiểm thử mô phỏng Deployment có hai bản sao trong test_second_replica_changes_between_list_and_get giữ nguyên UID. Danh sách ổn định được chấp nhận. Khi bản sao thứ hai có thêm nhãn, mất nhãn hoặc bắt đầu bị xóa, cả ba trường hợp đều bị từ chối. Chạy lại bằng hai lệnh sau.
+
+~~~powershell
+python -m unittest discover -s tests -p test_runtime_integration.py
+python -m unittest discover -s tests -p test_selector_cli.py
+~~~
+
+Hai lần đọc không tạo ảnh chụp nguyên tử của cụm. Thay đổi sau lần đọc thứ hai hoặc thay đổi rồi quay về giá trị ban đầu giữa hai lần đọc vẫn có thể không được phát hiện. Đây là kiểm thử mã, không cộng vào số lượt kind hay EC2 đã đo.

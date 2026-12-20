@@ -95,9 +95,15 @@ class IntegrationTests(unittest.TestCase):
                         e['controlInventory'][0]):
                 old = pod['node']
                 pod['node'] = 'wrong-node'
-                with self.assertRaisesRegex(ValueError, 'Pod/node'):
+                with self.assertRaisesRegex(ValueError, 'Wrong Pod placement'):
                     placement(e, layout, nodes)
                 pod['node'] = old
+            endpoint = e['barrierBefore'][0]['endpoints'][0]
+            uid = endpoint['podUID']
+            endpoint['podUID'] = 'unrelated-pod'
+            with self.assertRaisesRegex(ValueError, 'Pod/node'):
+                placement(e, layout, nodes)
+            endpoint['podUID'] = uid
             e['barrierBefore'][0]['endpoints'][0]['revision'] = 2
             with self.assertRaisesRegex(ValueError, 'Endpoint state'):
                 placement(e, layout, nodes)
@@ -353,9 +359,30 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(report['exitCode'], 3)
         self.assertEqual(evidence['status'], 'failed')
 
+    def test_second_replica_changes_between_list_and_get(self):
+        client = RuntimeClient(self.tam, 'test')
+        records = [dict(name=n, namespace='kltn-s2', uid=n, labels={'app': 'frontend'})
+                   for n in ('a', 'b')]
+        deployment = dict(metadata=dict(uid='controller'), spec=dict(replicas=2),
+                          status=dict(observedGeneration=1, readyReplicas=2, updatedReplicas=2))
+        owner = dict(controller=True, kind='ReplicaSet', name='rs', uid='rs')
+        rs = dict(metadata=dict(uid='rs', ownerReferences=[dict(
+            controller=True, kind='Deployment', name=client.workloads['frontend']['name'], uid='controller')]))
+        a, b = [dict(metadata=dict(r, ownerReferences=[owner])) for r in records]
+        for update, error in [({}, None), (dict(labels={'app': 'frontend', 'tier': 'private'}), 'labels changed'),
+                              (dict(labels={}), 'labels changed'), (dict(deletionTimestamp='now'), 'terminating')]:
+            with self.subTest(update=update), patch('netpolguard.runtime.runner.Kubectl.pods', return_value=records):
+                client.run = Mock(side_effect=[deployment, a, rs, dict(metadata={**b['metadata'], **update}), rs])
+                if error:
+                    with self.assertRaisesRegex(ValidationError, error):
+                        client.pods({'id': 'frontend'})
+                    self.assertEqual(client.run.call_count, 4)
+                else:
+                    self.assertEqual(client.pods({'id': 'frontend'}), records)
+
     def test_wrong_controller_owner_rejected(self):
         client = RuntimeClient(self.tam, 'test')
-        record = {'name': 'p', 'namespace': 'kltn-s2', 'uid': 'p'}
+        record = {'name': 'p', 'namespace': 'kltn-s2', 'uid': 'p', 'labels': {}}
         deployment = {'metadata': {'uid': 'correct', 'generation': 1}, 'spec': {'replicas': 1},
                       'status': {'observedGeneration': 1, 'readyReplicas': 1, 'updatedReplicas': 1}}
         pod = {'metadata': {'uid': 'p', 'ownerReferences': [{'controller': True, 'kind': 'ReplicaSet', 'name': 'rs', 'uid': 'rs'}]}}
