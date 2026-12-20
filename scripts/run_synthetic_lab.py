@@ -87,10 +87,7 @@ class Trial:
                 check(meta["namespace"] in self.spaces and obj["kind"] in ("Deployment", "NetworkPolicy"), meta)
                 self.kube("apply", "-f", "-", body=obj)
 
-    def probe(self, step):
-        stage = self.root / step["stage"]
-        stage.mkdir()
-        path = stage / "synthetic"
+    def probe_command(self, step, path):
         strategy = step["strategy"]
         cmd = [sys.executable, "-m", "netpolguard", "probe", *self.flags,
                "--tam", str(self.root / (step["tam"] + ".json")),
@@ -103,6 +100,14 @@ class Trial:
         if strategy == S2:
             cmd.extend(["--selection-rule", RULE, "--before", str(self.root / "before.json"),
                         "--after", str(self.root / (step.get("declared", "after") + ".json")), "--baseline-tam", str(self.root / "tam.json")])
+        return cmd
+
+    def probe(self, step):
+        stage = self.root / step["stage"]
+        stage.mkdir()
+        path = stage / "synthetic"
+        strategy = step["strategy"]
+        cmd = self.probe_command(step, path)
         save(stage / "command.json", cmd)
         start, tick = time.time(), time.monotonic()
         with (stage / "probe.log").open("x") as log:

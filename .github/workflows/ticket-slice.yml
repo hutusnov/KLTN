@@ -1,10 +1,13 @@
 name: Train Ticket service slice
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: ['.github/workflows/ticket-slice.yml']
   workflow_dispatch:
     inputs:
       profile:
         type: choice
-        options: [web, database, fares, wide]
+        options: [web, database, fares, wide, confirmation]
         default: web
       first:
         type: choice
@@ -18,7 +21,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: ${{ fromJSON(inputs.profile == 'wide' && '["price-wide"]' || inputs.profile == 'fares' && '["price-peer","train-extra","price-equivalent"]' || inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
+        layout: ${{ fromJSON((github.event_name == 'push' || inputs.profile == 'confirmation') && '["equivalent-peer","price-equivalent","price-wide"]' || inputs.profile == 'wide' && '["price-wide"]' || inputs.profile == 'fares' && '["price-peer","train-extra","price-equivalent"]' || inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -77,7 +80,13 @@ jobs:
           PYTHONPATH: src:.
           FIRST: ${{ inputs.first }}
           CASE: ${{ matrix.layout }}
-        run: python -m scripts.run_ticket_slice "$CASE" evidence/trial "$KUBECONFIG" "$FIRST"
+          CONFIRM: ${{ github.event_name == 'push' || inputs.profile == 'confirmation' }}
+        run: |
+          if [[ "$CONFIRM" == true ]]; then
+            python -m scripts.ticket_confirmation "$CASE" evidence/trial "$KUBECONFIG"
+          else
+            python -m scripts.run_ticket_slice "$CASE" evidence/trial "$KUBECONFIG" "$FIRST"
+          fi
       - name: Record status and remove cluster
         if: always() && env.KUBECONFIG != ''
         run: |
