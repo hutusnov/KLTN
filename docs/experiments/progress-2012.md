@@ -6,7 +6,7 @@ NetPolGuard kiểm tra kết nối sau khi sửa chính sách mạng Kubernetes.
 
 Khi nhóm xóa một quy tắc của TeaStore, cả 36 lần thử từ giao diện web đến dịch vụ xác thực đều bị chặn. Pod ngoài ứng dụng cũng bị chặn. Chỉ giao diện web bị báo thiếu quyền vì Pod ngoài vốn không được phép truy cập. [Ca thử](progress-1812.md)
 
-**RQ1 – Phát hiện có đúng không?** TeaStore và Online Boutique có tổng cộng 16 ca gây lỗi và hai ca đối chứng. Lặp năm vòng ở hai quy mô cho 180 lượt toàn ma trận, gồm 40 lượt thừa quyền, 120 lượt thiếu quyền và 20 lượt không có sai lệch. Theo nhãn sơ bộ, Precision, Recall và F1 đều đạt 100%, tỷ lệ dương tính giả bằng 0%. Sai lệch chỉ tập trung ở bốn trong 48 quan hệ. [Cách tính](rq1-replay.md) · [Kết quả theo ca](rq1-cases.json)
+**RQ1 – Phát hiện có đúng không?** TeaStore và Online Boutique có tổng cộng 16 ca gây lỗi và hai ca đối chứng. Lặp năm vòng ở hai quy mô cho 180 lượt toàn ma trận, gồm 40 lượt thừa quyền, 120 lượt thiếu quyền và 20 lượt không có sai lệch. Theo nhãn sơ bộ, Precision, Recall và F1 đều đạt 100%, tỷ lệ dương tính giả bằng 0%. Sai lệch chỉ tập trung ở bốn trong 48 quan hệ. [Phân tích tĩnh](rq1-replay.md#chính-sách-đối-chứng-có-ảnh-hưởng-đến-nhãn-rq1-không) dự đoán 4/18 ca đổi từ thiếu quyền sang thừa quyền nếu bỏ chính sách cho nguồn đối chứng. [Cách tính](rq1-replay.md) · [Kết quả theo ca](rq1-cases.json)
 
 **RQ2 – Có thể giảm số lần thử đến đâu?** Nhóm so sánh toàn ma trận với hai cách thu hẹp phạm vi. S1 xét không gian tên bị ảnh hưởng. S2 xét cụ thể nguồn và đích. Các lượt S2 được đo riêng trên EC2 đơn nút.
 

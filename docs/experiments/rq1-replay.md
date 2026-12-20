@@ -213,3 +213,18 @@ Hai lần chạy toàn ma trận cho cùng phân loại ở cả 5.184 lượt q
 ```text
 python -m scripts.s2_cross_replay ../reconcile-main/results ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
 ```
+
+## Chính sách đối chứng có ảnh hưởng đến nhãn RQ1 không?
+
+Có, trong bốn ca của cấu hình nhỏ. Nhóm giữ nguyên TAM, Deployment và thay đổi đang xét, chỉ loại bỏ npg-witness-access trong không gian tên của ứng dụng bị thay đổi ở cả cấu hình nền và cấu hình sau thay đổi. Đây là phân tích tĩnh. Nhóm không gỡ chính sách này trên cụm, vì nguồn đối chứng cần truy cập đích để kiểm tra dịch vụ có đang lắng nghe.
+
+| Ứng dụng và đích | Ca | Có chính sách hỗ trợ, đã đo | Bỏ chính sách hỗ trợ, dự đoán |
+|---|---|---|---|
+| TeaStore, teastore-auth TCP 8080 | target-mismatch, missing-app-policy | Thiếu quyền từ teastore-webui (r010) | Thừa quyền từ npg-outsider (r015) |
+| Online Boutique, adservice TCP 9555 | target-mismatch, missing-app-policy | Thiếu quyền từ frontend (r008) | Thừa quyền từ npg-outsider (r017) |
+
+Ở cấu hình nền, cả hai biến thể đều khớp TAM. Sau khi xóa chính sách ứng dụng hoặc làm bộ chọn đích không còn khớp, chính sách hỗ trợ vẫn chọn đích và chỉ cho phép nguồn đối chứng. Khi bỏ chính sách hỗ trợ, trong cấu hình đang xét không còn chính sách giới hạn lưu lượng vào đích này. Nguồn hợp lệ được phép trở lại, đồng thời nguồn ngoài cũng truy cập được theo mô hình. Mười bốn ca còn lại giữ nguyên phân loại dự đoán.
+
+Mô hình nội bộ và NP-Guard thống nhất trên các quan hệ so sánh được. NP-Guard loại quan hệ tự kết nối r008 của TeaStore, khác với r008 của Online Boutique. Nhóm đối chiếu biến thể có chính sách hỗ trợ với [18 lượt toàn ma trận vòng đầu](s2-small-r1/pairs.csv). Bốn ca đổi chiều cho thấy nhãn phụ thuộc vào toàn bộ cấu hình kiểm thử. Không chuyển nhãn này sang môi trường khác chỉ dựa vào tên dạng lỗi. Giữ nguyên số liệu RQ1 sơ bộ và không cộng dự đoán vào kết quả thực đo.
+
+[Tệp so sánh](rq1-witness-sensitivity.json) ghi riêng từng ca. Dùng tệp thực thi NP-Guard theo mã SHA-256 đã lưu và chạy `python -m scripts.rq1_witness_sensitivity path/to/netpolicy.exe new-output` với PYTHONPATH gồm src và thư mục gốc. Chương trình lưu 40 bộ đầu vào và đầu ra, gồm hai ứng dụng, mỗi ứng dụng có một cấu hình nền và chín thay đổi, mỗi cấu hình có hai biến thể.
