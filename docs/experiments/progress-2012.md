@@ -45,3 +45,5 @@ Khi chuyển quy tắc đối chứng vào chính sách ứng dụng, bốn ca t
 **RQ2 khi cần xác nhận.** Ước tính từ 90 cặp nhỏ và 18 cặp vừa, trung vị mức giảm thời gian chạy lệnh lần lượt là 78,78% và 84,49%. Riêng 12 ca đối chứng đều chậm hơn do phải kiểm tra toàn ma trận. Đây là mô hình từ hai lệnh đo riêng trên EC2. [Cách tính và giới hạn](s2-coverage.md#chi-phí-xác-nhận-theo-từng-cặp).
 
 **RQ3, đối chiếu bằng NP-Guard.** Trên bốn bản vá, cả hai cách sửa đều được dự đoán khôi phục 4/4 sai lệch mục tiêu có thể đối chiếu, nhưng vẫn chặn 13/13 kết nối bổ sung cùng phạm vi. Hai quan hệ cùng Deployment bị loại khỏi so sánh. [Kết quả phân tích tĩnh và giới hạn](rq3-sandbox.md#đối-chiếu-tĩnh-bốn-bản-vá-theo-nhóm-sai-lệch).
+
+**Xác nhận toàn ma trận trên kind.** [Bốn lượt trên một hoặc hai không gian tên](rq2-synthetic.md#xác-nhận-khi-danh-tính-cilium-ổn-định) cho hai kết quả đạt và hai lần phát hiện sai lệch ngoài phần S2 đã đo. Kiểm tra danh tính Cilium giữa hai lượt từ chối cả tám trường hợp thay đổi giả lập ngoại tuyến.

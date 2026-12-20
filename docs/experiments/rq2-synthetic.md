@@ -589,3 +589,20 @@ $env:PYTHONPATH = 'src;.'
 python -m scripts.s2_rename rename-check.json
 python -m unittest discover -s tests -p test_s2_rename.py
 ```
+
+## Xác nhận khi danh tính Cilium ổn định
+
+[Lượt 50677535993](https://github.com/hutusnov/KLTN/actions/runs/50677535993) tại fb7c43e1 chạy bốn cụm kind tạm, mỗi cụm một nút, Kubernetes 1.33.0, Cilium 1.18.3. Hai bố trí dùng một hoặc hai không gian tên. Mỗi lần thử TCP có thời hạn một giây, không lặp. Thời gian chờ sẵn sàng tối đa 240 giây, kiểm tra mỗi hai giây. Mỗi Pod thăm dò có giới hạn CPU 1000m.
+
+| Kịch bản | Không gian tên | S2 (giây) | Toàn ma trận (giây) | Cả lệnh (giây) | Mã cuối |
+|---|---:|---:|---:|---:|---:|
+| Khớp kỳ vọng | 1 | 33,84 | 49,15 | 83,18 | 0 |
+| Khớp kỳ vọng | 2 | 29,09 | 42,11 | 71,33 | 0 |
+| Thiếu thay đổi trong tệp khai báo | 1 | 31,98 | 47,14 | 79,28 | 1 |
+| Thiếu thay đổi trong tệp khai báo | 2 | 35,55 | 53,16 | 88,92 | 1 |
+
+Trong cả bốn lượt, S2 đo bốn quan hệ đều khớp, còn năm quan hệ chưa đo nên trả mã 3. Toàn ma trận đo cả chín quan hệ trong hạn mức còn lại. Hai lượt thiếu khai báo có cảnh báo về chính sách và phát hiện client thiếu quyền tới beta qua TCP 8080, thừa quyền qua TCP 8081. Mã 1 là kết quả mong đợi trong hai lượt này. Các bước mở, kiểm tra nền và khôi phục đều khớp 9/9. Thời gian cả lệnh gồm hai lượt và chi phí điều phối, chưa tính dựng cụm, triển khai hay khôi phục. Mỗi tổ hợp chỉ đo một lần.
+
+Danh tính Cilium của các Pod ứng dụng và đối chứng ổn định giữa hai lượt trên cả bốn cụm. Khi phát lại ngoại tuyến, nhóm thay một danh tính trong bản sao bằng chứng của lượt toàn ma trận, giữ nguyên giá trị đã thay ở đầu và cuối lượt đó. Hàm so sánh từ chối ghép trong cả tám phép thử, gồm bốn lần đổi danh tính Pod ứng dụng và bốn lần đổi Pod đối chứng. Chưa thực hiện thay đổi danh tính trực tiếp trên cụm.
+
+Giải nén NetPolGuard-Confirmation-50677535993.zip vào thư mục raw, giữ nguyên bốn ZIP con. SHA-256 của gói là `9f43ae6f5e833a9867f5906e91d8bb06b281f7a8b1af080a4c792afe57c75700`. Với PYTHONPATH gồm src và thư mục gốc, chạy `python -m scripts.replay_confirmation_kind raw checked-new.json` rồi đối chiếu với [kết quả và mã băm từng gói](confirmation-kind.json).
