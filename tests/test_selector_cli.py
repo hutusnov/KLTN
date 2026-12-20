@@ -65,6 +65,8 @@ class SelectorTests(unittest.TestCase):
             with patch("netpolguard.runtime.runner.RuntimeClient", return_value=Mock(controls=[])), \
                  patch("netpolguard.runtime.runner.dedicated_probe", side_effect=stop), redirect_stdout(io.StringIO()):
                 self.assertEqual(main(args), 3)
+            report = json.loads((output / "report.json").read_text())
+            self.assertEqual(report["policyScopeWarning"]["uncompared"], ["front/two"])
             self.assertIn("Unable to compare", (output / "report.md").read_text())
             self.assertEqual(json.loads((output / "evidence.json").read_text())["policyScope"]["uncompared"],
                              ["front/two"])

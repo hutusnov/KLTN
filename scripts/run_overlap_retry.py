@@ -29,10 +29,22 @@ def inputs(split, unreported=False):
     return files
 
 
+def check_decision(folder, **expected):
+    evidence = read(folder / "selected/evidence.json")
+    report = read(folder / "selected/report.json")
+    gap = evidence.get("policyScope", {})
+    if any(gap.values()):
+        check(report.get("policyScopeWarning") == gap, "Missing selected scope warning")
+        expected["selectedPolicyScopeWarning"] = gap
+    else:
+        check("policyScopeWarning" not in report, "Unexpected selected scope warning")
+    check(read(folder / "decision.json") == expected, "Unexpected confirmation")
+
+
 def verify_cli(root, files):
     folder = root / "confirmation"
-    check(read(folder / "decision.json") == dict(selectedExitCode=3, confirmed=True, exitCode=int("applied" in files),
-          finalReport="full/report.json", sameContext=True), "Unexpected confirmation")
+    check_decision(folder, selectedExitCode=3, confirmed=True, exitCode=int("applied" in files),
+          finalReport="full/report.json", sameContext=True)
     inventories = []
     sequence = list(steps(files))
     for name, index, size in (("selected", 3, 4), ("full", 2, 9)):
@@ -55,8 +67,9 @@ def complete_plan(files):
 def verify_pair(root, files):
     verify_cli(root, files)
     folder = root / "reported"
-    check(read(folder / "decision.json") == dict(selectedExitCode=1, confirmed=False,
-          finalReport="selected/report.json", exitCode=1) and not (folder / "full").exists(),
+    check_decision(folder, selectedExitCode=1, confirmed=False,
+          finalReport="selected/report.json", exitCode=1)
+    check(not (folder / "full").exists(),
           "Expected direct rejection without retry")
     labels, n, inv = measure(folder / "selected", files["tam"], complete_plan(files),
                              files["applied"]["items"])

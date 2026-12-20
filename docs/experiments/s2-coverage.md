@@ -121,3 +121,9 @@ Trong 90 cặp nhỏ và 18 cặp vừa trên EC2, cả 108 bản ghi chính sá
 Để tái lập, thay `python -m scripts.s2_decisions` trong lệnh ở trên bằng `python -m scripts.replay_policy_scope ./archives`. Thư mục archives chứa hai gói NetPolGuard-RQ2-retry-{single,split}-50493697089-1.zip.
 
 Nếu cấu trúc đầu vào không cho phép đối chiếu, ví dụ `ingress: null`, tên chính sách nằm trong `policyScope.uncompared` và báo cáo ghi “Unable to compare”. Không tính chính sách này vào nhóm khác đặc tả hay nhóm chỉ có ở một phía. Đây là cảnh báo về dữ liệu đầu vào. Trạng thái kết nối và mã thoát vẫn do phép đo quyết định. Kiểm thử hồi quy dùng bộ thăm dò giả lập dừng với mã 3 để kiểm tra việc lưu TAM, OAM, kế hoạch, bằng chứng và báo cáo ngay cả khi chưa có mẫu.
+
+### Đọc cảnh báo khi tích hợp CI
+
+Khi phát hiện chênh lệch hoặc không thể đối chiếu một chính sách, CLI ghi `policyScopeWarning` vào `report.json` của lượt đo chọn lọc. Với `--confirm-partial`, trường `selectedPolicyScopeWarning` trong `decision.json` và đầu ra chuẩn giữ lại cảnh báo này, kể cả khi lượt toàn ma trận sau đó khớp TAM. Mã 0 khi đó cho biết kết nối quan sát được khớp kỳ vọng. Người duyệt vẫn cần xác minh đúng phiên bản chính sách đã triển khai. Thiếu trường cảnh báo có thể do không có bản chụp. Kiểm tra `policyScope` trong `evidence.json` trước khi kết luận đã đối chiếu.
+
+Thay đổi định dạng được kiểm thử bằng dữ liệu mô phỏng của CLI. Phép đối chiếu lại các gói EC2 và kind chỉ đọc dữ liệu cũ, không thêm trường vào hồ sơ gốc.

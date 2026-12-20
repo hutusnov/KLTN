@@ -10,6 +10,7 @@ from unittest.mock import patch
 from netpolguard.cli import main
 from netpolguard.runtime.confirmation import remaining
 from scripts.synthetic_lab import generate
+from scripts.run_overlap_retry import check_decision
 
 
 def fixture():
@@ -36,7 +37,7 @@ class ConfirmationTests(unittest.TestCase):
         self.assertIsNone(remaining(report, data))
 
     def test_cli(self):
-        for changed, expected in ((False, 0), (True, 3)):
+        for changed, warning, expected in ((False, False, 0), (True, False, 3), (False, True, 0)):
             with self.subTest(changed=changed), TemporaryDirectory() as folder:
                 root = Path(folder)
                 for k, value in dict(generate(False))["overlap"].items():
@@ -47,6 +48,8 @@ class ConfirmationTests(unittest.TestCase):
                     args.extend(["--" + key, str(root / (key + ".json"))])
                 args.extend(["--baseline-tam", str(root / "tam.json")])
                 report, data = fixture()
+                if warning:
+                    data["policySnapshot"] = {"policies": []}
                 second = deepcopy(data)
                 if changed:
                     second["originalInventory"]["alpha"] = "v2"
@@ -67,5 +70,18 @@ class ConfirmationTests(unittest.TestCase):
                 decision = json.loads((root / "out/decision.json").read_text())
                 self.assertEqual(decision["exitCode"], expected)
                 self.assertEqual(decision["confirmed"], not changed)
+                selected = json.loads((root / "out/selected/report.json").read_text())
+                if warning:
+                    expected_verdict = dict(selectedExitCode=3, confirmed=True, sameContext=True,
+                                            finalReport="full/report.json", exitCode=0)
+                    check_decision(root / "out", **expected_verdict)
+                    (root / "out/decision.json").write_text(json.dumps(expected_verdict))
+                    with self.assertRaisesRegex(ValueError, "Unexpected confirmation"):
+                        check_decision(root / "out", **expected_verdict)
+                    self.assertTrue(decision["selectedPolicyScopeWarning"]["onlyInManifest"])
+                    self.assertEqual(decision["selectedPolicyScopeWarning"], selected["policyScopeWarning"])
+                else:
+                    self.assertNotIn("selectedPolicyScopeWarning", decision)
+                self.assertNotIn("policyScopeWarning", json.loads((root / "out/full/report.json").read_text()))
                 for name in ("selected", "full"):
                     self.assertTrue((root / "out" / name / "report.json").is_file())

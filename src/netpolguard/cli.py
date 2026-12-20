@@ -159,6 +159,8 @@ def main(argv=None) -> int:
                         and after is not None and 'policySnapshot' in data):
                     from .runtime.policy_scope import policy_gap
                     data['policyScope'] = policy_gap(tam, after, data['policySnapshot'], args.default_namespace)
+                    if any(data['policyScope'].values()):
+                        result['policyScopeWarning'] = data['policyScope']
                 for name, value in [('tam', tam), ('oam', matrix), ('report', result), ('evidence', data)]:
                     (folder / (name + '.json')).write_text(
                         json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -176,6 +178,8 @@ def main(argv=None) -> int:
                 budget = remaining(report, evidence)
                 decision = dict(selectedExitCode=report['orchestration']['exitCode'], confirmed=False,
                                 finalReport='selected/report.json')
+                if 'policyScopeWarning' in report:
+                    decision['selectedPolicyScopeWarning'] = report['policyScopeWarning']
                 if budget:
                     report, second = execute(output / 'full', build_plan(tam), 'full-matrix', budget, {}, None)
                     decision.update(finalReport='full/report.json', sameContext=same_context(evidence, second))
