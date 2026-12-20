@@ -210,3 +210,26 @@ Cả 12 ca đối chứng đều tốn thêm thời gian theo mô hình. Trong m
 ```powershell
 python -m scripts.s2_confirmation_pairs ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
 ```
+
+## Phân bố mức giảm thời gian theo ca
+
+So sánh thời gian chạy lệnh S2 và toàn ma trận trong cùng một cặp. Mỗi lệnh xử lý phạm vi của cả bộ thử. Cột ứng dụng cho biết nơi chính sách thay đổi. Hai cột trung vị được tính riêng từ chênh lệch số giây và phần trăm giảm của từng cặp. Chưa cộng thời gian xác nhận, triển khai hoặc khôi phục.
+
+| Quy mô | Ứng dụng thay đổi | Cặp | Trung vị tiết kiệm (giây) | Trung vị giảm (%) | Tứ phân vị 1–3 (%) | Khoảng lấy mẫu lại 95% của trung vị (%) |
+|---|---|---:|---:|---:|---:|---:|
+| Nhỏ | TeaStore | 45 | 148,52 | 76,08 | 75,87–78,00 | 75,90–78,18 |
+| Nhỏ | Online Boutique | 45 | 158,58 | 82,77 | 82,57–83,28 | 82,62–83,29 |
+| Nhỏ | Gộp | 90 | 155,18 | 80,78 | 76,10–82,76 | 80,09–80,81 |
+| Vừa | TeaStore | 9 | 722,33 | 80,22 | 80,10–83,99 | Chưa ước tính |
+| Vừa | Online Boutique | 9 | 822,68 | 93,87 | 93,84–94,38 | Chưa ước tính |
+| Vừa | Gộp | 18 | 768,51 | 89,19 | 80,26–93,87 | Chưa ước tính |
+
+Ở quy mô nhỏ, mỗi ứng dụng có chín ca, mỗi ca chạy năm vòng. Theo [thiết kế phân tích](../../research-design/research-design-details-2026-09-28.md), trong mỗi lần lấy mẫu lại, nhóm chọn có hoàn lại chín ca cho từng ứng dụng và giữ cả năm cặp của mỗi ca được chọn. Nhóm lặp 2.000 lần với hạt giống 20261216, lấy phân vị 2,5% và 97,5% của các trung vị. Tứ phân vị mô tả phân bố các cặp quan sát, còn khoảng lấy mẫu lại mô tả biến động của trung vị khi thay đổi thành phần ca trong mỗi ứng dụng.
+
+Trung vị gộp phụ thuộc vào tỷ lệ hai ứng dụng cố định 1:1. Khoảng này không phản ánh bất định khi thay ứng dụng, đích hoặc hạ tầng. Chín ca mỗi ứng dụng cùng tác động lên một đích nên kết quả chỉ có giá trị mô tả. Quy mô vừa có một vòng, chưa quan sát được biến động giữa các vòng. Chưa dùng các số liệu này để xác nhận H2.
+
+[Tệp kết quả](s2-case-statistics.json) có cả phân bố số giây tiết kiệm. Tính lại trên các thư mục dữ liệu gốc bằng lệnh sau.
+
+```powershell
+python -m scripts.s2_case_statistics ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
+```

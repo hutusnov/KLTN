@@ -23,6 +23,8 @@ Khi nhận hai phiên bản cấu hình, NetPolGuard chọn các quan hệ cần
 
 ## Đọc kết quả H2
 
+[Phân bố và khoảng lấy mẫu lại theo ca](../docs/experiments/s2-coverage.md#phân-bố-mức-giảm-thời-gian-theo-ca) giữ nguyên năm vòng của từng ca nhỏ. Với S2, trung vị mức giảm thời gian chạy lệnh là 76,08% khi thay đổi TeaStore và 82,77% khi thay đổi Online Boutique. Quy mô vừa chỉ có thống kê mô tả cho vòng đầu.
+
 Trong [mã lập kế hoạch](../src/netpolguard/probe_planner/planning.py), S1 mở rộng theo quan hệ phụ thuộc trong không gian tên. Đây là một phần của B1 dự kiến. S2 gần với B2 ở việc xét trực tiếp nguồn hoặc đích được chọn trước và sau thay đổi. Hai đợt đo riêng chưa cô lập được tác động của việc mở rộng phụ thuộc. Muốn so sánh trực tiếp, cần cùng cấu hình, cùng thay đổi và quy trình đo có kiểm soát cho cả ba chiến lược.
 
 H2 yêu cầu trung vị giảm ít nhất 30% số lần thử, trung vị giảm thời gian lớn hơn 0 và độ bao phủ phát hiện giảm tối đa 5 điểm phần trăm. S1 trên TeaStore quy mô vừa giảm 24,74% số lần thử, dưới ngưỡng đầu tiên. Với S2, tính 100 × (1 − S2 / toàn ma trận) cho từng cặp rồi lấy trung vị theo ứng dụng và vòng đo. Mỗi dòng dưới đây gồm chín ca ở quy mô nhỏ. Các cột thời gian tính trên toàn bộ nhánh kiểm thử.
