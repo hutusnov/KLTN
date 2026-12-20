@@ -4,6 +4,12 @@ Mỗi người nhận một tệp ZIP riêng. Dùng cùng một tên người r�
 
 Nếu hai phiếu của cùng ứng dụng trùng toàn bộ phần giải thích chính sách nền và lập luận của cả chín ca, chương trình gắn cờ `check-identical-reasoning` trước khi đọc kết quả đo. Cờ này yêu cầu kiểm tra lại nguồn phiếu, không kết luận người đọc đã sao chép. Giữ nguyên bản gốc, kiểm tra có nộp nhầm bản hay không và ghi nhận kết quả xác minh. Không đổi câu chữ để bỏ cờ. Trùng nhãn nhưng có lập luận riêng vẫn được đối chiếu bình thường. Nếu chưa xác nhận được tính độc lập hoặc người đọc đã xem kết quả, giữ số liệu sơ bộ và ghi rõ giới hạn trong báo cáo.
 
+## Phạm vi của từng ca
+
+Hai chế độ “tất cả chính sách” ghép các mục trong `control-policies.json` với `baseline.json` hoặc `case-XX/after.json`. Cả hai trạng thái đều giữ nguyên chính sách hỗ trợ. Chế độ “chỉ ứng dụng” giúp tìm thay đổi, nhưng chưa đủ để kết luận quyền kết nối. Khi đọc tệp JSON trực tiếp, cũng cần xét đồng thời hai tệp tương ứng.
+
+Với từng quan hệ, đối chiếu không gian tên và nhãn của hai đầu. Ghi rõ chính sách nào chọn từng đầu theo chiều liên quan, quy tắc nào cho phép kết nối và điều gì thay đổi sau khi sửa. Nếu chưa đủ căn cứ, ghi vào phần chưa chắc chắn. Người đã biết kết quả cần khai báo trước khi rà soát.
+
 ## Điền trên trình duyệt
 
 Giải nén gói được giao. Mở lần lượt teastore.html và online-boutique.html bằng Chrome hoặc Edge, không cần kết nối mạng. Mỗi tệp chứa một ứng dụng, chín ca và phiếu trống. Không có nhãn gợi ý. Chọn tài liệu ở cột trái để đọc cấu hình nền, cấu hình sau thay đổi, chính sách hỗ trợ và TAM. Có thể thu gọn phần thông tin người rà soát để dễ đọc.

@@ -32,10 +32,13 @@ Lưu bản nháp trước khi đóng trang. Dữ liệu chỉ nằm trong trình
 <nav id="tabs"></nav>
 <div class="grid"><aside><section>
 <label>Tài liệu đối chiếu <select id="source">
-<option value="after">Chính sách sau thay đổi</option><option value="baseline.json">Chính sách nền</option>
+<option value="all-after">Sau thay đổi · tất cả chính sách</option>
+<option value="all-before">Nền · tất cả chính sách</option>
+<option value="after">Sau thay đổi · chỉ ứng dụng</option><option value="baseline.json">Nền · chỉ ứng dụng</option>
 <option value="control-policies.json">Chính sách hỗ trợ</option><option value="app.json">Cấu hình ứng dụng</option>
 <option value="tam.json">TAM</option><option value="controls.json">Cấu hình đối chứng</option>
 </select></label>
+<p>Kiểm tra cả chính sách hỗ trợ. Xét các chính sách chọn Pod nguồn ở chiều ra và Pod đích ở chiều vào.</p>
 <small id="path"></small><pre id="doc"></pre></section></aside>
 <section><h2 id="case"></h2>
 <label>Cấu hình hợp lệ theo API Kubernetes? <select id="apiValid"></select></label>
@@ -69,8 +72,16 @@ function status(){
 }
 function change(){dirty=true;$("msg").textContent="Chưa lưu";status()}
 function show(){
- const name=$("source").value==="after"?form.cases[index].caseId+"/after.json":$("source").value;
- $("path").textContent=name;$("doc").textContent=JSON.stringify(files[name],null,2);$("doc").scrollTop=0
+ const source=$("source").value;
+ const after=form.cases[index].caseId+"/after.json";
+ const combined=source==="all-after"||source==="all-before";
+ const name=source==="all-before"?"baseline.json":source==="after"||source==="all-after"?after:source;
+ const support="control-policies.json";
+ const data=files[name];
+ const view=combined?{...data,items:[...files[support].items,...data.items]}:data;
+ $("path").textContent=combined?support+" + "+name+" ("+view.items.length+" chính sách)":name;
+ $("doc").textContent=JSON.stringify(view,null,2);
+ $("doc").scrollTop=0
 }
 $("source").onchange=show;
 function bind(obj,key){
