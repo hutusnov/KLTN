@@ -81,6 +81,36 @@ def replica_outcomes(tam, evidence, oam):
     return results
 
 
+def snapshot(fixture, state):
+    return dict(apiVersion="v1", kind="List", items=[
+        obj for file in ("app.yaml", "controls-app.yaml", state + ".yaml")
+        for obj in documents(fixture, file)])
+
+
+def scope_evidence(folder, fixture, name, tam, full):
+    from scripts.audit_s2_pair import replay_guard, plan_relations
+    path = folder / (name + "-guard")
+    old, new = [snapshot(fixture, state) for state in ("baseline", name)]
+    for state, expected in (("baseline", old), (name, new)):
+        check(read(folder / (name + "-" + state + ".json")) == expected, "Changed scope input")
+    check(read(path / "tam.json") == tam and not read(path / "logical-plan.json")["selectedRelations"]
+          and not plan_relations(tam, old["items"], new["items"], tam)["selected"], "Expected empty plan")
+    e, report = read(path / "evidence.json"), read(path / "report.json")
+    mode, missing = replay_guard(tam, old["items"], new["items"], set(), e, require_guard=True)
+    check(mode == "emptyScopeChecked" and len(missing) == 3 and not e.get("samples")
+          and not report["runtimeExecuted"] and report["summary"]["untested"] == 3
+          and report["orchestration"]["exitCode"] == 3, "Invalid scope warning")
+    for key, pods in full["originalInventory"].items():
+        def ordered(values):
+            return sorted((p["uid"], p["node"], p["labels"]) for p in values)
+        check(ordered(e["emptyScopeInventory"][key]) == ordered(pods), "Changed scope inventory")
+    guard, retry = [read(folder / (name + suffix + ".json")) for suffix in ("-guard-command", "-probe")]
+    check(guard["exit"] == 3 and retry["exit"] == 1 and
+          guard["start"] < guard["end"] <= retry["start"] < retry["end"], "Invalid retry order")
+    return dict(selected=[], missing=missing, exitCode=3, guardSeconds=guard["end"]-guard["start"],
+                fullSeconds=retry["end"]-retry["start"])
+
+
 def stage(folder, fixture, layout, config, name):
     state = name if name in EXPECTED else "baseline"
     tam, controls = validate_fixture(fixture, config["expectedNodes"], config["namespace"])
@@ -101,6 +131,8 @@ def stage(folder, fixture, layout, config, name):
           and saved["orchestration"]["exitCode"] == result["exitCode"], folder)
     observed = {r["relationId"]: r["classification"] for r in result["relations"] if r["classification"] != "match"}
     extra = {}
+    if layout == "one-api" and (folder.parent / (name + "-guard")).exists():
+        extra["guard"] = scope_evidence(folder.parent, fixture, name, tam, e)
     agrees = observed == EXPECTED[state]
     if layout in ("spread-api", "one-api"):
         by_node = replica_outcomes(tam, e, oam)
@@ -144,6 +176,10 @@ def audit(fixtures, results):
             if name not in ("blocked", "open"):
                 check(row["agrees"], "Unverified baseline or restoration")
             rows[layout][name] = previous = row
+    if "one-api" in rows:
+        guarded = {k for k, row in rows["one-api"].items() if "guard" in row}
+        check(guarded == ({"blocked", "open"} if read(results / "run.json").get("guard") else set()),
+              "Incomplete scope comparison")
     ref = rows[layouts[0]]["baseline"]["config"]
     check(all(r["config"] == ref for entries in rows.values() for r in entries.values()), "Mixed settings")
     if "same-node" in rows:

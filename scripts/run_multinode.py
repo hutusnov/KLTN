@@ -12,6 +12,7 @@ from scripts.score_single_node import check
 
 
 def run(args):
+    check(not args.guard or args.one_api, "Guard requires one-api")
     out = args.output
     flags = ["--context", args.context, "--kubeconfig", str(args.kubeconfig.resolve(strict=True))]
     check(args.context.strip() and args.execute_isolated_lab, "Explicit lab required")
@@ -35,7 +36,7 @@ def run(args):
     def get(name, *params):
         return json.loads(call(["kubectl", *flags, *params, "-o", "json"], out / (name + ".json")).stdout)
 
-    save(out / "run.json", {"commit": commit, "start": time.time(), "context": args.context})
+    save(out / "run.json", {"commit": commit, "start": time.time(), "context": args.context, "guard": args.guard})
     get("version", "version")
     nodes = get("nodes", "get", "nodes")["items"]
     for name in (args.worker_a, args.worker_b):
@@ -65,13 +66,13 @@ def run(args):
                  out / ("label-" + label + ".json"))
 
     for layout, plan in plans.items():
-        execute_layout(out, fixtures / layout, layout, plan, flags, call)
+        execute_layout(out, fixtures / layout, layout, plan, flags, call, guard=args.guard)
     result = audit(fixtures, out)
     save(out / "summary.json", result)
     return result
 
 
-def execute_layout(out, fixture, layout, plan, flags, call):
+def execute_layout(out, fixture, layout, plan, flags, call, guard=False):
     folder = out / layout
     folder.mkdir()
     ns = plan["namespace"]
@@ -86,6 +87,19 @@ def execute_layout(out, fixture, layout, plan, flags, call):
                "--allowed-namespaces", ns, "--strategy", "full-matrix", "--attempts", "1",
                "--timeout", "2", "--wait-timeout", "240", "--interval", "2", "--trial-interval", "0.2",
                "--probe-cpu-limit", "100m", "--output", str(folder / name)]
+        if guard and name in ("blocked", "open"):
+            from scripts.audit_multinode import snapshot
+            paths = []
+            for state in ("baseline", name):
+                path = folder / (name + "-" + state + ".json")
+                path.write_text(json.dumps(snapshot(fixture, state)), encoding="utf8")
+                paths.append(str(path))
+            first = list(cmd)
+            first[first.index("full-matrix")] = "change-aware"
+            first[-1] = str(folder / (name + "-guard"))
+            first.extend(["--selection-rule", "relation-endpoints-v1", "--check-empty-scope",
+                          "--baseline-tam", str(fixture / "tam.yaml"), "--before", paths[0], "--after", paths[1]])
+            call(first, folder / (name + "-guard-command.json"), (3,))
         rc = call(cmd, folder / (name + "-probe.json"), (0, 1)).returncode
         row, _ = stage(folder / name, fixture, layout, plan, name)
         check(rc == int(bool(row["observed"])), "CLI verdict mismatch")
@@ -106,6 +120,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("context", "worker-a", "worker-b"):
         parser.add_argument("--" + option, required=True)
+    parser.add_argument("--guard", action="store_true")
     parser.add_argument("--one-api", action="store_true")
     parser.add_argument("--spread-api", action="store_true")
     parser.add_argument("--output", type=Path, required=True)

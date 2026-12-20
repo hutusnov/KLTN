@@ -1,7 +1,14 @@
 name: Pod placement on disposable kind
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/placement-kind.yml]
   workflow_dispatch:
     inputs:
+      guard:
+        type: boolean
+        default: false
+        description: Check empty S2 scope before full runs on one replica
       one_api:
         type: boolean
         default: false
@@ -82,6 +89,7 @@ jobs:
       - name: Verify Pod placement and connectivity across workers
         env:
           PYTHONPATH: src:.
+          GUARD: ${{ github.event_name == 'push' || inputs.guard }}
           ONE_API: ${{ inputs.one_api }}
           SPREAD: ${{ inputs.spread }}
         run: |
@@ -89,6 +97,11 @@ jobs:
           test "$(kubectl config current-context)" = kind-npg-synthetic
           workers=(--worker-a npg-synthetic-worker --worker-b npg-synthetic-worker2)
           layouts=(same-node cross-node)
+          extra=()
+          if [[ "$GUARD" == true ]]; then
+            extra+=(--guard)
+            ONE_API=true
+          fi
           if [[ "$ONE_API" == true ]]; then
             workers+=(--one-api)
             layouts=(one-api)
@@ -102,7 +115,7 @@ jobs:
             kubectl create -f "$dir/app.yaml"
             kubectl create -f "$dir/controls-app.yaml" -f "$dir/baseline.yaml"
           done
-          python -m scripts.run_multinode "${workers[@]}" --context kind-npg-synthetic \
+          python -m scripts.run_multinode "${workers[@]}" "${extra[@]}" --context kind-npg-synthetic \
             --kubeconfig "$KUBECONFIG" --output evidence/trial --execute-isolated-lab
           python -m scripts.audit_multinode evidence/trial/inputs evidence/trial evidence/replay.json
       - name: Record status and remove cluster
