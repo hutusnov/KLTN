@@ -42,3 +42,21 @@ Trước khi đo, thay các giả định bằng tài nguyên khả dụng thự
 python -m scripts.s2_worker_requests worker-new.json
 python -m unittest discover -s tests -p test_s2_worker_requests.py
 ~~~
+
+## Đối chiếu vị trí Pod thăm dò với dữ liệu đã đo
+
+[Phát lại 457 báo cáo](probe-placement.json) gồm 25 giai đoạn toàn ma trận của bốn lượt kind và 432 báo cáo ứng dụng từ 108 cặp EC2. Trong đó 108 báo cáo S2 của ứng dụng còn lại có kế hoạch rỗng và không tạo Pod. Từ TAM, tập quan hệ được chọn và nguồn đối chứng, chương trình xác định các Pod nguồn ban đầu, ghép UID với tên Pod thăm dò trong cùng không gian tên rồi kiểm tra nút chạy, yêu cầu 5 millicpu và 16 MiB cùng bản ghi xóa Pod.
+
+| Dữ liệu | Toàn ma trận | S2 |
+|---|---:|---:|
+| kind, 25 giai đoạn | 75 | Không tính |
+| EC2 nhỏ, 90 cặp | 1.710 | 315 |
+| EC2 vừa, 18 cặp | 810 | 99 |
+
+Cả 3.009 lượt tạo Pod thăm dò đều khớp vị trí nguồn và có bản ghi xóa thành công. Đây là số lượt cộng dồn, khác với số Pod tồn tại đồng thời và số lần thử TCP. Trong các lượt kind, nguồn đều ở cùng một nút trong từng bố trí dù đích có thể ở nút khác. Chưa có bằng chứng thực nghiệm cho trường hợp các bản sao nguồn phân bố trên nhiều nút. Không dùng kết quả này để xác nhận sức chứa cụm quy mô lớn.
+
+Đặt các thư mục multinode-<mã lượt>/trial dưới thư mục cha truyền vào đầu tiên, sau đó dùng các thư mục đã giải nén của 108 cặp S2 theo thứ tự dưới đây. Tệp kết quả phải chưa tồn tại.
+
+~~~powershell
+python -m scripts.audit_probe_placement .. placement-new.json ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
+~~~
