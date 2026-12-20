@@ -52,3 +52,33 @@ git archive --format=zip -o "$dest/examples.zip" HEAD examples/tam/minimal.yaml 
 Expand-Archive "$dest/examples.zip" $dest.FullName
 Copy-Item scripts/Install-Offline.cmd,docs/install-cli.md $dest.FullName
 ~~~
+
+## Đóng gói CLI cho Linux amd64
+
+Từ thư mục gốc, dùng Docker với BuildKit. Lần dựng cần mạng để tải ảnh Python, các thư viện và kubectl. Dockerfile cố định ảnh nền theo mã băm và kiểm tra SHA-256 của kubectl 1.33.0. Tệp Dockerfile.dockerignore giới hạn dữ liệu gửi tới bộ dựng ở mã Python, lược đồ và hai tệp cấu hình đóng gói. Không đưa kubeconfig hay kết quả thí nghiệm vào ảnh.
+
+~~~bash
+docker build --platform linux/amd64 -t netpolguard:local .
+python3 scripts/check_cli_image.py netpolguard:local
+docker run --rm --network none --read-only --cap-drop ALL -v "$PWD/examples:/examples:ro" netpolguard:local diff --tam /examples/tam/minimal.yaml --oam /examples/oam/match.json
+~~~
+
+Ảnh chạy bằng UID và GID 65532. Lệnh mặc định là netpolguard. Có thể gọi mô-đun khắc phục bằng `docker run --rm --network none --entrypoint python netpolguard:local -m netpolguard.remediation --help`. Ảnh này chạy công cụ điều phối. Pod thăm dò trong cụm vẫn dùng ảnh và giới hạn tài nguyên riêng. Không cần cấp quyền quản trị cụm cho các lệnh ngoại tuyến.
+
+### Nạp lại gói do GitHub Actions tạo
+
+Giải nén gói cli của quy trình Package and test CLI vào một thư mục mới. Chạy các lệnh sau tại đó trên Linux.
+
+~~~bash
+sha256sum -c SHA256SUMS
+docker load -i netpolguard-linux-amd64.tar.gz
+docker run --rm --network none "netpolguard:$(cat commit.txt)" --help
+~~~
+
+Tệp commit.txt xác định phiên bản mã nguồn, image.txt ghi mã ảnh, dung lượng tính bằng byte, danh tính người dùng và kiến trúc. Tệp checks.txt ghi kết quả từ CLI đã đóng gói. Có thể cài riêng tệp .whl bằng pip trong môi trường Python có đủ thư viện từ requirements.lock. Gói .whl không chứa kubectl. Cần cài công cụ này trên máy chạy lệnh thăm dò trực tiếp.
+
+### Kết quả kiểm tra bản đóng gói
+
+[Lượt 50571107167](https://github.com/hutusnov/KLTN/actions/runs/50571107167) tại 667cccf4 đã dựng ảnh Linux amd64 dung lượng 250.735.768 byte. Gói NetPolGuard-CLI-667cccf4.zip có dung lượng 92.275.610 byte. [Bảng kiểm](experiments/cli-package.json) lưu mã băm của gói và từng tệp. Tệp trên GitHub Actions được giữ 14 ngày.
+
+Ba phép thử dùng cùng TAM mẫu với hai quan hệ. OAM gốc cho hai kết quả khớp và mã 0. Khi đổi tất cả kết quả thử thành kết nối được, công cụ báo một quan hệ thừa quyền và trả mã 1. Khi đổi tất cả thành hết thời gian chờ với đối chứng hợp lệ, công cụ báo một quan hệ thiếu quyền và trả mã 1. CLI từ wheel cũng đã chạy thành công trên Windows với OAM gốc trong môi trường riêng. Đây là kiểm tra đóng gói ngoại tuyến, chưa kiểm tra đường kết nối từ container tới Kubernetes.
