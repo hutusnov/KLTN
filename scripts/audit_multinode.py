@@ -15,10 +15,11 @@ from scripts.score_single_node import read, check, verify_pairs
 
 def placement(evidence, layout, assignments):
     source = assignments["frontend"]
-    target = assignments["api"]
-    check(layout in ("same-node", "cross-node") and
+    target = assignments["npg-sentinel"]
+    spread = layout == "spread-api"
+    check(layout in ("same-node", "cross-node", "spread-api") and
           (source == target) == (layout == "same-node"), "Wrong topology")
-    check(assignments == {"api": target, "npg-sentinel": target,
+    check(assignments == {"api": [source, target] if spread else target, "npg-sentinel": target,
                           "frontend": source, "control": source, "outsider": source}, "Unexpected nodes")
     original, probes = evidence["originalInventory"], evidence["sourceInventory"]
     check(set(original) == {"frontend", "api", "control", "outsider"}, "Workload inventory")
@@ -38,11 +39,12 @@ def placement(evidence, layout, assignments):
         for name, pods in inventory.items():
             if inventory is probes and not pods:
                 continue
-            check(len(pods) == 1, "Replica count")
-            pod = pods[0]
-            check(pod["uid"] not in seen and nodes.get(pod["uid"]) == pod["node"] == assignments[name],
-                  "Pod/node mismatch: " + name)
-            seen.add(pod["uid"])
+            expected = assignments[name] if spread and name == "api" else [assignments[name]]
+            check(sorted(p["node"] for p in pods) == sorted(expected), "Wrong Pod placement")
+            for pod in pods:
+                check(pod["uid"] not in seen and nodes.get(pod["uid"]) == pod["node"],
+                      "Pod/node mismatch: " + name)
+                seen.add(pod["uid"])
     check(seen == nodes.keys(), "Unexpected endpoint set")
 
 
@@ -60,6 +62,25 @@ def attempt_counts(evidence, oam):
     return {"mainAttempts": len(samples), "controlAttempts": controls}
 
 
+def replica_outcomes(tam, evidence, oam):
+    targets = {p["uid"]: p["node"] for p in evidence["originalInventory"]["api"]}
+    check(len(set(targets.values())) == len(targets) == 2, "Expected two distinct API nodes")
+    attempts = {a["probeId"]: a["outcome"] for a in oam["attempts"]}
+    expected = {r["id"]: r["expected"] for r in tam["relations"]}
+    results = {node: {} for node in targets.values()}
+    seen = set()
+    for pair in oam["plan"]:
+        node = targets[pair["destination"]["uid"]]
+        rid = pair["relationId"]
+        outcome = attempts[pair["id"]]
+        check((node, rid) not in seen and outcome in ("connected", "timeout"), "Invalid replica evidence")
+        seen.add((node, rid))
+        if (outcome == "connected") != (expected[rid] == "allow"):
+            results[node][rid] = "over-permission" if outcome == "connected" else "under-permission"
+    check(len(seen) == 2 * len(expected), "Incomplete replica coverage")
+    return results
+
+
 def stage(folder, fixture, layout, config, name):
     state = name if name in EXPECTED else "baseline"
     tam, controls = validate_fixture(fixture, config["expectedNodes"], config["namespace"])
@@ -67,7 +88,8 @@ def stage(folder, fixture, layout, config, name):
     e, oam, saved = [read(folder / (n + ".json")) for n in ("evidence", "oam", "report")]
     check(e["controlConfig"] == controls and oam["strategy"] == "full-matrix", folder)
     placement(e, layout, config["expectedNodes"])
-    check(identity(e, tam) == (3, 3) and verify_pairs(tam, e, oam) == 3, folder)
+    count = 6 if layout == "spread-api" else 3
+    check(identity(e, tam) == (3, count) and verify_pairs(tam, e, oam) == count, folder)
     policies = documents(fixture, "controls-app.yaml") + documents(fixture, state + ".yaml")
     actual = index(e["policySnapshot"]["policies"])
     compare_policy(index(policies), {k: v for k, v in actual.items() if k[0] == config["namespace"]})
@@ -78,15 +100,23 @@ def stage(folder, fixture, layout, config, name):
           all(saved[k] == result[k] for k in ("relations", "summary", "exitCode"))
           and saved["orchestration"]["exitCode"] == result["exitCode"], folder)
     observed = {r["relationId"]: r["classification"] for r in result["relations"] if r["classification"] != "match"}
-    return {**attempt_counts(e, oam), "run": e["runId"], "startedAt": e["runStartedAt"], "config": e["effectiveConfig"],
-            "observed": observed, "expected": EXPECTED[state], "agrees": observed == EXPECTED[state]}, (
+    extra = {}
+    agrees = observed == EXPECTED[state]
+    if layout == "spread-api":
+        by_node = replica_outcomes(tam, e, oam)
+        extra["byNode"] = by_node
+        agrees = agrees and all(v == EXPECTED[state] for v in by_node.values())
+    return {**extra, **attempt_counts(e, oam), "run": e["runId"], "startedAt": e["runStartedAt"], "config": e["effectiveConfig"],
+            "observed": observed, "expected": EXPECTED[state], "agrees": agrees}, (
                 e["originalInventory"], e["controlInventory"])
 
 
 def audit(fixtures, results):
     manifest = read(fixtures / "manifest.json")
     rows, seen = {}, set()
-    for layout in ("same-node", "cross-node"):
+    layouts = ("spread-api",) if set(manifest) == {"spread-api"} else ("same-node", "cross-node")
+    check(set(manifest) == set(layouts), "Unexpected layouts")
+    for layout in layouts:
         folder = fixtures / layout
         config = manifest[layout]
         check(config["namespace"] == "npg-remediation-" + layout and
@@ -106,9 +136,10 @@ def audit(fixtures, results):
             if name not in ("blocked", "open"):
                 check(row["agrees"], "Unverified baseline or restoration")
             rows[layout][name] = previous = row
-    ref = rows["same-node"]["baseline"]["config"]
+    ref = rows[layouts[0]]["baseline"]["config"]
     check(all(r["config"] == ref for entries in rows.values() for r in entries.values()), "Mixed settings")
-    check(manifest["same-node"]["expectedNodes"]["frontend"] ==
+    if "same-node" in rows:
+        check(manifest["same-node"]["expectedNodes"]["frontend"] ==
           manifest["cross-node"]["expectedNodes"]["frontend"], "Source worker changed")
     return {"stages": rows, "allMatched": all(r["agrees"] for stages in rows.values() for r in stages.values()),
             **{key: sum(r[key] for stages in rows.values() for r in stages.values())

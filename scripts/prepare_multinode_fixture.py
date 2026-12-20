@@ -21,6 +21,16 @@ def documents(folder, name):
     return list(yaml.safe_load_all((folder / name).read_text(encoding='utf8')))
 
 
+def spread_rules(nodes):
+    host = 'kubernetes.io/hostname'
+    return {
+        'nodeAffinity': {'requiredDuringSchedulingIgnoredDuringExecution': {
+            'nodeSelectorTerms': [{'matchExpressions': [{'key': host, 'operator': 'In', 'values': nodes}]}]}},
+        'podAntiAffinity': {'requiredDuringSchedulingIgnoredDuringExecution': [
+            {'labelSelector': {'matchLabels': {'app': 'api'}}, 'topologyKey': host}]}
+    }
+
+
 def validate_fixture(folder, assignments, namespace):
     tam, = documents(folder, 'tam.yaml')
     controls, = documents(folder, 'controls.json')
@@ -37,8 +47,12 @@ def validate_fixture(folder, assignments, namespace):
             continue
         name = obj['metadata']['name']
         template = obj['spec']['template']
-        if (name in names or obj['metadata']['namespace'] != namespace or obj['spec']['replicas'] != 1
-                or template['spec']['nodeSelector'] != {'kubernetes.io/hostname': assignments[name]}):
+        spread = name == 'api' and isinstance(assignments[name], list)
+        placement = ({'affinity': spread_rules(assignments[name])} if spread else
+                     {'nodeSelector': {'kubernetes.io/hostname': assignments[name]}})
+        if (name in names or obj['metadata']['namespace'] != namespace
+                or obj['spec']['replicas'] != (2 if spread else 1)
+                or {k: v for k, v in template['spec'].items() if k in ('affinity', 'nodeSelector')} != placement):
             raise ValueError('Unexpected placement')
         names.add(name)
         model.append({'kind': 'Pod', 'metadata': {'namespace': namespace, 'name': name,
@@ -54,7 +68,7 @@ def validate_fixture(folder, assignments, namespace):
     return tam, controls
 
 
-def prepare(output, worker_a, worker_b):
+def prepare(output, worker_a, worker_b, spread_api=False):
     for node in (worker_a, worker_b):
         if len(node) > 63 or not all(re.fullmatch(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?', part) for part in node.split('.')):
             raise ValueError('Explicit DNS-compatible worker names required')
@@ -63,13 +77,16 @@ def prepare(output, worker_a, worker_b):
     out = Path(output)
     out.mkdir(parents=True, exist_ok=False)
     manifests = {}
-    for placement in ('same-node', 'cross-node'):
+    for placement in (('spread-api',) if spread_api else ('same-node', 'cross-node')):
         ns = 'npg-remediation-' + placement
         folder = out / placement
         folder.mkdir()
         target = worker_a if placement == 'same-node' else worker_b
         assignments = {'frontend': worker_a, 'outsider': worker_a,
                        'control': worker_a, 'api': target, 'npg-sentinel': target}
+
+        if spread_api:
+            assignments['api'] = [worker_a, worker_b]
 
         def remap(value):
             if isinstance(value, dict):
@@ -89,6 +106,11 @@ def prepare(output, worker_a, worker_b):
                     doc['spec']['replicas'] = 1
                     doc['spec']['template']['spec']['nodeSelector'] = {
                         'kubernetes.io/hostname': assignments[doc['metadata']['name']]}
+                    if spread_api and doc['metadata']['name'] == 'api':
+                        doc['spec']['replicas'] = 2
+                        spec = doc['spec']['template']['spec']
+                        del spec['nodeSelector']
+                        spec['affinity'] = spread_rules(assignments['api'])
             content = json.dumps(docs[0], indent=2) if name.endswith('.json') else yaml.safe_dump_all(docs, sort_keys=False)
             (folder / name).write_text(content, encoding='utf-8')
         validate_fixture(folder, assignments, ns)
@@ -100,6 +122,8 @@ def prepare(output, worker_a, worker_b):
             'cases': ['baseline', 'blocked', 'open'],
             'runtimeExecuted': False,
             'sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(folder.iterdir())}}
+        if spread_api:
+            manifests[placement]['replicasPerDeployment'] = {k: 2 if k == 'api' else 1 for k in assignments}
     (out / 'manifest.json').write_text(json.dumps(manifests, indent=2), encoding='utf-8')
     return manifests
 
@@ -109,5 +133,6 @@ if __name__ == '__main__':
     parser.add_argument('--output', required=True)
     parser.add_argument('--worker-a', required=True)
     parser.add_argument('--worker-b', required=True)
+    parser.add_argument('--spread-api', action='store_true')
     args = parser.parse_args()
-    prepare(args.output, args.worker_a, args.worker_b)
+    prepare(args.output, args.worker_a, args.worker_b, args.spread_api)
