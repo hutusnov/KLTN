@@ -17,7 +17,26 @@ Mỗi cấu hình có không gian tên riêng và năm Deployment, mỗi Deploym
 | open | Thừa quyền outsider tới API |
 | Khôi phục lần 2 | Khớp 3/3 |
 
-Mỗi giai đoạn đo toàn bộ ba quan hệ, một lần thử TCP mỗi quan hệ và năm đối chứng mỗi lần thử. Hai cấu hình dự kiến có 30 lần đo chính và 150 phép đối chứng. Thời hạn kết nối hai giây, giới hạn CPU mỗi Pod thăm dò 100m, chờ sẵn sàng tối đa 240 giây và kiểm tra mỗi hai giây. Chưa có kết quả thực thi. Các thử nghiệm mô phỏng chỉ kiểm tra chương trình đọc dữ liệu.
+Mỗi giai đoạn đo toàn bộ ba quan hệ, một lần thử TCP mỗi quan hệ và năm đối chứng mỗi lần thử. Hai cấu hình có 30 lần đo chính và 150 phép đối chứng. Thời hạn kết nối hai giây, giới hạn CPU mỗi Pod thăm dò 100m, chờ sẵn sàng tối đa 240 giây và kiểm tra mỗi hai giây.
+## Kết quả trên cụm kind ngày 20/12/2026
+
+[Lượt chạy 50577083125](https://github.com/hutusnov/KLTN/actions/runs/50577083125) tại 3eff7868 dùng Kubernetes 1.33.0, Cilium 1.18.3, một nút điều khiển và ba nút làm việc. Cả bốn nút là container trên một máy GitHub Actions. Mỗi nút báo 2 CPU và 8.122.952 KiB bộ nhớ có thể phân bổ. Không cộng các con số này thành tài nguyên của bốn máy độc lập.
+
+Nút A là npg-synthetic-worker, nút B là npg-synthetic-worker2. Nút làm việc thứ ba không chứa Pod của hai bộ thử. Mỗi bố trí có năm Pod thường trực và thêm ba Pod thăm dò trong từng lượt. Nhóm đối chiếu UID từng Pod với nút và trạng thái điểm cuối trong Cilium trước và sau thăm dò. Hai bố trí chạy lần lượt trong hai không gian tên riêng.
+
+| Bố trí | Nền | Chặn frontend | Khôi phục | Mở cho outsider | Khôi phục |
+|---|---|---|---|---|---|
+| Cùng nút | Khớp 3/3 | Thiếu quyền 1/3 | Khớp 3/3 | Thừa quyền 1/3 | Khớp 3/3 |
+| Khác nút | Khớp 3/3 | Thiếu quyền 1/3 | Khớp 3/3 | Thừa quyền 1/3 | Khớp 3/3 |
+
+Cả 10 giai đoạn cho đúng tập quan hệ và chiều sai lệch dự kiến. Có hai lỗi được lặp ở hai bố trí. Chưa đo trường hợp nhiều bản sao trên nhiều nút, chi phí liên máy vật lý hoặc S2. Không cộng kết quả vào 180 cặp EC2. Cụm đã được dọn sau phép thử.
+
+[Tóm tắt từng giai đoạn](multinode-kind.json) được tính lại bằng lệnh bên dưới từ thư mục trial trong gói NetPolGuard-Multinode-placement-50577083125-1.zip. Kết quả trùng với summary.json và replay.json sau khi chuẩn hóa dấu xuống dòng. SHA-256 của gói là `5106eb149e33d1754cfee35016ed98587154a2738af35a58b4e899e32fad2742`. Các lệnh đo, thời gian bắt đầu, kết thúc và mã thoát nằm trong các tệp *-probe.json ở từng bố trí. Để đo mới, chọn [Pod placement on disposable kind](../../.github/workflows/placement-kind.yml) và chạy thủ công.
+
+```powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.audit_multinode trial/inputs trial placement-local.json
+```
 
 ## Chuẩn bị ngoại tuyến
 

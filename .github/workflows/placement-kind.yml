@@ -1,8 +1,5 @@
 name: Pod placement on disposable kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/placement-kind.yml]
   workflow_dispatch:
 permissions:
   contents: read
