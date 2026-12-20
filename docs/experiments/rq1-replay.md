@@ -228,3 +228,19 @@ Có, trong bốn ca của cấu hình nhỏ. Nhóm giữ nguyên TAM, Deployment
 Mô hình nội bộ và NP-Guard thống nhất trên các quan hệ so sánh được. NP-Guard loại quan hệ tự kết nối r008 của TeaStore, khác với r008 của Online Boutique. Nhóm đối chiếu biến thể có chính sách hỗ trợ với [18 lượt toàn ma trận vòng đầu](s2-small-r1/pairs.csv). Bốn ca đổi chiều cho thấy nhãn phụ thuộc vào toàn bộ cấu hình kiểm thử. Không chuyển nhãn này sang môi trường khác chỉ dựa vào tên dạng lỗi. Giữ nguyên số liệu RQ1 sơ bộ và không cộng dự đoán vào kết quả thực đo.
 
 [Tệp so sánh](rq1-witness-sensitivity.json) ghi riêng từng ca. Dùng tệp thực thi NP-Guard theo mã SHA-256 đã lưu và chạy `python -m scripts.rq1_witness_sensitivity path/to/netpolicy.exe new-output` với PYTHONPATH gồm src và thư mục gốc. Chương trình lưu 40 bộ đầu vào và đầu ra, gồm hai ứng dụng, mỗi ứng dụng có một cấu hình nền và chín thay đổi, mỗi cấu hình có hai biến thể.
+
+### Có thể giữ đối chứng mà không làm thay đổi chiều sai lệch không?
+
+Nhóm thử một biến thể ngoại tuyến dành cho bộ chuẩn. Trong không gian tên đang xét, nhóm bỏ chính sách riêng npg-witness-access và chép nguyên quy tắc cấp quyền cho npg-witness vào từng chính sách ứng dụng hiện có. Nhóm thực hiện cùng phép biến đổi trên cấu hình nền và cấu hình sau thay đổi. Nếu chính sách bị xóa hoặc không còn chọn đích, quy tắc đối chứng đi kèm cũng không còn chọn đích. Không sửa TAM hay cấu hình gốc đã dùng trên EC2.
+
+| Chỉ số dự đoán cho 18 ca ở quy mô nhỏ | Chính sách hỗ trợ riêng | Bỏ chính sách hỗ trợ | Quy tắc đi kèm |
+|---|---:|---:|---:|
+| Ca thiếu quyền | 12 | 8 | 8 |
+| Ca thừa quyền | 4 | 8 | 8 |
+| Ca không có sai lệch | 2 | 2 | 2 |
+
+Khi chỉ bỏ chính sách hỗ trợ, mô hình dự đoán nguồn đối chứng bị chặn ở 156/162 lượt. Với quy tắc đi kèm, cả 162 lượt được dự đoán cho phép (9 ca × 7 đích TeaStore và 9 ca × 11 đích Online Boutique). Đây là các tổ hợp đích, giao thức và cổng trong TAM, chưa có kết nối TCP mới. Tập quan hệ do S2 chọn không đổi và bao gồm các sai lệch dự đoán ở cả 18 ca. NP-Guard cho cùng kết quả trên phạm vi đối chiếu, trừ quan hệ tự kết nối r008 của TeaStore mà công cụ không xét.
+
+Biến thể thay đổi nội dung chính sách ứng dụng nên chỉ dùng trong thí nghiệm riêng. Kết quả không chứng minh dịch vụ lắng nghe hoặc đối chứng hoạt động trên cụm. Trước khi dùng cần kiểm tra nguồn đối chứng, lặp lại hai ca đổi chiều trên mỗi ứng dụng, đo lại toàn ma trận và khôi phục cấu hình. Không thay thế nhãn hoặc cộng vào các lượt EC2 đã đo.
+
+[Chi tiết từng ca](rq1-witness-variant.json). Chạy `python -m scripts.rq1_witness_variant path/to/netpolicy.exe new-output` với cùng tệp thực thi và môi trường của phép thử trên. Thư mục đầu ra chứa cấu hình và kết quả NP-Guard cho hai cấu hình nền và 18 ca.
