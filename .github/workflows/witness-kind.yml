@@ -1,8 +1,5 @@
 name: Witness policy sensitivity on kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: ['.github/workflows/witness-kind.yml']
   workflow_dispatch:
 permissions:
   contents: read
