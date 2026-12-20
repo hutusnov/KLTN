@@ -1,6 +1,6 @@
 # Rà soát nhãn RQ1
 
-Mỗi người nhận một tệp ZIP riêng. Không mở kết quả đo hoặc trao đổi đáp án trước khi cả hai hoàn thành. Nếu đã xem nhãn hoặc kết quả, ghi rõ phạm vi đã xem vào priorExposureToCandidateLabels. Nếu chưa xem, điền false. Không dùng công cụ phát hiện để điền phiếu.
+Mỗi người nhận một tệp ZIP riêng. Dùng cùng một tên người rà soát trên cả hai phiếu. Khi tổng hợp, công cụ bỏ qua khác biệt về chữ hoa, chữ thường và khoảng trắng, rồi kiểm tra tên theo từng thư mục. Nếu tên khác nhau, kiểm tra lại người nộp và vị trí tệp trước khi tính điểm. Tên nhất quán không chứng minh hai lượt đọc độc lập. Không mở kết quả đo hoặc trao đổi đáp án trước khi cả hai hoàn thành. Nếu đã xem nhãn hoặc kết quả, ghi rõ phạm vi đã xem vào priorExposureToCandidateLabels. Nếu chưa xem, điền false. Không dùng công cụ phát hiện để điền phiếu.
 
 ## Điền trên trình duyệt
 

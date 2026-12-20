@@ -50,6 +50,18 @@ class PendingReviewTests(unittest.TestCase):
             run(self.root, self.left, self.right, None)
         replay.assert_not_called()
 
+    @patch("scripts.replay_rq1_reviews.replay")
+    def test_different_reviewer_in_one_folder_stops_before_replay(self, replay):
+        self.fixtures(lambda d: d.update(reviewer="third") if d["application"] == "teastore" else None)
+        with self.assertRaisesRegex(ValueError, "Inconsistent RQ1 reviewer"):
+            run(self.root, self.left, self.right, None)
+        replay.assert_not_called()
+
+    def test_normalized_names_refer_to_same_reviewer(self):
+        from scripts.replay_rq1_reviews import review
+        self.fixtures(lambda d: d.update(reviewer="  TEST-B  ") if d["application"] == "teastore" else None)
+        self.assertEqual(len(review(self.root, self.left, self.right)), 2)
+
     def disputes(self):
         from scripts.replay_rq1_reviews import review, worksheet
         self.fixtures(lambda d: d["cases"][0]["independentLabels"].update(r001="under-permission"))

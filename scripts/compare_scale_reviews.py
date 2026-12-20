@@ -116,6 +116,7 @@ def compare(template, left, right, *, intent=None):
 
 def review(root, left, right, *, e4=False):
     results = []
+    reviewers = None
     apps = ("teastore", "online-boutique", "train-ticket") if e4 else ("teastore", "online-boutique")
     for app in apps:
         name = app + ".json"
@@ -148,6 +149,11 @@ def review(root, left, right, *, e4=False):
                     {"app.json", "tam.json", "baseline.json", "controls.json", "control-policies.json"}, app)
         forms, hashes = zip(*(load_with_hash(d/name) for d in (left, right)))
         result = compare(template, *forms, intent=intent)
+        if not e4:
+            identities = tuple(reviewer_id(f["reviewer"]) for f in forms)
+            require(reviewers is None or reviewers == identities,
+                    "Inconsistent RQ1 reviewer across applications in the same folder")
+            reviewers = identities
         result["responseHashes"] = list(hashes)
         results.append(result)
     return results
