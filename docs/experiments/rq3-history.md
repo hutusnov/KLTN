@@ -455,3 +455,9 @@ Dùng cùng bốn thư mục với lệnh trên và chọn tên đầu ra mới.
 ```powershell
 python -m scripts.check_group_transfer group-new ../viet/docs/sprint-8/grouped/trial tea-patch/trial catalog-patch/trial transfer-new.json
 ```
+
+### Kiểm tra cấu hình trước khi thử bản vá
+
+Dùng lệnh check_group_transfer ở trên với dữ liệu nhánh work/viet-rq3-dec20 tại 89c41ba8. [Kết quả ngoại tuyến](rq3-group-transfer.json) giữ mã băm đề xuất gốc và ghi thêm mã băm toàn bộ cấu hình lỗi (failedSnapshot), cấu hình sau khi thay đúng một NetworkPolicy (stagedSnapshot) và thứ tự 10 giai đoạn dự kiến (stages). Mỗi cặp phương pháp dùng cùng cấu hình lỗi. Cả TeaStore và Online Boutique đều cho hai cấu hình sau sửa có mã băm khác nhau. Vì vậy cần đo riêng từng bản vá, kể cả khi cùng giải quyết các cảnh báo theo dự đoán.
+
+Chưa gửi cấu hình lên Kubernetes. Mỗi lượt xác minh cần đo trạng thái ban đầu, tái hiện lỗi, áp dụng bản vá trong cụm thử nghiệm, kiểm tra các quan hệ trong và ngoài TAM, hoàn tác để tái hiện lỗi rồi khôi phục cấu hình ban đầu. Tách kết quả ngoài TAM khỏi tiêu chí khớp TAM.
