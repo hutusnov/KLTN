@@ -75,9 +75,13 @@ def prepare(profile):
     if profile.startswith("extended-"):
         from scripts.s2_destinations import extended
         return extended(profile, prepare(profile.removeprefix("extended-")))
+    sizes = {TICKET: 1} if profile in TICKET_PROFILES else SIZES[profile]
+    return prepare_sizes(profile, sizes, profile)
+
+
+def prepare_sizes(profile, sizes, order_profile):
     before, inputs, cases = [], {}, {}
     ticket_cases = None
-    sizes = {TICKET: 1} if profile in TICKET_PROFILES else SIZES[profile]
     for app, replicas in sizes.items():
         folder = (ROOT / "applications/train-ticket/generated" if app == TICKET
                   else ROOT / "extended-candidates-v2" / app)
@@ -106,7 +110,7 @@ def prepare(profile):
         rows = [dict(round=n, index=0, key=key, order=order)
                 for n, order in enumerate(([FULL, S2], [S2, FULL]), 1)]
     else:
-        rows = ticket_schedule(cases) if profile == TICKET else schedule(profile, cases)
+        rows = ticket_schedule(cases) if profile == TICKET else schedule(order_profile, cases)
     plan = finalize(profile, before, inputs, cases, rows)
     if ticket_cases is not None:
         plan["caseDigest"] = digest(ticket_cases)

@@ -1,0 +1,175 @@
+{
+  "runtimeExecuted": false,
+  "inputDigest": "bae6abd7fc89956bc9a80afb254368f6adbea2aba870da676c14afd91e22a9c0",
+  "orderSource": "medium",
+  "scheduleDigest": "8579eec69b73c9bdb86aa95f62182724617b8bfaa4e96c888896cee6f8313871",
+  "rounds": 5,
+  "full": {
+    "teastore": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 57,
+      "primary": 1091,
+      "controls": 5455,
+      "withinProbeLimits": true
+    },
+    "online-boutique": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 22,
+      "primary": 357,
+      "controls": 1785,
+      "withinProbeLimits": true
+    }
+  },
+  "s2ByCase": {
+    "teastore/peer-mismatch": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "teastore/extra-peer": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "teastore/equivalent-peer": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "teastore/port-mismatch": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "teastore/protocol-mismatch": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "teastore/missing-rule": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "teastore/extra-open-rule": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "teastore/target-mismatch": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "teastore/missing-app-policy": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 13,
+      "primary": 132,
+      "controls": 660,
+      "withinProbeLimits": true
+    },
+    "online-boutique/peer-mismatch": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    },
+    "online-boutique/extra-peer": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    },
+    "online-boutique/equivalent-peer": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    },
+    "online-boutique/port-mismatch": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    },
+    "online-boutique/protocol-mismatch": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    },
+    "online-boutique/missing-rule": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    },
+    "online-boutique/extra-open-rule": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    },
+    "online-boutique/target-mismatch": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    },
+    "online-boutique/missing-app-policy": {
+      "applicationPods": 57,
+      "helperPods": 3,
+      "probePods": 3,
+      "primary": 12,
+      "controls": 60,
+      "withinProbeLimits": true
+    }
+  },
+  "residentPods": 120,
+  "fullPeakExcludingSystem": 199,
+  "fullPrimaryPerRound": 26064,
+  "selectedPrimaryPerRound": 1296
+}
