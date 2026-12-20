@@ -1,5 +1,5 @@
 import unittest
-from scripts.ticket_coverage import summarize
+from scripts.ticket_runtime_coverage import summarize
 
 
 class TicketCoverageTests(unittest.TestCase):
