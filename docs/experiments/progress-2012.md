@@ -1,0 +1,31 @@
+# NetPolGuard – báo cáo tiến độ ngày 20/12/2026
+
+## Nội dung trình bày trong ba phút
+
+NetPolGuard kiểm tra kết nối sau khi sửa chính sách mạng Kubernetes. Nhóm dùng ma trận TAM để khai báo quyền mong muốn, tạo Pod thăm dò TCP và so sánh kết quả thực tế trong OAM với TAM.
+
+Khi nhóm xóa một quy tắc của TeaStore, cả 36 lần thử từ giao diện web đến dịch vụ xác thực đều bị chặn. Pod ngoài ứng dụng cũng bị chặn. Chỉ giao diện web bị báo thiếu quyền vì Pod ngoài vốn không được phép truy cập. [Ca thử](progress-1812.md)
+
+**RQ1 – Phát hiện có đúng không?** TeaStore và Online Boutique có tổng cộng 16 ca gây lỗi và hai ca đối chứng. Lặp năm vòng ở hai quy mô cho 180 lượt toàn ma trận, gồm 40 lượt thừa quyền, 120 lượt thiếu quyền và 20 lượt không có sai lệch. Theo nhãn sơ bộ, Precision, Recall và F1 đều đạt 100%, tỷ lệ dương tính giả bằng 0%. Sai lệch chỉ tập trung ở bốn trong 48 quan hệ. [Cách tính](rq1-replay.md) · [Kết quả theo ca](rq1-cases.json)
+
+**RQ2 – Có thể giảm số lần thử đến đâu?** Nhóm so sánh toàn ma trận với hai cách thu hẹp phạm vi. S1 xét không gian tên bị ảnh hưởng. S2 xét cụ thể nguồn và đích. Các lượt S2 được đo riêng trên EC2 đơn nút.
+
+| Quy mô | Pod TeaStore / Online Boutique | Cặp S2 đã đo | Số lượt S2 phát hiện sai lệch trên số lượt toàn ma trận phát hiện |
+|---|---:|---:|---:|
+| Nhỏ | 12 / 12 | 90/90 | 80/80 |
+| Vừa | 32 / 30 | 18/90 | 16/16 |
+
+Ở quy mô vừa, S2 giảm từ 8.514 xuống 432 phép thử chính. Tuy nhiên, cả 12 lượt đối chứng ở hai quy mô đều cần kiểm tra thêm vì S2 bỏ qua một số quan hệ. Nếu 10% lượt phát hiện lỗi ngay và 90% phải đo lại toàn ma trận, nhóm ước tính mỗi lượt quy mô vừa chậm hơn 54,51 giây trên TeaStore nhưng nhanh hơn 38,72 giây trên Online Boutique. Đây là giả định dựa trên một vòng đo. [Số liệu quan sát](s2-decisions.json) · [Phân tích chi phí](s2-coverage.md)
+
+**RQ3 – Bản vá có sửa đúng lỗi không?** Trên hai ca có nhiều cảnh báo, Qwen3 và phương pháp dựa trên luật đều dự kiến giải quyết được năm cảnh báo trong TAM. Hai phương pháp tạo ra các chính sách khác nhau. Nhóm đã cố định bốn đề xuất để thử riêng trên cụm cô lập. Chưa tính các đề xuất này là bản vá thành công. [Kiểm tra trước khi áp dụng](rq3-history.md)
+
+## Đối chiếu với đề cương, mục 2, 3, 5, 8 và 9
+
+| Mục tiêu | Bằng chứng hiện tại và việc còn lại |
+|---|---|
+| Biểu diễn yêu cầu và quan sát kết nối | Có TAM, OAM và kết quả trên hai ứng dụng. [Train Ticket](train-ticket-pilot.md) mới đo một phần với 13 trong 216 quan hệ. Bộ sáu quan hệ nằm trong tập này. |
+| Phát hiện hồi quy và tích hợp CI/CD | Đã chạy trên EC2 và kiểm tra [bố trí nhiều nút bằng kind](multinode.md). Còn [72 cặp S2 quy mô vừa](s2-medium-completion.json). Cần tách thời gian triển khai ứng dụng, thăm dò và toàn quy trình khi so sánh. |
+| Bộ chuẩn có nhãn | Đã [đối chiếu nguồn gốc các dạng lỗi](rq1-selector-transfer.md). Hai thành viên cần rà soát nhãn độc lập và xử lý bất đồng trước khi chốt RQ1. |
+| Giải thích và đề xuất bản vá | Cần đánh giá riêng chất lượng giải thích, kiểm tra Kubernetes chấp nhận bản vá, đo lại lỗi mục tiêu, tìm sai lệch mới và hoàn tác. Quyết định CI vẫn dựa trên kết quả thăm dò. |
+
+**Cần trao đổi với giảng viên.** Đề cương dự kiến cụm NC Cloud gồm một nút điều khiển và ba nút làm việc, với quy mô lớn từ 50 đến 80 Pod ứng dụng. Các nút kind trên cùng máy dùng chung tài nguyên. Nếu NC Cloud tiếp tục chưa khả dụng, nhóm có thể dùng hạ tầng thay thế nào cho phép đo chính thức và cần giữ cố định các thông số nào để kết quả có thể so sánh?
