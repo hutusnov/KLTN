@@ -88,3 +88,21 @@ class SourceSpreadTests(unittest.TestCase):
             (folder / "blocked.yaml").write_bytes((folder / "baseline.yaml").read_bytes())
             with self.assertRaisesRegex(ValueError, "semantics"):
                 validate_fixture(folder, config["expectedNodes"], config["namespace"])
+
+    def test_source_mutations_select_all_api_connections(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from scripts.prepare_multinode_fixture import prepare, validate_fixture
+        from scripts.audit_multinode import snapshot
+        from netpolguard.probe_planner import build_plan
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "fixtures"
+            cfg = prepare(root, "worker-a", "worker-b", one_source=True)["one-source"]
+            folder = root / "one-source"
+            tam, _ = validate_fixture(folder, cfg["expectedNodes"], cfg["namespace"])
+            for name in ("blocked", "open"):
+                before, after = [snapshot(folder, k)["items"] for k in ("baseline", name)]
+                plan = build_plan(tam, "change-aware", before, after, tam, selection_rule="relation-endpoints-v1")
+                self.assertFalse(plan["fallbackReason"])
+                self.assertEqual(len(plan["selectedRelations"]), 3)
+                self.assertFalse(plan["omittedRelationIds"])

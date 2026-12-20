@@ -12,7 +12,7 @@ from scripts.score_single_node import check
 
 
 def run(args):
-    check(not args.guard or args.one_api, "Guard requires one-api")
+    check(not args.guard or args.one_api or args.one_source, "Guard requires one-api or one-source")
     out = args.output
     flags = ["--context", args.context, "--kubeconfig", str(args.kubeconfig.resolve(strict=True))]
     check(args.context.strip() and args.execute_isolated_lab, "Explicit lab required")
@@ -100,7 +100,7 @@ def execute_layout(out, fixture, layout, plan, flags, call, guard=False):
             first[-1] = str(folder / (name + "-guard"))
             first.extend(["--selection-rule", "relation-endpoints-v1", "--check-empty-scope",
                           "--baseline-tam", str(fixture / "tam.yaml"), "--before", paths[0], "--after", paths[1]])
-            call(first, folder / (name + "-guard-command.json"), (3,))
+            call(first, folder / (name + "-guard-command.json"), (1,) if layout == "one-source" else (3,))
         rc = call(cmd, folder / (name + "-probe.json"), (0, 1)).returncode
         row, _ = stage(folder / name, fixture, layout, plan, name)
         check(rc == int(bool(row["observed"])), "CLI verdict mismatch")

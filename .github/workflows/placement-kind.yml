@@ -1,5 +1,8 @@
 name: Pod placement on disposable kind
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: ['.github/workflows/placement-kind.yml']
   workflow_dispatch:
     inputs:
       one_source:
@@ -13,7 +16,7 @@ on:
       guard:
         type: boolean
         default: false
-        description: Check empty S2 scope before full runs on one replica
+        description: Run S2 before full matrix on one-source or one-api
       one_api:
         type: boolean
         default: false
@@ -94,9 +97,9 @@ jobs:
       - name: Verify Pod placement and connectivity across workers
         env:
           PYTHONPATH: src:.
-          GUARD: ${{ inputs.guard }}
+          GUARD: ${{ github.event_name == 'push' || inputs.guard }}
           ONE_API: ${{ inputs.one_api }}
-          ONE_SOURCE: ${{ inputs.one_source }}
+          ONE_SOURCE: ${{ github.event_name == 'push' || inputs.one_source }}
           SPREAD_SOURCE: ${{ inputs.spread_source }}
           SPREAD: ${{ inputs.spread }}
         run: |
@@ -107,7 +110,7 @@ jobs:
           extra=()
           if [[ "$GUARD" == true ]]; then
             extra+=(--guard)
-            ONE_API=true
+            if [[ "$ONE_SOURCE" != true ]]; then ONE_API=true; fi
           fi
           if [[ "$ONE_SOURCE" == true ]]; then
             [[ "$ONE_API" != true && "$SPREAD" != true && "$SPREAD_SOURCE" != true ]]

@@ -120,12 +120,21 @@ def scope_evidence(folder, fixture, name, tam, full):
                 fullSeconds=retry["end"]-retry["start"])
 
 
-def stage(folder, fixture, layout, config, name):
+def stage(folder, fixture, layout, config, name, selected=False):
     state = name if name in EXPECTED else "baseline"
     tam, controls = validate_fixture(fixture, config["expectedNodes"], config["namespace"])
     check(tam == read(folder / "tam.json"), "Wrong TAM")
     e, oam, saved = [read(folder / (n + ".json")) for n in ("evidence", "oam", "report")]
-    check(e["controlConfig"] == controls and oam["strategy"] == "full-matrix", folder)
+    strategy = "change-aware" if selected else "full-matrix"
+    check(e["controlConfig"] == controls and oam["strategy"] == strategy, folder)
+    if selected:
+        from netpolguard.probe_planner import build_plan
+        old, new = [snapshot(fixture, k) for k in ("baseline", name)]
+        for k, data in (("baseline", old), (name, new)):
+            check(read(folder.parent / (name + "-" + k + ".json")) == data, "Changed policy input")
+        plan = build_plan(tam, strategy, old["items"], new["items"], tam, selection_rule="relation-endpoints-v1")
+        check(plan == read(folder / "logical-plan.json") and not plan["fallbackReason"]
+              and not plan["omittedRelationIds"], "Expected all API relations without fallback")
     placement(e, layout, config["expectedNodes"])
     count = 6 if layout in ("spread-api", "one-api") else 3
     if layout in ("spread-source", "one-source"):
@@ -135,7 +144,7 @@ def stage(folder, fixture, layout, config, name):
     actual = index(e["policySnapshot"]["policies"])
     compare_policy(index(policies), {k: v for k, v in actual.items() if k[0] == config["namespace"]})
     check(oam["config"]["attempts"] == 1 and all(e["effectiveConfig"][k] == v for k, v in oam["config"].items()), folder)
-    check(to_oam(tam, e, oam["config"]) == oam, "Raw data mismatch")
+    check(to_oam(tam, e, oam["config"], strategy=strategy) == oam, "Raw data mismatch")
     result = compare(tam, oam)
     check(not result["issues"] and result["summary"]["fullyObservedRelations"] == 3 and
           all(saved[k] == result[k] for k in ("relations", "summary", "exitCode"))
@@ -189,6 +198,17 @@ def audit(fixtures, results):
             row, inventory = stage(results / layout / name, folder, layout, config, name)
             check(row["run"] not in seen, "Repeated run")
             seen.add(row["run"])
+            if layout == "one-source" and name in ("blocked", "open") and read(results / "run.json").get("guard"):
+                parent = results / layout
+                other, original = stage(parent / (name + "-guard"), folder, layout, config, name, selected=True)
+                first, second = [read(parent / (name + suffix + ".json")) for suffix in ("-guard-command", "-probe")]
+                check(first["exit"] == second["exit"] == 1 and first["start"] < first["end"] <=
+                      second["start"] < second["end"], "Invalid paired order")
+                check(other["run"] not in seen and original == inventory and other["agrees"]
+                      and all(row[k] == other[k] for k in ("config", "observed", "frontendByNode",
+                                                           "mainAttempts", "controlAttempts")), "Source pair mismatch")
+                seen.add(other["run"])
+                row["s2"] = other
             if previous:
                 check(previous["startedAt"] < row["startedAt"] and initial == inventory, "Stage order or Pod change")
             else:
