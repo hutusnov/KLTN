@@ -297,3 +297,17 @@ python -m scripts.ticket_projection path/to/netpolicy.exe extended-output config
 Cả hai cụm đều đạt khi mở kết nối, áp chính sách chuẩn và khôi phục. Sau thay đổi, cả hai chiến lược trả mã 1 đúng dự kiến. S2 giảm 13/17 lần thử (76,47%). Thời gian trong bảng chỉ tính từng lần chạy chiến lược. Hai lần đảo thứ tự trên một ca chưa đủ để suy rộng mức giảm thời gian cho Train Ticket. Kết quả xác nhận dự đoán về r014 trong cấu hình 17 quan hệ. Không gộp số liệu với đợt EC2 hoặc coi đây là phép đo toàn bộ ứng dụng.
 
 [Tệp kết quả](ticket-wide.json) lưu cấu hình, mã băm và từng giai đoạn. Đặt hai ZIP theo mẫu `NetPolGuard-TrainTicket-verified-ticket-price-wide-{reference|selected}-50645625007-1.zip` trong archives, giải nén từng ZIP vào raw theo tên gói GitHub bắt đầu bằng ticket-price-wide. Chạy `python -m scripts.ticket_wide_replay raw archives wide-new.json` với PYTHONPATH như trên.
+
+### Độ bao phủ sau khi loại trùng
+
+[Phát lại 16 cặp đo](ticket-coverage.json) gồm hai cặp cơ sở dữ liệu, sáu cặp web, sáu cặp giá vé và tàu, hai cặp mở rộng nguồn. Cùng một quan hệ xuất hiện ở nhiều cấu hình hoặc thứ tự chạy chỉ tính một lần khi xác định độ bao phủ. Các số dưới đây chỉ xét bước kiểm thử sau thay đổi.
+
+| Phạm vi | Toàn ma trận từng cấu hình | S2 |
+|---|---:|---:|
+| Quan hệ khác nhau đã thử | 27/216 (12,5%) | 13/216 |
+| Kỳ vọng cho phép / từ chối | 16 / 11 | 8 / 5 |
+| Tổng số lần thử kể cả lặp | 202 | 42 |
+
+Hai chiến lược cùng ghi nhận 14 lượt sai lệch trên bảy quan hệ khác nhau trong 12 cặp gây lỗi. Bốn cặp đối chứng còn lại có toàn ma trận đạt nhưng S2 trả mã 3 do chưa đủ bằng chứng. Nếu chạy lại toàn ma trận cho bốn cặp này, cần thêm 52 lần thử, đưa tổng dự kiến lên 94 thay vì 42. Đây là phép tính từ kích thước từng TAM, chưa đo thời gian chạy lại. Mức giảm số lần thử tương ứng là 53,47% sau khi tính bước xác nhận giả định và 79,21% nếu chỉ tính S2. Các tỷ lệ này phụ thuộc vào tỷ trọng ca đối chứng.
+
+Còn 189 quan hệ chưa được đo trong 16 cặp này. Không dùng tỷ lệ phát hiện trên bảy quan hệ có sai lệch để kết luận về toàn bộ 216 quan hệ. Để tái lập, giải nén các gói vào thư mục raw theo tên trong hàm trials của [chương trình tổng hợp](../../scripts/ticket_coverage.py), chạy `python -m scripts.ticket_coverage raw coverage-new.json`. Mỗi dòng coverage ghi lần lượt số lượt toàn ma trận, số lượt S2 và số lượt ghi nhận sai lệch.
