@@ -35,3 +35,20 @@ done
 - Cho phép SSH từ một địa chỉ quản trị. Nhóm bảo mật nội bộ cho phép lưu lượng IPv4 giữa bốn nút cụm, kể cả SSH. Hai máy phụ không tham gia nhóm này. Cấu hình dành cho cụm thử nghiệm riêng. Cần kiểm tra chính sách lưu lượng đi mặc định và MTU trước khi đo.
 - Giữ thông tin xác thực, trạng thái Terraform và kế hoạch thật ngoài Git. Dùng thư mục trạng thái riêng. Ổ khởi động sẽ bị xóa khi máy bị hủy. Xuất và xác minh bằng chứng trước khi thay thế hoặc thu hồi máy. Không dùng cấu hình này để quản lý máy EC2.
 - Sau khi cấp phát, xuất danh sách bằng `terraform output -json inventory > inventory-lab.json`. Chạy `ansible-playbook -i inventory-lab.json check-inventory.yml` để kiểm tra phân nhóm. Việc này chưa kiểm tra SSH hoặc trạng thái cụm.
+
+## Kiểm tra Cilium trước khi có cụm
+
+Từ thư mục gốc kho, dùng Helm 3.18.6 và Python có PyYAML. Gói cilium-1.18.3.tgz tải từ [kho Helm của Cilium](https://helm.cilium.io/cilium-1.18.3.tgz). Mã băm dưới đây nhận diện bản đã kiểm tra. Lệnh chỉ dựng tài nguyên trong bộ nhớ để đối chiếu.
+
+```bash
+set -euo pipefail
+echo "ab93b9f4bb186374f87850b154f634568ec9baab4ada0d4077ecb2a710e83067  cilium-1.18.3.tgz" | sha256sum -c -
+helm template cilium cilium-1.18.3.tgz --kube-version 1.33.0 --namespace kube-system \
+  --set operator.replicas=1 --set ipam.mode=kubernetes --set kubeProxyReplacement=false \
+  --set routingMode=tunnel --set tunnelProtocol=vxlan --set hubble.enabled=true \
+  --set hubble.relay.enabled=true | python3 -m scripts.check_cilium_render
+```
+
+Kết quả ngoại tuyến ngày 20/12/2026 gồm hai DaemonSet cilium và cilium-envoy cùng hai Deployment cilium-operator và hubble-relay, mỗi Deployment một bản sao. Cả năm tham số trong ConfigMap đều khớp. Khi thay riêng IPAM thành cluster-pool, tăng số bản sao relay lên hai hoặc hạ số bản sao operator xuống không, chương trình phát hiện cả ba sai khác.
+
+Chưa xác minh khả năng cấp địa chỉ Pod, MTU của đường hầm VXLAN, kết nối liên nút hoặc hiệu lực NetworkPolicy trên NC Cloud. Nếu chọn K3s, cần đối chiếu [hướng dẫn Cilium cho K3s](https://docs.cilium.io/en/stable/installation/k3s/) và [cấu hình mạng K3s](https://docs.k3s.io/networking/basic-network-options) trước khi triển khai. Chưa có bộ cài tự động trong thư mục này.
