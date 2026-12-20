@@ -196,3 +196,18 @@ python -m scripts.audit_multinode evidence/trial/inputs evidence/trial source-re
 Nếu chỉ thử từ A, kết nối thành công sẽ che mất lỗi của B. Khi đo cả hai bản sao, NetPolGuard phát hiện một quan hệ thiếu quyền dù một trong hai đường truyền vẫn hoạt động. Nhãn và vị trí nút được gắn cố định trong lượt này nên chưa thể tách riêng ảnh hưởng của vị trí nút. Không dùng kết quả toàn ma trận này để tính độ bao phủ S2.
 
 [Phát lại dữ liệu](multinode-one-source.json) xác nhận 20 phép thử chính, 100 phép đối chứng và 20 lượt Pod thăm dò được thu hồi. Mỗi cặp Pod được thử một lần với thời hạn hai giây. Chọn one_source trong placement-kind và tắt các tùy chọn khác. Dùng cùng lệnh phát lại ở trên với ZIP placement-50636965903-1, SHA-256 a79384a115bba1cde8e02a5a0a6178d80f0441d96b57b3d9bc7f0842bae99225.
+
+## S2 khi chỉ một bản sao nguồn mất quyền
+
+[Lượt 50638240547](https://github.com/hutusnov/KLTN/actions/runs/50638240547) tại ad27a717 dùng lại bố trí one-source với Kubernetes 1.33.0 và Cilium 1.18.3. Trong mỗi ca, nhóm chạy S2 trước rồi chạy toàn ma trận trên cùng các Pod và cùng chính sách. Các lần đo nền và khôi phục chỉ chạy toàn ma trận. Đối chiếu UID, nhãn, nút của Pod, nội dung chính sách, tham số và thứ tự chạy cho từng cặp.
+
+| Thay đổi | Kết quả của cả hai chiến lược | Thử chính S2 / toàn ma trận | Giây S2 / toàn ma trận |
+|---|---|---:|---:|
+| Giới hạn frontend theo nhãn a | A kết nối được, B hết thời gian chờ. Thiếu quyền frontend-to-api | 4 / 4 | 76,02 / 78,17 |
+| Mở cho nguồn ngoài | A và B kết nối được. Thừa quyền outsider-to-api | 4 / 4 | 71,01 / 71,14 |
+
+**S2 phát hiện cùng hai sai lệch, mức giảm số lần thử là 0%.** Cả ba quan hệ đều đi đến API có chính sách nhận kết nối bị sửa. S2 chọn cả ba theo bộ chọn đích, không kích hoạt cơ chế chuyển sang toàn ma trận do dữ liệu thiếu. Hai bản sao frontend tạo hai đường truyền cho cùng một quan hệ nên có bốn lần thử chính. Ví dụ này cho thấy thu hẹp phạm vi phụ thuộc vào các quan hệ trong TAM và chính sách thay đổi. Không suy ra lợi thế thời gian từ một lần đo cho mỗi ca với thứ tự cố định.
+
+Trong [kết quả phát lại](multinode-source-pair.json), tổng cấp cao nhất chỉ gồm năm lượt toàn ma trận với 20 phép thử chính và 100 đối chứng. Hai bản ghi s2 lồng trong blocked và open bổ sung 8 phép thử chính và 40 đối chứng. Toàn đợt có 7 mã lượt khác nhau, 28 phép thử chính và 140 đối chứng. Khi so sánh chỉ lấy hai ca ghép cặp, mỗi chiến lược có 8 phép thử chính và 40 đối chứng. Thời gian tính từ lúc gọi đến lúc kết thúc từng lệnh trong tệp *-guard-command.json và *-probe.json. Không gộp với các cặp EC2.
+
+Để tái lập, bật one_source và guard trong placement-kind, tắt các tùy chọn khác. ZIP placement-50638240547-1 có SHA-256 53ac66beb653ae16b0ea39cd7ca12c6132b91fc2354e93e4534c06b164701d21. Sau khi giải nén vào evidence, dùng lệnh phát lại ở trên với tên đầu ra mới.
