@@ -172,7 +172,7 @@ Hai lần đọc không tạo ảnh chụp nguyên tử của cụm. Thay đổi
 | Mở cho nguồn ngoài | Kết nối được | Kết nối được | Thừa quyền ở outsider-to-api |
 | Khôi phục | Kết nối được | Kết nối được | Không |
 
-[Phát lại năm giai đoạn](multinode-spread-source.json) khớp cả 20 lần thử chính và 100 phép đối chứng. Hai lần hết thời gian chờ thuộc cùng một quan hệ. Kết luận thiếu quyền dựa trên đối chứng hợp lệ và phép đo trước, sau thay đổi. Chưa thử trường hợp chỉ một bản sao nguồn bị chặn. Đây là lượt toàn ma trận trên ứng dụng mô phỏng, tách khỏi 108 cặp EC2 và tập 457 báo cáo trước đó.
+[Phát lại năm giai đoạn](multinode-spread-source.json) khớp cả 20 lần thử chính và 100 phép đối chứng. Hai lần hết thời gian chờ thuộc cùng một quan hệ. Kết luận thiếu quyền dựa trên đối chứng hợp lệ và phép đo trước, sau thay đổi. Trường hợp chỉ một bản sao nguồn bị chặn được thử riêng ở mục tiếp theo. Đây là lượt toàn ma trận trên ứng dụng mô phỏng, tách khỏi 108 cặp EC2 và tập 457 báo cáo trước đó.
 
 Chọn spread_source trong placement-kind, tắt các tùy chọn khác. ZIP placement-50635787116-1 có SHA-256 7a43e9c8adbebd4c3c875b32a5811396947017697422e408fbff32be500a5865. Từ gốc kho, thay evidence bằng thư mục giải nén và dùng tên đầu ra mới.
 
@@ -180,3 +180,19 @@ Chọn spread_source trong placement-kind, tắt các tùy chọn khác. ZIP pla
 $env:PYTHONPATH = 'src;.'
 python -m scripts.audit_multinode evidence/trial/inputs evidence/trial source-replay-new.json
 ~~~
+
+## Chỉ một bản sao nguồn mất quyền
+
+[Lượt 50636965903](https://github.com/hutusnov/KLTN/actions/runs/50636965903) tại ba9838ff ngày 20/12/2026 giữ nguyên bố trí hai bản sao frontend và một API, Kubernetes 1.33.0, Cilium 1.18.3. Nhóm gắn nhãn netpolguard.io/replica lần lượt là a và b cho hai Pod frontend. Cả hai đều phải kết nối được đến API qua TCP 8080 theo TAM. Trong giai đoạn gây lỗi, quy tắc nhận kết nối của API chỉ cho phép frontend có nhãn a và nguồn đối chứng.
+
+| Giai đoạn | Nguồn A khác nút API | Nguồn B cùng nút API | Kết quả |
+|---|---|---|---|
+| Nền | Kết nối được | Kết nối được | Khớp |
+| Giới hạn theo nhãn a | Kết nối được | Hết thời gian chờ | Thiếu quyền frontend-to-api |
+| Khôi phục | Kết nối được | Kết nối được | Khớp |
+| Mở cho nguồn ngoài | Kết nối được | Kết nối được | Thừa quyền outsider-to-api |
+| Khôi phục | Kết nối được | Kết nối được | Khớp |
+
+Nếu chỉ thử từ A, kết nối thành công sẽ che mất lỗi của B. Khi đo cả hai bản sao, NetPolGuard phát hiện một quan hệ thiếu quyền dù một trong hai đường truyền vẫn hoạt động. Nhãn và vị trí nút được gắn cố định trong lượt này nên chưa thể tách riêng ảnh hưởng của vị trí nút. Không dùng kết quả toàn ma trận này để tính độ bao phủ S2.
+
+[Phát lại dữ liệu](multinode-one-source.json) xác nhận 20 phép thử chính, 100 phép đối chứng và 20 lượt Pod thăm dò được thu hồi. Mỗi cặp Pod được thử một lần với thời hạn hai giây. Chọn one_source trong placement-kind và tắt các tùy chọn khác. Dùng cùng lệnh phát lại ở trên với ZIP placement-50636965903-1, SHA-256 a79384a115bba1cde8e02a5a0a6178d80f0441d96b57b3d9bc7f0842bae99225.
