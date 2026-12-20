@@ -19,7 +19,7 @@ def run(args):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     out.mkdir(parents=True, exist_ok=False)
     fixtures = out / "inputs"
-    plans = prepare(fixtures, args.worker_a, args.worker_b, args.spread_api, args.one_api)
+    plans = prepare(fixtures, args.worker_a, args.worker_b, args.spread_api, args.one_api, args.spread_source)
 
     def save(path, data):
         with path.open("x", encoding="utf8") as f:
@@ -121,6 +121,7 @@ if __name__ == "__main__":
     for option in ("context", "worker-a", "worker-b"):
         parser.add_argument("--" + option, required=True)
     parser.add_argument("--guard", action="store_true")
+    parser.add_argument("--spread-source", action="store_true")
     parser.add_argument("--one-api", action="store_true")
     parser.add_argument("--spread-api", action="store_true")
     parser.add_argument("--output", type=Path, required=True)

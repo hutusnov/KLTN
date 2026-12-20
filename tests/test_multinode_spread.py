@@ -52,3 +52,26 @@ class SpreadTests(unittest.TestCase):
                 live = plan_relations(tam, before, after, tam, inventory=inventory)
                 self.assertIsNone(live["fallbackReason"])
                 self.assertEqual(live["selected"], sorted(r["id"] for r in tam["relations"]))
+
+class SourceSpreadTests(unittest.TestCase):
+    def test_frontend_on_distinct_workers(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from scripts.prepare_multinode_fixture import prepare, validate_fixture
+        with TemporaryDirectory() as folder:
+            out = Path(folder) / "inputs"
+            config = prepare(out, "a", "b", spread_source=True)["spread-source"]
+            self.assertEqual(config["expectedNodes"]["frontend"], ["a", "b"])
+            self.assertEqual(config["expectedNodes"]["api"], "b")
+            validate_fixture(out / "spread-source", config["expectedNodes"], config["namespace"])
+            with self.assertRaises(ValueError):
+                prepare(out / "other", "a", "b", spread_source=True, one_api=True)
+
+    def test_individual_frontend_outcomes(self):
+        from scripts.audit_multinode import source_outcomes
+        oam = dict(plan=[dict(id=n, source=dict(node=n), relationId="frontend-to-api") for n in "ab"],
+                   attempts=[dict(probeId="a", outcome="connected"), dict(probeId="b", outcome="timeout")])
+        self.assertEqual(source_outcomes(oam, ["a", "b"]), {"a": "connected", "b": "timeout"})
+        oam["plan"][1]["source"]["node"] = "a"
+        with self.assertRaisesRegex(ValueError, "frontend"):
+            source_outcomes(oam, ["a", "b"])

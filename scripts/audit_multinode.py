@@ -14,13 +14,13 @@ from scripts.score_single_node import read, check, verify_pairs
 
 
 def placement(evidence, layout, assignments):
-    source = assignments["frontend"]
+    source = assignments["control"]
     target = assignments["npg-sentinel"]
     spread = layout in ("spread-api", "one-api")
-    check(layout in ("same-node", "cross-node", "spread-api", "one-api") and
+    check(layout in ("same-node", "cross-node", "spread-api", "one-api", "spread-source") and
           (source == target) == (layout == "same-node"), "Wrong topology")
     check(assignments == {"api": [source, target] if spread else target, "npg-sentinel": target,
-                          "frontend": source, "control": source, "outsider": source}, "Unexpected nodes")
+                          "frontend": [source, target] if layout == "spread-source" else source, "control": source, "outsider": source}, "Unexpected nodes")
     original, probes = evidence["originalInventory"], evidence["sourceInventory"]
     check(set(original) == {"frontend", "api", "control", "outsider"}, "Workload inventory")
     check({k for k, v in probes.items() if v} == {"frontend", "control", "outsider"}, "Probe inventory")
@@ -39,7 +39,7 @@ def placement(evidence, layout, assignments):
         for name, pods in inventory.items():
             if inventory is probes and not pods:
                 continue
-            expected = assignments[name] if spread and name == "api" else [assignments[name]]
+            expected = assignments[name] if isinstance(assignments[name], list) else [assignments[name]]
             check(sorted(p["node"] for p in pods) == sorted(expected), "Wrong Pod placement")
             for pod in pods:
                 check(pod["uid"] not in seen and nodes.get(pod["uid"]) == pod["node"],
@@ -60,6 +60,15 @@ def attempt_counts(evidence, oam):
     controls = sum(len(sample["controlEvidence"][phase]) for sample in samples for phase in ("before", "after"))
     check(controls == 5 * len(samples), "Unexpected control count")
     return {"mainAttempts": len(samples), "controlAttempts": controls}
+
+
+def source_outcomes(oam, nodes):
+    attempts = {a["probeId"]: a["outcome"] for a in oam["attempts"]}
+    pairs = [p for p in oam["plan"] if p["relationId"] == "frontend-to-api"]
+    values = {p["source"]["node"]: attempts[p["id"]] for p in pairs}
+    check(len(values) == len(pairs) == 2 and set(values) == set(nodes)
+          and set(values.values()) <= {"connected", "timeout"}, "Incomplete frontend observations")
+    return values
 
 
 def replica_outcomes(tam, evidence, oam):
@@ -119,7 +128,9 @@ def stage(folder, fixture, layout, config, name):
     check(e["controlConfig"] == controls and oam["strategy"] == "full-matrix", folder)
     placement(e, layout, config["expectedNodes"])
     count = 6 if layout in ("spread-api", "one-api") else 3
-    check(identity(e, tam) == (3, count) and verify_pairs(tam, e, oam) == count, folder)
+    if layout == "spread-source":
+        count = 4
+    check(identity(e, tam) == (4 if layout == "spread-source" else 3, count) and verify_pairs(tam, e, oam) == count, folder)
     policies = documents(fixture, "controls-app.yaml") + documents(fixture, state + ".yaml")
     actual = index(e["policySnapshot"]["policies"])
     compare_policy(index(policies), {k: v for k, v in actual.items() if k[0] == config["namespace"]})
@@ -134,6 +145,11 @@ def stage(folder, fixture, layout, config, name):
     if layout == "one-api" and (folder.parent / (name + "-guard")).exists():
         extra["guard"] = scope_evidence(folder.parent, fixture, name, tam, e)
     agrees = observed == EXPECTED[state]
+    if layout == "spread-source":
+        by_source = source_outcomes(oam, config["expectedNodes"]["frontend"])
+        extra["frontendByNode"] = by_source
+        wanted = "timeout" if state == "blocked" else "connected"
+        agrees = agrees and all(v == wanted for v in by_source.values())
     if layout in ("spread-api", "one-api"):
         by_node = replica_outcomes(tam, e, oam)
         extra["byNode"] = by_node
@@ -153,7 +169,7 @@ def audit(fixtures, results):
     manifest = read(fixtures / "manifest.json")
     rows, seen = {}, set()
     layouts = ("same-node", "cross-node")
-    if set(manifest) in ({"spread-api"}, {"one-api"}):
+    if set(manifest) in ({"spread-api"}, {"one-api"}, {"spread-source"}):
         layouts = tuple(manifest)
     check(set(manifest) == set(layouts), "Unexpected layouts")
     for layout in layouts:

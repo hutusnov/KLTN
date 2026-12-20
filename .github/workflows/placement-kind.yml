@@ -1,7 +1,14 @@
 name: Pod placement on disposable kind
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: ['.github/workflows/placement-kind.yml']
   workflow_dispatch:
     inputs:
+      spread_source:
+        type: boolean
+        default: false
+        description: Place two frontend replicas on distinct workers
       guard:
         type: boolean
         default: false
@@ -88,6 +95,7 @@ jobs:
           PYTHONPATH: src:.
           GUARD: ${{ inputs.guard }}
           ONE_API: ${{ inputs.one_api }}
+          SPREAD_SOURCE: ${{ github.event_name == 'push' || inputs.spread_source }}
           SPREAD: ${{ inputs.spread }}
         run: |
           set -euo pipefail
@@ -99,7 +107,11 @@ jobs:
             extra+=(--guard)
             ONE_API=true
           fi
-          if [[ "$ONE_API" == true ]]; then
+          if [[ "$SPREAD_SOURCE" == true ]]; then
+            [[ "$ONE_API" != true && "$SPREAD" != true ]]
+            workers+=(--spread-source)
+            layouts=(spread-source)
+          elif [[ "$ONE_API" == true ]]; then
             workers+=(--one-api)
             layouts=(one-api)
           elif [[ "$SPREAD" == true ]]; then
