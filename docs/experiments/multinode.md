@@ -133,3 +133,16 @@ for path in Path('../verify-s2-1612/out').glob('case*/[fc]*/*/oam.json'):
     totals.update(attempt_counts(evidence, oam))
 print(len(runs), totals)
 ~~~
+
+## S2 khi nhãn phân biệt bản sao chỉ có trên Pod
+
+[Lượt 50630682402](https://github.com/hutusnov/KLTN/actions/runs/50630682402) tại 85db3903 lặp lại hai ca chỉ thay đổi quyền của B trên cụm kind mới với cùng cấu hình 1+3. Tệp Deployment không có nhãn bổ sung trên Pod. S2 chỉ đọc tệp chọn 0/3 quan hệ ở cả hai ca. Với `--check-empty-scope`, công cụ phát hiện cả ba quan hệ cần đo, chưa gửi thăm dò và trả mã 3. Trình chạy thí nghiệm gọi riêng toàn ma trận. Mã Pod, vị trí và nhãn giữa hai bước đều khớp.
+
+| Ca | Kiểm tra phạm vi | Đo toàn ma trận | Sai lệch chỉ xảy ra ở B |
+|---|---:|---:|---|
+| Chặn frontend | 0,95 giây | 81,06 giây | Thiếu quyền |
+| Mở cho outsider | 1,05 giây | 77,96 giây | Thừa quyền |
+
+Cả hai kết luận sai lệch do toàn ma trận đưa ra. Không tính là S2 tự phát hiện lỗi hoặc tiết kiệm thời gian. Mỗi thời gian tính từ lúc gọi đến khi tiến trình CLI kết thúc, một lượt mỗi ca. Không gộp với 108 cặp EC2. [Bảng kết quả](multinode-guard.json) ghi cả năm giai đoạn, 30 lần thử chính và 150 phép đối chứng. Đã xác nhận khôi phục và dọn cụm.
+
+Chọn guard trong quy trình thủ công hoặc chuẩn bị one-api như trên rồi thêm `--guard` khi chạy scripts.run_multinode. Tệp *-guard-command.json lưu lệnh S2. Phát lại bằng scripts.audit_multinode như trên. Gói NetPolGuard-Multinode-placement-50630682402-1.zip có SHA-256 `96bbcc1fb9be903fb731a6d697d9bcb132d49039f5d8faed3823e7aa5317c9f4`.

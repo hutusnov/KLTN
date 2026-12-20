@@ -28,3 +28,27 @@ class SpreadTests(unittest.TestCase):
             policy.write_text(policy.read_text().replace("replica: a", "replica: b"))
             with self.assertRaisesRegex(ValueError, "Changed policy semantics"):
                 validate_fixture(fixture, config["expectedNodes"], config["namespace"])
+
+    def test_pod_only_label_expands_empty_plan(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from scripts.prepare_multinode_fixture import prepare, REPLICA_LABEL, documents
+        from scripts.audit_multinode import snapshot
+        from scripts.audit_s2_pair import plan_relations
+
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "plans"
+            prepare(dest, "a", "b", one_api=True)
+            fixture = dest / "one-api"
+            tam, = documents(fixture, "tam.yaml")
+            inventory = {w["id"]: [dict(namespace=w["namespace"], labels=w["matchLabels"])]
+                         for w in tam["workloads"]}
+            for state in ("blocked", "open"):
+                before = snapshot(fixture, "baseline")["items"]
+                after = snapshot(fixture, state)["items"]
+                self.assertEqual(plan_relations(tam, before, after, tam)["selected"], [])
+                inventory["api"] = [dict(namespace="npg-remediation-one-api",
+                                         labels={"app": "api", REPLICA_LABEL: role}) for role in "ab"]
+                live = plan_relations(tam, before, after, tam, inventory=inventory)
+                self.assertIsNone(live["fallbackReason"])
+                self.assertEqual(live["selected"], sorted(r["id"] for r in tam["relations"]))
