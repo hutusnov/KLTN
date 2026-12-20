@@ -7,7 +7,7 @@ import sys
 import time
 
 from scripts.audit_multinode import audit, stage
-from scripts.prepare_multinode_fixture import prepare
+from scripts.prepare_multinode_fixture import prepare, REPLICA_LABEL
 from scripts.score_single_node import check
 
 
@@ -18,7 +18,7 @@ def run(args):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     out.mkdir(parents=True, exist_ok=False)
     fixtures = out / "inputs"
-    plans = prepare(fixtures, args.worker_a, args.worker_b, args.spread_api)
+    plans = prepare(fixtures, args.worker_a, args.worker_b, args.spread_api, args.one_api)
 
     def save(path, data):
         with path.open("x", encoding="utf8") as f:
@@ -51,6 +51,18 @@ def run(args):
         metadata = get(layout + "-ns", "get", "namespace", ns)["metadata"]
         check(metadata["name"] == ns and metadata.get("labels", {}).get("netpolguard.io/purpose")
               == "remediation-sandbox", "Lab namespace required")
+
+    if args.one_api:
+        ns = plans["one-api"]["namespace"]
+        call(["kubectl", *flags, "-n", ns, "rollout", "status", "deployment/api", "--timeout=240s"],
+             out / "api-ready.json")
+        pods = get("api-pods", "-n", ns, "get", "pods", "-l", "app=api")["items"]
+        check(len(pods) == 2, "Unexpected API replica count")
+        for worker, label in ((args.worker_a, "a"), (args.worker_b, "b")):
+            pod, = [p for p in pods if p["spec"]["nodeName"] == worker]
+            call(["kubectl", *flags, "-n", ns, "label", "pod", pod["metadata"]["name"],
+                  REPLICA_LABEL + "=" + label, "--resource-version=" + pod["metadata"]["resourceVersion"]],
+                 out / ("label-" + label + ".json"))
 
     for layout, plan in plans.items():
         execute_layout(out, fixtures / layout, layout, plan, flags, call)
@@ -94,6 +106,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("context", "worker-a", "worker-b"):
         parser.add_argument("--" + option, required=True)
+    parser.add_argument("--one-api", action="store_true")
     parser.add_argument("--spread-api", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--kubeconfig", type=Path, required=True)

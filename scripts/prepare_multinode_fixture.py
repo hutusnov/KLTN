@@ -1,5 +1,6 @@
 """Freeze same-node/cross-node remediation fixtures without contacting a cluster."""
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ from netpolguard.tam import validate_tam
 ROOT = Path(__file__).resolve().parents[1]
 
 
+REPLICA_LABEL = 'netpolguard.io/replica'
 STAGES = ('baseline', 'blocked', 'restored-blocked', 'open', 'restored-open')
 EXPECTED = {'baseline': {}, 'blocked': {'frontend-to-api': 'under-permission'},
             'open': {'outsider-to-api': 'over-permission'}}
@@ -60,15 +62,25 @@ def validate_fixture(folder, assignments, namespace):
     if names != assignments.keys() or len(tam['relations']) != 3:
         raise ValueError('Incomplete topology')
     for state, expected in EXPECTED.items():
-        actual = evaluate(model + documents(folder, state + '.yaml'), tam)
-        drift = {r['id']: 'under-permission' if r['expected'] == 'allow' else 'over-permission'
-                 for r in tam['relations'] if actual[r['id']] != r['expected']}
-        if drift != expected:
-            raise ValueError('Changed policy semantics: ' + state)
+        policies = documents(folder, state + '.yaml')
+        paired = namespace.endswith('-one-api')
+        if len(policies) != (2 if paired else 1):
+            raise ValueError('Unexpected policy count')
+        for role in (('a', 'b') if paired else (None,)):
+            projected = deepcopy(model)
+            if role:
+                api, = [o for o in projected if o['kind'] == 'Pod' and o['metadata']['name'] == 'api']
+                api['metadata']['labels'][REPLICA_LABEL] = role
+            actual = evaluate(projected + policies, tam)
+            drift = {r['id']: 'under-permission' if r['expected'] == 'allow' else 'over-permission'
+                     for r in tam['relations'] if actual[r['id']] != r['expected']}
+            if drift != ({} if role == 'a' else expected):
+                raise ValueError('Changed policy semantics: ' + state)
     return tam, controls
 
 
-def prepare(output, worker_a, worker_b, spread_api=False):
+def prepare(output, worker_a, worker_b, spread_api=False, one_api=False):
+    spread_api = spread_api or one_api
     for node in (worker_a, worker_b):
         if len(node) > 63 or not all(re.fullmatch(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?', part) for part in node.split('.')):
             raise ValueError('Explicit DNS-compatible worker names required')
@@ -77,7 +89,8 @@ def prepare(output, worker_a, worker_b, spread_api=False):
     out = Path(output)
     out.mkdir(parents=True, exist_ok=False)
     manifests = {}
-    for placement in (('spread-api',) if spread_api else ('same-node', 'cross-node')):
+    layouts = ('one-api' if one_api else 'spread-api',) if spread_api else ('same-node', 'cross-node')
+    for placement in layouts:
         ns = 'npg-remediation-' + placement
         folder = out / placement
         folder.mkdir()
@@ -111,6 +124,12 @@ def prepare(output, worker_a, worker_b, spread_api=False):
                         spec = doc['spec']['template']['spec']
                         del spec['nodeSelector']
                         spec['affinity'] = spread_rules(assignments['api'])
+            if one_api and name in ('baseline.yaml', 'blocked.yaml', 'open.yaml'):
+                stable = remap(yaml.safe_load((ROOT / 'examples/runtime/baseline.yaml').read_text(encoding='utf8')))
+                stable['metadata']['name'] = 'api-stable'
+                stable['spec']['podSelector']['matchLabels'][REPLICA_LABEL] = 'a'
+                docs[0]['spec']['podSelector']['matchLabels'][REPLICA_LABEL] = 'b'
+                docs.append(stable)
             content = json.dumps(docs[0], indent=2) if name.endswith('.json') else yaml.safe_dump_all(docs, sort_keys=False)
             (folder / name).write_text(content, encoding='utf-8')
         validate_fixture(folder, assignments, ns)
@@ -134,5 +153,6 @@ if __name__ == '__main__':
     parser.add_argument('--worker-a', required=True)
     parser.add_argument('--worker-b', required=True)
     parser.add_argument('--spread-api', action='store_true')
+    parser.add_argument('--one-api', action='store_true')
     args = parser.parse_args()
-    prepare(args.output, args.worker_a, args.worker_b, args.spread_api)
+    prepare(args.output, args.worker_a, args.worker_b, args.spread_api, args.one_api)

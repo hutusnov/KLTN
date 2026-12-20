@@ -1,7 +1,14 @@
 name: Pod placement on disposable kind
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: [.github/workflows/placement-kind.yml]
   workflow_dispatch:
     inputs:
+      one_api:
+        type: boolean
+        default: false
+        description: Restrict each mutation to the remote replica only
       spread:
         type: boolean
         default: false
@@ -78,13 +85,17 @@ jobs:
       - name: Verify Pod placement and connectivity across workers
         env:
           PYTHONPATH: src:.
+          ONE_API: ${{ github.event_name == 'push' || inputs.one_api }}
           SPREAD: ${{ inputs.spread }}
         run: |
           set -euo pipefail
           test "$(kubectl config current-context)" = kind-npg-synthetic
           workers=(--worker-a npg-synthetic-worker --worker-b npg-synthetic-worker2)
           layouts=(same-node cross-node)
-          if [[ "$SPREAD" == true ]]; then
+          if [[ "$ONE_API" == true ]]; then
+            workers+=(--one-api)
+            layouts=(one-api)
+          elif [[ "$SPREAD" == true ]]; then
             workers+=(--spread-api)
             layouts=(spread-api)
           fi

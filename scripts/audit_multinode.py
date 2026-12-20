@@ -9,15 +9,15 @@ from netpolguard.runtime.controls import qualified
 from netpolguard.runtime.runner import to_oam
 from scripts.audit_paired_identity import identity
 from scripts.audit_scale_policies import compare as compare_policy, index
-from scripts.prepare_multinode_fixture import STAGES, EXPECTED, documents, validate_fixture
+from scripts.prepare_multinode_fixture import REPLICA_LABEL, STAGES, EXPECTED, documents, validate_fixture
 from scripts.score_single_node import read, check, verify_pairs
 
 
 def placement(evidence, layout, assignments):
     source = assignments["frontend"]
     target = assignments["npg-sentinel"]
-    spread = layout == "spread-api"
-    check(layout in ("same-node", "cross-node", "spread-api") and
+    spread = layout in ("spread-api", "one-api")
+    check(layout in ("same-node", "cross-node", "spread-api", "one-api") and
           (source == target) == (layout == "same-node"), "Wrong topology")
     check(assignments == {"api": [source, target] if spread else target, "npg-sentinel": target,
                           "frontend": source, "control": source, "outsider": source}, "Unexpected nodes")
@@ -88,7 +88,7 @@ def stage(folder, fixture, layout, config, name):
     e, oam, saved = [read(folder / (n + ".json")) for n in ("evidence", "oam", "report")]
     check(e["controlConfig"] == controls and oam["strategy"] == "full-matrix", folder)
     placement(e, layout, config["expectedNodes"])
-    count = 6 if layout == "spread-api" else 3
+    count = 6 if layout in ("spread-api", "one-api") else 3
     check(identity(e, tam) == (3, count) and verify_pairs(tam, e, oam) == count, folder)
     policies = documents(fixture, "controls-app.yaml") + documents(fixture, state + ".yaml")
     actual = index(e["policySnapshot"]["policies"])
@@ -102,10 +102,16 @@ def stage(folder, fixture, layout, config, name):
     observed = {r["relationId"]: r["classification"] for r in result["relations"] if r["classification"] != "match"}
     extra = {}
     agrees = observed == EXPECTED[state]
-    if layout == "spread-api":
+    if layout in ("spread-api", "one-api"):
         by_node = replica_outcomes(tam, e, oam)
         extra["byNode"] = by_node
-        agrees = agrees and all(v == EXPECTED[state] for v in by_node.values())
+        if layout == "one-api":
+            a, b = config["expectedNodes"]["api"]
+            roles = {p["node"]: p["labels"].get(REPLICA_LABEL) for p in e["originalInventory"]["api"]}
+            check(roles == {a: "a", b: "b"}, "Wrong replica identity")
+            agrees = agrees and by_node == {a: {}, b: EXPECTED[state]}
+        else:
+            agrees = agrees and all(v == EXPECTED[state] for v in by_node.values())
     return {**extra, **attempt_counts(e, oam), "run": e["runId"], "startedAt": e["runStartedAt"], "config": e["effectiveConfig"],
             "observed": observed, "expected": EXPECTED[state], "agrees": agrees}, (
                 e["originalInventory"], e["controlInventory"])
@@ -114,7 +120,9 @@ def stage(folder, fixture, layout, config, name):
 def audit(fixtures, results):
     manifest = read(fixtures / "manifest.json")
     rows, seen = {}, set()
-    layouts = ("spread-api",) if set(manifest) == {"spread-api"} else ("same-node", "cross-node")
+    layouts = ("same-node", "cross-node")
+    if set(manifest) in ({"spread-api"}, {"one-api"}):
+        layouts = tuple(manifest)
     check(set(manifest) == set(layouts), "Unexpected layouts")
     for layout in layouts:
         folder = fixtures / layout
