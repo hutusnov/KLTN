@@ -17,10 +17,10 @@ def placement(evidence, layout, assignments):
     source = assignments["control"]
     target = assignments["npg-sentinel"]
     spread = layout in ("spread-api", "one-api")
-    check(layout in ("same-node", "cross-node", "spread-api", "one-api", "spread-source") and
+    check(layout in ("same-node", "cross-node", "spread-api", "one-api", "spread-source", "one-source") and
           (source == target) == (layout == "same-node"), "Wrong topology")
     check(assignments == {"api": [source, target] if spread else target, "npg-sentinel": target,
-                          "frontend": [source, target] if layout == "spread-source" else source, "control": source, "outsider": source}, "Unexpected nodes")
+                          "frontend": [source, target] if layout in ("spread-source", "one-source") else source, "control": source, "outsider": source}, "Unexpected nodes")
     original, probes = evidence["originalInventory"], evidence["sourceInventory"]
     check(set(original) == {"frontend", "api", "control", "outsider"}, "Workload inventory")
     check({k for k, v in probes.items() if v} == {"frontend", "control", "outsider"}, "Probe inventory")
@@ -128,9 +128,9 @@ def stage(folder, fixture, layout, config, name):
     check(e["controlConfig"] == controls and oam["strategy"] == "full-matrix", folder)
     placement(e, layout, config["expectedNodes"])
     count = 6 if layout in ("spread-api", "one-api") else 3
-    if layout == "spread-source":
+    if layout in ("spread-source", "one-source"):
         count = 4
-    check(identity(e, tam) == (4 if layout == "spread-source" else 3, count) and verify_pairs(tam, e, oam) == count, folder)
+    check(identity(e, tam) == (4 if layout in ("spread-source", "one-source") else 3, count) and verify_pairs(tam, e, oam) == count, folder)
     policies = documents(fixture, "controls-app.yaml") + documents(fixture, state + ".yaml")
     actual = index(e["policySnapshot"]["policies"])
     compare_policy(index(policies), {k: v for k, v in actual.items() if k[0] == config["namespace"]})
@@ -145,11 +145,15 @@ def stage(folder, fixture, layout, config, name):
     if layout == "one-api" and (folder.parent / (name + "-guard")).exists():
         extra["guard"] = scope_evidence(folder.parent, fixture, name, tam, e)
     agrees = observed == EXPECTED[state]
-    if layout == "spread-source":
+    if layout in ("spread-source", "one-source"):
         by_source = source_outcomes(oam, config["expectedNodes"]["frontend"])
         extra["frontendByNode"] = by_source
         wanted = "timeout" if state == "blocked" else "connected"
-        agrees = agrees and all(v == wanted for v in by_source.values())
+        a, b = config["expectedNodes"]["frontend"]
+        if layout == "one-source":
+            roles = {p["node"]: p["labels"].get(REPLICA_LABEL) for p in e["originalInventory"]["frontend"]}
+            check(roles == {a: "a", b: "b"}, "Wrong frontend labels")
+        agrees = agrees and by_source == {a: "connected" if layout == "one-source" else wanted, b: wanted}
     if layout in ("spread-api", "one-api"):
         by_node = replica_outcomes(tam, e, oam)
         extra["byNode"] = by_node
@@ -169,7 +173,7 @@ def audit(fixtures, results):
     manifest = read(fixtures / "manifest.json")
     rows, seen = {}, set()
     layouts = ("same-node", "cross-node")
-    if set(manifest) in ({"spread-api"}, {"one-api"}, {"spread-source"}):
+    if set(manifest) in ({"spread-api"}, {"one-api"}, {"spread-source"}, {"one-source"}):
         layouts = tuple(manifest)
     check(set(manifest) == set(layouts), "Unexpected layouts")
     for layout in layouts:

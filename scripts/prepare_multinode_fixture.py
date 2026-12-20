@@ -66,20 +66,23 @@ def validate_fixture(folder, assignments, namespace):
         paired = namespace.endswith('-one-api')
         if len(policies) != (2 if paired else 1):
             raise ValueError('Unexpected policy count')
-        for role in (('a', 'b') if paired else (None,)):
+        source_pair = namespace.endswith('-one-source')
+        for role in (('a', 'b') if paired or source_pair else (None,)):
             projected = deepcopy(model)
             if role:
-                api, = [o for o in projected if o['kind'] == 'Pod' and o['metadata']['name'] == 'api']
+                unit = 'frontend' if source_pair else 'api'
+                api, = [o for o in projected if o['kind'] == 'Pod' and o['metadata']['name'] == unit]
                 api['metadata']['labels'][REPLICA_LABEL] = role
             actual = evaluate(projected + policies, tam)
             drift = {r['id']: 'under-permission' if r['expected'] == 'allow' else 'over-permission'
                      for r in tam['relations'] if actual[r['id']] != r['expected']}
-            if drift != ({} if role == 'a' else expected):
+            if drift != ({} if role == 'a' and (paired or state == 'blocked') else expected):
                 raise ValueError('Changed policy semantics: ' + state)
     return tam, controls
 
 
-def prepare(output, worker_a, worker_b, spread_api=False, one_api=False, spread_source=False):
+def prepare(output, worker_a, worker_b, spread_api=False, one_api=False, spread_source=False, one_source=False):
+    spread_source = spread_source or one_source
     spread_api = spread_api or one_api
     if spread_source and spread_api:
         raise ValueError('Select one placement experiment')
@@ -94,7 +97,7 @@ def prepare(output, worker_a, worker_b, spread_api=False, one_api=False, spread_
     manifests = {}
     layouts = ('one-api' if one_api else 'spread-api',) if spread_api else ('same-node', 'cross-node')
     if spread_source:
-        layouts = ('spread-source',)
+        layouts = ('one-source' if one_source else 'spread-source',)
     for placement in layouts:
         ns = 'npg-remediation-' + placement
         folder = out / placement
@@ -129,6 +132,9 @@ def prepare(output, worker_a, worker_b, spread_api=False, one_api=False, spread_
                         spec = doc['spec']['template']['spec']
                         del spec['nodeSelector']
                         spec['affinity'] = spread_rules(assignments[distributed], distributed)
+            if one_source and name == 'blocked.yaml':
+                docs[0]['spec']['ingress'][0]['from'].append(
+                    {'podSelector': {'matchLabels': {'app': 'frontend', REPLICA_LABEL: 'a'}}})
             if one_api and name in ('baseline.yaml', 'blocked.yaml', 'open.yaml'):
                 stable = remap(yaml.safe_load((ROOT / 'examples/runtime/baseline.yaml').read_text(encoding='utf8')))
                 stable['metadata']['name'] = 'api-stable'
@@ -160,5 +166,6 @@ if __name__ == '__main__':
     parser.add_argument('--spread-api', action='store_true')
     parser.add_argument('--one-api', action='store_true')
     parser.add_argument('--spread-source', action='store_true')
+    parser.add_argument('--one-source', action='store_true')
     args = parser.parse_args()
-    prepare(args.output, args.worker_a, args.worker_b, args.spread_api, args.one_api, args.spread_source)
+    prepare(args.output, args.worker_a, args.worker_b, args.spread_api, args.one_api, args.spread_source, args.one_source)

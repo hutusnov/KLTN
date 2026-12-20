@@ -75,3 +75,16 @@ class SourceSpreadTests(unittest.TestCase):
         oam["plan"][1]["source"]["node"] = "a"
         with self.assertRaisesRegex(ValueError, "frontend"):
             source_outcomes(oam, ["a", "b"])
+
+    def test_one_source_requires_asymmetric_ingress(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from scripts.prepare_multinode_fixture import prepare, validate_fixture
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "inputs"
+            config = prepare(root, "a", "b", one_source=True)["one-source"]
+            folder = root / "one-source"
+            validate_fixture(folder, config["expectedNodes"], config["namespace"])
+            (folder / "blocked.yaml").write_bytes((folder / "baseline.yaml").read_bytes())
+            with self.assertRaisesRegex(ValueError, "semantics"):
+                validate_fixture(folder, config["expectedNodes"], config["namespace"])

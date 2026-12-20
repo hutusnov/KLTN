@@ -19,7 +19,7 @@ def run(args):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     out.mkdir(parents=True, exist_ok=False)
     fixtures = out / "inputs"
-    plans = prepare(fixtures, args.worker_a, args.worker_b, args.spread_api, args.one_api, args.spread_source)
+    plans = prepare(fixtures, args.worker_a, args.worker_b, args.spread_api, args.one_api, args.spread_source, args.one_source)
 
     def save(path, data):
         with path.open("x", encoding="utf8") as f:
@@ -53,12 +53,13 @@ def run(args):
         check(metadata["name"] == ns and metadata.get("labels", {}).get("netpolguard.io/purpose")
               == "remediation-sandbox", "Lab namespace required")
 
-    if args.one_api:
-        ns = plans["one-api"]["namespace"]
-        call(["kubectl", *flags, "-n", ns, "rollout", "status", "deployment/api", "--timeout=240s"],
-             out / "api-ready.json")
-        pods = get("api-pods", "-n", ns, "get", "pods", "-l", "app=api")["items"]
-        check(len(pods) == 2, "Unexpected API replica count")
+    if args.one_api or args.one_source:
+        unit = "frontend" if args.one_source else "api"
+        ns = plans["one-source" if args.one_source else "one-api"]["namespace"]
+        call(["kubectl", *flags, "-n", ns, "rollout", "status", "deployment/" + unit, "--timeout=240s"],
+             out / (unit + "-ready.json"))
+        pods = get(unit + "-pods", "-n", ns, "get", "pods", "-l", "app=" + unit)["items"]
+        check(len(pods) == 2, "Unexpected replica count")
         for worker, label in ((args.worker_a, "a"), (args.worker_b, "b")):
             pod, = [p for p in pods if p["spec"]["nodeName"] == worker]
             call(["kubectl", *flags, "-n", ns, "label", "pod", pod["metadata"]["name"],
@@ -127,6 +128,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--kubeconfig", type=Path, required=True)
     parser.add_argument("--execute-isolated-lab", action="store_true", required=True)
+    parser.add_argument("--one-source", action="store_true")
     result = run(parser.parse_args())
     print(json.dumps(result, indent=2))
     sys.exit(0 if result["allMatched"] else 1)
