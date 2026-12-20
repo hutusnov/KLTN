@@ -244,3 +244,20 @@ Khi chỉ bỏ chính sách hỗ trợ, mô hình dự đoán nguồn đối ch�
 Biến thể thay đổi nội dung chính sách ứng dụng nên chỉ dùng trong thí nghiệm riêng. Kết quả không chứng minh dịch vụ lắng nghe hoặc đối chứng hoạt động trên cụm. Trước khi dùng cần kiểm tra nguồn đối chứng, lặp lại hai ca đổi chiều trên mỗi ứng dụng, đo lại toàn ma trận và khôi phục cấu hình. Không thay thế nhãn hoặc cộng vào các lượt EC2 đã đo.
 
 [Chi tiết từng ca](rq1-witness-variant.json). Chạy `python -m scripts.rq1_witness_variant path/to/netpolicy.exe new-output` với cùng tệp thực thi và môi trường của phép thử trên. Thư mục đầu ra chứa cấu hình và kết quả NP-Guard cho hai cấu hình nền và 18 ca.
+
+## Kiểm chứng ảnh hưởng của chính sách đối chứng trên cụm đơn nút
+
+[Lượt 50667082945](https://github.com/hutusnov/KLTN/actions/runs/50667082945) tại be168626 dùng cụm kind riêng cho từng ca, Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi ứng dụng có 12 Pod ứng dụng, hai Pod nguồn phụ trợ và một Pod đối chứng mạng trước khi tạo Pod thăm dò. Hai ca trên mỗi ứng dụng gồm xóa chính sách đích và sửa bộ chọn để chính sách không còn chọn Pod đích.
+
+Khi chính sách đối chứng đứng riêng, nó vẫn chọn Pod đích và duy trì cô lập lưu lượng vào dù chính sách ứng dụng không còn tác dụng. Trong biến thể, quy tắc cho phép nguồn đối chứng nằm trong từng chính sách ứng dụng. Khi Pod đích không còn được chính sách nào chọn để cô lập chiều vào, nguồn ngoài dự kiến bị chặn lại truy cập được.
+
+| Ứng dụng | Dự đoán với chính sách riêng | Quan sát ở biến thể trong cả hai ca | S2 / toàn ma trận theo quan hệ | S2 / toàn ma trận theo lần thử chính |
+|---|---|---|---|---|
+| TeaStore | Thiếu quyền r010 | Thừa quyền r015, outsider đến auth TCP 8080 | 2 / 21 | 6 / 56 |
+| Online Boutique | Thiếu quyền r008 | Thừa quyền r017, outsider đến adservice TCP 9555 | 2 / 27 | 2 / 27 |
+
+TeaStore có hai bản sao cho auth, image, persistence, recommender và webui. Một quan hệ có thể cần nhiều lần thử giữa các bản sao. Các số trên tính cho từng ca sau thay đổi, chưa tính đối chứng. Cả bốn ca đều khớp ở bước nền và sau khôi phục. S2 chạy trước, phát hiện cùng tập sai lệch và cùng chiều với toàn ma trận. Đây là bốn ca được chọn vì dự đoán thay đổi, chỉ có hai quan hệ sai lệch phân biệt. Chưa có phép đo ghép cặp hai cách đặt quy tắc trong cùng điều kiện. Không suy rộng thành độ chính xác toàn bộ RQ1 hoặc mức tiết kiệm thời gian RQ2. Giữ nguyên nhãn sơ bộ và dữ liệu EC2.
+
+Lần đầu đổi bộ chọn Online Boutique dừng ở bước mở vì emailservice chưa sẵn sàng. Cả 27 quan hệ chưa kết luận được, số lần thử bằng 0. Chỉ chạy lại ca này, giữ cả hai nhật ký.
+
+Giải nén NetPolGuard-Witness-50667082945.zip vào thư mục raw, giữ nguyên năm tệp ZIP bên trong. Đặt PYTHONPATH như trên rồi chạy `python -m scripts.replay_witness_trial raw replay-new.json`. Đối chiếu kết quả với [dữ liệu đã kiểm tra](rq1-witness-runtime.json). [Danh sách SHA-256](rq1-witness-downloads.json) bao gồm lần gián đoạn. Mỗi gói có cấu hình cụm, lệnh, thời gian, chính sách, TAM và bằng chứng từng bước đã chạy.

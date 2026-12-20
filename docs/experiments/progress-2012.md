@@ -35,3 +35,7 @@ Khi nhóm xóa một quy tắc của TeaStore, cả 36 lần thử từ giao di�
 **Cần trao đổi với giảng viên.** Đề cương dự kiến cụm NC Cloud gồm một nút điều khiển và ba nút làm việc, với quy mô lớn từ 50 đến 80 Pod ứng dụng. Các nút kind trên cùng máy dùng chung tài nguyên. Nếu NC Cloud tiếp tục chưa khả dụng, nhóm có thể dùng hạ tầng thay thế nào cho phép đo chính thức và cần giữ cố định các thông số nào để kết quả có thể so sánh?
 
 **Kiểm tra khả năng tái lập.** Tại phiên bản `2673d30e`, lệnh `python -m unittest discover -s tests` trên bản Git sạch chạy thành công 721 kiểm thử trong 323,909 giây. Phân tích lại 16 thư mục trial sau giải nén cho kết quả trùng tệp tổng hợp. Số kiểm thử phần mềm được tính riêng với số ca thực nghiệm.
+
+### RQ1 bổ sung · Ảnh hưởng của chính sách đối chứng
+
+Khi chuyển quy tắc đối chứng vào chính sách ứng dụng, bốn ca trên TeaStore và Online Boutique đều ghi nhận thừa quyền đúng dự đoán của biến thể. Cả hai chiến lược tìm thấy cùng sai lệch. Một lần gián đoạn trước thăm dò được lưu riêng. Đây là kết quả đơn nút trên kind, tách khỏi 180 cặp EC2. [Bảng kết quả và cách tái lập](rq1-replay.md#kiểm-chứng-ảnh-hưởng-của-chính-sách-đối-chứng-trên-cụm-đơn-nút).
