@@ -14,8 +14,9 @@ def audit(root, case):
     image = cluster["cilium"]["spec"]["template"]["spec"]["containers"][0]["image"]
     check(version == "v1.33.0" and len(cluster["nodes"]["items"]) == 1 and ":v1.18.3@" in image, image)
     result = replay(root, "single", "ticket-" + case)
+    expected_drift = {k: v for k, v in inputs(case)["static_labels"].items() if v != "match"}
     check(not result["staticVsFull"] and result["referenceDrift"] == result["selectedDrift"]
-          and len(result["referenceDrift"]) == int(case not in ("equivalent-peer", "price-equivalent")), "Unexpected drift")
+          and result["referenceDrift"] == expected_drift, "Unexpected drift")
     size = len(inputs(case)["tam"]["relations"])
     stages = {}
     end = 0
@@ -43,7 +44,7 @@ def audit(root, case):
 
 if __name__ == "__main__":
     *roots, out = map(Path, sys.argv[1:])
-    cases = list(FARES) if roots and read(roots[0] / "run.json")["case"] in FARES else list(WEB) if len(roots) == 3 else ["config", "station"]
+    cases = ["price-wide"] if len(roots) == 1 else list(FARES) if roots and read(roots[0] / "run.json")["case"] in FARES else list(WEB) if len(roots) == 3 else ["config", "station"]
     result = {name: audit(root, name) for name, root in zip(cases, roots, strict=True)}
     check(len({v["commit"] for v in result.values()}) == 1, "Commit mismatch")
     save(out, result)
