@@ -29,7 +29,7 @@ Nút A là npg-synthetic-worker, nút B là npg-synthetic-worker2. Nút làm vi�
 | Cùng nút | Khớp 3/3 | Thiếu quyền 1/3 | Khớp 3/3 | Thừa quyền 1/3 | Khớp 3/3 |
 | Khác nút | Khớp 3/3 | Thiếu quyền 1/3 | Khớp 3/3 | Thừa quyền 1/3 | Khớp 3/3 |
 
-Cả 10 giai đoạn cho đúng tập quan hệ và chiều sai lệch dự kiến. Có hai lỗi được lặp ở hai bố trí. Chưa đo trường hợp nhiều bản sao trên nhiều nút, chi phí liên máy vật lý hoặc S2. Không cộng kết quả vào 180 cặp EC2. Cụm đã được dọn sau phép thử.
+Cả 10 giai đoạn cho đúng tập quan hệ và chiều sai lệch dự kiến. Có hai lỗi được lặp ở hai bố trí. Lượt này dùng một bản sao mỗi Deployment. Phép thử hai bản sao được trình bày riêng bên dưới. Không cộng kết quả vào 180 cặp EC2. Cụm đã được dọn sau phép thử.
 
 [Tóm tắt từng giai đoạn](multinode-kind.json) được tính lại bằng lệnh bên dưới từ thư mục trial trong gói NetPolGuard-Multinode-placement-50577083125-1.zip. Kết quả trùng với summary.json và replay.json sau khi chuẩn hóa dấu xuống dòng. SHA-256 của gói là `5106eb149e33d1754cfee35016ed98587154a2738af35a58b4e899e32fad2742`. Các lệnh đo, thời gian bắt đầu, kết thúc và mã thoát nằm trong các tệp *-probe.json ở từng bố trí. Để đo mới, chọn [Pod placement on disposable kind](../../.github/workflows/placement-kind.yml) và chạy thủ công.
 
@@ -37,6 +37,24 @@ Cả 10 giai đoạn cho đúng tập quan hệ và chiều sai lệch dự ki�
 $env:PYTHONPATH = "src;."
 python -m scripts.audit_multinode trial/inputs trial placement-local.json
 ```
+
+## Hai bản sao API trong cùng một lượt đo
+
+[Lượt 50627749355](https://github.com/hutusnov/KLTN/actions/runs/50627749355) ngày 20/12/2026 tại b7a9fc76 dùng cụm kind mới với cùng cấu hình 1+3, Kubernetes 1.33.0 và Cilium 1.18.3. Trong không gian tên npg-remediation-spread-api có năm Deployment với sáu Pod. Ba nguồn frontend, control và outsider ở nút A. API có hai bản sao, mỗi nút A và B một bản. Pod đối chứng mạng ở B. Mỗi lượt tạo ba Pod thăm dò trên A, nâng tổng số Pod trong không gian tên lên chín khi đo.
+
+Nhóm giới hạn API ở hai nút bằng nodeAffinity và buộc hai bản sao khác nút bằng podAntiAffinity. Công cụ ghép mã định danh của từng Pod với bằng chứng Cilium và kiểm tra đủ ba nguồn nhân hai đích. Mỗi cặp thử một lần TCP 8080, thời hạn hai giây. Hai cột dưới đây đếm số kết nối khớp TAM trên ba nguồn.
+
+| Giai đoạn | API cùng nút A | API khác nút B | Sai lệch tại cả hai bản sao |
+|---|---:|---:|---|
+| Nền | 3/3 | 3/3 | Không |
+| Chặn frontend | 2/3 | 2/3 | Thiếu quyền của frontend |
+| Khôi phục | 3/3 | 3/3 | Không |
+| Mở cho outsider | 2/3 | 2/3 | Thừa quyền của outsider |
+| Khôi phục | 3/3 | 3/3 | Không |
+
+[Kết quả theo nút](multinode-spread.json) khớp dự kiến ở cả năm giai đoạn, gồm 30 lần thử chính và 150 phép đối chứng. Nhật ký xác nhận đã xóa đủ 15 Pod thăm dò và quy trình đã dọn cụm. Bốn lần kết nối sai lệch bắt nguồn từ hai lỗi chính sách. Chưa quan sát tình huống hai bản sao cho kết quả trái nhau trên cụm. Trường hợp này chỉ được kiểm thử với dữ liệu mô phỏng.
+
+Chọn tùy chọn spread của quy trình trên để chạy lại. Nếu dùng lệnh thủ công, thêm `--spread-api` vào cả bước chuẩn bị và bước chạy, chỉ triển khai thư mục spread-api. Lệnh kiểm tra sau giải nén giống lượt trước. Gói NetPolGuard-Multinode-placement-50627749355-1.zip có SHA-256 `bc1e52e342072f4b3c9c365a8b15128cc129b349c1c8e1f00f2bb0a290eeea21`.
 
 ## Chuẩn bị ngoại tuyến
 

@@ -1,8 +1,5 @@
 name: Pod placement on disposable kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/placement-kind.yml]
   workflow_dispatch:
     inputs:
       spread:
@@ -78,10 +75,10 @@ jobs:
           kubectl wait --for=condition=Ready node --all --timeout=180s
           ready=$(tick)
           printf '{"startNs":%s,"kindEndNs":%s,"readyEndNs":%s}\n' "$start" "$created" "$ready" > evidence/evidence/bootstrap/cluster-timing.json
-      - name: Compare actual Pod placement with the two requested layouts
+      - name: Verify Pod placement and connectivity across workers
         env:
           PYTHONPATH: src:.
-          SPREAD: ${{ github.event_name == 'push' || inputs.spread }}
+          SPREAD: ${{ inputs.spread }}
         run: |
           set -euo pipefail
           test "$(kubectl config current-context)" = kind-npg-synthetic
