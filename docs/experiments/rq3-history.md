@@ -425,3 +425,21 @@ foreach ($app in 'tea','catalog') {
 ```
 
 Hai bản vá sinh từ danh sách tự động có mã băm nội dung trùng với bản đã thử tại 50500956968 (TeaStore, r008 và r013) và 50516726071 (Online Boutique, r006, r012 và r016). Đây là đối chiếu hồi cứu trên hai ca phát triển. Chưa chạy lại cụm hoặc sinh đầu ra mô hình mới. Đã kiểm tra bằng dịch vụ giả lập rằng local và request nhận cùng nội dung đầu vào cho hai ca. Khi đo mô hình, dùng local với cùng tham số đầu vào và kiểm tra tệp request.json trước khi chấm. Chấm trên tất cả quan hệ, kể cả những quan hệ đã khớp ban đầu. Không gộp với phiên bản chỉ khai báo một sai lệch.
+
+## Đối chiếu các đề xuất nhiều nguồn với quyền ngoài TAM
+
+Nhóm phát lại hai gói kiểm chứng theo quy tắc [TeaStore](https://github.com/hutusnov/KLTN/actions/runs/50500956968) và [Online Boutique](https://github.com/hutusnov/KLTN/actions/runs/50516726071). Nhóm so sánh chính sách lỗi và chính sách sau sửa với [bốn đề xuất tại 00a061f9](https://github.com/hutusnov/KLTN/tree/00a061f93f4d35ddab39090cf69931f18f92a26a/docs/sprint-8/grouped/trial). Hai bản theo quy tắc trùng nội dung chính sách trước và sau với lượt cũ. Hai bản Qwen gộp nhiều nguồn vào một quy tắc nên không thể dùng kết quả thực thi cũ để chấm chúng.
+
+| Đích | Cảnh báo trong TAM được dự đoán khắc phục bởi mỗi phương pháp | Kết nối ngoài TAM vẫn bị chặn theo mô hình | Kết nối ngoài TAM mới bị chặn trong tập kiểm tra |
+|---|---:|---:|---:|
+| teastore-recommender | 2/2 | 5/5 | 0 |
+| productcatalogservice | 3/3 | 9/9 | 0 |
+
+Các kết nối ngoài TAM được chọn vì đã mất quyền khi tạo lỗi. Chúng từng hoạt động khi áp chính sách nền. Cả hai phương pháp chỉ khôi phục các quyền nêu trong TAM ở hai ca này. Đây là dự đoán trên ảnh chụp nhãn và chính sách, chưa xác nhận bốn đề xuất mới bằng Kubernetes. Không suy rộng cho mọi nguồn ngoài TAM. [Kết quả theo nguồn và mã băm](rq3-group-scope.json).
+
+Để tái lập, dùng group-new theo hướng dẫn tạo bộ ingress-group-v1, thư mục trial của nhánh Việt tại 00a061f9 và hai thư mục trial của các lượt kiểm chứng quy tắc ở trên. Lệnh cần thư mục gốc của kho làm thư mục hiện hành.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.rq3_group_scope group-new ../viet/docs/sprint-8/grouped/trial tea-patch/trial catalog-patch/trial scope-new.json
+```

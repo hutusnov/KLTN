@@ -1,0 +1,114 @@
+{
+  "runtimeExecuted": false,
+  "humanReviewRequired": true,
+  "cases": {
+    "tea": {
+      "originalObservation": "45ddb35dbf2c42f9b0099c714cae847e",
+      "earlierTrial": "3b98c9503fdf8a5c8e1ff84e11d702ae9f4a8bcc",
+      "outsideSources": {
+        "extra-0": "teastore-auth",
+        "extra-1": "teastore-db",
+        "extra-2": "teastore-image",
+        "extra-3": "teastore-persistence",
+        "extra-4": "teastore-registry"
+      },
+      "results": {
+        "model": {
+          "afterSha256": "29fdbeaa4ae0dd25723c4e4f4e5d69e2c3d75044882bc2d6c5b1888e4b64f60f",
+          "samePolicyAsEarlierTrial": false,
+          "resolved": [
+            "r008",
+            "r013"
+          ],
+          "newInside": [],
+          "stillBlockedOutside": [
+            "extra-0",
+            "extra-1",
+            "extra-2",
+            "extra-3",
+            "extra-4"
+          ],
+          "newlyBlockedOutside": []
+        },
+        "rule": {
+          "afterSha256": "00f1b216364d0bf5f07d346d6fe2b3646b8acb656fa981412ceef72def8a8a51",
+          "samePolicyAsEarlierTrial": true,
+          "resolved": [
+            "r008",
+            "r013"
+          ],
+          "newInside": [],
+          "stillBlockedOutside": [
+            "extra-0",
+            "extra-1",
+            "extra-2",
+            "extra-3",
+            "extra-4"
+          ],
+          "newlyBlockedOutside": []
+        }
+      }
+    },
+    "catalog": {
+      "originalObservation": "d1d348da20b3491f9190f28042b0221e",
+      "earlierTrial": "ea1595eda082a25bfc70469da4f49eb2eb3df958",
+      "outsideSources": {
+        "extra-0": "adservice",
+        "extra-1": "cartservice",
+        "extra-2": "currencyservice",
+        "extra-3": "emailservice",
+        "extra-4": "loadgenerator",
+        "extra-5": "paymentservice",
+        "extra-6": "productcatalogservice",
+        "extra-7": "redis-cart",
+        "extra-8": "shippingservice"
+      },
+      "results": {
+        "model": {
+          "afterSha256": "17096acb826bf0692c7f876af9a73c2117698779872e6d1ddfa52835a1c0b00a",
+          "samePolicyAsEarlierTrial": false,
+          "resolved": [
+            "r006",
+            "r012",
+            "r016"
+          ],
+          "newInside": [],
+          "stillBlockedOutside": [
+            "extra-0",
+            "extra-1",
+            "extra-2",
+            "extra-3",
+            "extra-4",
+            "extra-5",
+            "extra-6",
+            "extra-7",
+            "extra-8"
+          ],
+          "newlyBlockedOutside": []
+        },
+        "rule": {
+          "afterSha256": "478f61fc6307c8ed8619d3b0f289f016c77d31b612782541648071b0aebbded2",
+          "samePolicyAsEarlierTrial": true,
+          "resolved": [
+            "r006",
+            "r012",
+            "r016"
+          ],
+          "newInside": [],
+          "stillBlockedOutside": [
+            "extra-0",
+            "extra-1",
+            "extra-2",
+            "extra-3",
+            "extra-4",
+            "extra-5",
+            "extra-6",
+            "extra-7",
+            "extra-8"
+          ],
+          "newlyBlockedOutside": []
+        }
+      }
+    }
+  }
+}
