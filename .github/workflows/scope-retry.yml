@@ -6,6 +6,15 @@ on:
         type: choice
         options: [warning, overlap, cli, unreported, paired, partial, recommender, tea-patch, revision, catalog, catalog-patch]
         default: warning
+      frozen_method:
+        type: choice
+        description: Use a pinned proposal for tea-patch or catalog-patch
+        options: [disabled, model, rule]
+        default: disabled
+      confirm_isolated:
+        type: boolean
+        description: Confirm one isolated verification of the selected pinned proposal
+        default: false
 permissions:
   contents: read
 jobs:
@@ -17,10 +26,35 @@ jobs:
         layout: ${{ fromJSON(contains(fromJSON('["catalog","catalog-patch"]'), inputs.scenario || 'warning') && '["shop"]' || contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'warning') && '["tea"]' || '["single","split"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ contains(fromJSON('["tea-patch","catalog-patch"]'), inputs.scenario || 'warning') && 90 || contains(fromJSON('["recommender","catalog"]'), inputs.scenario || 'warning') && 65 || 20 }}
+    env:
+      METHOD: ${{ inputs.frozen_method || 'disabled' }}
+      SCENARIO: ${{ inputs.scenario || 'warning' }}
     steps:
+      - name: Check requested experiment
+        env:
+          CONFIRMED: ${{ inputs.confirm_isolated }}
+        run: |
+          set -euo pipefail
+          if [[ "$METHOD" != disabled ]]; then
+            [[ "$METHOD" == rule || "$METHOD" == model ]]
+            [[ "$SCENARIO" == tea-patch || "$SCENARIO" == catalog-patch ]]
+            [[ "$CONFIRMED" == true ]]
+          else
+            [[ "$CONFIRMED" != true ]]
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Read pinned proposal data
+        if: env.METHOD != 'disabled'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: reviewed
+          ref: 89c41ba8501faae1449537edfa27b5e0238f3f3f
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/sprint-8/grouped/trial/
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -46,6 +80,26 @@ jobs:
           install -m 0755 linux-amd64/helm ./bin/helm
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           echo "KUBECONFIG=$RUNNER_TEMP/npg.config" >> "$GITHUB_ENV"
+      - name: Validate frozen proposal before cluster creation
+        if: env.METHOD != 'disabled'
+        env:
+          PYTHONPATH: src:.
+        run: |
+          set -euo pipefail
+          git -C reviewed rev-parse HEAD > evidence/proposal-commit.txt
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.rq3_group_scope import load_frozen
+          from scripts.tea_patch_trial import frozen_context, prepare, save
+          catalog = os.environ["SCENARIO"] == "catalog-patch"
+          key = "catalog" if catalog else "tea"
+          method = os.environ["METHOD"]
+          data = load_frozen(Path("reviewed/docs/sprint-8/grouped/trial"), key, method)
+          record, _ = frozen_context(*prepare(catalog), method, data)
+          save(Path("evidence/screened.json"), dict(application=key, method=method,
+               proposalDigest=record["proposalDigest"], stagedSnapshot=record["stagedSnapshot"]))
+          PY
       - name: Create disposable cluster
         run: |
           set -euo pipefail
@@ -72,9 +126,15 @@ jobs:
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-          SCENARIO: ${{ inputs.scenario || 'warning' }}
         run: |
-          if [ "$SCENARIO" = catalog-patch ]; then
+          set -euo pipefail
+          if [[ "$METHOD" != disabled ]]; then
+            opts=(--frozen-method "$METHOD")
+            if [[ "$SCENARIO" == catalog-patch ]]; then opts+=(--catalog); fi
+            python -m scripts.tea_patch_trial evidence/trial "$KUBECONFIG" "${opts[@]}" \
+              --archive reviewed/docs/sprint-8/grouped/trial --execute-isolated-lab
+            python -m scripts.tea_patch_trial evidence/trial "${opts[@]}"
+          elif [ "$SCENARIO" = catalog-patch ]; then
             python -m scripts.tea_patch_trial evidence/trial "$KUBECONFIG" --catalog
           elif [ "$SCENARIO" = catalog ]; then
             python -m scripts.tea_recommender_trial evidence/trial "$KUBECONFIG" --catalog

@@ -477,3 +477,18 @@ python -m scripts.tea_patch_trial tea-model-new --frozen-method model
 ~~~
 
 Lệnh thứ hai chỉ phát lại dữ liệu. Khi báo cáo, kiểm tra riêng phản hồi Kubernetes, kết quả trước sửa, sau sửa, sau hoàn tác và sau khôi phục. So sánh fixed-extra với baseline-extra và reference-extra để ghi rõ quyền ngoài TAM còn thiếu hay mới bị mất. Việc có tệp verified.json không đồng nghĩa mọi kết nối ngoài TAM đều được khôi phục. Cần người xem xét trước khi sử dụng bản vá. Chưa có kết quả chạy cụm mới cho bốn đề xuất này.
+
+### Chuẩn bị bốn lượt trên GitHub Actions
+
+Tệp [scope-retry.yml](../../.github/workflows/scope-retry.yml) chỉ nhận yêu cầu thủ công. Tại phiên bản main 3c9ca8b9, tệp này chưa có trên nhánh mặc định. Chưa thể coi đây là quy trình đã sẵn sàng trên giao diện Actions. Sau khi tích hợp, chọn đúng phiên bản mã cần thử và chạy riêng từng dòng sau khi được duyệt.
+
+| scenario | frozen_method | confirm_isolated | Dữ liệu cần đối chiếu |
+|---|---|---|---|
+| tea-patch | rule | true | tea/rule |
+| tea-patch | model | true | tea/model |
+| catalog-patch | rule | true | catalog/rule |
+| catalog-patch | model | true | catalog/model |
+
+Giữ frozen_method ở disabled và confirm_isolated ở false để tái lập quy trình cũ. Chế độ mới đọc dữ liệu từ phiên bản 89c41ba8 và kiểm tra cấu hình trước khi tạo cụm. Mỗi yêu cầu chạy một phương pháp cho một ứng dụng. Cần lưu tệp kết quả trước hạn 14 ngày, gồm proposal-commit.txt, screened.json, tools.txt, kind.yaml, thư mục trial và nhật ký Pod. Kiểm tra cả trạng thái bước hủy cụm. Nếu một lượt bị dừng, ghi nhận giai đoạn cuối cùng và lý do thiếu dữ liệu thay vì tính là bản vá đã xác minh.
+
+Kiểm tra ngoại tuyến bằng python -m unittest discover -s tests -p test_frozen_dispatch.py. Bộ thử dùng Bash để kiểm tra 24 tổ hợp đầu vào, thay lệnh Python bằng hàm in tham số khi kiểm tra lựa chọn ứng dụng. Việc kiểm tra mã băm trên bốn bộ dữ liệu gốc cũng đã thực hiện cục bộ. Các kiểm tra này chưa đánh giá việc áp dụng chính sách trên Kubernetes.
