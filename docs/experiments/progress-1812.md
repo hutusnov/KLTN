@@ -136,3 +136,7 @@ Khi xóa một quy tắc của teastore-recommender, [ca kiểm chứng trên ki
 ### Bản vá có khôi phục đủ quyền không?
 
 [Thử trên Online Boutique](rq3-history.md#online-boutique--khôi-phục-ba-kết-nối-tới-danh-mục-sản-phẩm), bản vá theo quy tắc khôi phục ba kết nối tới danh mục sản phẩm, đạt 27/27 quan hệ trong TAM. Chín kết nối ngoài TAM đã mất khi tạo lỗi vẫn bị chặn sau sửa. Chỉ khi khôi phục nền thì cả chín mới hoạt động trở lại. Vì vậy cần duyệt phạm vi TAM trước khi kết luận đã khôi phục đầy đủ.
+
+### Kiểm tra bản đóng gói ngày 20/12/2026
+
+[CLI trong container](../install-cli.md) chạy trên cụm kind tạm đã phát hiện đúng một quan hệ thừa quyền và một quan hệ thiếu quyền trong hai ca riêng biệt. Cả ba quan hệ đều khớp trước và sau khôi phục. 72 lần thử kết nối thuộc kiểm tra đóng gói, được thống kê riêng với RQ1 và RQ2 trên EC2.

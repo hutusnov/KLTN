@@ -81,4 +81,25 @@ Tệp commit.txt xác định phiên bản mã nguồn, image.txt ghi mã ảnh,
 
 [Lượt 50571107167](https://github.com/hutusnov/KLTN/actions/runs/50571107167) tại 667cccf4 đã dựng ảnh Linux amd64 dung lượng 250.735.768 byte. Gói NetPolGuard-CLI-667cccf4.zip có dung lượng 92.275.610 byte. [Bảng kiểm](experiments/cli-package.json) lưu mã băm của gói và từng tệp. Tệp trên GitHub Actions được giữ 14 ngày.
 
-Ba phép thử dùng cùng TAM mẫu với hai quan hệ. OAM gốc cho hai kết quả khớp và mã 0. Khi đổi tất cả kết quả thử thành kết nối được, công cụ báo một quan hệ thừa quyền và trả mã 1. Khi đổi tất cả thành hết thời gian chờ với đối chứng hợp lệ, công cụ báo một quan hệ thiếu quyền và trả mã 1. CLI từ wheel cũng đã chạy thành công trên Windows với OAM gốc trong môi trường riêng. Đây là kiểm tra đóng gói ngoại tuyến, chưa kiểm tra đường kết nối từ container tới Kubernetes.
+Ba phép thử dùng cùng TAM mẫu với hai quan hệ. OAM gốc cho hai kết quả khớp và mã 0. Khi đổi tất cả kết quả thử thành kết nối được, công cụ báo một quan hệ thừa quyền và trả mã 1. Khi đổi tất cả thành hết thời gian chờ với đối chứng hợp lệ, công cụ báo một quan hệ thiếu quyền và trả mã 1. CLI từ wheel cũng đã chạy thành công trên Windows với OAM gốc trong môi trường riêng. Ba phép thử này chỉ kiểm tra xử lý dữ liệu ngoại tuyến.
+
+## Kiểm thử trực tiếp trên Kubernetes
+
+[Lần chạy 50572124028](https://github.com/hutusnov/KLTN/actions/runs/50572124028) dùng ảnh từ lần đóng gói 50571107167. Quy trình kiểm tra mã băm tệp nén và mã ảnh trước khi chạy. Container chỉ đọc cấu hình cụm kind, kịch bản và dữ liệu mẫu. Thư mục mã nguồn không được gắn vào container. Tiến trình dùng UID và GID của máy chạy để ghi kết quả.
+
+| Chính sách | Khớp | Thừa quyền | Thiếu quyền | Mã thoát |
+|---|---:|---:|---:|---:|
+| Ban đầu | 3 | 0 | 0 | 0 |
+| Mở rộng quyền | 2 | 1 | 0 | 1 |
+| Thu hẹp quyền | 2 | 0 | 1 | 1 |
+| Khôi phục | 3 | 0 | 0 | 0 |
+
+Mỗi trạng thái có ba quan hệ, mỗi quan hệ thử đến hai bản sao đích, mỗi bản sao thử ba lần. Tổng cộng có 72 lần thử kết nối. Không có quan hệ nào thiếu bằng chứng. [Nhật ký tóm tắt](experiments/cli-runtime.json) lưu thời điểm, mã phiên bản và số liệu.
+
+Để kiểm tra lại, giải nén regression-50572124028-1.zip vào thư mục evidence rồi chạy từ gốc kho đã cài CLI.
+
+```bash
+python -c "from scripts.pr_gate import replay_suite, Path; raise SystemExit(0 if replay_suite(Path('evidence')) else 1)"
+```
+
+Để thử phiên bản mới, chọn **Regression restoration on kind → Run workflow**, chọn nhánh và bật tùy chọn **Run lab from the packaged CLI image**. Quy trình này dựng lại ảnh từ nhánh đã chọn. Khi bỏ chọn, quy trình chạy trực tiếp trên máy chạy GitHub Actions.

@@ -1,8 +1,5 @@
 name: Regression restoration on kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/regression-kind.yml]
   workflow_dispatch:
     inputs:
       container:
@@ -11,7 +8,6 @@ on:
         description: Run lab from the packaged CLI image
 permissions:
   contents: read
-  actions: read
 jobs:
   trial:
     runs-on: ubuntu-24.04
@@ -45,19 +41,6 @@ jobs:
           install -m 0755 linux-amd64/helm ./bin/helm
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           echo "KUBECONFIG=$RUNNER_TEMP/npg.config" >> "$GITHUB_ENV"
-      - name: Load verified CLI release
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh run download 50571107167 -n cli-50571107167-1 -D "$RUNNER_TEMP/package"
-          cd "$RUNNER_TEMP/package"
-          echo '10d64457b8f966c461ef7c84ccf61f94764d913b072847b7dc81d360e20e88ae  netpolguard-linux-amd64.tar.gz' | sha256sum -c -
-          docker load -i netpolguard-linux-amd64.tar.gz
-          image=netpolguard:667cccf4db62cbab8b2bccf2d62868f0b813a955
-          test "$(docker inspect --format '{{.Id}}' "$image")" = sha256:d34a43d92b256c5894643175957679828f3281f3ee50408bcee3963df07a2961
-          echo "LAB_IMAGE=$image" >> "$GITHUB_ENV"
       - name: Build CLI from selected revision
         if: inputs.container
         run: |
