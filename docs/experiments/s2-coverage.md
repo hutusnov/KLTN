@@ -165,3 +165,25 @@ Mỗi nhóm đối chứng trước hoặc sau phép thử TCP được tính t�
 Ở ca teastore/missing-rule, toàn ma trận mất 897,94 giây (branch). TeaStore đối chứng trong 610,69 giây (target), Online Boutique trong 204,94 giây (other). Hai khoảng chồng lên nhau 177,73 giây (simultaneous). Tính từ mốc gốc trước khi làm tròn, có ít nhất một ứng dụng đối chứng trong 637,89 giây (anyControl). Trong đó 76,74 giây trùng với phép thử chính của ứng dụng kia (controlDuringPrimary), còn 561,15 giây không trùng phép thử chính nào (controlWithoutPrimary).
 
 S2 chỉ đo TeaStore ở ca này, mất 177,58 giây (s2Branch), gồm 71,26 giây đối chứng (s2Control). Phân tích này giữ nguyên thời gian đo của hai chiến lược. Muốn ước tính tác động của việc bỏ đối chứng cần thí nghiệm riêng.
+
+### Nếu phần lớn thay đổi đều hợp lệ thì S2 có tiết kiệm thời gian không?
+
+Trong [108 cặp](s2-decisions.json), S2 phát hiện 96/96 lượt có sai lệch theo toàn ma trận. 12 lượt đối chứng còn lại chưa đủ bằng chứng để kết luận đạt vì S2 bỏ qua một số quan hệ. Xét quy trình dừng khi S2 xác nhận có sai lệch và chạy lại toàn ma trận khi S2 chưa đủ bằng chứng. Nếu đa số thay đổi hợp lệ, chi phí chạy cả hai bước có thể lớn hơn chi phí đo toàn ma trận ngay từ đầu.
+
+Bảng dưới là số giây tiết kiệm ước tính trên mỗi lượt so với chạy toàn ma trận ngay. Số âm nghĩa là chậm hơn. Mỗi cột giả định một tỷ lệ lượt S2 phát hiện sai lệch để dừng sớm. Quy mô nhỏ ghi khoảng từ giá trị thấp nhất đến cao nhất của năm vòng. Quy mô vừa mới có một vòng.
+
+| Ứng dụng thay đổi | Quy mô | 5% | 10% | 20% |
+|---|---|---:|---:|---:|
+| TeaStore | Nhỏ | −33,38 đến −32,32 | −23,78 đến −22,83 | −4,595 đến −3,508 |
+| Online Boutique | Nhỏ | −23,13 đến −22,30 | −13,46 đến −12,80 | 5,82 đến 6,22 |
+| TeaStore | Vừa | −97,768 | −54,511 | 32,005 |
+| Online Boutique | Vừa | −4,60 | 38,72 | 125,37 |
+
+Với p là xác suất dừng sớm, lợi ích trung bình bằng p × thời gian tiết kiệm khi dừng sớm trừ (1 − p) × chi phí thăm dò S2 và chuyển tiếp khi phải đo lại. Bảng giả định chuyển tiếp tức thời. [Bảng chi tiết](s2-ci-mix.csv) thử thêm giả định chuyển tiếp mất 5 giây mỗi lần chạy lại. Ở p = 10%, lợi ích giảm thêm 4,5 giây mỗi lượt cho cả hai ứng dụng.
+
+Dữ liệu [đầu vào](s2-retry-targets.json) gồm tám ca gây lỗi và chỉ một ca đối chứng cho từng ứng dụng mỗi vòng. Các tỷ lệ giả định không phải tần suất lỗi quan sát trong doanh nghiệp. Mô hình giữ nguyên phân bố thời gian trong từng nhóm ca và coi chi phí nền hai bên bằng nhau. Chưa xét lỗi hạ tầng hay thay đổi thành phần ca theo thời gian. Không dùng kết quả này để suy ra tỷ lệ bỏ sót hoặc mức giảm hóa đơn.
+
+~~~powershell
+python -m scripts.s2_ci_mix mix-new.csv
+python -m unittest discover -s tests -p test_s2_ci_mix.py
+~~~
