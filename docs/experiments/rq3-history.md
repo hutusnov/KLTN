@@ -461,3 +461,19 @@ python -m scripts.check_group_transfer group-new ../viet/docs/sprint-8/grouped/t
 Dùng lệnh check_group_transfer ở trên với dữ liệu nhánh work/viet-rq3-dec20 tại 89c41ba8. [Kết quả ngoại tuyến](rq3-group-transfer.json) giữ mã băm đề xuất gốc và ghi thêm mã băm toàn bộ cấu hình lỗi (failedSnapshot), cấu hình sau khi thay đúng một NetworkPolicy (stagedSnapshot) và thứ tự 10 giai đoạn dự kiến (stages). Mỗi cặp phương pháp dùng cùng cấu hình lỗi. Cả TeaStore và Online Boutique đều cho hai cấu hình sau sửa có mã băm khác nhau. Vì vậy cần đo riêng từng bản vá, kể cả khi cùng giải quyết các cảnh báo theo dự đoán.
 
 Chưa gửi cấu hình lên Kubernetes. Mỗi lượt xác minh cần đo trạng thái ban đầu, tái hiện lỗi, áp dụng bản vá trong cụm thử nghiệm, kiểm tra các quan hệ trong và ngoài TAM, hoàn tác để tái hiện lỗi rồi khôi phục cấu hình ban đầu. Tách kết quả ngoài TAM khỏi tiêu chí khớp TAM.
+
+### Xác minh đề xuất đã lưu trong cụm cô lập
+
+Chế độ thử riêng trong scripts.tea_patch_trial đọc dữ liệu ở docs/sprint-8/grouped/trial của phiên bản 89c41ba8. Với mỗi ứng dụng, chuẩn bị hai cụm kind tạm độc lập hoặc tạo lại cụm sạch giữa hai lần đo. Chỉ dùng cụm thử nghiệm đã được duyệt, một nút npg-synthetic-control-plane, ngữ cảnh kind-npg-synthetic và Cilium sẵn sàng. Chương trình kiểm tra cụm trước khi tạo tài nguyên. Quy trình bên ngoài phải lưu dữ liệu và hủy cụm sau mỗi lượt kể cả khi có lỗi.
+
+Trước khi chạy thử, chương trình đối chiếu mã băm đề xuất, chính sách lỗi, cấu hình sau sửa và danh sách mười giai đoạn. Khi tái hiện lỗi, chương trình loại hai mã lượt đã dùng trong bước sàng lọc và loại OAM gốc. Cần tái hiện đúng tập cảnh báo trước khi thử chính sách đã lưu. Tệp frozen.json giữ nguyên đề xuất ban đầu. Tệp proposal.json gắn cùng nội dung chính sách với OAM của lần xác minh. Không gọi lại mô hình.
+
+Ví dụ cho TeaStore với đề xuất của mô hình, chỉ thực hiện sau khi duyệt thử nghiệm. Thư mục kết quả phải chưa tồn tại. Để dùng phương pháp theo luật, thay model bằng rule. Để thử Online Boutique, bổ sung --catalog trong cả hai lệnh.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.tea_patch_trial tea-model-new lab.kubeconfig --archive ../viet/docs/sprint-8/grouped/trial --frozen-method model --execute-isolated-lab
+python -m scripts.tea_patch_trial tea-model-new --frozen-method model
+~~~
+
+Lệnh thứ hai chỉ phát lại dữ liệu. Khi báo cáo, kiểm tra riêng phản hồi Kubernetes, kết quả trước sửa, sau sửa, sau hoàn tác và sau khôi phục. So sánh fixed-extra với baseline-extra và reference-extra để ghi rõ quyền ngoài TAM còn thiếu hay mới bị mất. Việc có tệp verified.json không đồng nghĩa mọi kết nối ngoài TAM đều được khôi phục. Cần người xem xét trước khi sử dụng bản vá. Chưa có kết quả chạy cụm mới cho bốn đề xuất này.

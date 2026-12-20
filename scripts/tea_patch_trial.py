@@ -8,6 +8,7 @@ import time
 
 from netpolguard.probe_planner import build_plan
 from netpolguard.remediation.snapshot import assess
+from netpolguard.remediation.core import digest, candidate
 from netpolguard.tam import validate_tam
 from scripts.tea_patch_screen import proposals
 from scripts.tea_recommender_trial import (CONFIG, DOCS, TeaTrial, check, inputs, measure, read, save, steps)
@@ -62,9 +63,49 @@ def bind(root, files):
     return proposal
 
 
-def replay(root, catalog=False):
+def frozen_context(files, sequence, method, proposal):
+    from scripts.rq3_group_scope import FROZEN
+    from scripts.check_group_transfer import stage_snapshot
+
+    key = "catalog" if "accounts" in files else "tea"
+    check(FROZEN.get((key, method)) == digest(proposal), "Unexpected frozen proposal")
+    record = read(DOCS / "rq3-group-transfer.json")["comparisons"][key + "/" + method]
+    target = shop.TARGET if key == "catalog" else "teastore-recommender"
+    patched = stage_snapshot(files["after"], proposal, "app-" + target)
+    check(record["proposalDigest"] == digest(proposal) and record["policyDigest"] == digest(proposal["after"])
+          and record["failedSnapshot"] == digest(files["after"])
+          and record["stagedSnapshot"] == digest(patched)
+          and record["stages"] == [s["stage"] for s in sequence], "Trial differs from screened configuration")
+    return record, patched
+
+
+def require_fresh(record, evidence, proposal, oam):
+    check(evidence["runId"] not in (record["original"], record["separate"])
+          and proposal["oamSha256"] != digest(oam), "Reused reference observation")
+
+
+def bind_frozen(root, files, sequence, method):
+    proposal = read(root / "frozen.json")
+    record, patched = frozen_context(files, sequence, method, proposal)
+    ref = root / "reference/synthetic"
+    tam, oam, evidence = files["tam"], read(ref / "oam.json"), read(ref / "evidence.json")
+    require_fresh(record, evidence, proposal, oam)
+    wrapper = candidate(tam, oam, proposal["before"], proposal["targetRelationId"],
+                        proposal["after"], proposal["method"], proposal["explanation"])
+    if "provenance" in proposal:
+        wrapper["provenance"] = proposal["provenance"]
+    screen = assess(tam, oam, evidence, wrapper)
+    check(screen["status"] == "prepared-unverified" and screen["runId"] == evidence["runId"]
+          and screen["resolvedAlerts"] == record["reproducedAlerts"]
+          and screen["afterSha256"] == record["policyDigest"], "Different fault or policy")
+    files["patched"] = patched
+    return wrapper
+
+
+def replay(root, catalog=False, method=None):
     files, sequence = prepare(catalog)
-    proposal = bind(root, files)
+    check((root / "frozen.json").exists() == bool(method), "Incorrect replay mode")
+    proposal = bind_frozen(root, files, sequence, method) if method else bind(root, files)
     check(proposal == read(root / "proposal.json"), "Proposal mismatch")
     for key, value in files.items():
         check(read(root / (key + ".json")) == value, key)
@@ -95,13 +136,23 @@ def replay(root, catalog=False):
                           drift={k: v for k, v in labels.items() if v != "match"},
                           exitCode=read(path / "report.json")["exitCode"],
                           seconds=read(root / name / "elapsed.json")["wallSeconds"])
-    return dict(run=read(root / "run.json"), afterSha256=proposal["afterSha256"], stages=rows,
-                humanReviewRequired=True, method="catalog-rule" if catalog else "paired-rule")
+    result = dict(run=read(root / "run.json"), afterSha256=proposal["afterSha256"], stages=rows,
+                  humanReviewRequired=True, method="catalog-rule" if catalog else "paired-rule")
+    if method:
+        result.update(method="frozen-" + method, proposalDigest=digest(read(root / "frozen.json")),
+                      stagedSnapshot=digest(files["patched"]), newInference=False)
+    return result
 
 
-def execute(root, config, catalog=False):
+def execute(root, config, catalog=False, method=None, archive=None):
     files, seq = prepare(catalog)
+    if method:
+        from scripts.rq3_group_scope import load_frozen
+        proposal = load_frozen(archive, "catalog" if catalog else "tea", method)
+        frozen_context(files, seq, method, proposal)
     root.mkdir()
+    if method:
+        save(root / "frozen.json", proposal)
     for k, v in files.items():
         save(root / (k + ".json"), v)
     save(root / "run.json", dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"],
@@ -116,7 +167,7 @@ def execute(root, config, catalog=False):
     try:
         trial.transition(seq[3])
         trial.probe(seq[3])
-        proposal = bind(root, files)
+        proposal = bind_frozen(root, files, seq, method) if method else bind(root, files)
         save(root / "proposal.json", proposal)
         save(root / "patched.json", files["patched"])
         trial.probe(seq[4])
@@ -131,7 +182,7 @@ def execute(root, config, catalog=False):
         trial.transition(seq[8])
         trial.probe(seq[8])
         trial.probe(seq[9])
-    save(root / "verified.json", replay(root, catalog))
+    save(root / "verified.json", replay(root, catalog, method))
 
 
 if __name__ == "__main__":
@@ -139,8 +190,14 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("config", nargs="?", type=Path)
     parser.add_argument("--catalog", action="store_true")
+    parser.add_argument("--frozen-method", choices=("model", "rule"))
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--execute-isolated-lab", action="store_true")
     args = parser.parse_args()
+    if bool(args.archive) != bool(args.frozen_method and args.config) or (
+            args.frozen_method and args.config and not args.execute_isolated_lab):
+        parser.error("Frozen runs require --archive and --execute-isolated-lab. Replay uses --frozen-method only.")
     if args.config:
-        execute(args.root, args.config.resolve(strict=True), args.catalog)
+        execute(args.root, args.config.resolve(strict=True), args.catalog, args.frozen_method, args.archive)
     else:
-        check(replay(args.root, args.catalog) == read(args.root / "verified.json"), "Replay mismatch")
+        check(replay(args.root, args.catalog, args.frozen_method) == read(args.root / "verified.json"), "Replay mismatch")

@@ -84,3 +84,28 @@ class CatalogPatchTests(unittest.TestCase):
                 expected = [f"extra-{i}" for i in range(9)]
             self.assertEqual(row["drift"], dict.fromkeys(expected, "under-permission"))
             self.assertEqual(row["exitCode"], int(bool(expected)))
+
+class FrozenTrialTests(unittest.TestCase):
+    def test_both_history_ids_and_reused_oam_are_rejected(self):
+        from scripts.tea_patch_trial import require_fresh, digest
+        old = {"observed": "old"}
+        proposal = {"oamSha256": digest(old)}
+        record = {"original": "source", "separate": "transfer"}
+        for run, matrix in (("source", {}), ("transfer", {}), ("new", old)):
+            with self.assertRaisesRegex(ValueError, "Reused reference"):
+                require_fresh(record, {"runId": run}, proposal, matrix)
+        require_fresh(record, {"runId": "new"}, proposal, {"observed": "other"})
+
+    def test_unreviewed_proposal_rejected_before_cluster_access(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from scripts.tea_patch_trial import execute
+        with TemporaryDirectory() as tmp, patch("scripts.tea_patch_trial.TeaTrial") as trial, \
+                patch("scripts.tea_patch_trial.prepare", return_value=({}, [])), \
+                patch("scripts.rq3_group_scope.load_frozen", return_value={"method": "changed"}):
+            root = Path(tmp) / "output"
+            with self.assertRaisesRegex(ValueError, "Unexpected frozen"):
+                execute(root, Path(tmp), method="model", archive=Path(tmp))
+            trial.assert_not_called()
+            self.assertFalse(root.exists())
