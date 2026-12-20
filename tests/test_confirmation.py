@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from netpolguard.cli import main
-from netpolguard.runtime.confirmation import remaining
+from netpolguard.runtime.confirmation import remaining, same_context
 from scripts.synthetic_lab import generate
 from scripts.run_overlap_retry import check_decision
 
@@ -16,15 +16,46 @@ from scripts.run_overlap_retry import check_decision
 def fixture():
     report = dict(summary=dict(match=4, fullyObservedRelations=4, totalRelations=9, untested=5),
                   orchestration=dict(exitCode=3), exitCode=3, runtimeExecuted=True)
-    data = dict(originalInventory={"alpha": "v1"}, policySnapshotSha256="p", controlInventory={},
+    data = dict(originalInventory={"alpha": [dict(uid="v1", node="a")]}, policySnapshotSha256="p",
+                controlInventory=[dict(uid="control", node="a")],
                 controlConfig={}, status="complete", inventoryStable=True, cleanup=[dict(deleted=True)],
                 safetyBudget=dict(maxProbePods=5, probePods=1, maxMeasurementAttempts=40,
                                   measurementAttempts=4, maxTotalAttempts=200, totalAttemptsUpperBound=24,
                                   accepted=True, scopeEnforced=True, includesControlTraffic=True))
+    data["barrierBefore"] = [dict(node="a", agentUID="agent", repositoryRevision=2, endpoints=[
+        dict(podUID=uid, endpointId=i, identity=100+i, revision=2)
+        for i, uid in enumerate(("v1", "control", "probe"), 1)])]
+    data["barrierAfter"] = deepcopy(data["barrierBefore"])
     return report, data
 
 
 class ConfirmationTests(unittest.TestCase):
+    def test_persistent_endpoints(self):
+        _, first = fixture()
+        for field, value in (("endpointId", 99), ("identity", 98), ("revision", 1)):
+            for i in (0, 1):
+                second = deepcopy(first)
+                for stage in ("barrierBefore", "barrierAfter"):
+                    second[stage][0]["endpoints"][i][field] = value
+                self.assertFalse(same_context(first, second))
+        for mutation in ("restart", "missing", "duplicate", "new_probe"):
+            second = deepcopy(first)
+            for stage in ("barrierBefore", "barrierAfter"):
+                node = second[stage][0]
+                if mutation == "restart":
+                    node["agentUID"] = "other"
+                elif mutation == "missing":
+                    node["endpoints"].pop(0)
+                elif mutation == "duplicate":
+                    node["endpoints"].append(node["endpoints"][0])
+                else:
+                    node["endpoints"][2].update(podUID="replacement", endpointId=40)
+            self.assertEqual(same_context(first, second), mutation == "new_probe")
+        self.assertFalse(same_context(first, dict(first, barrierAfter=[])))
+        self.assertFalse(same_context(first, dict(first, inventoryStable=False)))
+        first.pop("barrierBefore")
+        self.assertFalse(same_context(first, first))
+
     def test_no_retry(self):
         report, data = fixture()
         self.assertEqual(remaining(report, data), (4, 36, 176))
@@ -37,7 +68,8 @@ class ConfirmationTests(unittest.TestCase):
         self.assertIsNone(remaining(report, data))
 
     def test_cli(self):
-        for changed, warning, expected in ((False, False, 0), (True, False, 3), (False, True, 0)):
+        for changed, warning, expected in (
+                (False, False, 0), ("pod", False, 3), ("endpoint", False, 3), (False, True, 0)):
             with self.subTest(changed=changed), TemporaryDirectory() as folder:
                 root = Path(folder)
                 for k, value in dict(generate(False))["overlap"].items():
@@ -51,8 +83,11 @@ class ConfirmationTests(unittest.TestCase):
                 if warning:
                     data["policySnapshot"] = {"policies": []}
                 second = deepcopy(data)
-                if changed:
-                    second["originalInventory"]["alpha"] = "v2"
+                if changed == "pod":
+                    second["originalInventory"]["alpha"][0]["uid"] = "v2"
+                elif changed == "endpoint":
+                    for stage in ("barrierBefore", "barrierAfter"):
+                        second[stage][0]["endpoints"][0]["identity"] += 1
                 full = dict(report, exitCode=0, orchestration=dict(exitCode=0))
                 with patch("netpolguard.runtime.runner.RuntimeClient"), patch(
                     "netpolguard.runtime.runner.run", side_effect=[({}, report, data), ({}, full, second)]

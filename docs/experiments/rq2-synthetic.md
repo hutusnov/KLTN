@@ -444,6 +444,10 @@ Từ phiên bản `55f6a542`, lệnh `probe` hỗ trợ tùy chọn `--confirm-p
 
 Khi S2 hoàn thành một phần TAM, mọi quan hệ đã thử đều khớp, tập Pod ổn định và đã dọn Pod thăm dò, công cụ có thể chạy toàn ma trận đúng một lần. Lượt sau chỉ được dùng phần hạn mức còn lại. Nếu không đủ, công cụ không cấp thêm hạn mức. Không kích hoạt khi S2 đã phát hiện lỗi, không có phép đo, cảnh báo phạm vi nhãn Pod hoặc gặp sự cố thực thi. Khi Pod gốc, chính sách hoặc đối chứng khác giữa hai lượt, kết quả khớp của lượt sau không đủ để trả mã 0.
 
+Khi ghép hai lượt, phiên bản hiện tại còn đối chiếu nút, UID của Pod Cilium, mã điểm cuối và danh tính mạng của từng Pod ứng dụng và Pod đối chứng. Mỗi lượt phải có đủ bằng chứng ổn định trước và sau khi đo. Pod thăm dò được tạo lại nên không so sánh mã điểm cuối của chúng giữa hai lượt. Nếu thiếu bằng chứng hoặc danh tính thay đổi, `decision.json` ghi `sameContext=false`, `confirmed=false`. Kết quả toàn ma trận khớp khi đó chỉ cho mã 3. Nếu toàn ma trận phát hiện sai lệch, mã 1 vẫn chặn thay đổi nhưng không được tính là một cặp đã xác nhận.
+
+Kiểm tra lại trên dữ liệu lưu từ các lượt [50450321116](https://github.com/hutusnov/KLTN/actions/runs/50450321116), [50451078905](https://github.com/hutusnov/KLTN/actions/runs/50451078905) và [50451769911](https://github.com/hutusnov/KLTN/actions/runs/50451769911), mỗi lượt có hai bố trí, cả sáu cặp đều giữ nguyên danh tính. Đây là phép đối chiếu ngoại tuyến. Kiểm thử mô phỏng việc đổi danh tính giữa hai lượt nằm trong [test_confirmation.py](../../tests/test_confirmation.py).
+
 Đọc mã thoát của tiến trình và `decision.json` ở thư mục đầu ra. Tệp này chỉ đến báo cáo được dùng để quyết định. Xem `selected/` để kiểm tra S2 và `full/` nếu đã chạy xác nhận. Không dùng riêng mã của báo cáo con để quyết định CI. Lỗi đầu vào hoặc ghi tệp có thể trả mã 2 trước khi tạo quyết định.
 
 [Lượt 50450321116](https://github.com/hutusnov/KLTN/actions/runs/50450321116) chạy ca đối chứng overlap trên hai cụm kind riêng. Mỗi bố trí đo một lần với Kubernetes 1.33.0, Cilium 1.18.3, một lần thử mỗi quan hệ, giới hạn chờ một giây.
