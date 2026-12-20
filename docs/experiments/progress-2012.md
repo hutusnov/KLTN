@@ -23,7 +23,7 @@ Khi nhóm xóa một quy tắc của TeaStore, cả 36 lần thử từ giao di�
 
 | Mục tiêu | Bằng chứng hiện tại và việc còn lại |
 |---|---|
-| Biểu diễn yêu cầu và quan sát kết nối | Có TAM, OAM và kết quả trên hai ứng dụng. [Train Ticket](train-ticket-pilot.md) mới đo một phần với 13 trong 216 quan hệ. Bộ sáu quan hệ nằm trong tập này. |
+| Biểu diễn yêu cầu và quan sát kết nối | Có TAM, OAM và kết quả trên hai ứng dụng. [Train Ticket](train-ticket-pilot.md) đã đo 23/216 quan hệ riêng biệt trên hai cấu hình rút gọn, mỗi cấu hình có 13 quan hệ và trùng nhau ba quan hệ. |
 | Phát hiện hồi quy và tích hợp CI/CD | Đã chạy trên EC2 và kiểm tra [bố trí nhiều nút bằng kind](multinode.md). Còn [72 cặp S2 quy mô vừa](s2-medium-completion.json). Cần tách thời gian triển khai ứng dụng, thăm dò và toàn quy trình khi so sánh. |
 | Bộ chuẩn có nhãn | Đã [đối chiếu nguồn gốc các dạng lỗi](rq1-selector-transfer.md). Hai thành viên cần rà soát nhãn độc lập và xử lý bất đồng trước khi chốt RQ1. |
 | Giải thích và đề xuất bản vá | Cần đánh giá riêng chất lượng giải thích, kiểm tra Kubernetes chấp nhận bản vá, đo lại lỗi mục tiêu, tìm sai lệch mới và hoàn tác. Quyết định CI vẫn dựa trên kết quả thăm dò. |

@@ -1,6 +1,6 @@
 # Train Ticket – thử nghiệm ghép cặp trên một nút
 
-Kế hoạch toàn ứng dụng chưa chạy trên cụm. Nhóm đã đo [13 quan hệ giữa các dịch vụ và cơ sở dữ liệu](#kiểm-thử-đường-truy-cập-dịch-vụ-quản-trị) và kiểm tra riêng [sáu quan hệ trên hai dịch vụ và hai cơ sở dữ liệu](#kiểm-thử-sáu-quan-hệ-trên-cụm-kind). Dùng bộ [Train Ticket đã cố định](../../benchmarks/applications/train-ticket/generated/profile.json), TAM gốc 216 quan hệ và ba ca từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json). Bộ 225 quan hệ đề xuất và 204 thay đổi mô phỏng thuộc phân tích riêng.
+Nhóm đã đo 23/216 quan hệ riêng biệt trên các cấu hình rút gọn, chưa chạy toàn ứng dụng. [Cấu hình giá vé và tàu](#kiểm-thử-dịch-vụ-giá-vé-và-tàu) bổ sung 10 quan hệ. Trước đó nhóm đã đo [13 quan hệ giữa các dịch vụ và cơ sở dữ liệu](#kiểm-thử-đường-truy-cập-dịch-vụ-quản-trị) và kiểm tra riêng [sáu quan hệ trên hai dịch vụ và hai cơ sở dữ liệu](#kiểm-thử-sáu-quan-hệ-trên-cụm-kind). Dùng bộ [Train Ticket đã cố định](../../benchmarks/applications/train-ticket/generated/profile.json), TAM gốc 216 quan hệ và ba ca từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json). Bộ 225 quan hệ đề xuất và 204 thay đổi mô phỏng thuộc phân tích riêng.
 
 ## Câu hỏi và phạm vi
 
@@ -235,3 +235,29 @@ Dùng đúng tệp NP-Guard có mã SHA-256 trong [kết quả từng ca](ticket
 ```sh
 python -m scripts.ticket_projection path/to/netpolicy.exe new-output config/trial station/trial reference/peer-mismatch/trial reference/extra-peer/trial reference/equivalent-peer/trial selected/peer-mismatch/trial selected/extra-peer/trial selected/equivalent-peer/trial
 ```
+
+## Kiểm thử dịch vụ giá vé và tàu
+
+Dùng cấu hình fares của [bộ chạy](../../scripts/run_ticket_slice.py) từ cùng bộ Train Ticket đã cố định. Giữ giao diện và dịch vụ quản trị, thay dịch vụ cấu hình và nhà ga bằng dịch vụ giá vé và tàu cùng hai MongoDB tương ứng. Mỗi cụm kind một nút chạy Kubernetes 1.33.0 và Cilium 1.18.3. Có 68 Service, sáu Pod ứng dụng và ba Pod hỗ trợ, mỗi Deployment có một bản sao. Sau khi dọn Pod thăm dò, cả sáu cụm đều còn 12 Pod hệ thống và chín Pod trong không gian tên thử nghiệm. Thăm dò trực tiếp IP Pod, một lần cho mỗi cặp, thời hạn một giây.
+
+Chạy [S2 trước](https://github.com/hutusnov/KLTN/actions/runs/50641534152) rồi lặp lại với [toàn ma trận trước](https://github.com/hutusnov/KLTN/actions/runs/50642984717). Mỗi cặp có năm giai đoạn gồm kiểm tra trước khi giới hạn, xác nhận nền, hai chiến lược sau thay đổi và kiểm tra khôi phục. Mỗi ca chạy trong cụm tạm riêng. Các ca bổ sung dùng lại cách sửa bộ chọn nguồn và thêm nguồn ngoài của bộ thử cũ. Nhãn kỳ vọng được khai báo trong FARES trước khi chạy và vẫn là nhãn sơ bộ.
+
+| Ca | Thay đổi | Kết quả ở cả hai thứ tự | Giây toàn ma trận / S2 khi S2 trước | Giây toàn ma trận / S2 khi toàn ma trận trước |
+|---|---|---|---:|---:|
+| price-peer | Chỉ cho giao diện đến dịch vụ giá vé, TCP 16579 | r003 thiếu quyền từ dịch vụ quản trị, cả hai mã 1 | 82,31 / 41,19 | 82,27 / 40,06 |
+| train-extra | Cho phép nguồn ngoài đến dịch vụ tàu, TCP 14567 | r205 thừa quyền, cả hai mã 1 | 73,23 / 34,28 | 80,35 / 38,04 |
+| price-equivalent | Thêm nguồn đã nằm trong tập được phép đến dịch vụ giá vé | Toàn ma trận đạt, S2 trả mã 3 vì chưa đo 10 quan hệ | 74,32 / 36,29 | 64,92 / 31,04 |
+
+[Kết quả phát lại](ticket-fares.json) khớp ở cả hai thứ tự. S2 dùng bốn Pod thăm dò thay vì sáu, thử 3/13 quan hệ mỗi ca. Tổng số lần thử chính trong sáu cặp sau thay đổi giảm từ 78 xuống 18, tương ứng 76,92%. Trung vị của sáu mức giảm thời gian từng cặp là 51,74%, tính theo thời gian lệnh thăm dò, chưa tính dựng cụm, kiểm tra nền, khôi phục hoặc đo lại khi chưa đủ bằng chứng. Bốn lượt gây lỗi chỉ gồm hai lỗi lặp hai lần. Hai lượt đối chứng chưa đủ bằng chứng để S2 kết luận đạt.
+
+Hai cấu hình 13 quan hệ trùng r110, r150 và r211. Hợp hai tập là 23 quan hệ trong TAM gốc 216 quan hệ. Chưa đo 193 quan hệ còn lại. Không suy rộng tỷ lệ phát hiện hoặc thời gian cho toàn bộ Train Ticket.
+
+### Phát lại sáu cặp
+
+Kiểm tra [SHA-256](ticket-fares-sha256.json) của từng ZIP và giải nén mỗi tệp vào thư mục mang tên tệp bỏ đuôi .zip bên dưới raw. Từ gốc kho mã, chạy các lệnh sau. Trường runtimeExecuted bằng false trong tệp tổng hợp cho biết lệnh phát lại không tạo lần đo mới. Mã lượt và commit thí nghiệm nằm trong origins.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.ticket_fare_replay raw fares-new.json
+python -m unittest discover -s tests -p test_ticket_fares.py
+~~~
