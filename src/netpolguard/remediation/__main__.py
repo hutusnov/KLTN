@@ -4,7 +4,7 @@ from pathlib import Path
 import yaml
 
 from ..documents import load_document
-from .core import candidate, model_request, propose_rule
+from .core import candidate, model_request, propose_group, propose_rule
 from .verify import verify
 
 
@@ -21,6 +21,8 @@ def main(argv=None):
     parser.add_argument('--policy')
     parser.add_argument('--baseline-policy', help='screen only: compare one reference ingress policy')
     parser.add_argument('--relation')
+    parser.add_argument('--group-missing', action='store_true',
+                        help='Use all missing permissions for one empty same-namespace ingress policy')
     parser.add_argument('--response', help='Model response JSON containing explanation and policy')
     parser.add_argument('--probe-cpu-limit', choices=('100m', '500m', '1000m'), default='100m')
     parser.add_argument('--probe-timeout', type=int, default=900,
@@ -32,6 +34,8 @@ def main(argv=None):
     parser.add_argument('--kubeconfig')
     parser.add_argument('--output', required=True)
     args = parser.parse_args(argv)
+    if args.group_missing and args.action not in ('rule', 'request', 'local'):
+        parser.error('--group-missing requires rule, request or local')
     if args.baseline_policy and args.action != 'screen':
         parser.error('--baseline-policy requires screen')
     try:
@@ -78,17 +82,18 @@ def main(argv=None):
         if args.action == 'local' or fallback_reason:
             from .local import generate
             result = generate(tam, oam, current, args.relation, args.model, args.endpoint,
-                              args.output, args.model_timeout, args.max_tokens, args.context_tokens)
+                              args.output, args.model_timeout, args.max_tokens, args.context_tokens,
+                              group_missing=args.group_missing)
             (Path(args.output) / 'selection.json').write_text(json.dumps({
                 'selected': 'local-model', 'fallbackReason': fallback_reason}, indent=2), encoding='utf-8')
             print(json.dumps(result, indent=2))
             return 0 if result['status'] == 'prepared-unverified' else 2
         if args.action == 'rule':
-            result = propose_rule(tam, oam, current, args.relation)
+            result = (propose_group if args.group_missing else propose_rule)(tam, oam, current, args.relation)
         elif args.action == 'auto':
             pass
         elif args.action == 'request':
-            result = model_request(tam, oam, current, args.relation)
+            result = model_request(tam, oam, current, args.relation, group_missing=args.group_missing)
         else:
             if not args.response:
                 parser.error('import requires response JSON')

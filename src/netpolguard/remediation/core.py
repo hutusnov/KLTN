@@ -121,14 +121,14 @@ def propose_rule(tam, oam, current, relation_id):
     return candidate(tam, oam, before, relation_id, after, 'rule-based', explanation)
 
 
-def model_request(tam, oam, current, relation_id):
-    _, before, target = context(tam, oam, current, relation_id)
+def model_request(tam, oam, current, relation_id, *, group_missing=False):
+    report, before, target = context(tam, oam, current, relation_id)
     workloads = {w['id']: w for w in tam['workloads']}
     obligations = [{'relationId': r['id'], 'sourceLabels': workloads[r['source']]['matchLabels'],
                     'destinationLabels': workloads[r['destination']]['matchLabels'],
                     'port': r['port'], 'protocol': r['protocol'], 'expected': r['expected']}
                    for r in tam['relations']]
-    return {'schemaVersion': 'netpolguard/remediation-request-v1alpha1',
+    request = {'schemaVersion': 'netpolguard/remediation-request-v1alpha1',
             'promptRevision': 'ingress-semantics-v3',
             'policySemantics': [
                 'Every ingress rule and every from peer is an ALLOW grant. NetworkPolicy has no explicit deny peer or deny action.',
@@ -147,6 +147,37 @@ def model_request(tam, oam, current, relation_id):
                                                          'protocol', 'expected', 'classification')},
             'currentPolicy': before, 'oamSha256': digest(oam), 'tamSha256': tam_digest(tam),
             'responseFields': ['explanation', 'policy'], 'verificationRequired': True}
+    if group_missing:
+        alerts = sorted((r for r in report['relations'] if r['classification'] != 'match'),
+                        key=lambda r: r['relationId'])
+        require(2 <= len(alerts) <= 16 and not before['spec'].get('ingress'),
+                'Grouped repair requires 2..16 alerts and an empty ingress policy')
+        dst = workloads[target['destination']]
+        require(before['spec']['podSelector'] == {'matchLabels': dst['matchLabels']}
+                and dst['namespace'] == before['metadata']['namespace'], 'Wrong destination scope')
+        require(all(r['classification'] == 'under-permission' and r['destination'] == dst['id']
+                    and workloads[r['source']]['namespace'] == dst['namespace'] for r in alerts),
+                'Grouped repair requires only missing permissions at one same-namespace destination')
+        request['promptRevision'] = 'ingress-group-v1'
+        request['observedDrift'] = [{k: r[k] for k in request['target']} for r in alerts]
+    return request
+
+
+def propose_group(tam, oam, current, relation_id):
+    request = model_request(tam, oam, current, relation_id, group_missing=True)
+    replacement = deepcopy(request['currentPolicy'])
+    rules = replacement['spec']['ingress'] = []
+    obligations = {r['relationId']: r for r in request['connectivityObligations']}
+    for alert in request['observedDrift']:
+        row = obligations[alert['relationId']]
+        rule = {'from': [{'podSelector': {'matchLabels': row['sourceLabels']}}],
+                'ports': [{'protocol': row['protocol'], 'port': row['port']}]}
+        if rule not in rules:
+            rules.append(rule)
+    from .screen import unwanted_declared_grants
+    require(not unwanted_declared_grants(tam, replacement), 'Grant overlaps a declared deny')
+    return candidate(tam, oam, current, relation_id, replacement, 'rule-based',
+                     'Restore the observed missing grants at one destination. Verify the full matrix.')
 
 
 def validate_proposal(proposal, tam):

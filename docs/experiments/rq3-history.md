@@ -405,3 +405,23 @@ python -m scripts.replay_rq3_same_input ../../NetPolGuard-Demo-RQ3-1712/data scr
 [Bảng kê](rq3-group-inputs.json) ghi mã băm của năm tệp mỗi ca. Tạo lại từ hai gói 50497948753 và 50513193296 đã giải nén bằng `python -m scripts.rq3_group_inputs tea/trial catalog/trial group-inputs`. Gói NetPolGuard-RQ3-group-inputs-937228e3.zip không chứa lời giải theo quy tắc.
 
 Yêu cầu phiên bản ingress-semantics-v3 nêu một quan hệ trọng tâm (r008 TeaStore hoặc r006 Online Boutique) và toàn bộ 21 hoặc 27 kỳ vọng. Mô hình không nhận danh sách đầy đủ các sai lệch đã quan sát. Phương pháp gộp quy tắc dùng các mã quan hệ đã biết. Hai phương pháp cùng nguồn quan sát nhưng khác lượng thông tin được cung cấp. Chỉ dùng hai ca này để khảo sát khả năng khôi phục nhiều quan hệ. Chưa chạy mô hình trên hai ca, chưa thể so sánh tỷ lệ thành công. Độ dài yêu cầu 10.757 và 12.340 ký tự thỏa giới hạn đầu vào cục bộ, chưa xác nhận số token thực tế.
+
+### So sánh theo cùng danh sách sai lệch
+
+Tùy chọn `--group-missing` tạo phiên bản ingress-group-v1. Từ OAM toàn ma trận và TAM, chương trình lấy tất cả quan hệ chưa khớp, sắp theo mã rồi ghi vào observedDrift. Chỉ xét 2–16 quan hệ thiếu quyền cùng đích, cùng không gian tên, trên một chính sách Ingress rỗng đã xác định. Không dùng mã ca, tên ứng dụng hay nhãn tham chiếu để chọn quan hệ. Phương pháp theo quy tắc tạo từng quyền riêng cho một nguồn, giao thức và cổng để tránh vô tình cấp mọi tổ hợp nguồn và cổng. Quy tắc cấp trùng quan hệ phải từ chối trong TAM sẽ bị loại khỏi bước đề xuất bằng cách từ chối cả bản vá.
+
+[Bộ dữ liệu phiên bản mới](rq3-paired-v1.json) dùng cùng TAM, OAM và chính sách lỗi với phiên bản cũ. Chạy lại lệnh tạo gói ở trên với thư mục đầu ra mới và thêm `--group-missing`. Gói NetPolGuard-RQ3-paired-v1-54e9bdc9.zip chứa hai thư mục tea và catalog. Từ gốc dự án với gói đã giải nén ở paired, có thể kiểm tra ngoại tuyến như sau.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+foreach ($app in 'tea','catalog') {
+    $d = "paired/$app"
+    $target = (Get-Content "$d/request.json" -Raw | ConvertFrom-Json).target.relationId
+    $inputs = @('--group-missing','--tam',"$d/tam.json",'--oam',"$d/oam.json",'--policy',"$d/policy.json",'--relation',$target)
+    python -m netpolguard.remediation request @inputs --output "$app-request"
+    python -m netpolguard.remediation rule @inputs --output "$app-rule"
+    python -m netpolguard.remediation screen --tam "$d/tam.json" --oam "$d/oam.json" --evidence "$d/evidence.json" --proposal "$app-rule/proposal.json" --output "$app-screen"
+}
+```
+
+Hai bản vá sinh từ danh sách tự động có mã băm nội dung trùng với bản đã thử tại 50500956968 (TeaStore, r008 và r013) và 50516726071 (Online Boutique, r006, r012 và r016). Đây là đối chiếu hồi cứu trên hai ca phát triển. Chưa chạy lại cụm hoặc sinh đầu ra mô hình mới. Đã kiểm tra bằng dịch vụ giả lập rằng local và request nhận cùng nội dung đầu vào cho hai ca. Khi đo mô hình, dùng local với cùng tham số đầu vào và kiểm tra tệp request.json trước khi chấm. Chấm trên tất cả quan hệ, kể cả những quan hệ đã khớp ban đầu. Không gộp với phiên bản chỉ khai báo một sai lệch.
