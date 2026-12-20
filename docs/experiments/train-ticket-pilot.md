@@ -389,3 +389,22 @@ Mỗi ca chỉ đo một lần, luôn chạy S2 trước. Tỷ lệ hai ca đố
 Ở cả hai thứ tự, hai ca đối chứng chuyển từ mã 3 sang 0 và ca thiếu quyền dừng ở mã 1. Sáu cặp hợp lệ có cùng quyết định với toàn ma trận. Tính cả hai thứ tự, số phép thử chính giảm từ 86 xuống 70, nhưng thời gian tăng từ 452,04 lên 476,04 giây (5,31%). Đây là ba ca lặp ở hai thứ tự, chưa đủ để kết luận thứ tự không ảnh hưởng đến hiệu năng. Sáu cặp đã bao gồm ba cặp của lượt 50651637186 và được báo cáo riêng với 16 cặp không bật xác nhận.
 
 Giải nén NetPolGuard-TrainTicket-confirm-6pairs-50652978078.zip rồi chạy `python -m scripts.replay_ticket_confirmation raw orders-new.json --paired` với raw là thư mục chứa cả bảy ZIP. [Kết quả](ticket-confirmation-orders.json) giữ riêng hai thứ tự và lượt bị loại.
+
+### Thời gian theo giai đoạn trên GitHub Actions
+
+Các trung vị dưới đây tính trên sáu công việc hoàn tất của [đợt chạy S2 trước](https://github.com/hutusnov/KLTN/actions/runs/50651637186) và [đợt chạy toàn ma trận trước](https://github.com/hutusnov/KLTN/actions/runs/50652978078). Mỗi công việc thực hiện cả hai chiến lược trên một cụm tạm.
+
+| Giai đoạn | Trung vị (giây) | Mốc đo |
+|---|---:|---|
+| Toàn bộ công việc | 573,00 | Từ khi công việc bắt đầu đến khi kết thúc, không tính thời gian xếp hàng |
+| Dựng cụm | 81,00 | Tạo kind, cài Cilium và chờ nút sẵn sàng |
+| Thực nghiệm | 469,00 | Toàn bộ bước triển khai, đo và khôi phục |
+| Gửi cấu hình ban đầu | 12,00 | Từ lệnh tạo namespace đến lúc gọi kiểm tra kết nối mở |
+| Chờ ứng dụng sẵn sàng | 80,76 | Giai đoạn workloadReadiness trong lần kiểm tra mở |
+| S2 có xác nhận | 88,70 | Thời gian lệnh, trong đó trung vị riêng giai đoạn thăm dò là 43,74 giây |
+| Toàn ma trận độc lập | 69,42 | Thời gian lệnh, trong đó trung vị riêng giai đoạn thăm dò là 39,84 giây |
+| Ghi trạng thái và dọn cụm | 8,00 | Bước cuối trước khi tải gói kết quả lên GitHub |
+
+Các bước từ gửi cấu hình đến đo hai chiến lược nằm trong thời gian thực nghiệm. Ảnh container có thể được tải ngay khi gửi cấu hình. Không cộng các trung vị để suy ra tổng. Con số 573 giây mô tả một công việc thí nghiệm có cả hai lệnh, chưa phải thời gian một yêu cầu hợp nhất chỉ chạy một chiến lược. Lượt không tải được ảnh kéo dài 341 giây, được báo cáo riêng.
+
+[Nhật ký thời gian](ticket-ci-jobs.json) trích từ GitHub Actions API tại đường dẫn repos/hutusnov/KLTN/actions/runs/{run_id}/attempts/{run_attempt}/jobs. Ở lần thử thứ hai chỉ giữ price-equivalent vì hai ca khác không chạy lại. Mốc GitHub có độ phân giải một giây. Các khoảng nhỏ trong bước thực nghiệm lấy từ commands.jsonl, synthetic.time.json, confirmation.time.json và stageSeconds trong evidence.json. Chạy `python -m scripts.ticket_ci_stages raw stages-new.json` với cùng bảy ZIP để đối chiếu [kết quả](ticket-ci-stages.json).
