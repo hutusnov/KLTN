@@ -1,0 +1,226 @@
+{
+  "runtimeExecuted": false,
+  "paired": {
+    "profiles": {
+      "teastore": 11,
+      "online-boutique": 6
+    },
+    "free": {
+      "0": {
+        "cpuMilli": 7000,
+        "memoryMi": 14000,
+        "pods": 90
+      },
+      "1": {
+        "cpuMilli": 7000,
+        "memoryMi": 14000,
+        "pods": 90
+      },
+      "2": {
+        "cpuMilli": 7000,
+        "memoryMi": 14000,
+        "pods": 90
+      }
+    },
+    "roundRobin": {
+      "0": {
+        "requests": {
+          "probes": 26,
+          "pods": 66,
+          "cpuMilli": 3390,
+          "memoryMi": 7072
+        },
+        "remaining": {
+          "cpuMilli": 3610,
+          "memoryMi": 6928,
+          "pods": 24
+        },
+        "shortfall": {}
+      },
+      "1": {
+        "requests": {
+          "probes": 27,
+          "pods": 67,
+          "cpuMilli": 3595,
+          "memoryMi": 7280
+        },
+        "remaining": {
+          "cpuMilli": 3405,
+          "memoryMi": 6720,
+          "pods": 23
+        },
+        "shortfall": {}
+      },
+      "2": {
+        "requests": {
+          "probes": 26,
+          "pods": 66,
+          "cpuMilli": 3360,
+          "memoryMi": 7080
+        },
+        "remaining": {
+          "cpuMilli": 3640,
+          "memoryMi": 6920,
+          "pods": 24
+        },
+        "shortfall": {}
+      }
+    },
+    "halfOnFirst": {
+      "0": {
+        "requests": {
+          "probes": 40,
+          "pods": 100,
+          "cpuMilli": 5020,
+          "memoryMi": 10352
+        },
+        "remaining": {
+          "cpuMilli": 1980,
+          "memoryMi": 3648,
+          "pods": -10
+        },
+        "shortfall": {
+          "pods": 10
+        }
+      },
+      "1": {
+        "requests": {
+          "probes": 18,
+          "pods": 48,
+          "cpuMilli": 2470,
+          "memoryMi": 5324
+        },
+        "remaining": {
+          "cpuMilli": 4530,
+          "memoryMi": 8676,
+          "pods": 42
+        },
+        "shortfall": {}
+      },
+      "2": {
+        "requests": {
+          "probes": 21,
+          "pods": 51,
+          "cpuMilli": 2855,
+          "memoryMi": 5756
+        },
+        "remaining": {
+          "cpuMilli": 4145,
+          "memoryMi": 8244,
+          "pods": 39
+        },
+        "shortfall": {}
+      }
+    }
+  },
+  "ticket": {
+    "profiles": {
+      "train-ticket": 1
+    },
+    "free": {
+      "0": {
+        "cpuMilli": 7000,
+        "memoryMi": 14000,
+        "pods": 90
+      },
+      "1": {
+        "cpuMilli": 7000,
+        "memoryMi": 14000,
+        "pods": 90
+      },
+      "2": {
+        "cpuMilli": 7000,
+        "memoryMi": 14000,
+        "pods": 90
+      }
+    },
+    "roundRobin": {
+      "0": {
+        "requests": {
+          "probes": 12,
+          "pods": 36,
+          "cpuMilli": 1865,
+          "memoryMi": 2608
+        },
+        "remaining": {
+          "cpuMilli": 5135,
+          "memoryMi": 11392,
+          "pods": 54
+        },
+        "shortfall": {}
+      },
+      "1": {
+        "requests": {
+          "probes": 12,
+          "pods": 36,
+          "cpuMilli": 1865,
+          "memoryMi": 2608
+        },
+        "remaining": {
+          "cpuMilli": 5135,
+          "memoryMi": 11392,
+          "pods": 54
+        },
+        "shortfall": {}
+      },
+      "2": {
+        "requests": {
+          "probes": 16,
+          "pods": 39,
+          "cpuMilli": 1985,
+          "memoryMi": 2472
+        },
+        "remaining": {
+          "cpuMilli": 5015,
+          "memoryMi": 11528,
+          "pods": 51
+        },
+        "shortfall": {}
+      }
+    },
+    "halfOnFirst": {
+      "0": {
+        "requests": {
+          "probes": 22,
+          "pods": 58,
+          "cpuMilli": 2970,
+          "memoryMi": 3784
+        },
+        "remaining": {
+          "cpuMilli": 4030,
+          "memoryMi": 10216,
+          "pods": 32
+        },
+        "shortfall": {}
+      },
+      "1": {
+        "requests": {
+          "probes": 10,
+          "pods": 28,
+          "cpuMilli": 1405,
+          "memoryMi": 1976
+        },
+        "remaining": {
+          "cpuMilli": 5595,
+          "memoryMi": 12024,
+          "pods": 62
+        },
+        "shortfall": {}
+      },
+      "2": {
+        "requests": {
+          "probes": 8,
+          "pods": 25,
+          "cpuMilli": 1340,
+          "memoryMi": 1928
+        },
+        "remaining": {
+          "cpuMilli": 5660,
+          "memoryMi": 12072,
+          "pods": 65
+        },
+        "shortfall": {}
+      }
+    }
+  }
+}
