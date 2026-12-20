@@ -163,3 +163,9 @@ Gói NetPolGuard-regression-50444975840-1.zip có SHA-256 `428f6b9819628b051586d
 python -m scripts.audit_kind_gate ../ci-50444975840 ci-kind-local.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/ci-kind-50444975840.json ci-kind-local.json
 ~~~
+
+## Kiểm tra phiên bản trước khi gửi trạng thái
+
+Sau khi đối chiếu bằng chứng, cổng đọc lại PR để kiểm tra trạng thái mở, kho mã nguồn, nhánh đích main và hai mã commit đã lưu khi bắt đầu. Khi PR đổi đích, đóng, chuyển nguồn hoặc một trong hai commit thay đổi, kết quả gửi về commit nguồn ban đầu là error. Cần chạy lại trên cặp phiên bản mới. Đây là thay đổi bối cảnh kiểm thử, không tính là sai lệch kết nối. Biên nhận pr-status.json lưu baseSha, headSha, observedBaseSha và observedHeadSha để truy vết.
+
+Kiểm thử test_publish_rechecks_pr_after_evidence_replay dùng phản hồi mô phỏng cho sáu tình huống, gồm một trường hợp giữ nguyên và năm thay đổi. Không tính vào số lần chạy E3 thực tế. Đọc lại PR và gửi trạng thái là hai yêu cầu riêng, nên vẫn có thể phát sinh thay đổi giữa chúng.

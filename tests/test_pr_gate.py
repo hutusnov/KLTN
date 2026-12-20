@@ -54,6 +54,38 @@ class PrGateTests(unittest.TestCase):
         self.pr = {'state': 'open', 'base': {'ref': 'main'},
                    'head': {'sha': self.sha, 'repo': {'full_name': 'hutusnov/KLTN'}}}
 
+    def test_publish_rechecks_pr_after_evidence_replay(self):
+        repo = 'hutusnov/KLTN'
+        original = dict(self.pr, base=dict(ref='main', sha='b' * 40))
+        metadata = dict(self.metadata, number=2, baseSha='b' * 40, repository=repo)
+        for change in ('unchanged', 'base', 'head', 'closed', 'target', 'fork'):
+            latest = deepcopy(original)
+            if change == 'base':
+                latest['base']['sha'] = 'c' * 40
+            if change == 'head':
+                latest['head']['sha'] = 'd' * 40
+            if change == 'closed':
+                latest['state'] = 'closed'
+            if change == 'target':
+                latest['base']['ref'] = 'release'
+            if change == 'fork':
+                latest['head']['repo']['full_name'] = 'other/KLTN'
+            with (self.subTest(change=change), tempfile.TemporaryDirectory() as folder,
+                  patch.dict(os.environ, GITHUB_REPOSITORY=repo),
+                  patch('scripts.pr_gate.api', side_effect=[original, latest]) as api,
+                  patch('scripts.pr_gate.decision', return_value=('success', 'ok')),
+                  patch('scripts.pr_gate.status', return_value={'id': 7}) as post):
+                root = Path(folder)
+                path = root / 'metadata.json'
+                path.write_text(json.dumps(metadata))
+                self.assertEqual(publish(path, root, 'success'), int(change != 'unchanged'))
+                self.assertEqual(api.call_count, 2)
+                state = 'success' if change == 'unchanged' else 'error'
+                self.assertEqual(post.call_args.args[:2], (self.sha, state))
+                receipt = json.loads((root / 'pr-status.json').read_bytes())
+                self.assertEqual(receipt['observedBaseSha'], latest['base']['sha'])
+                self.assertEqual(receipt['observedHeadSha'], latest['head']['sha'])
+
     def test_only_current_same_repository_open_pr_is_eligible(self):
         validate(self.pr, 'hutusnov/KLTN', self.sha)
         for change in ('fork', 'closed', 'base', 'head'):

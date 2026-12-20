@@ -206,12 +206,27 @@ def publish(metadata_path, evidence, outcome):
     metadata = read(Path(metadata_path))
     if metadata.get('suite') != 'regression':
         raise ValueError('Do not publish regression status for this suite')
-    pr = api('/pulls/' + str(metadata['number']))
+    repository = os.environ['GITHUB_REPOSITORY']
+    if metadata.get('repository') != repository or not all(
+            re.fullmatch(r'[0-9a-f]{40}', metadata.get(key) or '') for key in ('headSha', 'baseSha')):
+        raise ValueError('Invalid frozen repository or commit')
+    path = '/pulls/' + str(metadata['number'])
+    pr = api(path)
     state, message = decision(outcome, pr['head']['sha'], metadata, Path(evidence))
+    # Re-read after evidence replay, which may take time on a large archive.
+    current = api(path)
+    try:
+        validate(current, repository, metadata['headSha'])
+        if current['base'].get('sha') != metadata['baseSha']:
+            raise ValueError('PR base changed during validation; rerun against current main')
+    except ValueError as exc:
+        state, message = 'error', str(exc)
     result = status(metadata['headSha'], state, message)
     Path(evidence).mkdir(parents=True, exist_ok=True)
     (Path(evidence) / 'pr-status.json').write_text(json.dumps({
         'context': CONTEXT, 'state': state, 'headSha': metadata['headSha'],
+        'baseSha': metadata['baseSha'], 'observedBaseSha': current.get('base', {}).get('sha'),
+        'observedHeadSha': current.get('head', {}).get('sha'),
         'statusId': result['id'], 'description': message}, indent=2), encoding='utf-8')
     return 0 if state == 'success' else 1
 
