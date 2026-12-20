@@ -562,3 +562,26 @@ for layout, expected in read(DOCS / "s2-partial-runtime.json").items():
         k: v for k, v in expected.items() if k != "sha256"
     }
 ```
+
+## S2 có phụ thuộc vào tên trong bộ 18 ca EC2 không?
+
+Nhóm kiểm tra lại [18 ca ở hai quy mô](s2-rename.json) bằng cách đổi đồng thời tên ứng dụng trong TAM, không gian tên, tên Deployment và NetworkPolicy, mã đơn vị triển khai, mã quan hệ, khóa và giá trị nhãn. Mỗi định danh được ánh xạ nhất quán theo loại và giá trị ban đầu. Nhóm đảo thứ tự tài nguyên, đơn vị triển khai và quan hệ. Cổng, giao thức, kỳ vọng kết nối và số bản sao giữ nguyên.
+
+Với mỗi ca, nhóm lấy thông tin định danh, bộ chọn, nhãn mẫu Pod và số bản sao từ Deployment cùng đặc tả NetworkPolicy. Nhóm so sánh kết quả chọn trên phần dữ liệu này với kế hoạch từ bộ đầu vào đầy đủ, sau đó đổi tên và quy đổi kết quả về mã ban đầu. Mô hình tĩnh kiểm tra lại khả năng kết nối trước và sau đột biến trên cả hai cách đặt tên.
+
+| Mỗi quy mô | Số ca | Số quan hệ S2 chọn mỗi ca ở ứng dụng thay đổi | Số quan hệ đổi quyền theo mô hình mỗi ca |
+|---|---:|---:|---:|
+| Có sai lệch | 16 | 2 | 1 |
+| Đối chứng tương đương | 2 | 2 | 0 |
+
+Cả 18 ca đều giữ nguyên tập quan hệ được chọn và kết quả mô hình ở cả hai quy mô. Ứng dụng còn lại không có quan hệ được chọn. Ví dụ, khi xóa quy tắc của TeaStore, S2 vẫn chọn r010 và r015 sau quy đổi. Mô hình chỉ dự đoán thay đổi ở r010.
+
+Đây là kiểm tra ngoại tuyến về sự phụ thuộc vào tên và thứ tự dữ liệu. Hai quy mô dùng lại cùng 18 ca. Không cộng thêm lượt đo EC2. Phép thử chưa đánh giá ứng dụng có cấu trúc mới, Service, bộ chọn không gian tên hay biểu thức chọn nhãn. Mô hình tĩnh không thay thế OAM hoặc nhãn độc lập.
+
+Để tái lập từ gốc kho, dùng tên tệp đầu ra mới.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.s2_rename rename-check.json
+python -m unittest discover -s tests -p test_s2_rename.py
+```
