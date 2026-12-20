@@ -52,9 +52,24 @@ Nhóm giới hạn API ở hai nút bằng nodeAffinity và buộc hai bản sao
 | Mở cho outsider | 2/3 | 2/3 | Thừa quyền của outsider |
 | Khôi phục | 3/3 | 3/3 | Không |
 
-[Kết quả theo nút](multinode-spread.json) khớp dự kiến ở cả năm giai đoạn, gồm 30 lần thử chính và 150 phép đối chứng. Nhật ký xác nhận đã xóa đủ 15 Pod thăm dò và quy trình đã dọn cụm. Bốn lần kết nối sai lệch bắt nguồn từ hai lỗi chính sách. Chưa quan sát tình huống hai bản sao cho kết quả trái nhau trên cụm. Trường hợp này chỉ được kiểm thử với dữ liệu mô phỏng.
+[Kết quả theo nút](multinode-spread.json) khớp dự kiến ở cả năm giai đoạn, gồm 30 lần thử chính và 150 phép đối chứng. Nhật ký xác nhận đã xóa đủ 15 Pod thăm dò và quy trình đã dọn cụm. Bốn lần kết nối sai lệch bắt nguồn từ hai lỗi chính sách. Trong lượt này, hai bản sao chịu cùng một thay đổi. Lượt kế tiếp tách chính sách theo bản sao.
 
 Chọn tùy chọn spread của quy trình trên để chạy lại. Nếu dùng lệnh thủ công, thêm `--spread-api` vào cả bước chuẩn bị và bước chạy, chỉ triển khai thư mục spread-api. Lệnh kiểm tra sau giải nén giống lượt trước. Gói NetPolGuard-Multinode-placement-50627749355-1.zip có SHA-256 `bc1e52e342072f4b3c9c365a8b15128cc129b349c1c8e1f00f2bb0a290eeea21`.
+
+## Khi chỉ một bản sao sai quyền
+
+[Lượt 50629282661](https://github.com/hutusnov/KLTN/actions/runs/50629282661) tại 1104cd5e ngày 20/12/2026 giữ bố trí hai bản sao trên cụm kind 1+3, Kubernetes 1.33.0 và Cilium 1.18.3. Trong không gian tên npg-remediation-one-api, trình chạy gắn nhãn netpolguard.io/replica lần lượt là a và b lên hai Pod API sau khi Deployment sẵn sàng. Chính sách api-stable giữ nguyên quyền của A. Chỉ api-ingress chọn B chịu thay đổi. TAM vẫn có ba quan hệ với cùng đích API. Mỗi lượt đo trực tiếp sáu cặp Pod qua TCP 8080, thời hạn hai giây, một lần thử mỗi cặp.
+
+| Ca | Kỳ vọng | API ở A | API ở B | Kết luận của công cụ | Mã thoát |
+|---|---|---|---|---|---:|
+| frontend đến API | Cho phép | Cho phép | Từ chối | Thiếu quyền | 1 |
+| outsider đến API | Từ chối | Từ chối | Cho phép | Thừa quyền | 1 |
+
+Ở mỗi ca lỗi, chỉ một trong sáu cặp sai kỳ vọng. Nếu chỉ thử bản sao A, cả hai lỗi đều không xuất hiện trong kết quả. NetPolGuard thử cả hai đích và giữ được sai lệch trong kết luận theo quan hệ. Khi đo nền và sau mỗi lần khôi phục, cả sáu cặp đều khớp, mã thoát bằng 0. Năm giai đoạn có 30 lần thử chính và 150 phép đối chứng. [Kết quả theo từng nút](multinode-one-api.json) khớp dữ liệu phát lại. Cụm đã được dọn.
+
+Nhóm chủ động gắn nhãn để kiểm tra tình huống hai bản sao có quyền khác nhau. Không suy ra lỗi do đường mạng liên nút, tỷ lệ gặp lỗi này trong thực tế hoặc hiệu quả của S2. Chưa thử thay Pod khi đo. Nhãn bổ sung trên Pod không tồn tại sau khi Deployment tạo lại Pod.
+
+Để tái lập, chọn one_api trong quy trình trên hoặc dùng `--one-api` ở cả hai lệnh chuẩn bị và chạy với thư mục one-api. Trình chạy ghi các lệnh gắn nhãn vào label-a.json và label-b.json. Phát lại bằng cùng lệnh kiểm tra như lượt đầu. Gói NetPolGuard-Multinode-placement-50629282661-1.zip có SHA-256 `d5fd55990884a9415d0bf3463840cad5b09aa341d49bdf6b07e954729c1679dc`.
 
 ## Chuẩn bị ngoại tuyến
 
