@@ -127,3 +127,27 @@ Nếu cấu trúc đầu vào không cho phép đối chiếu, ví dụ `ingress
 Khi phát hiện chênh lệch hoặc không thể đối chiếu một chính sách, CLI ghi `policyScopeWarning` vào `report.json` của lượt đo chọn lọc. Với `--confirm-partial`, trường `selectedPolicyScopeWarning` trong `decision.json` và đầu ra chuẩn giữ lại cảnh báo này, kể cả khi lượt toàn ma trận sau đó khớp TAM. Mã 0 khi đó cho biết kết nối quan sát được khớp kỳ vọng. Người duyệt vẫn cần xác minh đúng phiên bản chính sách đã triển khai. Thiếu trường cảnh báo có thể do không có bản chụp. Kiểm tra `policyScope` trong `evidence.json` trước khi kết luận đã đối chiếu.
 
 Thay đổi định dạng được kiểm thử bằng dữ liệu mô phỏng của CLI. Phép đối chiếu lại các gói EC2 và kind chỉ đọc dữ liệu cũ, không thêm trường vào hồ sơ gốc.
+
+### Khi tệp đầu vào chưa phản ánh thay đổi cổng
+
+[Lần đo 50575322716](https://github.com/hutusnov/KLTN/actions/runs/50575322716) tại a097dc3c dùng hai cụm kind tạm, Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi cụm có chín quan hệ TAM. Chính sách thực tế chuyển cổng cho phép từ TCP 8080 sang TCP 8081. TAM vẫn yêu cầu client được kết nối tới beta qua 8080 và bị chặn qua 8081. Hai lệnh trong cùng cụm chỉ khác tệp sau thay đổi và thư mục ghi kết quả. Mỗi cặp nguồn và đích thử một lần, thời hạn một giây. Nhóm đảo thứ tự hai lệnh giữa hai cụm.
+
+| Bố trí | Lệnh chạy trước | Tệp thiếu thay đổi, 4 + 9 lần thử | Tệp đầy đủ, 8 lần thử |
+|---|---|---:|---:|
+| Chung không gian tên | Đầy đủ | 92,32 giây | 52,83 giây |
+| Tách không gian tên | Thiếu thay đổi | 83,11 giây | 47,09 giây |
+
+Khi thiếu thay đổi, cả bốn quan hệ được chọn đều khớp. S2 trả mã 3 vì còn năm quan hệ chưa đo. Tùy chọn `--confirm-partial` cho chạy lại toàn ma trận trong hạn mức còn lại. Lượt này phát hiện thiếu quyền ở 8080 và thừa quyền ở 8081. Đầu ra chuẩn và `decision.json` đều trả mã 1 và giữ đúng tên chính sách sai khác. Khi nhận đủ thay đổi, S2 phát hiện cả hai lỗi ngay ở lượt đầu, trả mã 1 và không cảnh báo sai khác giữa tệp với cụm. Sau khôi phục, mỗi cụm khớp 9/9 quan hệ.
+
+Thời gian tính từ lúc gọi đến khi tiến trình CLI kết thúc. Số lần thử chỉ tính kết nối chính. Hai bố trí đều dùng cùng một ca, mỗi bố trí đo một lần. Không gộp vào kết quả EC2 hoặc suy ra mức tiết kiệm chung. [Dữ liệu từng lệnh](s2-warning-pair.json) ghi cấu hình và thứ tự. Trong mỗi gói, `trial/cli-command.json` và `trial/reported-command.json` lưu lệnh gốc.
+
+Để tái lập, giải nén hai gói vào single và split. Chạy từ gốc kho với đường dẫn đầu ra mới.
+
+```powershell
+python -m scripts.audit_input_pair single/trial split/trial replay-warning.json --warnings
+```
+
+SHA-256 của hai gói đã kiểm tra với GitHub Actions
+
+- NetPolGuard-Scope-retry-single-50575322716-1.zip `20f44a65e2505b95f5f1ffc84fbd97fc96090fa284c6c218e4e1be5c5b5ff1cb`
+- NetPolGuard-Scope-retry-split-50575322716-1.zip `50a1fe4dc256332f824c093e9460d6f7450367ca23ef832b4cdfaa895d405736`

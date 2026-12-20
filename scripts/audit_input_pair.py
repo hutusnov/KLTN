@@ -18,10 +18,28 @@ def normalize(command, after, output):
     return result
 
 
-def replay(root, split):
+def verify_warnings(root, files):
+    """Require accurate warnings in both CI channels for the paired port change."""
+    policy, = [item for item in files["applied"]["items"] if item["kind"] == "NetworkPolicy"
+               and item["metadata"]["name"].endswith("-two")]
+    key = "{namespace}/{name}".format(**policy["metadata"])
+    for name, path in (("cli", "confirmation"), ("reported", "reported")):
+        folder = root / path
+        decision = read(folder / "decision.json")
+        check(read(root / (name + ".log")) == decision, "CLI and decision disagree")
+        gap = dict(onlyInCluster=[], onlyInManifest=[], changed=[key] if name == "cli" else [])
+        check(read(folder / "selected/evidence.json").get("policyScope") == gap, "Unexpected policy gap")
+        for source, field in ((decision, "selectedPolicyScopeWarning"),
+                              (read(folder / "selected/report.json"), "policyScopeWarning")):
+            check(source.get(field) == gap if name == "cli" else field not in source, "Incorrect warning")
+
+
+def replay(root, split, *, warnings=False):
     result = audit(root, split, True)
     files = inputs(split, True)
     verify_pair(root, files)
+    if warnings:
+        verify_warnings(root, files)
     order = ["cli", "reported"] if split else ["reported", "cli"]
     check(read(root / "commandOrder.json") == order and
           read(root / "order.json") == ["open", "baseline", *order, "restore"], "Order")
@@ -48,7 +66,9 @@ def replay(root, split):
 
 
 if __name__ == "__main__":
-    a, b, out = map(Path, sys.argv[1:])
-    result = dict(single=replay(a, False), split=replay(b, True))
+    a, b, out = map(Path, sys.argv[1:4])
+    check(sys.argv[4:] in ([], ["--warnings"]), "Unknown option")
+    strict = bool(sys.argv[4:])
+    result = dict(single=replay(a, False, warnings=strict), split=replay(b, True, warnings=strict))
     check(result["single"]["commit"] == result["split"]["commit"], "Revision mismatch")
     save(out, result)

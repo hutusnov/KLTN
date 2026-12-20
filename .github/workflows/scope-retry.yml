@@ -1,8 +1,5 @@
 name: Full matrix confirmation on kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: [.github/workflows/scope-retry.yml]
   workflow_dispatch:
     inputs:
       scenario:
@@ -17,9 +14,9 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: ${{ fromJSON(contains(fromJSON('["catalog","catalog-patch"]'), inputs.scenario || 'paired') && '["shop"]' || contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'paired') && '["tea"]' || '["single","split"]') }}
+        layout: ${{ fromJSON(contains(fromJSON('["catalog","catalog-patch"]'), inputs.scenario || 'warning') && '["shop"]' || contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'warning') && '["tea"]' || '["single","split"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ contains(fromJSON('["tea-patch","catalog-patch"]'), inputs.scenario || 'paired') && 90 || contains(fromJSON('["recommender","catalog"]'), inputs.scenario || 'paired') && 65 || 20 }}
+    timeout-minutes: ${{ contains(fromJSON('["tea-patch","catalog-patch"]'), inputs.scenario || 'warning') && 90 || contains(fromJSON('["recommender","catalog"]'), inputs.scenario || 'warning') && 65 || 20 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -75,7 +72,7 @@ jobs:
         env:
           PYTHONPATH: src:.
           LAYOUT: ${{ matrix.layout }}
-          SCENARIO: ${{ inputs.scenario || 'paired' }}
+          SCENARIO: ${{ inputs.scenario || 'warning' }}
         run: |
           if [ "$SCENARIO" = catalog-patch ]; then
             python -m scripts.tea_patch_trial evidence/trial "$KUBECONFIG" --catalog
@@ -91,6 +88,7 @@ jobs:
             python -m scripts.run_partial_inputs "$LAYOUT" evidence/trial "$KUBECONFIG"
           elif [ "$SCENARIO" = paired ]; then
             python -m scripts.run_overlap_retry "$LAYOUT" evidence/trial "$KUBECONFIG" --paired
+            python -c 'import sys; from pathlib import Path; from scripts.audit_input_pair import replay; replay(Path("evidence/trial"), sys.argv[1] == "split", warnings=True)' "$LAYOUT"
           elif [ "$SCENARIO" = unreported ]; then
             python -m scripts.run_overlap_retry "$LAYOUT" evidence/trial "$KUBECONFIG" --unreported
           elif [ "$SCENARIO" = cli ]; then
