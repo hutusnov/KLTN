@@ -67,6 +67,13 @@ class RuntimeClient(Kubectl):
             require(raw['metadata'].get('labels', {}) == record['labels'],
                     'Pod labels changed during resolution')
             require(not raw['metadata'].get('deletionTimestamp'), 'Pod terminating during resolution')
+            live = raw.get('status', {})
+            require(live.get('phase') == 'Running' and any(
+                c.get('type') == 'Ready' and c.get('status') == 'True'
+                for c in live.get('conditions') or []), 'Pod lost readiness during resolution')
+            require(live.get('podIP') == record['ip'], 'Pod IP changed during resolution')
+            restarts = {c['name']: c.get('restartCount', 0) for c in live.get('containerStatuses') or []}
+            require(restarts == record['restarts'], 'Pod restart counts changed during resolution')
             if w['kind'] == 'Pod':
                 require(record['uid'] == uid, 'Selector matches a different Pod')
                 continue

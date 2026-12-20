@@ -368,17 +368,37 @@ class IntegrationTests(unittest.TestCase):
         owner = dict(controller=True, kind='ReplicaSet', name='rs', uid='rs')
         rs = dict(metadata=dict(uid='rs', ownerReferences=[dict(
             controller=True, kind='Deployment', name=client.workloads['frontend']['name'], uid='controller')]))
-        a, b = [dict(metadata=dict(r, ownerReferences=[owner])) for r in records]
+        for i, record in enumerate(records):
+            record.update(ip=f'10.0.0.{i + 1}', restarts={'app': 0})
+        a, b = [dict(metadata=dict(r, ownerReferences=[owner]),
+                     status=dict(phase='Running', podIP=r['ip'], conditions=[dict(type='Ready', status='True')],
+                                 containerStatuses=[dict(name='app', restartCount=0)])) for r in records]
         for update, error in [({}, None), (dict(labels={'app': 'frontend', 'tier': 'private'}), 'labels changed'),
                               (dict(labels={}), 'labels changed'), (dict(deletionTimestamp='now'), 'terminating')]:
             with self.subTest(update=update), patch('netpolguard.runtime.runner.Kubectl.pods', return_value=records):
-                client.run = Mock(side_effect=[deployment, a, rs, dict(metadata={**b['metadata'], **update}), rs])
+                client.run = Mock(side_effect=[deployment, a, rs, dict(b, metadata={**b['metadata'], **update}), rs])
                 if error:
                     with self.assertRaisesRegex(ValidationError, error):
                         client.pods({'id': 'frontend'})
                     self.assertEqual(client.run.call_count, 4)
                 else:
                     self.assertEqual(client.pods({'id': 'frontend'}), records)
+
+        for update, error in [(dict(phase='Failed'), 'lost readiness'),
+                              (dict(conditions=[dict(type='Ready', status='False')]), 'lost readiness'),
+                              (dict(podIP='10.0.0.9'), 'IP changed'),
+                              (dict(containerStatuses=[dict(name='app', restartCount=1)]), 'restart counts')]:
+            with self.subTest(update=update), patch('netpolguard.runtime.runner.Kubectl.pods', return_value=records):
+                client.run = Mock(side_effect=[deployment, a, rs, dict(b, status={**b['status'], **update})])
+                with self.assertRaisesRegex(ValidationError, error):
+                    client.pods({'id': 'frontend'})
+                self.assertEqual(client.run.call_count, 4)
+
+        with patch('netpolguard.runtime.runner.Kubectl.pods', return_value=records[:1]):
+            client.run = Mock(return_value=deployment)
+            with self.assertRaisesRegex(ValidationError, 'Incomplete controller inventory'):
+                client.pods({'id': 'frontend'})
+            client.run.assert_called_once()
 
     def test_wrong_controller_owner_rejected(self):
         client = RuntimeClient(self.tam, 'test')
@@ -387,6 +407,8 @@ class IntegrationTests(unittest.TestCase):
                       'status': {'observedGeneration': 1, 'readyReplicas': 1, 'updatedReplicas': 1}}
         pod = {'metadata': {'uid': 'p', 'ownerReferences': [{'controller': True, 'kind': 'ReplicaSet', 'name': 'rs', 'uid': 'rs'}]}}
         rs = {'metadata': {'uid': 'rs', 'ownerReferences': [{'controller': True, 'kind': 'Deployment', 'name': 'other', 'uid': 'wrong'}]}}
+        record.update(ip='10.0.0.1', restarts={})
+        pod['status'] = dict(phase='Running', podIP=record['ip'], conditions=[dict(type='Ready', status='True')])
         client.run = Mock(side_effect=[deployment, pod, rs])
         with patch('netpolguard.runtime.runner.Kubectl.pods', return_value=[record]):
             with self.assertRaisesRegex(ValidationError, 'different workload'):

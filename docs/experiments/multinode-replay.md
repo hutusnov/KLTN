@@ -34,3 +34,9 @@ Dùng tên đầu ra chưa tồn tại. Đổi đường dẫn raw thành thư m
 Giữ một bản sao làm số lần thử chính được tính đến giảm từ 150 xuống 90, tương ứng 40%. Nếu giữ A, bốn cảnh báo liên quan đến đích B và hai cảnh báo liên quan đến nguồn B biến mất. Hai ca mở quyền cho nguồn ngoài vẫn được phát hiện khi tách bản sao frontend vì nguồn ngoài chỉ có một Pod. Kết quả phụ thuộc vào thiết kế đặt lỗi bất đối xứng ở B. Không suy ra xác suất bỏ sót, mức giảm thời gian hay ưu thế của một nút.
 
 Phép tính này chỉ loại bớt quan sát đã thu thập. S2 chọn quan hệ theo thay đổi chính sách rồi đo các cặp Pod thuộc quan hệ đã chọn. Trong phép phân tích này, cả ba quan hệ vẫn được giữ nhưng mỗi quan hệ chỉ còn một cặp Pod. Không ghi sáu cảnh báo mất đi thành lỗi của S2. Để tái lập từ kho mã với bảy tệp ZIP, dùng python -m scripts.replica_sampling raw sampling-new.json.
+
+### Kiểm tra replica trong lúc thu thập danh sách Pod
+
+Khi lấy danh sách Pod rồi đọc lại từng Pod để xác minh chủ sở hữu, chương trình kiểm tra thêm trạng thái Running, điều kiện Ready, địa chỉ IP và số lần khởi động lại của từng container. Bước này dùng chính phản hồi đọc Pod hiện có. Nếu một replica thiếu hoặc thay đổi, lần kiểm tra danh sách đó không hợp lệ. Khi chờ sẵn sàng, chương trình có thể thử lại trong thời hạn cấu hình. Không coi thay đổi của Pod là bằng chứng bị chính sách chặn.
+
+Các ca trong `test_second_replica_changes_between_list_and_get` dùng phản hồi Kubernetes mô phỏng. Chạy `python -m unittest discover -s tests -p test_runtime_integration.py` với PYTHONPATH gồm src và thư mục gốc. Kiểm tra tại các thời điểm đọc không loại trừ mọi thay đổi thoáng qua giữa hai lần đọc. Phần bổ sung này chưa được dùng trong bảy lượt thực nghiệm đã lưu.
