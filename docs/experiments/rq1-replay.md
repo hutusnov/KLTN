@@ -256,8 +256,25 @@ Khi chính sách đối chứng đứng riêng, nó vẫn chọn Pod đích và 
 | TeaStore | Thiếu quyền r010 | Thừa quyền r015, outsider đến auth TCP 8080 | 2 / 21 | 6 / 56 |
 | Online Boutique | Thiếu quyền r008 | Thừa quyền r017, outsider đến adservice TCP 9555 | 2 / 27 | 2 / 27 |
 
-TeaStore có hai bản sao cho auth, image, persistence, recommender và webui. Một quan hệ có thể cần nhiều lần thử giữa các bản sao. Các số trên tính cho từng ca sau thay đổi, chưa tính đối chứng. Cả bốn ca đều khớp ở bước nền và sau khôi phục. S2 chạy trước, phát hiện cùng tập sai lệch và cùng chiều với toàn ma trận. Đây là bốn ca được chọn vì dự đoán thay đổi, chỉ có hai quan hệ sai lệch phân biệt. Chưa có phép đo ghép cặp hai cách đặt quy tắc trong cùng điều kiện. Không suy rộng thành độ chính xác toàn bộ RQ1 hoặc mức tiết kiệm thời gian RQ2. Giữ nguyên nhãn sơ bộ và dữ liệu EC2.
+TeaStore có hai bản sao cho auth, image, persistence, recommender và webui. Một quan hệ có thể cần nhiều lần thử giữa các bản sao. Các số trên tính cho từng ca sau thay đổi, chưa tính đối chứng. Cả bốn ca đều khớp ở bước nền và sau khôi phục. S2 chạy trước, phát hiện cùng tập sai lệch và cùng chiều với toàn ma trận. Đây là bốn ca được chọn vì dự đoán thay đổi, chỉ có hai quan hệ sai lệch phân biệt. Lượt này chỉ đo biến thể. Phép đo ghép cặp được trình bày ở mục tiếp theo. Không suy rộng thành độ chính xác toàn bộ RQ1 hoặc mức tiết kiệm thời gian RQ2. Giữ nguyên nhãn sơ bộ và dữ liệu EC2.
 
 Lần đầu đổi bộ chọn Online Boutique dừng ở bước mở vì emailservice chưa sẵn sàng. Cả 27 quan hệ chưa kết luận được, số lần thử bằng 0. Chỉ chạy lại ca này, giữ cả hai nhật ký.
 
 Giải nén NetPolGuard-Witness-50667082945.zip vào thư mục raw, giữ nguyên năm tệp ZIP bên trong. Đặt PYTHONPATH như trên rồi chạy `python -m scripts.replay_witness_trial raw replay-new.json`. Đối chiếu kết quả với [dữ liệu đã kiểm tra](rq1-witness-runtime.json). [Danh sách SHA-256](rq1-witness-downloads.json) bao gồm lần gián đoạn. Mỗi gói có cấu hình cụm, lệnh, thời gian, chính sách, TAM và bằng chứng từng bước đã chạy.
+
+## So sánh ghép cặp trên cùng các Pod
+
+[Lượt 50671377643](https://github.com/hutusnov/KLTN/actions/runs/50671377643) tại 5712139b kiểm tra lại bốn ca trên, mỗi ca trong một cụm kind đơn nút riêng. Trong từng ca, nhóm giữ nguyên TAM, các Pod ứng dụng, nguồn phụ trợ, Pod đối chứng và điểm cuối đích qua bảy giai đoạn. Pod thăm dò được tạo và thu hồi theo từng lượt. Nhóm đo toàn ma trận khi mở kết nối, sau đó đo nền, gây lỗi và khôi phục lần lượt cho từng cách bố trí quy tắc. Bước mở dùng ma trận cho phép kết nối. Cả 20 bước mở, nền và khôi phục đều khớp kỳ vọng.
+
+| Ứng dụng | Thay đổi | Cấu hình đo trước | Đối chứng đứng riêng | Quy tắc gắn vào chính sách ứng dụng |
+|---|---|---|---|---|
+| TeaStore | Sai bộ chọn đích | Gắn vào ứng dụng | Thiếu quyền r010 | Thừa quyền r015 |
+| TeaStore | Xóa chính sách đích | Đứng riêng | Thiếu quyền r010 | Thừa quyền r015 |
+| Online Boutique | Sai bộ chọn đích | Đứng riêng | Thiếu quyền r008 | Thừa quyền r017 |
+| Online Boutique | Xóa chính sách đích | Gắn vào ứng dụng | Thiếu quyền r008 | Thừa quyền r017 |
+
+Trong cấu hình đứng riêng, truy cập hợp lệ từ webui đến auth hoặc từ frontend đến adservice bị chặn. Khi gắn quy tắc vào chính sách ứng dụng, truy cập hợp lệ được khôi phục nhưng nguồn ngoài cũng truy cập được dịch vụ đích. Như vậy, cùng thao tác gây lỗi có thể ảnh hưởng tới một quan hệ khác và theo chiều ngược lại. Khi gán nhãn cần xét cả chính sách phụ trợ còn hiệu lực sau thay đổi.
+
+Mỗi giai đoạn có 56 lần thử chính cho TeaStore hoặc 27 cho Online Boutique, tổng cộng 1.162 lần trong 28 giai đoạn. Đây là bốn cặp có chủ đích. Mỗi cặp chỉ chạy một thứ tự, thứ tự được cân bằng giữa các ca. Không dùng bốn cặp để ước lượng tỷ lệ đổi chiều trong thực tế, điều chỉnh điểm RQ1 cũ hoặc so sánh thời gian RQ2.
+
+Giải nén NetPolGuard-Paired-50671377643.zip vào thư mục riêng và giữ nguyên bốn ZIP con. Từ gốc dự án với PYTHONPATH gồm src và thư mục hiện tại, chạy `python -m scripts.replay_paired_witness raw-paired paired-new.json` với raw-paired là thư mục vừa giải nén. Đối chiếu [kết quả từng giai đoạn](paired-witness-runtime.json) và [mã băm](paired-witness-downloads.json).

@@ -1,0 +1,367 @@
+{
+  "actionsRun": "50671377643",
+  "cases": {
+    "shop-missing-app-policy": {
+      "run": {
+        "case": "shop-missing-app-policy",
+        "started": 1797795990.9340158,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "commit": "5712139b819bcef0355d7a61b3f76a6c67c2116d"
+      },
+      "attachedFirst": true,
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "pods": {
+        "adservice": 1,
+        "cartservice": 1,
+        "checkoutservice": 1,
+        "currencyservice": 1,
+        "emailservice": 1,
+        "frontend": 1,
+        "loadgenerator": 1,
+        "paymentservice": 1,
+        "productcatalogservice": 1,
+        "recommendationservice": 1,
+        "redis-cart": 1,
+        "shippingservice": 1,
+        "npg-witness": 1,
+        "npg-outsider": 1
+      },
+      "controlPods": 1,
+      "stages": {
+        "open": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "eee73b010a134c61aec8b122090e585c",
+          "seconds": 188.902496939
+        },
+        "attached_baseline": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "3471ea6f8d2a42f882ea6542b95b4ea4",
+          "seconds": 143.54100408700003
+        },
+        "attached_mutation": {
+          "attempts": 27,
+          "drift": {
+            "r017": "over-permission"
+          },
+          "runId": "0e481ac50d2f43c6a7285feca61f3f1a",
+          "seconds": 141.26009820899992
+        },
+        "attached_restore": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "1cc09a37c2034261b133d4075da016ed",
+          "seconds": 143.13130799400005
+        },
+        "separate_baseline": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "92a0a0630e9140dfa3899df0d02a10fe",
+          "seconds": 142.9197786100001
+        },
+        "separate_mutation": {
+          "attempts": 27,
+          "drift": {
+            "r008": "under-permission"
+          },
+          "runId": "6fea5abb4d8644ab947b0c714bcff490",
+          "seconds": 144.24964429600004
+        },
+        "separate_restore": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "61e021f58a55471881bf44ebe11d1bf3",
+          "seconds": 144.24023269200006
+        }
+      },
+      "observed": {
+        "separate": {
+          "r008": "under-permission"
+        },
+        "attached": {
+          "r017": "over-permission"
+        }
+      },
+      "matchesPrediction": true
+    },
+    "shop-target-mismatch": {
+      "run": {
+        "case": "shop-target-mismatch",
+        "started": 1797796006.902216,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "commit": "5712139b819bcef0355d7a61b3f76a6c67c2116d"
+      },
+      "attachedFirst": false,
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "pods": {
+        "adservice": 1,
+        "cartservice": 1,
+        "checkoutservice": 1,
+        "currencyservice": 1,
+        "emailservice": 1,
+        "frontend": 1,
+        "loadgenerator": 1,
+        "paymentservice": 1,
+        "productcatalogservice": 1,
+        "recommendationservice": 1,
+        "redis-cart": 1,
+        "shippingservice": 1,
+        "npg-witness": 1,
+        "npg-outsider": 1
+      },
+      "controlPods": 1,
+      "stages": {
+        "open": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "9c6a6005a51e4fd88ab0a2a1b61df037",
+          "seconds": 169.040076216
+        },
+        "separate_baseline": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "870db52c877e46c1bd657645c8fc5a11",
+          "seconds": 123.28698000399999
+        },
+        "separate_mutation": {
+          "attempts": 27,
+          "drift": {
+            "r008": "under-permission"
+          },
+          "runId": "f3d0876ab14a4451b6c201476425e41c",
+          "seconds": 124.79857875099998
+        },
+        "separate_restore": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "afe9e0903bc14bd988cd2e8a0cafab75",
+          "seconds": 122.75414816199998
+        },
+        "attached_baseline": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "a61f3f669e38447b838a57028276dade",
+          "seconds": 122.76215020400002
+        },
+        "attached_mutation": {
+          "attempts": 27,
+          "drift": {
+            "r017": "over-permission"
+          },
+          "runId": "75d87378215b42f2a7a24c0787db73c8",
+          "seconds": 121.82909271400001
+        },
+        "attached_restore": {
+          "attempts": 27,
+          "drift": {},
+          "runId": "e785fed4cadc438994c40f9c101b1f35",
+          "seconds": 122.80264288799992
+        }
+      },
+      "observed": {
+        "separate": {
+          "r008": "under-permission"
+        },
+        "attached": {
+          "r017": "over-permission"
+        }
+      },
+      "matchesPrediction": true
+    },
+    "tea-missing-app-policy": {
+      "run": {
+        "case": "tea-missing-app-policy",
+        "started": 1797795997.6055536,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "commit": "5712139b819bcef0355d7a61b3f76a6c67c2116d"
+      },
+      "attachedFirst": false,
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "pods": {
+        "teastore-auth": 2,
+        "teastore-db": 1,
+        "teastore-image": 2,
+        "teastore-persistence": 2,
+        "teastore-recommender": 2,
+        "teastore-registry": 1,
+        "teastore-webui": 2,
+        "npg-witness": 1,
+        "npg-outsider": 1
+      },
+      "controlPods": 1,
+      "stages": {
+        "open": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "f09d71ed92b94ea2a14add6f7e5e6410",
+          "seconds": 412.805406834
+        },
+        "separate_baseline": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "d25c497275d24206a8802b0b80869ebb",
+          "seconds": 280.22703134799997
+        },
+        "separate_mutation": {
+          "attempts": 56,
+          "drift": {
+            "r010": "under-permission"
+          },
+          "runId": "074fba9db6d342508617700ec31c2f01",
+          "seconds": 258.8101555080001
+        },
+        "separate_restore": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "31bc53ea2e1644518fa3dd36ba20c07d",
+          "seconds": 251.89832862499998
+        },
+        "attached_baseline": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "0661619bc3ab49eca68f128f0f1f5fbf",
+          "seconds": 249.56488755300006
+        },
+        "attached_mutation": {
+          "attempts": 56,
+          "drift": {
+            "r015": "over-permission"
+          },
+          "runId": "c50a1031d49143108c27b60a11e93890",
+          "seconds": 272.77558144600016
+        },
+        "attached_restore": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "d038cafe38ee4142a0b53a793c2fa044",
+          "seconds": 272.438426659
+        }
+      },
+      "observed": {
+        "separate": {
+          "r010": "under-permission"
+        },
+        "attached": {
+          "r015": "over-permission"
+        }
+      },
+      "matchesPrediction": true
+    },
+    "tea-target-mismatch": {
+      "run": {
+        "case": "tea-target-mismatch",
+        "started": 1797796005.9288774,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "commit": "5712139b819bcef0355d7a61b3f76a6c67c2116d"
+      },
+      "attachedFirst": true,
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "pods": {
+        "teastore-auth": 2,
+        "teastore-db": 1,
+        "teastore-image": 2,
+        "teastore-persistence": 2,
+        "teastore-recommender": 2,
+        "teastore-registry": 1,
+        "teastore-webui": 2,
+        "npg-witness": 1,
+        "npg-outsider": 1
+      },
+      "controlPods": 1,
+      "stages": {
+        "open": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "f310d347e3024f9d8c5e4692f68d2a38",
+          "seconds": 373.04171623
+        },
+        "attached_baseline": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "05b4901857254a06a65e0d7c0f5acf54",
+          "seconds": 243.46082038500003
+        },
+        "attached_mutation": {
+          "attempts": 56,
+          "drift": {
+            "r015": "over-permission"
+          },
+          "runId": "7105bfc13b7346adbfd5ede14d1337d2",
+          "seconds": 230.166679455
+        },
+        "attached_restore": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "1070b96bd18d4c4c9a858aaadab66010",
+          "seconds": 225.27699477300007
+        },
+        "separate_baseline": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "806bb999637a40a294e912571a502633",
+          "seconds": 230.08867486400004
+        },
+        "separate_mutation": {
+          "attempts": 56,
+          "drift": {
+            "r010": "under-permission"
+          },
+          "runId": "e047a8ac4a8e47cc9ed2c56c28e1dd1a",
+          "seconds": 234.08476828099992
+        },
+        "separate_restore": {
+          "attempts": 56,
+          "drift": {},
+          "runId": "d8293a76b31c438e92284cbf7b7bb766",
+          "seconds": 218.8785853190002
+        }
+      },
+      "observed": {
+        "separate": {
+          "r010": "under-permission"
+        },
+        "attached": {
+          "r015": "over-permission"
+        }
+      },
+      "matchesPrediction": true
+    }
+  }
+}

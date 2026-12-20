@@ -39,3 +39,5 @@ Khi nhóm xóa một quy tắc của TeaStore, cả 36 lần thử từ giao di�
 ### RQ1 bổ sung · Ảnh hưởng của chính sách đối chứng
 
 Khi chuyển quy tắc đối chứng vào chính sách ứng dụng, bốn ca trên TeaStore và Online Boutique đều ghi nhận thừa quyền đúng dự đoán của biến thể. Cả hai chiến lược tìm thấy cùng sai lệch. Một lần gián đoạn trước thăm dò được lưu riêng. Đây là kết quả đơn nút trên kind, tách khỏi 180 cặp EC2. [Bảng kết quả và cách tái lập](rq1-replay.md#kiểm-chứng-ảnh-hưởng-của-chính-sách-đối-chứng-trên-cụm-đơn-nút).
+
+**Đo ghép cặp bổ sung.** Khi giữ nguyên các Pod trong từng ca, cả bốn ca đã chọn đều chuyển từ thiếu quyền sang thừa quyền theo cách bố trí quy tắc đối chứng. Nhãn cần gắn với bộ chính sách đầy đủ, kể cả chính sách phụ trợ. [Bảng 4 cặp và 28 giai đoạn](rq1-replay.md#so-sánh-ghép-cặp-trên-cùng-các-pod).
