@@ -50,6 +50,8 @@ Trong các tài liệu đã rà soát, nhóm chưa xác định được đánh 
 
 [Bảng đối chiếu thiết kế và bằng chứng](../research-design/evidence-scope.md) ghi phạm vi từng phép đo. Nhóm chưa so sánh hiệu năng trực tiếp với các công trình trên.
 
+**Chọn quan hệ và chọn bản sao là hai quyết định khác nhau.** Kubesonde đặt bộ thăm dò trong không gian mạng của Pod nguồn để quan sát từ nhiều vị trí [P7, §2.3, tr. 3](papers/kubesonde-2023.pdf#page=3). illuminatio mô tả việc lập ca đại diện cho các quy tắc [L1, §3.1, tr. 30](papers/illuminatio-thesis-2018.pdf#page=30). ATPG giải thích vì sao một gói đại diện có thể bỏ sót lỗi chỉ xảy ra với một số tiêu đề gói [P10, §4.1, bước 2, tr. 5](papers/atpg-conext-2012.pdf#page=5). Nhóm vận dụng câu hỏi về tính đại diện vào [phép thử giữ một bản sao](../docs/experiments/multinode-replay.md#nếu-chỉ-giữ-kết-quả-của-một-bản-sao). Đây là phân tích của nhóm trên dữ liệu NetPolGuard, không phải kết quả đo các công cụ trên.
+
 ## 4. Thư mục nguồn và giới hạn
 
 | ID | Công trình / nơi công bố / năm | DOI |

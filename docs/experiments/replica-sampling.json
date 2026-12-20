@@ -1,0 +1,372 @@
+{
+  "runtimeExecuted": false,
+  "stages": [
+    {
+      "run": "50627749355",
+      "layout": "spread-api",
+      "stage": "baseline",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50627749355",
+      "layout": "spread-api",
+      "stage": "blocked",
+      "full": {
+        "frontend-to-api": "under-permission"
+      },
+      "keepA": {
+        "frontend-to-api": "under-permission"
+      },
+      "keepB": {
+        "frontend-to-api": "under-permission"
+      },
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50627749355",
+      "layout": "spread-api",
+      "stage": "restored-blocked",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50627749355",
+      "layout": "spread-api",
+      "stage": "open",
+      "full": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepA": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepB": {
+        "outsider-to-api": "over-permission"
+      },
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50627749355",
+      "layout": "spread-api",
+      "stage": "restored-open",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50629282661",
+      "layout": "one-api",
+      "stage": "baseline",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50629282661",
+      "layout": "one-api",
+      "stage": "blocked",
+      "full": {
+        "frontend-to-api": "under-permission"
+      },
+      "keepA": {},
+      "keepB": {
+        "frontend-to-api": "under-permission"
+      },
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50629282661",
+      "layout": "one-api",
+      "stage": "restored-blocked",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50629282661",
+      "layout": "one-api",
+      "stage": "open",
+      "full": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepA": {},
+      "keepB": {
+        "outsider-to-api": "over-permission"
+      },
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50629282661",
+      "layout": "one-api",
+      "stage": "restored-open",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50630682402",
+      "layout": "one-api",
+      "stage": "baseline",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50630682402",
+      "layout": "one-api",
+      "stage": "blocked",
+      "full": {
+        "frontend-to-api": "under-permission"
+      },
+      "keepA": {},
+      "keepB": {
+        "frontend-to-api": "under-permission"
+      },
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50630682402",
+      "layout": "one-api",
+      "stage": "restored-blocked",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50630682402",
+      "layout": "one-api",
+      "stage": "open",
+      "full": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepA": {},
+      "keepB": {
+        "outsider-to-api": "over-permission"
+      },
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50630682402",
+      "layout": "one-api",
+      "stage": "restored-open",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 6,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50635787116",
+      "layout": "spread-source",
+      "stage": "baseline",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50635787116",
+      "layout": "spread-source",
+      "stage": "blocked",
+      "full": {
+        "frontend-to-api": "under-permission"
+      },
+      "keepA": {
+        "frontend-to-api": "under-permission"
+      },
+      "keepB": {
+        "frontend-to-api": "under-permission"
+      },
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50635787116",
+      "layout": "spread-source",
+      "stage": "restored-blocked",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50635787116",
+      "layout": "spread-source",
+      "stage": "open",
+      "full": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepA": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepB": {
+        "outsider-to-api": "over-permission"
+      },
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50635787116",
+      "layout": "spread-source",
+      "stage": "restored-open",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50636965903",
+      "layout": "one-source",
+      "stage": "baseline",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50636965903",
+      "layout": "one-source",
+      "stage": "blocked",
+      "full": {
+        "frontend-to-api": "under-permission"
+      },
+      "keepA": {},
+      "keepB": {
+        "frontend-to-api": "under-permission"
+      },
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50636965903",
+      "layout": "one-source",
+      "stage": "restored-blocked",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50636965903",
+      "layout": "one-source",
+      "stage": "open",
+      "full": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepA": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepB": {
+        "outsider-to-api": "over-permission"
+      },
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50636965903",
+      "layout": "one-source",
+      "stage": "restored-open",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50638240547",
+      "layout": "one-source",
+      "stage": "baseline",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50638240547",
+      "layout": "one-source",
+      "stage": "blocked",
+      "full": {
+        "frontend-to-api": "under-permission"
+      },
+      "keepA": {},
+      "keepB": {
+        "frontend-to-api": "under-permission"
+      },
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50638240547",
+      "layout": "one-source",
+      "stage": "restored-blocked",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50638240547",
+      "layout": "one-source",
+      "stage": "open",
+      "full": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepA": {
+        "outsider-to-api": "over-permission"
+      },
+      "keepB": {
+        "outsider-to-api": "over-permission"
+      },
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    },
+    {
+      "run": "50638240547",
+      "layout": "one-source",
+      "stage": "restored-open",
+      "full": {},
+      "keepA": {},
+      "keepB": {},
+      "allAttempts": 4,
+      "sampledAttempts": 3
+    }
+  ],
+  "fullAlerts": 12,
+  "missed": {
+    "keepA": 6,
+    "keepB": 0
+  },
+  "fullAttempts": 150,
+  "sampledAttempts": 90
+}
