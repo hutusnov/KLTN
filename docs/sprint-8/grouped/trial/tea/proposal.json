@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "netpolguard/remediation-v1alpha1",
+  "method": "model-import",
+  "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+  "oamSha256": "8f7413204c62946b630a54068b622d19b70eca9e1f782905138d04fe55be2d76",
+  "beforeSha256": "7f3990f74deb9dddf32d37d68316cfc57a5dbd46c3b8105b78d0eb1a32a91033",
+  "afterSha256": "29fdbeaa4ae0dd25723c4e4f4e5d69e2c3d75044882bc2d6c5b1888e4b64f60f",
+  "targetRelationId": "r008",
+  "targetClassification": "under-permission",
+  "before": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-teastore-recommender",
+      "namespace": "kltn-s4-teastore"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-recommender"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": []
+    }
+  },
+  "after": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-teastore-recommender",
+      "namespace": "kltn-s4-teastore"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-recommender"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "teastore",
+                  "run": "teastore-recommender"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "teastore",
+                  "run": "teastore-webui"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "explanation": "The current policy for 'app-teastore-recommender' has an empty ingress rule, which means no ingress traffic is allowed. However, the Target Access Matrix (TAM) shows that the recommender pod needs to allow traffic from itself (r008) and from webui (r013). The policy must be updated to explicitly allow ingress traffic from the recommender pod itself and from the webui pod. The 'npg-outsider' pod is explicitly denied in the TAM, but since the current policy has no ingress rules, we don't need to add a deny rule for npg-outsider. Instead, we should remove the empty ingress rule and add the two 'T",
+  "verificationStatus": "not-run",
+  "humanReviewRequired": true,
+  "provenance": {
+    "provider": "ollama-local",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  }
+}

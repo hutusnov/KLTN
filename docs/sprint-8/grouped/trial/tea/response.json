@@ -1,0 +1,50 @@
+{
+  "explanation": "The current policy for 'app-teastore-recommender' has an empty ingress rule, which means no ingress traffic is allowed. However, the Target Access Matrix (TAM) shows that the recommender pod needs to allow traffic from itself (r008) and from webui (r013). The policy must be updated to explicitly allow ingress traffic from the recommender pod itself and from the webui pod. The 'npg-outsider' pod is explicitly denied in the TAM, but since the current policy has no ingress rules, we don't need to add a deny rule for npg-outsider. Instead, we should remove the empty ingress rule and add the two 'T",
+  "policy": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-teastore-recommender",
+      "namespace": "kltn-s4-teastore"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-recommender"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "teastore",
+                  "run": "teastore-recommender"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "teastore",
+                  "run": "teastore-webui"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

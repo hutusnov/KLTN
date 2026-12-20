@@ -1,0 +1,55 @@
+{
+  "createdAt": "2026-12-20T13:07:05.578341+00:00",
+  "model": "qwen3:4b",
+  "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "options": {
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "temperature": 0,
+    "seed": 42
+  },
+  "server": "0.40.16",
+  "attemptsPerCase": 1,
+  "timeoutSeconds": 900,
+  "revision": "ingress-group-v1",
+  "independentEvaluation": false,
+  "inputs": {
+    "tea": {
+      "target": "r008",
+      "obligations": 21,
+      "requestChars": 11144,
+      "runId": "45ddb35dbf2c42f9b0099c714cae847e",
+      "digests": {
+        "tam": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+        "oam": "8f7413204c62946b630a54068b622d19b70eca9e1f782905138d04fe55be2d76",
+        "policy": "7f3990f74deb9dddf32d37d68316cfc57a5dbd46c3b8105b78d0eb1a32a91033",
+        "request": "9966b52875a0d242797fccf4bb136257bb732d885410f760a2eef6ae4a09bd85",
+        "evidence": "5f70357156444d2b028f3bd5483f8ce96fee15cb6b799ff0c2e440f43b4d5f69"
+      },
+      "revision": "ingress-group-v1",
+      "alerts": [
+        "r008",
+        "r013"
+      ]
+    },
+    "catalog": {
+      "target": "r006",
+      "obligations": 27,
+      "requestChars": 12909,
+      "runId": "d1d348da20b3491f9190f28042b0221e",
+      "digests": {
+        "tam": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+        "oam": "65f78c65e34cf53d16441407e892283f991535fac097548a8673480ab519c357",
+        "policy": "207e613d8a91367e2c75de92f6f2541b4513269a9dc29577451d92aac171939c",
+        "request": "fa2302394ef829d639a005f067abecb8c6a7d26d79325045b8aec6f738a8df30",
+        "evidence": "ad750f4279f01b42554e0c98412591fd887915793e4c4cb50c2f92faf0d89a13"
+      },
+      "revision": "ingress-group-v1",
+      "alerts": [
+        "r006",
+        "r012",
+        "r016"
+      ]
+    }
+  }
+}

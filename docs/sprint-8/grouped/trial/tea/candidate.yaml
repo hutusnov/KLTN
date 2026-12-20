@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app-teastore-recommender
+  namespace: kltn-s4-teastore
+spec:
+  podSelector:
+    matchLabels:
+      app: teastore
+      run: teastore-recommender
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: teastore
+          run: teastore-recommender
+    - podSelector:
+        matchLabels:
+          app: teastore
+          run: teastore-webui
+    ports:
+    - port: 8080
+      protocol: TCP

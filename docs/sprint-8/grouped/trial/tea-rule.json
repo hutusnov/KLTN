@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "netpolguard/remediation-v1alpha1",
+  "method": "rule-based",
+  "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+  "oamSha256": "8f7413204c62946b630a54068b622d19b70eca9e1f782905138d04fe55be2d76",
+  "beforeSha256": "7f3990f74deb9dddf32d37d68316cfc57a5dbd46c3b8105b78d0eb1a32a91033",
+  "afterSha256": "00f1b216364d0bf5f07d346d6fe2b3646b8acb656fa981412ceef72def8a8a51",
+  "targetRelationId": "r008",
+  "targetClassification": "under-permission",
+  "before": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-teastore-recommender",
+      "namespace": "kltn-s4-teastore"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-recommender"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": []
+    }
+  },
+  "after": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-teastore-recommender",
+      "namespace": "kltn-s4-teastore"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-recommender"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "teastore",
+                  "run": "teastore-recommender"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "protocol": "TCP",
+              "port": 8080
+            }
+          ]
+        },
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "teastore",
+                  "run": "teastore-webui"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "protocol": "TCP",
+              "port": 8080
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "explanation": "Restore the observed missing grants at one destination. Verify the full matrix.",
+  "verificationStatus": "not-run",
+  "humanReviewRequired": true
+}

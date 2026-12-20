@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "netpolguard/remediation-v1alpha1",
+  "method": "model-import",
+  "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+  "oamSha256": "65f78c65e34cf53d16441407e892283f991535fac097548a8673480ab519c357",
+  "beforeSha256": "207e613d8a91367e2c75de92f6f2541b4513269a9dc29577451d92aac171939c",
+  "afterSha256": "17096acb826bf0692c7f876af9a73c2117698779872e6d1ddfa52835a1c0b00a",
+  "targetRelationId": "r006",
+  "targetClassification": "under-permission",
+  "before": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-productcatalogservice",
+      "namespace": "kltn-s4-online-boutique"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "productcatalogservice"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": []
+    }
+  },
+  "after": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-productcatalogservice",
+      "namespace": "kltn-s4-online-boutique"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "productcatalogservice"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "checkoutservice"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            },
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "recommendationservice"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 3550,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "explanation": "The current policy for productcatalogservice has no ingress rules, which means no traffic is allowed. However, the Target Access Matrix (TAM) requires that checkoutservice, frontend, and recommendationservice can access productcatalogservice on port 3550 (TCP). Since the policy has no ingress rules, all traffic is denied by default. To fix this, we need to add specific ingress rules for the required sources. The policy must use explicit policyTypes [Ingress], numeric ports, and same-namespace podSelector matchLabels. We must preserve the policy identity and destination selector (which is app: ",
+  "verificationStatus": "not-run",
+  "humanReviewRequired": true,
+  "provenance": {
+    "provider": "ollama-local",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  }
+}

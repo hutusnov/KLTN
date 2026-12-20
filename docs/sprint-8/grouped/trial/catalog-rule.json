@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "netpolguard/remediation-v1alpha1",
+  "method": "rule-based",
+  "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+  "oamSha256": "65f78c65e34cf53d16441407e892283f991535fac097548a8673480ab519c357",
+  "beforeSha256": "207e613d8a91367e2c75de92f6f2541b4513269a9dc29577451d92aac171939c",
+  "afterSha256": "478f61fc6307c8ed8619d3b0f289f016c77d31b612782541648071b0aebbded2",
+  "targetRelationId": "r006",
+  "targetClassification": "under-permission",
+  "before": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-productcatalogservice",
+      "namespace": "kltn-s4-online-boutique"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "productcatalogservice"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": []
+    }
+  },
+  "after": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-productcatalogservice",
+      "namespace": "kltn-s4-online-boutique"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "productcatalogservice"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "checkoutservice"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "protocol": "TCP",
+              "port": 3550
+            }
+          ]
+        },
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "protocol": "TCP",
+              "port": 3550
+            }
+          ]
+        },
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "recommendationservice"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "protocol": "TCP",
+              "port": 3550
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "explanation": "Restore the observed missing grants at one destination. Verify the full matrix.",
+  "verificationStatus": "not-run",
+  "humanReviewRequired": true
+}
