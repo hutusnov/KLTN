@@ -47,6 +47,36 @@ def summarize(rows, tam):
                 coverage={k: [full[k], selected[k], drift[k]] for k in sorted(full)})
 
 
+def sequence(root, order):
+    import json
+    stages = ("selected", "reference") if order == "selected" else ("reference", "selected")
+    a, b = [read(root / s / "synthetic/evidence.json") for s in stages]
+    for key in ("inventory", "originalInventory", "controlInventory", "policySnapshot",
+                "policySnapshotSha256", "context", "tamScope"):
+        check(a[key] == b[key] and a[key], "Different " + key)
+    check(a["inventoryStable"] and b["inventoryStable"] and a["runId"] != b["runId"], "Inventory")
+    first, second = [read(root / s / "synthetic.time.json") for s in stages]
+    commands = [json.loads(line) for line in (root / "commands.jsonl").read_text().splitlines()]
+    between = [x for x in commands if first["start"] <= x["time"] <= second["end"]]
+    check(len(between) == 1 and first["end"] <= between[0]["time"] <= second["start"]
+          and between[0]["command"][:3] == ["kubectl", "--context", a["context"]]
+          and between[0]["command"][5:7] == ["get", "ns"], "Unexpected command between probes")
+    return dict(gapSeconds=second["start"] - first["end"],
+                elapsedSeconds=second["end"] - first["start"], policySha256=a["policySnapshotSha256"])
+
+
+def selected_first_cost(rows):
+    subset = [r for r in rows if r["first"] == "selected"]
+    controls = [r for r in subset if r["selectedExit"] == 3]
+    check(all(r["selectedExit"] in (1, 3) for r in subset), "Unsupported outcome")
+    return dict(pairs=len(subset), sequentialControls=len(controls),
+                measuredControlSeconds=sum(r["sequence"]["elapsedSeconds"] for r in controls),
+                controlReferenceSeconds=sum(r["reference"]["command"] for r in controls),
+                referenceSeconds=sum(r["reference"]["command"] for r in subset),
+                reconstructedGateSeconds=sum(r["sequence"]["elapsedSeconds"] if r["selectedExit"] == 3
+                                             else r["s2"]["command"] for r in subset))
+
+
 def timing(root, stage):
     path = root / stage
     clock = read(path / "synthetic.time.json")
@@ -110,9 +140,11 @@ def replay(parent):
             check(drift == ref["observed"], "Reference replay")
         rows.append(dict(run=run, case=case, first=order, commit=result["commit"],
                          full=full, selected=selected, drift=drift,
+                         sequence=sequence(root, order),
                          reference=timing(root, "reference"), s2=timing(root, "selected"),
                          selectedExit=stages["selected"]["exitCode"]))
-    return dict(summary=summarize(rows, tam), timing=timing_summary(rows), trials=rows)
+    return dict(summary=summarize(rows, tam), timing=timing_summary(rows),
+                selectedFirst=selected_first_cost(rows), trials=rows)
 
 
 if __name__ == "__main__":

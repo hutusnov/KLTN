@@ -323,4 +323,17 @@ Thời gian lệnh lấy từ `synthetic.time.json`, gồm cả chuẩn bị và
 
 Với mỗi cặp, lấy thời gian toàn ma trận trừ thời gian S2 rồi chia cho thời gian toàn ma trận. Trung vị của 16 tỷ lệ này cho mỗi cặp trọng số như nhau. Mức giảm theo tổng dành trọng số lớn hơn cho cặp có thời gian toàn ma trận dài hơn. Trong bảy ca có đảo thứ tự, trung vị mức giảm thời gian lệnh là 52,66% khi chạy toàn ma trận trước và 53,19% khi chạy S2 trước. Hai ca cơ sở dữ liệu chỉ chạy một thứ tự nên được loại khỏi phép so sánh này.
 
-**Chi phí xác nhận giả định.** Nếu mỗi lượt S2 trả mã 3 phải chạy lại toàn ma trận, lấy thời gian toàn ma trận cùng cặp làm ước lượng cho lần chạy thêm. Bốn lượt cần thêm khoảng 293,86 giây. Tổng thời gian lệnh ước tính là 822,83 giây, giảm 27,74%. Riêng bốn lượt đối chứng, chạy cả hai bước sẽ lâu hơn khoảng 44,73% so với chỉ chạy toàn ma trận. Do đó, tỷ lệ thay đổi không gây sai lệch trong thực tế ảnh hưởng đến lợi ích của S2. Chưa đo trực tiếp quy trình xác nhận nối tiếp này.
+**Chi phí xác nhận giả định.** Nếu mỗi lượt S2 trả mã 3 phải chạy lại toàn ma trận, lấy thời gian toàn ma trận cùng cặp làm ước lượng cho lần chạy thêm. Bốn lượt cần thêm khoảng 293,86 giây. Tổng thời gian lệnh ước tính là 822,83 giây, giảm 27,74%. Riêng bốn lượt đối chứng, chạy cả hai bước sẽ lâu hơn khoảng 44,73% so với chỉ chạy toàn ma trận. Do đó, tỷ lệ thay đổi không gây sai lệch trong thực tế ảnh hưởng đến lợi ích của S2. Chưa chạy quy trình tự động quyết định có xác nhận hay không dựa vào mã trả về.
+
+### Đối chiếu với hai lượt đã chạy S2 trước rồi chạy toàn ma trận
+
+Trong bảy cặp chạy S2 trước, hai ca đối chứng trả mã 3 rồi toàn ma trận trả mã 0. Nhật ký điều phối chỉ ghi một lệnh đọc namespace giữa hai lần kiểm thử. Hai lần có cùng ảnh chụp chính sách, danh sách Pod và ngữ cảnh Kubernetes. Thời gian nối tiếp đo từ lúc bắt đầu S2 đến lúc kết thúc toàn ma trận, kể cả khoảng chuyển tiếp.
+
+| Ca | S2 | Chuyển tiếp | Toàn ma trận | Tổng nối tiếp |
+|---|---:|---:|---:|---:|
+| [equivalent-peer](https://github.com/hutusnov/KLTN/actions/runs/50488921820) | 32,97 s | 0,086 s | 82,31 s | 115,37 s |
+| [price-equivalent](https://github.com/hutusnov/KLTN/actions/runs/50641534152) | 36,29 s | 0,068 s | 74,32 s | 110,68 s |
+
+Hai chuỗi lệnh mất tổng cộng 226,06 giây, dài hơn 44,32% so với tổng thời gian của hai lệnh toàn ma trận trong chính các cặp này (156,64 giây). Các tổng dùng số liệu trước làm tròn. Kịch bản đã ấn định chạy cả hai chiến lược bất kể mã trả về.
+
+Nếu dừng ở mã 1 trong năm cặp còn lại và giữ cả hai lệnh khi nhận mã 3, tổng thời gian dựng lại cho bảy cặp là 397,31 giây so với 532,83 giây toàn ma trận, giảm 25,43%. Đây là kết quả tính lại từ nhật ký, chưa bao gồm chi phí ra quyết định của CI. Hai ca đối chứng trên đã nằm trong 16 cặp ban đầu. Không cộng thêm vào cỡ mẫu. Xem các trường `selectedFirst` và `trials[].sequence` trong [dữ liệu tổng hợp](ticket-coverage.json).

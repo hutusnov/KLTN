@@ -1,5 +1,5 @@
 import unittest
-from scripts.ticket_runtime_coverage import reductions, summarize
+from scripts.ticket_runtime_coverage import reductions, selected_first_cost, sequence, summarize
 
 
 class TicketCoverageTests(unittest.TestCase):
@@ -31,3 +31,28 @@ class TicketCoverageTests(unittest.TestCase):
         self.assertEqual(result["hypotheticalExtraSeconds"], 10)
         self.assertAlmostEqual(result["hypotheticalConfirmedReductionPct"], 72)
         self.assertAlmostEqual(reductions(rows[:1], "command")["hypotheticalConfirmedReductionPct"], -90)
+
+    def test_sequence_cost_only_counts_second_command_for_inconclusive(self):
+        base = dict(first="selected", selectedExit=3, reference={"command": 10},
+                    s2={"command": 4}, sequence={"elapsedSeconds": 14.2})
+        costs = selected_first_cost([base, dict(base, selectedExit=1), dict(base, first="reference")])
+        self.assertEqual(costs["referenceSeconds"], 20)
+        self.assertEqual(costs["measuredControlSeconds"], 14.2)
+        self.assertAlmostEqual(costs["reconstructedGateSeconds"], 18.2)
+
+    def test_reject_changed_policy_or_intervening_apply(self):
+        from unittest.mock import patch
+        from pathlib import Path
+        import json
+        record = dict.fromkeys(("inventory", "originalInventory", "controlInventory", "policySnapshot",
+                               "policySnapshotSha256", "context", "tamScope", "inventoryStable"), "same")
+        for changed, verb in ((True, "get"), (False, "apply")):
+            evidence = [dict(record, runId="first"), dict(record, runId="second"),
+                        dict(start=1, end=2), dict(start=3, end=4)]
+            if changed:
+                evidence[1]["policySnapshot"] = "changed"
+            line = json.dumps(dict(time=2.5, command=["kubectl", "--context", "same", "--kubeconfig",
+                                                      "config", verb, "ns"]))
+            with patch("scripts.ticket_runtime_coverage.read", side_effect=evidence), \
+                    patch.object(Path, "read_text", return_value=line), self.assertRaises(ValueError):
+                sequence(Path("."), "selected")
