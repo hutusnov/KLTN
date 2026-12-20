@@ -1,8 +1,8 @@
 # Train Ticket – thử nghiệm ghép cặp trên một nút
 
-Nhóm đã đo 23/216 quan hệ riêng biệt trên các cấu hình rút gọn, chưa chạy toàn ứng dụng. [Cấu hình giá vé và tàu](#kiểm-thử-dịch-vụ-giá-vé-và-tàu) bổ sung 10 quan hệ. Trước đó nhóm đã đo [13 quan hệ giữa các dịch vụ và cơ sở dữ liệu](#kiểm-thử-đường-truy-cập-dịch-vụ-quản-trị) và kiểm tra riêng [sáu quan hệ trên hai dịch vụ và hai cơ sở dữ liệu](#kiểm-thử-sáu-quan-hệ-trên-cụm-kind). Dùng bộ [Train Ticket đã cố định](../../benchmarks/applications/train-ticket/generated/profile.json), TAM gốc 216 quan hệ và ba ca từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json). Bộ 225 quan hệ đề xuất và 204 thay đổi mô phỏng thuộc phân tích riêng.
+Nhóm đã đo 27/216 quan hệ riêng biệt trên bốn cấu hình rút gọn, chưa chạy toàn ứng dụng. Cấu hình mở rộng với ts-basic-service bổ sung bốn quan hệ. [Cấu hình giá vé và tàu](#kiểm-thử-dịch-vụ-giá-vé-và-tàu) bổ sung 10 quan hệ. Trước đó nhóm đã đo [13 quan hệ giữa các dịch vụ và cơ sở dữ liệu](#kiểm-thử-đường-truy-cập-dịch-vụ-quản-trị) và kiểm tra riêng [sáu quan hệ trên hai dịch vụ và hai cơ sở dữ liệu](#kiểm-thử-sáu-quan-hệ-trên-cụm-kind). Dùng bộ [Train Ticket đã cố định](../../benchmarks/applications/train-ticket/generated/profile.json), TAM gốc 216 quan hệ và ba ca từ [cases.json](../../benchmarks/applications/train-ticket/generated/cases.json). Bộ 225 quan hệ đề xuất và 204 thay đổi mô phỏng thuộc phân tích riêng.
 
-## Câu hỏi và phạm vi
+## Câu hỏi và phạm vi của nhóm quản trị
 
 Khi thay đổi nguồn được phép đến ts-admin-basic-info-service qua TCP/18767, S2 có phát hiện cùng sai lệch với toàn ma trận không? Cả ba ca cùng tác động đến một dịch vụ. Mỗi ca chạy hai lượt ghép cặp, đảo thứ tự chiến lược. Sáu cặp này để thử quy trình. Chưa đủ để ước lượng hiệu năng trên toàn ứng dụng.
 
@@ -337,3 +337,19 @@ Trong bảy cặp chạy S2 trước, hai ca đối chứng trả mã 3 rồi to
 Hai chuỗi lệnh mất tổng cộng 226,06 giây, dài hơn 44,32% so với tổng thời gian của hai lệnh toàn ma trận trong chính các cặp này (156,64 giây). Các tổng dùng số liệu trước làm tròn. Kịch bản đã ấn định chạy cả hai chiến lược bất kể mã trả về.
 
 Nếu dừng ở mã 1 trong năm cặp còn lại và giữ cả hai lệnh khi nhận mã 3, tổng thời gian dựng lại cho bảy cặp là 397,31 giây so với 532,83 giây toàn ma trận, giảm 25,43%. Đây là kết quả tính lại từ nhật ký, chưa bao gồm chi phí ra quyết định của CI. Hai ca đối chứng trên đã nằm trong 16 cặp ban đầu. Không cộng thêm vào cỡ mẫu. Xem các trường `selectedFirst` và `trials[].sequence` trong [dữ liệu tổng hợp](ticket-coverage.json).
+
+### Tái lập 16 cặp đo
+
+Đặt gói lưu cục bộ trong thư mục gốc kho mã hoặc sửa biến $zip theo vị trí đã lưu. Gói `NetPolGuard-TrainTicket-16pairs-2673d30e.zip` gồm 1.024 tệp từ 16 thư mục trial, danh sách mã băm sha256.json và kết quả tổng hợp expected.json. Gói phục vụ phân tích lại dữ liệu đã lưu, không chứa toàn bộ nhật ký dựng cụm. Mã SHA-256 dưới đây xác định bản đóng gói sau thí nghiệm. Dùng mã nguồn tại `2673d30e`, môi trường Python của dự án và chạy từ thư mục gốc kho mã.
+
+~~~powershell
+$zip = 'NetPolGuard-TrainTicket-16pairs-2673d30e.zip'
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne 'a803323cf0188b2f3e4ba2ab631b8cdfab4c3ae8d26362fe69dc5520f3ef199e') { throw 'Sai mã băm' }
+$raw = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+Expand-Archive -LiteralPath $zip -DestinationPath $raw
+$env:PYTHONPATH = 'src;.'
+python -m scripts.ticket_runtime_coverage $raw "$raw/replay.json"
+if ($LASTEXITCODE -ne 0) { throw 'Không tái lập được' }
+python -c "import json,sys,pathlib; d=pathlib.Path(sys.argv[1]); read=lambda n:json.loads((d/n).read_bytes()); sys.exit(read('replay.json') != read('expected.json'))" $raw
+if ($LASTEXITCODE -ne 0) { throw 'Kết quả khác bản lưu' }
+~~~

@@ -17,15 +17,19 @@ Khi nhóm xóa một quy tắc của TeaStore, cả 36 lần thử từ giao di�
 
 Ở quy mô vừa, S2 giảm từ 8.514 xuống 432 phép thử chính. Tuy nhiên, cả 12 lượt đối chứng ở hai quy mô đều cần kiểm tra thêm vì S2 bỏ qua một số quan hệ. Nếu 10% lượt phát hiện lỗi ngay và 90% phải đo lại toàn ma trận, nhóm ước tính mỗi lượt quy mô vừa chậm hơn 54,51 giây trên TeaStore nhưng nhanh hơn 38,72 giây trên Online Boutique. Đây là giả định dựa trên một vòng đo. [Số liệu quan sát](s2-decisions.json) · [Phân tích chi phí](s2-coverage.md)
 
+**Train Ticket trên kind.** Trong 16 cặp đo riêng, cả hai chiến lược ghi nhận cùng 14 lượt sai lệch trên bảy quan hệ. S2 giảm từ 202 xuống 42 lần thử. Trung vị mức giảm thời gian chạy lệnh là 52,42%. Bốn cặp đối chứng chưa đủ bằng chứng với S2. Nếu xác nhận lại bằng toàn ma trận, mức giảm tổng thời gian ước tính còn 27,74%. [Kết quả và cách tái lập](train-ticket-pilot.md#tái-lập-16-cặp-đo)
+
 **RQ3 – Bản vá có sửa đúng lỗi không?** Trên hai ca có nhiều cảnh báo, Qwen3 và phương pháp dựa trên luật đều dự kiến giải quyết được năm cảnh báo trong TAM. Hai phương pháp tạo ra các chính sách khác nhau. Nhóm đã cố định bốn đề xuất để thử riêng trên cụm cô lập. Chưa tính các đề xuất này là bản vá thành công. [Kiểm tra trước khi áp dụng](rq3-history.md)
 
 ## Đối chiếu với đề cương, mục 2, 3, 5, 8 và 9
 
 | Mục tiêu | Bằng chứng hiện tại và việc còn lại |
 |---|---|
-| Biểu diễn yêu cầu và quan sát kết nối | Có TAM, OAM và kết quả trên hai ứng dụng. [Train Ticket](train-ticket-pilot.md) đã đo 23/216 quan hệ riêng biệt trên hai cấu hình rút gọn, mỗi cấu hình có 13 quan hệ và trùng nhau ba quan hệ. |
+| Biểu diễn yêu cầu và quan sát kết nối | Đã đo TeaStore, Online Boutique và bốn cấu hình rút gọn của [Train Ticket](train-ticket-pilot.md). Train Ticket bao phủ 27/216 quan hệ sau khi loại trùng. |
 | Phát hiện hồi quy và tích hợp CI/CD | Đã chạy trên EC2 và kiểm tra [bố trí nhiều nút bằng kind](multinode.md). Còn [72 cặp S2 quy mô vừa](s2-medium-completion.json). Cần tách thời gian triển khai ứng dụng, thăm dò và toàn quy trình khi so sánh. |
 | Bộ chuẩn có nhãn | Đã [đối chiếu nguồn gốc các dạng lỗi](rq1-selector-transfer.md). Hai thành viên cần rà soát nhãn độc lập và xử lý bất đồng trước khi chốt RQ1. |
 | Giải thích và đề xuất bản vá | Cần đánh giá riêng chất lượng giải thích, kiểm tra Kubernetes chấp nhận bản vá, đo lại lỗi mục tiêu, tìm sai lệch mới và hoàn tác. Quyết định CI vẫn dựa trên kết quả thăm dò. |
 
 **Cần trao đổi với giảng viên.** Đề cương dự kiến cụm NC Cloud gồm một nút điều khiển và ba nút làm việc, với quy mô lớn từ 50 đến 80 Pod ứng dụng. Các nút kind trên cùng máy dùng chung tài nguyên. Nếu NC Cloud tiếp tục chưa khả dụng, nhóm có thể dùng hạ tầng thay thế nào cho phép đo chính thức và cần giữ cố định các thông số nào để kết quả có thể so sánh?
+
+**Kiểm tra khả năng tái lập.** Tại phiên bản `2673d30e`, lệnh `python -m unittest discover -s tests` trên bản Git sạch chạy thành công 721 kiểm thử trong 323,909 giây. Phân tích lại 16 thư mục trial sau giải nén cho kết quả trùng tệp tổng hợp. Số kiểm thử phần mềm được tính riêng với số ca thực nghiệm.
