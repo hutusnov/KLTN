@@ -492,3 +492,16 @@ Tệp [scope-retry.yml](../../.github/workflows/scope-retry.yml) chỉ nhận y�
 Giữ frozen_method ở disabled và confirm_isolated ở false để tái lập quy trình cũ. Chế độ mới đọc dữ liệu từ phiên bản 89c41ba8 và kiểm tra cấu hình trước khi tạo cụm. Mỗi yêu cầu chạy một phương pháp cho một ứng dụng. Cần lưu tệp kết quả trước hạn 14 ngày, gồm proposal-commit.txt, screened.json, tools.txt, kind.yaml, thư mục trial và nhật ký Pod. Kiểm tra cả trạng thái bước hủy cụm. Nếu một lượt bị dừng, ghi nhận giai đoạn cuối cùng và lý do thiếu dữ liệu thay vì tính là bản vá đã xác minh.
 
 Kiểm tra ngoại tuyến bằng python -m unittest discover -s tests -p test_frozen_dispatch.py. Bộ thử dùng Bash để kiểm tra 24 tổ hợp đầu vào, thay lệnh Python bằng hàm in tham số khi kiểm tra lựa chọn ứng dụng. Việc kiểm tra mã băm trên bốn bộ dữ liệu gốc cũng đã thực hiện cục bộ. Các kiểm tra này chưa đánh giá việc áp dụng chính sách trên Kubernetes.
+
+### Bốn đề xuất có khác nhau về quyền truy cập không?
+
+Mỗi cặp đề xuất sửa cùng một chính sách bị mất toàn bộ quy tắc cho phép kết nối vào. [Đối chiếu tĩnh](rq3-group-grants.json) giữ nguyên tên chính sách, không gian tên và bộ chọn đích. Với mỗi quy tắc, chương trình ghép từng bộ nhãn nguồn với từng giao thức và cổng, loại trùng rồi so sánh hai tập theo cả hai chiều.
+
+| Đích | Nguồn được cả hai bản vá cho phép | Số quy tắc Qwen3 / theo luật |
+|---|---|---:|
+| teastore-recommender, TCP 8080 | run là teastore-recommender hoặc teastore-webui, cùng có app là teastore | 1 / 2 |
+| productcatalogservice, TCP 3550 | app là checkoutservice, frontend hoặc recommendationservice | 1 / 3 |
+
+Hai bản vá của mỗi ca có cùng tập quyền trong phạm vi bộ chọn nhãn chính xác và cổng nêu trên. Cách nhóm quy tắc khác nhau chưa cho thấy lợi thế về khả năng sửa lỗi. [Phân tích ngoài TAM](rq3-group-scope.json) còn dự đoán cả hai cách đều để lại 5 kết nối bị chặn ở TeaStore và 9 ở Online Boutique so với cấu hình chuẩn. Các kết nối này đã bị chặn trước khi sửa. Cần người phụ trách xác nhận quyền nào thực sự cần thiết trước khi mở rộng TAM.
+
+Để tái lập, dùng bản nguồn đề xuất tại `89c41ba8` của nhánh `work/viet-rq3-dec20` trong thư mục bên cạnh tên viet. Từ kho mã thực nghiệm với PYTHONPATH gồm src và thư mục gốc, chạy `python -m scripts.rq3_group_grants ../viet/docs/sprint-8/grouped/trial grants-new.json`. Chương trình kiểm tra mã băm của cả bốn đề xuất và đối chiếu YAML của mô hình. Kết quả không thay thế việc áp dụng bản vá và đo kết nối trên cụm cô lập.

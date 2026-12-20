@@ -19,7 +19,7 @@ Khi nhóm xóa một quy tắc của TeaStore, cả 36 lần thử từ giao di�
 
 **Train Ticket trên kind.** Trong 16 cặp đo riêng, cả hai chiến lược ghi nhận cùng 14 lượt sai lệch trên bảy quan hệ. S2 giảm từ 202 xuống 42 lần thử. Trung vị mức giảm thời gian chạy lệnh là 52,42%. Bốn cặp đối chứng chưa đủ bằng chứng với S2. Nếu xác nhận lại bằng toàn ma trận, mức giảm tổng thời gian ước tính còn 27,74%. [Kết quả và cách tái lập](train-ticket-pilot.md#tái-lập-16-cặp-đo)
 
-**RQ3 – Bản vá có sửa đúng lỗi không?** Trên hai ca có nhiều cảnh báo, Qwen3 và phương pháp dựa trên luật đều dự kiến giải quyết được năm cảnh báo trong TAM. Hai phương pháp tạo ra các chính sách khác nhau. Nhóm đã cố định bốn đề xuất để thử riêng trên cụm cô lập. Chưa tính các đề xuất này là bản vá thành công. [Kiểm tra trước khi áp dụng](rq3-history.md)
+**RQ3 – Bản vá có sửa đúng lỗi không?** Trên hai ca có nhiều cảnh báo, Qwen3 và phương pháp dựa trên luật đều dự kiến giải quyết được năm cảnh báo trong TAM. Qwen3 gộp các nguồn vào một quy tắc, còn cách theo luật tách từng nguồn. [Tập quyền khai báo](rq3-group-grants.json) giống nhau ở cả hai ca. Nhóm đã cố định bốn đề xuất để thử riêng trên cụm cô lập. Chưa tính các đề xuất này là bản vá thành công. [Kiểm tra trước khi áp dụng](rq3-history.md)
 
 ## Đối chiếu với đề cương, mục 2, 3, 5, 8 và 9
 
