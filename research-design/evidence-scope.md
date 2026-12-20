@@ -15,6 +15,12 @@ Khi nhận hai phiên bản cấu hình, NetPolGuard chọn các quan hệ cần
 | E3 | [Hai phiên GitHub Actions](../docs/experiments/ci-history.md) được khởi chạy thủ công, trong đó một phiên kiểm tra mã của yêu cầu hợp nhất. | Chưa đủ ba lần cho từng tình huống. Đã tách [thời gian dựng cụm, triển khai và thăm dò trên Train Ticket](../docs/experiments/train-ticket-pilot.md#thời-gian-theo-giai-đoạn-trên-github-actions). Sáu công việc này đều chạy cả hai chiến lược, không thay cho các lượt đo yêu cầu hợp nhất. |
 | E4, H3 | [Hai ca phát triển](../docs/experiments/rq3-history.md) có kết quả của cả hai phương pháp. Hai ca ứng dụng lớn hơn chỉ có kết quả theo quy tắc. | Chưa chứng minh mô hình có tỷ lệ sửa thành công cao hơn. [30 ca ứng viên](e4-protocol.md) có trùng lặp về đích và tác động dự kiến với S2, chưa dùng làm tập đánh giá độc lập. |
 
+## Các bằng chứng bổ sung và giới hạn sử dụng
+
+- **H1.** [Bốn cặp trên cùng các Pod](../docs/experiments/rq1-replay.md#so-sánh-ghép-cặp-trên-cùng-các-pod) kiểm tra ảnh hưởng của chính sách hỗ trợ. Các ca được chọn vì dự đoán có khác biệt. Không dùng chúng để thay nhãn 18 ca EC2 hoặc tăng cỡ mẫu độc lập.
+- **H2.** [Phân tích 108 cặp](../docs/experiments/s2-coverage.md#chi-phí-xác-nhận-theo-từng-cặp) tách thời gian sàng lọc đã đo khỏi thời gian ước tính khi xác nhận. Trong mô hình, cả 12 ca đối chứng đều chậm hơn. Không dùng trung vị ước tính thay cho thời gian toàn quy trình trong giả thuyết ban đầu.
+- **H3.** [NP-Guard đối chiếu bốn bản vá](../docs/experiments/rq3-sandbox.md#đối-chiếu-tĩnh-bốn-bản-vá-theo-nhóm-sai-lệch) trên hai đầu vào chung. Mỗi phương pháp có hai đề xuất. Phân tích tĩnh không xác nhận việc Kubernetes chấp nhận bản vá hoặc khả năng kết nối sau sửa.
+
 ## Đọc kết quả H2
 
 Trong [mã lập kế hoạch](../src/netpolguard/probe_planner/planning.py), S1 mở rộng theo quan hệ phụ thuộc trong không gian tên. Đây là một phần của B1 dự kiến. S2 gần với B2 ở việc xét trực tiếp nguồn hoặc đích được chọn trước và sau thay đổi. Hai đợt đo riêng chưa cô lập được tác động của việc mở rộng phụ thuộc. Muốn so sánh trực tiếp, cần cùng cấu hình, cùng thay đổi và quy trình đo có kiểm soát cho cả ba chiến lược.
