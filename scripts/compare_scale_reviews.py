@@ -19,6 +19,15 @@ def reviewer_id(name):
     return " ".join(unicodedata.normalize("NFC", name).casefold().split())
 
 
+def reasoning_signature(form):
+    """Compare free text only, independent of case order and submitted labels."""
+    def normalize(text):
+        return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+
+    return (normalize(form["baselineReasoning"]),
+            sorted((c["caseId"], normalize(c["reasoning"])) for c in form["cases"]))
+
+
 def load_with_hash(path):
     raw = path.read_bytes()
     def unique(entries):
@@ -154,6 +163,8 @@ def review(root, left, right, *, e4=False):
             require(reviewers is None or reviewers == identities,
                     "Inconsistent RQ1 reviewer across applications in the same folder")
             reviewers = identities
+            if reasoning_signature(forms[0]) == reasoning_signature(forms[1]):
+                result["flags"] = sorted(set(result["flags"]) | {"check-identical-reasoning"})
         result["responseHashes"] = list(hashes)
         results.append(result)
     return results

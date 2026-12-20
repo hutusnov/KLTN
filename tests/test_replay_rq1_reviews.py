@@ -22,11 +22,26 @@ class PendingReviewTests(unittest.TestCase):
                 doc.update(reviewer=folder.name, reviewedAt="fixture", priorExposureToCandidateLabels=False,
                            baselineMatchesIntent=True, baselineReasoning="synthetic test")
                 for c in doc["cases"]:
-                    c.update(category="test", reasoning="test", apiValid=True)
+                    c.update(category="test", reasoning=folder.name + " test", apiValid=True)
                     c["independentLabels"] = dict.fromkeys(c["independentLabels"], "match")
                 if problem and folder == self.right:
                     problem(doc)
                 write(folder / app, doc)
+
+    @patch("scripts.replay_rq1_reviews.replay")
+    def test_renamed_copy_flagged_before_reading_results(self, replay):
+        def copy_notes(form):
+            form["cases"].reverse()
+            form["baselineReasoning"] = " SYNTHETIC   TEST "
+            for case in form["cases"]:
+                case["reasoning"] = "  Test-A   TEST "
+        self.fixtures(copy_notes)
+        from scripts.compare_scale_reviews import review
+        reports = review(self.root, self.left, self.right)
+        self.assertTrue(all("check-identical-reasoning" in r["flags"] for r in reports))
+        with self.assertRaisesRegex(ValueError, "flagged"):
+            run(self.root, self.left, self.right, None)
+        replay.assert_not_called()
 
     @patch("scripts.replay_rq1_reviews.replay", return_value={})
     def test_complete_stays_pending(self, replay):
