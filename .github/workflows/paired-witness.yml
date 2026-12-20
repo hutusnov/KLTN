@@ -1,8 +1,5 @@
 name: Paired witness comparison on kind
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: ['.github/workflows/paired-witness.yml']
   workflow_dispatch:
 permissions:
   contents: read
