@@ -323,7 +323,7 @@ Thời gian lệnh lấy từ `synthetic.time.json`, gồm cả chuẩn bị và
 
 Với mỗi cặp, lấy thời gian toàn ma trận trừ thời gian S2 rồi chia cho thời gian toàn ma trận. Trung vị của 16 tỷ lệ này cho mỗi cặp trọng số như nhau. Mức giảm theo tổng dành trọng số lớn hơn cho cặp có thời gian toàn ma trận dài hơn. Trong bảy ca có đảo thứ tự, trung vị mức giảm thời gian lệnh là 52,66% khi chạy toàn ma trận trước và 53,19% khi chạy S2 trước. Hai ca cơ sở dữ liệu chỉ chạy một thứ tự nên được loại khỏi phép so sánh này.
 
-**Chi phí xác nhận giả định.** Nếu mỗi lượt S2 trả mã 3 phải chạy lại toàn ma trận, lấy thời gian toàn ma trận cùng cặp làm ước lượng cho lần chạy thêm. Bốn lượt cần thêm khoảng 293,86 giây. Tổng thời gian lệnh ước tính là 822,83 giây, giảm 27,74%. Riêng bốn lượt đối chứng, chạy cả hai bước sẽ lâu hơn khoảng 44,73% so với chỉ chạy toàn ma trận. Do đó, tỷ lệ thay đổi không gây sai lệch trong thực tế ảnh hưởng đến lợi ích của S2. Chưa chạy quy trình tự động quyết định có xác nhận hay không dựa vào mã trả về.
+**Chi phí xác nhận giả định.** Nếu mỗi lượt S2 trả mã 3 phải chạy lại toàn ma trận, lấy thời gian toàn ma trận cùng cặp làm ước lượng cho lần chạy thêm. Bốn lượt cần thêm khoảng 293,86 giây. Tổng thời gian lệnh ước tính là 822,83 giây, giảm 27,74%. Riêng bốn lượt đối chứng, chạy cả hai bước sẽ lâu hơn khoảng 44,73% so với chỉ chạy toàn ma trận. Do đó, tỷ lệ thay đổi không gây sai lệch trong thực tế ảnh hưởng đến lợi ích của S2. Trong 16 cặp trên, nhóm chưa bật xác nhận tự động. Phép đo dưới đây sử dụng một đợt riêng.
 
 ### Đối chiếu với hai lượt đã chạy S2 trước rồi chạy toàn ma trận
 
@@ -361,3 +361,17 @@ Từ 16 cặp đo, nhóm lấy nhãn Pod và không gian tên đã lưu, thay đ
 [Phép thử trên TAM gốc](ticket-rename.json) lặp lại cùng thay đổi chính sách trên 216 quan hệ, dùng nhãn từ mẫu Deployment. Ở ca train-extra, S2 chọn 6 quan hệ trên cấu hình đầy đủ so với 3 trên cấu hình rút gọn. Ở ca price-peer, S2 chọn 4 thay vì 3 và dự đoán thêm r014. Khi nhóm triển khai thêm ts-basic-service trong ca price-wide, cả hai chiến lược đã xác nhận r014.
 
 Kết quả cho thấy đổi tên đồng bộ không làm thay đổi lựa chọn ở các đầu vào đã xét. Phạm vi vẫn phụ thuộc vào cấu trúc liên kết của ứng dụng. Không triển khai các tài nguyên đã đổi tên, không kiểm tra phân giải DNS và không suy ra thời gian chạy của 216 quan hệ. Để tái lập sau khi giải nén gói 16 cặp, chạy `python -m scripts.ticket_rename $raw rename-new.json` từ thư mục gốc kho mã có [chương trình đối chiếu](../../scripts/ticket_rename.py).
+
+### Đo trực tiếp xác nhận tự động trên ba cụm riêng
+
+[Lượt 50651637186](https://github.com/hutusnov/KLTN/actions/runs/50651637186) chạy tại 0dcdaba2, mỗi ca trên một cụm kind một nút với Kubernetes 1.33.0 và Cilium 1.18.3. Sau khi kiểm tra kết nối mở và chính sách chuẩn, nhóm áp dụng thay đổi rồi chạy S2 với `--confirm-partial`. Khi các quan hệ đã thử đều khớp, còn quan hệ chưa đo và điều kiện an toàn cho phép, chương trình chạy toàn ma trận để xác nhận. Khi phát hiện sai lệch, chương trình kết thúc với mã 1. Sau đó nhóm chạy một lệnh toàn ma trận độc lập để so sánh và khôi phục chính sách chuẩn. Mỗi phép thử TCP có thời hạn một giây, thử một lần. Giới hạn CPU mỗi Pod thăm dò là 1000m, chờ sẵn sàng tối đa 240 giây, kiểm tra mỗi hai giây.
+
+| Ca | Mã S2 → mã cuối | Phép thử chính S2 + xác nhận | Thời gian lệnh có xác nhận tự động | Toàn ma trận độc lập |
+|---|---|---:|---:|---:|
+| equivalent-peer | 3 → 0 | 2 + 13 | 86,08 giây | 62,15 giây |
+| price-equivalent | 3 → 0 | 3 + 13 | 100,95 giây | 68,19 giây |
+| price-wide | 1 → 1 | 4 + 0 | 45,26 giây | 92,37 giây |
+
+Hai ca đối chứng chậm hơn 38,52% và 48,03%. Ca price-wide phát hiện thiếu quyền ở r003 và r014, nhanh hơn 51,00%. Cả ba mã cuối trùng với toàn ma trận độc lập. Tổng số phép thử chính giảm từ 43 xuống 35, nhưng tổng thời gian lệnh tăng từ 222,71 lên 232,29 giây (4,30%). Việc giảm số phép thử chính chưa đủ để kết luận giảm thời gian CI. Thời gian lệnh bao gồm cả chuẩn bị, đối chứng và dọn Pod, loại thời gian tạo cụm, triển khai và khôi phục.
+
+Mỗi ca chỉ đo một lần, luôn chạy S2 trước. Tỷ lệ hai ca đối chứng trên ba ca do nhóm lựa chọn. Không cộng vào 16 cặp ban đầu hoặc thay thế ước lượng 27,74% cho tập khác. Để chạy mới, chọn profile confirmation trong ticket-slice.yml. Để phát lại, giải nén NetPolGuard-TrainTicket-confirm-50651637186.zip rồi chạy `python -m scripts.replay_ticket_confirmation raw confirm-new.json` với raw là thư mục chứa ba ZIP. [Kết quả](ticket-confirmation.json) gồm mã băm gốc và thời gian từng bước. Hai lệnh đo riêng và bước khôi phục đều được kiểm tra lại từ dữ liệu thăm dò.

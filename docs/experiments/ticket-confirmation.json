@@ -1,0 +1,119 @@
+{
+  "run": 50651637186,
+  "sha256": {
+    "equivalent-peer": "3223b49c3d6608115f0453e99646029aa98b366dc571f72ccdd2998402ebd545",
+    "price-equivalent": "ce85526024b4e68a5f17d99ac6e28c633cb29d80dd036c0bd75d6ebb79c95c9d",
+    "price-wide": "a925bab5fae0d0fb85d57a2f21d5767dedd9280274ffbd84c11819e87677d09d"
+  },
+  "cases": {
+    "equivalent-peer": {
+      "run": {
+        "case": "equivalent-peer",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "started": 1797784897.033786,
+        "commit": "0dcdaba21168995ef14485f86841fffa14b5aa69"
+      },
+      "decision": {
+        "selectedExitCode": 3,
+        "confirmed": true,
+        "exitCode": 0,
+        "finalReport": "full/report.json",
+        "sameContext": true
+      },
+      "attempts": {
+        "open": 13,
+        "baseline": 13,
+        "selected": 2,
+        "full": 13,
+        "reference": 13,
+        "restore": 13
+      },
+      "gateSeconds": 86.08471400399992,
+      "referenceSeconds": 62.14756442500004,
+      "selectedSeconds": 23.738751230999924,
+      "retrySeconds": 62.19162025200001,
+      "gateAttempts": 15,
+      "reductionPct": -38.51663343603327
+    },
+    "price-equivalent": {
+      "run": {
+        "case": "price-equivalent",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "started": 1797784901.0212834,
+        "commit": "0dcdaba21168995ef14485f86841fffa14b5aa69"
+      },
+      "decision": {
+        "selectedExitCode": 3,
+        "confirmed": true,
+        "exitCode": 0,
+        "finalReport": "full/report.json",
+        "sameContext": true
+      },
+      "attempts": {
+        "open": 13,
+        "baseline": 13,
+        "selected": 3,
+        "full": 13,
+        "reference": 13,
+        "restore": 13
+      },
+      "gateSeconds": 100.94717937999997,
+      "referenceSeconds": 68.19305503099997,
+      "selectedSeconds": 32.496655687999976,
+      "retrySeconds": 68.26958692699998,
+      "gateAttempts": 16,
+      "reductionPct": -48.03146645081418
+    },
+    "price-wide": {
+      "run": {
+        "case": "price-wide",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "started": 1797784904.2070777,
+        "commit": "0dcdaba21168995ef14485f86841fffa14b5aa69"
+      },
+      "decision": {
+        "selectedExitCode": 1,
+        "confirmed": false,
+        "exitCode": 1,
+        "finalReport": "selected/report.json"
+      },
+      "attempts": {
+        "open": 17,
+        "baseline": 17,
+        "selected": 4,
+        "reference": 17,
+        "restore": 17
+      },
+      "gateSeconds": 45.256587491000005,
+      "referenceSeconds": 92.36864661199996,
+      "selectedSeconds": 45.05590361200001,
+      "retrySeconds": null,
+      "gateAttempts": 4,
+      "reductionPct": 51.00438389976307
+    }
+  }
+}
