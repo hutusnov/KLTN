@@ -194,3 +194,22 @@ Cả hai chiến lược ghi nhận checkoutservice (r006), frontend (r012) và 
 [Lượt đầu 50512501168](https://github.com/hutusnov/KLTN/actions/runs/50512501168) tại 4fc3455d dừng khi cartservice còn Pending, độ bao phủ 0/27. Không đủ dữ liệu để quy nguyên nhân cho CPU. Lượt sau giới hạn mức yêu cầu CPU của mỗi container Deployment ở 50m, giữ nguyên yêu cầu thấp hơn và giới hạn CPU. Cả hai lượt đã dọn cụm. Gói đầu NetPolGuard-Catalog-retry-shop-50512501168-1.zip có SHA-256 f3b08834a2fa7f66e783113e2a3faada91cb1c277b9f4fd9ade0a56dc735d55c.
 
 [Mã băm, mã lượt và kết quả](catalog-runtime.json). Giải nén NetPolGuard-Catalog-retry-shop-50513193296-1.zip, đặt PYTHONPATH gồm src và thư mục dự án rồi chạy `python -m scripts.tea_recommender_trial trial --catalog` tại thư mục chứa trial. Tham số thứ hai là đường dẫn kubeconfig chỉ dùng khi đo mới trên cụm tạm. Các tệp before.json, after.json, tam.json, accounts.json và controls.json trong trial lưu cấu hình và phiên bản ảnh. Để đo mới, chọn catalog trong quy trình Full matrix confirmation on kind.
+
+## Phân loại có thay đổi giữa hai đợt đo EC2 không?
+
+Nhóm ghép các lượt có cùng ứng dụng thay đổi, dạng đột biến, quy mô và số vòng. Trong từng lượt, nhóm so sánh theo ứng dụng và mã quan hệ. Mỗi lượt có 48 quan hệ. Chỉ 108 trong 180 lượt của đợt S1 có lượt tương ứng trong đợt S2.
+
+| Quy mô | Lượt ghép | Lượt quan hệ được so sánh giữa hai lần chạy toàn ma trận | S2 kiểm tra | S2 bỏ qua | Thừa quyền | Thiếu quyền |
+|---|---:|---:|---:|---:|---:|---:|
+| Nhỏ, 5 vòng | 90 | 4.320 | 180 | 4.140 | 20 | 60 |
+| Vừa, vòng 1 | 18 | 864 | 36 | 828 | 4 | 12 |
+
+Hai lần chạy toàn ma trận cho cùng phân loại ở cả 5.184 lượt quan hệ. Trong 216 lượt S2 trực tiếp kiểm tra, 120 lượt khớp kỳ vọng và 96 lượt sai lệch đúng vị trí và chiều như lần chạy toàn ma trận của đợt S1. Tất cả 4.968 lượt S2 bỏ qua đều khớp theo hai lần chạy toàn ma trận. S2 tự nó không xác nhận được trạng thái của các lượt này.
+
+Đây là bằng chứng về tính nhất quán trên cùng 18 ca. Các lần chạy dùng chung công cụ nên có thể cùng mắc một lỗi. Số vòng trùng nhau chỉ dùng để ghép dữ liệu, không thể hiện hai phép đo đồng thời. Kết quả không thay thế nhãn độc lập cho RQ1.
+
+[Xem từng ca](s2-cross-replay.json). Chạy từ thư mục gốc với các gói gốc đã giải nén theo hướng dẫn RQ1 và [RQ2](s2-coverage.md).
+
+```text
+python -m scripts.s2_cross_replay ../reconcile-main/results ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
+```

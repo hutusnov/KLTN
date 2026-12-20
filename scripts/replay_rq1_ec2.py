@@ -95,7 +95,7 @@ def destination_scope(spec, baseline, tam):
     return {r["id"] for r in tam["relations"] if r["destination"] in targets}
 
 
-def replay(source, *, reviewed=None, cases_only=False, by_destination=False):
+def replay(source, *, reviewed=None, cases_only=False, by_destination=False, return_observations=False):
     from netpolguard.mutations.corpus import digest
     used = set()
     from scripts.replay_s2_ec2 import APPS, INPUT, match_archive, records
@@ -160,6 +160,8 @@ def replay(source, *, reviewed=None, cases_only=False, by_destination=False):
     if reviewed is not None:
         check(used == reviewed.keys() and len(used) == 18, "Incomplete reviewed case coverage")
     repeat = stability(observations)
+    if return_observations:
+        return observations
     if by_destination:
         combined = sum(scopes.values(), Counter())
         check(all(combined[k] == total[k] for k in total if k != "pairs"), "Scope mismatch")
