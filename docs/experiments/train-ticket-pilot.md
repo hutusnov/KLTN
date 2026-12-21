@@ -615,3 +615,21 @@ Chuẩn bị gồm kiểm tra sẵn sàng, kiểm tra trước khi chạy, tạo
 python -m scripts.ticket_scale_times ../.. scale-times-new.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-scale-times.json scale-times-new.json
 ```
+
+### Vì sao giảm số lần thử nhưng vẫn có thể chậm hơn?
+
+Trong [sáu cặp đo có xác nhận tự động](ticket-confirmation-orders.json), hai lượt price-wide phát hiện thiếu quyền ngay ở S2 (mã 1). Bốn lượt đối chứng không có cảnh báo trong phạm vi chọn lọc nên trả mã 3 và phải xác nhận bằng toàn ma trận trước khi cho qua. Tổng số lần thử chính giảm từ 86 xuống 70 nhưng tổng thời gian lệnh tăng từ 452,04 lên 476,04 giây (5,31%). Số đo này bao gồm bước xác nhận, không bao gồm thời gian tạo cụm. Sáu cặp này khác với tám nhóm có lỗi được đo theo hai thứ tự ở trên.
+
+[Phân tích độ nhạy](ticket-confirmation-mix.json) lấy trung bình hai thứ tự cho từng ca. Giả sử thời gian của mỗi loại ca giữ nguyên và hai dạng đối chứng xuất hiện ngang nhau. Gọi p là tỷ trọng lượt giống price-wide, dừng ngay sau khi S2 phát hiện sai lệch. Nếu một lượt như vậy tiết kiệm A và một lượt đối chứng tốn thêm B, mức tiết kiệm trung bình là p × A − (1 − p) × B. Mức hòa vốn là B / (A + B).
+
+| Chỉ số | Tiết kiệm khi phát hiện ngay | Tăng thêm khi cần xác nhận | Tỷ trọng hòa vốn ước tính |
+|---|---:|---:|---:|
+| Lần thử chính | 13 | 2,5 | 16,13% |
+| Thời gian lệnh | 46,34 giây | 29,17 giây | 38,63% |
+
+Trong đợt đo, p = 2/6, nằm giữa hai ngưỡng. Vì vậy số lần thử giảm nhưng thời gian trung bình tăng 4 giây mỗi lượt. Nếu chỉ xét một dạng đối chứng, ngưỡng thời gian lần lượt là 34,71% cho equivalent-peer và 42,11% cho price-equivalent. Đây là hai kịch bản giả định, không phải khoảng tin cậy. Ba ca có phạm vi TAM khác nhau và được chọn có chủ đích. Không dùng ngưỡng này làm quy tắc chọn chiến lược cho EC2 hay ước lượng tỷ lệ lỗi trong dự án thực tế.
+
+~~~powershell
+python -m scripts.ticket_confirmation_mix ../../NetPolGuard-TrainTicket-47pairs-a47ae028.zip mix-new.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-confirmation-mix.json mix-new.json
+~~~
