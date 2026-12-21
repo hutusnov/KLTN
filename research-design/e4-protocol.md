@@ -86,3 +86,20 @@ git diff --no-index --ignore-cr-at-eol research-design/e4-inputs.csv e4-inputs-l
 python -m unittest discover -s tests -p 'test_e4*.py'
 python -m unittest discover -s tests -p 'test_*remediation*.py'
 ~~~
+
+## Đối chiếu bổ sung với các lượt Train Ticket đã đo
+
+[Bảng đối chiếu](e4-ticket-overlap.csv) so sánh 10 ứng viên Train Ticket với [34 cặp đã phát lại](../docs/experiments/ticket-archive-index.csv). Đơn vị đếm là ứng viên. Chạy đảo thứ tự không làm tăng số ứng viên trùng.
+
+- 6/10 ứng viên có cùng tài nguyên NetworkPolicy từng bị thay đổi, thuộc ba đích ts-admin-order-service, ts-station-mongo và ts-station-service.
+- 3/10 ứng viên còn có cùng tập mã quan hệ và chiều sai lệch sơ bộ với tập quan sát được trong ít nhất một cặp. Chỉ tính khi lượt đo bao phủ mọi mã sai lệch dự kiến. Không suy ra các quyền ngoài phạm vi đo cũng giống nhau.
+- 0/10 trùng mã băm của chính sách lỗi sau chuẩn hóa. Hai chính sách khác cấu trúc có thể gây cùng sai lệch. Kết quả không cho biết mô hình đã thấy dữ liệu nào khi huấn luyện.
+
+Bốn ứng viên còn lại không trùng đích với 34 cặp này nhưng vẫn thuộc các đích đã khảo sát tĩnh. Giữ nguyên kết luận về tính độc lập trong [danh mục E4](e4-inventory.csv). Không dùng so sánh này để chấm chất lượng bản vá. Hai ca cách ly dịch vụ có TAM riêng được loại khỏi phép đối chiếu.
+
+Sau khi [phát lại các gói gốc](../docs/experiments/train-ticket-pilot.md#kiểm-tra-độ-bao-phủ-từ-các-gói-gốc), chạy từ gốc kho mã với đường dẫn mới.
+
+~~~powershell
+python -m scripts.e4_ticket_overlap e4-ticket-new.csv
+git diff --no-index --ignore-cr-at-eol research-design/e4-ticket-overlap.csv e4-ticket-new.csv
+~~~
