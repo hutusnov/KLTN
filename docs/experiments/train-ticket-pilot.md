@@ -438,3 +438,26 @@ python -m unittest discover -s tests -p test_ticket_groups.py
 ```
 
 Gói đối chiếu cục bộ `NetPolGuard-Ticket-Groups-6280744d.zip` có SHA-256 `ac92b4792faf1301ec55eb1fce6384a3626ac74170523c8b0f648a7c14755441`. Mỗi thư mục số chứa TAM, cấu hình trước và sau thay đổi, kế hoạch S2 và trình tự kiểm thử. Các thư mục theo mã băm chứa đầu vào và kết quả NP-Guard.
+
+### Thử nghiệm 10 nhóm trên kind
+
+Lượt 50704350007 dừng khi ts-ui-dashboard khởi động lại liên tục. Từ cb84b31d, các nhóm có giao diện giữ đủ 68 Service gốc để hỗ trợ phân giải tên. Chỉ các Deployment trong nhóm được triển khai. Service không có Pod đích không chứng minh chức năng nghiệp vụ. Phân tích lại bằng NP-Guard cho cùng dự đoán trên 10 nhóm. Gói tĩnh cập nhật NetPolGuard-Ticket-Groups-cb84b31d.zip có SHA-256 e94bb61ac78ba540d6178026007e55ef508cfe4957c5c9b148968e712e68dec9.
+
+[Danh sách 11 gói gốc và SHA-256](ticket-groups-artifacts.json) · [Kết quả phát lại](ticket-groups-runtime.json)
+
+Mỗi nhóm chạy trên một cụm kind một nút riêng, Kubernetes 1.33.0 và Cilium 1.18.3. Mỗi Deployment có một bản sao, gồm ba Pod hỗ trợ trong tổng số Pod thường trực. Chờ sẵn sàng tối đa 240 giây, kiểm tra mỗi 2 giây, mỗi quan hệ thử một lần với thời hạn 1 giây. Toàn ma trận chạy trước S2. Thời gian dưới đây tính theo lệnh sau thay đổi, không gồm tạo cụm, đo nền và khôi phục.
+
+| Nhóm và lượt | Pod thường trực | Toàn ma trận (quan hệ / Pod thăm dò / giây) | S2 (cùng đơn vị) | Cùng phát hiện |
+|---|---:|---:|---:|---|
+| 8 · 50706332393 | 15 | 22 / 8 / 136,07 | 2 / 3 / 43,08 | r170 thừa quyền |
+| 10 · 50705184278 | 14 | 16 / 5 / 75,34 | 1 / 2 / 23,03 | r149 thừa quyền |
+
+Cả hai lượt khớp khi mở, đo nền và khôi phục. Sau khi loại trùng với 16 cặp trước, có thêm 36 mã, nâng phạm vi đã đo lên 63/216 (29,17%). Chỉ có hai ca mở rộng quyền, mỗi ca chạy một lần theo cùng thứ tự. Chưa suy rộng mức tiết kiệm, chưa gộp vào số liệu EC2.
+
+Trong lượt 50706332393, tám nhóm dừng ở bước mở với runtimeExecuted=false. Các nhóm 1–6 đều ghi nhận sự kiện thiếu CPU. Nhóm 7 có hai dịch vụ thanh toán chưa sẵn sàng, nhóm 9 có ts-ticket-office-service khởi động lại liên tục. Chưa xác định nguyên nhân gốc của các dịch vụ này. Các lượt chưa thăm dò không được tính là kết nối bị từ chối hay sai lệch bị bỏ sót.
+
+Giải nén từng ZIP vào thư mục trùng tên artifact, chạy từ gốc kho mã với đường dẫn đầu ra chưa tồn tại.
+
+```powershell
+python -m scripts.replay_ticket_groups replay-new.json ../ticket-group-8-50706332393-1 ../ticket-group-10-50705184278-1
+```

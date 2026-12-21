@@ -1,8 +1,5 @@
 name: Train Ticket service slice
 on:
-  push:
-    branches: [feature/rq2-synthetic-checks]
-    paths: ['.github/workflows/ticket-slice.yml']
   workflow_dispatch:
     inputs:
       profile:
@@ -22,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: ${{ fromJSON(github.event_name == 'push' && '["group-1","group-2","group-3","group-4","group-5","group-6","group-7","group-8","group-9"]' || inputs.profile == 'groups' && '["group-1","group-2","group-3","group-4","group-5","group-6","group-7","group-8","group-9","group-10"]' || (inputs.profile == 'confirmation') && '["equivalent-peer","price-equivalent","price-wide"]' || inputs.profile == 'wide' && '["price-wide"]' || inputs.profile == 'fares' && '["price-peer","train-extra","price-equivalent"]' || inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
+        layout: ${{ fromJSON(inputs.profile == 'groups' && '["group-1","group-2","group-3","group-4","group-5","group-6","group-7","group-8","group-9","group-10"]' || (inputs.profile == 'confirmation') && '["equivalent-peer","price-equivalent","price-wide"]' || inputs.profile == 'wide' && '["price-wide"]' || inputs.profile == 'fares' && '["price-peer","train-extra","price-equivalent"]' || inputs.profile == 'database' && '["config","station"]' || '["peer-mismatch","extra-peer","equivalent-peer"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
