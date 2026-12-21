@@ -461,3 +461,32 @@ Giải nén từng ZIP vào thư mục trùng tên artifact, chạy từ gốc k
 ```powershell
 python -m scripts.replay_ticket_groups replay-new.json ../ticket-group-8-50706332393-1 ../ticket-group-10-50705184278-1
 ```
+
+### Chạy lại tám nhóm có bổ sung cơ sở dữ liệu
+
+Ngày 21/12/2026, [lượt 50708995797](https://github.com/hutusnov/KLTN/actions/runs/50708995797) tại 9e1e7ae4 chạy tám cụm kind một nút riêng, mỗi nút có 2 CPU khả dụng. Phiên bản, thời hạn và thứ tự đo giống đợt trước. Mỗi nhóm bổ sung MongoDB cùng tên dịch vụ nếu có trong bộ gốc và chưa được triển khai, kèm chính sách nền tương ứng. Giữ nguyên TAM từng nhóm, 68 Service, ảnh, giới hạn CPU và cấu hình bộ nhớ. Yêu cầu CPU của container ứng dụng và cơ sở dữ liệu chuyển từ 100m xuống 35m hoặc từ 50m xuống 25m. Ba Pod hỗ trợ giữ nguyên. Hai thay đổi đồng thời nên chưa thể tách nguyên nhân riêng của việc khởi động thành công.
+
+| Nhóm | Pod thường trực | CPU yêu cầu (m) | Quan hệ toàn bộ / S2 | Pod thăm dò toàn bộ / S2 | Giây toàn bộ / S2 | Sai lệch cùng phát hiện |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 19 | 525 | 40 / 12 | 13 / 13 | 187,67 / 107,78 | 11 |
+| 2 | 19 | 525 | 42 / 2 | 13 / 3 | 182,39 / 35,01 | 1 |
+| 3 | 20 | 550 | 41 / 11 | 12 / 12 | 186,48 / 104,48 | 10 |
+| 4 | 18 | 500 | 49 / 2 | 13 / 3 | 240,03 / 42,96 | 1 |
+| 5 | 20 | 550 | 42 / 7 | 11 / 8 | 188,16 / 76,28 | 6 |
+| 6 | 20 | 550 | 36 / 2 | 10 / 3 | 179,20 / 39,02 | 1 |
+| 7 | 17 | 425 | 24 / 3 | 8 / 4 | 142,71 / 52,07 | 2 |
+| 9 | 16 | 400 | 25 / 2 | 8 / 3 | 109,16 / 32,02 | 1 |
+
+Mỗi Deployment có một bản sao. Cột CPU cộng yêu cầu của Pod thường trực trong không gian tên thử nghiệm. Cả tám nhóm khớp khi mở, áp dụng chính sách nền và khôi phục. Sau thay đổi, S2 chọn 41 trong 299 lượt quan hệ chính và phát hiện cùng 30 sai lệch thiếu quyền, 3 thừa quyền như toàn ma trận. Trung vị của tám giá trị 100 × (1 − thời gian lệnh S2 / thời gian lệnh toàn ma trận) là 67,09%. Mỗi nhóm chỉ chạy một cặp, toàn ma trận luôn đi trước, không có ca không gây sai lệch. Không gộp thời gian với nhóm 8, 10 hoặc EC2.
+
+Tính theo mã quan hệ, mười nhóm có 204 mã khác nhau. Hợp với 27 mã đã kiểm tra trong 16 cặp trước cho 216/216 mã (15 mã trùng). Đây là độ bao phủ tích lũy của các cấu hình rút gọn. Chỉ 35 mã có sai lệch trong mười nhóm này. Chưa kiểm tra đồng thời toàn bộ ứng dụng hoặc mọi dạng lỗi trên từng quan hệ.
+
+[Dữ liệu phát lại](ticket-combined-runtime.json) · [Thống kê tám cặp và SHA-256](ticket-database-summary.json)
+
+Giữ ZIP với tên NetPolGuard-<artifact>.zip ở thư mục gốc, giải nén vào thư mục mang tên artifact cạnh kho mã. Đối chiếu 16 cặp cũ theo phần trước. Tạo hai tệp mới bằng PowerShell.
+
+```powershell
+$dirs = Get-ChildItem ../ticket-dbgroup-*-50708995797-1 -Directory | Sort-Object Name | Select-Object -ExpandProperty FullName
+python -m scripts.replay_ticket_groups combined-new.json @dirs ../ticket-group-8-50706332393-1 ../ticket-group-10-50705184278-1
+python -m scripts.ticket_database_summary combined-new.json ../.. summary-new.json
+```
