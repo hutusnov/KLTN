@@ -408,3 +408,16 @@ Các trung vị dưới đây tính trên sáu công việc hoàn tất của [�
 Các bước từ gửi cấu hình đến đo hai chiến lược nằm trong thời gian thực nghiệm. Ảnh container có thể được tải ngay khi gửi cấu hình. Không cộng các trung vị để suy ra tổng. Con số 573 giây mô tả một công việc thí nghiệm có cả hai lệnh, chưa phải thời gian một yêu cầu hợp nhất chỉ chạy một chiến lược. Lượt không tải được ảnh kéo dài 341 giây, được báo cáo riêng.
 
 [Nhật ký thời gian](ticket-ci-jobs.json) trích từ GitHub Actions API tại đường dẫn repos/hutusnov/KLTN/actions/runs/{run_id}/attempts/{run_attempt}/jobs. Ở lần thử thứ hai chỉ giữ price-equivalent vì hai ca khác không chạy lại. Mốc GitHub có độ phân giải một giây. Các khoảng nhỏ trong bước thực nghiệm lấy từ commands.jsonl, synthetic.time.json, confirmation.time.json và stageSeconds trong evidence.json. Chạy `python -m scripts.ticket_ci_stages raw stages-new.json` với cùng bảy ZIP để đối chiếu [kết quả](ticket-ci-stages.json).
+
+### Kế hoạch kiểm tra phần TAM còn thiếu
+
+Trong 16 cặp ở trên, 189/216 quan hệ chưa được thăm dò (132 cho phép, 57 từ chối). [Danh sách theo đích](ticket-pending.csv) chia 61 đích còn thiếu thành 10 nhóm. Mỗi đích đi cùng mọi nguồn đã khai báo cho đích đó trong TAM. Vì vậy 201 dòng gồm 189 quan hệ cần kiểm tra (`pending`) và 12 quan hệ đã có trong 16 cặp (`repeat`). Chỉ tính một lần mỗi mã quan hệ khi tổng hợp độ bao phủ.
+
+Thuật toán xét đích cần nhiều thành phần nhất trước, sau đó ưu tiên nhóm cần bổ sung ít thành phần nhất. Giới hạn 15 Deployment mỗi nhóm gồm cả witness, outsider và sentinel, chưa tính Pod thăm dò. Đây là kế hoạch cho các điểm cuối rút gọn. Chưa chạy 10 nhóm này, chưa xác nhận kết nối của ứng dụng Train Ticket đầy đủ. Việc giữ đủ nguồn theo TAM cũng chưa bảo đảm giữ đủ phụ thuộc nghiệp vụ.
+
+Tạo lại danh sách từ `ticket-coverage.json` sau khi phát lại 16 cặp bằng lệnh dưới đây với đường dẫn đầu ra mới.
+
+```powershell
+python -m scripts.ticket_pending ticket-pending-check.csv
+python -m unittest discover -s tests -p test_ticket_pending.py
+```
