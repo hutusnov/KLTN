@@ -211,3 +211,23 @@ Nếu chỉ thử từ A, kết nối thành công sẽ che mất lỗi của B.
 Trong [kết quả phát lại](multinode-source-pair.json), tổng cấp cao nhất chỉ gồm năm lượt toàn ma trận với 20 phép thử chính và 100 đối chứng. Hai bản ghi s2 lồng trong blocked và open bổ sung 8 phép thử chính và 40 đối chứng. Toàn đợt có 7 mã lượt khác nhau, 28 phép thử chính và 140 đối chứng. Khi so sánh chỉ lấy hai ca ghép cặp, mỗi chiến lược có 8 phép thử chính và 40 đối chứng. Thời gian tính từ lúc gọi đến lúc kết thúc từng lệnh trong tệp *-guard-command.json và *-probe.json. Không gộp với các cặp EC2.
 
 Để tái lập, bật one_source và guard trong placement-kind, tắt các tùy chọn khác. ZIP placement-50638240547-1 có SHA-256 53ac66beb653ae16b0ea39cd7ca12c6132b91fc2354e93e4534c06b164701d21. Sau khi giải nén vào evidence, dùng lệnh phát lại ở trên với tên đầu ra mới.
+
+### Vị trí dịch vụ và cơ sở dữ liệu Train Ticket
+
+[Lượt 50839649574](https://github.com/hutusnov/KLTN/actions/runs/50839649574) tại 49434540 dùng hai cụm kind riêng, mỗi cụm một nút điều khiển và ba nút thực thi, Kubernetes 1.33.0, Cilium 1.18.3. Các nút trong mỗi cụm dùng chung một máy chủ. Có bốn Pod ứng dụng (config, station và hai MongoDB), ba Pod hỗ trợ và 21 Pod hệ thống. Mỗi Deployment ứng dụng có một bản sao. Thời hạn 1 giây, một lần thử mỗi cặp, chờ sẵn sàng tối đa 240 giây.
+
+Giữ nguồn ts-config-service và Pod thăm dò của nó trên worker, giữ station và cơ sở dữ liệu của station trên worker3. Chỉ thay đổi nút đặt ts-config-mongo giữa hai cấu hình. Cùng một thay đổi bộ chọn nguồn làm mất quyền truy cập MongoDB qua TCP 27017. Mỗi bố trí đo một cặp, toàn ma trận trước.
+
+| Nút đặt MongoDB | Toàn ma trận (6 quan hệ, 4 Pod thăm dò) | S2 (2 quan hệ, 3 Pod thăm dò) | Kết quả chung |
+|---|---:|---:|---|
+| worker, cùng nguồn | 47,73 giây | 30,02 giây | r023 thiếu quyền |
+| worker2, khác nguồn | 54,50 giây | 36,04 giây | r023 thiếu quyền |
+
+[Phát lại theo UID](ticket-placement.json) kiểm tra vị trí và danh tính Cilium của Pod nguồn và Pod thăm dò, UID đích, mẫu kết nối và trạng thái thu hồi. Cả hai bố trí kết nối được khi mở, ở chính sách nền và sau khôi phục. S2 chọn r023 và r162. Không có sai lệch khác trong sáu quan hệ theo toàn ma trận. Đây là kiểm chứng chức năng bổ sung, không dùng chênh lệch giữa hai máy chạy để suy ra độ trễ liên nút, không gộp với EC2 hoặc 34 cặp đơn nút.
+
+Với hai ZIP theo tên trong tệp kết quả, chạy từ gốc kho mã và dùng tệp đầu ra mới.
+
+```powershell
+python -m scripts.replay_ticket_placement ../.. placement-new.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-placement.json placement-new.json
+```

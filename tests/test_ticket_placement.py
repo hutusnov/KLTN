@@ -22,3 +22,22 @@ class PlacementTests(unittest.TestCase):
     def test_single_node_guard_remains(self):
         self.assertEqual(TicketTrial.expected_nodes, ("npg-synthetic-control-plane",))
         self.assertEqual(len(PlacementTrial.expected_nodes), 4)
+
+    def test_wrong_worker_and_identity_are_rejected(self):
+        from scripts.replay_ticket_placement import route
+        source = dict(node=WORKER, uid="src")
+        probe = dict(node=WORKER, uid="probe", name="pod")
+        target = dict(node=WORKER+"2", uid="dst")
+        nodes = [dict(node=WORKER, endpoints=[dict(podUID="src", identity=1), dict(podUID="probe", identity=1)]),
+                 dict(node=WORKER+"2", endpoints=[dict(podUID="dst", identity=2)])]
+        sample = dict(source="ts-config-service", destination="ts-config-mongo", sourcePod="probe",
+                      destinationPod="dst", port=27017, protocol="TCP", outcome="policy-denied")
+        ev = dict(originalInventory={"ts-config-service": [source], "ts-config-mongo": [target]},
+                  sourceInventory={"ts-config-service": [probe]}, samples=[sample],
+                  sourceMapping=[dict(originalUID="src", probeName="pod")], barrierBefore=nodes, barrierAfter=nodes)
+        self.assertEqual(route(ev, "config-cross", "reference")["destinationNode"], WORKER+"2")
+        with self.assertRaisesRegex(ValueError, "Placement"):
+            route(ev, "config-same", "reference")
+        nodes[0]["endpoints"][1]["identity"] = 3
+        with self.assertRaisesRegex(ValueError, "Probe identity"):
+            route(ev, "config-cross", "reference")

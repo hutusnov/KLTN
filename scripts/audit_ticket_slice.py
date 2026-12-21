@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 from scripts.replay_synthetic_lab import replay
-from scripts.run_ticket_slice import CONFIG, WEB, FARES, check, inputs, read, save
+from scripts.run_ticket_slice import PLACEMENT, PlacementTrial, CONFIG, WEB, FARES, check, inputs, read, save
 
 
 def audit(root, case):
@@ -12,7 +12,13 @@ def audit(root, case):
     cluster = read(root / "cluster.json")
     version = cluster["server"]["serverVersion"]["gitVersion"]
     image = cluster["cilium"]["spec"]["template"]["spec"]["containers"][0]["image"]
-    check(version == "v1.33.0" and len(cluster["nodes"]["items"]) == 1 and ":v1.18.3@" in image, image)
+    nodes = cluster["nodes"]["items"]
+    if case in PLACEMENT:
+        check(sorted(n["metadata"]["name"] for n in nodes) == sorted(PlacementTrial.expected_nodes)
+              and cluster["cilium"]["status"]["numberReady"] == 4, "Placement cluster")
+    else:
+        check(len(nodes) == 1, "Single node expected")
+    check(version == "v1.33.0" and ":v1.18.3@" in image, image)
     result = replay(root, "single", "ticket-" + case)
     expected_drift = {k: v for k, v in inputs(case)["static_labels"].items() if v != "match"}
     check(not result["staticVsFull"] and result["referenceDrift"] == result["selectedDrift"]

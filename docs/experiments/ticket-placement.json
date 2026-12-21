@@ -1,0 +1,246 @@
+{
+  "config-same": {
+    "commit": "49434540d435dc45a1870553633b1778cd25e14e",
+    "case": "config-same",
+    "first": "reference",
+    "started": 1797868713.101513,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 134.14633819600002,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "baseline": {
+        "seconds": 46.24259461099996,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "reference": {
+        "seconds": 47.729023478000045,
+        "exitCode": 1,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "selected": {
+        "seconds": 30.024885101999985,
+        "exitCode": 1,
+        "attempts": 2,
+        "probePods": 3
+      },
+      "restore": {
+        "seconds": 45.727961418999996,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      }
+    },
+    "selected": [
+      "r023",
+      "r162"
+    ],
+    "comparison": {
+      "fullAttempts": 6,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r023": "under-permission"
+      },
+      "selectedDrift": {
+        "r023": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r089",
+        "r163",
+        "r199",
+        "r200"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "archive": "NetPolGuard-ticket-config-same-50839649574-1.zip",
+    "sha256": "f519ff10ad05436238cb40b953233fa855cb2725bf0805f0e3317c8d778ca826",
+    "routes": {
+      "open": {
+        "source": "e38e6438-4d5d-4bd9-90a7-d22a52fd49b6",
+        "probe": "80cde136-bf9b-4ec5-a596-85cef52e0866",
+        "destination": "8f98e0da-a1dd-4002-af5c-8c3f4f90ccb8",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker",
+        "sourceIdentity": 1567,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "e38e6438-4d5d-4bd9-90a7-d22a52fd49b6",
+        "probe": "5f3b99cc-f7d7-4a33-a4dd-12158d75d245",
+        "destination": "8f98e0da-a1dd-4002-af5c-8c3f4f90ccb8",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker",
+        "sourceIdentity": 1567,
+        "outcome": "connected"
+      },
+      "reference": {
+        "source": "e38e6438-4d5d-4bd9-90a7-d22a52fd49b6",
+        "probe": "61c9b6c6-398d-48d6-a3b4-75a6719e0bbf",
+        "destination": "8f98e0da-a1dd-4002-af5c-8c3f4f90ccb8",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker",
+        "sourceIdentity": 1567,
+        "outcome": "policy-denied"
+      },
+      "selected": {
+        "source": "e38e6438-4d5d-4bd9-90a7-d22a52fd49b6",
+        "probe": "eadab092-eac0-4577-b40d-ac8a1ee28452",
+        "destination": "8f98e0da-a1dd-4002-af5c-8c3f4f90ccb8",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker",
+        "sourceIdentity": 1567,
+        "outcome": "policy-denied"
+      },
+      "restore": {
+        "source": "e38e6438-4d5d-4bd9-90a7-d22a52fd49b6",
+        "probe": "c87ec93d-1709-47c4-bfea-31c4a9ad5169",
+        "destination": "8f98e0da-a1dd-4002-af5c-8c3f4f90ccb8",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker",
+        "sourceIdentity": 1567,
+        "outcome": "connected"
+      }
+    }
+  },
+  "config-cross": {
+    "commit": "49434540d435dc45a1870553633b1778cd25e14e",
+    "case": "config-cross",
+    "first": "reference",
+    "started": 1797868664.7890174,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 147.02501972099998,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "baseline": {
+        "seconds": 54.085481998000034,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "reference": {
+        "seconds": 54.499988305000045,
+        "exitCode": 1,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "selected": {
+        "seconds": 36.040759969999954,
+        "exitCode": 1,
+        "attempts": 2,
+        "probePods": 3
+      },
+      "restore": {
+        "seconds": 54.454803411,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      }
+    },
+    "selected": [
+      "r023",
+      "r162"
+    ],
+    "comparison": {
+      "fullAttempts": 6,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r023": "under-permission"
+      },
+      "selectedDrift": {
+        "r023": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r089",
+        "r163",
+        "r199",
+        "r200"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "archive": "NetPolGuard-ticket-config-cross-50839649574-1.zip",
+    "sha256": "28f2cbaa1201dc29017d1e3f02c7cbc532e185fd817a076bc6ead76787c03048",
+    "routes": {
+      "open": {
+        "source": "904237fd-23e8-4741-9e12-fe6e3b8755ea",
+        "probe": "a2ce07b5-639c-4b46-bb87-26b5e0937c66",
+        "destination": "f54d313e-dc03-4412-b3eb-681408182b8f",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker2",
+        "sourceIdentity": 31746,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "904237fd-23e8-4741-9e12-fe6e3b8755ea",
+        "probe": "be0842c0-9e0b-4dfb-8e2d-3e5b65e75529",
+        "destination": "f54d313e-dc03-4412-b3eb-681408182b8f",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker2",
+        "sourceIdentity": 31746,
+        "outcome": "connected"
+      },
+      "reference": {
+        "source": "904237fd-23e8-4741-9e12-fe6e3b8755ea",
+        "probe": "c295cf95-5bf0-4ee8-9012-7f401a18cbdf",
+        "destination": "f54d313e-dc03-4412-b3eb-681408182b8f",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker2",
+        "sourceIdentity": 31746,
+        "outcome": "policy-denied"
+      },
+      "selected": {
+        "source": "904237fd-23e8-4741-9e12-fe6e3b8755ea",
+        "probe": "e1e12edd-3d5f-4c9d-adf0-992eae133925",
+        "destination": "f54d313e-dc03-4412-b3eb-681408182b8f",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker2",
+        "sourceIdentity": 31746,
+        "outcome": "policy-denied"
+      },
+      "restore": {
+        "source": "904237fd-23e8-4741-9e12-fe6e3b8755ea",
+        "probe": "1f97edd2-733a-4f75-9065-fa1a3bb124b8",
+        "destination": "f54d313e-dc03-4412-b3eb-681408182b8f",
+        "sourceNode": "npg-synthetic-worker",
+        "destinationNode": "npg-synthetic-worker2",
+        "sourceIdentity": 31746,
+        "outcome": "connected"
+      }
+    }
+  }
+}
