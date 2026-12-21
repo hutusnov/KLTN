@@ -24,9 +24,11 @@ def audit(root):
     evidence = read(root / "absent/evidence.json")
     report = read(root / "absent/report.json")
     check(absent["result"] == report and absent["code"] == report["orchestration"]["exitCode"] == 3
-          and report["status"] == "inconclusive" and report["summary"]["inconclusive"] == 3
+          and report["status"] == "inconclusive" and report["summary"]["untested"] == 3
+          and report["summary"]["inconclusive"] == 0 and report["summary"]["totalRelations"] == 3
           and not report["runtimeExecuted"] and not report["summary"]["attemptCount"], "Readiness")
-    check(evidence["status"] == "failed" and not evidence.get("samples") and evidence["waits"]
+    check(evidence["status"] == "failed" and evidence["error"] == "workload-readiness timed out: No pods found for frontend"
+          and not evidence.get("samples") and evidence["waits"]
           and all(w["stage"] == "workload-readiness" and not w["ready"] for w in evidence["waits"]),
           "Expected failed workload readiness")
     return dict(invalidSeconds=bad["seconds"], absentSeconds=absent["seconds"], error=evidence["error"])
