@@ -174,6 +174,12 @@ def score_frozen(before, after, target, rows):
               and set(labels.values()) <= {"match", "over-permission", "under-permission"}
               and {k: v for k, v in labels.items() if v != "match"} == rows[stage]["drift"],
               "Inconsistent classifications")
+        code = report.get("exitCode")
+        check(type(code) is int and code == int(bool(rows[stage]["drift"]))
+              and type(report.get("orchestration", {}).get("exitCode")) is int,
+              "Inconsistent probe status: " + stage)
+        check(isinstance(report.get("runId"), str) and report["runId"].strip(),
+              "Missing measurement ID: " + stage)
     check(target in rows["reference"]["drift"] and before["tamSha256"] == after["tamSha256"]
           and before["runId"] != after["runId"] and
           {r["relationId"] for r in before["relations"]} == {r["relationId"] for r in after["relations"]},

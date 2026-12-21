@@ -42,6 +42,13 @@ class FrozenOutcome(unittest.TestCase):
         self.assertTrue(score["acceptedWithinTam"])
         self.assertEqual(score["outsideTam"], dict(persistent=["y"], introduced=["z"], resolved=["x"]))
 
+    def test_inconsistent_exit_or_empty_run_is_rejected(self):
+        for drift, code in (({}, 1), ({"b": "under-permission"}, 0), ({}, False)):
+            with self.subTest(code=code, drift=drift), self.assertRaises(ValueError):
+                self.score(drift, exitCode=code, orchestration=dict(exitCode=code))
+        with self.assertRaises(ValueError):
+            self.score({}, runId="")
+
     def test_unusable_input(self):
         for change in (dict(runtimeStatus="failed"), dict(tamSha256="other"), dict(runId="before"),
                        dict(strategy="change-aware"), dict(relations=[])):
