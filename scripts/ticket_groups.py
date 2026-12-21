@@ -22,7 +22,8 @@ def build(number):
     check_subset(full, tam)
     files = inputs("config")
     ns = files["opened"]["items"][0]
-    objects = [x for x in read(SOURCE / "app.json")["items"] if x["metadata"]["name"] in names]
+    objects = [x for x in read(SOURCE / "app.json")["items"] if x["metadata"]["name"] in names
+               or (x["kind"] == "Service" and "ts-ui-dashboard" in names)]
     controls = read(SOURCE / "control-policies.json")["items"]
     sentinel, = [x for x in controls if x["metadata"]["name"] == "npg-sentinel-ingress"]
     policies = [p for p in read(SOURCE / "baseline.json")["items"]

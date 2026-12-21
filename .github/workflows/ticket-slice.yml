@@ -93,6 +93,7 @@ jobs:
         run: |
           kubectl --context kind-npg-synthetic get pods -A -o wide > evidence/pods.txt || true
           kubectl --context kind-npg-synthetic get events -A > evidence/events.txt || true
+          kubectl --context kind-npg-synthetic -n kltn-s4-train-ticket logs deploy/ts-ui-dashboard --previous --tail=20 > evidence/dashboard-previous.txt 2>&1 || true
           kind delete cluster --name npg-synthetic
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

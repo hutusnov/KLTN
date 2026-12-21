@@ -37,3 +37,15 @@ class GroupTests(unittest.TestCase):
     def test_unknown_batch(self):
         with self.assertRaisesRegex(Exception, "Unknown batch"):
             build(11)
+
+    def test_overlap_excluded_from_new_coverage(self):
+        from scripts.replay_ticket_groups import coverage
+        result = coverage({"a"}, [("one", {"a", "b"}), ("two", {"b", "c"})], set("abcd"))
+        self.assertEqual(result["combined"], 3)
+        self.assertEqual(result["added"], ["b", "c"])
+        self.assertEqual(result["missing"], ["d"])
+
+    def test_repeated_batch_rejected(self):
+        from scripts.replay_ticket_groups import coverage
+        with self.assertRaisesRegex(Exception, "Duplicate batch"):
+            coverage(set(), [("one", {"a"}), ("one", {"a"})], {"a"})
