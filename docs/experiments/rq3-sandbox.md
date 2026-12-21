@@ -138,3 +138,19 @@ Lệnh phát lại từ hai thư mục đã giải nén với PYTHONPATH gồm s
 python -m scripts.tea_patch_trial ../checked-tea-50500956968-tea/trial
 python -m scripts.tea_patch_trial ../catalogpatch-50516726071-shop/trial --catalog
 ```
+
+## Cách đọc kết quả của đề xuất đã khóa
+
+Sau khi đối chiếu biên nhận API, toàn bộ phép đo và bước khôi phục, chương trình ghi `repairOutcome` trong `verified.json` của lượt dùng `--frozen-method`. Một lượt thu thập bằng chứng thành công vẫn có thể ghi nhận bản vá không đạt. Khi báo cáo cần đọc các trường sau.
+
+| Trường | Ý nghĩa |
+|---|---|
+| targetFixed | Quan hệ mục tiêu đã khớp TAM sau sửa |
+| unresolved | Các quan hệ sai trước khi sửa và vẫn sai sau sửa |
+| newDrift | Các quan hệ trước đó khớp TAM nhưng sai sau sửa |
+| acceptedWithinTam | Mục tiêu đã khớp, không có sai lệch mới và toàn bộ TAM đã khớp |
+| outsideTam | Các sai lệch so với phép đo nền ngoài TAM, tách thành còn tồn tại, mới phát sinh và đã khôi phục |
+
+Nếu có hai quan hệ thiếu quyền và bản vá chỉ sửa quan hệ mục tiêu, `targetFixed` là true nhưng `acceptedWithinTam` là false. Khi thiếu bằng chứng, không tự gán kết quả đạt hoặc suy ra nguyên nhân do bản vá. Giữ lần thử trong danh sách được giao, ghi bước bị gián đoạn và không tính vào tử số thành công. Đánh giá trên TAM chưa đủ để quyết định triển khai. Người rà soát cần xem riêng thay đổi ngoài TAM.
+
+[Kiểm thử cách chấm](../../tests/test_frozen_outcome.py) dùng dữ liệu mô phỏng, không bổ sung ca thực nghiệm. Hai bộ dữ liệu theo quy tắc trước đây vẫn dùng định dạng gốc.

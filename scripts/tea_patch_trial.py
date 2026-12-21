@@ -163,6 +163,31 @@ class FrozenTrial(TeaTrial):
             self.pending_policy = None
 
 
+def score_frozen(before, after, target, rows):
+    """Score complete observations even when an admitted proposal failed to repair intent."""
+    from netpolguard.remediation.verify import verdict
+
+    for stage, report in (("reference", before), ("fixed", after)):
+        rels = report["relations"]
+        labels = {r["relationId"]: r["classification"] for r in rels}
+        check(len(labels) == len(rels) == report["summary"]["totalRelations"]
+              and set(labels.values()) <= {"match", "over-permission", "under-permission"}
+              and {k: v for k, v in labels.items() if v != "match"} == rows[stage]["drift"],
+              "Inconsistent classifications")
+    check(target in rows["reference"]["drift"] and before["tamSha256"] == after["tamSha256"]
+          and before["runId"] != after["runId"] and
+          {r["relationId"] for r in before["relations"]} == {r["relationId"] for r in after["relations"]},
+          "Unpaired observations")
+    score = verdict(before, after, target)
+    check(score["completeEvidence"], "Incomplete measurement")
+    score["acceptedWithinTam"] = score["allIntentRestored"] and score["targetFixed"] and not score["newDrift"]
+    score["unresolved"] = sorted(set(rows["reference"]["drift"]) & set(rows["fixed"]["drift"]))
+    prior, post = (set(rows[s]["drift"]) for s in ("reference-extra", "fixed-extra"))
+    score["outsideTam"] = dict(persistent=sorted(prior & post), introduced=sorted(post - prior),
+                               resolved=sorted(prior - post))
+    return score
+
+
 def replay(root, catalog=False, method=None):
     files, sequence = prepare(catalog)
     check((root / "frozen.json").exists() == bool(method), "Incorrect replay mode")
@@ -189,9 +214,12 @@ def replay(root, catalog=False, method=None):
         identity = (inv["originalInventory"], inv["controlInventory"], inv["policySnapshot"]["namespaceLabels"])
         group = step["tam"]
         check(inventories.setdefault(group, identity) == identity, "Inventory changed")
+        check(set(labels.values()) <= {"match", "over-permission", "under-permission"}
+              and set(labels) == {r["id"] for r in files[step["tam"]]["relations"]},
+              "Incomplete full-matrix coverage: " + name)
         if name in ("reference", "rollback"):
             check(labels == files["static_labels"], "Expected original faults")
-        elif name != "fixed-extra" and name != "reference-extra":
+        elif name not in ("fixed-extra", "reference-extra") and not (method and name == "fixed"):
             check(set(labels.values()) == {"match"}, name)
         rows[name] = dict(runId=run, attempts=count, relations=len(labels),
                           drift={k: v for k, v in labels.items() if v != "match"},
@@ -207,6 +235,10 @@ def replay(root, catalog=False, method=None):
         result.update(method="frozen-" + method, proposalDigest=digest(read(root / "frozen.json")),
                       stagedSnapshot=digest(files["patched"]), newInference=False)
     verify_policy_series(snapshots, proposal, result.get("apiAcceptance"))
+    if method:
+        result["repairOutcome"] = score_frozen(
+            read(root / "reference/synthetic/report.json"), read(root / "fixed/synthetic/report.json"),
+            proposal["targetRelationId"], rows)
     return result
 
 
