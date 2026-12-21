@@ -111,6 +111,9 @@ def fare_inputs(case):
 
 
 def inputs(case):
+    if case in {f"dbgroup-{i}" for i in (1, 2, 3, 4, 5, 6, 7, 9)}:
+        from scripts.ticket_groups import supported
+        return supported(int(case[8:]))
     if case in {f"group-{i}" for i in range(1, 11)}:
         from scripts.ticket_groups import build
         return build(int(case[6:]))[0]

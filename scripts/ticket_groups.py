@@ -10,6 +10,37 @@ from scripts.ticket_projection import check_subset, predict
 from scripts.run_ticket_slice import inputs, plan_relations, save, steps
 
 
+def supported(number):
+    check(number in (1, 2, 3, 4, 5, 6, 7, 9), "Unknown supported group")
+    files, _, drift = build(number)
+    objects = read(SOURCE / "app.json")["items"]
+    base = read(SOURCE / "baseline.json")["items"]
+    deployed = {x["metadata"]["name"] for x in files["opened"]["items"] if x["kind"] == "Deployment"}
+    candidates = {name[:-8] + "-mongo" for name in deployed if name.endswith("-service")} - deployed
+    extra = [x for x in objects if x["kind"] == "Deployment" and x["metadata"]["name"] in candidates]
+    names = {x["metadata"]["name"] for x in extra}
+    policies = [p for p in base if p["metadata"]["name"] in {"app-" + n for n in names}]
+    check(names and len(names) == len(policies), "Missing database policies")
+    for stage in ("opened", "before", "after"):
+        items = deepcopy(files[stage]["items"])
+        files[stage]["items"] = items
+        items.extend(deepcopy(extra))
+        if stage != "opened":
+            items.extend(deepcopy(policies))
+        for obj in items:
+            if obj["kind"] != "Deployment" or obj["metadata"]["name"] in SUPPORT:
+                continue
+            container, = obj["spec"]["template"]["spec"]["containers"]
+            req = container["resources"]["requests"]
+            req["cpu"] = {"100m": "35m", "50m": "25m"}[req["cpu"]]
+    tam = files["tam"]
+    updated = plan_relations(tam, files["before"]["items"], files["after"]["items"], tam)
+    check(updated["selected"] == files["plan"]["selected"] and drift.keys() <= set(updated["selected"]),
+          "Plan changed with database support")
+    files["plan"] = updated
+    return files
+
+
 def build(number):
     full = read(SOURCE / "tam.json")
     rows = [r for r in plan(full, read(DOCS / "ticket-coverage.json")) if r[0] == number]

@@ -49,3 +49,23 @@ class GroupTests(unittest.TestCase):
         from scripts.replay_ticket_groups import coverage
         with self.assertRaisesRegex(Exception, "Duplicate batch"):
             coverage(set(), [("one", {"a"}), ("one", {"a"})], {"a"})
+
+    def test_database_support_preserves_matrix_and_policy(self):
+        from scripts.run_ticket_slice import inputs
+        for n in (1, 2, 3, 4, 5, 6, 7, 9):
+            original = inputs(f"group-{n}")
+            updated = inputs(f"dbgroup-{n}")
+            for key in ("tam", "open_tam", "static_labels", "controls"):
+                self.assertEqual(original[key], updated[key])
+            self.assertEqual(original["plan"]["selected"], updated["plan"]["selected"])
+            for stage in ("opened", "before", "after"):
+                old = original[stage]["items"]
+                new = updated[stage]["items"]
+                for obj in old:
+                    if obj["kind"] == "Deployment":
+                        req = obj["spec"]["template"]["spec"]["containers"][0]["resources"]["requests"]
+                        req["cpu"] = {"100m": "35m", "50m": "25m"}.get(req["cpu"], req["cpu"])
+                self.assertEqual(old, new[:len(old)])
+                self.assertTrue(len(new) > len(old))
+                self.assertTrue(all(x["metadata"]["name"].endswith("-mongo") for x in new[len(old):]))
+            self.assertEqual(len(list(steps(updated))), 5)

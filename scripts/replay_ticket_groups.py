@@ -28,13 +28,14 @@ def replay(folders):
     for folder in folders:
         root = folder / "trial"
         name = read(root / "run.json")["case"]
-        check(name in expected, "Unexpected case")
+        key = name.removeprefix("db")
+        check(key in expected, "Unexpected case")
         row = audit(root, name)
-        static = expected[name]
+        static = expected[key]
         ids = {r["id"] for r in read(root / "tam.json")["relations"]}
         check(len(ids) == static["relations"] and row["selected"] == static["selected"]
               and row["comparison"]["referenceDrift"] == static["predicted"], "Static comparison")
-        groups.append((name, ids))
+        groups.append((key, ids))
         trials.append(dict(artifact=folder.name, **row))
     return dict(coverage=coverage(old, groups, total), trials=trials)
 
