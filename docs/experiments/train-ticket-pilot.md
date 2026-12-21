@@ -421,3 +421,20 @@ Tạo lại danh sách từ `ticket-coverage.json` sau khi phát lại 16 cặp 
 python -m scripts.ticket_pending ticket-pending-check.csv
 python -m unittest discover -s tests -p test_ticket_pending.py
 ```
+
+### Đối chiếu tĩnh trước khi chạy 10 nhóm
+
+Mỗi nhóm giữ nguyên Deployment, Service và chính sách nền tương ứng từ bộ đã cố định. Khi hai đầu của một quan hệ cùng có mặt, nhóm giữ cả quan hệ đó dù đích đã được phân cho nhóm khác. Vì vậy 201 dòng phân công trở thành 337 lượt quan hệ trên 10 TAM, tương ứng 204 mã khác nhau. Hợp với 27 mã đã thử trước đây bao phủ 216 mã về mặt thiết kế.
+
+Mỗi nhóm thay đổi một chính sách. Nhóm lẻ xóa toàn bộ quy tắc cho phép lưu lượng vào một đích nhưng vẫn giữ loại Ingress. Nhóm chẵn thêm nguồn npg-outsider vào quy tắc hiện có. Chọn đích có nhiều quan hệ chưa thử nhất theo chiều tương ứng, nếu bằng nhau thì chọn theo tên tăng dần. Đây là mẫu có chủ đích, thiên về đích nhiều nguồn.
+
+[Đối chiếu NP-Guard](ticket-groups.json) cho thấy cấu hình mở và cấu hình nền từng nhóm khớp kỳ vọng tĩnh. Với từng thay đổi, tập mã và chiều sai lệch dự đoán trùng với khi áp dụng cùng thay đổi lên bộ đầy đủ trong phạm vi TAM. Có 30 dự đoán thiếu quyền và 5 thừa quyền. S2 chọn 44 trong 337 lượt quan hệ, chứa đủ 35 dự đoán. Số lượt chọn chưa gồm đối chứng, thử lại hoặc xác nhận. Chưa thể suy ra độ chính xác RQ1 hoặc thời gian tiết kiệm RQ2. Cần kiểm tra riêng khả năng sẵn sàng của các dịch vụ khi thiếu phụ thuộc ngoài nhóm.
+
+Tạo lại trong thư mục mới bằng bản netpolicy có SHA-256 ghi trong tệp kết quả.
+
+```powershell
+python -m scripts.ticket_groups $binary ticket-groups-new
+python -m unittest discover -s tests -p test_ticket_groups.py
+```
+
+Gói đối chiếu cục bộ `NetPolGuard-Ticket-Groups-6280744d.zip` có SHA-256 `ac92b4792faf1301ec55eb1fce6384a3626ac74170523c8b0f648a7c14755441`. Mỗi thư mục số chứa TAM, cấu hình trước và sau thay đổi, kế hoạch S2 và trình tự kiểm thử. Các thư mục theo mã băm chứa đầu vào và kết quả NP-Guard.
