@@ -196,3 +196,11 @@ Trường hợp thiếu ứng dụng giới hạn chờ năm giây, kiểm tra m
 [Lượt đầu 50699029805](https://github.com/hutusnov/KLTN/actions/runs/50699029805) bị loại vì mã kiểm tra nhầm trạng thái chung chưa thể kết luận với trạng thái từng quan hệ chưa đo. Cả ba công việc dừng trước triển khai. Gói dữ liệu giữ riêng các lượt này.
 
 Giải nén NetPolGuard-E3-50699326478.zip, SHA-256 `2601346ea98e9d0719b70a4248edc6f3646d37ddeb39558af01d5eff2ebeccc7`, vào thư mục raw và giữ nguyên sáu ZIP con cùng tệp thời gian GitHub. Đặt PYTHONPATH gồm src và thư mục gốc rồi chạy `python -m scripts.replay_e3_series raw e3-new.json`. Đối chiếu với [bảng kết quả](e3-series.json).
+
+## Điều kiện công bố kết quả kiểm thử hồi quy
+
+Trạng thái thành công chỉ áp dụng cho bộ `examples/runtime` ở phiên bản được kiểm tra. Ví dụ, với ca cố ý chặn frontend, mã 1 và kết quả thiếu quyền là hành vi mong đợi của công cụ. Việc bộ thử đạt không cho biết mọi chính sách ứng dụng khác trong PR đều phù hợp với TAM.
+
+Trước khi công bố thành công, bộ điều phối đọc TAM tham chiếu từ bản mã điều phối. Với từng bước nền, chặn nhầm, mở nhầm và khôi phục, chương trình [dựng lại OAM](../../src/netpolguard/runtime/audit.py) từ danh sách Pod, mẫu kết nối và đối chứng, kiểm tra thu hồi Pod thăm dò, rồi tính lại báo cáo. [Cổng PR](../../scripts/pr_gate.py) yêu cầu bốn mã lượt đo khác nhau, mã thoát lần lượt 0, 1, 1, 0 và bản xuất chứa đủ bốn tệp evidence.json trùng với dữ liệu đã đối chiếu. Các điều kiện về phiên bản PR và dọn hạ tầng vẫn được giữ nguyên.
+
+Phát lại ngoại tuyến ba bộ thử của [phiên 50699326478](https://github.com/hutusnov/KLTN/actions/runs/50699326478) cho cùng kết quả trên 216 lần thử chính. [Kiểm thử tích hợp](../../tests/test_gate_integration.py) xác nhận cổng từ chối khi mất một mẫu dù gói xuất đã được đóng lại, khi gói thiếu tệp mẫu hoặc khi thay kết quả sau khôi phục bằng lượt nền. Phép phát lại kiểm tra tính nhất quán nội bộ của dữ liệu. Chưa kiểm chứng việc công bố trạng thái lên PR thật bằng phiên bản này.

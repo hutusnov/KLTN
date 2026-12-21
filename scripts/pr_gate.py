@@ -127,9 +127,14 @@ def replay_suite(evidence):
 
         expected = load_document(Path(__file__).resolve().parents[1] / 'examples/runtime/tam.yaml')
         runtime = evidence / 'evidence' / 'runtime'
-        return all(replay_case(runtime / name, expected)
-                   for name in ('baseline', 'blocked', 'open', 'restored'))
-    except (ImportError, KeyError, OSError, TypeError, ValueError, AttributeError):
+        stages = ('baseline', 'blocked', 'open', 'restored')
+        if not all(replay_case(runtime / name, expected) for name in stages):
+            return False
+        from netpolguard.runtime.audit import replay
+        runs = [replay(expected, runtime / name) for name in stages]
+        return (len({r['runId'] for r in runs}) == len(stages)
+                and [r['exitCode'] for r in runs] == [0, 1, 1, 0])
+    except (ImportError, KeyError, OSError, TypeError, ValueError, AttributeError, IndexError):
         return False
 
 
@@ -140,7 +145,7 @@ def archive_matches(evidence):
     required = {'runtime/verification.json'} | {
         f'runtime/{case}/{name}.json'
         for case in ('baseline', 'blocked', 'open', 'restored')
-        for name in ('tam', 'oam', 'report')
+        for name in ('tam', 'oam', 'report', 'evidence')
     }
     try:
         verification = read(evidence / 'evidence/runtime/verification.json')
@@ -195,7 +200,7 @@ def decision(outcome, current_sha, metadata, evidence):
             return 'failure', 'Missing controller policy recovery evidence'
         if summary['suiteAccepted']:
             if not replay_suite(evidence):
-                return 'failure', 'Missing or inconsistent TAM/OAM evidence for the runtime suite'
+                return 'failure', 'Missing or inconsistent raw samples, TAM or OAM for the runtime suite'
             if not archive_matches(evidence):
                 return 'failure', 'Retained archive missing or inconsistent with the runtime evidence'
             return 'success', 'examples/runtime regression cases passed; other application policies not assessed'

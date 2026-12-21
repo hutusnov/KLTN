@@ -19,37 +19,50 @@ def save(path, data):
 
 
 def endpoint(app, number):
-    return dict(namespace="kltn-s2", pod=f"{app}-{number}", uid=f"test-{number}",
+    return dict(namespace="kltn-s2", name=f"{app}-{number}", uid=f"test-{number}",
                 node="test-node", ip=f"192.0.2.{number}", labels={"app": app})
 
 
 def fixture(folder, case, tam):
     folder.mkdir()
-    plan, attempts = [], []
+    from fixture_controls import attach_controls
+    from netpolguard.runtime.runner import to_oam
+
+    probes, samples, cleanup = {}, [], []
+    targets = [endpoint("api", n) for n in (10, 11)]
     for i, r in enumerate(tam["relations"], 1):
         allowed = r["source"] == "control" or case == "open" or (
             r["source"] == "frontend" and case != "blocked")
-        outcome = "connected" if allowed else "timeout"
-        for replica in (10, 11):
-            pid = f"probe-{i}-{replica}"
-            plan.append(dict(id=pid, relationId=r["id"], source=endpoint(r["source"], i),
-                             destination=endpoint("api", replica), port=8080, protocol="TCP"))
+        probe = endpoint(r["source"], i)
+        probes[r["source"]] = [probe]
+        cleanup.append(dict(namespace=probe["namespace"], name=probe["name"], deleted=True))
+        for target in targets:
             for n in (1, 2, 3):
-                attempts.append(dict(probeId=pid, number=n, outcome=outcome, reason=outcome,
-                                     startedAt=f"2026-01-01T00:00:0{2*n}Z",
-                                     finishedAt=f"2026-01-01T00:00:0{2*n+1}Z",
-                                     checks=dict(workloadsReady=True, policySettled=True,
-                                                 controlsHealthy=True, listenerVerified=True)))
-    oam = dict(apiVersion="netpolguard/v1alpha1", kind="ObservedAccessMatrix",
-               metadata=dict(runId="synthetic-" + case, tamSha256=tam_digest(tam)),
-               strategy="full-matrix", plan=plan, attempts=attempts,
-               config=dict(attempts=3, timeoutSeconds=1.5, retryIntervalSeconds=0.2, settleSeconds=0))
+                samples.append(dict(source=r["source"], destination="api", port=8080, protocol="TCP",
+                    sourcePod=probe["uid"], destinationPod=target["uid"], attempt=n,
+                    outcome="connected" if allowed else "timeout",
+                    startedAt=f"2026-01-01T00:00:0{2*n}Z", endedAt=f"2026-01-01T00:00:0{2*n+1}Z"))
+    attach_controls(samples)
+    for sample in samples:
+        control = sample["controlEvidence"]
+        control["destinationUID"] = sample["destinationPod"]
+        for row in control["before"] + control["after"]:
+            if row["kind"] == "listener":
+                row["destinationUID"] = sample["destinationPod"]
+    config = dict(attempts=3, timeoutSeconds=1.5, retryIntervalSeconds=0.2, settleSeconds=0)
+    raw = dict(runId=case, sourceInventory=probes, originalInventory=dict(api=targets), samples=samples,
+               barrierBefore=[1], barrierAfter=[1], inventoryStable=True, effectiveConfig=config,
+               cleanup=cleanup, mode="dedicated", status="complete",
+               selection=dict(strategy="full-matrix", tamSha256=tam_digest(tam),
+                              relationIds=sorted(r["id"] for r in tam["relations"])))
+    save(folder / "evidence.json", raw)
+    oam = to_oam(tam, raw, config)
     report = compare(tam, oam)
     code = report["exitCode"]
     if code != int(case in ("blocked", "open")):
         raise AssertionError(report["issues"])
     report.update(executionMode="runtime", runtimeExecuted=True, runtimeStatus="complete",
-                  orchestration=dict(exitCode=code))
+                  orchestration=dict(exitCode=code, connectivityExitCode=code, status="complete"))
     for name, data in (("tam", tam), ("oam", oam), ("report", report)):
         save(folder / (name + ".json"), data)
     return code
@@ -114,13 +127,40 @@ class GateIntegration(unittest.TestCase):
     def test_complete_then_missing_files(self):
         self.assertEqual(self.state(), "success")
         for case in ("baseline", "blocked", "open", "restored"):
-            for name in ("tam", "oam", "report"):
+            for name in ("tam", "oam", "report", "evidence"):
                 with self.subTest(case=case, name=name):
                     path = self.runtime / case / (name + ".json")
                     raw = path.read_bytes()
                     path.unlink()
                     self.assertEqual(self.state(), "failure")
                     path.write_bytes(raw)
+
+    def test_changed_sample_rejected_even_if_export_matches(self):
+        from scripts.pr_gate import archive_matches
+        path = self.runtime / "blocked/evidence.json"
+        raw = load_document(path)
+        raw["samples"].pop()
+        save(path, raw)
+        with tarfile.open(self.archive, "w:gz") as tar:
+            tar.add(self.runtime, arcname="runtime")
+        save(self.root / "export-verified.json", dict(bytes=self.archive.stat().st_size,
+             sha256=hashlib.sha256(self.archive.read_bytes()).hexdigest()))
+        self.assertTrue(archive_matches(self.root))
+        self.assertEqual(self.state(), "failure")
+
+    def test_archive_must_retain_raw_samples(self):
+        with tarfile.open(self.archive, "w:gz") as tar:
+            tar.add(self.runtime, arcname="runtime",
+                    filter=lambda m: None if m.name == "runtime/open/evidence.json" else m)
+        save(self.root / "export-verified.json", dict(bytes=self.archive.stat().st_size,
+             sha256=hashlib.sha256(self.archive.read_bytes()).hexdigest()))
+        self.assertEqual(self.state(), "failure")
+
+    def test_restore_cannot_reuse_baseline_measurement(self):
+        from scripts.pr_gate import replay_suite
+        for path in (self.runtime / "baseline").glob("*.json"):
+            (self.runtime / "restored" / path.name).write_bytes(path.read_bytes())
+        self.assertFalse(replay_suite(self.root))
 
     def test_unhealthy_control_with_unchanged_success_report(self):
         path = self.runtime / "restored/oam.json"
