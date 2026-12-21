@@ -110,7 +110,32 @@ def fare_inputs(case):
     return files
 
 
+PLACEMENT = ("config-same", "config-cross")
+WORKER = "npg-synthetic-worker"
+
+
+def placement(case):
+    check(case in PLACEMENT, case)
+    files = inputs("config")
+    for stage in ("opened", "before", "after"):
+        files[stage] = deepcopy(files[stage])
+        for item in files[stage]["items"]:
+            if item["kind"] != "Deployment":
+                continue
+            name = item["metadata"]["name"]
+            node = WORKER
+            if name.startswith("ts-station-"):
+                node += "3"
+            elif name == "ts-config-mongo" and case == "config-cross":
+                node += "2"
+            item["spec"]["template"]["spec"]["nodeSelector"] = {"kubernetes.io/hostname": node}
+    files["plan"] = plan_relations(files["tam"], files["before"]["items"], files["after"]["items"], files["tam"])
+    return files
+
+
 def inputs(case):
+    if case in PLACEMENT:
+        return placement(case)
     if case in ("scale-10", "scale-25", "scale-50"):
         from scripts.ticket_scale import scaled
         return scaled(case)
@@ -177,6 +202,10 @@ class TicketTrial(Trial):
         super().transition(step)
 
 
+class PlacementTrial(TicketTrial):
+    expected_nodes = Trial.expected_nodes + (WORKER, WORKER + "2", WORKER + "3")
+
+
 if __name__ == "__main__":
     case, output, config, *args = sys.argv[1:]
     check(args in ([], ["selected"], ["reference"]), "Unexpected strategy order")
@@ -190,7 +219,8 @@ if __name__ == "__main__":
     save(root / "sequence.json", seq)
     save(root / "run.json", dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"],
          text=True).strip(), case=case, first=first, started=time.time(), config=CONFIG))
-    TicketTrial(root, files, Path(config).resolve(strict=True)).execute(seq, selected_first=first == "selected")
+    trial = PlacementTrial if case in PLACEMENT else TicketTrial
+    trial(root, files, Path(config).resolve(strict=True)).execute(seq, selected_first=first == "selected")
     result = read(root / "comparison.json")
     check(not result["staticVsFull"] and not result["omittedDrift"] and
           result["referenceDrift"] == result["selectedDrift"], "Unexpected outcome")

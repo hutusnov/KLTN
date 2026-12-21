@@ -33,6 +33,8 @@ def steps(files):
 
 
 class Trial:
+    expected_nodes = ('npg-synthetic-control-plane',)
+
     def __init__(self, root, files, config):
         self.root, self.files = root, files
         self.flags = ["--context", CONTEXT, "--kubeconfig", str(config)]
@@ -51,10 +53,10 @@ class Trial:
 
     def preflight(self):
         nodes = self.kube("get", "nodes")
-        check([x["metadata"]["name"] for x in nodes["items"]] == ["npg-synthetic-control-plane"],
-              "Expected isolated single-node kind cluster")
+        check(sorted(x["metadata"]["name"] for x in nodes["items"]) == sorted(self.expected_nodes),
+              "Unexpected kind lab topology")
         agents = self.kube("get", "daemonset", "cilium", "-n", "kube-system")
-        check(agents["status"]["numberReady"] == 1, "Cilium not ready")
+        check(agents["status"]["numberReady"] == len(self.expected_nodes), "Cilium not ready")
         check(not self.kube("get", "networkpolicy", "-A")["items"], "Unexpected existing policies")
         existing = {x["metadata"]["name"] for x in self.kube("get", "ns")["items"]}
         check(not existing.intersection(self.spaces), "Lab namespace already exists")
