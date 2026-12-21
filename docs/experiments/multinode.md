@@ -241,3 +241,4 @@ python -m scripts.prepare_ticket_workers nodes.json machines.json prepared.json
 ~~~
 
 Công cụ đối chiếu địa chỉ và mã máy khi nút có providerID, yêu cầu bốn mã khởi động khác nhau, một nút điều khiển và ba nút thực thi sẵn sàng. Thứ tự mã máy xác định lần lượt nút nguồn, nút đích ở ca khác nút và nút của nhóm station. Dùng tên nút khi kiểm tra vị trí quan sát, dùng nhãn hostname khi lập nodeSelector. Tệp xuất giữ mã băm hai đầu vào, bảng phân vai và hai bộ cấu hình. Công cụ chỉ chuẩn bị dữ liệu. Khi chạy cần lưu lại vị trí Pod thực tế, đối chiếu với bảng phân vai và kiểm tra lại danh tính Cilium. Bốn máy ảo riêng vẫn có thể dùng chung máy chủ vật lý.
+Kết quả triển khai thực tế trên bốn máy ảo được trình bày riêng trong [thử nghiệm EC2](vm-placement.md).

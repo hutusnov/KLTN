@@ -13,15 +13,16 @@ HASHES = {
 }
 
 
-def route(ev, case, stage):
+def route(ev, case, stage, *, nodes=(WORKER, WORKER + "2"),
+          src="ts-config-service", dst="ts-config-mongo", port=27017):
     check(case in PLACEMENT, case)
-    src, dst = "ts-config-service", "ts-config-mongo"
+    check(len(nodes) == 2 and nodes[0] != nodes[1], "Distinct worker names")
     source, = ev["originalInventory"][src]
     destination, = ev["originalInventory"][dst]
     probe, = ev["sourceInventory"][src]
     mapping, = [m for m in ev["sourceMapping"] if m["originalUID"] == source["uid"]]
-    check(mapping["probeName"] == probe["name"] and source["node"] == probe["node"] == WORKER
-          and destination["node"] == (WORKER if case == "config-same" else WORKER + "2"), "Placement")
+    check(mapping["probeName"] == probe["name"] and source["node"] == probe["node"] == nodes[0]
+          and destination["node"] == nodes[int(case == "config-cross")], "Placement")
     uids = [pod["uid"] for pod in (source, probe, destination)]
     check(all(isinstance(uid, str) and uid.strip() for uid in uids) and len(set(uids)) == 3,
           "Missing or reused Pod UID")
@@ -37,8 +38,8 @@ def route(ev, case, stage):
     sample, = [s for s in ev["samples"] if s["source"] == src and s["destination"] == dst]
     expected = "policy-denied" if stage in ("reference", "selected") else "connected"
     check(sample["sourcePod"] == probe["uid"] and sample["destinationPod"] == destination["uid"]
-          and sample["port"] == 27017 and sample["protocol"] == "TCP"
-          and sample["outcome"] == expected, "Unexpected r023")
+          and sample["port"] == port and sample["protocol"] == "TCP"
+          and sample["outcome"] == expected, "Unexpected target sample")
     return dict(source=source["uid"], probe=probe["uid"], destination=destination["uid"],
                 sourceNode=source["node"], destinationNode=destination["node"],
                 sourceIdentity=identities[0], outcome=expected)

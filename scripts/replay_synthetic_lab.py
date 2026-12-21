@@ -21,6 +21,10 @@ def replay(root, layout, case):
         files = inputs(case)
     else:
         files = dict(generate(layout == "split"))[case]
+    return replay_files(root, files, case)
+
+
+def replay_files(root, files, case):
     for k, v in files.items():
         check(read(root / (k + ".json")) == v, k)
     seq = list(steps(files))

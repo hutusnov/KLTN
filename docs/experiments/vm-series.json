@@ -1,0 +1,283 @@
+{
+  "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+  "kubernetes": "v1.33.0",
+  "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+  "trials": [
+    {
+      "archive": "ticketfirst.tgz",
+      "sha256": "d1755005affe3c882fc2fbacbbaef981918a9a4d52113bbddfa822021ae9a549",
+      "case": "config-same",
+      "target": {
+        "source": "ts-config-service",
+        "destination": "ts-config-mongo",
+        "port": 27017,
+        "protocol": "TCP",
+        "expected": "allow",
+        "id": "r023"
+      },
+      "started": 1797891541.7780626,
+      "finalPods": 7,
+      "drift": {
+        "r023": "under-permission"
+      },
+      "stages": {
+        "open": {
+          "seconds": 118.92365209599998,
+          "probes": 6,
+          "pods": 4
+        },
+        "baseline": {
+          "seconds": 40.91329554599997,
+          "probes": 6,
+          "pods": 4
+        },
+        "reference": {
+          "seconds": 41.89117256500003,
+          "probes": 6,
+          "pods": 4
+        },
+        "selected": {
+          "seconds": 27.003015905999973,
+          "probes": 2,
+          "pods": 3
+        },
+        "restore": {
+          "seconds": 41.87908211499996,
+          "probes": 6,
+          "pods": 4
+        }
+      },
+      "reductionPercent": 35.54
+    },
+    {
+      "archive": "ticketsecond.tgz",
+      "sha256": "66eecf75203233f2c81eb5d954bae7f66bcd0b01fe1f82848a4175776eaf2a63",
+      "case": "config-cross",
+      "target": {
+        "source": "ts-config-service",
+        "destination": "ts-config-mongo",
+        "port": 27017,
+        "protocol": "TCP",
+        "expected": "allow",
+        "id": "r023"
+      },
+      "started": 1797891866.7376692,
+      "finalPods": 7,
+      "drift": {
+        "r023": "under-permission"
+      },
+      "stages": {
+        "open": {
+          "seconds": 99.70645739900004,
+          "probes": 6,
+          "pods": 4
+        },
+        "baseline": {
+          "seconds": 42.91774275700004,
+          "probes": 6,
+          "pods": 4
+        },
+        "reference": {
+          "seconds": 43.805200334000006,
+          "probes": 6,
+          "pods": 4
+        },
+        "selected": {
+          "seconds": 28.012192828000025,
+          "probes": 2,
+          "pods": 3
+        },
+        "restore": {
+          "seconds": 42.89685053400001,
+          "probes": 6,
+          "pods": 4
+        }
+      },
+      "reductionPercent": 36.05
+    },
+    {
+      "archive": "teafirst.tgz",
+      "sha256": "a9fd2dac549722a05ad062c80c3eb2497427295963509babd27582e20dd0f8b6",
+      "case": "teastore:same",
+      "target": {
+        "source": "teastore-webui",
+        "destination": "teastore-auth",
+        "port": 8080,
+        "protocol": "TCP",
+        "expected": "allow",
+        "id": "r010"
+      },
+      "started": 1797892172.9330018,
+      "finalPods": 10,
+      "drift": {
+        "r010": "under-permission"
+      },
+      "stages": {
+        "open": {
+          "seconds": 114.5558840650001,
+          "probes": 21,
+          "pods": 7
+        },
+        "baseline": {
+          "seconds": 88.46808279599998,
+          "probes": 21,
+          "pods": 7
+        },
+        "reference": {
+          "seconds": 89.36780811199992,
+          "probes": 21,
+          "pods": 7
+        },
+        "selected": {
+          "seconds": 29.976760730000024,
+          "probes": 2,
+          "pods": 3
+        },
+        "restore": {
+          "seconds": 89.3586486810002,
+          "probes": 21,
+          "pods": 7
+        }
+      },
+      "reductionPercent": 66.46
+    },
+    {
+      "archive": "teasecond.tgz",
+      "sha256": "ae80ccb4bc14c01ba1fd1e0b564a6fb18a725baa966e56c5aeaea598faab6cff",
+      "case": "teastore:cross",
+      "target": {
+        "source": "teastore-webui",
+        "destination": "teastore-auth",
+        "port": 8080,
+        "protocol": "TCP",
+        "expected": "allow",
+        "id": "r010"
+      },
+      "started": 1797892636.4009,
+      "finalPods": 10,
+      "drift": {
+        "r010": "under-permission"
+      },
+      "stages": {
+        "open": {
+          "seconds": 106.61145767300013,
+          "probes": 21,
+          "pods": 7
+        },
+        "baseline": {
+          "seconds": 89.48009133299979,
+          "probes": 21,
+          "pods": 7
+        },
+        "reference": {
+          "seconds": 90.31337930600012,
+          "probes": 21,
+          "pods": 7
+        },
+        "selected": {
+          "seconds": 29.376162597000075,
+          "probes": 2,
+          "pods": 3
+        },
+        "restore": {
+          "seconds": 89.96042998300004,
+          "probes": 21,
+          "pods": 7
+        }
+      },
+      "reductionPercent": 67.47
+    },
+    {
+      "archive": "obfirst.tgz",
+      "sha256": "17a8e822189977cfb484cf479db3d2f3782837b721186cbd5ab2fb1100769d1a",
+      "case": "online-boutique:same",
+      "target": {
+        "source": "frontend",
+        "destination": "adservice",
+        "port": 9555,
+        "protocol": "TCP",
+        "expected": "allow",
+        "id": "r008"
+      },
+      "started": 1797893137.6518075,
+      "finalPods": 15,
+      "drift": {
+        "r008": "under-permission"
+      },
+      "stages": {
+        "open": {
+          "seconds": 174.56017194900005,
+          "probes": 27,
+          "pods": 7
+        },
+        "baseline": {
+          "seconds": 116.77124742600017,
+          "probes": 27,
+          "pods": 7
+        },
+        "reference": {
+          "seconds": 117.66863034000016,
+          "probes": 27,
+          "pods": 7
+        },
+        "selected": {
+          "seconds": 35.94726992999995,
+          "probes": 2,
+          "pods": 3
+        },
+        "restore": {
+          "seconds": 115.68985968200013,
+          "probes": 27,
+          "pods": 7
+        }
+      },
+      "reductionPercent": 69.45
+    },
+    {
+      "archive": "obsecond.tgz",
+      "sha256": "d26d53bb1357fcde69b98823e2dadf148425f9232839496b66a42fefba9621ac",
+      "case": "online-boutique:cross",
+      "target": {
+        "source": "frontend",
+        "destination": "adservice",
+        "port": 9555,
+        "protocol": "TCP",
+        "expected": "allow",
+        "id": "r008"
+      },
+      "started": 1797893755.195273,
+      "finalPods": 15,
+      "drift": {
+        "r008": "under-permission"
+      },
+      "stages": {
+        "open": {
+          "seconds": 150.40180040899986,
+          "probes": 27,
+          "pods": 7
+        },
+        "baseline": {
+          "seconds": 113.831799564,
+          "probes": 27,
+          "pods": 7
+        },
+        "reference": {
+          "seconds": 115.5711735140003,
+          "probes": 27,
+          "pods": 7
+        },
+        "selected": {
+          "seconds": 35.92280895700014,
+          "probes": 2,
+          "pods": 3
+        },
+        "restore": {
+          "seconds": 114.61770880899985,
+          "probes": 27,
+          "pods": 7
+        }
+      },
+      "reductionPercent": 68.92
+    }
+  ]
+}
