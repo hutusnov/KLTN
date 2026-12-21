@@ -111,6 +111,9 @@ def fare_inputs(case):
 
 
 def inputs(case):
+    if case in ("isolate-config", "isolate-station"):
+        from scripts.ticket_isolation import isolation
+        return isolation(case)
     if case in {f"dbgroup-{i}" for i in (1, 2, 3, 4, 5, 6, 7, 9)}:
         from scripts.ticket_groups import supported
         return supported(int(case[8:]))
