@@ -534,3 +534,22 @@ git diff --no-index --ignore-space-at-eol docs/experiments/ticket-archive-index.
 ```
 
 Lệnh xác minh SHA-256 trước khi giải nén vào thư mục tạm, phát lại 34 cặp và đối chiếu các bảng kết quả. Mỗi cặp có năm giai đoạn với tổng cộng 170 mã lượt riêng biệt. Các lượt chưa qua bước sẵn sàng và sáu cặp có xác nhận tự động được lưu riêng.
+
+### Kiểm tra bổ sung khi nguồn mang nhãn dịch vụ nghiệp vụ
+
+[Lượt 50816191309](https://github.com/hutusnov/KLTN/actions/runs/50816191309) tại 84529347 kiểm tra giả định riêng của phòng thử nghiệm là ts-config-service và ts-station-service không được gọi trực tiếp lẫn nhau. TAM gốc không quy định hai chiều này. Không suy diễn yêu cầu cách ly từ việc thiếu quan hệ. Không đưa kết quả vào 34 cặp, 216 mã hoặc điểm RQ1 chính.
+
+Mỗi ca dùng một cụm kind riêng (Kubernetes 1.33.0, Cilium 1.18.3), bốn Deployment ứng dụng gồm hai dịch vụ và hai MongoDB, ba Deployment hỗ trợ, mỗi Deployment một bản sao. Pod thăm dò riêng mô phỏng nguồn bằng nhãn dịch vụ. Không thực thi lệnh trong container ứng dụng. TAM thử nghiệm giữ sáu quan hệ của nhóm cơ sở dữ liệu và thêm hai quan hệ từ chối. Chính sách nền giới hạn nguồn vào mỗi dịch vụ trong nhóm. Mỗi ca thêm một bộ chọn nguồn vào một quy tắc cho phép. Mỗi quan hệ thử một lần, thời hạn 1 giây, chờ sẵn sàng tối đa 240 giây.
+
+| Chiều mở nhầm | Cổng TCP | Toàn ma trận (giây) | S2 (giây) | Sai lệch hai cách cùng phát hiện |
+|---|---:|---:|---:|---|
+| station đến config | 15679 | 51,77 | 28,03 | lab-config thừa quyền |
+| config đến station | 12345 | 56,56 | 31,06 | lab-station thừa quyền |
+
+[Kết quả phát lại và SHA-256](ticket-isolation.json) cho thấy hai chiều đều kết nối được khi mở và đều bị chặn khi áp dụng chính sách nền. Sau thay đổi, cả hai cách trả mã 1. Toàn ma trận đo tám quan hệ bằng bốn Pod thăm dò và xác nhận chiều ngược lại vẫn bị chặn. S2 đo hai quan hệ bằng ba Pod thăm dò, gồm chiều mở nhầm và nguồn ngoài đến cùng đích. Chiều ngược lại nằm ngoài phạm vi S2. Sau khôi phục, cả tám quan hệ khớp. Mỗi ca chỉ chạy một lần, toàn ma trận trước, nên không dùng hai thời gian này để ước lượng mức tiết kiệm chung.
+
+Giữ hai ZIP nguyên vẹn theo tên trong tệp kết quả, chạy từ gốc kho mã với đường dẫn đầu ra mới.
+
+```powershell
+python -m scripts.replay_ticket_isolation ../.. isolation-new.json
+```

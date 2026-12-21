@@ -26,3 +26,13 @@ class IsolationTests(TestCase):
         a, b = map(inputs, CASES)
         for key in ("tam", "before", "controls", "open_tam"):
             self.assertEqual(a[key], b[key])
+
+    def test_reverse_is_not_assumed(self):
+        from scripts.replay_ticket_isolation import directions
+        samples = [dict(source=s, destination=d, port=p, protocol="TCP", outcome="connected")
+                   for _, s, d, p in CASES.values()]
+        self.assertEqual(directions("isolate-config", "selected", samples[:1]), {"lab-config": "connected"})
+        with self.assertRaisesRegex(Exception, "lab-station"):
+            directions("isolate-config", "reference", samples)
+        with self.assertRaisesRegex(Exception, "Unexpected reverse"):
+            directions("isolate-config", "selected", samples)

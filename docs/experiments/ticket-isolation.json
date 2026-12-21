@@ -1,0 +1,198 @@
+{
+  "isolate-config": {
+    "commit": "845293477643810d01d403c2bf64fa2bb54a384b",
+    "case": "isolate-config",
+    "first": "reference",
+    "started": 1797861447.2694058,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 122.214114035,
+        "exitCode": 0,
+        "attempts": 8,
+        "probePods": 4
+      },
+      "baseline": {
+        "seconds": 52.550552374999995,
+        "exitCode": 0,
+        "attempts": 8,
+        "probePods": 4
+      },
+      "reference": {
+        "seconds": 51.76739104400002,
+        "exitCode": 1,
+        "attempts": 8,
+        "probePods": 4
+      },
+      "selected": {
+        "seconds": 28.02691278499998,
+        "exitCode": 1,
+        "attempts": 2,
+        "probePods": 3
+      },
+      "restore": {
+        "seconds": 52.67426838,
+        "exitCode": 0,
+        "attempts": 8,
+        "probePods": 4
+      }
+    },
+    "selected": [
+      "lab-config",
+      "r163"
+    ],
+    "comparison": {
+      "fullAttempts": 8,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "lab-config": "over-permission"
+      },
+      "selectedDrift": {
+        "lab-config": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "lab-station",
+        "r023",
+        "r089",
+        "r162",
+        "r199",
+        "r200"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "artifact": "NetPolGuard-ticket-isolate-config-50816191309-1.zip",
+    "sha256": "e8d78077c051e28edafe69c60de4d0d03fde7f1202e8cc731be443c3a8faba49",
+    "outcomes": {
+      "open": {
+        "lab-config": "connected",
+        "lab-station": "connected"
+      },
+      "baseline": {
+        "lab-config": "policy-denied",
+        "lab-station": "policy-denied"
+      },
+      "reference": {
+        "lab-config": "connected",
+        "lab-station": "policy-denied"
+      },
+      "selected": {
+        "lab-config": "connected"
+      },
+      "restore": {
+        "lab-config": "policy-denied",
+        "lab-station": "policy-denied"
+      }
+    }
+  },
+  "isolate-station": {
+    "commit": "845293477643810d01d403c2bf64fa2bb54a384b",
+    "case": "isolate-station",
+    "first": "reference",
+    "started": 1797861448.3110967,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 133.331589254,
+        "exitCode": 0,
+        "attempts": 8,
+        "probePods": 4
+      },
+      "baseline": {
+        "seconds": 57.23633700900001,
+        "exitCode": 0,
+        "attempts": 8,
+        "probePods": 4
+      },
+      "reference": {
+        "seconds": 56.56251483800003,
+        "exitCode": 1,
+        "attempts": 8,
+        "probePods": 4
+      },
+      "selected": {
+        "seconds": 31.055429339,
+        "exitCode": 1,
+        "attempts": 2,
+        "probePods": 3
+      },
+      "restore": {
+        "seconds": 57.579389978999984,
+        "exitCode": 0,
+        "attempts": 8,
+        "probePods": 4
+      }
+    },
+    "selected": [
+      "lab-station",
+      "r200"
+    ],
+    "comparison": {
+      "fullAttempts": 8,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "lab-station": "over-permission"
+      },
+      "selectedDrift": {
+        "lab-station": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "lab-config",
+        "r023",
+        "r089",
+        "r162",
+        "r163",
+        "r199"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "artifact": "NetPolGuard-ticket-isolate-station-50816191309-1.zip",
+    "sha256": "37c0ae39092c8b04f670e4b4ac50c382b00770d1ee0f2ecc69624f20edaf8537",
+    "outcomes": {
+      "open": {
+        "lab-config": "connected",
+        "lab-station": "connected"
+      },
+      "baseline": {
+        "lab-config": "policy-denied",
+        "lab-station": "policy-denied"
+      },
+      "reference": {
+        "lab-config": "policy-denied",
+        "lab-station": "connected"
+      },
+      "selected": {
+        "lab-station": "connected"
+      },
+      "restore": {
+        "lab-config": "policy-denied",
+        "lab-station": "policy-denied"
+      }
+    }
+  }
+}
