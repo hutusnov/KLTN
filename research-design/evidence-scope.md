@@ -63,7 +63,21 @@ Trong [204 thay đổi cấu hình](../docs/experiments/npguard-ticket.csv), đ�
 
 [Tái lập](../scripts/ticket_coverage.py) bằng `python -m scripts.ticket_coverage` với PYTHONPATH gồm src và thư mục gốc. Công cụ đối chiếu mã băm TAM, đích, loại thay đổi và mã băm cấu hình sau sửa với bộ ca đã lưu. Chiều dự đoán phải phù hợp với kỳ vọng cho phép hoặc từ chối.
 
-Kết quả cho thấy bộ ca có cả thay đổi tác động nhiều quan hệ cùng lúc. Chưa biết thăm dò có ghi nhận đủ từng quan hệ trong các ca đó hay không. [Lượt triển khai trước](../docs/experiments/replica-demand.md) dừng trước khi tạo ứng dụng. [Kế hoạch thử ba ca](../docs/experiments/train-ticket-pilot.md) tập trung vào một dịch vụ và hai quan hệ. Sau khi xác nhận cấu hình nền, cần kiểm tra thêm ca làm thay đổi nhiều quan hệ để đánh giá việc bỏ sót một phần. Các kết nối chưa khai báo vẫn nằm ngoài phạm vi đánh giá.
+Các dự đoán tĩnh trên 204 thay đổi chưa được đo toàn bộ. [Đợt đầu](../docs/experiments/replica-demand.md) dừng trước khi tạo ứng dụng đầy đủ. Các đợt sau dùng cấu hình rút gọn. Trong nhóm 1, cả toàn ma trận và S2 ghi nhận đủ 11 quan hệ thiếu quyền tại ts-station-service ở cả hai thứ tự đo. Kết quả này chỉ áp dụng cho ca đã chọn.
+
+| Nhóm thử | Cặp đo | Phạm vi được kiểm chứng |
+|---|---:|---|
+| [Cấu hình rút gọn](../docs/experiments/ticket-archive-index.csv) | 34 | Toàn ma trận đã đo 216 mã qua nhiều cấu hình. S2 từng chọn 57 mã. Có 42 mã sai lệch, gồm 8 mã thừa quyền đều từ nguồn ngoài. |
+| [Xác nhận tự động](../docs/experiments/ticket-confirmation-orders.json) | 6 | Ba ca, mỗi ca hai thứ tự. Tổng thời gian tăng 5,31% do hai ca đối chứng cần đo thêm toàn ma trận. |
+| [Cách ly hai dịch vụ](../docs/experiments/ticket-isolation.json) | 2 | Hai chiều truy cập được khai báo riêng cho thử nghiệm. Không bổ sung vào TAM gốc. |
+| [Vị trí Pod](../docs/experiments/ticket-placement.json) | 2 | Cùng ca r023 trên cùng nút và khác nút trong kind. Các nút dùng chung máy chủ. |
+| [Tăng số bản sao](../docs/experiments/ticket-scale-times.json) | 3 | Cùng ca r110 với 10, 25 và 50 Pod ứng dụng. Chỉ tăng bản sao giao diện. Mỗi mức một cặp. |
+
+Tổng 47 cặp là số lượt ghép, không phải 47 lỗi độc lập. Không gộp các nhóm để tính độ chính xác hoặc mức giảm thời gian chung. Gói lưu cục bộ có SHA-256 `37ec3bf9443ed5d4219617e553ae93b12639d91fe07059af0e955fcf190005ce`. Trong môi trường Python của dự án với src và thư mục gốc trên PYTHONPATH, có thể kiểm tra từ ZIP mà không cần truy cập cụm. Giữ tệp đầu ra ở đường dẫn mới.
+
+~~~powershell
+python -m scripts.replay_ticket_series ../../NetPolGuard-TrainTicket-47pairs-a47ae028.zip replay47.json
+~~~
 
 [240 tổ hợp sửa hai chính sách](../docs/experiments/rq2-paired.md) và [thử nghiệm đổi tên, tách không gian tên](../docs/experiments/rq2-synthetic.md) kiểm tra cách chọn quan hệ ngoài hai đích đã đo. Cần tiếp tục đo trên các đích khác để đánh giá khả năng áp dụng. Không cộng các phép tính ngoại tuyến vào số ca đo thực tế.
 
