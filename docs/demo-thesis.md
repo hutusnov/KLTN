@@ -125,3 +125,27 @@ Lời trình bày khoảng 30 giây
 Có thể mở `data/protocol/connections.json` để xem ba kết quả NP-Guard đã lưu. Dữ liệu cục bộ chứa thông tin lab, chỉ dùng nội bộ.
 
 Để đóng gói thêm ví dụ này, dùng `--rule-replay` trỏ đến thư mục kết quả của scripts.rq3_rule_replay cùng `--s2` trỏ đến vòng nhỏ đầu tiên và `--shared` trỏ đến dữ liệu hoàn tác. Tệp OAM đầu vào và chính sách phải tạo lại đúng mã băm của đề xuất lưu trong rq3-rule-replay.json.
+
+## Trình diễn cổng kiểm thử trong một phút
+
+Mở `NetPolGuard-Demo-E3/Demo-E3.cmd` sau khi giải nén. Trên máy mới, dùng Python 3.12 và cài thư viện một lần từ thư mục đã giải nén.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\Demo-E3.cmd
+```
+
+1. Mở `examples/runtime/tam.yaml`. Chỉ vào ba quan hệ đến API qua TCP 8080. Hai nguồn frontend và control được phép truy cập. Nguồn outsider phải bị chặn.
+2. Chạy demo. Chương trình đối chiếu mã băm của từng gói, dựng lại ma trận quan sát từ mẫu gốc và kiểm tra kết quả của bốn trạng thái. Mỗi lượt có 3 nguồn × 2 bản sao API × 3 lần thử × 4 trạng thái = 72 lần thử chính.
+3. Giải thích hai dòng mã 1. Chặn nhầm frontend là thiếu quyền. Cho outsider kết nối là thừa quyền. Sau khôi phục, chương trình phải dùng lượt đo mới để xác nhận cả ba quan hệ đều khớp.
+4. Ở cuối, chương trình bỏ một mẫu trong bản sao tạm, giữ nguyên OAM và báo cáo. Cổng từ chối xác nhận vì thiếu bằng chứng. Tệp gốc vẫn còn nguyên.
+
+Đây là phát lại ngoại tuyến từ [ba công việc trên GitHub Actions](https://github.com/hutusnov/KLTN/actions/runs/50699326478). Chương trình không gửi kết nối tới cụm hoặc đăng trạng thái PR. Bước bỏ mẫu được thực hiện cục bộ để minh họa. Số lần thử ở đây không gộp vào RQ1/RQ2 trên EC2.
+
+Để đóng gói lại, chạy từ gốc kho mã với một đường dẫn đầu ra mới.
+
+```powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.package_e3_demo NetPolGuard-E3-50699326478.zip NetPolGuard-Demo-E3
+```
