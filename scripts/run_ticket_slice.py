@@ -111,6 +111,9 @@ def fare_inputs(case):
 
 
 def inputs(case):
+    if case in {f"group-{i}" for i in range(1, 11)}:
+        from scripts.ticket_groups import build
+        return build(int(case[6:]))[0]
     if case in FARES or case == "price-wide":
         return fare_inputs(case)
     if case in WEB:
