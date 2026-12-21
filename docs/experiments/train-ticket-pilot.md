@@ -512,3 +512,25 @@ S2 nhanh hơn ở cả hai thứ tự trong 8/8 nhóm. Trung vị mức giảm l
 $dirs = Get-ChildItem ../ticket-dbgroup-*-50714153828-1 -Directory | Select-Object -ExpandProperty FullName
 python -m scripts.ticket_group_order order-new.json .. @dirs
 ```
+
+### Kiểm tra độ bao phủ từ các gói gốc
+
+[Bảng truy vết theo mã quan hệ](ticket-archive-index.csv) tổng hợp 16 cặp ban đầu, 10 cặp theo nhóm và 8 cặp đảo thứ tự. Mỗi ô liệt kê tên các lượt đo, phân cách bằng dấu |. Cột fullPairs ghi lượt toàn ma trận, selectedPairs ghi lượt S2 chọn quan hệ, driftPairs ghi lượt toàn ma trận quan sát thấy sai lệch. Ô trống ở cột S2 nghĩa là chưa chọn quan hệ đó trong 34 cặp. Không suy ra kết quả cho quan hệ chưa được S2 đo.
+
+| Phạm vi | Kỳ vọng cho phép | Kỳ vọng từ chối | Mã khác nhau | Lượt kể cả lặp |
+|---|---:|---:|---:|---:|
+| Đã thăm dò trong toàn ma trận | 148 | 68 | 216 | 838 |
+| Đã được S2 chọn | 42 | 15 | 57 | 127 |
+| Đã quan sát sai lệch | 34 | 8 | 42 | 82 |
+
+Độ bao phủ 216/216 chỉ xác nhận từng quan hệ đã được đo. Có 174 quan hệ chưa từng xuất hiện sai lệch trong 34 cặp. Cả 8 quan hệ thừa quyền đều có nguồn npg-outsider, nên các ca này chưa kiểm chứng khả năng phát hiện cấp thừa quyền giữa hai dịch vụ nghiệp vụ. Các nhóm và thứ tự có số lần lặp khác nhau. Không dùng tổng lượt để suy rộng mức giảm chi phí hoặc độ chính xác RQ1.
+
+Gói cục bộ NetPolGuard-TrainTicket-34pairs-43354940.zip chứa 19 ZIP, SHA-256 cf4134afa2a2fe02df7d432569fc9be78833701a9c31a3aa11907f1343953cf0. Giải nén lớp ngoài vào thư mục mới. Từ gốc kho mã, chạy với môi trường Python của dự án.
+
+```powershell
+Expand-Archive -LiteralPath ../../NetPolGuard-TrainTicket-34pairs-43354940.zip -DestinationPath ../ticket-34-replay
+python -m scripts.ticket_archive_index ../ticket-34-replay ../ticket-34-new.csv
+git diff --no-index --ignore-space-at-eol docs/experiments/ticket-archive-index.csv ../ticket-34-new.csv
+```
+
+Lệnh xác minh SHA-256 trước khi giải nén vào thư mục tạm, phát lại 34 cặp và đối chiếu các bảng kết quả. Mỗi cặp có năm giai đoạn với tổng cộng 170 mã lượt riêng biệt. Các lượt chưa qua bước sẵn sàng và sáu cặp có xác nhận tự động được lưu riêng.
