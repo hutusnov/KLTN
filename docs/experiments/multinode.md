@@ -231,3 +231,13 @@ Với hai ZIP theo tên trong tệp kết quả, chạy từ gốc kho mã và d
 python -m scripts.replay_ticket_placement ../.. placement-new.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-placement.json placement-new.json
 ```
+
+### Chuẩn bị cho bốn máy ảo độc lập
+
+Lưu ảnh chụp từ `kubectl get nodes -o json` vào nodes.json và xuất machines.json từ danh sách máy đang chạy của đúng đợt đo. Tệp thứ hai là đối tượng JSON ánh xạ IPv4 nội bộ sang mã máy ảo, chỉ gồm bốn máy. Không suy ra danh sách này từ chính nút Kubernetes. Giữ cả hai tệp trong hồ sơ gốc của đợt đo.
+
+~~~powershell
+python -m scripts.prepare_ticket_workers nodes.json machines.json prepared.json
+~~~
+
+Công cụ đối chiếu địa chỉ và mã máy khi nút có providerID, yêu cầu bốn mã khởi động khác nhau, một nút điều khiển và ba nút thực thi sẵn sàng. Thứ tự mã máy xác định lần lượt nút nguồn, nút đích ở ca khác nút và nút của nhóm station. Dùng tên nút khi kiểm tra vị trí quan sát, dùng nhãn hostname khi lập nodeSelector. Tệp xuất giữ mã băm hai đầu vào, bảng phân vai và hai bộ cấu hình. Công cụ chỉ chuẩn bị dữ liệu. Khi chạy cần lưu lại vị trí Pod thực tế, đối chiếu với bảng phân vai và kiểm tra lại danh tính Cilium. Bốn máy ảo riêng vẫn có thể dùng chung máy chủ vật lý.
