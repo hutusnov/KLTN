@@ -169,3 +169,30 @@ git diff --no-index --ignore-cr-at-eol docs/experiments/ci-kind-50444975840.json
 Sau khi đối chiếu bằng chứng, cổng đọc lại PR để kiểm tra trạng thái mở, kho mã nguồn, nhánh đích main và hai mã commit đã lưu khi bắt đầu. Khi PR đổi đích, đóng, chuyển nguồn hoặc một trong hai commit thay đổi, kết quả gửi về commit nguồn ban đầu là error. Cần chạy lại trên cặp phiên bản mới. Đây là thay đổi bối cảnh kiểm thử, không tính là sai lệch kết nối. Biên nhận pr-status.json lưu baseSha, headSha, observedBaseSha và observedHeadSha để truy vết.
 
 Kiểm thử test_publish_rechecks_pr_after_evidence_replay dùng phản hồi mô phỏng cho sáu tình huống, gồm một trường hợp giữ nguyên và năm thay đổi. Không tính vào số lần chạy E3 thực tế. Đọc lại PR và gửi trạng thái là hai yêu cầu riêng, nên vẫn có thể phát sinh thay đổi giữa chúng.
+
+## Năm tình huống trên ba cụm tạm
+
+[Lượt 50699326478](https://github.com/hutusnov/KLTN/actions/runs/50699326478) tại 4bb21605 chạy ba công việc song song trên GitHub Actions. Mỗi công việc dùng một cụm kind riêng, một nút, Kubernetes 1.33.0 và Cilium 1.18.3. Đây là ba lần kiểm tra lệnh trên cùng phiên bản mã nguồn. Chưa kiểm tra việc lấy mã từ PR và gửi trạng thái về đúng commit trong loạt này.
+
+| Tình huống | Kết quả mỗi lần | Mã thoát | Số lần đúng dự kiến |
+|---|---|---:|---:|
+| TAM trỏ tới đích không tồn tại | Dừng trước khi thăm dò | 2 | 3/3 |
+| Ứng dụng chưa triển khai | Hết hạn chờ frontend, ba quan hệ chưa đo | 3 | 3/3 |
+| Chính sách nền | Khớp cả ba quan hệ | 0 | 3/3 |
+| Chặn nhầm frontend | Một quan hệ thiếu quyền | 1 | 3/3 |
+| Mở nhầm cho outsider | Một quan hệ thừa quyền | 1 | 3/3 |
+| Kiểm tra sau khôi phục | Khớp cả ba quan hệ | 0 | 3/3 |
+
+Trường hợp thiếu ứng dụng giới hạn chờ năm giây, kiểm tra mỗi giây. Đây là lỗi điều kiện sẵn sàng, chưa đại diện cho lỗi mất kết nối với API Kubernetes. Bốn bước có thăm dò dùng ba nguồn, hai bản sao API và ba lần thử TCP 8080 mỗi cặp Pod, tổng cộng 216 lần thử chính qua ba công việc. Báo cáo GitHub màu xanh nghĩa là mã thoát và phân loại đúng dự kiến cho từng tình huống.
+
+| Lượt | Dựng cụm và Cilium | Triển khai ứng dụng và đối chứng | Chờ ứng dụng | Bốn lệnh thăm dò | Ghi trạng thái và dọn cụm | Toàn công việc |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 72,685 | 1,472 | 13,834 | 1.036,220 | 2 | 1.152 |
+| 2 | 65,202 | 1,497 | 15,017 | 1.053,274 | 3 | 1.168 |
+| 3 | 74,054 | 0,899 | 8,576 | 714,208 | 1 | 830 |
+
+Đơn vị giây. Hai cột cuối dùng mốc thời gian của GitHub, không tính thời gian chờ cấp máy. Tổng công việc còn gồm chuẩn bị công cụ, hai ca không thăm dò, áp dụng chính sách, kiểm tra bằng chứng và tải tệp. Không cộng ba công việc chạy song song thành thời gian chờ của một PR.
+
+[Lượt đầu 50699029805](https://github.com/hutusnov/KLTN/actions/runs/50699029805) bị loại vì mã kiểm tra nhầm trạng thái chung chưa thể kết luận với trạng thái từng quan hệ chưa đo. Cả ba công việc dừng trước triển khai. Gói dữ liệu giữ riêng các lượt này.
+
+Giải nén NetPolGuard-E3-50699326478.zip, SHA-256 `2601346ea98e9d0719b70a4248edc6f3646d37ddeb39558af01d5eff2ebeccc7`, vào thư mục raw và giữ nguyên sáu ZIP con cùng tệp thời gian GitHub. Đặt PYTHONPATH gồm src và thư mục gốc rồi chạy `python -m scripts.replay_e3_series raw e3-new.json`. Đối chiếu với [bảng kết quả](e3-series.json).

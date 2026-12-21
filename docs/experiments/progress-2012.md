@@ -47,3 +47,5 @@ Khi chuyển quy tắc đối chứng vào chính sách ứng dụng, bốn ca t
 **RQ3, đối chiếu bằng NP-Guard.** Trên bốn bản vá, cả hai cách sửa đều được dự đoán khôi phục 4/4 sai lệch mục tiêu có thể đối chiếu, nhưng vẫn chặn 13/13 kết nối bổ sung cùng phạm vi. Hai quan hệ cùng Deployment bị loại khỏi so sánh. [Kết quả phân tích tĩnh và giới hạn](rq3-sandbox.md#đối-chiếu-tĩnh-bốn-bản-vá-theo-nhóm-sai-lệch).
 
 **Xác nhận toàn ma trận trên kind.** [Bốn lượt trên một hoặc hai không gian tên](rq2-synthetic.md#xác-nhận-khi-danh-tính-cilium-ổn-định) cho hai kết quả đạt và hai lần phát hiện sai lệch ngoài phần S2 đã đo. Kiểm tra danh tính Cilium giữa hai lượt từ chối cả tám trường hợp thay đổi giả lập ngoại tuyến.
+
+**E3 trên ba cụm kind.** Cả ba lượt đều phân biệt đúng cấu hình nền, thừa quyền, thiếu quyền, TAM sai và ứng dụng chưa sẵn sàng. Sau khôi phục, cả ba quan hệ đều khớp. [216 lần thử và thời gian từng bước](ci-history.md#năm-tình-huống-trên-ba-cụm-tạm) thuộc kiểm tra lệnh trên GitHub Actions. Loạt này chưa gửi trạng thái lên PR.
