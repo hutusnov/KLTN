@@ -1,5 +1,8 @@
 name: Regression restoration on kind
 on:
+  push:
+    branches: [feature/rq2-synthetic-checks]
+    paths: ['.github/workflows/regression-kind.yml']
   workflow_dispatch:
     inputs:
       container:
@@ -10,6 +13,10 @@ permissions:
   contents: read
 jobs:
   trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2, 3]
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -74,6 +81,10 @@ jobs:
           kubectl wait --for=condition=Ready node --all --timeout=180s
           ready=$(tick)
           printf '{"startNs":%s,"kindEndNs":%s,"readyEndNs":%s}\n' "$start" "$created" "$ready" > evidence/evidence/bootstrap/cluster-timing.json
+      - name: Check malformed intent and missing workloads before deployment
+        env:
+          PYTHONPATH: src:.
+        run: python -m scripts.e3_negative evidence/negative "$KUBECONFIG"
       - name: Verify regression and restored connectivity
         env:
           PYTHONPATH: src:.
@@ -104,6 +115,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: regression-${{ github.run_id }}-${{ github.run_attempt }}
+          name: regression-${{ matrix.repeat }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
           retention-days: 14
