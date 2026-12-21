@@ -19,6 +19,29 @@ class PlacementTests(unittest.TestCase):
                     selector["kubernetes.io/hostname"] = WORKER + "2"
                 self.assertEqual(a, b)
 
+    def test_explicit_worker_hostnames(self):
+        from scripts.run_ticket_slice import placement
+        for bad in (("a", "a", "c"), ("a", "b"), ("", "b", "c"), "abc"):
+            with self.assertRaisesRegex(ValueError, "distinct worker"):
+                placement("config-cross", hostnames=bad)
+        for case in PLACEMENT:
+            custom = placement(case, hostnames=("node-a", "node-b", "node-c"))
+            original = inputs(case)
+            for key in ("plan", "tam", "open_tam", "controls"):
+                self.assertEqual(custom[key], original[key])
+            for stage in ("opened", "before", "after"):
+                for item in custom[stage]["items"]:
+                    if item["kind"] != "Deployment":
+                        continue
+                    name = item["metadata"]["name"]
+                    expected = "node-a"
+                    if name.startswith("ts-station-"):
+                        expected = "node-c"
+                    elif case == "config-cross" and name == "ts-config-mongo":
+                        expected = "node-b"
+                    self.assertEqual(item["spec"]["template"]["spec"]["nodeSelector"],
+                                     {"kubernetes.io/hostname": expected})
+
     def test_single_node_guard_remains(self):
         self.assertEqual(TicketTrial.expected_nodes, ("npg-synthetic-control-plane",))
         self.assertEqual(len(PlacementTrial.expected_nodes), 4)

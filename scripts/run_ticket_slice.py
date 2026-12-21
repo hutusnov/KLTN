@@ -114,7 +114,15 @@ PLACEMENT = ("config-same", "config-cross")
 WORKER = "npg-synthetic-worker"
 
 
-def placement(case):
+KIND_WORKERS = (WORKER, WORKER + "2", WORKER + "3")
+
+
+def placement(case, *, hostnames=KIND_WORKERS):
+    """Use ordered kubernetes.io/hostname values for source, remote DB and station."""
+    check(isinstance(hostnames, (list, tuple)) and len(hostnames) == 3
+          and all(isinstance(h, str) and h and h.strip() == h for h in hostnames)
+          and len(set(hostnames)) == 3, "Expected three distinct worker hostnames")
+    local, remote, station = hostnames
     check(case in PLACEMENT, case)
     files = inputs("config")
     for stage in ("opened", "before", "after"):
@@ -123,11 +131,11 @@ def placement(case):
             if item["kind"] != "Deployment":
                 continue
             name = item["metadata"]["name"]
-            node = WORKER
+            node = local
             if name.startswith("ts-station-"):
-                node += "3"
+                node = station
             elif name == "ts-config-mongo" and case == "config-cross":
-                node += "2"
+                node = remote
             item["spec"]["template"]["spec"]["nodeSelector"] = {"kubernetes.io/hostname": node}
     files["plan"] = plan_relations(files["tam"], files["before"]["items"], files["after"]["items"], files["tam"])
     return files
@@ -203,7 +211,7 @@ class TicketTrial(Trial):
 
 
 class PlacementTrial(TicketTrial):
-    expected_nodes = Trial.expected_nodes + (WORKER, WORKER + "2", WORKER + "3")
+    expected_nodes = Trial.expected_nodes + KIND_WORKERS
 
 
 if __name__ == "__main__":
