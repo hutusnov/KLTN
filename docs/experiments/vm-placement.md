@@ -39,6 +39,23 @@ Trước khi xóa từng namespace, nhóm lưu cấu hình chính sách và tr�
 
 Tính riêng hai bước so sánh sau khi thay đổi chính sách, toàn ma trận thử 2 × (6 + 21 + 27) = 108 lượt quan hệ. S2 thử 6 × 2 = 12 lượt, giảm 88,89%. Số này không bao gồm đối chứng, đo nền hoặc khôi phục và không phải số lỗi độc lập.
 
+## Chi phí đối chứng và chi phí chung
+
+Trong 30 lệnh đã thực hiện (sáu cặp × năm bước), dữ liệu ghi nhận 444 lần thử chính và 2.220 lần đối chứng. Trước mỗi lần thử, nhóm kiểm tra dịch vụ đích, đường kết nối được phép và đường bị chặn. Sau lần thử, nhóm kiểm tra lại dịch vụ đích và đường được phép. Cả năm đối chứng đều có kết quả hợp lệ ở từng lần thử. Trong riêng bước đánh giá thay đổi, toàn ma trận có 108 lần thử chính và 540 đối chứng. S2 có 12 lần thử chính và 60 đối chứng.
+
+Nếu mỗi ca chỉ chạy một chiến lược sau thay đổi nhưng vẫn thực hiện đầy đủ ba lệnh đo kết nối mở, đo nền và khôi phục, mức giảm thời gian sẽ nhỏ hơn. Gọi C là tổng thời gian ba lệnh dùng chung, F và S là thời gian lệnh toàn ma trận và S2 sau thay đổi. Mức giảm ước tính bằng 100 × (F − S) / (C + F). Đây là phép tính lại từ cùng lượt chạy, giả định C giữ nguyên. Không tính cấp máy, triển khai tài nguyên, thời gian giữa các lệnh hoặc thu hồi cụm.
+
+| Ứng dụng | Bố trí | C (giây) | Giảm riêng lệnh sau thay đổi | Giảm ước tính khi giữ ba lệnh chung |
+|---|---|---:|---:|---:|
+| Train Ticket | Cùng nút | 201,72 | 35,54% | 6,11% |
+| Train Ticket | Khác nút | 185,52 | 36,05% | 6,89% |
+| TeaStore | Cùng nút | 292,38 | 66,46% | 15,56% |
+| TeaStore | Khác nút | 286,05 | 67,47% | 16,19% |
+| Online Boutique | Cùng nút | 407,02 | 69,45% | 15,58% |
+| Online Boutique | Khác nút | 378,85 | 68,92% | 16,11% |
+
+Ví dụ với Online Boutique cùng nút, S2 tiết kiệm khoảng 81,72 giây. Khi giữ 407,02 giây dùng chung, tỷ lệ giảm còn 15,58%. Vì thế, không dùng tỷ lệ 69,45% để mô tả toàn bộ quy trình CI. [Dữ liệu thành phần](vm-probe-costs.csv) tách riêng cửa sổ thăm dò và dọn Pod, hai khoảng đã nằm trong thời gian lệnh.
+
 ## Tái lập
 
 Gói NetPolGuard-EC2-4VM-7a982227.zip lưu riêng. Sau khi giải nén vào thư mục evidence, chạy từ gốc kho với Python 3.12 và thư viện trong requirements.lock.
@@ -47,6 +64,8 @@ Gói NetPolGuard-EC2-4VM-7a982227.zip lưu riêng. Sau khi giải nén vào thư
 $env:PYTHONPATH='src;.'
 python -m scripts.replay_vm_series evidence replay-vm.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/vm-series.json replay-vm.json
+python -m scripts.vm_probe_costs evidence costs.csv
+git diff --no-index --ignore-cr-at-eol docs/experiments/vm-probe-costs.csv costs.csv
 ~~~
 
 [Chỉ số từng giai đoạn và SHA-256](vm-series.json) cho phép kiểm tra lại sáu tệp tgz. Thư mục ob1 trong teasecond.tgz lưu lần triển khai dừng trước khi đo do thiếu xử lý ServiceAccount. Lần chạy lại tạo đúng 11 ServiceAccount trong cấu hình Online Boutique, giữ nguyên chính sách và TAM. Không tính ob1 vào mẫu. Các lệnh kubectl nằm trong commands.jsonl và lệnh thăm dò nằm trong command.json của từng giai đoạn.
