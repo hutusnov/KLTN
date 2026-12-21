@@ -116,6 +116,32 @@ def validate_receipt(receipt, expected, start, end):
                 generation=meta["generation"], receivedAt=receipt["receivedAt"])
 
 
+def verify_policy_series(snapshots, proposal, receipt=None):
+    """Require the admitted object to persist across both post-patch observations."""
+    from scripts.audit_s2_pair import compare_policies, index
+    target = proposal["after"]["metadata"]
+    versions = {}
+    uids = set()
+    for stage in ("reference", "fixed", "rollback", "restore"):
+        matching = [p for p in snapshots[stage]["policySnapshot"]["policies"]
+                    if all(p["metadata"][k] == target[k] for k in ("namespace", "name"))]
+        check(len(matching) == 1, "Missing or ambiguous target: " + stage)
+        policy = matching[0]
+        meta = policy["metadata"]
+        check(all(isinstance(meta[k], str) and meta[k] for k in ("uid", "resourceVersion")),
+              "Missing policy identity")
+        uids.add(meta["uid"])
+        versions[stage] = meta["resourceVersion"]
+        if stage != "restore":
+            expected = proposal["after" if stage == "fixed" else "before"]
+            compare_policies(index([expected]), index([policy]))
+    check(len(uids) == 1 and len(set(versions.values())) == 4, "Policy replaced or stale")
+    if receipt is not None:
+        check(receipt["uid"] in uids and receipt["resourceVersion"] == versions["fixed"],
+              "Admitted policy differs from measured version")
+    return dict(uid=next(iter(uids)), versions=versions)
+
+
 class FrozenTrial(TeaTrial):
     pending_policy = None
 
@@ -180,6 +206,7 @@ def replay(root, catalog=False, method=None):
             read(root / "fixed/synthetic.time.json")["start"])
         result.update(method="frozen-" + method, proposalDigest=digest(read(root / "frozen.json")),
                       stagedSnapshot=digest(files["patched"]), newInference=False)
+    verify_policy_series(snapshots, proposal, result.get("apiAcceptance"))
     return result
 
 

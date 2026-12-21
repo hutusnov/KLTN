@@ -120,3 +120,21 @@ python -m scripts.rq3_group_npguard ../npguard-compare/deps/bin/netpolicy.exe ..
 ```
 
 [Chi tiết và mã băm công cụ](rq3-group-npguard.json). Gói NetPolGuard-RQ3-NPGuard-4b21f7e1.zip chứa tám bộ đầu vào, đầu ra, nhật ký và bản tổng hợp. SHA-256 của gói là `e7e8f126a98da2657d46e2375879e3c1123a490f22e9b1275ef23b739fe2c50c`.
+
+## Đối chiếu phiên bản chính sách trong quá trình xác minh
+
+Chương trình [phát lại thí nghiệm](../../scripts/tea_patch_trial.py) tìm đúng một NetworkPolicy theo tên và không gian tên ở từng giai đoạn. Chính sách phải giữ nguyên UID trong suốt phép thử. Bốn phiên bản tài nguyên phải khác nhau ở các bước gây lỗi, sửa, hoàn tác về lỗi và khôi phục nền. Chỉ kiểm tra tính khác nhau, không suy ra thứ tự từ giá trị resourceVersion. Trình tự dựa trên thời gian đo. Bước thăm dò ngoài TAM phải dùng cùng tập chính sách với bước tương ứng trong TAM.
+
+| Bộ dữ liệu theo quy tắc | Gây lỗi | Sau sửa | Hoàn tác | Khôi phục nền |
+|---|---|---|---|---|
+| [TeaStore](https://github.com/hutusnov/KLTN/actions/runs/50500956968) | 2808 | 3724 | 4642 | 5219 |
+| [Online Boutique](https://github.com/hutusnov/KLTN/actions/runs/50516726071) | 2299 | 2982 | 3664 | 4019 |
+
+Hai bộ cũ cho phép kiểm tra tính liên tục của đối tượng qua các ảnh chụp cấu hình. Với đề xuất đã khóa, biên nhận từ API phải trùng UID và resourceVersion với chính sách được quan sát sau sửa. Nếu không khớp, chưa đủ căn cứ quy kết kết quả kết nối cho đề xuất. Phần đối chiếu biên nhận mới chỉ được kiểm thử bằng dữ liệu mô phỏng. Không dùng hai lượt cũ thay cho bốn bản vá đang chờ xác minh.
+
+Lệnh phát lại từ hai thư mục đã giải nén với PYTHONPATH gồm src và thư mục gốc.
+
+```powershell
+python -m scripts.tea_patch_trial ../checked-tea-50500956968-tea/trial
+python -m scripts.tea_patch_trial ../catalogpatch-50516726071-shop/trial --catalog
+```

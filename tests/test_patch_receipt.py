@@ -55,3 +55,40 @@ class PatchReceiptTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 trial.apply_candidate({"stage": "fixed"}, self.body)
             self.assertIsNone(trial.pending_policy)
+
+class VersionBindingTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.tea_patch_trial import verify_policy_series
+        self.verify = verify_policy_series
+        self.receipt = dict(uid="same", resourceVersion="v2")
+        base = dict(metadata=dict(namespace="lab", name="target"),
+                    spec=dict(policyTypes=["Ingress"], podSelector={}))
+        before = dict(base, spec=dict(base["spec"], ingress=[]))
+        fixed = dict(base, spec=dict(base["spec"], ingress=[{"ports": [{"port": 80}]}]))
+        self.proposal = dict(before=before, after=fixed)
+        self.snapshots = {}
+        for i, stage in enumerate(("reference", "fixed", "rollback", "restore"), 1):
+            item = deepcopy(fixed if stage == "fixed" else base)
+            item["metadata"].update(uid="same", resourceVersion=f"v{i}")
+            self.snapshots[stage] = dict(policySnapshot=dict(policies=[item]))
+
+    def test_omitted_empty_ingress_and_version(self):
+        self.assertEqual(self.verify(self.snapshots, self.proposal, self.receipt)["versions"]["fixed"], "v2")
+        for delta in (dict(uid="other"), dict(resourceVersion="v3")):
+            with self.assertRaisesRegex(ValueError, "Admitted policy"):
+                self.verify(self.snapshots, self.proposal, dict(self.receipt, **delta))
+
+    def test_recreated_stale_and_ambiguous(self):
+        for delta in (dict(uid="new"), dict(resourceVersion="v2")):
+            snapshots = deepcopy(self.snapshots)
+            snapshots["rollback"]["policySnapshot"]["policies"][0]["metadata"].update(delta)
+            with self.assertRaisesRegex(ValueError, "replaced or stale"):
+                self.verify(snapshots, self.proposal, self.receipt)
+        self.snapshots["fixed"]["policySnapshot"]["policies"] *= 2
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            self.verify(self.snapshots, self.proposal, self.receipt)
+
+    def test_unexpected_rollback(self):
+        self.snapshots["rollback"]["policySnapshot"]["policies"][0]["spec"]["ingress"] = [{}]
+        with self.assertRaises(ValueError):
+            self.verify(self.snapshots, self.proposal, self.receipt)
