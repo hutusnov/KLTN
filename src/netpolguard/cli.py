@@ -78,7 +78,22 @@ def main(argv=None) -> int:
     audit = subparsers.add_parser("audit-runtime", help="Replay full-matrix raw evidence offline")
     audit.add_argument("--tam", required=True)
     audit.add_argument("--evidence-dir", required=True)
+    scope = subparsers.add_parser("check-scope", help="Resolve TAM and control selectors against Deployment templates offline")
+    scope.add_argument("--tam", required=True)
+    scope.add_argument("--controls", required=True)
+    scope.add_argument("--manifests", required=True, nargs="+")
+    scope.add_argument("--default-namespace", default="default")
     args = parser.parse_args(argv)
+    if args.command == "check-scope":
+        from .scope import resolve
+        try:
+            result = resolve(load_tam(args.tam), load_tam(args.controls),
+                             load_snapshot(args.manifests), args.default_namespace)
+        except (ValueError, OSError, TamInputError) as exc:
+            print(json.dumps(dict(error=str(exc), runtimeExecuted=False, ciVerdict="not-evaluated")))
+            return 2
+        print(json.dumps(result, indent=2))
+        return 0
     if args.command == "audit-runtime":
         from .runtime.audit import audit_runtime
         result = audit_runtime(args.tam, args.evidence_dir)

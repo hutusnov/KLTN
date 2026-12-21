@@ -1,6 +1,6 @@
 # NetPolGuard
 
-[Cài đặt CLI](docs/install-cli.md) · [Kịch bản trình diễn](docs/demo-thesis.md) · [Kết quả theo dạng lỗi](docs/experiments/rq1-replay.md)
+[Cài đặt CLI](docs/install-cli.md) · [Kiểm tra ứng dụng mới](docs/check-scope.md) · [Kịch bản trình diễn](docs/demo-thesis.md) · [Kết quả theo dạng lỗi](docs/experiments/rq1-replay.md)
 
 [Thực nghiệm EC2 đơn nút – 180 cặp đo RQ1/RQ2](docs/experiments/ec2-180/README.md) · [Phân tích thuật toán RQ2](docs/experiments/rq2-destination.md)
 
