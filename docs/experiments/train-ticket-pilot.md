@@ -596,3 +596,22 @@ Mỗi ô ghép ghi toàn ma trận trước, S2 sau. Cả hai chiến lược gh
 python -m scripts.replay_ticket_scale ../.. scale-new.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-scale.json scale-new.json
 ```
+
+### Phần thời gian tiết kiệm được khi tăng số bản sao
+
+[Phân rã thời gian của 15 lệnh](ticket-scale-times.json) dùng cùng ba gói dữ liệu ở trên. Bảng chỉ so sánh hai lệnh sau thay đổi. Trong từng ô ghép, giá trị trước là toàn ma trận, giá trị sau là S2. Đơn vị thời gian là giây.
+
+| Pod ứng dụng | Chuẩn bị | Thăm dò | Thu hồi | Giảm thời gian thăm dò | Giảm thời gian toàn lệnh |
+|---|---:|---:|---:|---:|---:|
+| 10 | 10,19 / 9,58 | 84,57 / 23,97 | 29,81 / 20,79 | 71,65% | 54,58% |
+| 25 | 33,06 / 33,39 | 283,73 / 85,93 | 74,96 / 66,16 | 69,72% | 51,67% |
+| 50 | 74,85 / 80,60 | 551,54 / 172,19 | 150,91 / 141,61 | 68,78% | 48,52% |
+
+Chuẩn bị gồm kiểm tra sẵn sàng, kiểm tra trước khi chạy, tạo Pod thăm dò và chờ chính sách có hiệu lực. Cửa sổ thăm dò gồm cả đối chứng. Toàn lệnh còn có kiểm tra ổn định, dựng OAM, so sánh và phần thời gian ngoài các giai đoạn đã ghi. Không cộng thêm thời gian bên trong hàm thăm dò vào cửa sổ bao quanh nó. Thời gian lệnh không bao gồm tạo cụm, triển khai ứng dụng hoặc khôi phục. Xem [các mốc đo](../../src/netpolguard/runtime/dedicated.py) và [bước đối chiếu OAM](../../src/netpolguard/runtime/runner.py).
+
+Ở 50 Pod ứng dụng, S2 chỉ cần 46/189 lần thử chính nhưng vẫn tạo 47/50 Pod thăm dò do phải đại diện đủ 45 bản sao giao diện. Thu hồi chiếm 34,84% thời gian lệnh S2. Chênh lệch thời gian thu hồi chỉ khoảng 9,29 giây trong khi chênh lệch thời gian thăm dò là 379,36 giây, tính trước khi làm tròn. Kết quả này mô tả ca r110, chưa đủ để kết luận hiệu quả luôn giảm theo quy mô.
+
+```powershell
+python -m scripts.ticket_scale_times ../.. scale-times-new.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-scale-times.json scale-times-new.json
+```
