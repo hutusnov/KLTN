@@ -553,3 +553,25 @@ Giữ hai ZIP nguyên vẹn theo tên trong tệp kết quả, chạy từ gốc
 ```powershell
 python -m scripts.replay_ticket_isolation ../.. isolation-new.json
 ```
+
+### Tách tài nguyên của 18 lượt đo theo nhóm
+
+Theo mục 3 của đề cương (trang 3), số Pod ứng dụng được thống kê riêng với Pod hệ thống và Pod kiểm thử. [Bảng chi tiết](ticket-pod-inventory.csv) gồm 10 nhóm ban đầu đã đo thành công và 8 lượt đảo thứ tự, thuộc 34 cặp đã phát lại. Bảng không bao gồm 16 cặp đầu.
+
+| Thành phần | Số lượng mỗi cụm | Căn cứ |
+|---|---:|---|
+| Service đã khai báo | 68 | Danh sách tài nguyên khi mở |
+| Service có bộ chọn khớp mẫu Pod của Deployment đang chạy | 11–17 | So khớp nhãn cấu hình và kiểm tra Pod cuối lượt |
+| Pod ứng dụng, kể cả cơ sở dữ liệu | 11–17 | Mỗi Deployment có một bản sao, mỗi Pod có một container |
+| Pod hỗ trợ thường trực | 3 | witness, outsider và sentinel, mỗi Pod có một container |
+| Pod hệ thống | 12 | 11 trong kube-system và 1 trong local-path-storage, tổng cộng 12 container |
+| Pod thăm dò sau thay đổi | 5–13 khi đo toàn ma trận, 2–13 với S2 | Danh sách Pod đã thu hồi của từng lệnh |
+
+Số container lấy từ cột READY của ảnh chụp cuối lượt, không tính container khởi tạo. Bộ chọn khớp nhãn chưa chứng minh dịch vụ hoạt động đúng về nghiệp vụ. Tổng số Pod thăm dò được tạo và thu hồi sau thay đổi là 189 với toàn ma trận và 103 với S2 trong 18 lượt. Đây là số tích lũy, không phải số Pod đồng thời. Không cộng Pod hỗ trợ và Pod hệ thống để xếp quy mô ứng dụng. Không nhóm nào đạt mức 25–35 hoặc 50–80 Pod ứng dụng.
+
+Tái lập bằng 19 gói ZIP đã giải nén lớp ngoài ở phần trên. Đầu vào gồm pods.txt, opened.json, tam.json và bằng chứng thu hồi từng giai đoạn. Dùng đường dẫn đầu ra mới.
+
+```powershell
+python -m scripts.ticket_pod_inventory ../ticket-34-replay inventory-new.csv
+git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-pod-inventory.csv inventory-new.csv
+```
