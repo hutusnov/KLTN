@@ -17,7 +17,10 @@ def audit(root, case):
     expected_drift = {k: v for k, v in inputs(case)["static_labels"].items() if v != "match"}
     check(not result["staticVsFull"] and result["referenceDrift"] == result["selectedDrift"]
           and result["referenceDrift"] == expected_drift, "Unexpected drift")
-    size = len(inputs(case)["tam"]["relations"])
+    files = inputs(case)
+    replicas = {x["metadata"]["name"]: x["spec"]["replicas"] for x in files["before"]["items"]
+                if x["kind"] == "Deployment"}
+    attempts = {r["id"]: replicas[r["source"]] * replicas[r["destination"]] for r in files["tam"]["relations"]}
     stages = {}
     end = 0
     first = run.get("first", "reference")
@@ -31,7 +34,8 @@ def audit(root, case):
         end = time["end"]
         check(all(x["deleted"] for x in ev["cleanup"]) and len(ev["cleanup"]) ==
               ev["safetyBudget"]["probePods"] > 0, "Cleanup")
-        check(len(ev["samples"]) == (len(inputs(case)["plan"]["selected"]) if stage == "selected" else size), stage)
+        scope = files["plan"]["selected"] if stage == "selected" else attempts
+        check(len(ev["samples"]) == sum(attempts[rid] for rid in scope), stage)
         expected = 0
         if stage in ("reference", "selected"):
             expected = (3 if stage == "selected" else 0) if case in ("equivalent-peer", "price-equivalent") else 1

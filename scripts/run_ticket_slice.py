@@ -111,7 +111,7 @@ def fare_inputs(case):
 
 
 def inputs(case):
-    if case in ("scale-10", "scale-25"):
+    if case in ("scale-10", "scale-25", "scale-50"):
         from scripts.ticket_scale import scaled
         return scaled(case)
     if case in ("isolate-config", "isolate-station"):

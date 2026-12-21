@@ -4,7 +4,7 @@ from copy import deepcopy
 from scripts.run_ticket_slice import check, inputs, plan_relations
 
 DASHBOARD = "ts-ui-dashboard"
-SIZES = {"scale-10": 10, "scale-25": 25}
+SIZES = {"scale-10": 10, "scale-25": 25, "scale-50": 50}
 
 
 def scaled(case):
