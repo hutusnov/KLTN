@@ -33,6 +33,12 @@ Train Ticket thay nguồn được phép bằng ts-station-service. Hai ứng d�
 
 Tính từ khi gọi đến khi kết thúc lệnh probe, gồm cả dọn Pod. Tỷ lệ giảm bằng 100 × (1 − thời gian S2 / thời gian toàn ma trận), tính trước khi làm tròn. Không tính dựng cụm, triển khai hay phục hồi. Không dùng số liệu này để ước lượng độ trễ mạng, kết luận về lỗi thừa quyền hoặc khẳng định S2 không bỏ sót trong trường hợp khác. Không gộp với các đợt đơn nút hoặc kind. Nhãn vẫn sơ bộ.
 
+## Kiểm tra sau khôi phục
+
+Trước khi xóa từng namespace, nhóm lưu cấu hình chính sách và trạng thái Pod. Ở cả sáu ca, tên và trường spec của toàn bộ NetworkPolicy trùng với cấu hình nền. Mỗi Deployment có đúng một Pod trên nút đã chỉ định. Tại thời điểm chụp, các container trong những Pod này đều sẵn sàng và có bộ đếm khởi động lại bằng 0. Ảnh chụp cuối ca không loại trừ khả năng một Pod khác đã bị thay thế trước đó.
+
+Tính riêng hai bước so sánh sau khi thay đổi chính sách, toàn ma trận thử 2 × (6 + 21 + 27) = 108 lượt quan hệ. S2 thử 6 × 2 = 12 lượt, giảm 88,89%. Số này không bao gồm đối chứng, đo nền hoặc khôi phục và không phải số lỗi độc lập.
+
 ## Tái lập
 
 Gói NetPolGuard-EC2-4VM-7a982227.zip lưu riêng. Sau khi giải nén vào thư mục evidence, chạy từ gốc kho với Python 3.12 và thư viện trong requirements.lock.

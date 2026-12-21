@@ -20,6 +20,42 @@ CASES = {
 }
 
 
+def check_final(path, workers):
+    """Compare the final live snapshot with the original Deployment and policy specs."""
+    items = read(path / "before.json")["items"]
+    pods = read(path / "final-pods.json")["items"]
+    policies = read(path / "final-policies.json")["items"]
+    expected = {o["metadata"]["name"]: o["spec"] for o in items if o["kind"] == "NetworkPolicy"}
+    check(
+        len(policies) == len(expected)
+        and {o["metadata"]["name"]: o["spec"] for o in policies} == expected,
+        "Restored policies",
+    )
+    deployments = [d for d in items if d["kind"] == "Deployment"]
+    check(len(deployments) == len(pods), "Pod count")
+    hosts = {w["hostname"]: w["node"] for w in workers}
+    used = set()
+    for d in deployments:
+        spec = d["spec"]
+        selector = spec["selector"]["matchLabels"]
+        matches = [pod for pod in pods if selector.items() <= pod["metadata"]["labels"].items()]
+        check(len(matches) == spec["replicas"] == 1, "Replica count")
+        pod = matches[0]
+        used.add(pod["metadata"]["uid"])
+        host = spec["template"]["spec"]["nodeSelector"]["kubernetes.io/hostname"]
+        check(pod["spec"]["nodeName"] == hosts[host], "Final placement")
+        status = pod["status"]
+        check(
+            status["phase"] == "Running"
+            and not pod["metadata"].get("deletionTimestamp")
+            and status["containerStatuses"]
+            and all(c["ready"] and c["restartCount"] == 0 for c in status["containerStatuses"]),
+            "Final container state",
+        )
+    check(len(used) == len(pods), "Pod mapped twice")
+    return len(pods)
+
+
 def series(root):
     common = None
     table = []
@@ -37,12 +73,7 @@ def series(root):
                 common = scope
             check(scope == common, "Cluster or version changed")
             full, selected = [row["stages"][s] for s in ("reference", "selected")]
-            pods = read(path / "final-pods.json")["items"]
-            deployments = [d for d in read(path / "before.json")["items"] if d["kind"] == "Deployment"]
-            check(
-                len(pods) == len(deployments) and all(d["spec"]["replicas"] == 1 for d in deployments),
-                "Scale",
-            )
+            count = check_final(path, scope[3]["worker"])
             table.append(
                 dict(
                     archive=archive.name,
@@ -50,7 +81,7 @@ def series(root):
                     case=case,
                     target=row["target"],
                     started=row["started"],
-                    finalPods=len(pods),
+                    finalPods=count,
                     drift=row["result"]["referenceDrift"],
                     stages=row["stages"],
                     reductionPercent=round(100 * (1 - selected["seconds"] / full["seconds"]), 2),

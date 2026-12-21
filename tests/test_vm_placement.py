@@ -29,3 +29,39 @@ class PlacementAppTests(unittest.TestCase):
                         b = deepcopy(b)
                         b["spec"]["template"]["spec"]["nodeSelector"]["kubernetes.io/hostname"] = "local"
                     self.assertEqual(a, b)
+
+    def test_final_snapshot_rejects_drift_or_misplaced_pod(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts.replay_vm_series import check_final
+
+        policy = dict(kind="NetworkPolicy", metadata=dict(name="allow"), spec={"ingress": []})
+        deployment = dict(
+            kind="Deployment",
+            spec=dict(
+                replicas=1,
+                selector=dict(matchLabels={"app": "service"}),
+                template=dict(spec=dict(nodeSelector={"kubernetes.io/hostname": "worker"})),
+            ),
+        )
+        pod = dict(
+            metadata=dict(uid="pod", labels={"app": "service"}),
+            spec=dict(nodeName="node-a"),
+            status=dict(phase="Running", containerStatuses=[dict(ready=True, restartCount=0)]),
+        )
+        live = deepcopy(policy)
+        data = {
+            "before.json": [policy, deployment],
+            "final-policies.json": [live],
+            "final-pods.json": [pod],
+        }
+        workers = [dict(hostname="worker", node="node-a")]
+        with patch("scripts.replay_vm_series.read", side_effect=lambda p: {"items": data[p.name]}):
+            self.assertEqual(check_final(Path("."), workers), 1)
+            live["spec"]["ingress"].append({})
+            with self.assertRaisesRegex(ValueError, "Restored policies"):
+                check_final(Path("."), workers)
+            live["spec"]["ingress"].clear()
+            pod["spec"]["nodeName"] = "node-b"
+            with self.assertRaisesRegex(ValueError, "Final placement"):
+                check_final(Path("."), workers)
