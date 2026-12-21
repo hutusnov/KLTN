@@ -38,6 +38,19 @@ class PlacementTests(unittest.TestCase):
         self.assertEqual(route(ev, "config-cross", "reference")["destinationNode"], WORKER+"2")
         with self.assertRaisesRegex(ValueError, "Placement"):
             route(ev, "config-same", "reference")
+        for value in (None, False, True, 0, -1, "1"):
+            with self.subTest(identity=value):
+                for endpoint in nodes[0]["endpoints"]:
+                    endpoint["identity"] = value
+                with self.assertRaisesRegex(ValueError, "Invalid Cilium identity"):
+                    route(ev, "config-cross", "reference")
+        for endpoint in nodes[0]["endpoints"]:
+            endpoint["identity"] = 1
+        probe["uid"] = source["uid"]
+        sample["sourcePod"] = source["uid"]
+        with self.assertRaisesRegex(ValueError, "reused Pod UID"):
+            route(ev, "config-cross", "reference")
+        probe["uid"] = sample["sourcePod"] = "probe"
         nodes[0]["endpoints"][1]["identity"] = 3
         with self.assertRaisesRegex(ValueError, "Probe identity"):
             route(ev, "config-cross", "reference")

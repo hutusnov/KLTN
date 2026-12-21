@@ -22,12 +22,17 @@ def route(ev, case, stage):
     mapping, = [m for m in ev["sourceMapping"] if m["originalUID"] == source["uid"]]
     check(mapping["probeName"] == probe["name"] and source["node"] == probe["node"] == WORKER
           and destination["node"] == (WORKER if case == "config-same" else WORKER + "2"), "Placement")
+    uids = [pod["uid"] for pod in (source, probe, destination)]
+    check(all(isinstance(uid, str) and uid.strip() for uid in uids) and len(set(uids)) == 3,
+          "Missing or reused Pod UID")
     check(ev["barrierBefore"] == ev["barrierAfter"], "Cilium changed")
     identities = []
     for pod in (source, probe, destination):
         ep, = [item for node in ev["barrierBefore"] if node["node"] == pod["node"]
                for item in node["endpoints"] if item["podUID"] == pod["uid"]]
-        identities.append(ep["identity"])
+        identity = ep.get("identity")
+        check(type(identity) is int and identity > 0, "Invalid Cilium identity")
+        identities.append(identity)
     check(identities[0] == identities[1], "Probe identity")
     sample, = [s for s in ev["samples"] if s["source"] == src and s["destination"] == dst]
     expected = "policy-denied" if stage in ("reference", "selected") else "connected"
