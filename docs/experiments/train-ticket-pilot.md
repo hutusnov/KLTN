@@ -490,3 +490,25 @@ $dirs = Get-ChildItem ../ticket-dbgroup-*-50708995797-1 -Directory | Sort-Object
 python -m scripts.replay_ticket_groups combined-new.json @dirs ../ticket-group-8-50706332393-1 ../ticket-group-10-50705184278-1
 python -m scripts.ticket_database_summary combined-new.json ../.. summary-new.json
 ```
+
+### Đảo thứ tự đo trên tám nhóm có MongoDB bổ sung
+
+[Lượt 50714153828](https://github.com/hutusnov/KLTN/actions/runs/50714153828) chạy S2 trước trên tám cụm mới. [Dữ liệu ghép cặp](ticket-group-order.json) lưu thời gian chưa làm tròn, sai lệch, mã phiên bản và SHA-256 của từng ZIP. Phát lại 16 lượt cho thấy 16 mã nút khác nhau, cùng cấu hình hai CPU, cùng phiên bản Kubernetes và Cilium. Trong mỗi nhóm, hai lượt có cùng TAM, chính sách, lệnh theo kế hoạch và tập quan hệ được chọn. Cả hai thứ tự đều phát hiện cùng 33 sai lệch trên tám nhóm. Đây là các ca lặp lại, không tăng số sai lệch phân biệt.
+
+| Nhóm | Giây toàn ma trận khi chạy sau | Giây S2 khi chạy trước | Giảm khi toàn ma trận trước | Giảm khi S2 trước |
+|---|---:|---:|---:|---:|
+| 1 | 225,24 | 130,20 | 42,57% | 42,20% |
+| 2 | 211,32 | 40,63 | 80,80% | 80,77% |
+| 3 | 190,90 | 108,60 | 43,97% | 43,11% |
+| 4 | 182,95 | 31,23 | 82,10% | 82,93% |
+| 5 | 208,10 | 83,70 | 59,46% | 59,78% |
+| 6 | 156,65 | 34,99 | 78,23% | 77,66% |
+| 7 | 109,39 | 38,74 | 63,51% | 64,58% |
+| 9 | 114,41 | 33,71 | 70,67% | 70,53% |
+
+S2 nhanh hơn ở cả hai thứ tự trong 8/8 nhóm. Trung vị mức giảm lần lượt là 67,09% và 67,56%. Nếu lấy mức giảm khi S2 chạy trước trừ mức giảm khi toàn ma trận chạy trước cho từng nhóm rồi mới tính trung vị, chênh lệch là −0,08 điểm phần trăm. Đại lượng này khác hiệu hai trung vị. Khi cộng thời gian theo từng chiến lược trong mỗi nhóm rồi tính tỷ lệ giảm, trung vị của tám tỷ lệ là 67,29%. Mỗi thứ tự chỉ đo một lần trên một cụm khác nhau. Chưa thể tách ảnh hưởng của máy chạy và thời điểm đo. Kết quả áp dụng cho các thay đổi gây sai lệch đã thử, không đại diện cho ca cần xác nhận lại toàn ma trận.
+
+```powershell
+$dirs = Get-ChildItem ../ticket-dbgroup-*-50714153828-1 -Directory | Select-Object -ExpandProperty FullName
+python -m scripts.ticket_group_order order-new.json .. @dirs
+```
