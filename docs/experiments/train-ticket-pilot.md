@@ -575,3 +575,24 @@ Tái lập bằng 19 gói ZIP đã giải nén lớp ngoài ở phần trên. Đ
 python -m scripts.ticket_pod_inventory ../ticket-34-replay inventory-new.csv
 git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-pod-inventory.csv inventory-new.csv
 ```
+
+### Thay đổi số bản sao giao diện ở ba quy mô
+
+Đây là đợt riêng sau 34 cặp trên. Cấu hình rút gọn gồm sáu Deployment ứng dụng. Giữ một bản sao cho từng dịch vụ quản trị, cấu hình, nhà ga và hai MongoDB. Chỉ tăng ts-ui-dashboard lên 5, 20 và 45 bản sao. Mỗi Pod có một container. Giao diện yêu cầu 5m CPU, 32 MiB bộ nhớ mỗi bản sao ở cả ba mức, giữ giới hạn 500m và 500 MiB. Mỗi cụm kind một nút có 2 CPU, 12 Pod hệ thống và 3 Pod hỗ trợ. Cụm 50 Pod ứng dụng nâng giới hạn Pod của kubelet từ 110 lên 130 để đủ 115 vị trí khi chạy toàn ma trận. Không thay đổi TAM 13 quan hệ hoặc chính sách giữa ba mức. Sáu dịch vụ của cấu hình rút gọn không đại diện cho triển khai đồng thời toàn bộ Train Ticket.
+
+[Lượt 10 và 25 Pod](https://github.com/hutusnov/KLTN/actions/runs/50819665247) và [lượt 50 Pod](https://github.com/hutusnov/KLTN/actions/runs/50826126451) dùng Kubernetes 1.33.0 và Cilium 1.18.3. Ca peer-mismatch làm sai bộ chọn nguồn ở chính sách vào ts-admin-basic-info-service. Kỳ vọng sơ bộ là thiếu quyền từ giao diện đến dịch vụ quản trị qua TCP 18767 (r110). Thử một lần mỗi cặp Pod, thời hạn 1 giây, chờ sẵn sàng tối đa 240 giây.
+
+| Pod ứng dụng | Bản sao giao diện | Lần thử chính | Pod thăm dò | Thời gian lệnh (giây) | Mức giảm thời gian |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 5 | 29 / 6 | 10 / 7 | 128,26 / 58,25 | 54,58% |
+| 25 | 20 | 89 / 21 | 25 / 22 | 399,85 / 193,24 | 51,67% |
+| 50 | 45 | 189 / 46 | 50 / 47 | 789,70 / 406,50 | 48,52% |
+
+Mỗi ô ghép ghi toàn ma trận trước, S2 sau. Cả hai chiến lược ghi nhận duy nhất r110 thiếu quyền. Từng bản sao giao diện có Pod thăm dò riêng. Cả 5, 20 và 45 đường tương ứng đều kết nối được khi mở, khi áp dụng cấu hình nền và sau khôi phục, đều bị chặn sau thay đổi. Đây là một quan hệ sai lệch lặp trên nhiều bản sao. S2 luôn chọn hai quan hệ r110 và r150, nhưng vẫn phải tạo Pod thăm dò cho mọi bản sao giao diện. Mỗi mức chỉ đo một cặp theo cùng thứ tự. Không suy rộng xu hướng thời gian sang các lỗi, cách phân bố bản sao hoặc cụm khác.
+
+[Dữ liệu và SHA-256 của ba ZIP](ticket-scale.json) gồm thông số nút, phiên bản, thời gian, số phép thử và số Pod thăm dò của năm giai đoạn. Đặt các ZIP theo tên trong trường archive ở thư mục gốc của không gian làm việc. Chạy từ kho mã với đường dẫn đầu ra mới.
+
+```powershell
+python -m scripts.replay_ticket_scale ../.. scale-new.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-scale.json scale-new.json
+```
