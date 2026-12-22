@@ -33,3 +33,24 @@ git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-frozen-series.json r
 ~~~
 
 Công cụ kiểm tra SHA256SUMS, mã nguồn, dữ liệu đề xuất, mã thoát và kết quả từng lượt. Chỉ so sánh khi hai phương pháp bắt đầu với cùng tập sai lệch ở cả hai phạm vi.
+
+## Đối chiếu dự đoán với kết nối thực tế
+
+[Các dự đoán được lưu trước thử nghiệm](rq3-group-npguard.json) dùng cùng danh sách tài nguyên với bốn lượt đo. Công cụ đối chiếu kiểm tra mã băm danh sách ở từng trạng thái rồi ghép theo ứng dụng, phương pháp, phạm vi và mã quan hệ. Kết quả chi tiết nằm trong [bảng từng quan hệ](rq3-runtime-predictions.csv).
+
+| Trạng thái | Dự đoán nội bộ khớp | NP-Guard khớp trên phần so sánh được | Lượt NP-Guard không so sánh |
+|---|---:|---:|---:|
+| Chính sách nền | 124/124 | 120/120 | 4 |
+| Sau khi gây lỗi | 124/124 | 120/120 | 4 |
+| Sau khi vá | 124/124 | 120/120 | 4 |
+
+Mỗi trạng thái có 2 × (21 + 5 + 27 + 9) = 124 lượt gồm cả quan hệ bổ sung. Ba trạng thái dùng lại 62 quan hệ trên hai ca phát triển. Không diễn giải 372 lượt như 372 lỗi độc lập hoặc dùng làm độ chính xác RQ1. Bộ đối chiếu NP-Guard loại quan hệ cùng dịch vụ, gồm r008 của TeaStore và extra-6 của Online Boutique, mỗi quan hệ lặp ở hai phương pháp. Các ô bị loại không được tính là dự đoán khớp.
+
+Kết quả làm rõ giới hạn của bản vá. Trên TeaStore, kết nối từ teastore-recommender đến chính dịch vụ này thuộc TAM nên được phục hồi. Trên Online Boutique, kết nối từ productcatalogservice đến chính dịch vụ này thuộc nhóm kiểm tra bổ sung nên vẫn bị chặn. Cả hai hiện tượng đều xuất hiện với cả hai phương pháp. Việc khôi phục đủ TAM không đồng nghĩa khôi phục tất cả quyền của cấu hình nền.
+
+Để dựng lại bảng từ cùng thư mục evidence, chạy các lệnh sau. Chương trình sử dụng kết quả NP-Guard đã lưu, không chạy lại bộ phân tích.
+
+~~~powershell
+python -m scripts.rq3_runtime_predictions evidence predictions.csv
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-runtime-predictions.csv predictions.csv
+~~~
