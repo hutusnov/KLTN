@@ -1,0 +1,216 @@
+[
+  {
+    "artifact": "rq3-catalog-patch-model-50965001559-1",
+    "application": "catalog",
+    "method": "model",
+    "proposal": "7c3a6a8893966b45f4a02d64de8b247b9b12f8e02f3136266b004ee9d5cd867d",
+    "policy": "17096acb826bf0692c7f876af9a73c2117698779872e6d1ddfa52835a1c0b00a",
+    "stages": 10,
+    "attempts": 198,
+    "before": {
+      "r006": "under-permission",
+      "r012": "under-permission",
+      "r016": "under-permission"
+    },
+    "after": {},
+    "diagnosticBefore": {
+      "extra-0": "under-permission",
+      "extra-1": "under-permission",
+      "extra-2": "under-permission",
+      "extra-3": "under-permission",
+      "extra-4": "under-permission",
+      "extra-5": "under-permission",
+      "extra-6": "under-permission",
+      "extra-7": "under-permission",
+      "extra-8": "under-permission"
+    },
+    "diagnosticAfter": {
+      "extra-0": "under-permission",
+      "extra-1": "under-permission",
+      "extra-2": "under-permission",
+      "extra-3": "under-permission",
+      "extra-4": "under-permission",
+      "extra-5": "under-permission",
+      "extra-6": "under-permission",
+      "extra-7": "under-permission",
+      "extra-8": "under-permission"
+    },
+    "outcome": {
+      "targetFixed": true,
+      "newDrift": [],
+      "allIntentRestored": true,
+      "completeEvidence": true,
+      "acceptedWithinTam": true,
+      "unresolved": [],
+      "outsideTam": {
+        "persistent": [
+          "extra-0",
+          "extra-1",
+          "extra-2",
+          "extra-3",
+          "extra-4",
+          "extra-5",
+          "extra-6",
+          "extra-7",
+          "extra-8"
+        ],
+        "introduced": [],
+        "resolved": []
+      }
+    }
+  },
+  {
+    "artifact": "rq3-catalog-patch-rule-50964998595-1",
+    "application": "catalog",
+    "method": "rule",
+    "proposal": "f3ac0cfe18e71572211a091ce8ba8c3be37ce28c24a52d6aeeef3e1ff3a466c9",
+    "policy": "478f61fc6307c8ed8619d3b0f289f016c77d31b612782541648071b0aebbded2",
+    "stages": 10,
+    "attempts": 198,
+    "before": {
+      "r006": "under-permission",
+      "r012": "under-permission",
+      "r016": "under-permission"
+    },
+    "after": {},
+    "diagnosticBefore": {
+      "extra-0": "under-permission",
+      "extra-1": "under-permission",
+      "extra-2": "under-permission",
+      "extra-3": "under-permission",
+      "extra-4": "under-permission",
+      "extra-5": "under-permission",
+      "extra-6": "under-permission",
+      "extra-7": "under-permission",
+      "extra-8": "under-permission"
+    },
+    "diagnosticAfter": {
+      "extra-0": "under-permission",
+      "extra-1": "under-permission",
+      "extra-2": "under-permission",
+      "extra-3": "under-permission",
+      "extra-4": "under-permission",
+      "extra-5": "under-permission",
+      "extra-6": "under-permission",
+      "extra-7": "under-permission",
+      "extra-8": "under-permission"
+    },
+    "outcome": {
+      "targetFixed": true,
+      "newDrift": [],
+      "allIntentRestored": true,
+      "completeEvidence": true,
+      "acceptedWithinTam": true,
+      "unresolved": [],
+      "outsideTam": {
+        "persistent": [
+          "extra-0",
+          "extra-1",
+          "extra-2",
+          "extra-3",
+          "extra-4",
+          "extra-5",
+          "extra-6",
+          "extra-7",
+          "extra-8"
+        ],
+        "introduced": [],
+        "resolved": []
+      }
+    }
+  },
+  {
+    "artifact": "rq3-tea-patch-model-50964994679-1",
+    "application": "tea",
+    "method": "model",
+    "proposal": "9e2bac81359268f7f677a554d1a90cc410f981581eeac9ed91b804e4f9ece2ec",
+    "policy": "29fdbeaa4ae0dd25723c4e4f4e5d69e2c3d75044882bc2d6c5b1888e4b64f60f",
+    "stages": 10,
+    "attempts": 400,
+    "before": {
+      "r008": "under-permission",
+      "r013": "under-permission"
+    },
+    "after": {},
+    "diagnosticBefore": {
+      "extra-0": "under-permission",
+      "extra-1": "under-permission",
+      "extra-2": "under-permission",
+      "extra-3": "under-permission",
+      "extra-4": "under-permission"
+    },
+    "diagnosticAfter": {
+      "extra-0": "under-permission",
+      "extra-1": "under-permission",
+      "extra-2": "under-permission",
+      "extra-3": "under-permission",
+      "extra-4": "under-permission"
+    },
+    "outcome": {
+      "targetFixed": true,
+      "newDrift": [],
+      "allIntentRestored": true,
+      "completeEvidence": true,
+      "acceptedWithinTam": true,
+      "unresolved": [],
+      "outsideTam": {
+        "persistent": [
+          "extra-0",
+          "extra-1",
+          "extra-2",
+          "extra-3",
+          "extra-4"
+        ],
+        "introduced": [],
+        "resolved": []
+      }
+    }
+  },
+  {
+    "artifact": "rq3-tea-patch-rule-50964991408-1",
+    "application": "tea",
+    "method": "rule",
+    "proposal": "f1a5bacd3328888816515caba83d9d7d2fe3d81cabe1b04d33df0a255241f588",
+    "policy": "00f1b216364d0bf5f07d346d6fe2b3646b8acb656fa981412ceef72def8a8a51",
+    "stages": 10,
+    "attempts": 400,
+    "before": {
+      "r008": "under-permission",
+      "r013": "under-permission"
+    },
+    "after": {},
+    "diagnosticBefore": {
+      "extra-0": "under-permission",
+      "extra-1": "under-permission",
+      "extra-2": "under-permission",
+      "extra-3": "under-permission",
+      "extra-4": "under-permission"
+    },
+    "diagnosticAfter": {
+      "extra-0": "under-permission",
+      "extra-1": "under-permission",
+      "extra-2": "under-permission",
+      "extra-3": "under-permission",
+      "extra-4": "under-permission"
+    },
+    "outcome": {
+      "targetFixed": true,
+      "newDrift": [],
+      "allIntentRestored": true,
+      "completeEvidence": true,
+      "acceptedWithinTam": true,
+      "unresolved": [],
+      "outsideTam": {
+        "persistent": [
+          "extra-0",
+          "extra-1",
+          "extra-2",
+          "extra-3",
+          "extra-4"
+        ],
+        "introduced": [],
+        "resolved": []
+      }
+    }
+  }
+]

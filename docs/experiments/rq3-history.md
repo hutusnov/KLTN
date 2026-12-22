@@ -1,5 +1,8 @@
 # RQ3 – Đối chiếu bản vá với kết nối quan sát trên Kubernetes
 
+Cập nhật ngày 22/12/2026. [Bốn bản vá đã được kiểm chứng trên cụm cô lập](rq3-isolated.md). Các giới hạn về dữ liệu chưa chạy trong các đợt trước được giữ để đối chiếu theo thời điểm.
+
+
 Trong hai ca phát triển có cùng TAM và cùng chính sách lỗi, cả phương pháp theo quy tắc và Qwen3 4B đều có bản vá được Kubernetes tiếp nhận, sửa đúng sai lệch và giữ nguyên kết quả mong đợi của các quan hệ còn lại. Hai ca ứng dụng lớn hơn mới có bằng chứng theo quy tắc trong bộ dữ liệu này.
 
 ## Kết quả từng lượt
