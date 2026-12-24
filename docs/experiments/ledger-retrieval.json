@@ -1,0 +1,68 @@
+{
+  "exploratory": true,
+  "model": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "rows": [
+    {
+      "case": "port-union",
+      "mode": "focus",
+      "seconds": 33.64,
+      "prompt": 2267,
+      "generated": 358,
+      "response": "f17946d3596d7b23b0bd727e8d80165d0109cee417d463a702052fd1a5009a0a",
+      "notes": [],
+      "staticDrift": {
+        "ledger/reader-journal-8111": "under-permission",
+        "ledger/reader-journal-8112": "over-permission"
+      },
+      "screenPassed": false,
+      "runtimeVerified": null
+    },
+    {
+      "case": "port-union",
+      "mode": "retrieval",
+      "seconds": 31.359,
+      "prompt": 2350,
+      "generated": 343,
+      "response": "30b23f7540058e0001d017433c1f2f3e2f16a05c164c4c67b099a7446720fa0b",
+      "notes": [
+        "NetworkPolicyIngressRule.from",
+        "NetworkPolicyIngressRule.ports"
+      ],
+      "staticDrift": {
+        "ledger/reader-journal-8111": "under-permission"
+      },
+      "screenPassed": false,
+      "runtimeVerified": null
+    },
+    {
+      "case": "peer-intersection",
+      "mode": "focus",
+      "seconds": 39.094,
+      "prompt": 2296,
+      "generated": 394,
+      "response": "67294d9a97fc9ff6ee6cfc5dd483a40ecfd7d27517db1b68a9d5bf8fc08af6cb",
+      "notes": [],
+      "staticDrift": {
+        "ledger/reader-vault-8111": "under-permission",
+        "ledger/publisher-vault-8111": "over-permission"
+      },
+      "screenPassed": false,
+      "runtimeVerified": null
+    },
+    {
+      "case": "peer-intersection",
+      "mode": "retrieval",
+      "seconds": 33.844,
+      "prompt": 2379,
+      "generated": 374,
+      "response": "ceffc6e7995f2ce65f9d7b10e437363af92a9ffb39b4f3403eac9a8114597447",
+      "notes": [
+        "NetworkPolicyIngressRule.from",
+        "NetworkPolicySpec.ingress"
+      ],
+      "staticDrift": {},
+      "screenPassed": true,
+      "runtimeVerified": null
+    }
+  ]
+}
