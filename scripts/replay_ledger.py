@@ -3,10 +3,26 @@ from pathlib import Path
 import sys
 
 from netpolguard.remediation.core import model_request
-from scripts.audit_s2_pair import measure
+from scripts.audit_s2_pair import index, measure
 from scripts.ledger_holdout import digest
 from scripts.run_ledger import ROOT, CONFIG, check, freeze, generate, steps, read, save
 from scripts.s2_endpoint_identity import endpoints
+
+
+def changed_policy(tam, rid, before, after):
+    """Ledger has one edited policy per trial. This is not general fault attribution."""
+    old, new = index(before), index(after)
+    check(old.keys() == new.keys(), "Added or deleted policy")
+    changed = [key for key in new if old[key] != new[key]]
+    check(len(changed) == 1, "Expected one edited policy")
+    ns, name = changed[0]
+    relation, = [r for r in tam["relations"] if r["id"] == rid]
+    target, = [w for w in tam["workloads"] if w["id"] == relation["destination"]]
+    check(target["namespace"] == ns and new[ns, name]["podSelector"] == {"matchLabels": target["matchLabels"]},
+          "Edited policy does not select the exact destination")
+    policy, = [p for p in after if p["kind"] == "NetworkPolicy"
+               and (p["metadata"]["namespace"], p["metadata"]["name"]) == (ns, name)]
+    return policy
 
 
 def replay(root, case, commit):
@@ -37,9 +53,7 @@ def replay(root, case, commit):
     rid, = [k for k, v in records["reference"]["labels"].items() if v != "match"]
     tam = files["tam"]
     oam = read(root / "reference/synthetic/oam.json")
-    relation, = [r for r in tam["relations"] if r["id"] == rid]
-    policy, = [p for p in files["after"]["items"] if p["kind"] == "NetworkPolicy"
-               and p["metadata"]["name"] == relation["destination"] + "-access"]
+    policy = changed_policy(tam, rid, files["before"]["items"], files["after"]["items"])
     request = model_request(tam, oam, policy, rid)
     objects = dict(tam=tam, oam=oam, policy=policy, request=request)
     return objects, dict(commit=commit, target=rid, classification=records["reference"]["labels"][rid],

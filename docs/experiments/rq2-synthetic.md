@@ -620,3 +620,16 @@ python -m scripts.s2_rename ports-local.json --ports
 git diff --no-index --ignore-cr-at-eol docs/experiments/s2-port-transfer.json ports-local.json
 python -m unittest discover -s tests -p test_s2_rename.py
 ~~~
+
+## Kiểm tra phụ thuộc vào tên trong hai ca Ledger
+
+Kịch bản phát lại ban đầu ghép tên đích với hậu tố `-access` để lấy chính sách lỗi. Quy ước này chỉ có trong khâu chuẩn bị đầu vào của thí nghiệm Ledger. Để bỏ giả định đó, kịch bản hiện so sánh phần spec của các NetworkPolicy theo cặp namespace và tên. Kịch bản chỉ chấp nhận đúng một chính sách đã sửa có bộ chọn khớp chính xác với đích. Trường hợp thêm, xóa, trùng, thay đổi nhiều chính sách hoặc không có thay đổi đều bị từ chối. Cách xác định này cần hai phiên bản khai báo và chưa giải quyết bài toán tìm nguyên nhân sai lệch trong trường hợp tổng quát.
+
+Trên hai ca của [phiên 51613838538](ledger-51613838538.md), nhóm đổi đồng thời tên tài nguyên, namespace, mã quan hệ, nhãn và cổng rồi đảo thứ tự khai báo trong dữ liệu phân tích. Sau khi quy đổi mã, S2 vẫn chọn đúng sáu trong 12 quan hệ ban đầu ở mỗi ca, gồm quan hệ bị ảnh hưởng. Cả hai ca đều tìm lại đúng chính sách tương ứng. Đây là kiểm tra ngoại tuyến trên cùng cấu trúc. Phiên GitHub chỉ chạy toàn ma trận, vì vậy không dùng hai ca này để tính thời gian hoặc độ bao phủ thực đo của S2.
+
+Khi phát lại dữ liệu gốc bằng kịch bản đã sửa, cả mười tệp của hai ca (TAM, OAM, chính sách, yêu cầu cho mô hình và bảng tổng hợp mỗi ca) trùng từng byte với gói đã lưu. Bảng tổng hợp phân tích tĩnh bản vá cũng không đổi. Dùng lệnh sau tại gốc kho mã để kiểm tra phép đổi tên và các trường hợp phải từ chối.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m unittest discover -s tests -p test_replay_ledger.py
+~~~
