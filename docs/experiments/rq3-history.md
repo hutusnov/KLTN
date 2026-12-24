@@ -533,3 +533,16 @@ Từ thư mục gốc, dùng thư mục chứa ZIP gốc, tệp thực thi đã 
 ~~~powershell
 python -m scripts.rq3_ticket_rules ../.. ../npguard-compare/deps/bin/netpolicy.exe ../ticket-rules-replay
 ~~~
+
+### Đầu vào cho mô hình trên Train Ticket
+
+[Danh sách đầu vào](rq3-ticket-inputs.json) lấy lượt xuất hiện đầu tiên theo thứ tự trong scripts/ticket_runtime_coverage.py của từng ca, không chọn theo thời gian hay kết quả đề xuất. Sáu ca đủ điều kiện gồm config, peer-mismatch, price-peer (thiếu quyền) và station, extra-peer, train-extra (thừa quyền). Giữ hai ca đối chứng và ca price-wide ngoài phạm vi trong danh sách. Đây là bộ khảo sát đã xem kết quả theo quy tắc. Không tính làm tập đánh giá độc lập.
+
+Lệnh đầu chỉ chuẩn bị dữ liệu từ ZIP gốc. Lệnh thứ hai cần dịch vụ Ollama cục bộ đã có qwen3:4b tại 127.0.0.1:11439. Dùng thư mục đầu ra mới. Chưa chạy suy luận trên sáu ca này.
+
+~~~powershell
+python -m scripts.rq3_ticket_inputs ../.. ../ticket-packet
+python -m scripts.rq3_ticket_inputs ../ticket-packet ../ticket-generations --infer-local
+~~~
+
+Trước khi liên hệ dịch vụ, chương trình đối chiếu mã băm TAM, OAM, chính sách đang lỗi và yêu cầu, sau đó tạo lại yêu cầu để so sánh. Không chuyển chính sách nền hoặc bản vá theo quy tắc vào yêu cầu. Mỗi ca gọi tối đa một lần với cửa sổ ngữ cảnh 8.192 token. Lưu kết quả từ chối và lỗi, kiểm tra phiên bản mô hình theo mã băm. Trạng thái prepared-unverified chỉ cho biết bản vá đã qua bước sàng lọc cục bộ. Cần kiểm chứng riêng trên Kubernetes.
