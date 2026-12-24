@@ -36,6 +36,16 @@ def score(expected, actual):
     return counts
 
 
+def role_metrics(observations):
+    """Separate form coverage from the unchanged application's assumed reference."""
+    groups = {"changed": Counter(), "other": Counter()}
+    for (changed, case, app, relation), trials in observations.items():
+        counts = groups["changed" if app == changed else "other"]
+        counts.update(score({k: v[0] for k, v in trials.items()},
+                            {k: v[1] for k, v in trials.items()}))
+    return {name: metrics(counts) for name, counts in groups.items()}
+
+
 def stability(observations):
     slots = {(profile, str(i)) for profile in ("small", "medium") for i in range(1, 6)}
     counts, drift = defaultdict(Counter), Counter()
@@ -173,7 +183,7 @@ def replay(source, *, reviewed=None, cases_only=False, by_destination=False, ret
         return {"labels": "preliminary" if reviewed is None else "paired-review-pending",
                 "runtimeExecuted": False, **case_audit(observations)}
     return {"labels": "preliminary" if reviewed is None else "paired-review-pending", "runtimeExecuted": False, "fullMatrixOams": len(runs),
-            "repeatAudit": repeat,
+            "repeatAudit": repeat, "metricsByApplicationRole": role_metrics(observations),
             "overall": metrics(total), "byMutation": {k: metrics(v) for k, v in sorted(groups.items())}}
 
 

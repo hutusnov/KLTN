@@ -1,9 +1,21 @@
 import unittest
 
-from scripts.replay_rq1_ec2 import ROOT, destination_scope, metrics, read, score
+from scripts.replay_rq1_ec2 import ROOT, destination_scope, metrics, read, role_metrics, score
 
 
 class ReplayTests(unittest.TestCase):
+    def test_role_denominators_and_undefined_recall(self):
+        data = {("a", "c", "a", "r"): {1: ("match", "over-permission"),
+                                       2: ("match", "match")},
+                ("b", "c", "a", "r"): {1: ("match", "match")},
+                ("b", "c", "b", "r"): {1: ("under-permission", "match")}}
+        result = role_metrics(data)
+        self.assertEqual(result["changed"]["falsePositiveRate"], 0.5)
+        self.assertEqual(result["changed"]["fn"], 1)
+        self.assertEqual(result["other"]["tn"], 1)
+        self.assertIsNone(result["other"]["recall"])
+
+
     def test_baseline_destination_uses_namespace_and_label_subset(self):
         spec = {"mutation": {"resource": "NetworkPolicy/a/access"}}
         selector = {"matchLabels": {"app": "api"}}

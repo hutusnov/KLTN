@@ -2,6 +2,17 @@
 
 Ngày 16/12/2026, chạy lại hàm compare của NetPolGuard tại 255c1986 trên 360 OAM toàn ma trận đã lưu trong [180 cặp EC2](ec2-180/README.md). Không thực hiện kết nối mới. Đây là cùng bộ số liệu với kết quả EC2. Bộ thí điểm Hubble 23 ca được [phân tích riêng](s3-replay.md) vì đối chứng lắng nghe cục bộ chưa thay thế được đối chứng mạng độc lập.
 
+## Phạm vi của phiếu rà soát
+
+Mỗi người đọc 9 × 21 quan hệ của TeaStore và 9 × 27 quan hệ của Online Boutique, tổng cộng 432 ô. Hai người đọc cùng bộ ô. Với mỗi ca, phép đo toàn ma trận còn kiểm tra ứng dụng bên cạnh. Như vậy 864 tổ hợp ca và quan hệ gồm hai nhóm bằng nhau. Mỗi tổ hợp được đo năm lần ở mỗi quy mô, tổng cộng 8.640 lượt.
+
+| Phạm vi | Lượt đo | Phát hiện đúng theo nhãn sơ bộ | Báo nhầm trên lượt dự kiến khớp | Bỏ sót |
+|---|---:|---:|---:|---:|
+| Ứng dụng bị sửa chính sách | 4.320 | 40 thừa quyền, 120 thiếu quyền | 0/4.160 | 0/160 |
+| Ứng dụng còn lại | 4.320 | Không có sai lệch dự kiến | 0/4.320 | Không xác định |
+
+Khi trình bày RQ1 theo phạm vi phiếu, dùng mẫu số 4.160 cho tỷ lệ báo nhầm. Với ứng dụng còn lại, kỳ vọng khớp là giả định đối chứng. Không tính độ bao phủ cho nhóm này vì không có ca dương tính. 160 lượt phát hiện tương ứng 16 tổ hợp được đo lặp lại. Xem trường `metricsByApplicationRole` trong [kết quả tính lại](rq1-replay.json). Các số liệu vẫn dùng nhãn sơ bộ.
+
 ## Đơn vị và cách đọc
 
 Mỗi dạng có hai ca, mỗi ứng dụng một ca. Mỗi ca chạy ở hai quy mô, mỗi quy mô năm lượt. Mỗi lượt kiểm tra 21 quan hệ TeaStore và 27 quan hệ Online Boutique. Do đó mỗi dòng gồm 20 × 48 = 960 lượt quan hệ. Nhãn tham chiếu của ứng dụng bị thay đổi lấy từ cases.json trong gói đầu vào. Với ứng dụng còn lại, kỳ vọng là không có sai lệch. Nhãn vẫn sơ bộ, chưa qua hai lượt rà soát độc lập.
