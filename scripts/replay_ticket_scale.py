@@ -15,7 +15,7 @@ ARCHIVES = {
 }
 
 
-def verify_dashboard(ev, count, stage):
+def verify_dashboard(ev, count, stage, *, observe=False):
     sources = {pod["uid"] for pod in ev["originalInventory"][DASHBOARD]}
     mapping = {m["probeName"]: m["originalUID"] for m in ev["sourceMapping"] if m["originalUID"] in sources}
     probes = {p["uid"] for p in ev["sourceInventory"][DASHBOARD] if p["name"] in mapping}
@@ -24,7 +24,7 @@ def verify_dashboard(ev, count, stage):
                and s["destination"] == "ts-admin-basic-info-service"]
     outcome = "policy-denied" if stage in ("selected", "reference") else "connected"
     check(len(samples) == count and {s["sourcePod"] for s in samples} == probes
-          and all(s["outcome"] == outcome for s in samples), stage)
+          and (observe or all(s["outcome"] == outcome for s in samples)), stage)
     return sources
 
 

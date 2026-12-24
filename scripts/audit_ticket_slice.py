@@ -6,7 +6,10 @@ from scripts.replay_synthetic_lab import replay
 from scripts.run_ticket_slice import PLACEMENT, PlacementTrial, CONFIG, WEB, FARES, check, inputs, read, save
 
 
-def audit(root, case):
+def audit(root, case, *, scale_repeat=False):
+    if scale_repeat:
+        from scripts.ticket_scale import SIZES
+        check(case in SIZES, "Expected dashboard scale case")
     run = read(root / "run.json")
     check(run["case"] == case and run["config"] == CONFIG, case)
     cluster = read(root / "cluster.json")
@@ -21,8 +24,9 @@ def audit(root, case):
     check(version == "v1.33.0" and ":v1.18.3@" in image, image)
     result = replay(root, "single", "ticket-" + case)
     expected_drift = {k: v for k, v in inputs(case)["static_labels"].items() if v != "match"}
-    check(not result["staticVsFull"] and result["referenceDrift"] == result["selectedDrift"]
-          and result["referenceDrift"] == expected_drift, "Unexpected drift")
+    if not scale_repeat:
+        check(not result["staticVsFull"] and result["referenceDrift"] == result["selectedDrift"]
+              and result["referenceDrift"] == expected_drift, "Unexpected drift")
     files = inputs(case)
     replicas = {x["metadata"]["name"]: x["spec"]["replicas"] for x in files["before"]["items"]
                 if x["kind"] == "Deployment"}
@@ -45,6 +49,9 @@ def audit(root, case):
         expected = 0
         if stage in ("reference", "selected"):
             expected = (3 if stage == "selected" else 0) if case in ("equivalent-peer", "price-equivalent") else 1
+        if scale_repeat and stage in ("reference", "selected"):
+            # measure() already checked the command exit against recomputed observations.
+            expected = 1 if result[stage + "Drift"] else (3 if stage == "selected" else 0)
         check(time["exit"] == expected, stage)
         stages[stage] = dict(seconds=time["elapsed"], exitCode=time["exit"],
                              attempts=len(ev["samples"]), probePods=len(ev["cleanup"]))

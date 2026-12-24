@@ -647,3 +647,17 @@ git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-confirmation-mix.
 Ở 50 Pod, chênh lệch vẫn là 383,20 giây. Tỷ lệ giảm nhỏ hơn vì ba bước chung chiếm phần lớn thời gian. Tổng từng nhánh là ước tính giữ nguyên thời gian ba bước chung từ cùng một lượt đo. Mỗi quy mô chỉ có một cặp, toàn ma trận chạy trước. Phép tính không bao gồm tạo cụm, triển khai ứng dụng, áp dụng chính sách và các bước CI ngoài lệnh. Cả hai chiến lược cùng phát hiện thiếu quyền r110. Không áp dụng phép tính này cho ca S2 cần xác nhận bằng toàn ma trận.
 
 Tái lập từ ba tệp ZIP đã nêu bằng `python -m scripts.ticket_shared_controls ../.. shared-local.json`. So sánh với `docs/experiments/ticket-shared-controls.json`. Đây là phân tích bổ sung về phạm vi tính thời gian, không thay đổi chỉ số RQ2 đã quy định.
+
+### Kiểm tra thứ tự đo và phiên bản
+
+Cả ba cặp r110 đã lưu đều chạy toàn ma trận trước. Hai cụm 10 và 25 Pod dùng phiên bản 321dd2ff và giới hạn 110 Pod mỗi nút. Cụm 50 Pod dùng phiên bản 1ff3023c và giới hạn 130 Pod. Giới hạn này lấy từ trạng thái nút, không phải số Pod đang chạy. Hai phiên bản có cùng mã trong src nhưng khác quy trình chạy và tập quy mô hỗ trợ. Không quy toàn bộ chênh lệch thời gian cho số bản sao.
+
+Khi đo lặp, dùng cùng phiên bản cho cả ba quy mô. Mỗi quy mô cần chạy cả hai thứ tự, giữ nguyên giới hạn Pod và tài nguyên cấp phát giữa các lần lặp ở cùng quy mô. Ghi rõ thứ tự dự kiến trước khi chạy. Mỗi lượt có một gói riêng. Lưu cả ca thiếu dữ liệu cùng lý do, không thay bằng kết quả đạt. Tách số cặp hợp lệ khỏi số cặp có phát hiện đúng. Không dùng ba lượt cũ thay cho một đợt cân bằng.
+
+Để kiểm tra lại dữ liệu cũ, đặt bản sao [danh sách gói](ticket-scale-archives.json) cạnh ba tệp ZIP rồi chạy từ kho mã với PYTHONPATH gồm src và thư mục gốc.
+
+~~~powershell
+python -m scripts.ticket_scale_repeats ../../ticket-scale-archives.json repeats-local.json
+~~~
+
+Chương trình kiểm tra mã băm, thứ tự thời gian, nhật ký thăm dò, danh tính bản sao và khôi phục. Kết quả nhóm theo phiên bản, quy mô và chiến lược chạy trước. Trường balanced chỉ cho biết có cùng số lượt cho cả sáu tổ hợp trong một phiên bản. Cả hai phiên bản cũ đều có balanced=false. Khi phát hiện sai khác giữa hai chiến lược, đọc comparison của từng cặp. Không loại cặp chỉ vì S2 không phát hiện được lỗi hoặc tốn nhiều thời gian hơn toàn ma trận.
