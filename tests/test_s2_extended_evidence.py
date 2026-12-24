@@ -26,3 +26,24 @@ class ExtendedEvidenceTests(unittest.TestCase):
         with patch("scripts.s2_extended_evidence.json.loads", side_effect=altered):
             with self.assertRaisesRegex(ValueError, "online-boutique/r024"):
                 coverage(BASE)
+
+    def test_incomplete_archived_evidence_is_rejected(self):
+        original = json.loads
+        for change in (
+            lambda t: t["comparison"]["untested"].pop(),
+            lambda t: t["stages"]["selected"].update(relations=3),
+            lambda t: t["stages"]["reference"].update(attempts=0),
+            lambda t: t["stages"]["baseline"].update(exitCode=1),
+            lambda t: t["comparison"].update(omittedDrift=["r001"]),
+            lambda t: t["comparison"].update(referenceDrift={}, selectedDrift={}),
+        ):
+            def altered(data):
+                record = original(data)
+                if isinstance(record, dict) and "comparison" in record and "sha256" in record:
+                    change(record)
+                return record
+
+            with self.subTest(line=change.__code__.co_firstlineno), patch(
+                    "scripts.s2_extended_evidence.json.loads", side_effect=altered):
+                with self.assertRaises(ValueError):
+                    coverage(BASE)
