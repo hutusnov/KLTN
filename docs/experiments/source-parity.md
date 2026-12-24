@@ -2,7 +2,7 @@
 
 ## Yêu cầu và phạm vi
 
-[E0 của thiết kế nghiên cứu](../../research-design/research-design-details-2026-09-28.md) yêu cầu đối chiếu nguồn thử nghiệm. [Nhãn và EndpointSlice](ec2-identities.md) cho biết danh tính và trạng thái tại hai thời điểm. Để kiểm tra thêm kết quả TCP, nhóm dùng ba ứng dụng khách tự dựng trong môi trường cô lập. Không sửa mã của TeaStore, Online Boutique hoặc Train Ticket. Phép thử chưa được chạy trên cụm.
+[E0 của thiết kế nghiên cứu](../../research-design/research-design-details-2026-09-28.md) yêu cầu đối chiếu nguồn thử nghiệm. [Nhãn và EndpointSlice](ec2-identities.md) cho biết danh tính và trạng thái tại hai thời điểm. Để kiểm tra thêm kết quả TCP, nhóm dùng ba ứng dụng khách tự dựng trong môi trường cô lập. Không sửa mã của TeaStore, Online Boutique hoặc Train Ticket. Phép thử đã chạy trong [phiên 51554546970](source-price-51554546970.md).
 
 ## Cách thực hiện
 
