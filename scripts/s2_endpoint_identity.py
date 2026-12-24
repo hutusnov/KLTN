@@ -43,13 +43,13 @@ def archived(folder, case, hashes):
     files = {}
     with tarfile.open(source, "r:xz") as bundle:
         for member in bundle:
-            if member.name.endswith(("/order.json", "/evidence.json")):
+            if member.name.endswith(("/order.json", "/evidence.json", "/tam.json")):
                 check(member.isfile() and member.name not in files, member.name)
                 files[member.name] = json.load(bundle.extractfile(member))
     return lambda path: files[path.relative_to(folder).as_posix()]
 
 
-def audit(parent, *, complete=False):
+def audit(parent, *, complete=False, observe=None):
     seen = set()
     blocks = list(zip(DIRS, BLOCKS, strict=True))
     if complete:
@@ -82,6 +82,8 @@ def audit(parent, *, complete=False):
                     e = load(path / stage / app / "evidence.json")
                     check(e["runId"] not in seen and e["selection"]["strategy"] == (S2 if stage == S2 else FULL), path)
                     seen.add(e["runId"])
+                    if observe and stage != "restored":
+                        observe(medium, order, stage, app, e, load(path / stage / app / "tam.json"))
                     if stage == S2 and app != target:
                         check(e["status"] == "not-run" and e["reason"] == "empty-logical-plan"
                               and not e.get("samples") and not e["selection"]["relationIds"], path)

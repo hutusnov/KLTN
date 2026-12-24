@@ -60,3 +60,20 @@ Cả 3.009 lượt tạo Pod thăm dò đều khớp vị trí nguồn và có b
 ~~~powershell
 python -m scripts.audit_probe_placement .. placement-new.json ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
 ~~~
+
+### Chi phí tạo Pod trong 180 cặp EC2
+
+[Bảng từng cặp](s2-probe-cost.csv) tách số lượt tạo Pod thăm dò khỏi số lần thử kết nối chính. Chỉ tính hai nhánh sau thay đổi. Mỗi nhánh toàn ma trận kiểm tra cả hai ứng dụng. S2 chỉ tạo Pod cho ứng dụng có quan hệ được chọn. Số Pod bao gồm nguồn kiểm tra cổng lắng nghe. Số lần thử chính loại các phép đối chứng.
+
+| Quy mô | Cặp | Lượt tạo Pod toàn ma trận → S2 | Giảm | Lần thử chính toàn ma trận → S2 | Giảm |
+|---|---:|---:|---:|---:|---:|
+| Nhỏ | 90 | 1.710 → 315 | 81,58% | 7.470 → 360 | 95,18% |
+| Vừa | 90 | 4.050 → 495 | 87,78% | 42.570 → 2.160 | 94,93% |
+
+Một Pod có thể thử nhiều đích nên hai tỷ lệ khác nhau. Mỗi cặp nhỏ dùng 19 Pod ở nhánh toàn ma trận, còn S2 dùng 4 khi đổi TeaStore hoặc 3 khi đổi Online Boutique. Ở quy mô vừa, các số tương ứng là 45, 8 và 3. Các tỷ lệ trong bảng tính trên tổng từng quy mô. Không quy đổi trực tiếp thành mức giảm thời gian, bộ nhớ hay tiền thuê máy.
+
+Chạy lệnh dưới đây với dữ liệu gốc của 18 đợt và tên đầu ra mới. Trong 720 báo cáo theo ứng dụng, 180 báo cáo có kế hoạch rỗng. 540 báo cáo có thăm dò được kiểm tra ánh xạ từng bản sao nguồn, nhãn, không gian tên, nút, danh tính Cilium, mẫu kết nối và bản ghi xóa Pod. Đây là đối chiếu cấu hình và nhật ký, chưa so sánh trực tiếp kết nối phát từ hai loại Pod.
+
+~~~powershell
+python -m scripts.s2_probe_cost .. pods-local.csv
+~~~

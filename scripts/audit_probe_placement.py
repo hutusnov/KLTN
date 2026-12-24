@@ -25,6 +25,10 @@ def reconcile(expected, probes, mapping, cleanup):
 
 def inspect(folder, seen):
     e, tam = (read(folder / name) for name in ("evidence.json", "tam.json"))
+    return inspect_data(e, tam, seen)
+
+
+def inspect_data(e, tam, seen):
     check(e["runId"] not in seen and e["selection"]["tamSha256"] == tam_digest(tam), "Repeated run or TAM")
     seen.add(e["runId"])
     ids = e["selection"]["relationIds"]
