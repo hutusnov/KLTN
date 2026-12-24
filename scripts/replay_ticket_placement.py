@@ -14,7 +14,7 @@ HASHES = {
 
 
 def route(ev, case, stage, *, nodes=(WORKER, WORKER + "2"),
-          src="ts-config-service", dst="ts-config-mongo", port=27017):
+          src="ts-config-service", dst="ts-config-mongo", port=27017, expected_outcome=None):
     check(case in PLACEMENT, case)
     check(len(nodes) == 2 and nodes[0] != nodes[1], "Distinct worker names")
     source, = ev["originalInventory"][src]
@@ -37,6 +37,9 @@ def route(ev, case, stage, *, nodes=(WORKER, WORKER + "2"),
     check(identities[0] == identities[1], "Probe identity")
     sample, = [s for s in ev["samples"] if s["source"] == src and s["destination"] == dst]
     expected = "policy-denied" if stage in ("reference", "selected") else "connected"
+    if expected_outcome is not None:
+        check(expected_outcome in ("connected", "policy-denied"), "Outcome")
+        expected = expected_outcome
     check(sample["sourcePod"] == probe["uid"] and sample["destinationPod"] == destination["uid"]
           and sample["port"] == port and sample["protocol"] == "TCP"
           and sample["outcome"] == expected, "Unexpected target sample")

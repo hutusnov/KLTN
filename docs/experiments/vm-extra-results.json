@@ -1,0 +1,1018 @@
+[
+  {
+    "case": "online-boutique:cross:equivalent-peer",
+    "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+    "started": 1798005967.9800553,
+    "stages": {
+      "open": {
+        "seconds": 134.10230795699954,
+        "probes": 27,
+        "pods": 7
+      },
+      "baseline": {
+        "seconds": 115.79569020800045,
+        "probes": 27,
+        "pods": 7
+      },
+      "reference": {
+        "seconds": 115.67134800099939,
+        "probes": 27,
+        "pods": 7
+      },
+      "selected": {
+        "seconds": 34.93628001199977,
+        "probes": 2,
+        "pods": 3
+      },
+      "restore": {
+        "seconds": 115.79218830599984,
+        "probes": 27,
+        "pods": 7
+      }
+    },
+    "target": {
+      "source": "npg-outsider",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r017"
+    },
+    "routes": {
+      "open": {
+        "source": "da7c9bff-10a1-414a-88b0-643ec08c637c",
+        "probe": "10fb2aea-69ab-4d35-8fd3-3b7c30c5e9a8",
+        "destination": "5302739c-dff6-493a-bd3a-4b57ddfeb0b1",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "da7c9bff-10a1-414a-88b0-643ec08c637c",
+        "probe": "a8f7fc1f-1cdb-4e09-9cd9-5fa2034b2732",
+        "destination": "5302739c-dff6-493a-bd3a-4b57ddfeb0b1",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      },
+      "reference": {
+        "source": "da7c9bff-10a1-414a-88b0-643ec08c637c",
+        "probe": "d184e2dd-f4e5-4fef-884f-deaaa397c845",
+        "destination": "5302739c-dff6-493a-bd3a-4b57ddfeb0b1",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      },
+      "selected": {
+        "source": "da7c9bff-10a1-414a-88b0-643ec08c637c",
+        "probe": "266607ad-9c67-42e4-89c3-feecf168fcac",
+        "destination": "5302739c-dff6-493a-bd3a-4b57ddfeb0b1",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      },
+      "restore": {
+        "source": "da7c9bff-10a1-414a-88b0-643ec08c637c",
+        "probe": "3b05a772-7fef-4a52-8b6c-8aa5c30722e7",
+        "destination": "5302739c-dff6-493a-bd3a-4b57ddfeb0b1",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      }
+    },
+    "result": {
+      "fullAttempts": 27,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {},
+      "selectedDrift": {},
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r007",
+        "r009",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r018",
+        "r019",
+        "r020",
+        "r021",
+        "r022",
+        "r023",
+        "r024",
+        "r025",
+        "r026",
+        "r027"
+      ],
+      "sameDirectionRecall": null
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "archiveSha256": "67c50e382ddb3f79b3a856826bc5dcb2f544a854202e44b5bf1338a96193f458",
+    "payloadSha256": "014eecd04540b33701914fddf053de81466e1fd4c57a1c2f82ff467252518809"
+  },
+  {
+    "case": "online-boutique:same:equivalent-peer",
+    "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+    "started": 1798005358.3423774,
+    "stages": {
+      "open": {
+        "seconds": 134.28887845000008,
+        "probes": 27,
+        "pods": 7
+      },
+      "baseline": {
+        "seconds": 116.79549502400005,
+        "probes": 27,
+        "pods": 7
+      },
+      "reference": {
+        "seconds": 116.6969013339999,
+        "probes": 27,
+        "pods": 7
+      },
+      "selected": {
+        "seconds": 34.941885593999814,
+        "probes": 2,
+        "pods": 3
+      },
+      "restore": {
+        "seconds": 115.75534037899979,
+        "probes": 27,
+        "pods": 7
+      }
+    },
+    "target": {
+      "source": "npg-outsider",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r017"
+    },
+    "routes": {
+      "open": {
+        "source": "c72b1b17-40b9-43e8-8f13-2f40e6555a8f",
+        "probe": "edbdf6d8-fd34-4ea2-8ede-adccecee6f59",
+        "destination": "ea738671-2e97-4104-a0cd-26f1bed9a094",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "c72b1b17-40b9-43e8-8f13-2f40e6555a8f",
+        "probe": "d1191d16-767c-480c-974c-4ba8ca721ddd",
+        "destination": "ea738671-2e97-4104-a0cd-26f1bed9a094",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      },
+      "reference": {
+        "source": "c72b1b17-40b9-43e8-8f13-2f40e6555a8f",
+        "probe": "caed1385-b249-435f-9e60-fb25249b2386",
+        "destination": "ea738671-2e97-4104-a0cd-26f1bed9a094",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      },
+      "selected": {
+        "source": "c72b1b17-40b9-43e8-8f13-2f40e6555a8f",
+        "probe": "343a226c-a38b-4b07-8dd5-a2312b6a0051",
+        "destination": "ea738671-2e97-4104-a0cd-26f1bed9a094",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      },
+      "restore": {
+        "source": "c72b1b17-40b9-43e8-8f13-2f40e6555a8f",
+        "probe": "1bb51cc0-6d38-4777-82c8-48afb654e12d",
+        "destination": "ea738671-2e97-4104-a0cd-26f1bed9a094",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      }
+    },
+    "result": {
+      "fullAttempts": 27,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {},
+      "selectedDrift": {},
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r007",
+        "r009",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r018",
+        "r019",
+        "r020",
+        "r021",
+        "r022",
+        "r023",
+        "r024",
+        "r025",
+        "r026",
+        "r027"
+      ],
+      "sameDirectionRecall": null
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "archiveSha256": "c2c8482f647561fe6402d4b733b0d39b91551c91b5e03bf36f4cb2b5412d9bb1",
+    "payloadSha256": "014eecd04540b33701914fddf053de81466e1fd4c57a1c2f82ff467252518809"
+  },
+  {
+    "case": "online-boutique:cross:extra-peer",
+    "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+    "started": 1798004733.406433,
+    "stages": {
+      "open": {
+        "seconds": 149.8931326220004,
+        "probes": 27,
+        "pods": 7
+      },
+      "baseline": {
+        "seconds": 114.76668079899991,
+        "probes": 27,
+        "pods": 7
+      },
+      "reference": {
+        "seconds": 115.64245242100014,
+        "probes": 27,
+        "pods": 7
+      },
+      "selected": {
+        "seconds": 33.935259592999955,
+        "probes": 2,
+        "pods": 3
+      },
+      "restore": {
+        "seconds": 116.66562325399991,
+        "probes": 27,
+        "pods": 7
+      }
+    },
+    "target": {
+      "source": "npg-outsider",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r017"
+    },
+    "routes": {
+      "open": {
+        "source": "7efc639f-5c63-4832-b29e-34ba1f80578c",
+        "probe": "203a1ca3-68bd-4460-bb25-38518bb7b185",
+        "destination": "9bfc7166-a6c0-4848-8e68-68b8794a60b7",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "7efc639f-5c63-4832-b29e-34ba1f80578c",
+        "probe": "8e903039-0a6c-405d-bd5b-87eeaf56e1bc",
+        "destination": "9bfc7166-a6c0-4848-8e68-68b8794a60b7",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      },
+      "reference": {
+        "source": "7efc639f-5c63-4832-b29e-34ba1f80578c",
+        "probe": "e6441b60-9278-4fa7-916e-8fa45313d2bb",
+        "destination": "9bfc7166-a6c0-4848-8e68-68b8794a60b7",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "connected"
+      },
+      "selected": {
+        "source": "7efc639f-5c63-4832-b29e-34ba1f80578c",
+        "probe": "607656b2-9743-4a00-bbc0-8914579cc5e0",
+        "destination": "9bfc7166-a6c0-4848-8e68-68b8794a60b7",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "connected"
+      },
+      "restore": {
+        "source": "7efc639f-5c63-4832-b29e-34ba1f80578c",
+        "probe": "e41f42bc-1ad2-4370-b570-c50ac52c7102",
+        "destination": "9bfc7166-a6c0-4848-8e68-68b8794a60b7",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      }
+    },
+    "result": {
+      "fullAttempts": 27,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r017": "over-permission"
+      },
+      "selectedDrift": {
+        "r017": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r007",
+        "r009",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r018",
+        "r019",
+        "r020",
+        "r021",
+        "r022",
+        "r023",
+        "r024",
+        "r025",
+        "r026",
+        "r027"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "archiveSha256": "d7593f3de2a39c3d22aab2ec5da794228659ebb4a7ec864e1a0fbe09128a26d4",
+    "payloadSha256": "014eecd04540b33701914fddf053de81466e1fd4c57a1c2f82ff467252518809"
+  },
+  {
+    "case": "online-boutique:same:extra-peer",
+    "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+    "started": 1798004091.2865994,
+    "stages": {
+      "open": {
+        "seconds": 173.64979497800005,
+        "probes": 27,
+        "pods": 7
+      },
+      "baseline": {
+        "seconds": 113.744680711,
+        "probes": 27,
+        "pods": 7
+      },
+      "reference": {
+        "seconds": 113.68403371399972,
+        "probes": 27,
+        "pods": 7
+      },
+      "selected": {
+        "seconds": 33.918410245999894,
+        "probes": 2,
+        "pods": 3
+      },
+      "restore": {
+        "seconds": 114.71089862400004,
+        "probes": 27,
+        "pods": 7
+      }
+    },
+    "target": {
+      "source": "npg-outsider",
+      "destination": "adservice",
+      "port": 9555,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r017"
+    },
+    "routes": {
+      "open": {
+        "source": "edf2cbf0-d533-4ee5-9f69-7876a8987111",
+        "probe": "d2e8653e-5461-4a42-999e-3ebdfc1bf736",
+        "destination": "2e500b34-e505-4c5c-96b5-b01aed108840",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "edf2cbf0-d533-4ee5-9f69-7876a8987111",
+        "probe": "694684f4-99e6-420c-bfb2-be5ccf24adb0",
+        "destination": "2e500b34-e505-4c5c-96b5-b01aed108840",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      },
+      "reference": {
+        "source": "edf2cbf0-d533-4ee5-9f69-7876a8987111",
+        "probe": "c4989c60-a34c-4ddf-aba0-16b979b0610e",
+        "destination": "2e500b34-e505-4c5c-96b5-b01aed108840",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "connected"
+      },
+      "selected": {
+        "source": "edf2cbf0-d533-4ee5-9f69-7876a8987111",
+        "probe": "b5eb2ae8-2137-4914-9472-009607465cf7",
+        "destination": "2e500b34-e505-4c5c-96b5-b01aed108840",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "connected"
+      },
+      "restore": {
+        "source": "edf2cbf0-d533-4ee5-9f69-7876a8987111",
+        "probe": "1227caf8-7c54-4c3f-bc67-e1a554f10919",
+        "destination": "2e500b34-e505-4c5c-96b5-b01aed108840",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 61407,
+        "outcome": "policy-denied"
+      }
+    },
+    "result": {
+      "fullAttempts": 27,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r017": "over-permission"
+      },
+      "selectedDrift": {
+        "r017": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r007",
+        "r009",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r015",
+        "r016",
+        "r018",
+        "r019",
+        "r020",
+        "r021",
+        "r022",
+        "r023",
+        "r024",
+        "r025",
+        "r026",
+        "r027"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "archiveSha256": "17d8628357eee6c3ce6f9fa4dd3cfb3165fb784997304caf21aa1f0febacfce9",
+    "payloadSha256": "014eecd04540b33701914fddf053de81466e1fd4c57a1c2f82ff467252518809"
+  },
+  {
+    "case": "teastore:cross:equivalent-peer",
+    "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+    "started": 1798003571.0119867,
+    "stages": {
+      "open": {
+        "seconds": 107.72219270300002,
+        "probes": 21,
+        "pods": 7
+      },
+      "baseline": {
+        "seconds": 91.46540909500004,
+        "probes": 21,
+        "pods": 7
+      },
+      "reference": {
+        "seconds": 91.36133058700011,
+        "probes": 21,
+        "pods": 7
+      },
+      "selected": {
+        "seconds": 30.14344726100012,
+        "probes": 2,
+        "pods": 3
+      },
+      "restore": {
+        "seconds": 92.26802039999984,
+        "probes": 21,
+        "pods": 7
+      }
+    },
+    "target": {
+      "source": "npg-outsider",
+      "destination": "teastore-auth",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r015"
+    },
+    "routes": {
+      "open": {
+        "source": "bbde412b-fae3-4df1-a20f-52eee9e80023",
+        "probe": "0c44b828-1176-403c-97cb-c9f0d4f3bba8",
+        "destination": "7b8b73d3-6f2e-4dbc-a755-309401f24607",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "bbde412b-fae3-4df1-a20f-52eee9e80023",
+        "probe": "4a8a8ab6-f9da-486e-a433-f6aa5e7c7299",
+        "destination": "7b8b73d3-6f2e-4dbc-a755-309401f24607",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      },
+      "reference": {
+        "source": "bbde412b-fae3-4df1-a20f-52eee9e80023",
+        "probe": "fed76cea-1dc8-4250-ba7d-c117698321ed",
+        "destination": "7b8b73d3-6f2e-4dbc-a755-309401f24607",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      },
+      "selected": {
+        "source": "bbde412b-fae3-4df1-a20f-52eee9e80023",
+        "probe": "16d70d7a-a619-4ae1-a0fd-4f6af4c34c35",
+        "destination": "7b8b73d3-6f2e-4dbc-a755-309401f24607",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      },
+      "restore": {
+        "source": "bbde412b-fae3-4df1-a20f-52eee9e80023",
+        "probe": "6f094a51-0e70-4b2c-a3e9-7a0a27a6a034",
+        "destination": "7b8b73d3-6f2e-4dbc-a755-309401f24607",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      }
+    },
+    "result": {
+      "fullAttempts": 21,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {},
+      "selectedDrift": {},
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r007",
+        "r008",
+        "r009",
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r016",
+        "r017",
+        "r018",
+        "r019",
+        "r020",
+        "r021"
+      ],
+      "sameDirectionRecall": null
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "archiveSha256": "877e89b080363e600e4bb6f4c383c04150e50f5499cc81c20022b7b462fae61a",
+    "payloadSha256": "014eecd04540b33701914fddf053de81466e1fd4c57a1c2f82ff467252518809"
+  },
+  {
+    "case": "teastore:same:equivalent-peer",
+    "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+    "started": 1798003071.0463488,
+    "stages": {
+      "open": {
+        "seconds": 112.58208233100004,
+        "probes": 21,
+        "pods": 7
+      },
+      "baseline": {
+        "seconds": 92.5127562130001,
+        "probes": 21,
+        "pods": 7
+      },
+      "reference": {
+        "seconds": 91.41393495300008,
+        "probes": 21,
+        "pods": 7
+      },
+      "selected": {
+        "seconds": 29.96859593099998,
+        "probes": 2,
+        "pods": 3
+      },
+      "restore": {
+        "seconds": 91.38832642499983,
+        "probes": 21,
+        "pods": 7
+      }
+    },
+    "target": {
+      "source": "npg-outsider",
+      "destination": "teastore-auth",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r015"
+    },
+    "routes": {
+      "open": {
+        "source": "ff421ed5-352c-4cf5-ad62-7c672df664e5",
+        "probe": "9ac4d99d-b780-43d8-971a-16434d6dfd0a",
+        "destination": "40e9e1d9-7636-4281-922f-c6fe52db8d28",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "ff421ed5-352c-4cf5-ad62-7c672df664e5",
+        "probe": "a8d3daf8-3ec2-4eb2-b543-267fc897cd4c",
+        "destination": "40e9e1d9-7636-4281-922f-c6fe52db8d28",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      },
+      "reference": {
+        "source": "ff421ed5-352c-4cf5-ad62-7c672df664e5",
+        "probe": "467f2705-6ace-4f44-adb2-d0f6d5dd3b81",
+        "destination": "40e9e1d9-7636-4281-922f-c6fe52db8d28",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      },
+      "selected": {
+        "source": "ff421ed5-352c-4cf5-ad62-7c672df664e5",
+        "probe": "1871acc1-cfaa-4634-91bc-3f01d6f49f71",
+        "destination": "40e9e1d9-7636-4281-922f-c6fe52db8d28",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      },
+      "restore": {
+        "source": "ff421ed5-352c-4cf5-ad62-7c672df664e5",
+        "probe": "a98b491e-b953-461e-b035-d3874308a8bf",
+        "destination": "40e9e1d9-7636-4281-922f-c6fe52db8d28",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      }
+    },
+    "result": {
+      "fullAttempts": 21,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {},
+      "selectedDrift": {},
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r007",
+        "r008",
+        "r009",
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r016",
+        "r017",
+        "r018",
+        "r019",
+        "r020",
+        "r021"
+      ],
+      "sameDirectionRecall": null
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "archiveSha256": "5b72798ff4d4f6979739972fb24f84e2825472df32aaf3e2d7f15c6ac8abb017",
+    "payloadSha256": "014eecd04540b33701914fddf053de81466e1fd4c57a1c2f82ff467252518809"
+  },
+  {
+    "case": "teastore:cross:extra-peer",
+    "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+    "started": 1798002567.306336,
+    "stages": {
+      "open": {
+        "seconds": 109.319307643,
+        "probes": 21,
+        "pods": 7
+      },
+      "baseline": {
+        "seconds": 93.43814606600006,
+        "probes": 21,
+        "pods": 7
+      },
+      "reference": {
+        "seconds": 91.37543143599999,
+        "probes": 21,
+        "pods": 7
+      },
+      "selected": {
+        "seconds": 28.830911498999967,
+        "probes": 2,
+        "pods": 3
+      },
+      "restore": {
+        "seconds": 92.47616267199987,
+        "probes": 21,
+        "pods": 7
+      }
+    },
+    "target": {
+      "source": "npg-outsider",
+      "destination": "teastore-auth",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r015"
+    },
+    "routes": {
+      "open": {
+        "source": "e23d4402-f29c-4426-881e-ec0eb6737195",
+        "probe": "424dad7f-bd95-4cdb-8e31-1b65c33c0866",
+        "destination": "aecb079d-73a4-4bd4-8e7f-42fb9b7125ec",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "e23d4402-f29c-4426-881e-ec0eb6737195",
+        "probe": "097a8842-f524-4963-b129-07c3ad5cae67",
+        "destination": "aecb079d-73a4-4bd4-8e7f-42fb9b7125ec",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      },
+      "reference": {
+        "source": "e23d4402-f29c-4426-881e-ec0eb6737195",
+        "probe": "aa9e9015-4667-4631-acce-a29e1c7b4870",
+        "destination": "aecb079d-73a4-4bd4-8e7f-42fb9b7125ec",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "connected"
+      },
+      "selected": {
+        "source": "e23d4402-f29c-4426-881e-ec0eb6737195",
+        "probe": "929b31ba-5379-43e0-bccd-2ca9069f1af2",
+        "destination": "aecb079d-73a4-4bd4-8e7f-42fb9b7125ec",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "connected"
+      },
+      "restore": {
+        "source": "e23d4402-f29c-4426-881e-ec0eb6737195",
+        "probe": "e84fcbf9-65c4-4e9e-8bb2-85bee8a37af2",
+        "destination": "aecb079d-73a4-4bd4-8e7f-42fb9b7125ec",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-3-238",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      }
+    },
+    "result": {
+      "fullAttempts": 21,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r015": "over-permission"
+      },
+      "selectedDrift": {
+        "r015": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r007",
+        "r008",
+        "r009",
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r016",
+        "r017",
+        "r018",
+        "r019",
+        "r020",
+        "r021"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "archiveSha256": "d4ef26bd486a2db4897e1503724344bcbd3e116567d5ac6a8453a4fd7551ddf0",
+    "payloadSha256": "014eecd04540b33701914fddf053de81466e1fd4c57a1c2f82ff467252518809"
+  },
+  {
+    "case": "teastore:same:extra-peer",
+    "commit": "7a98222725acefc7d3fe3ccba4c242097320552e",
+    "started": 1798002059.9379044,
+    "stages": {
+      "open": {
+        "seconds": 119.39986214499999,
+        "probes": 21,
+        "pods": 7
+      },
+      "baseline": {
+        "seconds": 92.443712898,
+        "probes": 21,
+        "pods": 7
+      },
+      "reference": {
+        "seconds": 91.42774117600004,
+        "probes": 21,
+        "pods": 7
+      },
+      "selected": {
+        "seconds": 28.95938715200009,
+        "probes": 2,
+        "pods": 3
+      },
+      "restore": {
+        "seconds": 92.39798347800001,
+        "probes": 21,
+        "pods": 7
+      }
+    },
+    "target": {
+      "source": "npg-outsider",
+      "destination": "teastore-auth",
+      "port": 8080,
+      "protocol": "TCP",
+      "expected": "deny",
+      "id": "r015"
+    },
+    "routes": {
+      "open": {
+        "source": "d54ff350-b3bc-483f-8764-b9173dd80435",
+        "probe": "df5b237e-81c4-4cac-ba0d-e3ea2227a28e",
+        "destination": "26d575d3-ed0d-4255-b2c9-c13dd04688bf",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "connected"
+      },
+      "baseline": {
+        "source": "d54ff350-b3bc-483f-8764-b9173dd80435",
+        "probe": "76faa62d-7b8f-4d98-8c72-4c0db34dd9d1",
+        "destination": "26d575d3-ed0d-4255-b2c9-c13dd04688bf",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      },
+      "reference": {
+        "source": "d54ff350-b3bc-483f-8764-b9173dd80435",
+        "probe": "35708eeb-8941-4ac0-a28f-dd8142323d32",
+        "destination": "26d575d3-ed0d-4255-b2c9-c13dd04688bf",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "connected"
+      },
+      "selected": {
+        "source": "d54ff350-b3bc-483f-8764-b9173dd80435",
+        "probe": "418ac9e6-3252-4354-9f98-c7859b95d724",
+        "destination": "26d575d3-ed0d-4255-b2c9-c13dd04688bf",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "connected"
+      },
+      "restore": {
+        "source": "d54ff350-b3bc-483f-8764-b9173dd80435",
+        "probe": "a36eae4c-013d-4d93-8ff7-ee49a421213a",
+        "destination": "26d575d3-ed0d-4255-b2c9-c13dd04688bf",
+        "sourceNode": "ip-172-31-6-75",
+        "destinationNode": "ip-172-31-6-75",
+        "sourceIdentity": 60330,
+        "outcome": "policy-denied"
+      }
+    },
+    "result": {
+      "fullAttempts": 21,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r015": "over-permission"
+      },
+      "selectedDrift": {
+        "r015": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r002",
+        "r003",
+        "r004",
+        "r005",
+        "r006",
+        "r007",
+        "r008",
+        "r009",
+        "r011",
+        "r012",
+        "r013",
+        "r014",
+        "r016",
+        "r017",
+        "r018",
+        "r019",
+        "r020",
+        "r021"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "archiveSha256": "1be47be059951bd022efa40331558c473b3af9c61a8b44f227b1d5a2c24914fd",
+    "payloadSha256": "014eecd04540b33701914fddf053de81466e1fd4c57a1c2f82ff467252518809"
+  }
+]

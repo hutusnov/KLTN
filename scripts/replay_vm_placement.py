@@ -11,6 +11,20 @@ from scripts.replay_ticket_placement import route
 from scripts.run_ticket_slice import read, check, CONFIG
 
 
+def stage_expectation(stage, target, result):
+    if stage == "open":
+        return 0, "connected"
+    check(stage in ("baseline", "restore", "reference", "selected"), "Stage")
+    drift = result[stage + "Drift"] if stage in ("reference", "selected") else {}
+    allowed = target["expected"] == "allow"
+    if target["id"] in drift:
+        direction = "under-permission" if allowed else "over-permission"
+        check(drift[target["id"]] == direction, "Direction")
+        allowed = not allowed
+    partial = stage == "selected" and bool(result["untested"])
+    return (1 if drift else 3 if partial else 0), "connected" if allowed else "policy-denied"
+
+
 def verify(folder):
     run = read(folder / "run.json")
     case = run["case"]
@@ -25,18 +39,26 @@ def verify(folder):
     )
     check(cluster["cilium"]["status"]["numberReady"] == 4, "Cilium unavailable")
     workers = roles["worker"]
+    expanded = False
     if case in prepared["cases"]:
         files = prepared["cases"][case]
         position = case
     else:
-        app, layout = case.split(":")
+        app, layout, *suffix = case.split(":")
+        check(not suffix or suffix in (["extra-peer"], ["equivalent-peer"]), "Mutation")
+        expanded = bool(suffix)
         check(layout in ("same", "cross"), layout)
         position = "config-" + layout
-        files = other(app, [w["hostname"] for w in workers], layout == "cross")
+        files = other(app, [w["hostname"] for w in workers], layout == "cross", mutation=suffix[0] if expanded else "peer-mismatch")
     result = replay_files(folder, files, case)
     expected = {k: v for k, v in files["static_labels"].items() if v != "match"}
-    check(result["referenceDrift"] == result["selectedDrift"] == expected, "Detection")
-    (target,) = [r for r in files["tam"]["relations"] if r["id"] in expected]
+    if expanded:
+        tracked = "r015" if app == "teastore" else "r017"
+        check(tracked in files["plan"]["selected"], "Selected scope")
+    else:
+        check(result["referenceDrift"] == result["selectedDrift"] == expected, "Detection")
+        tracked, = expected
+    (target,) = [r for r in files["tam"]["relations"] if r["id"] == tracked]
     routes = {}
     timings = {}
     end = run["started"]
@@ -48,7 +70,11 @@ def verify(folder):
             "Timing",
         )
         end = stamp["end"]
-        check(stamp["exit"] == int(stage in ("reference", "selected")), "Exit")
+        code, outcome = stage_expectation(stage, target, result)
+        check(stamp["exit"] == code, "Exit")
+        if expanded:
+            status = read(folder / stage / "synthetic/report.json")["orchestration"]
+            check(status["status"] == "complete" and status["exitCode"] == code, "Report")
         ev = read(folder / stage / "synthetic/evidence.json")
         check(
             all(x["deleted"] for x in ev["cleanup"])
@@ -62,7 +88,7 @@ def verify(folder):
             nodes=[w["node"] for w in workers[:2]],
             src=target["source"],
             dst=target["destination"],
-            port=target["port"],
+            port=target["port"], expected_outcome=outcome,
         )
         timings[stage] = dict(
             seconds=stamp["elapsed"], probes=len(ev["samples"]), pods=len(ev["cleanup"])
