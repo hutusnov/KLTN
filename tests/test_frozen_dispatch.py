@@ -50,3 +50,26 @@ class FrozenDispatch(unittest.TestCase):
                     self.assertEqual("--catalog" in line, scenario == "catalog-patch")
                 self.assertIn("--execute-isolated-lab", lines[0])
                 self.assertNotIn("--execute-isolated-lab", lines[1])
+
+    def test_extended_dispatch(self):
+        bash = shutil.which("bash")
+        if os.name == "nt" and shutil.which("git"):
+            bash = Path(shutil.which("git")).parents[1] / "bin/bash.exe"
+        if not bash or not Path(bash).exists():
+            self.skipTest("Bash unavailable")
+        names = [s.get("name", "") for s in self.steps]
+        self.assertLess(names.index("Validate extended case before cluster creation"),
+                        names.index("Create disposable cluster"))
+        key = "teastore/app-teastore-db/extra-peer"
+        base = dict(os.environ, METHOD="disabled", CONFIRMED="false", SCENARIO="extended",
+                    EXTENDED_CASE=key, KUBECONFIG="unused")
+        for change in (dict(EXTENDED_CASE=""), dict(EXTENDED_CASE=key + "; exit 0"),
+                       dict(SCENARIO="catalog"), dict(METHOD="rule", CONFIRMED="true")):
+            result = subprocess.run([bash, "-c", self.steps[0]["run"]], env={**base, **change})
+            self.assertNotEqual(result.returncode, 0)
+        body = next(s["run"] for s in self.steps if s.get("name", "").startswith("Run isolated"))
+        code = self.steps[0]["run"] + '\npython() { echo "$@"; }\n' + body
+        lines = subprocess.check_output([bash, "-c", code], env=base, text=True).splitlines()
+        self.assertEqual(lines, [
+            "-m scripts.tea_recommender_trial evidence/trial unused --case " + key,
+            "-m scripts.tea_recommender_trial evidence/trial --case " + key])

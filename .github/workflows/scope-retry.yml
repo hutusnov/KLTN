@@ -4,8 +4,12 @@ on:
     inputs:
       scenario:
         type: choice
-        options: [warning, overlap, cli, unreported, paired, partial, recommender, tea-patch, revision, catalog, catalog-patch]
+        options: [warning, overlap, cli, unreported, paired, partial, recommender, tea-patch, revision, catalog, catalog-patch, extended]
         default: warning
+      extended_case:
+        type: string
+        description: Exact extended-small key for extended only (application/policy/mutation)
+        default: ''
       frozen_method:
         type: choice
         description: Use a pinned proposal for tea-patch or catalog-patch
@@ -23,11 +27,12 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: ${{ fromJSON(contains(fromJSON('["catalog","catalog-patch"]'), inputs.scenario || 'warning') && '["shop"]' || contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'warning') && '["tea"]' || '["single","split"]') }}
+        layout: ${{ fromJSON(inputs.scenario == 'extended' && '["extended"]' || contains(fromJSON('["catalog","catalog-patch"]'), inputs.scenario || 'warning') && '["shop"]' || contains(fromJSON('["recommender","tea-patch"]'), inputs.scenario || 'warning') && '["tea"]' || '["single","split"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ contains(fromJSON('["tea-patch","catalog-patch"]'), inputs.scenario || 'warning') && 90 || contains(fromJSON('["recommender","catalog"]'), inputs.scenario || 'warning') && 65 || 20 }}
+    timeout-minutes: ${{ contains(fromJSON('["tea-patch","catalog-patch"]'), inputs.scenario || 'warning') && 90 || contains(fromJSON('["recommender","catalog","extended"]'), inputs.scenario || 'warning') && 65 || 20 }}
     env:
       METHOD: ${{ inputs.frozen_method || 'disabled' }}
+      EXTENDED_CASE: ${{ inputs.extended_case }}
       SCENARIO: ${{ inputs.scenario || 'warning' }}
     steps:
       - name: Check requested experiment
@@ -35,6 +40,11 @@ jobs:
           CONFIRMED: ${{ inputs.confirm_isolated }}
         run: |
           set -euo pipefail
+          if [[ "$SCENARIO" == extended ]]; then
+            [[ "${EXTENDED_CASE:-}" =~ ^(teastore|online-boutique)/app-[a-z0-9-]+/(missing-rule|extra-peer|duplicate-peer)$ ]]
+          else
+            [[ -z "${EXTENDED_CASE:-}" ]]
+          fi
           if [[ "$METHOD" != disabled ]]; then
             [[ "$METHOD" == rule || "$METHOD" == model ]]
             [[ "$SCENARIO" == tea-patch || "$SCENARIO" == catalog-patch ]]
@@ -100,6 +110,21 @@ jobs:
           save(Path("evidence/screened.json"), dict(application=key, method=method,
                proposalDigest=record["proposalDigest"], stagedSnapshot=record["stagedSnapshot"]))
           PY
+      - name: Validate extended case before cluster creation
+        if: env.SCENARIO == 'extended'
+        env:
+          PYTHONPATH: src:.
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.tea_recommender_trial import inputs, save
+          key = os.environ["EXTENDED_CASE"]
+          files = inputs(case=key)
+          save(Path("evidence/extended-case.json"), dict(case=key, selected=files["plan"]["selected"]))
+          PY
+          git rev-parse HEAD > evidence/extended-commit.txt
       - name: Create disposable cluster
         run: |
           set -euo pipefail
@@ -136,6 +161,9 @@ jobs:
             python -m scripts.tea_patch_trial evidence/trial "${opts[@]}"
           elif [ "$SCENARIO" = catalog-patch ]; then
             python -m scripts.tea_patch_trial evidence/trial "$KUBECONFIG" --catalog
+          elif [ "$SCENARIO" = extended ]; then
+            python -m scripts.tea_recommender_trial evidence/trial "$KUBECONFIG" --case "$EXTENDED_CASE"
+            python -m scripts.tea_recommender_trial evidence/trial --case "$EXTENDED_CASE"
           elif [ "$SCENARIO" = catalog ]; then
             python -m scripts.tea_recommender_trial evidence/trial "$KUBECONFIG" --catalog
           elif [ "$SCENARIO" = revision ]; then
