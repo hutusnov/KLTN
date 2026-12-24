@@ -233,3 +233,24 @@ Trung vị gộp phụ thuộc vào tỷ lệ hai ứng dụng cố định 1:1.
 ```powershell
 python -m scripts.s2_case_statistics ../verify-s2-1612/out ../verify-s2-1712-r2/out ../verify-s2-1712-r3a/out ../verify-s2-1712-r3b/out ../verify-s2-1712-r4/out ../verify-s2-1712-r5/out --medium ../med18-combined/out ../verify-m06-1812/out ../verify-m10-1812/out ../verify-m14-1812/out
 ```
+
+## Thời gian chờ khi S2 chưa thể kết luận
+
+Trong [20 cặp đối chứng](s2-control-intervals.csv) của bộ 180 cặp EC2, S2 đều trả mã 3 trên ứng dụng được thay đổi. Toàn ma trận trả mã 0 trên cả hai ứng dụng. Mười cặp chạy S2 trước. Với các cặp này, nhóm đo khoảng từ lúc bắt đầu S2 đến lúc toàn ma trận kết thúc theo đồng hồ đơn điệu của cùng máy, gồm cả khoảng chuyển tiếp. Mười cặp chạy ngược thứ tự được giữ trong bảng dữ liệu và để trống cột s2ThenFullSeconds.
+
+| Quy mô | Ứng dụng thay đổi | Cặp chạy S2 trước | Thời gian S2 (giây) | Thời gian hai nhánh liên tiếp (giây) |
+|---|---|---:|---:|---:|
+| Nhỏ | TeaStore | 3 | 41,82–42,97 | 231,15–238,30 |
+| Nhỏ | Online Boutique | 2 | 31,81–32,79 | 222,99–225,05 |
+| Vừa | TeaStore | 3 | 135,54–141,03 | 974,67–1.021,83 |
+| Vừa | Online Boutique | 2 | 50,03–51,97 | 924,70–947,28 |
+
+Ví dụ, ở vòng đầu quy mô nhỏ, S2 chạy 41,82 giây và chưa thể kết luận. Toàn ma trận sau đó mất 189,33 giây. Người chờ đủ hai bước phải đợi 231,15 giây. Do đó, mức giảm thời gian của riêng S2 không thể dùng làm mức giảm thời gian chờ kết luận trong ca này.
+
+Thứ tự chạy đã được ấn định trong thí nghiệm ghép cặp. Hai nhánh đều chạy dù S2 trả mã nào. Khoảng đo này không bao gồm tạo cụm, triển khai, khôi phục hoặc xử lý của bộ điều phối xác nhận tự động. Chưa có lần chạy độc lập cùng điều kiện để ước lượng ảnh hưởng của việc chạy S2 trước lên chính thời gian toàn ma trận. Mỗi ứng dụng chỉ có một kiểu đối chứng. Các khoảng trên là giá trị nhỏ nhất và lớn nhất quan sát được, không phải khoảng tin cậy.
+
+Từ thư mục gốc với PYTHONPATH gồm src và thư mục gốc, chạy lệnh sau trên dữ liệu của 18 đợt. Cột block đánh số liên tiếp từ 1 đến 18, sáu đợt nhỏ trước rồi đến 12 đợt vừa.
+
+~~~powershell
+python -m scripts.s2_control_intervals .. intervals-local.csv
+~~~
