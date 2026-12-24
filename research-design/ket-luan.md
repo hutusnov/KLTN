@@ -29,6 +29,8 @@ Trên hai ca thiếu quyền đã dùng trong quá trình phát triển, cả ph
 
 Kiểm tra bổ sung cho thấy năm kết nối ngoài TAM của TeaStore và chín kết nối ngoài TAM của Online Boutique vẫn bị chặn. Các kết nối này đã bị chặn từ khi đưa lỗi vào chính sách. Người phụ trách ứng dụng cần xác định kết nối nào phải được duy trì trước khi chấp thuận bản vá.
 
+Trên Train Ticket, phạm vi khai báo ảnh hưởng trực tiếp đến kết luận về bản vá. Trong ca price-peer, nhóm dịch vụ thử nghiệm chỉ khai báo một trong hai nguồn cần truy cập dịch vụ tính giá qua TCP 16579. Khi đối chiếu bản vá theo quy tắc với ma trận đầy đủ gồm 216 quan hệ, NP-Guard dự đoán nguồn thứ nhất được khôi phục nhưng nguồn thứ hai vẫn bị chặn. Sai lệch thứ hai đã có từ trước khi sửa. Kết quả phân tích tĩnh này cho thấy cần kiểm tra cả các nguồn dùng chung dịch vụ đích trước khi chấp thuận bản vá.
+
 ## Hạn chế và hướng phát triển
 
 Kết quả phụ thuộc vào tính đầy đủ của TAM và mức độ đại diện của Pod thăm dò. Việc đối chiếu nhãn, không gian tên, nút chạy và danh tính Cilium giúp kiểm soát các yếu tố có thể làm sai phép đo. Để đánh giá trực tiếp tính đại diện, cần so sánh kết nối từ Pod nguồn và Pod thăm dò trong cùng điều kiện trên một ứng dụng thử nghiệm có thể kiểm soát.
@@ -42,3 +44,4 @@ Nhóm đã áp dụng quy trình cho một phần dịch vụ của Train Ticket
 - [Nhãn RQ1 và phạm vi xác nhận](rq1-reference.md), [kết quả theo nhóm lỗi](../docs/experiments/rq1-replay.md).
 - [S1 theo ứng dụng](../docs/experiments/ec2-case-statistics.md), [thời gian S2 quy mô nhỏ](../docs/experiments/s2-coverage.md), [năm vòng quy mô vừa](../docs/experiments/s2-medium-final/README.md), [số lượt tạo Pod](../docs/experiments/s2-probe-cost.csv).
 - [Phạm vi Train Ticket](../docs/experiments/train-ticket-pilot.md), [bốn lần kiểm chứng bản vá](../docs/experiments/rq3-isolated.md).
+- [Phạm vi xác minh bản vá Train Ticket](../docs/experiments/rq3-ticket-scope.json), [bốn ca đã thử trên cụm](../docs/experiments/ticket-rule.md).

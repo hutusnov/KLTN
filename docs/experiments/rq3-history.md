@@ -548,3 +548,28 @@ python -m scripts.rq3_ticket_inputs ../ticket-packet ../ticket-generations --inf
 Trước khi liên hệ dịch vụ, chương trình đối chiếu mã băm TAM, OAM, chính sách đang lỗi và yêu cầu, sau đó tạo lại yêu cầu để so sánh. Không chuyển chính sách nền hoặc bản vá theo quy tắc vào yêu cầu. Mỗi ca gọi tối đa một lần với cửa sổ ngữ cảnh 8.192 token. Lưu kết quả từ chối và lỗi, kiểm tra phiên bản mô hình theo mã băm. Trạng thái prepared-unverified chỉ cho biết bản vá đã qua bước sàng lọc cục bộ. Cần kiểm chứng riêng trên Kubernetes.
 
 Đợt Train Ticket yêu cầu qwen3:4b có mã SHA-256 của bản kê mô hình là 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7, trùng với [hồ sơ trước](rq3-history.json). Chương trình kiểm tra mã này khi bắt đầu và trước từng lần gửi yêu cầu. Kiểm tra bản lưu cục bộ ngày 24/12/2026 cho thấy kích thước và SHA-256 của cả năm tệp trùng với bản kê, trong đó tệp trọng số có 2.497.280.480 byte. Việc kiểm tra tệp không xác nhận mô hình đã chạy.
+
+## Phạm vi xác minh sáu bản vá Train Ticket
+
+[Đối chiếu từng chính sách](rq3-ticket-scope.json) cho thấy bốn bản vá của config, station, peer-mismatch và extra-peer trùng với các bản vá đã được [kiểm chứng trên cụm kind ở phiên 50491173750](ticket-rule.md). Mã băm của TAM, chính sách gây lỗi và bản vá cùng khớp, quan hệ mục tiêu và chiều sai lệch giống nhau. Mã băm OAM khác nhau vì lấy từ hai lượt quan sát riêng. Phép đối chiếu này không tạo thêm lượt chạy trên cụm.
+
+| Ca | Phạm vi đã đo sau sửa trên kind | Sai lệch còn lại theo NP-Guard trên 216 quan hệ | Quyền còn thiếu so với nền trên toàn cấu hình |
+|---|---|---|---:|
+| config | Khớp 6/6 | Không có | 65 |
+| station | Khớp 6/6 | Không có | 0 |
+| peer-mismatch | Khớp 13/13 | Không có | 66 |
+| extra-peer | Khớp 13/13 | Không có | 0 |
+| price-peer | Chưa xác minh | r014 thiếu quyền | 65 |
+| train-extra | Chưa xác minh | Không có | 0 |
+
+Cột cuối xét cả quyền ngoài TAM. Trong ca price-peer, một trong 65 quyền còn thiếu nằm trong TAM đầy đủ. Không cộng các cột với nhau. Các quyền còn thiếu đã mất khi đưa lỗi vào cấu hình. Phân tích tĩnh không ghi nhận quyền bị mất thêm hoặc cấp thêm do sáu bản vá.
+
+**Vì sao sửa được đích mà vẫn còn lỗi?** Chính sách app-ts-price-service trong price-peer và price-wide giống nhau. Cả r003 từ ts-admin-basic-info-service và r014 từ ts-basic-service đều yêu cầu truy cập ts-price-service qua TCP 16579. Nhóm dịch vụ của price-peer thiếu ts-basic-service nên chỉ r003 xuất hiện trong đầu vào khắc phục. Bản vá dự kiến khôi phục r003 nhưng vẫn chặn r014. Khi mở rộng nhóm dịch vụ trong price-wide, quan sát trước sửa đã phát hiện cả hai sai lệch. Chưa có phép đo sau sửa với nhóm mở rộng.
+
+Do đó cần phân biệt ba kết quả. Sáu bản vá dự kiến khớp TAM thu hẹp, năm bản dự kiến khớp TAM 216 quan hệ và bốn bản có bằng chứng sau sửa trên cụm ở phạm vi thu hẹp. Đây là ba mức bằng chứng cho cùng sáu bản vá. Hai ca chưa có phép đo sau sửa vẫn để trạng thái chưa xác minh.
+
+~~~powershell
+python -m scripts.rq3_ticket_scope ../.. ../npguard-compare/deps/bin/netpolicy.exe ../ticket-scope-replay
+~~~
+
+Thư mục đầu vào chứa NetPolGuard-TrainTicket-16pairs-2673d30e.zip và NetPolGuard-TrainTicket-RQ3-50491173750.zip. Chương trình kiểm tra mã băm, dựng lại kết quả từ cả hai gói, lưu từng chênh lệch quyền theo nguồn, đích, giao thức và cổng trong thư mục mới. Không cần truy cập cụm.
