@@ -612,3 +612,25 @@ Khi có TAM rộng hơn, thêm `--review-tam "$WideTam"` vào lệnh xuất gợ
 python -m scripts.review_price_scope ticket-price-peer-50642984717-1/proposal.json price-local.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-price-review.json price-local.json
 ~~~
+
+### Thử bổ sung quyền theo nhóm khi chính sách đã có quy tắc
+
+Mục tiêu là kiểm tra liệu có thể sửa cả hai lỗi trong price-wide mà vẫn giữ quyền truy cập của giao diện. Bộ quy tắc ban đầu từ chối ca này vì danh sách quy tắc chiều vào chưa rỗng. Nhóm thử một biến thể riêng sau khi đã biết ca lỗi. Kết quả ban đầu và tập so sánh với mô hình được giữ nguyên.
+
+Hai OAM toàn ma trận trong [lượt 50645625007](train-ticket-pilot.md) đều bao phủ 17 quan hệ. Chương trình chỉ xét từ 2 đến 16 sai lệch thiếu quyền ở cùng một đích, cùng không gian tên, khi quan sát đầy đủ. Với từng nguồn thiếu quyền, chương trình thêm một quy tắc theo nhãn nguồn, giao thức và cổng. Cả hai OAM tạo cùng [bản vá và kết quả phân tích](rq3-price-extension.json). Bản vá giữ quyền của ts-ui-dashboard, bổ sung ts-admin-basic-info-service (r003) và ts-basic-service (r014) đến ts-price-service qua TCP 16579.
+
+| So với chính sách nền theo NP-Guard | Trước sửa | Sau sửa |
+|---|---:|---:|
+| Kết nối bị chặn trong TAM 216 quan hệ | 2 | 0 |
+| Kết nối bị chặn ngoài TAM | 64 | 64 |
+| Kết nối được mở thêm so với nền | 0 | 0 |
+
+Đối chiếu từng kết nối cho thấy hai quyền được khôi phục và 64 kết nối còn bị chặn đã bị chặn từ trước khi sửa. TAM không quy định 64 kết nối này nên chưa thể kết luận chúng cần được phép. Kết quả chỉ dự đoán trên cấu hình tĩnh. Hai lần phát lại cùng ca không được tính là hai lỗi độc lập. Chưa áp dụng bản vá lên Kubernetes hoặc xác minh bằng thăm dò sau sửa.
+
+Đặt hai gói ZIP đã xác minh của lượt 50645625007 trong thư mục đầu vào. Chương trình kiểm tra mã băm từng gói và tệp thực thi NP-Guard, lưu hai đề xuất, kết quả phân tích và danh sách chênh lệch trong thư mục mới.
+
+~~~powershell
+python -m scripts.replay_price_extension ../.. ../npguard-compare/deps/bin/netpolicy.exe price-replay
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-price-extension.json price-replay/summary.json
+python -m unittest discover -s tests -p test_price_extension.py
+~~~

@@ -1,0 +1,134 @@
+{
+  "runtimeExecuted": false,
+  "sourceRun": 50645625007,
+  "trials": [
+    {
+      "order": "reference",
+      "archive": "b374c26287bc07a1e78991da184787c192f7baae8c1900e44b8e71545ff9b7c3",
+      "oam": "7ef93c3e7f822c7296ea7758c3699244cb4c274f3f32be421d7fd79e527f70cb",
+      "patch": "7035243fb226ba411690a7383e3b59d592b2232605174c5278f75840616a2de9"
+    },
+    {
+      "order": "selected",
+      "archive": "c085822d1e92f43e27fd56e9386d93094023aa370f27a06a0e2bd834c8dc6feb",
+      "oam": "97d20a886015521369f9eddbbdc2c43f8f70ace66f6846044535706680ceb51f",
+      "patch": "7035243fb226ba411690a7383e3b59d592b2232605174c5278f75840616a2de9"
+    }
+  ],
+  "measured": 17,
+  "modeled": 216,
+  "binary": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "coverage": {
+    "before": {
+      "under-permission": {
+        "changed": 66,
+        "declared": [
+          "r003",
+          "r014"
+        ],
+        "undeclared": 64
+      },
+      "over-permission": {
+        "changed": 0,
+        "declared": [],
+        "undeclared": 0
+      }
+    },
+    "after": {
+      "under-permission": {
+        "changed": 64,
+        "declared": [],
+        "undeclared": 64
+      },
+      "over-permission": {
+        "changed": 0,
+        "declared": [],
+        "undeclared": 0
+      }
+    }
+  },
+  "baseline": "4d0f517574a4150508b77feea61e8764b5c96548b9ef5f5c714082f45d055710",
+  "predictedBefore": {
+    "r003": "under-permission",
+    "r014": "under-permission"
+  },
+  "predictedAfter": {},
+  "policy": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "app-ts-price-service",
+      "namespace": "kltn-s4-train-ticket"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "ts-price-service"
+        }
+      },
+      "policyTypes": [
+        "Ingress"
+      ],
+      "ingress": [
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "ts-ui-dashboard"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 16579,
+              "protocol": "TCP"
+            }
+          ]
+        },
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "ts-admin-basic-info-service"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 16579,
+              "protocol": "TCP"
+            }
+          ]
+        },
+        {
+          "from": [
+            {
+              "podSelector": {
+                "matchLabels": {
+                  "app": "ts-basic-service"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port": 16579,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "permissionCounts": {
+    "restored": 2,
+    "remainingMissing": 64,
+    "remainingExtra": 0,
+    "newMissing": 0,
+    "newExtra": 0
+  }
+}
