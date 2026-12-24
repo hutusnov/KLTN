@@ -158,3 +158,22 @@ Trong 48 ca mỗi quy mô, mô hình dự kiến 31 ca có sai lệch và 17 ca 
 [Bảng theo 44 quan hệ](s2-extended-evidence.csv) tách dự đoán của từng thay đổi khỏi quan sát khi xóa quy tắc. NP-Guard đối chiếu được 43 sai lệch, ngoại trừ teastore/r008 tự kết nối. Hai ca xóa quy tắc tại [teastore-recommender](tea-recommender-runtime.json) và [productcatalogservice](catalog-runtime.json) kiểm tra 7 quan hệ bằng S2. Cả hai chiến lược ghi nhận 5 quan hệ thiếu quyền và 2 quan hệ vẫn khớp. Hai quan hệ khớp được dự đoán thừa quyền trong một thay đổi khác là thêm nguồn được phép. Không dùng chúng làm bằng chứng đã thử thay đổi đó. 37 quan hệ còn lại nằm ngoài phạm vi S2 của hai ca này. Hai ca riêng không thay thế lịch 48 ca.
 
 Tái lập bằng `python -m scripts.s2_extended_evidence local-coverage.csv` rồi so sánh với bảng trên.
+
+## Chạy riêng một ca trên kind
+
+Lệnh `--case` nhận một trong 48 khóa thuộc extended-small. Ghép tên ứng dụng, cột target và cột mutation trong rq2-pilot.csv bằng dấu gạch chéo. Không dùng đồng thời với `--catalog`. Để kiểm tra toàn bộ đầu vào mà không truy cập cụm, đặt PYTHONPATH như trên rồi chạy lệnh sau.
+
+~~~powershell
+python -m unittest discover -s tests -p test_extended_trial.py
+~~~
+
+Ví dụ dưới đây dùng một cụm kind tạm riêng có đúng một nút npg-synthetic-control-plane, Cilium sẵn sàng, chưa có NetworkPolicy hoặc không gian tên ứng dụng. Chỉ dùng tệp cấu hình của cụm tạm đó. Mỗi ca cần thư mục mới và cụm sạch. Lệnh đầu triển khai ứng dụng và thực hiện phép đo. Lệnh sau chỉ đọc lại bằng chứng.
+
+~~~powershell
+$key = 'teastore/app-teastore-db/extra-peer'
+python -m scripts.tea_recommender_trial evidence-db-extra ./kind-lab.yaml --case $key
+if ($LASTEXITCODE) { throw 'Trial incomplete' }
+python -m scripts.tea_recommender_trial evidence-db-extra --case $key
+~~~
+
+Chương trình thử kết nối khi chưa hạn chế, kiểm tra cấu hình nền, áp dụng thay đổi rồi chạy S2 trước toàn ma trận. Sau đó chương trình khôi phục chính sách và đo lại. Lưu cả thư mục và thông tin phiên bản cụm trước khi thu hồi cụm tạm. Nếu phép đo gián đoạn, giữ nguyên dữ liệu và không tính cặp đó. Khi đọc verified.json, đối chiếu predictionMatches với comparison.referenceDrift, selectedDrift và untested. Tập dự đoán không thay thế quan sát. Không gộp thời gian các ca một ứng dụng chạy S2 trước với lịch EC2 hai ứng dụng cân bằng thứ tự. Chương trình này chưa tự tạo hoặc xóa cụm.

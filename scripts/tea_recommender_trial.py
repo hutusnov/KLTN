@@ -1,4 +1,4 @@
-"""Single-application kind check of TeaStore recommender or Online Boutique catalog."""
+"""Single-application kind check of a pinned extended-small mutation."""
 from copy import deepcopy
 from pathlib import Path
 import subprocess
@@ -12,11 +12,15 @@ from scripts.run_synthetic_lab import Trial, CONFIG, check, read, save, steps, m
 NS = "kltn-s4-teastore"
 
 
-def inputs(catalog=False):
+def inputs(catalog=False, *, case=None, prepared=None):
+    plan = prepare("extended-small") if prepared is None else prepared
+    if case is not None:
+        check(not catalog and case in plan["cases"], "Unknown or ambiguous case")
+        catalog = case.startswith("online-boutique/")
     app = "online-boutique" if catalog else "teastore"
     ns_name = "kltn-s4-" + app
     key = "online-boutique/app-productcatalogservice/missing-rule" if catalog else CONTROL
-    plan = prepare("extended-small")
+    key = case or key
     data = plan["inputs"][app]
     ns = dict(apiVersion="v1", kind="Namespace", metadata=dict(name=ns_name, labels=dict(zone="shop" if catalog else "tea")))
 
@@ -46,19 +50,23 @@ def inputs(catalog=False):
     open_tam = deepcopy(tam)
     for relation in open_tam["relations"]:
         relation["expected"] = "allow"
-    if catalog:
+    if catalog or case is not None:
         import csv
         with (DOCS / "rq2-pilot.csv").open(encoding="utf8") as stream:
             row, = [r for r in csv.DictReader(stream) if r["profile"] == "small"
                     and "/".join((app, r["target"], r["mutation"])) == key]
         alerts = set(row["modeledDrift"].split())
-        labels = {r["id"]: "under-permission" if app + "/" + r["id"] in alerts else "match"
+        direction = {"allow": "under-permission", "deny": "over-permission"}
+        labels = {r["id"]: direction[r["expected"]] if app + "/" + r["id"] in alerts else "match"
                   for r in tam["relations"]}
     else:
         predicted = read(DOCS / "npguard-probe-identity.json")["staticOnly"]
         check(predicted["case"] == CONTROL, "Control changed")
         labels = {r["id"]: predicted["predicted"].get("teastore/" + r["id"], "match") for r in tam["relations"]}
     selection = plan_relations(tam, before["items"], after["items"], tam)
+    if case is not None:
+        check({app + "/" + rid for rid in selection["selected"]} == set(row["selected"].split()),
+              "Selection differs from pilot")
     files = dict(tam=tam, open_tam=open_tam, before=before, after=after, opened=opened,
                 controls=data["controls"], plan=selection, static_labels=labels)
     if catalog:
@@ -82,8 +90,8 @@ class TeaTrial(Trial):
                 self.kube("create", "-f", "-", body=obj)
 
 
-def replay(root, catalog=False):
-    files = inputs(catalog)
+def replay(root, catalog=False, *, case=None):
+    files = inputs(catalog, case=case)
     for key, value in files.items():
         check(value == read(root / (key + ".json")), key)
     sequence = list(steps(files))
@@ -97,7 +105,7 @@ def replay(root, catalog=False):
         ev = read(folder / "evidence.json")
         check(ev["runId"] not in runs and inv["controlConfig"] == files["controls"], stage)
         runs.add(ev["runId"])
-        if not catalog:
+        if "accounts" not in files and "r008" in observed:
             source(docs, ev)
         contexts[stage] = (inv, endpoints(ev))
         labels[stage] = observed
@@ -119,11 +127,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("config", nargs="?", type=Path)
-    parser.add_argument("--catalog", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--catalog", action="store_true")
+    mode.add_argument("--case", help="Exact application/policy/mutation key from extended-small")
     args = parser.parse_args()
     root = args.root
     if args.config:
-        files = inputs(args.catalog)
+        files = inputs(args.catalog, case=args.case)
         root.mkdir()
         for name, value in files.items():
             save(root / (name + ".json"), value)
@@ -132,6 +142,6 @@ if __name__ == "__main__":
         sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         save(root / "run.json", dict(commit=sha, started=time.time(), config=CONFIG))
         TeaTrial(root, files, args.config.resolve(strict=True)).execute(sequence, selected_first=True)
-        save(root / "verified.json", replay(root, args.catalog))
+        save(root / "verified.json", replay(root, args.catalog, case=args.case))
     else:
-        check(replay(root, args.catalog) == read(root / "verified.json"), "Replay mismatch")
+        check(replay(root, args.catalog, case=args.case) == read(root / "verified.json"), "Replay mismatch")
