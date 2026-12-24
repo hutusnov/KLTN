@@ -83,6 +83,8 @@ class Trial:
             if obj["kind"] == "Service" and self.managed_service(obj):
                 continue
             if obj["kind"] == "Namespace":
+                if not meta.get("labels"):
+                    continue
                 patch = json.dumps({"metadata": {"labels": meta["labels"]}})
                 self.kube("patch", "namespace", meta["name"], "--type=merge", "-p", patch)
             else:
@@ -126,8 +128,8 @@ class Trial:
             for obj in self.files[step["snapshot"]]["items"]:
                 if obj["kind"] == "Namespace":
                     meta = obj["metadata"]
-                    check(inventory["policySnapshot"]["namespaceLabels"][meta["name"]]["zone"]
-                          == meta["labels"]["zone"], "Unexpected namespace labels")
+                    actual = inventory["policySnapshot"]["namespaceLabels"][meta["name"]]
+                    check(meta.get("labels", {}).items() <= actual.items(), "Unexpected namespace labels")
         if step["stage"] in ("open", "baseline", "restore"):
             check(len(labels) == len(self.files[step["tam"]]["relations"]) and set(labels.values()) == {"match"}, stage)
         return labels, count, inventory
