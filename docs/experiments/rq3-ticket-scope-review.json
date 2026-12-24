@@ -1,0 +1,208 @@
+{
+  "ticket-50485946444-config": {
+    "case": "config",
+    "patch": "2cc43b576aa324028aa669ec04cd3041aa9e945fe43298b45d44dba5102b5aee",
+    "oam": "a76b4a02f5849dd90732dbabdf8b678cb6a206274354b92da746e39a53089524",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "98d005d2a34e0801e996e393c99e529c58cc8cd35a5bd468d84a9770a5f5a7e1",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [],
+      "additionalReviewRequired": false
+    }
+  },
+  "ticket-50485946444-station": {
+    "case": "station",
+    "patch": "e55497d86b2107c6718c305a982e3b81af1fb3c0e8bab373fb26e2788670e25c",
+    "oam": "03f998a9f8bf69a9144eb50390eba4953412cbf143a1d6a6e4a4833006057611",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "98d005d2a34e0801e996e393c99e529c58cc8cd35a5bd468d84a9770a5f5a7e1",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [],
+      "additionalReviewRequired": false
+    }
+  },
+  "ticket-50487524663-extra-peer": {
+    "case": "extra-peer",
+    "patch": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+    "oam": "ce73e230c4b88970d6cce30797b68c01832ab14dbff0fcb672b1a1c3441e8373",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [],
+      "additionalReviewRequired": false
+    }
+  },
+  "ticket-50487524663-peer-mismatch": {
+    "case": "peer-mismatch",
+    "patch": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+    "oam": "3171c684dd411bc1ca3b3a4ecb8519949e5c9dee088d99d1631cda05725ccbcd",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [],
+      "additionalReviewRequired": false
+    }
+  },
+  "ticket-50488921820-extra-peer": {
+    "case": "extra-peer",
+    "patch": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+    "oam": "17098bd354d39f062cc647c26b1b8210c6e369c025bfad74b86e9a86ae0f24b7",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [],
+      "additionalReviewRequired": false
+    }
+  },
+  "ticket-50488921820-peer-mismatch": {
+    "case": "peer-mismatch",
+    "patch": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+    "oam": "03e595f57a7ad382b1d19e44d99d24dad76665ba4df94d6f3be9509961177032",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [],
+      "additionalReviewRequired": false
+    }
+  },
+  "ticket-price-peer-50641534152-1": {
+    "case": "price-peer",
+    "patch": "af14641f8c4aa2a3b5ce0fccbf1c9f22db214047cafe5fae7648d315cd2a4ff2",
+    "oam": "03ae88b7310d3991226d80821ee0d6d83820851345fb038cc243d74820d7f3c7",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [
+        {
+          "relationId": "r014",
+          "source": "ts-basic-service",
+          "destination": "ts-price-service",
+          "protocol": "TCP",
+          "port": 16579,
+          "expected": "allow",
+          "grantedByCandidateOnDeclaredLabels": false
+        }
+      ],
+      "additionalReviewRequired": true
+    }
+  },
+  "ticket-price-peer-50642984717-1": {
+    "case": "price-peer",
+    "patch": "af14641f8c4aa2a3b5ce0fccbf1c9f22db214047cafe5fae7648d315cd2a4ff2",
+    "oam": "359186d1387889602136a33f1173003e4a934b8b161fc16e21deb1b00ed44075",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [
+        {
+          "relationId": "r014",
+          "source": "ts-basic-service",
+          "destination": "ts-price-service",
+          "protocol": "TCP",
+          "port": 16579,
+          "expected": "allow",
+          "grantedByCandidateOnDeclaredLabels": false
+        }
+      ],
+      "additionalReviewRequired": true
+    }
+  },
+  "ticket-train-extra-50641534152-1": {
+    "case": "train-extra",
+    "patch": "70fdf2ae924afc58f6336fb42b22ad68463c42bb447f655e1399f040095601e9",
+    "oam": "c6976d50e37f42427fd431babf88e05bdb75182d077270fb9d6ac091233c062d",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [
+        {
+          "relationId": "r017",
+          "source": "ts-basic-service",
+          "destination": "ts-train-service",
+          "protocol": "TCP",
+          "port": 14567,
+          "expected": "allow",
+          "grantedByCandidateOnDeclaredLabels": false
+        },
+        {
+          "relationId": "r102",
+          "source": "ts-travel-service",
+          "destination": "ts-train-service",
+          "protocol": "TCP",
+          "port": 14567,
+          "expected": "allow",
+          "grantedByCandidateOnDeclaredLabels": false
+        },
+        {
+          "relationId": "r108",
+          "source": "ts-travel2-service",
+          "destination": "ts-train-service",
+          "protocol": "TCP",
+          "port": 14567,
+          "expected": "allow",
+          "grantedByCandidateOnDeclaredLabels": false
+        }
+      ],
+      "additionalReviewRequired": true
+    }
+  },
+  "ticket-train-extra-50642984717-1": {
+    "case": "train-extra",
+    "patch": "70fdf2ae924afc58f6336fb42b22ad68463c42bb447f655e1399f040095601e9",
+    "oam": "1cd6a28ab2a1c514bd9dfd3f8c0d233e1706bf892da353a349458a81db96bd21",
+    "review": {
+      "reviewTamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "measuredTamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "scope": "one-ingress-policy-declared-labels",
+      "runtimeExecuted": false,
+      "unmeasuredAtSelectedDestinations": [
+        {
+          "relationId": "r017",
+          "source": "ts-basic-service",
+          "destination": "ts-train-service",
+          "protocol": "TCP",
+          "port": 14567,
+          "expected": "allow",
+          "grantedByCandidateOnDeclaredLabels": false
+        },
+        {
+          "relationId": "r102",
+          "source": "ts-travel-service",
+          "destination": "ts-train-service",
+          "protocol": "TCP",
+          "port": 14567,
+          "expected": "allow",
+          "grantedByCandidateOnDeclaredLabels": false
+        },
+        {
+          "relationId": "r108",
+          "source": "ts-travel2-service",
+          "destination": "ts-train-service",
+          "protocol": "TCP",
+          "port": 14567,
+          "expected": "allow",
+          "grantedByCandidateOnDeclaredLabels": false
+        }
+      ],
+      "additionalReviewRequired": true
+    }
+  }
+}

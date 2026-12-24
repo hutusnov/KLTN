@@ -53,3 +53,31 @@ def baseline_review(baseline, before, after):
                 retainedOutsideBaseline=render((current & previous) - expected),
                 addedOutsideBaseline=render(current - previous - expected),
                 missingFromBaselineSet=render(expected - current))
+
+
+def review_scope(measured, expanded, after):
+    """List unobserved obligations for the selected ingress destinations."""
+    from ..tam import validate_tam
+    from ..oam import tam_digest
+    require(not validate_tam(measured) and not validate_tam(expanded), 'Invalid review TAM')
+    for field in ('workloads', 'relations'):
+        index = {r['id']: r for r in expanded[field]}
+        require(all(index.get(r['id']) == r for r in measured[field]),
+                'Review TAM must preserve measured ' + field)
+    candidate = policy(after)
+    ns = candidate['metadata']['namespace']
+    selector = candidate['spec']['podSelector']['matchLabels']
+    destinations = {w['id'] for w in expanded['workloads'] if w['namespace'] == ns
+                    and all(w['matchLabels'].get(k) == v for k, v in selector.items())}
+    known = {r['id'] for r in measured['relations']}
+    grants = declared_grants(expanded, candidate, 'allow') | declared_grants(expanded, candidate, 'deny')
+    extra = []
+    for r in expanded['relations']:
+        if r['id'] in known or r['destination'] not in destinations:
+            continue
+        extra.append(dict(relationId=r['id'], source=r['source'], destination=r['destination'],
+                          protocol=r['protocol'], port=r['port'], expected=r['expected'],
+                          grantedByCandidateOnDeclaredLabels=r['id'] in grants))
+    return dict(reviewTamSha256=tam_digest(expanded), measuredTamSha256=tam_digest(measured),
+                scope='one-ingress-policy-declared-labels', runtimeExecuted=False,
+                unmeasuredAtSelectedDestinations=extra, additionalReviewRequired=bool(extra))

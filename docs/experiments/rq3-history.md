@@ -573,3 +573,15 @@ python -m scripts.rq3_ticket_scope ../.. ../npguard-compare/deps/bin/netpolicy.e
 ~~~
 
 Thư mục đầu vào chứa NetPolGuard-TrainTicket-16pairs-2673d30e.zip và NetPolGuard-TrainTicket-RQ3-50491173750.zip. Chương trình kiểm tra mã băm, dựng lại kết quả từ cả hai gói, lưu từng chênh lệch quyền theo nguồn, đích, giao thức và cổng trong thư mục mới. Không cần truy cập cụm.
+
+### Rà soát đích dùng chung trước khi thử bản vá
+
+Khi có TAM rộng hơn, dùng tùy chọn --review-tam ở bước screen. Giữ nguyên TAM đã dùng để đo ở --tam. TAM rà soát phải chứa nguyên vẹn các thành phần và quan hệ của TAM đã đo. Chương trình từ chối nếu cùng mã quan hệ nhưng kỳ vọng hoặc thông tin nguồn, đích bị thay đổi.
+
+~~~powershell
+python -m netpolguard.remediation screen --tam "$Trial/tam.json" --oam "$Trial/reference/synthetic/oam.json" --evidence "$Trial/reference/synthetic/evidence.json" --proposal "$Proposal" --review-tam "$FullTam" --output "$NewOutput"
+~~~
+
+Trong screen.json, scopeReview.unmeasuredAtSelectedDestinations liệt kê các quan hệ bổ sung có đích khớp bộ chọn theo nhãn khai báo. Trường grantedByCandidateOnDeclaredLabels chỉ xét quyền do riêng chính sách đề xuất cấp. Nhãn thực tế có thể đầy đủ hơn, chính sách khác có thể cùng cấp quyền và chiều đi có thể bị hạn chế. Khi additionalReviewRequired bằng true, cần kiểm tra những quan hệ liệt kê trước khi kết luận về phạm vi rộng hơn. Mã thoát 0 của screen vẫn chỉ xác nhận qua bước sàng lọc trên phạm vi ban đầu. Phải xem xét thủ công ngay cả khi danh sách trống.
+
+[Kết quả trên mười lượt có đề xuất](rq3-ticket-scope-review.json) ghi nhận r014 ở cả hai lượt price-peer và r017, r102, r108 ở cả hai lượt train-extra. [Phân tích toàn cấu hình](rq3-ticket-scope.json) dự đoán chỉ r014 còn thiếu quyền. Sáu lượt còn lại không có quan hệ bổ sung cùng đích trong TAM 216 quan hệ. Tính năng được bổ sung sau phân tích hồi cứu, không tham gia các phép đo thời gian trước đó.

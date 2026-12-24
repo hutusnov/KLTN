@@ -19,6 +19,7 @@ def main(argv=None):
     parser.add_argument('--tam', required=True)
     parser.add_argument('--oam')
     parser.add_argument('--policy')
+    parser.add_argument('--review-tam', help='screen only: wider TAM for unmeasured ingress obligations')
     parser.add_argument('--baseline-policy', help='screen only: compare one reference ingress policy')
     parser.add_argument('--relation')
     parser.add_argument('--group-missing', action='store_true',
@@ -36,6 +37,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.group_missing and args.action not in ('rule', 'request', 'local'):
         parser.error('--group-missing requires rule, request or local')
+    if args.review_tam and args.action != 'screen':
+        parser.error('--review-tam requires screen')
     if args.baseline_policy and args.action != 'screen':
         parser.error('--baseline-policy requires screen')
     try:
@@ -48,7 +51,11 @@ def main(argv=None):
                 limit = 64 * 1024 * 1024 if Path(path).suffix.lower() == '.json' else 1024 * 1024
                 return load_document(path, max_bytes=limit)
 
-            result = assess(load_document(args.tam), observation(args.oam), observation(args.evidence), proposal)
+            measured = load_document(args.tam)
+            result = assess(measured, observation(args.oam), observation(args.evidence), proposal)
+            if args.review_tam:
+                from .screen import review_scope
+                result['scopeReview'] = review_scope(measured, load_document(args.review_tam), proposal['after'])
             if args.baseline_policy:
                 from .screen import baseline_review
                 result['baselineReview'] = baseline_review(
