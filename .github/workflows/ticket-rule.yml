@@ -1,6 +1,13 @@
 name: Verify Train Ticket rule patches
 on:
   workflow_dispatch:
+    inputs:
+      suite:
+        description: Choose one suite
+        type: choice
+        required: true
+        default: original
+        options: [original, price-wide]
 permissions:
   contents: read
 jobs:
@@ -9,7 +16,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        layout: [config, station, peer-mismatch, extra-peer]
+        layout: ${{ fromJSON(inputs.suite == 'price-wide' && '["price-wide"]' || '["config","station","peer-mismatch","extra-peer"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -68,6 +75,11 @@ jobs:
           PYTHONPATH: src:.
           CASE: ${{ matrix.layout }}
         run: python -m scripts.run_ticket_rule "$CASE" evidence/trial "$KUBECONFIG"
+      - name: Replay six stages independently
+        env:
+          PYTHONPATH: src:.
+          CASE: ${{ matrix.layout }}
+        run: python -m scripts.audit_ticket_rule --single "$CASE" evidence/trial evidence/audit.json
       - name: Record status and remove cluster
         if: always() && env.KUBECONFIG != ''
         run: |

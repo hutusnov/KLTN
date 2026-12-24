@@ -47,6 +47,12 @@ def audit(root, case):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--single"]:
+        case, folder, output = sys.argv[2:]
+        check(case in (*CASES, "price-wide"), case)
+        row = audit(Path(folder), case)
+        save(Path(output), dict(modelExecuted=False, cases=[row]))
+        sys.exit(0)
     *folders, out = map(Path, sys.argv[1:])
     rows = [audit(folder, case) for case, folder in zip(CASES, folders, strict=True)]
     check(len({r["commit"] for r in rows}) == 1, "Mixed commits")

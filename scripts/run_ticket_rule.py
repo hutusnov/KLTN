@@ -12,15 +12,38 @@ from scripts.ticket_rule_replay import DOCS, replace, replacement
 CASES = ("config", "station", "peer-mismatch", "extra-peer")
 
 
+def price_extension(files, oam, drift):
+    from scripts.replay_price_extension import extend, target, resource_key, validate_proposal
+    from scripts.audit_remediation_history import drift as observed
+    pin = read(DOCS / "rq3-price-extension.json")
+    tam = files["tam"]
+    check(len(tam["relations"]) == pin["measured"] == 17, "Expected wide price TAM")
+    check(observed(tam, oam) == drift == pin["predictedBefore"] ==
+          dict.fromkeys(("r003", "r014"), "under-permission"), "Wrong price faults")
+    changed = files["after"]["items"]
+    key = target(files["before"]["items"], changed)
+    old, = [x for x in changed if resource_key(x) == key]
+    proposal = extend(tam, oam, old, "r003")
+    _, policy = validate_proposal(proposal, tam)
+    check(policy == pin["policy"] and {r["patch"] for r in pin["trials"]} == {proposal["afterSha256"]},
+          "Unrecognized grouped proposal")
+    return proposal
+
+
 def prepare_patch(files, root, case):
     report = read(root / "reference/synthetic/report.json")
     drift = {r["relationId"]: r["classification"] for r in report["relations"]
              if r["classification"] != "match"}
-    check(len(drift) == 1 and report["orchestration"]["exitCode"] == 1, "Expected one fault")
-    proposal = replacement(files, read(root / "reference/synthetic/oam.json"), drift)
-    frozen = [r for r in read(DOCS / "ticket-rule-replay.json")["cases"] if r["case"] == case]
-    check(frozen and all(r["patchSha256"] == proposal["afterSha256"] and r["observed"] == drift
-                         for r in frozen), "Unrecognized rule proposal")
+    check(report["orchestration"]["exitCode"] == 1, "Expected drift")
+    oam = read(root / "reference/synthetic/oam.json")
+    if case == "price-wide":
+        proposal = price_extension(files, oam, drift)
+    else:
+        check(len(drift) == 1, "Expected one fault")
+        proposal = replacement(files, oam, drift)
+        frozen = [r for r in read(DOCS / "ticket-rule-replay.json")["cases"] if r["case"] == case]
+        check(frozen and all(r["patchSha256"] == proposal["afterSha256"] and r["observed"] == drift
+                             for r in frozen), "Unrecognized rule proposal")
     files["patched"] = dict(files["after"], items=replace(files["after"]["items"],
                                                            proposal["before"], proposal["after"]))
     return proposal
@@ -65,7 +88,7 @@ class RuleTrial(TicketTrial):
 
 if __name__ == "__main__":
     case, output, config = sys.argv[1:]
-    check(case in CASES, case)
+    check(case in (*CASES, "price-wide"), case)
     root = Path(output)
     root.mkdir()
     files = inputs(case)

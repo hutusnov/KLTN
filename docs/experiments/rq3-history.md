@@ -634,3 +634,20 @@ python -m scripts.replay_price_extension ../.. ../npguard-compare/deps/bin/netpo
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-price-extension.json price-replay/summary.json
 python -m unittest discover -s tests -p test_price_extension.py
 ~~~
+
+### Xác minh price-wide trên kind (chưa chạy)
+
+Trong [quy trình kiểm tra bản vá](../../.github/workflows/ticket-rule.yml), chọn thủ công `suite=price-wide` để chạy riêng một cụm, giới hạn 25 phút. Giá trị mặc định `original` vẫn chỉ chạy bốn ca cũ. Lưu mã commit và gói `rule-price-wide-<run_id>-<run_attempt>` để đối chiếu.
+
+| Giai đoạn | Kết quả cần kiểm tra trên 17 quan hệ |
+|---|---|
+| Mở kết nối | Khớp TAM dành cho cấu hình mở |
+| Cấu hình nền | Khớp TAM của ứng dụng |
+| Gây lỗi | Chỉ r003 và r014 thiếu quyền |
+| Áp bản vá | Cả 17 quan hệ khớp, gồm r133 được phép và r191 bị chặn |
+| Hoàn tác bản vá | Đúng hai sai lệch ban đầu xuất hiện lại |
+| Khôi phục nền | Cả 17 quan hệ khớp |
+
+Bản vá phải được tạo lại từ OAM toàn ma trận mới và khớp chính sách cùng mã băm của cả hai lần phát lại. Bước đối chiếu kiểm tra cả danh tính Pod, chính sách, thứ tự đo và việc dọn Pod thăm dò. Sau khi giải nén gói, chạy `python -m scripts.audit_ticket_rule --single price-wide evidence/trial replay.json` nếu thư mục thử nghiệm nằm ở `evidence/trial`. So sánh với `evidence/audit.json`. Thiếu kết quả hoặc khác dự kiến thì chưa xác nhận bản vá. Ngay cả khi đạt, phạm vi đo vẫn chỉ gồm 17 quan hệ.
+
+Kiểm tra ngoại tuyến đã tạo lại đúng bản vá từ hai OAM lịch sử và tái lập kết quả sáu giai đoạn của bốn ca gốc trong gói 50491173750. Hai OAM của price-wide có trước bản vá, nên không chứng minh bản vá hoạt động trên cụm.
