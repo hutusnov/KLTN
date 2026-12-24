@@ -514,3 +514,22 @@ Hai bản vá của mỗi ca có cùng tập quyền trong phạm vi bộ chọn
 Ở lượt dùng `--frozen-method`, chương trình lưu phản hồi JSON của lệnh áp dụng đúng NetworkPolicy mục tiêu trong `trial/patch-apply.json`. Khi phát lại, chương trình kiểm tra mã băm yêu cầu, loại tài nguyên, tên, không gian tên, nội dung spec, UID, resourceVersion và generation. Phản hồi phải được ghi sau khi đo reference-extra và trước khi đo fixed. Trường apiAcceptance trong verified.json tóm tắt bằng chứng này.
 
 Nếu Kubernetes trả về spec khác bản đề xuất, lượt thử cần được rà soát kể cả khi lệnh áp dụng thành công. Việc thiếu phản hồi chưa chứng minh API từ chối. Xem thêm lỗi của lệnh và giai đoạn cuối cùng đã chạy. Một phản hồi hợp lệ cũng chưa chứng minh kết nối đã được khôi phục. Cần đối chiếu riêng fixed, fixed-extra, rollback và restore. Hai lượt lịch sử 50500956968 và 50516726071 vẫn dùng định dạng cũ. Không bổ sung phản hồi giả định cho các lượt này.
+
+## Train Ticket – Phạm vi áp dụng của phương pháp theo quy tắc
+
+[Hồ sơ phát lại](rq3-ticket-rules.json) sử dụng OAM toàn ma trận đã đo trên từng nhóm dịch vụ của Train Ticket. Trong [16 lượt cũ](ticket-coverage.json) có chín ca khác nhau. Đổi thứ tự chạy hai chiến lược không tạo thêm loại lỗi. Chương trình lấy chính sách đã thay đổi làm đầu vào và dùng NP-Guard để dự đoán kết nối sau khi thay bằng bản đề xuất. Chính sách nền chỉ dùng để xác định tài nguyên thay đổi và đối chiếu.
+
+| Nhóm | Ca khác nhau | Lượt | Kết quả phân tích tĩnh |
+|---|---:|---:|---|
+| Thừa quyền (station, extra-peer, train-extra) | 3 | 5 | Cả ba có đề xuất. Bảng kết nối do NP-Guard dự đoán trùng với cấu hình nền. |
+| Thiếu quyền đơn lẻ (config, peer-mismatch, price-peer) | 3 | 5 | Cả ba có đề xuất. Các quan hệ trong TAM của nhóm dịch vụ dự kiến khớp. Lần lượt 1, 4 và 3 cặp nguồn đích vẫn mất kết nối so với nền. |
+| Thiếu quyền nhiều nguồn (price-wide) | 1 | 2 | r003 và r014 cùng bị chặn. Chính sách còn quy tắc cho phép lưu lượng vào, trong khi bộ sửa theo nhóm yêu cầu danh sách rỗng. Không sinh bản vá. |
+| Đối chứng (equivalent-peer, price-equivalent) | 2 | 4 | Không có cảnh báo và không sinh bản vá. |
+
+Bộ sửa đưa ra đề xuất cho 6/7 ca có lỗi. Ví dụ, trong ca config, kết nối TCP 27017 từ ts-station-mongo đến ts-config-mongo có ở cấu hình nền, mất sau thay đổi và theo dự đoán vẫn bị chặn sau sửa. Các khác biệt còn lại đều đã xuất hiện trước khi sửa. Cần xác định nhu cầu nghiệp vụ trước khi mở lại quyền. Chưa áp dụng các đề xuất này lên cụm, chưa so sánh với mô hình trên cùng đầu vào và chưa khảo sát toàn bộ Train Ticket. Không cộng các ca này vào tỷ lệ xác minh thành công của RQ3.
+
+Từ thư mục gốc, dùng thư mục chứa ZIP gốc, tệp thực thi đã đối chiếu mã băm và thư mục đầu ra mới. Mỗi lượt lưu cấu hình, danh sách kết nối, đề xuất nếu có và chênh lệch so với nền.
+
+~~~powershell
+python -m scripts.rq3_ticket_rules ../.. ../npguard-compare/deps/bin/netpolicy.exe ../ticket-rules-replay
+~~~

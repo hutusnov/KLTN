@@ -1,0 +1,367 @@
+{
+  "start": "2026-12-24T07:35:55.811723+00:00",
+  "archive": "NetPolGuard-TrainTicket-16pairs-2673d30e.zip",
+  "archiveSha256": "a803323cf0188b2f3e4ba2ab631b8cdfab4c3ae8d26362fe69dc5520f3ef199e",
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "runtimeExecuted": false,
+  "evaluationEligible": false,
+  "trials": [
+    {
+      "case": "config",
+      "first": "reference",
+      "run": "ticket-50485946444-config",
+      "tamSha256": "98d005d2a34e0801e996e393c99e529c58cc8cd35a5bd468d84a9770a5f5a7e1",
+      "oamSha256": "a76b4a02f5849dd90732dbabdf8b678cb6a206274354b92da746e39a53089524",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-config-mongo",
+      "observed": {
+        "r023": "under-permission"
+      },
+      "status": "proposed",
+      "relations": 6,
+      "remainingDifferences": [
+        {
+          "src": "kltn-s4-train-ticket/ts-station-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-config-mongo[Deployment]",
+          "baseline": "TCP 27017",
+          "patched": null
+        }
+      ],
+      "otherDifferences": [],
+      "candidateSha256": "2cc43b576aa324028aa669ec04cd3041aa9e945fe43298b45d44dba5102b5aee",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 1,
+      "newAlerts": []
+    },
+    {
+      "case": "station",
+      "first": "reference",
+      "run": "ticket-50485946444-station",
+      "tamSha256": "98d005d2a34e0801e996e393c99e529c58cc8cd35a5bd468d84a9770a5f5a7e1",
+      "oamSha256": "03f998a9f8bf69a9144eb50390eba4953412cbf143a1d6a6e4a4833006057611",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-station-mongo",
+      "observed": {
+        "r199": "over-permission"
+      },
+      "status": "proposed",
+      "relations": 6,
+      "remainingDifferences": [],
+      "otherDifferences": [],
+      "candidateSha256": "e55497d86b2107c6718c305a982e3b81af1fb3c0e8bab373fb26e2788670e25c",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 0,
+      "newAlerts": []
+    },
+    {
+      "case": "peer-mismatch",
+      "first": "reference",
+      "run": "ticket-50487524663-peer-mismatch",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "3171c684dd411bc1ca3b3a4ecb8519949e5c9dee088d99d1631cda05725ccbcd",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-basic-info-service",
+      "observed": {
+        "r110": "under-permission"
+      },
+      "status": "proposed",
+      "relations": 13,
+      "remainingDifferences": [
+        {
+          "src": "kltn-s4-train-ticket/ts-config-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-admin-basic-info-service[Deployment]",
+          "baseline": "TCP 18767",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-config-service[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-admin-basic-info-service[Deployment]",
+          "baseline": "TCP 18767",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-station-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-admin-basic-info-service[Deployment]",
+          "baseline": "TCP 18767",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-station-service[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-admin-basic-info-service[Deployment]",
+          "baseline": "TCP 18767",
+          "patched": null
+        }
+      ],
+      "otherDifferences": [],
+      "candidateSha256": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 4,
+      "newAlerts": []
+    },
+    {
+      "case": "extra-peer",
+      "first": "reference",
+      "run": "ticket-50487524663-extra-peer",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "ce73e230c4b88970d6cce30797b68c01832ab14dbff0fcb672b1a1c3441e8373",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-basic-info-service",
+      "observed": {
+        "r150": "over-permission"
+      },
+      "status": "proposed",
+      "relations": 13,
+      "remainingDifferences": [],
+      "otherDifferences": [],
+      "candidateSha256": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 0,
+      "newAlerts": []
+    },
+    {
+      "case": "equivalent-peer",
+      "first": "reference",
+      "run": "ticket-50487524663-equivalent-peer",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "940d2e18025beb78812d4a2c824a732771e5b6c18235d58962a49e1d6bff5c6f",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-basic-info-service",
+      "observed": {},
+      "status": "control",
+      "relations": 13
+    },
+    {
+      "case": "peer-mismatch",
+      "first": "selected",
+      "run": "ticket-50488921820-peer-mismatch",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "03e595f57a7ad382b1d19e44d99d24dad76665ba4df94d6f3be9509961177032",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-basic-info-service",
+      "observed": {
+        "r110": "under-permission"
+      },
+      "status": "proposed",
+      "relations": 13,
+      "remainingDifferences": [
+        {
+          "src": "kltn-s4-train-ticket/ts-config-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-admin-basic-info-service[Deployment]",
+          "baseline": "TCP 18767",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-config-service[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-admin-basic-info-service[Deployment]",
+          "baseline": "TCP 18767",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-station-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-admin-basic-info-service[Deployment]",
+          "baseline": "TCP 18767",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-station-service[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-admin-basic-info-service[Deployment]",
+          "baseline": "TCP 18767",
+          "patched": null
+        }
+      ],
+      "otherDifferences": [],
+      "candidateSha256": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 4,
+      "newAlerts": []
+    },
+    {
+      "case": "extra-peer",
+      "first": "selected",
+      "run": "ticket-50488921820-extra-peer",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "17098bd354d39f062cc647c26b1b8210c6e369c025bfad74b86e9a86ae0f24b7",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-basic-info-service",
+      "observed": {
+        "r150": "over-permission"
+      },
+      "status": "proposed",
+      "relations": 13,
+      "remainingDifferences": [],
+      "otherDifferences": [],
+      "candidateSha256": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 0,
+      "newAlerts": []
+    },
+    {
+      "case": "equivalent-peer",
+      "first": "selected",
+      "run": "ticket-50488921820-equivalent-peer",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "07d9c2faf09d41be39c181c3771dffc8ff185d305863fcbe8a6c256015e9f6c3",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-admin-basic-info-service",
+      "observed": {},
+      "status": "control",
+      "relations": 13
+    },
+    {
+      "case": "price-peer",
+      "first": "reference",
+      "run": "ticket-price-peer-50642984717-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "359186d1387889602136a33f1173003e4a934b8b161fc16e21deb1b00ed44075",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-price-service",
+      "observed": {
+        "r003": "under-permission"
+      },
+      "status": "proposed",
+      "relations": 13,
+      "remainingDifferences": [
+        {
+          "src": "kltn-s4-train-ticket/ts-price-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-price-service[Deployment]",
+          "baseline": "TCP 16579",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-train-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-price-service[Deployment]",
+          "baseline": "TCP 16579",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-train-service[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-price-service[Deployment]",
+          "baseline": "TCP 16579",
+          "patched": null
+        }
+      ],
+      "otherDifferences": [],
+      "candidateSha256": "af14641f8c4aa2a3b5ce0fccbf1c9f22db214047cafe5fae7648d315cd2a4ff2",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 3,
+      "newAlerts": []
+    },
+    {
+      "case": "train-extra",
+      "first": "reference",
+      "run": "ticket-train-extra-50642984717-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "1cd6a28ab2a1c514bd9dfd3f8c0d233e1706bf892da353a349458a81db96bd21",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-train-service",
+      "observed": {
+        "r205": "over-permission"
+      },
+      "status": "proposed",
+      "relations": 13,
+      "remainingDifferences": [],
+      "otherDifferences": [],
+      "candidateSha256": "70fdf2ae924afc58f6336fb42b22ad68463c42bb447f655e1399f040095601e9",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 0,
+      "newAlerts": []
+    },
+    {
+      "case": "price-equivalent",
+      "first": "reference",
+      "run": "ticket-price-equivalent-50642984717-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "b89d449c7ff5e5cd706dde6a1bfa1db39868716164f98bf91446e911f9751ae3",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-price-service",
+      "observed": {},
+      "status": "control",
+      "relations": 13
+    },
+    {
+      "case": "price-peer",
+      "first": "selected",
+      "run": "ticket-price-peer-50641534152-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "03ae88b7310d3991226d80821ee0d6d83820851345fb038cc243d74820d7f3c7",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-price-service",
+      "observed": {
+        "r003": "under-permission"
+      },
+      "status": "proposed",
+      "relations": 13,
+      "remainingDifferences": [
+        {
+          "src": "kltn-s4-train-ticket/ts-price-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-price-service[Deployment]",
+          "baseline": "TCP 16579",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-train-mongo[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-price-service[Deployment]",
+          "baseline": "TCP 16579",
+          "patched": null
+        },
+        {
+          "src": "kltn-s4-train-ticket/ts-train-service[Deployment]",
+          "dst": "kltn-s4-train-ticket/ts-price-service[Deployment]",
+          "baseline": "TCP 16579",
+          "patched": null
+        }
+      ],
+      "otherDifferences": [],
+      "candidateSha256": "af14641f8c4aa2a3b5ce0fccbf1c9f22db214047cafe5fae7648d315cd2a4ff2",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 3,
+      "newAlerts": []
+    },
+    {
+      "case": "train-extra",
+      "first": "selected",
+      "run": "ticket-train-extra-50641534152-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "c6976d50e37f42427fd431babf88e05bdb75182d077270fb9d6ac091233c062d",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-train-service",
+      "observed": {
+        "r205": "over-permission"
+      },
+      "status": "proposed",
+      "relations": 13,
+      "remainingDifferences": [],
+      "otherDifferences": [],
+      "candidateSha256": "70fdf2ae924afc58f6336fb42b22ad68463c42bb447f655e1399f040095601e9",
+      "predictedAfter": {},
+      "differentWorkloadPairs": 0,
+      "newAlerts": []
+    },
+    {
+      "case": "price-equivalent",
+      "first": "selected",
+      "run": "ticket-price-equivalent-50641534152-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "8ecc1c1fe91f1c44f2c4ead76da203c84f3a9ca1849bf78f533d0b12ac396668",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-price-service",
+      "observed": {},
+      "status": "control",
+      "relations": 13
+    },
+    {
+      "case": "price-wide",
+      "first": "reference",
+      "run": "ticket-price-wide-reference-50645625007-1",
+      "tamSha256": "5f2f82187e933d573f4e42e69aecc7b94d835738c3e3bdac8cffe3420d24adee",
+      "oamSha256": "7ef93c3e7f822c7296ea7758c3699244cb4c274f3f32be421d7fd79e527f70cb",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-price-service",
+      "observed": {
+        "r003": "under-permission",
+        "r014": "under-permission"
+      },
+      "status": "unsupported-nonempty-group",
+      "relations": 17
+    },
+    {
+      "case": "price-wide",
+      "first": "selected",
+      "run": "ticket-price-wide-selected-50645625007-1",
+      "tamSha256": "5f2f82187e933d573f4e42e69aecc7b94d835738c3e3bdac8cffe3420d24adee",
+      "oamSha256": "97d20a886015521369f9eddbbdc2c43f8f70ace66f6846044535706680ceb51f",
+      "policy": "NetworkPolicy/kltn-s4-train-ticket/app-ts-price-service",
+      "observed": {
+        "r003": "under-permission",
+        "r014": "under-permission"
+      },
+      "status": "unsupported-nonempty-group",
+      "relations": 17
+    }
+  ]
+}
