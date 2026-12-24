@@ -16,3 +16,8 @@ class SourceOverlapTests(unittest.TestCase):
         self.assertEqual(count([self.sample], rows), {"timeout/agree": 1})
         rows[1]["outcome"] = "connected"
         self.assertEqual(count([self.sample], rows), {"timeout/different": 1})
+
+    def test_crossing_start_or_end_is_positive_overlap(self):
+        for start, end in ((0.8, 1.1), (1.9, 2.1)):
+            rows = [dict(start=start, end=end, outcome="timeout")]
+            self.assertEqual(count([self.sample], rows), {"timeout/agree": 1})

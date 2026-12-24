@@ -27,24 +27,29 @@ def analyze(folder, tmp):
     evidence = verify(folder, tmp)
     root = tmp / "source-parity/evidence/runtime"
     by_stage = {}
+    unrestricted = {}
     for stage, rows in read(root / "source-parity.json").items():
         e = read(root / stage / "evidence.json")
         ips = {p["uid"]: p["ip"] for p in e["originalInventory"]["api"]}
         totals = Counter()
+        all_times = Counter()
         for row in rows:
             dest = row["destinationUid"]
             samples = [s for s in e["samples"] if s["sourcePod"] == row["probeUid"] and s["destinationPod"] == dest]
             start, end = (datetime.fromisoformat(row[k]).timestamp() for k in ("windowStart", "windowEnd"))
             log = root / ("client-" + row["source"] + ".txt")
-            direct = [x for x in map(json.loads, log.read_text().splitlines())
-                      if x["uid"] == row["sourceUid"] and x["ip"] == ips[dest]
-                      and start <= x["start"] <= x["end"] <= end]
+            matched = [x for x in map(json.loads, log.read_text().splitlines())
+                      if x["uid"] == row["sourceUid"] and x["ip"] == ips[dest]]
+            all_times.update(count(samples, matched))
+            direct = [x for x in matched if start <= x["start"] <= x["end"] <= end]
             check(len(samples) == 3 and len(direct) == row["directCount"], "Different sample population")
             totals.update(count(samples, direct))
         check(sum(totals.values()) == evidence["source"][stage]["attempts"], stage)
         by_stage[stage] = totals
+        unrestricted[stage] = all_times
     return dict(run=RUN, scope="positive-overlap-within-original-window",
-                stages=by_stage, totals=sum(by_stage.values(), Counter()))
+                stages=by_stage, totals=sum(by_stage.values(), Counter()),
+                includingBoundaryCrossings=dict(stages=unrestricted, totals=sum(unrestricted.values(), Counter())))
 
 
 if __name__ == "__main__":
