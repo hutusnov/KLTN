@@ -43,8 +43,8 @@ class TargetWorkflowTests(unittest.TestCase):
         self.assertIn("Unexpected relation selection", snippet)
         with patch("scripts.tea_recommender_trial.prepare", return_value=prepare("extended-small")):
             for row in self.entries:
-                with self.subTest(key=row["key"]), patch.dict(os.environ, EXTENDED_CASE=row["key"],
-                        PLANNED=row["planned"]), patch("scripts.tea_recommender_trial.save") as save:
+                with self.subTest(key=row["key"]), patch.object(os, "environ", dict(os.environ, EXTENDED_CASE=row["key"],
+                        PLANNED=row["planned"])), patch("scripts.tea_recommender_trial.save") as save:
                     exec(snippet, {})
                     self.assertEqual(save.call_args.args[1]["case"], row["key"])
                     os.environ["PLANNED"] = ""

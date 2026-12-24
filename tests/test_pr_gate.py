@@ -28,7 +28,7 @@ class PrGateTests(unittest.TestCase):
                 env = dict(GITHUB_REPOSITORY='hutusnov/KLTN', GITHUB_SHA='b'*40,
                            GITHUB_OUTPUT=str(root / 'outputs'))
                 pr = dict(self.pr, base={'ref': 'main', 'sha': 'b'*40}, html_url='example')
-                with patch.dict(os.environ, env), patch('scripts.pr_gate.api', return_value=pr), \
+                with patch.object(os, "environ", dict(os.environ, **env)), patch('scripts.pr_gate.api', return_value=pr), \
                      patch('scripts.pr_gate.status') as status, patch('subprocess.run'), \
                      patch('subprocess.check_output', return_value=self.sha):
                     prepare(2, self.sha, metadata, suite)
@@ -71,7 +71,7 @@ class PrGateTests(unittest.TestCase):
             if change == 'fork':
                 latest['head']['repo']['full_name'] = 'other/KLTN'
             with (self.subTest(change=change), tempfile.TemporaryDirectory() as folder,
-                  patch.dict(os.environ, GITHUB_REPOSITORY=repo),
+                  patch.object(os, "environ", dict(os.environ, GITHUB_REPOSITORY=repo)),
                   patch('scripts.pr_gate.api', side_effect=[original, latest]) as api,
                   patch('scripts.pr_gate.decision', return_value=('success', 'ok')),
                   patch('scripts.pr_gate.status', return_value={'id': 7}) as post):
