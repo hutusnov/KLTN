@@ -1,5 +1,7 @@
 # Rà soát nhãn RQ1
 
+Phần dưới mô tả quy trình hai phiếu ban đầu. Với 18 ca EC2, xem [quy trình điều chỉnh](rq1-reference.md).
+
 Mỗi người nhận một tệp ZIP riêng. Dùng cùng một tên người rà soát trên cả hai phiếu. Khi tổng hợp, công cụ bỏ qua khác biệt về chữ hoa, chữ thường và khoảng trắng, rồi kiểm tra tên theo từng thư mục. Nếu tên khác nhau, kiểm tra lại người nộp và vị trí tệp trước khi tính điểm. Tên nhất quán không chứng minh hai lượt đọc độc lập. Không mở kết quả đo hoặc trao đổi đáp án trước khi cả hai hoàn thành. Nếu đã xem nhãn hoặc kết quả, ghi rõ phạm vi đã xem vào priorExposureToCandidateLabels. Nếu chưa xem, điền false. Không dùng công cụ phát hiện để điền phiếu.
 
 Nếu hai phiếu của cùng ứng dụng trùng toàn bộ phần giải thích chính sách nền và lập luận của cả chín ca, chương trình gắn cờ `check-identical-reasoning` trước khi đọc kết quả đo. Cờ này yêu cầu kiểm tra lại nguồn phiếu, không kết luận người đọc đã sao chép. Giữ nguyên bản gốc, kiểm tra có nộp nhầm bản hay không và ghi nhận kết quả xác minh. Không đổi câu chữ để bỏ cờ. Trùng nhãn nhưng có lập luận riêng vẫn được đối chiếu bình thường. Nếu chưa xác nhận được tính độc lập hoặc người đọc đã xem kết quả, giữ số liệu sơ bộ và ghi rõ giới hạn trong báo cáo.

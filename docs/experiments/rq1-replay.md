@@ -1,5 +1,8 @@
 # RQ1 – Đối chiếu theo dạng thay đổi
 
+> Cập nhật 24/12/2026. Đã xác nhận nhãn cho 18 ca EC2 theo [phương pháp điều chỉnh](../../research-design/rq1-reference.md). Các nhận định sơ bộ bên dưới phản ánh thời điểm đo. Kết quả tính lại không đổi.
+
+
 Ngày 16/12/2026, chạy lại hàm compare của NetPolGuard tại 255c1986 trên 360 OAM toàn ma trận đã lưu trong [180 cặp EC2](ec2-180/README.md). Không thực hiện kết nối mới. Đây là cùng bộ số liệu với kết quả EC2. Bộ thí điểm Hubble 23 ca được [phân tích riêng](s3-replay.md) vì đối chứng lắng nghe cục bộ chưa thay thế được đối chứng mạng độc lập.
 
 ## Phạm vi của phiếu rà soát

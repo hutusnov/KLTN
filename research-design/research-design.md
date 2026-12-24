@@ -51,6 +51,8 @@ RQ1/RQ2 là cốt lõi; RQ3 hỗ trợ. Chất lượng lời giải thích đư
 
 Baseline chỉ được nhận sau khi ứng dụng hoạt động, TAM/policy được review và full-matrix khớp TAM qua các lần xác nhận. Không tự sinh baseline policy từ TAM hoặc sửa TAM để ép đạt.
 
+**Điều chỉnh RQ1 sau thu thập dữ liệu, ngày 24/12/2026.** Đề cương trang 7–9 yêu cầu nhãn biết trước và đối chứng. Với 18 ca EC2, dùng nhãn có trước phép đo, kiểm tra lại theo ngữ nghĩa chính sách và đối chiếu NP-Guard. Sự độc lập ở đây là độc lập với đầu ra của bộ phát hiện. Hai phiếu là bằng chứng bổ sung. Không dùng mức đồng thuận để suy ra độ đúng. Xem [đối chiếu và phần cần xác nhận](rq1-reference.md).
+
 Mutation cần nguồn/rationale, điều kiện áp dụng, cấu hình trước/sau và quan hệ bị ảnh hưởng. Nhãn được xác lập trước khi chạy NetPolGuard, kiểm tra độc lập; không lấy output full-matrix làm ground truth của RQ1. Tách case gây thay đổi, không có tác động, bị API từ chối và chưa kết luận.
 
 Kế hoạch mẫu/lặp giữ tại bản chi tiết §8: tách pilot và đánh giá chính; mục tiêu tối đa 270 case nền nếu khả thi; E1 ba lần/case; E2 tập con phân tầng với mười lần lặp cặp; E4 mục tiêu 30 case. Đây là kế hoạch, không phải số case đã có. Điều chỉnh phải có lý do trước đánh giá chính.

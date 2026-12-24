@@ -1,5 +1,8 @@
 # NetPolGuard trên EC2 đơn nút – RQ1 và RQ2
 
+> Cập nhật 24/12/2026. Đã xác nhận nhãn cho 18 ca EC2 theo [phương pháp điều chỉnh](../../../research-design/rq1-reference.md). Các nhận định sơ bộ bên dưới phản ánh thời điểm đo. Kết quả tính lại không đổi.
+
+
 **Đã đo và xác minh 180/180 cặp** từ ngày 12 đến 16/12/2026. Hai chiến lược đều phát hiện 160 lượt sai lệch theo nhãn dự kiến. Khi chỉ đo ứng dụng chịu tác động, tổng số lần thăm dò chính giảm một nửa ở cả hai quy mô. Hiệu quả về thời gian phụ thuộc rõ vào ứng dụng thay đổi. Nhãn chưa qua hai lượt rà soát độc lập, nên các chỉ số phát hiện dưới đây là kết quả sơ bộ.
 
 ## 1. Kịch bản và cấu hình
