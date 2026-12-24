@@ -29,6 +29,7 @@ Khi nhận hai phiên bản cấu hình, NetPolGuard chọn các quan hệ cần
 | E1 và E2, bổ sung đa nút | [Sáu cặp ban đầu](../docs/experiments/vm-placement.md) kiểm tra ba lỗi thiếu quyền. [Tám cặp bổ sung](../docs/experiments/vm-placement-extension.md) kiểm tra hai lỗi thừa quyền và hai ca đối chứng. Mỗi ca có bố trí cùng nút và khác nút. | Mỗi bố trí đo một lần, toàn ma trận chạy trước. Không gộp thời gian với thí nghiệm đơn nút. Train Ticket chỉ có mặt ở nhóm đầu, với một phần dịch vụ. |
 | E3 | [PR số 9](../docs/experiments/ci-history.md#e3-trên-pr-số-9) kích hoạt ba cụm kind, mỗi cụm kiểm tra đủ năm tình huống và xác nhận khôi phục. | Ba lần lặp trên cùng một commit. Chưa kiểm tra ba PR độc lập, chưa chứng minh nhánh chính bắt buộc chặn hợp nhất. |
 | E4, H3 | [Hai ca phát triển](../docs/experiments/rq3-history.md) có kết quả của cả hai phương pháp. [Bốn lượt kiểm chứng trên TeaStore và Online Boutique](../docs/experiments/rq3-isolated.md) cho kết quả 2/2 ca khớp TAM ở mỗi phương pháp. Năm và chín quan hệ ngoài TAM tương ứng vẫn bị chặn sau sửa. | Chưa chứng minh mô hình có tỷ lệ sửa thành công cao hơn. [30 ca ứng viên](e4-protocol.md) có trùng lặp về đích và tác động dự kiến với S2, chưa dùng làm tập đánh giá độc lập. |
+| E4 bổ sung | [Hai ca Ledger](../docs/experiments/ledger-51613838538.md) tái hiện một lỗi thừa quyền và một lỗi thiếu quyền trên cụm. | [Hai bản vá theo quy tắc](../docs/experiments/ledger-rule-static.md) chỉ có dự đoán tĩnh. Chưa đưa hai ca vào mẫu số so sánh H3. |
 
 ## Ba ứng dụng và ba quy mô theo đề cương
 
@@ -38,7 +39,7 @@ Trang 7 của đề cương nêu ba mức Pod. Bảng tính theo số Pod ứng 
 |---|---|---|---|
 | TeaStore | 12 Pod, 45 và 45 cặp | 32 Pod, 45 và 45 cặp | 57 Pod dự kiến, chưa đo |
 | Online Boutique | 12 Pod, 45 và 45 cặp | 30 Pod, 45 và 45 cặp | 57 Pod dự kiến, chưa đo |
-| Train Ticket rút gọn, riêng r110 | 10 Pod, 1 cặp S2 | 25 Pod, 1 cặp S2 | 50 Pod, 1 cặp S2 |
+| Train Ticket rút gọn, riêng r110, đợt đảo thứ tự | 10 Pod, 2 cặp S2 | 25 Pod, 2 cặp S2 | 50 Pod, 2 cặp S2 |
 
 [Tính theo ứng dụng](../docs/experiments/scale-by-application.json) từ [các đợt EC2](../docs/experiments/ec2-180/README.md) bằng `python -m scripts.scale_by_application local-scale.json` với PYTHONPATH gồm src và thư mục gốc. Mỗi ô EC2 gồm chín ca lặp năm lần cho từng phương án. Phân nhóm theo ứng dụng bị sửa, toàn ma trận vẫn đo cả hai ứng dụng. S1 và S2 dùng các đợt khác nhau.
 
@@ -51,7 +52,7 @@ Trang 7 của đề cương nêu ba mức Pod. Bảng tính theo số Pod ứng 
 
 Tỷ lệ giảm tính trên tổng số lần thử chính. Khi tăng số bản sao, tỷ lệ này giảm trên TeaStore và tăng trên Online Boutique. Cùng chọn hai quan hệ nhưng số cặp bản sao nguồn và đích khác nhau. Không dùng tỷ lệ này thay cho thời gian.
 
-[Thử nghiệm Train Ticket](../docs/experiments/ticket-scale.json) tăng số bản sao giao diện, giữ nguyên năm Pod ứng dụng khác. Mỗi mức chỉ có một cặp cho r110. Cần lặp trên cùng cấu hình để đánh giá biến động thời gian. Chưa có phép đo hai ứng dụng quy mô lớn theo [kế hoạch 57 Pod](../docs/experiments/s2-large-plan.md). Đợt 14 đích bổ sung trên kind nếu thực hiện sẽ mở rộng phạm vi quan hệ ở quy mô nhỏ, không lấp hai ô quy mô lớn.
+[Đợt đầu](../docs/experiments/ticket-scale.json) có một cặp mỗi mức. [Đợt bổ sung](../docs/experiments/ticket-job-times.md) có sáu cặp trên cùng cấu hình theo từng mức, một cặp cho mỗi thứ tự chạy. Chỉ tăng số bản sao giao diện, giữ năm Pod ứng dụng khác. Đã tách thời gian tạo cụm, triển khai, thăm dò, chạy lệnh và tác vụ ghép cặp theo tiêu chí trang 9 đề cương. Chưa đo riêng hai quy trình CI hoàn chỉnh. Chưa đo TeaStore và Online Boutique ở [quy mô lớn](../docs/experiments/s2-large-plan.md).
 
 ## Các bằng chứng bổ sung và giới hạn sử dụng
 
@@ -109,7 +110,7 @@ Các dự đoán tĩnh trên 204 thay đổi chưa được đo toàn bộ. [Đ�
 | [Xác nhận tự động](../docs/experiments/ticket-confirmation-orders.json) | 6 | Ba ca, mỗi ca hai thứ tự. Tổng thời gian tăng 5,31% do hai ca đối chứng cần đo thêm toàn ma trận. |
 | [Cách ly hai dịch vụ](../docs/experiments/ticket-isolation.json) | 2 | Hai chiều truy cập được khai báo riêng cho thử nghiệm. Không bổ sung vào TAM gốc. |
 | [Vị trí Pod](../docs/experiments/ticket-placement.json) | 2 | Cùng ca r023 trên cùng nút và khác nút trong kind. Các nút dùng chung máy chủ. |
-| [Tăng số bản sao](../docs/experiments/ticket-scale-times.json) | 3 | Cùng ca r110 với 10, 25 và 50 Pod ứng dụng. Chỉ tăng bản sao giao diện. Mỗi mức một cặp. |
+| [Tăng số bản sao, đợt đầu](../docs/experiments/ticket-scale-times.json) | 3 | Cùng ca r110 với 10, 25 và 50 Pod ứng dụng. Mỗi mức một cặp. Sáu cặp [đo bổ sung](../docs/experiments/ticket-job-times.md) lưu ở gói riêng, ngoài tổng 47 cặp dưới đây. |
 
 Tổng 47 cặp là số lượt ghép, không phải 47 lỗi độc lập. Không gộp các nhóm để tính độ chính xác hoặc mức giảm thời gian chung. Gói lưu cục bộ có SHA-256 `37ec3bf9443ed5d4219617e553ae93b12639d91fe07059af0e955fcf190005ce`. Trong môi trường Python của dự án với src và thư mục gốc trên PYTHONPATH, có thể kiểm tra từ ZIP mà không cần truy cập cụm. Giữ tệp đầu ra ở đường dẫn mới.
 

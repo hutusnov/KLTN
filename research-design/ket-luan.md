@@ -33,11 +33,11 @@ Trên Train Ticket, phạm vi khai báo ảnh hưởng trực tiếp đến kế
 
 ## Hạn chế và hướng phát triển
 
-Kết quả phụ thuộc vào tính đầy đủ của TAM và mức độ đại diện của Pod thăm dò. Việc đối chiếu nhãn, không gian tên, nút chạy và danh tính Cilium giúp kiểm soát các yếu tố có thể làm sai phép đo. Để đánh giá trực tiếp tính đại diện, cần so sánh kết nối từ Pod nguồn và Pod thăm dò trong cùng điều kiện trên một ứng dụng thử nghiệm có thể kiểm soát.
+Kết quả phụ thuộc vào tính đầy đủ của TAM và mức độ đại diện của Pod thăm dò. [Đối chứng trên ứng dụng tự dựng](../docs/experiments/source-price-51554546970.md) cho kết quả khớp ở 24/24 khoảng quan sát. Tuy nhiên, chỉ 16/72 lần thử của Pod thăm dò có thời gian giao với phép thử trực tiếp nằm trọn trong cùng khoảng. Cần kiểm chứng thêm trên ứng dụng thực tế.
 
-Nhóm đã áp dụng quy trình cho một phần dịch vụ của Train Ticket. Ba lượt đo ở 10, 25 và 50 Pod tăng chủ yếu số bản sao của thành phần giao diện và đều chạy toàn ma trận trước. Cần lặp lại với thứ tự đảo chiều và thay đổi nhiều thành phần trước khi suy rộng kết quả cho toàn bộ ứng dụng.
+Sau ba cặp đầu tiên, nhóm [đo thêm sáu cặp](../docs/experiments/ticket-job-times.md) theo cả hai thứ tự ở 10, 25 và 50 Pod. Ở mức 50 Pod, thời gian lệnh giảm 51,48–54,34%. Chỉ tăng số bản sao giao diện trên một phần Train Ticket và dùng một lỗi. Không suy rộng kết quả cho toàn ứng dụng.
 
-Ưu tiên tiếp theo là mở rộng các ca thay đổi sang những quan hệ ít được kiểm tra, đánh giá riêng ảnh hưởng của bố trí nhiều nút và đo thời gian từ khi bắt đầu quy trình tích hợp liên tục đến khi có kết luận. Đối với phần khắc phục, cần tách tập đánh giá khỏi các ca đã dùng khi phát triển và kiểm tra cả lỗi thừa quyền lẫn thiếu quyền.
+Cần mở rộng phép đo sang những quan hệ ít được chọn, đánh giá tác động của bố trí nút và tách thời gian toàn quy trình CI cho từng chiến lược. [Hai ca Ledger](../docs/experiments/ledger-51613838538.md) được chuẩn bị sau khi chốt phương pháp. Cần kiểm chứng bản vá của cả hai phương pháp trên cụm cô lập trước khi so sánh.
 
 ## Hồ sơ đối chiếu khi biên tập
 
