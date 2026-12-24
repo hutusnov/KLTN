@@ -61,3 +61,16 @@ python -m scripts.s2_endpoint_identity .. endpoints-local.csv --complete
 | Vừa | Online Boutique | 45 | 33 | 68 |
 
 Mỗi ứng dụng có thêm ba Pod đối chứng trong số điểm cuối trên. Với từng UID Pod, phép đối chiếu kiểm tra nút, UID của tác nhân Cilium, mã điểm cuối và danh tính mạng. Không phát hiện thay đổi các trường này giữa hai chiến lược trên ứng dụng đích. Ứng dụng còn lại có kế hoạch S2 rỗng, nên chỉ được đối chiếu giữa toàn ma trận và lần xác nhận sau khôi phục. Đây là kiểm tra trên các bản ghi tại thời điểm đo, không theo dõi liên tục giữa hai lần đo.
+
+## Thứ tự chạy có làm thay đổi kết luận về thời gian?
+
+Trong 90 cặp quy mô vừa, mỗi chiến lược chạy trước 45 lần. Đối chiếu `order.json` với thời điểm bắt đầu và kết thúc trong hai tệp `elapsed.json` của từng cặp xác nhận cả 90 cặp chạy đúng thứ tự, hai nhánh không chồng lấn. Mức giảm thời gian của từng cặp bằng 100 × (1 − thời gian S2 / thời gian toàn ma trận). Bảng ghi mức giảm **nhỏ nhất** trong từng nhóm, không phải trung vị hay mức bảo đảm cho lần chạy sau.
+
+| Ứng dụng thay đổi | Toàn ma trận trước | S2 trước |
+|---|---:|---:|
+| TeaStore | 79,83% (23 cặp) | 80,01% (22 cặp) |
+| Online Boutique | 93,79% (22 cặp) | 93,76% (23 cặp) |
+
+S2 có thời gian toàn nhánh ngắn hơn trong cả hai thứ tự trên tập đã đo. [Bảng phân theo đợt và ứng dụng](order.csv) cho thấy 22/24 nhóm có đủ hai thứ tự. TeaStore ở đợt 2 và 10 chỉ chạy toàn ma trận trước, nên để trống ô còn thiếu. Ngay cả khi có cả hai thứ tự, các ca trong một đợt khác nhau. Vì vậy chưa thể tách riêng tác động của thứ tự chạy. Thời gian này chưa bao gồm bước chạy lại toàn ma trận nếu S2 chưa đủ bằng chứng để kết luận đạt.
+
+Để tái lập từ bảng cặp đo, chạy `python -m scripts.s2_medium_order order-local.csv`. Thêm đối số `..` để đối chiếu với đồng hồ gốc trong 12 thư mục đợt đo quy mô vừa. Xem thêm [phân tích theo ca ở quy mô nhỏ](../s2-small-r45/README.md).
