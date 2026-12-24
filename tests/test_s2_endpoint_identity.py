@@ -35,3 +35,27 @@ class PairedEndpointTests(unittest.TestCase):
         self.e["barrierAfter"][0]["agentUID"] = "new"
         with self.assertRaises(ValueError):
             endpoints(self.e)
+
+    def test_archive_bound_to_case_and_digest(self):
+        import hashlib
+        import io
+        from pathlib import Path
+        import tarfile
+        from tempfile import TemporaryDirectory
+        from scripts.s2_endpoint_identity import archived
+
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            name = "archives/case00/data.tar.xz"
+            path = folder / name
+            path.parent.mkdir(parents=True)
+            with tarfile.open(path, "w:xz") as tar:
+                info = tarfile.TarInfo("out/case00/order.json")
+                info.size = 2
+                tar.addfile(info, io.BytesIO(b"{}"))
+            with self.assertRaises(ValueError):
+                archived(folder, "case00", {name: "0"*64})
+            load = archived(folder, "case00", {name: hashlib.sha256(path.read_bytes()).hexdigest()})
+            self.assertEqual(load(folder / "out/case00/order.json"), {})
+            with self.assertRaises(KeyError):
+                load(folder / "out/case01/order.json")

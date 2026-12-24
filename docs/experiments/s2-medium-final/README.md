@@ -43,3 +43,21 @@ foreach ($r in 2..5) {
 python -m scripts.export_medium_pairs reproduced @roots
 git diff --no-index docs/experiments/s2-medium-final/pairs.csv reproduced/pairs.csv
 ```
+
+### Danh tính điểm cuối trong 180 cặp S2
+
+Từ thư mục gốc của kho, đặt PYTHONPATH gồm src và thư mục gốc, rồi chạy lệnh sau với thư mục chứa các đợt s2-* và một tệp đầu ra mới.
+
+~~~powershell
+python -m scripts.s2_endpoint_identity .. endpoints-local.csv --complete
+~~~
+
+[Bảng đầy đủ](../s2-endpoint-identity-180.csv) giữ nguyên 108 dòng dữ liệu của [lần kiểm tra đầu](../s2-endpoint-identity.csv). Với 72 cặp quy mô vừa ở vòng 2–5, chương trình đọc trực tiếp từng gói case trong archives, đối chiếu SHA-256 theo đợt và kiểm tra thứ tự theo [lịch đã ghi nhận](pairs.csv).
+
+| Quy mô | Ứng dụng có thay đổi | Cặp | Điểm cuối đối chiếu giữa hai chiến lược mỗi cặp | Điểm cuối đối chiếu khi khôi phục cả hai ứng dụng |
+|---|---|---:|---:|---:|
+| Nhỏ | TeaStore hoặc Online Boutique | 90 | 15 | 30 |
+| Vừa | TeaStore | 45 | 35 | 68 |
+| Vừa | Online Boutique | 45 | 33 | 68 |
+
+Mỗi ứng dụng có thêm ba Pod đối chứng trong số điểm cuối trên. Với từng UID Pod, phép đối chiếu kiểm tra nút, UID của tác nhân Cilium, mã điểm cuối và danh tính mạng. Không phát hiện thay đổi các trường này giữa hai chiến lược trên ứng dụng đích. Ứng dụng còn lại có kế hoạch S2 rỗng, nên chỉ được đối chiếu giữa toàn ma trận và lần xác nhận sau khôi phục. Đây là kiểm tra trên các bản ghi tại thời điểm đo, không theo dõi liên tục giữa hai lần đo.
