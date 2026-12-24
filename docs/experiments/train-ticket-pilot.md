@@ -633,3 +633,17 @@ Trong đợt đo, p = 2/6, nằm giữa hai ngưỡng. Vì vậy số lần th�
 python -m scripts.ticket_confirmation_mix ../../NetPolGuard-TrainTicket-47pairs-a47ae028.zip mix-new.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/ticket-confirmation-mix.json mix-new.json
 ~~~
+
+### RQ2 khi tính cả ba bước kiểm tra chung
+
+[Ước tính từ ba gói gốc](ticket-shared-controls.json) trả lời câu hỏi mức giảm còn bao nhiêu nếu mỗi chiến lược đều phải kiểm tra kết nối ban đầu, kiểm tra chính sách nền và xác nhận sau khôi phục. Gọi tổng thời gian ba lệnh này là C, thời gian hai lệnh sau thay đổi là F (toàn ma trận) và S (S2). Mỗi nhánh giả định chỉ chạy một chiến lược sau thay đổi. Mức giảm ước tính bằng 100 × (F − S)/(C + F). Không cộng cả F và S vào cùng một nhánh.
+
+| Pod ứng dụng | C (giây) | C + F (giây) | C + S (giây) | Giảm riêng lệnh sau thay đổi | Giảm khi tính ba bước chung |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 443,11 | 571,37 | 501,36 | 54,58% | 12,25% |
+| 25 | 1.206,90 | 1.606,75 | 1.400,14 | 51,67% | 12,86% |
+| 50 | 2.222,95 | 3.012,65 | 2.629,45 | 48,52% | 12,72% |
+
+Ở 50 Pod, chênh lệch vẫn là 383,20 giây. Tỷ lệ giảm nhỏ hơn vì ba bước chung chiếm phần lớn thời gian. Tổng từng nhánh là ước tính giữ nguyên thời gian ba bước chung từ cùng một lượt đo. Mỗi quy mô chỉ có một cặp, toàn ma trận chạy trước. Phép tính không bao gồm tạo cụm, triển khai ứng dụng, áp dụng chính sách và các bước CI ngoài lệnh. Cả hai chiến lược cùng phát hiện thiếu quyền r110. Không áp dụng phép tính này cho ca S2 cần xác nhận bằng toàn ma trận.
+
+Tái lập từ ba tệp ZIP đã nêu bằng `python -m scripts.ticket_shared_controls ../.. shared-local.json`. So sánh với `docs/experiments/ticket-shared-controls.json`. Đây là phân tích bổ sung về phạm vi tính thời gian, không thay đổi chỉ số RQ2 đã quy định.
