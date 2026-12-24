@@ -1,0 +1,68 @@
+{
+  "run": {
+    "commit": "5a34a7bee85e0fac08f810b69d32dc75473f6686",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "order": [
+      "port-union",
+      "peer-intersection"
+    ],
+    "seed": 42,
+    "temperature": 0,
+    "context": 4096,
+    "maxTokens": 2048,
+    "timeout": 300,
+    "observation": "340279b6445a261b73562f6fc72038f35bb09e1f"
+  },
+  "cases": {
+    "port-union": {
+      "target": "reader-journal-8112",
+      "request": "176f9a77b202fd9c16ded63a183fbd0cac09751c8b2149369b108d6a073baca1",
+      "wallSeconds": 107.187,
+      "usage": {
+        "prompt_eval_count": 2217,
+        "eval_count": 340,
+        "total_duration": 106725527300,
+        "load_duration": 50827553300,
+        "prompt_eval_duration": 35393738000,
+        "eval_duration": 20446963000
+      },
+      "changed": true,
+      "rejection": "Candidate grants ingress for declared deny relations: archiver-journal-8111, archiver-journal-8112, reader-journal-8112",
+      "staticDrift": {
+        "ledger/archiver-journal-8111": "over-permission",
+        "ledger/reader-journal-8112": "over-permission",
+        "ledger/archiver-journal-8112": "over-permission"
+      },
+      "newStaticAlerts": [
+        "archiver-journal-8111",
+        "archiver-journal-8112"
+      ],
+      "yamlEmitted": false,
+      "kubernetesAccepted": null,
+      "runtimeVerified": null
+    },
+    "peer-intersection": {
+      "target": "publisher-vault-8112",
+      "request": "c91c255cc09fcb6f84dffbbe4263355e2ef32262589bb737e37e345b524e280c",
+      "wallSeconds": 36.953,
+      "usage": {
+        "prompt_eval_count": 2246,
+        "eval_count": 369,
+        "total_duration": 36693490900,
+        "load_duration": 12674324200,
+        "prompt_eval_duration": 1585900000,
+        "eval_duration": 22404897000
+      },
+      "changed": false,
+      "rejection": "Proposal must change the policy",
+      "staticDrift": {
+        "ledger/publisher-vault-8112": "under-permission"
+      },
+      "newStaticAlerts": [],
+      "yamlEmitted": false,
+      "kubernetesAccepted": null,
+      "runtimeVerified": null
+    }
+  }
+}
