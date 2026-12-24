@@ -152,3 +152,9 @@ Với extended-small và extended-medium, [chương trình tổng hợp](../../s
 Trong 48 ca mỗi quy mô, mô hình dự kiến 31 ca có sai lệch và 17 ca giữ nguyên quyền trong TAM. Một ca có thể làm đổi nhiều quan hệ. Với ca không có sai lệch dự kiến, xem fp của từng chiến lược để biết số cảnh báo ngoài dự kiến. Với ca có sai lệch, xem predictedDrift, missedByBoth (cả hai cùng không báo), skippedPositives (S2 không chọn) và wrongDirection (có cảnh báo nhưng sai chiều). Số tp tính phát hiện có sai lệch, kể cả sai chiều. Không cộng thêm wrongDirection vào tp. Các quan hệ S2 chưa thử không được tính là khớp.
 
 [Kiểm thử mô phỏng](../../tests/test_s2_destinations.py) bao gồm báo sai ở ca đối chứng, bỏ sót chung và sai chiều. Mô hình tĩnh chưa qua hai lượt rà soát độc lập nên mainEvaluationEligible vẫn là false. Không dùng phần này để kết luận độ chính xác chính thức của RQ1.
+
+## Đối chiếu với hai ca riêng trên kind
+
+[Bảng theo 44 quan hệ](s2-extended-evidence.csv) tách dự đoán của từng thay đổi khỏi quan sát khi xóa quy tắc. NP-Guard đối chiếu được 43 sai lệch, ngoại trừ teastore/r008 tự kết nối. Hai ca xóa quy tắc tại [teastore-recommender](tea-recommender-runtime.json) và [productcatalogservice](catalog-runtime.json) kiểm tra 7 quan hệ bằng S2. Cả hai chiến lược ghi nhận 5 quan hệ thiếu quyền và 2 quan hệ vẫn khớp. Hai quan hệ khớp được dự đoán thừa quyền trong một thay đổi khác là thêm nguồn được phép. Không dùng chúng làm bằng chứng đã thử thay đổi đó. 37 quan hệ còn lại nằm ngoài phạm vi S2 của hai ca này. Hai ca riêng không thay thế lịch 48 ca.
+
+Tái lập bằng `python -m scripts.s2_extended_evidence local-coverage.csv` rồi so sánh với bảng trên.
