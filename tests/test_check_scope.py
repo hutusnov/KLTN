@@ -37,6 +37,31 @@ class ScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "resolves to foreign"):
             self.check_scope()
 
+    def test_host_network_only_blocks_selected_deployments(self):
+        clone = deepcopy(self.source)
+        clone["metadata"]["name"] = "unrelated"
+        template = clone["spec"]["template"]
+        template["metadata"]["labels"] = {"app": "unrelated"}
+        template.setdefault("spec", {})["hostNetwork"] = True
+        self.objects.append(clone)
+        self.assertEqual(self.check_scope()["fullPairs"], 9)
+        spec = self.source["spec"]["template"].setdefault("spec", {})
+        for value in (True, "false", 0, None):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "hostNetwork"):
+                spec["hostNetwork"] = value
+                self.check_scope()
+        spec["hostNetwork"] = False
+        self.assertEqual(self.check_scope()["fullPairs"], 9)
+
+    def test_host_network_sentinel_is_rejected(self):
+        sentinel = self.controls["sentinel"]
+        target, = [d for d in self.objects if d["kind"] == "Deployment"
+                   and d["metadata"]["namespace"] == sentinel["namespace"]
+                   and sentinel["podSelector"].items() <= d["spec"]["template"]["metadata"]["labels"].items()]
+        target["spec"]["template"].setdefault("spec", {})["hostNetwork"] = True
+        with self.assertRaisesRegex(ValueError, "hostNetwork"):
+            self.check_scope()
+
     def test_zero_replicas(self):
         self.source["spec"]["replicas"] = 0
         with self.assertRaisesRegex(ValueError, "No replicas"):
@@ -52,6 +77,19 @@ class ScopeTests(unittest.TestCase):
         self.controls["listenerSource"] = []
         with self.assertRaises(ValueError):
             self.check_scope()
+
+    def test_joint_snapshot_keeps_application_counts_separate(self):
+        from scripts.prepare_s2 import prepare
+
+        for profile, tea, shop in (("small", 56, 27), ("medium", 356, 117)):
+            snapshot = prepare(profile)
+            selected = {}
+            for app, pairs in (("teastore", tea), ("online-boutique", shop)):
+                data = snapshot["inputs"][app]
+                result = resolve(data["tam"], data["controls"], snapshot["before"])
+                self.assertEqual(result["fullPairs"], pairs)
+                selected[app] = {(v["namespace"], v["deployment"]) for v in result["resolved"].values()}
+            self.assertTrue(selected["teastore"].isdisjoint(selected["online-boutique"]))
 
     def test_scale_counts(self):
         for n, expected in [(10, 29), (25, 89), (50, 189)]:

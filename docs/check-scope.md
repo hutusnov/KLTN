@@ -25,6 +25,12 @@ Hai cấu hình đều dự kiến 9 cặp Pod. Trong ví dụ chỉ thay chính
 4. Kiểm tra cả hai phiên bản. Mã 2 báo đầu vào không phù hợp hoặc phạm vi không xác định. Nếu selector khớp hai Deployment, bổ sung nhãn phân biệt theo ứng dụng và thành phần, rồi kiểm tra lại. Không loại ứng dụng thứ hai khỏi tệp chỉ để hết lỗi.
 5. Mã 0 cho biết bộ chọn đã được đối chiếu với các mẫu Deployment cung cấp. Xem resolved để rà tên, không gian tên và số bản sao. relationPairs là tích số bản sao nguồn và đích từng quan hệ. fullPairs là tổng các tích, chưa tính thử lại và đối chứng. Ví dụ [Train Ticket](experiments/ticket-scale.json) có 13 quan hệ nhưng dự kiến 29, 89 và 189 cặp ở ba quy mô. Cả ba số khớp lượt thử chính đã lưu.
 
+## Hai ứng dụng trong cùng cấu hình
+
+Chạy `python -m unittest discover -s tests -p test_check_scope.py`. Phép kiểm tra dùng chung danh sách tài nguyên của TeaStore và Online Boutique, sau đó chọn riêng theo từng TAM. Hai tập Deployment được chọn không giao nhau. Số cặp Pod nguồn và đích dự kiến trước khi tính đối chứng và thử lại lần lượt là 56 và 27 ở quy mô nhỏ, 356 và 117 ở quy mô vừa. Đây là số tính từ cấu hình, chưa phải số lần thăm dò thực tế.
+
+Pod nguồn, đích và đối chứng được chọn phải dùng mạng Pod. Nếu `spec.template.spec.hostNetwork` là `true` hoặc có giá trị sai kiểu, lệnh dừng trước khi đo. Deployment khác không khớp bộ chọn vẫn có thể dùng mạng của nút.
+
 ## Giới hạn
 
 Lệnh dành cho Deployment, không xác minh đầy đủ lược đồ Kubernetes, bộ điều khiển tùy biến hay trạng thái thật của Pod. Không phát hiện tài nguyên bị bỏ khỏi tệp. Nhãn thay đổi khi triển khai, khả năng lắng nghe, tác động của Cilium và quyền truy cập theo nghiệp vụ vẫn cần kiểm chứng riêng. Trước khi đo hồi quy, kiểm tra cấu hình mở trong môi trường cô lập, áp dụng chính sách nền rồi đo toàn ma trận. Chỉ dùng làm mốc khi OAM khớp TAM. Cờ runtimeExecuted luôn là false và ciVerdict là not-evaluated.
