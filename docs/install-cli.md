@@ -39,19 +39,13 @@ Gói CLI gồm chương trình, lược đồ TAM/OAM và dữ liệu minh họa
 
 ## Dựng lại gói ngoại tuyến
 
-Tại gốc kho mã trên Windows x64 với Python 3.12 và Git, dùng thư mục đầu ra mới. Bản đã kiểm tra dùng mã nguồn 032068e5. Mỗi lần dựng mới cần lưu tệp khóa riêng vì phiên bản phụ thuộc gián tiếp có thể thay đổi.
+Tại gốc kho mã trên Windows x64 với CPython 3.12 và Git, dùng tên tệp đầu ra mới. Lệnh đọc mã nguồn và phiên bản thư viện từ commit được chọn. Thay HEAD bằng mã commit đầy đủ nếu cần dựng lại một phiên bản cụ thể.
 
 ~~~powershell
-$dest = New-Item -ItemType Directory -Path ../NetPolGuard-CLI-local -ErrorAction Stop
-python -m pip wheel --wheel-dir "$dest/wheels" . --only-binary=:all:
-Get-ChildItem "$dest/wheels/*.whl" | ForEach-Object {
-    $x = $_.Name.Split('-')
-    "$($x[0])==$($x[1]) --hash=sha256:$((Get-FileHash $_.FullName).Hash.ToLower())"
-} | Set-Content "$dest/requirements.lock" -Encoding ascii
-git archive --format=zip -o "$dest/examples.zip" HEAD examples/tam/minimal.yaml examples/oam/match.json examples/planner examples/changes
-Expand-Archive "$dest/examples.zip" $dest.FullName
-Copy-Item scripts/Install-Offline.cmd,docs/install-cli.md $dest.FullName
+python -m scripts.package_windows_cli ../NetPolGuard-CLI-local.zip --revision HEAD
 ~~~
+
+Có thể thêm `--cache thu-muc-wheels` để dựng không cần Internet nếu thư mục đã có bảy thư viện đúng phiên bản và setuptools 80.9.0. Sau khi giải nén, xem commit.txt để xác định mã nguồn, source-requirements.lock để xem phiên bản thư viện và requirements.lock để kiểm tra mã băm của tám gói cài đặt. Bộ cài cũ 032068e5 có thể dùng phiên bản phụ thuộc khác. Khi tái lập một kết quả, ghi rõ gói đã dùng.
 
 ## Đóng gói CLI cho Linux amd64
 
