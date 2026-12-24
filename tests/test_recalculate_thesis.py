@@ -35,3 +35,17 @@ class ThesisReplay(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(FILES[0].encode(), result.stderr)
             self.assertFalse(result.stdout)
+    def test_balanced_ticket_rejects_reuse_and_time_change(self):
+        from scripts.recalculate_thesis import balanced_ticket
+        data = json.loads((DATA / "ticket-balanced.json").read_bytes())
+        manifest = json.loads((DATA / "ticket-balanced-manifest.json").read_bytes())
+        trials = next(iter(data.values()))["trials"]
+        self.assertEqual(balanced_ticket(data, manifest)["scale-50"]["selected"]["commandPct"], 51.48)
+        with self.assertRaisesRegex(ValueError, "Ticket manifest"):
+            balanced_ticket(data, manifest[:-1])
+        trials[0]["runIds"] = trials[1]["runIds"]
+        with self.assertRaisesRegex(ValueError, "Ticket coverage"):
+            balanced_ticket(data, manifest)
+        trials[0]["stages"]["reference"]["seconds"] += 1
+        with self.assertRaisesRegex(ValueError, "Ticket reduction"):
+            balanced_ticket(data, manifest)

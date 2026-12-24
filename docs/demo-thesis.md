@@ -149,3 +149,9 @@ python -m venv .venv
 $env:PYTHONPATH = "src;."
 python -m scripts.package_e3_demo NetPolGuard-E3-50699326478.zip NetPolGuard-Demo-E3
 ```
+
+## Minh họa bổ sung trong một phút khi được hỏi về quy mô
+
+Giải nén gói đối chiếu và chạy `python -I recalculate_thesis.py`. Mở mục `ticketScale`, tìm `scale-50`. Giải thích rằng nhóm tăng số bản sao của dịch vụ dashboard lên 45 và giữ năm Pod ứng dụng khác. Ba Pod hỗ trợ được tính riêng.
+
+“Với cùng một lỗi thiếu quyền r110, toàn ma trận kiểm tra 13 quan hệ, còn S2 chọn hai quan hệ. Số lần thử kết nối giảm từ 189 xuống 46. Cả hai cách đều phát hiện r110 ở cả hai thứ tự chạy. Riêng lệnh kiểm thử nhanh hơn 51,48–54,34%. Khi tính thêm ba bước dùng chung, mức giảm ước tính còn 13,44–14,47%. Đây là kết quả cho một lỗi trên nhóm dịch vụ được chọn, chưa đủ để suy rộng cho toàn bộ Train Ticket.”

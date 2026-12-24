@@ -10,7 +10,8 @@ import sys
 SMALL = ["s2-small-r1/pairs.csv"] + [f"s2-small-r{'23' if i < 4 else '45'}/pairs-r{i}.csv" for i in range(2, 6)]
 FILES = [*SMALL, "ec2-180/pairs.csv", "rq1-reference-confirmed.json", "s2-medium-final/pairs.csv",
          "s2-probe-cost.csv", "s2-control-intervals.csv", "rq3-paired-metrics.json",
-         "rq3-ticket-scope.json", "ticket-rule-runtime.json"]
+         "rq3-ticket-scope.json", "ticket-rule-runtime.json",
+         "ticket-balanced.json", "ticket-balanced-manifest.json"]
 
 
 def check(condition, reason):
@@ -21,6 +22,45 @@ def check(condition, reason):
 def pct(full, selected):
     check(isfinite(full) and isfinite(selected) and min(full, selected) > 0, "Invalid measurement")
     return 100 * (1 - selected/full)
+
+
+def balanced_ticket(data, manifest):
+    commit, = data
+    batch = data[commit]
+    expected = {(f"scale-{size}", order) for size in (10, 25, 50) for order in ("reference", "selected")}
+    hashes = {(m["case"], m["first"]): (m["archive"], m["sha256"]) for m in manifest}
+    check(batch["balanced"] is True and len(manifest) == 6 and hashes.keys() == expected
+          and len(set(hashes.values())) == 6, "Ticket manifest")
+    seen = set()
+    result = {}
+    for t in batch["trials"]:
+        case, first = t["case"], t["first"]
+        key = case, first
+        check(key in expected and hashes[key] == (t["archive"], t["sha256"]) and t["commit"] == commit
+              and case == f"scale-{t['applicationPods']}", "Ticket pair")
+        expected.remove(key)
+        seen.update(t["runIds"])
+        stages = t["stages"]
+        full, selected = stages["reference"], stages["selected"]
+        common = [stages[k] for k in ("open", "baseline", "restore")]
+        check(all(x["exitCode"] == 0 and isfinite(x["seconds"]) and x["seconds"] > 0 for x in common)
+              and full["exitCode"] == selected["exitCode"] == 1, "Ticket stages")
+        cost = sum(x["seconds"] for x in common)
+        comp = t["comparison"]
+        check(comp["referenceDrift"] == comp["selectedDrift"] == {"r110": "under-permission"}
+              and not any(comp[k] for k in ("staticVsFull", "omittedDrift", "disagreementOnTested"))
+              and t["selected"] == ["r110", "r150"] and len(comp["untested"]) == 11
+              and comp["fullAttempts"] == full["attempts"] and comp["selectedAttempts"] == selected["attempts"],
+              "Ticket comparison")
+        reduction = pct(full["seconds"], selected["seconds"])
+        row, = batch["byFirst"][case][first]
+        check(row["archive"] == t["archive"] and row["comparison"] == comp
+              and abs(row["reductionPct"] - reduction) < 1e-7, "Ticket reduction")
+        result.setdefault(case, {})[first] = dict(fullAttempts=full["attempts"], selectedAttempts=selected["attempts"],
+            commandPct=round(reduction, 2), estimatedWithSharedStagesPct=round(
+                pct(cost + full["seconds"], cost + selected["seconds"]), 2))
+    check(not expected and len(seen) == 30, "Ticket coverage")
+    return result
 
 
 def calculate(root):
@@ -114,6 +154,7 @@ def calculate(root):
         check(passed == t["verifiedInTam"], "RQ3 verification")
         result["RQ3"][t["application"]+"/"+t["method"]] = dict(verifiedInTam=passed,
             persistentOutsideTam=len(t["persistentOutsideTam"]))
+    result["ticketScale"] = balanced_ticket(read("ticket-balanced.json"), read("ticket-balanced-manifest.json"))
     patches = read("rq3-ticket-scope.json")["cases"]
     actual = read("ticket-rule-runtime.json")["cases"]
     check({t["case"]:(t["patchSha256"],t["oamSha256"]) for t in actual} ==
