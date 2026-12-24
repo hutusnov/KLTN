@@ -1,0 +1,305 @@
+{
+  "run": 51629531285,
+  "attempt": 1,
+  "commit": "3529ec4d8b939c922a3deef460cb19bbef05a5f1",
+  "cases": {
+    "port-union": {
+      "archive": "rule-ledger-port-union-51629531285-1.zip",
+      "digest": "sha256:5bed05d8d97e093caac510483b9049a073c900c53e7f9f42a28ee83704308ec7",
+      "jobId": 159585125414,
+      "started": "2026-12-24T16:57:12Z",
+      "completed": "2026-12-24T17:05:23Z",
+      "seconds": 491.0,
+      "cleanup": "2026-12-24T17:05:19.5170021Z Deleted nodes: [\"npg-synthetic-control-plane\"]",
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "commandSeconds": {
+        "open": 69.28,
+        "baseline": 60.838,
+        "reference": 59.94,
+        "patched": 60.909,
+        "rollback": 59.915,
+        "restore": 60.933
+      },
+      "case": "port-union",
+      "commit": "3529ec4d8b939c922a3deef460cb19bbef05a5f1",
+      "runIds": [
+        "759c3374b93d4df284754de00cf25085",
+        "3122382ff697483fbbff8a9608837235",
+        "5ea837a23f9a44cf89bd8f9ca8359c66",
+        "95ba4fc6f5b74160bbb948723e38570d",
+        "219ae0dad2cf4155a5ea8fd432320d78",
+        "985b3917888645a089e6f3d46efe0ef8"
+      ],
+      "verification": {
+        "stages": {
+          "open": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "baseline": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "reference": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "over-permission",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "patched": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "rollback": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "over-permission",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "restore": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          }
+        },
+        "apiAccepted": true,
+        "afterSha256": "7f5d0d761eb1c61bf0e28e723aee0bd2d82afc3d4c6878b8434d7cf016b13743",
+        "verifiedInTam": true,
+        "drift": {},
+        "humanReviewRequired": true
+      }
+    },
+    "peer-intersection": {
+      "archive": "rule-ledger-peer-intersection-51629531285-1.zip",
+      "digest": "sha256:2314f6ce0bb223b6208c4e9a460c1155631e87d721557ca9d855f5bf86a9fcb2",
+      "jobId": 159585124740,
+      "started": "2026-12-24T16:57:12Z",
+      "completed": "2026-12-24T17:05:14Z",
+      "seconds": 482.0,
+      "cleanup": "2026-12-24T17:05:09.3340313Z Deleted nodes: [\"npg-synthetic-control-plane\"]",
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "commandSeconds": {
+        "open": 68.663,
+        "baseline": 57.962,
+        "reference": 58.915,
+        "patched": 58.028,
+        "rollback": 60.019,
+        "restore": 59.052
+      },
+      "case": "peer-intersection",
+      "commit": "3529ec4d8b939c922a3deef460cb19bbef05a5f1",
+      "runIds": [
+        "9caa244c3d784276bf2d31910a8f0b1b",
+        "cfa0e112cc074a449ee4805eb0dbb28a",
+        "b0613ac831034d54a8d8bfa57069d2dc",
+        "a201e890843f4403bb6a3729f1e3b4c8",
+        "38f1b077faf44bbf96e0b4911437234f",
+        "ffd9b08c52494c68947bc5d7748da9ca"
+      ],
+      "verification": {
+        "stages": {
+          "open": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "baseline": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "reference": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "under-permission",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "patched": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "rollback": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "under-permission",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          },
+          "restore": {
+            "labels": {
+              "reader-journal-8111": "match",
+              "publisher-journal-8111": "match",
+              "archiver-journal-8111": "match",
+              "reader-journal-8112": "match",
+              "publisher-journal-8112": "match",
+              "archiver-journal-8112": "match",
+              "reader-vault-8111": "match",
+              "publisher-vault-8111": "match",
+              "archiver-vault-8111": "match",
+              "reader-vault-8112": "match",
+              "publisher-vault-8112": "match",
+              "archiver-vault-8112": "match"
+            },
+            "attempts": 12
+          }
+        },
+        "apiAccepted": true,
+        "afterSha256": "9a925cd4fc66822664abb3043850aac1e9f379c3751f0e92f9f955969cff005c",
+        "verifiedInTam": true,
+        "drift": {},
+        "humanReviewRequired": true
+      }
+    }
+  }
+}

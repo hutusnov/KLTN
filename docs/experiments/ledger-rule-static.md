@@ -1,5 +1,7 @@
 # RQ3 – Bản vá theo quy tắc trên hai ca Ledger
 
+Kết quả tiếp theo nằm trong [phiên kiểm chứng bản vá 51629531285](ledger-rule-51629531285.md). Nội dung dưới đây giữ nguyên phạm vi của đợt trước.
+
 Ngày 24/12/2026, nhóm dùng lại [tám lượt đo của phiên 51613838538](ledger-51613838538.md). Mỗi ca lấy OAM ở giai đoạn có lỗi, TAM và NetworkPolicy bị thay đổi. Thuật toán `propose_rule` giữ nguyên theo mốc `a9d493fc`. Đầu vào của thuật toán không chứa chính sách nền.
 
 | Ca | Thay đổi do phương pháp theo quy tắc đề xuất | Kiểm tra tĩnh |
