@@ -1,6 +1,8 @@
 """Account for every planned dashboard pair, including failed attempts."""
 from pathlib import Path
 import sys
+from statistics import median
+from scripts.ticket_shared_controls import timing
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile
 
@@ -14,6 +16,36 @@ def schedule(commit, rounds):
     return [dict(round=i, case=case, first=first, commit=commit)
             for i in range(1, rounds + 1) for case in SIZES
             for first in (("reference", "selected") if i % 2 else ("selected", "reference"))]
+
+
+def summarize(rows):
+    times = [timing(r) for r in rows]
+    total = hits = extra = reversed_direction = 0
+    for row in rows:
+        comparison = row["comparison"]
+        full, selected = (comparison[k + "Drift"] for k in ("reference", "selected"))
+        total += len(full)
+        hits += sum(selected.get(k) == v for k, v in full.items())
+        extra += len(selected.keys() - full.keys())
+        reversed_direction += sum(full[k] != selected[k] for k in full.keys() & selected.keys())
+    return dict(pairs=len(rows), referenceAlerts=total, sameDirection=hits,
+                missing=total-hits-reversed_direction, wrongDirection=reversed_direction,
+                selectedOnly=extra, sameDirectionRecall=hits/total if total else None,
+                medianCommandReductionPct=median(t["commandReductionPct"] for t in times),
+                medianEstimatedReductionPct=median(t["estimatedReductionPct"] for t in times))
+
+
+def order_summary(rows):
+    report = {}
+    for case in SIZES:
+        groups = {}
+        for first in ("reference", "selected"):
+            group = [r for r in rows if r["case"] == case and r["first"] == first]
+            if group:
+                groups[first] = summarize(group)
+        if groups:
+            report[case] = groups
+    return report
 
 
 def ledger(folder, plan):
@@ -45,7 +77,7 @@ def ledger(folder, plan):
     except ValueError as exc:
         result["seriesError"] = str(exc)
         return result
-    result.update(verifiedPairs=len(rows), complete=len(rows) == len(slots))
+    result.update(byScaleAndOrder=order_summary(rows), verifiedPairs=len(rows), complete=len(rows) == len(slots))
     return result
 
 

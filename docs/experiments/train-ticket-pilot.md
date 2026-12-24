@@ -676,3 +676,7 @@ python -m scripts.ticket_scale_ledger attempts.json ledger.json
 Giữ nguyên plan.json. Trong attempts.json, thay reason của mỗi lượt đã có dữ liệu bằng archive (đường dẫn ZIP tính từ thư mục chứa phiếu) và sha256. Nếu thiếu gói, ghi nguyên nhân vào reason. Giữ lại lượt thất bại, lập phiếu riêng khi đo lại. Chọn tên đầu ra mới cho mỗi lần tổng hợp.
 
 Trường complete chỉ xác nhận đủ bằng chứng kiểm tra được. Khi thiếu gói, sai mã băm hoặc trùng lượt, lệnh lưu báo cáo rồi trả mã lỗi. Đọc comparison của từng cặp để đánh giá sai lệch bị bỏ sót. Không tính lượt thiếu dữ liệu là kết quả khớp.
+
+Trong byScaleAndOrder, đọc riêng từng quy mô và chiến lược chạy trước. Hai trung vị được tính từ tỷ lệ giảm của từng cặp, lần lượt cho lệnh sau thay đổi và ước tính có ba lệnh chung. Khi complete là false, các nhóm hiện có chỉ dùng để rà soát dữ liệu.
+
+Mỗi cảnh báo toàn ma trận được xếp vào một trong ba nhóm gồm S2 phát hiện đúng chiều (sameDirection), phát hiện ngược chiều (wrongDirection) hoặc không báo (missing). Tỷ lệ phát hiện đúng chiều bằng tổng số lượt đúng chiều chia tổng số cảnh báo toàn ma trận trong nhóm. Nếu mẫu số bằng 0, kết quả là null. Cảnh báo chỉ có ở S2 (selectedOnly) cần đối chiếu thêm với nhãn tham chiếu trước khi kết luận báo nhầm.

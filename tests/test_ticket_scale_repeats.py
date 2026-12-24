@@ -61,10 +61,17 @@ class LedgerTests(unittest.TestCase):
                     for i, s in enumerate(mod.schedule(rev, 1))]
         plan = dict(commit=rev, rounds=1, attempts=attempts)
         def observe(_, case, first):
-            return dict(trial(case, first, case+first), commit=rev)
+            row = dict(trial(case, first, case+first), commit=rev, applicationPods=SIZES[case])
+            row["stages"].update({k: dict(seconds=10, exitCode=0) for k in ("open", "baseline", "restore")})
+            row["comparison"].update(referenceDrift={"r110": "under-permission"}, selectedDrift={})
+            return row
         with patch.object(mod, "unpack"), patch.object(mod, "one", side_effect=observe):
             result = mod.ledger(Path("."), plan)
             self.assertTrue(result["complete"])
+            stats = result["byScaleAndOrder"]["scale-10"]["selected"]
+            self.assertEqual(stats["sameDirectionRecall"], 0)
+            self.assertEqual(stats["missing"], 1)
+            self.assertAlmostEqual(stats["medianEstimatedReductionPct"], -2.5)
             self.assertEqual(result["attempts"][0]["comparison"]["omittedDrift"], ["r110"])
             attempts.extend([dict(a, round=2) for a in mod.schedule(rev, 2)[6:]])
             for a in attempts[6:]:
@@ -73,3 +80,18 @@ class LedgerTests(unittest.TestCase):
             result = mod.ledger(Path("."), plan)
             self.assertFalse(result["complete"])
             self.assertIn("Repeated observation", result["seriesError"])
+
+    def test_direction_and_empty_reference(self):
+        from scripts.ticket_scale_ledger import summarize
+        row = trial("scale-10", "selected", "abc")
+        row.update(applicationPods=10, sha256="0"*64)
+        row["stages"].update({k: dict(seconds=10, exitCode=0) for k in ("open", "baseline", "restore")})
+        row["comparison"] = dict(referenceDrift={}, selectedDrift={"a": "under-permission"})
+        result = summarize([row])
+        self.assertIsNone(result["sameDirectionRecall"])
+        self.assertEqual(result["selectedOnly"], 1)
+        row["comparison"]["referenceDrift"] = {"a": "over-permission"}
+        result = summarize([row])
+        self.assertEqual(result["wrongDirection"], 1)
+        self.assertEqual(result["missing"], 0)
+        self.assertEqual(result["sameDirectionRecall"], 0)
