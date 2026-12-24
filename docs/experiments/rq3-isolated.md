@@ -77,3 +77,7 @@ Hàng cuối là phép kiểm tra bổ sung. Năm kết nối TeaStore và chín
 python -m scripts.rq3_paired_metrics metrics-local.json @folders
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-paired-metrics.json metrics-local.json
 ~~~
+
+### Tái lập ngoại tuyến khi không có lịch sử Git
+
+Có thể thêm `--originals <thư-mục>` vào lệnh trên. Thư mục này chứa sáu tệp nguyên gốc từ `docs/sprint-8/grouped/trial` tại commit `89c41ba8501faae1449537edfa27b5e0238f3f3f`. Với mỗi tên `tea` và `catalog`, cần có `<tên>/proposal.json`, `<tên>/candidate.yaml` và `<tên>-rule.json`. Giữ nguyên từng byte khi xuất. Chương trình đối chiếu SHA-256 trước khi đọc đề xuất, dừng nếu thiếu hoặc thay đổi tệp. Bốn thư mục đo vẫn phải có đầy đủ nhật ký và SHA256SUMS. Không tái sinh bản vá hay chạy lại cụm.

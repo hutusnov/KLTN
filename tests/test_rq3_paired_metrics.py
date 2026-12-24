@@ -28,3 +28,22 @@ class PairedMetricsTests(unittest.TestCase):
         self.row["outcome"]["completeEvidence"] = False
         with self.assertRaises(ValueError):
             classify(self.row)
+
+    def test_offline_originals(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from scripts.rq3_paired_metrics import original, ORIGINALS
+
+        with TemporaryDirectory() as folder, patch("subprocess.check_output") as git:
+            root = Path(folder)
+            with self.assertRaisesRegex(ValueError, "Unknown proposal"):
+                original("../other", root)
+            for path in ORIGINALS:
+                with self.assertRaises(FileNotFoundError):
+                    original(path, root)
+                (root / path).parent.mkdir(exist_ok=True)
+                (root / path).write_bytes(b"{}")
+                with self.assertRaisesRegex(ValueError, "digest"):
+                    original(path, root)
+            git.assert_not_called()
