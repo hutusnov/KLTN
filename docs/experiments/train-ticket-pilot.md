@@ -661,3 +661,18 @@ python -m scripts.ticket_scale_repeats ../../ticket-scale-archives.json repeats-
 ~~~
 
 Chương trình kiểm tra mã băm, thứ tự thời gian, nhật ký thăm dò, danh tính bản sao và khôi phục. Kết quả nhóm theo phiên bản, quy mô và chiến lược chạy trước. Trường balanced chỉ cho biết có cùng số lượt cho cả sáu tổ hợp trong một phiên bản. Cả hai phiên bản cũ đều có balanced=false. Khi phát hiện sai khác giữa hai chiến lược, đọc comparison của từng cặp. Không loại cặp chỉ vì S2 không phát hiện được lỗi hoặc tốn nhiều thời gian hơn toàn ma trận.
+
+### Theo dõi các lượt đo mới
+
+Tạo kế hoạch trước khi đo trên đúng phiên bản đã đẩy lên kho. Ví dụ sau tạo hai vòng, mỗi vòng sáu cặp. Vòng chẵn đảo thứ tự hai cặp ở mỗi quy mô. Mỗi cặp vẫn gồm một lần chạy toàn ma trận và một lần chạy S2.
+
+~~~powershell
+python -m scripts.ticket_scale_ledger --plan (git rev-parse HEAD) 2 plan.json
+Copy-Item plan.json attempts.json
+# Cập nhật attempts.json sau từng lượt
+python -m scripts.ticket_scale_ledger attempts.json ledger.json
+~~~
+
+Giữ nguyên plan.json. Trong attempts.json, thay reason của mỗi lượt đã có dữ liệu bằng archive (đường dẫn ZIP tính từ thư mục chứa phiếu) và sha256. Nếu thiếu gói, ghi nguyên nhân vào reason. Giữ lại lượt thất bại, lập phiếu riêng khi đo lại. Chọn tên đầu ra mới cho mỗi lần tổng hợp.
+
+Trường complete chỉ xác nhận đủ bằng chứng kiểm tra được. Khi thiếu gói, sai mã băm hoặc trùng lượt, lệnh lưu báo cáo rồi trả mã lỗi. Đọc comparison của từng cặp để đánh giá sai lệch bị bỏ sót. Không tính lượt thiếu dữ liệu là kết quả khớp.

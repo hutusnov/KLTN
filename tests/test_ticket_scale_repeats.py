@@ -32,3 +32,44 @@ class RepeatTests(unittest.TestCase):
         b = dict(trial("scale-10", "reference", "b"), allocatable={"pods": "130"})
         with self.assertRaises(ValueError):
             series([a, b])
+
+
+class LedgerTests(unittest.TestCase):
+    def test_incomplete_and_corrupt(self):
+        from pathlib import Path
+        from scripts.ticket_scale_ledger import ledger, schedule
+        rev = "a" * 40
+        slots = schedule(rev, 2)
+        self.assertEqual(slots[6]["first"], "selected")
+        plan = dict(commit=rev, rounds=2, attempts=[dict(s, reason="cancelled") for s in slots])
+        plan["attempts"][0].update(archive="missing.zip", sha256="0" * 64)
+        result = ledger(Path("."), plan)
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["verifiedPairs"], 0)
+        self.assertEqual(result["attempts"][0]["status"], "invalid")
+        self.assertEqual(result["attempts"][1]["status"], "unavailable")
+        plan["attempts"].pop()
+        with self.assertRaises(ValueError):
+            ledger(Path("."), plan)
+
+    def test_complete_with_misses_and_duplicate_guard(self):
+        from unittest.mock import patch
+        from pathlib import Path
+        from scripts import ticket_scale_ledger as mod
+        rev = "a" * 40
+        attempts = [dict(s, archive=str(i), sha256="0"*64)
+                    for i, s in enumerate(mod.schedule(rev, 1))]
+        plan = dict(commit=rev, rounds=1, attempts=attempts)
+        def observe(_, case, first):
+            return dict(trial(case, first, case+first), commit=rev)
+        with patch.object(mod, "unpack"), patch.object(mod, "one", side_effect=observe):
+            result = mod.ledger(Path("."), plan)
+            self.assertTrue(result["complete"])
+            self.assertEqual(result["attempts"][0]["comparison"]["omittedDrift"], ["r110"])
+            attempts.extend([dict(a, round=2) for a in mod.schedule(rev, 2)[6:]])
+            for a in attempts[6:]:
+                a.update(archive="duplicate", sha256="0"*64)
+            plan["rounds"] = 2
+            result = mod.ledger(Path("."), plan)
+            self.assertFalse(result["complete"])
+            self.assertIn("Repeated observation", result["seriesError"])
