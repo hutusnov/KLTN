@@ -211,3 +211,11 @@ git diff --no-index --ignore-cr-at-eol docs/experiments/kind-archived-replay.jso
 [Kết quả đối chiếu](kind-archived-replay.json) gồm 10 mã đo riêng, mỗi ca có năm giai đoạn. Với TeaStore, S2 kiểm tra 3/21 quan hệ bằng 10 lần thử so với 56 lần thử toàn ma trận. Hai quan hệ thiếu quyền được phát hiện cùng chiều. Với Online Boutique, S2 kiểm tra 4/27 quan hệ bằng 4 lần thử so với 27 lần thử toàn ma trận. Ba quan hệ thiếu quyền được phát hiện cùng chiều. Không cộng hai ca này vào 14 ca đích mới.
 
 Đối với đợt mới, thay archived bằng new-target và truyền các thư mục trial đã tải về cùng tệp extended-case.json và extended-commit.txt trong thư mục cha. Chương trình dựng lại kết quả từ bằng chứng gốc. Thiếu dữ liệu trong một ca sẽ làm lệnh dừng. Ca chưa nộp xuất hiện trong missing. Chỉ kết luận đủ đợt khi missing trống và đã kiểm tra nhật ký thu hồi cụm. skippedAlerts là sai lệch nằm ngoài tập chọn, missedOnTested là sai lệch được thử nhưng S2 báo khớp, reversed là sai chiều và extraAlerts là cảnh báo chỉ có ở S2. Khi toàn ma trận không báo sai lệch, recall không xác định.
+
+### Phạm vi dự kiến của 14 ca mở rộng
+
+[Bảng dự kiến theo từng ca](kind-target-forecast.json) được tạo bằng `python -m scripts.forecast_kind_targets forecast-local.json`. Chương trình đối chiếu bộ chọn của TAM với các Deployment trước và sau đột biến. Mỗi quan hệ được tính theo tích số bản sao nguồn và đích. So sánh với cột namespace của bảng mô phỏng vì cụm chỉ chứa một ứng dụng mỗi lần.
+
+Năm ca TeaStore và chín ca Online Boutique dự kiến chọn đủ 37 quan hệ ngoài hai ca đã đo. Trong 37 quan hệ, mô hình dự đoán 23 thiếu quyền, một thừa quyền và 13 khớp. Bốn ca đầu bao phủ 17 quan hệ nhưng không có lỗi thừa quyền. Muốn kiểm tra hướng thừa quyền cần ca thứ 14 tại teastore-webui.
+
+Ở giai đoạn áp dụng đột biến, dự kiến toàn ma trận xét 523 cặp Pod (5 × 56 + 9 × 27), S2 xét 61 cặp. Không tính đối chứng, thử lại, mạng mở, chính sách nền và khôi phục. Đây là số cặp theo cấu hình. Chưa thể suy ra thời gian thực tế hoặc số lỗi phát hiện. Do S2 chạy trước ở cả 14 ca, cần tách số liệu thời gian khỏi các đợt đảo thứ tự.
