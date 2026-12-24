@@ -1,0 +1,247 @@
+{
+  "commit": "272c0c47b6522d85876034b8f148b392b8f25d75",
+  "started": 1798148532.8290644,
+  "config": {
+    "attempts": 1,
+    "timeoutSeconds": 1.0,
+    "retryIntervalSeconds": 0.2,
+    "settleSeconds": 0,
+    "readinessTimeoutSeconds": 240.0,
+    "readinessPollSeconds": 2,
+    "probeCpuLimit": "1000m"
+  },
+  "case": "peer-intersection",
+  "method": "retrieval",
+  "responseSha256": "ceffc6e7995f2ce65f9d7b10e437363af92a9ffb39b4f3403eac9a8114597447",
+  "environment": [
+    "Thu Dec 24 21:42:11 UTC 2026",
+    "6.6.114.1-microsoft-standard-WSL2",
+    "29.1.3",
+    "kind v0.28.0 go1.24.2 linux/amd64",
+    "v3.19.0+g3d8990f",
+    "Client Version: v1.33.0",
+    "Kustomize Version: v5.6.0",
+    "Server Version: v1.33.0",
+    "16",
+    "               total        used        free      shared  buff/cache   available",
+    "Mem:            7752        1549         954          14        5453        6202",
+    "Swap:           2048           0        2048",
+    "ab93b9f4bb186374f87850b154f634568ec9baab4ada0d4077ecb2a710e83067  cilium-1.18.3.tgz"
+  ],
+  "finished": "Thu Dec 24 21:56:09 UTC 2026",
+  "verification": {
+    "stages": {
+      "open": {
+        "labels": {
+          "reader-journal-8111": "match",
+          "publisher-journal-8111": "match",
+          "archiver-journal-8111": "match",
+          "reader-journal-8112": "match",
+          "publisher-journal-8112": "match",
+          "archiver-journal-8112": "match",
+          "reader-vault-8111": "match",
+          "publisher-vault-8111": "match",
+          "archiver-vault-8111": "match",
+          "reader-vault-8112": "match",
+          "publisher-vault-8112": "match",
+          "archiver-vault-8112": "match"
+        },
+        "attempts": 12
+      },
+      "baseline": {
+        "labels": {
+          "reader-journal-8111": "match",
+          "publisher-journal-8111": "match",
+          "archiver-journal-8111": "match",
+          "reader-journal-8112": "match",
+          "publisher-journal-8112": "match",
+          "archiver-journal-8112": "match",
+          "reader-vault-8111": "match",
+          "publisher-vault-8111": "match",
+          "archiver-vault-8111": "match",
+          "reader-vault-8112": "match",
+          "publisher-vault-8112": "match",
+          "archiver-vault-8112": "match"
+        },
+        "attempts": 12
+      },
+      "reference": {
+        "labels": {
+          "reader-journal-8111": "match",
+          "publisher-journal-8111": "match",
+          "archiver-journal-8111": "match",
+          "reader-journal-8112": "match",
+          "publisher-journal-8112": "match",
+          "archiver-journal-8112": "match",
+          "reader-vault-8111": "match",
+          "publisher-vault-8111": "match",
+          "archiver-vault-8111": "match",
+          "reader-vault-8112": "match",
+          "publisher-vault-8112": "under-permission",
+          "archiver-vault-8112": "match"
+        },
+        "attempts": 12
+      },
+      "patched": {
+        "labels": {
+          "reader-journal-8111": "match",
+          "publisher-journal-8111": "match",
+          "archiver-journal-8111": "match",
+          "reader-journal-8112": "match",
+          "publisher-journal-8112": "match",
+          "archiver-journal-8112": "match",
+          "reader-vault-8111": "match",
+          "publisher-vault-8111": "match",
+          "archiver-vault-8111": "match",
+          "reader-vault-8112": "match",
+          "publisher-vault-8112": "match",
+          "archiver-vault-8112": "match"
+        },
+        "attempts": 12
+      },
+      "rollback": {
+        "labels": {
+          "reader-journal-8111": "match",
+          "publisher-journal-8111": "match",
+          "archiver-journal-8111": "match",
+          "reader-journal-8112": "match",
+          "publisher-journal-8112": "match",
+          "archiver-journal-8112": "match",
+          "reader-vault-8111": "match",
+          "publisher-vault-8111": "match",
+          "archiver-vault-8111": "match",
+          "reader-vault-8112": "match",
+          "publisher-vault-8112": "under-permission",
+          "archiver-vault-8112": "match"
+        },
+        "attempts": 12
+      },
+      "restore": {
+        "labels": {
+          "reader-journal-8111": "match",
+          "publisher-journal-8111": "match",
+          "archiver-journal-8111": "match",
+          "reader-journal-8112": "match",
+          "publisher-journal-8112": "match",
+          "archiver-journal-8112": "match",
+          "reader-vault-8111": "match",
+          "publisher-vault-8111": "match",
+          "archiver-vault-8111": "match",
+          "reader-vault-8112": "match",
+          "publisher-vault-8112": "match",
+          "archiver-vault-8112": "match"
+        },
+        "attempts": 12
+      }
+    },
+    "apiAccepted": true,
+    "afterSha256": "0f8875814469a4b6ceaf2dcd2b01e954207a4a293a6ec6cefa5e6567f8c0a10f",
+    "verifiedInTam": true,
+    "drift": {},
+    "humanReviewRequired": true
+  },
+  "stages": {
+    "open": {
+      "elapsedSeconds": 122.47516524900004,
+      "exitCode": 0,
+      "tamSha256": "e8cf0993fa1859be5413cb11c5781aec1049c9652216edfabce76c5b5197cb03",
+      "summary": {
+        "totalRelations": 12,
+        "fullyObservedRelations": 12,
+        "coverage": 1.0,
+        "plannedProbes": 12,
+        "attemptCount": 12,
+        "match": 12,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      }
+    },
+    "baseline": {
+      "elapsedSeconds": 126.12152564600001,
+      "exitCode": 0,
+      "tamSha256": "f59285f67853c29b4d3fd38ae82178317b576ab7497b21d8c97af1f375a8eafd",
+      "summary": {
+        "totalRelations": 12,
+        "fullyObservedRelations": 12,
+        "coverage": 1.0,
+        "plannedProbes": 12,
+        "attemptCount": 12,
+        "match": 12,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      }
+    },
+    "reference": {
+      "elapsedSeconds": 133.0929499340001,
+      "exitCode": 1,
+      "tamSha256": "f59285f67853c29b4d3fd38ae82178317b576ab7497b21d8c97af1f375a8eafd",
+      "summary": {
+        "totalRelations": 12,
+        "fullyObservedRelations": 12,
+        "coverage": 1.0,
+        "plannedProbes": 12,
+        "attemptCount": 12,
+        "match": 11,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      }
+    },
+    "patched": {
+      "elapsedSeconds": 129.08262894699988,
+      "exitCode": 0,
+      "tamSha256": "f59285f67853c29b4d3fd38ae82178317b576ab7497b21d8c97af1f375a8eafd",
+      "summary": {
+        "totalRelations": 12,
+        "fullyObservedRelations": 12,
+        "coverage": 1.0,
+        "plannedProbes": 12,
+        "attemptCount": 12,
+        "match": 12,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      }
+    },
+    "rollback": {
+      "elapsedSeconds": 131.61035326599995,
+      "exitCode": 1,
+      "tamSha256": "f59285f67853c29b4d3fd38ae82178317b576ab7497b21d8c97af1f375a8eafd",
+      "summary": {
+        "totalRelations": 12,
+        "fullyObservedRelations": 12,
+        "coverage": 1.0,
+        "plannedProbes": 12,
+        "attemptCount": 12,
+        "match": 11,
+        "over-permission": 0,
+        "under-permission": 1,
+        "untested": 0,
+        "inconclusive": 0
+      }
+    },
+    "restore": {
+      "elapsedSeconds": 127.08362790900014,
+      "exitCode": 0,
+      "tamSha256": "f59285f67853c29b4d3fd38ae82178317b576ab7497b21d8c97af1f375a8eafd",
+      "summary": {
+        "totalRelations": 12,
+        "fullyObservedRelations": 12,
+        "coverage": 1.0,
+        "plannedProbes": 12,
+        "attemptCount": 12,
+        "match": 12,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 0
+      }
+    }
+  }
+}

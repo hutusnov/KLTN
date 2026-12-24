@@ -21,7 +21,7 @@ Qwen3 4B chạy cục bộ, cùng mã băm với phép đo trước, cửa sổ 
 
 [Nhật ký tổng hợp](ledger-retrieval.json) ghi số token, thời gian và trường được chọn. Truy xuất tăng 83 token đầu vào ở mỗi ca so với chỉ nhắc lại đích. Không đủ số lần lặp để kết luận về tốc độ. Trong ca qua sàng lọc, lời giải thích nói reader vốn được vào vault trên 8112, trong khi chính sách lỗi chỉ cho archiver vào cổng đó. Cần đánh giá riêng nội dung giải thích.
 
-Chưa gửi bất kỳ đề xuất nào của thử nghiệm này đến Kubernetes. Tỷ lệ 1/2 là tỷ lệ qua sàng lọc tĩnh. Để kiểm tra tác dụng riêng của truy xuất cần bộ ca mới và đối chứng với cùng lượng tài liệu cố định, cùng cấu hình mô hình. Không dùng các kết quả này để quyết định CI hoặc tự áp dụng chính sách.
+Sau bước này, nhóm đã [kiểm chứng đề xuất vượt qua sàng lọc trên Kubernetes](ledger-retrieval-wsl.md). Tỷ lệ 1/2 là tỷ lệ qua sàng lọc tĩnh. Để kiểm tra tác dụng riêng của truy xuất cần bộ ca mới và đối chứng với cùng lượng tài liệu cố định, cùng cấu hình mô hình. Không dùng các kết quả này để quyết định CI hoặc tự áp dụng chính sách.
 
 ## Phát lại
 
