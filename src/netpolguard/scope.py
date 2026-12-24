@@ -33,14 +33,14 @@ def resolve(tam, controls, snapshot, default_namespace="default"):
                 f"Invalid template labels for {ns}/{name}")
         count = spec.get("replicas", 1)
         require(type(count) is int and count >= 0, f"Invalid replicas for {ns}/{name}")
-        templates[ns, name] = labels, count
+        templates[ns, name] = labels, count, template.get('spec', {})
     selected = {}
     used = set()
     for entry in [*legacy["workloads"], sentinel]:
         key = entry["id"]
         query = entry["podSelector"]
         require(bool(query), f"Empty selector: {key}")
-        matches = sorted(k for k, (labels, _) in templates.items()
+        matches = sorted(k for k, (labels, _, _) in templates.items()
                          if k[0] == entry["namespace"] and query.items() <= labels.items())
         require(len(matches) == 1, f"{key}: expected one Deployment, found {len(matches)}")
         target = matches[0]
@@ -48,7 +48,9 @@ def resolve(tam, controls, snapshot, default_namespace="default"):
             require(target[1] == workloads[key]["name"], f"{key}: selector resolves to {target[1]}")
         require(target not in used, f"Overlapping Deployment: {key}")
         used.add(target)
-        count = templates[target][1]
+        _, count, pod_spec = templates[target]
+        require(isinstance(pod_spec, dict) and pod_spec.get("hostNetwork", False) is False,
+                f"Unsupported hostNetwork or invalid Pod spec: {key}")
         require(count > 0, f"No replicas: {key}")
         selected[key] = dict(namespace=target[0], deployment=target[1], replicas=count)
     attempts = {r["id"]: selected[r["source"]]["replicas"] * selected[r["destination"]]["replicas"]
