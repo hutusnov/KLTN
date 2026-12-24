@@ -39,3 +39,29 @@ Quan hệ r008 của TeaStore mô tả truy cập TCP/8080 từ teastore-recomme
 Các số đếm trong ba cột cuối là số kết nối thành công. Không ghi nhận lần thử thất bại của r008. Toàn ma trận và bước khôi phục đều đo r008 trong 90 ca mỗi quy mô. S1 chỉ đo quan hệ này ở 45 lượt thay đổi TeaStore. Các lượt cùng quy mô gồm nhiều lần lặp của cùng ca.
 
 Bộ 18 ca cũ không sửa chính sách của teastore-recommender. Kết quả trên xác nhận kết nối khi quyền này được giữ nguyên. Chưa thể suy ra kết quả sau khi xóa quy tắc của dịch vụ trong [bộ mở rộng](npguard-comparison.md). Phép đo cũng không đại diện cho lưu lượng nội bộ trong cùng một Pod.
+
+## Pod thăm dò có xuất hiện trong EndpointSlice của Service không?
+
+Pod thăm dò mang nhãn của nguồn cần mô phỏng. Vì vậy, chỉ đếm Pod xuất hiện trong EndpointSlice sẽ không cho biết chúng có được đánh dấu sẵn sàng phục vụ hay không. Nhóm đối chiếu riêng hai trạng thái này theo [thiết kế E0](../../research-design/research-design-details-2026-09-28.md).
+
+Trong 180 cặp đo S2 và toàn ma trận, hai ứng dụng tạo 720 báo cáo. Có 180 báo cáo không tạo Pod do kế hoạch rỗng. [Dữ liệu tổng hợp](s2-service-membership.csv) chỉ đếm Pod thăm dò của 540 báo cáo còn lại, loại các bước xác nhận nền và khôi phục. Mỗi UID được đếm một lần, dù xuất hiện ở cả hai thời điểm hoặc trong nhiều mục.
+
+| Quy mô | Chiến lược | Pod thăm dò | Có trong EndpointSlice cả trước và sau | Không thấy ở cả hai lần |
+|---|---|---:|---:|---:|
+| Nhỏ | Toàn ma trận | 1.710 | 1.260 | 450 |
+| Nhỏ | S2 | 315 | 135 | 180 |
+| Vừa | Toàn ma trận | 4.050 | 3.600 | 450 |
+| Vừa | S2 | 495 | 315 | 180 |
+| Tổng | | 6.570 | 5.310 | 1.260 |
+
+Không Pod nào chỉ xuất hiện ở một trong hai lần kiểm tra. Với 5.310 Pod xuất hiện ở cả hai lần, mọi mục EndpointSlice ghi nhận đều có `ready=false` và `serving=false`. Với 1.260 Pod còn lại, không có mục tương ứng để đọc hai trường này. Không suy diễn rằng Pod chưa từng nhận lưu lượng giữa hai thời điểm hoặc hệ thống an toàn trước mọi cách truy cập trực tiếp.
+
+[Thành phần thăm dò](../../src/netpolguard/runtime/dedicated.py) từ chối Service có bộ chọn khớp nguồn và bật `publishNotReadyAddresses`. [Hàm verify_probe_safety](../../src/netpolguard/runtime/runner.py) đối chiếu UID hoặc địa chỉ IP và yêu cầu `ready=false`. Cờ `readyServiceMember` do chương trình ghi sau kiểm tra. Phép đối chiếu hồi cứu đọc thêm các trường điều kiện gốc của từng mục, tính riêng mọi giá trị khác false, kể cả giá trị thiếu. Không có giám sát liên tục trong phép đo này.
+
+Từ thư mục gốc với PYTHONPATH gồm src và thư mục gốc, đặt 18 thư mục dữ liệu đã dùng cho [đối chiếu Pod](s2-large-plan.md) ở thư mục cha. Chạy các lệnh sau với tên tệp đầu ra mới.
+
+~~~powershell
+python -m scripts.s2_service_membership .. membership-local.csv
+git diff --no-index --ignore-cr-at-eol docs/experiments/s2-service-membership.csv membership-local.csv
+python -m unittest discover -s tests -p test_s2_service_membership.py
+~~~
