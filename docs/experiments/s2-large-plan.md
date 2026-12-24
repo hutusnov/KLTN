@@ -83,3 +83,14 @@ Chạy lệnh dưới đây với dữ liệu gốc của 18 đợt và tên đ�
 ~~~powershell
 python -m scripts.s2_probe_cost .. pods-local.csv
 ~~~
+
+## Đối chiếu với nút đơn đã dùng cho S2
+
+[Bản ghi sức chứa](s2-archived-capacity.json) dùng trường `status.allocatable` trong `s2-<tên đợt>/out/nodes.json` và lưu SHA-256 của từng tệp. Có bản ghi cho 17 đợt bao phủ 174 cặp. Sáu cặp đầu vòng 1 quy mô vừa thiếu tệp này, nên không suy diễn cấu hình từ các đợt sau.
+
+| Quy mô cũ | Số đợt có bản ghi | Số cặp | Giới hạn Pod | CPU phân bổ được | Thiếu tối thiểu khi chạy cấu hình lớn |
+|---|---:|---:|---:|---:|---|
+| Nhỏ | 6 | 90 | 110 | 4 vCPU | 89 chỗ Pod, 6.345 mCPU và hơn 5.730 MiB |
+| Vừa | 11 | 84 | 150 | 8 vCPU | 49 chỗ Pod và 2.345 mCPU |
+
+Chỉ tăng giới hạn Pod vẫn thiếu CPU. Cần kiểm tra cả ba tài nguyên sau khi trừ Pod hệ thống. Chạy hai ứng dụng lần lượt sẽ thay đổi cách đo thời gian, nên không gộp kết quả đó vào chuỗi chạy đồng thời. Đây là đối chiếu với cấu hình lịch sử, chưa đo quy mô lớn. Để tái lập, chạy `python -m scripts.s2_archived_capacity .. capacity-local.json` với thư mục cha chứa 18 đợt dữ liệu gốc.

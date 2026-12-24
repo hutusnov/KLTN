@@ -61,3 +61,22 @@ class LargePlan(unittest.TestCase):
         pods["items"].append({"metadata": {"namespace": "kube-system", "uid": "system"},
                               "spec": {"nodeName": "lab", "containers": []}})
         self.assertEqual(assess(apps)["nodes"]["lab"]["podShortfall"], 1)
+
+    def test_archived_capacity(self):
+        from scripts.s2_archived_capacity import compare
+        reference = Path(__file__).resolve().parents[1] / "docs/experiments/s2-archived-capacity.json"
+        report = read(reference)
+        demand = report["demandExcludingSystem"]
+        self.assertEqual(demand, dict(pods=199, cpuMilli=10345, memoryMi=21432))
+        rows = report["blocks"]
+        self.assertEqual(sum(r["pairs"] for r in rows), 180)
+        self.assertEqual(sum(r["pairs"] for r in rows if r.get("ruledOutBeforeSystem")), 174)
+        self.assertEqual([r["block"] for r in rows if r.get("missingSnapshot")], ["1712-medium-r1"])
+        limits = dict(pods="150", cpu="8", memory="32Gi")
+        node = {"status": {"allocatable": limits}}
+        self.assertEqual(compare({"items": [node]}, demand)["minimumShortfall"],
+                         dict(pods=49, cpuMilli=2345, memoryMi=0))
+        limits.update(pods="199", cpu="10345m", memory="21432Mi")
+        self.assertFalse(compare({"items": [node]}, demand)["ruledOutBeforeSystem"])
+        with self.assertRaisesRegex(ValueError, "one archived node"):
+            compare({"items": [node, node]}, demand)
