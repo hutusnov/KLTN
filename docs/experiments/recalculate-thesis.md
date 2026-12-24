@@ -32,3 +32,24 @@ Mục `ticketScale` tách ba quy mô 10, 25 và 50 Pod ứng dụng. Ở mỗi q
 - `fullAttempts` và `selectedAttempts` đếm lần thử kết nối. Khi tăng số bản sao, mỗi quan hệ có thể cần nhiều lần thử.
 
 Tệp `ticket-balanced-manifest.json` ghi mã băm sáu kho dữ liệu gốc. Lệnh trên kiểm tra sự nhất quán giữa các bảng đã xử lý. Muốn xác minh trực tiếp từng kho gốc, cần dùng thêm gói Train Ticket của phiên 51576627843.
+
+## Thời gian thực hiện trên GitHub Actions
+
+Mục `ticketCI` dùng hai phiên 50651637186 và 50652978078, gồm ba ca chạy theo hai thứ tự. Lần đầu của price-equivalent ở phiên sau lỗi trước khi đo và được ghi riêng. Đây là thí nghiệm xác nhận trên một phần Train Ticket, tách biệt với sáu cặp tăng quy mô ở trên.
+
+| Khoảng đo | Trung vị (giây) |
+|---|---:|
+| Toàn bộ công việc từ lúc bắt đầu đến lúc kết thúc, không gồm chờ hàng đợi | 573 |
+| Dựng cụm tạm | 81 |
+| Thực nghiệm | 469 |
+| Từ khi tạo namespace đến lúc bắt đầu lệnh kiểm tra mở kết nối | 11,996 |
+| Chờ ứng dụng sẵn sàng trong lượt mở kết nối | 80,757 |
+| Lệnh kiểm tra có bước xác nhận khi cần | 88,702 |
+| Thời gian thăm dò trong lệnh trên | 43,737 |
+| Lệnh toàn ma trận đối chiếu | 69,424 |
+| Thời gian thăm dò trong lệnh đối chiếu | 39,845 |
+| Ghi trạng thái và dọn cụm | 8 |
+
+Các khoảng thăm dò nằm trong thời gian lệnh. Cả hai lệnh đều thuộc bước thực nghiệm. Không cộng các trung vị để suy ra tổng thời gian và không diễn giải 573 giây thành chi phí của riêng một chiến lược.
+
+Chương trình đối chiếu mốc đầu và cuối từng bước với ticket-ci-jobs.json, kiểm tra các khoảng con trong ticket-ci-stages.json và tính trung vị trên sáu công việc thành công. Trong kho mã, có thể dựng lại bảng từ bảy tệp ZIP bằng lệnh `python -m scripts.ticket_ci_stages raw stages-new.json` với raw là thư mục chứa các tệp gốc.

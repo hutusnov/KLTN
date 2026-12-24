@@ -1,5 +1,5 @@
 """Split GitHub job timing and runner intervals for the six confirmation pairs."""
-from datetime import datetime
+from scripts.recalculate_thesis import job_times, stamp
 import json
 from pathlib import Path
 from statistics import median
@@ -9,25 +9,6 @@ import zipfile
 from scripts.replay_ticket_confirmation import check, read, save, paired
 
 DOCS = Path(__file__).resolve().parents[1] / "docs/experiments"
-
-
-def stamp(text):
-    t = datetime.fromisoformat(text)
-    check(t.tzinfo is not None, "Missing timezone")
-    return t.timestamp()
-
-
-def job_times(job):
-    start, end = stamp(job["started_at"]), stamp(job["completed_at"])
-    bounds = []
-    for name in ("Create disposable cluster", "Check Train Ticket service connectivity and probe isolation",
-                 "Record status and remove cluster"):
-        step, = [s for s in job["steps"] if s["name"] == name]
-        check(step["conclusion"] == (job["conclusion"] if len(bounds) == 2 else "success"), name)
-        bounds.extend((stamp(step["started_at"]), stamp(step["completed_at"])))
-    check([start, *bounds, end] == sorted([start, *bounds, end]), "Invalid step order")
-    return dict(job=end-start, cluster=bounds[1]-bounds[0], experiment=bounds[3]-bounds[2],
-                teardown=bounds[5]-bounds[4])
 
 
 def intervals(z, record):

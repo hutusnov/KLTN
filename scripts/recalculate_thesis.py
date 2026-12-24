@@ -1,4 +1,5 @@
 """Recalculate thesis tables from processed evidence using only Python 3.11+."""
+from datetime import datetime
 import csv
 import hashlib
 import json
@@ -11,7 +12,8 @@ SMALL = ["s2-small-r1/pairs.csv"] + [f"s2-small-r{'23' if i < 4 else '45'}/pairs
 FILES = [*SMALL, "ec2-180/pairs.csv", "rq1-reference-confirmed.json", "s2-medium-final/pairs.csv",
          "s2-probe-cost.csv", "s2-control-intervals.csv", "rq3-paired-metrics.json",
          "rq3-ticket-scope.json", "ticket-rule-runtime.json",
-         "ticket-balanced.json", "ticket-balanced-manifest.json"]
+         "ticket-balanced.json", "ticket-balanced-manifest.json",
+         "ticket-ci-jobs.json", "ticket-ci-stages.json"]
 
 
 def check(condition, reason):
@@ -61,6 +63,57 @@ def balanced_ticket(data, manifest):
                 pct(cost + full["seconds"], cost + selected["seconds"]), 2))
     check(not expected and len(seen) == 30, "Ticket coverage")
     return result
+
+
+def stamp(text):
+    t = datetime.fromisoformat(text)
+    check(t.tzinfo is not None, "Missing timezone")
+    return t.timestamp()
+
+
+def job_times(job):
+    start, end = stamp(job["started_at"]), stamp(job["completed_at"])
+    bounds = []
+    for name in ("Create disposable cluster", "Check Train Ticket service connectivity and probe isolation",
+                 "Record status and remove cluster"):
+        step, = [s for s in job["steps"] if s["name"] == name]
+        check(step["conclusion"] == (job["conclusion"] if len(bounds) == 2 else "success"), name)
+        bounds.extend((stamp(step["started_at"]), stamp(step["completed_at"])))
+    check([start, *bounds, end] == sorted([start, *bounds, end]), "Invalid step order")
+    return dict(job=end-start, cluster=bounds[1]-bounds[0], experiment=bounds[3]-bounds[2],
+                teardown=bounds[5]-bounds[4])
+
+
+def ticket_ci(jobs, stages):
+    expected = {f"ticket-{case}-{run}-{attempt}"
+                for case in ("price-wide", "price-equivalent", "equivalent-peer")
+                for run in (50651637186, 50652978078)
+                for attempt in ([1, 2] if (case, run) == ("price-equivalent", 50652978078) else [1])}
+    failed = "ticket-price-equivalent-50652978078-1"
+    rows = stages["seconds"]
+    check(len(jobs) == len({job["id"] for job in jobs}) == 7 and set(rows) == expected - {failed}
+          and set(stages["failedBeforeMeasurement"]) == {failed}, "CI coverage")
+    seen = set()
+    for job in jobs:
+        case = job["name"].removeprefix("trial (").removesuffix(")")
+        key = f"ticket-{case}-{job['run_id']}-{job['run_attempt']}"
+        check(key in expected and key not in seen and job["name"] == f"trial ({case})", "CI key")
+        seen.add(key)
+        times = job_times(job)
+        if key == failed:
+            check(job["conclusion"] == "failure" and times == stages["failedBeforeMeasurement"][key],
+                  "Failed CI job")
+            continue
+        r = rows[key]
+        check(job["conclusion"] == "success" and all(r[k] == v for k, v in times.items()), "CI timestamps")
+        check(all(isfinite(v) and v > 0 for v in r.values()) and r["gateProbe"] < r["gateCommand"]
+              and r["referenceProbe"] < r["referenceCommand"] and
+              sum(r[k] for k in ("submission", "readiness", "gateCommand", "referenceCommand"))
+              < r["experiment"], "CI intervals")
+    medians = {k: median(r[k] for r in rows.values()) for k in next(iter(rows.values()))}
+    check(medians == stages["medianSeconds"], "CI median")
+    return dict(completed=len(rows), failedBeforeMeasurement=1,
+                medianSeconds={k: round(v, 3) for k, v in medians.items()})
 
 
 def calculate(root):
@@ -154,6 +207,7 @@ def calculate(root):
         check(passed == t["verifiedInTam"], "RQ3 verification")
         result["RQ3"][t["application"]+"/"+t["method"]] = dict(verifiedInTam=passed,
             persistentOutsideTam=len(t["persistentOutsideTam"]))
+    result["ticketCI"] = ticket_ci(read("ticket-ci-jobs.json"), read("ticket-ci-stages.json"))
     result["ticketScale"] = balanced_ticket(read("ticket-balanced.json"), read("ticket-balanced-manifest.json"))
     patches = read("rq3-ticket-scope.json")["cases"]
     actual = read("ticket-rule-runtime.json")["cases"]

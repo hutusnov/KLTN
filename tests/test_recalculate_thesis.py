@@ -12,6 +12,23 @@ DATA = ROOT / "docs/experiments"
 
 
 class ThesisReplay(unittest.TestCase):
+
+    def test_ci_timing(self):
+        from scripts.recalculate_thesis import ticket_ci
+        jobs = json.loads((DATA / "ticket-ci-jobs.json").read_bytes())
+        data = json.loads((DATA / "ticket-ci-stages.json").read_bytes())
+        self.assertEqual(ticket_ci(jobs, data)["medianSeconds"]["job"], 573)
+        with self.assertRaises(ValueError):
+            ticket_ci(jobs[:-1] + jobs[:1], data)
+        row = next(iter(data["seconds"].values()))
+        with self.assertRaisesRegex(ValueError, "CI timestamps"):
+            row["cluster"] += 1
+            ticket_ci(jobs, data)
+        row["cluster"] -= 1
+        with self.assertRaisesRegex(ValueError, "CI intervals"):
+            row["gateProbe"] = row["gateCommand"] + 1
+            ticket_ci(jobs, data)
+
     def test_thesis(self):
         result = calculate(DATA)
         self.assertEqual(result["RQ1"]["tp"], 160)
