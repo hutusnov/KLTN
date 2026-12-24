@@ -2,6 +2,12 @@
 
 Đã thu đủ 360 cặp so sánh. [S1](../ec2-180/pairs.csv) và S2 mỗi phương pháp có 180 cặp, gồm 18 ca × 5 vòng × 2 quy mô. Một cặp gồm một lần chạy toàn ma trận và một lần chọn quan hệ theo thay đổi trên cùng trạng thái. Đây là các lần đo lặp, không phải 360 lỗi khác nhau.
 
+## Đọc từng cặp đo ở quy mô vừa
+
+Trong [pairs.csv](pairs.csv), `testedRelations` liệt kê các quan hệ có lần thử trong OAM của S2. Mỗi mã gồm tên ứng dụng và mã quan hệ. Nhiều bản sao và lần thử lại có thể cùng thuộc một quan hệ. Cột `selectedDrift` (tên cũ là `selected`) đếm số sai lệch S2 ghi nhận. Một ca đối chứng có thể có hai quan hệ được thử và không có sai lệch. Cột `untested` đếm các quan hệ chưa đo, không tính chúng là khớp.
+
+Ở quy mô vừa, mỗi cặp đo có hai quan hệ được S2 kiểm tra. TeaStore r010, r015 và Online Boutique r008, r017 mỗi quan hệ xuất hiện trong 45 cặp. Đây cũng là [bốn quan hệ ở quy mô nhỏ](../s2-coverage.md). Phép thử tăng số bản sao cho biết chi phí thay đổi ra sao trên cùng nhóm quan hệ. Nó chưa cho biết S2 phát hiện sai lệch tốt đến đâu nếu thay đổi nhắm vào 44 quan hệ còn lại.
+
 ## Kết quả S2
 
 | Quy mô | Cặp | Lần thử toàn ma trận | Lần thử S2 | Giảm | Sai lệch cùng chiều / tham chiếu | Đối chứng không cảnh báo |
