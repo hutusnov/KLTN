@@ -190,3 +190,11 @@ Chương trình thử kết nối khi chưa hạn chế, kiểm tra cấu hình 
 | archived | 2 | Hai ca đã có bằng chứng riêng trên kind, gồm 5 sai lệch trên 7 quan hệ. |
 
 Hai nhóm đầu dự kiến tạo 39 sai lệch khác nhau. Mỗi ca chạy riêng một ứng dụng, dùng toàn ma trận của ứng dụng đó để so sánh. Thứ tự ưu tiên đích có nhiều quan hệ giúp kiểm tra sớm trường hợp một thay đổi ảnh hưởng nhiều nguồn. Không suy rộng từ các ca chạy đầu hoặc cộng thời gian với thí nghiệm EC2. Nếu một nhánh thiếu bằng chứng, giữ nguyên nhật ký và đánh dấu chưa kết luận.
+
+### Chuẩn bị đợt 14 đích
+
+Từ thư mục gốc với PYTHONPATH gồm src và thư mục gốc, chạy `python -m scripts.render_kind_targets preview.yml` để xem trước. Tệp đầu ra phải chưa tồn tại. Lệnh này không gửi yêu cầu tới GitHub. Kiểm tra bằng `python -m unittest discover -s tests -p test_render_kind_targets.py`.
+
+Cấu hình dự kiến chỉ dùng khi tạo mới nhánh feature/rq2-kind-targets-14 với tệp .github/workflows/rq2-targets.yml. Không đưa tệp sinh ra vào main. Mỗi ca dùng một máy chạy Ubuntu riêng, tối đa hai ca đồng thời, 65 phút mỗi công việc và 45 phút cho bước đo kèm kiểm tra lại. Trần thời lượng cộng dồn của 14 công việc là 910 phút máy chạy. Đây là giới hạn cấu hình, không phải dự báo chi phí. Không tự chạy lại khi cập nhật nhánh.
+
+Bước kiểm tra đầu vào xác minh mã ca và tập quan hệ dự kiến trước khi tạo cụm. Sau khi đo, quy trình kiểm tra lại dữ liệu, yêu cầu xóa cụm và tải thư mục evidence lên GitHub Actions với hạn lưu 14 ngày. Nếu công việc bị hủy hoặc hết thời gian, phải kiểm tra riêng trạng thái thu hồi và bằng chứng. Không coi công việc thành công đồng nghĩa với việc S2 phát hiện đủ sai lệch. Cần đối chiếu comparison trong verified.json và mã lượt đo của hai chiến lược.
