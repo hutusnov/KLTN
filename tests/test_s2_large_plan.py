@@ -70,8 +70,13 @@ class LargePlan(unittest.TestCase):
         self.assertEqual(demand, dict(pods=199, cpuMilli=10345, memoryMi=21432))
         rows = report["blocks"]
         self.assertEqual(sum(r["pairs"] for r in rows), 180)
-        self.assertEqual(sum(r["pairs"] for r in rows if r.get("ruledOutBeforeSystem")), 174)
-        self.assertEqual([r["block"] for r in rows if r.get("missingSnapshot")], ["1712-medium-r1"])
+        self.assertEqual(sum(r["pairs"] for r in rows if r.get("ruledOutBeforeSystem")), 180)
+        recovered, = [r for r in rows if r.get("archive")]
+        self.assertEqual((recovered["block"], recovered["matchedFiles"]), ("1712-medium-r1", 324))
+        self.assertEqual(recovered["allocatable"]["pods"], 150)
+        from scripts.s2_archived_capacity import recovered_snapshot
+        with self.assertRaisesRegex(ValueError, "Unexpected recovery archive"):
+            recovered_snapshot(reference, reference.parent)
         limits = dict(pods="150", cpu="8", memory="32Gi")
         node = {"status": {"allocatable": limits}}
         self.assertEqual(compare({"items": [node]}, demand)["minimumShortfall"],
