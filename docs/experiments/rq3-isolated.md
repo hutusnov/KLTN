@@ -54,3 +54,26 @@ Kết quả làm rõ giới hạn của bản vá. Trên TeaStore, kết nối t
 python -m scripts.rq3_runtime_predictions evidence predictions.csv
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-runtime-predictions.csv predictions.csv
 ~~~
+
+## Đối chiếu bốn tiêu chí RQ3 trong mục 8 của đề cương
+
+[Tổng hợp từ bốn gói gốc](rq3-paired-metrics.json) dùng hai ca phát triển đã chọn trước cho mỗi phương pháp. Mẫu số 2 chỉ gồm các đề xuất đã chốt để thử trên cụm. Không dùng tỷ lệ này để suy ra khả năng sinh bản vá thành công trên toàn bộ yêu cầu gửi cho mô hình.
+
+| Tiêu chí | Qwen3 | Quy tắc |
+|---|---:|---:|
+| YAML gốc đọc được và khớp đề xuất | 2/2 | Không có tệp YAML gốc |
+| Chuyển đối tượng JSON sang YAML rồi đọc lại không đổi | Không dùng | 2/2 |
+| Kubernetes chấp nhận bản vá | 2/2 | 2/2 |
+| Khắc phục đủ sai lệch mục tiêu | 2/2 | 2/2 |
+| Không phát sinh sai lệch mới trong TAM | 2/2 | 2/2 |
+| Đạt tất cả điều kiện khôi phục trong TAM | 2/2 | 2/2 |
+| Khôi phục cả TAM lẫn mọi kết nối bổ sung đã đo | 0/2 | 0/2 |
+
+Hàng cuối là phép kiểm tra bổ sung. Năm kết nối TeaStore và chín kết nối Online Boutique bị chặn ngay sau đột biến, trước khi áp dụng bản vá. Chúng vẫn bị chặn sau sửa. Không có bằng chứng bản vá gây ra các lỗi này. Việc có nên mở lại các kết nối đó phụ thuộc vào ý định nghiệp vụ. Nếu chủ ứng dụng yêu cầu duy trì một kết nối, cần bổ sung yêu cầu vào TAM trước đợt đánh giá tiếp theo.
+
+Để tái lập, dùng bốn thư mục trong biến $folders ở trên và kho Git có phiên bản 89c41ba8. Chương trình kiểm tra lại mã băm, đối chiếu đề xuất gốc, phản hồi API và các trạng thái trước, sau, hoàn tác và khôi phục. Không gọi lại mô hình.
+
+~~~powershell
+python -m scripts.rq3_paired_metrics metrics-local.json @folders
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-paired-metrics.json metrics-local.json
+~~~
