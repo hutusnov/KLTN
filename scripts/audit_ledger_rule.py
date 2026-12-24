@@ -26,7 +26,7 @@ def score(records, fault, sha):
                 drift=drift, humanReviewRequired=True)
 
 
-def audit(root, case, commit):
+def audit(root, case, commit, *, provider=None):
     files = dict(generate())[case]
     check(freeze() == read(ROOT/"research-design/ledger-holdout.json"), "Changed fixture")
     for name, data in files.items():
@@ -36,7 +36,7 @@ def audit(root, case, commit):
     seq = [s for s in steps(files) if s["stage"] != "selected"]
     check(read(root/"sequence.json") == seq, "Base plan")
     src = root/"reference/synthetic"
-    proposal = candidate(files, case, read(src/"oam.json"), read(src/"evidence.json"))
+    proposal = (provider or candidate)(files, case, read(src/"oam.json"), read(src/"evidence.json"))
     check(proposal == read(root/"proposal.json") and
           yaml.safe_load((root/"candidate.yaml").read_bytes()) == proposal["after"], "Proposal binding")
     files["patched"] = dict(files["after"], items=replacement(files["after"]["items"], proposal))

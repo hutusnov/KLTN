@@ -22,7 +22,7 @@ def candidate(files, case, oam, evidence):
     return proposal
 
 
-def verify(trial, case, seq):
+def verify(trial, case, seq, *, provider=None):
     files, root = trial.files, trial.root
     inventory, records = [], {}
 
@@ -42,7 +42,7 @@ def verify(trial, case, seq):
         fault = measure(seq[2])
         check(fault == files["static_labels"], "Fault not reproduced")
         source = root / "reference/synthetic"
-        proposal = candidate(files, case, read(source / "oam.json"), read(source / "evidence.json"))
+        proposal = (provider or candidate)(files, case, read(source / "oam.json"), read(source / "evidence.json"))
         save(root / "proposal.json", proposal)
         text = yaml.safe_dump(proposal["after"], sort_keys=False)
         (root / "candidate.yaml").write_text(text, encoding="utf8")
