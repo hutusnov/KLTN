@@ -69,7 +69,7 @@ Trong 90 cặp quy mô vừa, mỗi chiến lược chạy trước 45 lần. Đ
 | Ứng dụng thay đổi | Toàn ma trận trước | S2 trước |
 |---|---:|---:|
 | TeaStore | 79,83% (23 cặp) | 80,01% (22 cặp) |
-| Online Boutique | 93,79% (22 cặp) | 93,76% (23 cặp) |
+| Online Boutique | 93,78% (22 cặp) | 93,76% (23 cặp) |
 
 S2 có thời gian toàn nhánh ngắn hơn trong cả hai thứ tự trên tập đã đo. [Bảng phân theo đợt và ứng dụng](order.csv) cho thấy 22/24 nhóm có đủ hai thứ tự. TeaStore ở đợt 2 và 10 chỉ chạy toàn ma trận trước, nên để trống ô còn thiếu. Ngay cả khi có cả hai thứ tự, các ca trong một đợt khác nhau. Vì vậy chưa thể tách riêng tác động của thứ tự chạy. Thời gian này chưa bao gồm bước chạy lại toàn ma trận nếu S2 chưa đủ bằng chứng để kết luận đạt.
 
