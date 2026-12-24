@@ -35,7 +35,7 @@ def render(tam, proposal, verification, source):
     return "```suggestion\n" + replacement + "```\n"
 
 
-def prepare(commit, filename, tam, proposal, verification, output):
+def prepare(commit, filename, tam, proposal, verification, output, *, review_tam=None):
     require(re.fullmatch("[a-f0-9]{40}", commit), "Expected reviewed commit SHA")
     require(re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.ya?ml", filename)
             and not set(filename.split("/")).intersection({".", ".."}), "Expected repository YAML path")
@@ -48,18 +48,30 @@ def prepare(commit, filename, tam, proposal, verification, output):
     text = render(tam, proposal, verification, source)
     meta = dict(commit=commit, path=filename, startLine=1, endLine=len(source.splitlines()),
                 proposalSha256=digest(proposal), humanReviewRequired=True, posted=False)
+    meta["measuredTamSha256"] = proposal["tamSha256"]
+    meta["scopeReview"] = None
+    if review_tam is not None:
+        from .screen import review_scope
+        meta["scopeReview"] = review_scope(tam, review_tam, proposal["after"])
+    blocked = bool(meta["scopeReview"] and meta["scopeReview"]["additionalReviewRequired"])
+    meta["status"] = "additional-review-required" if blocked else "local-suggestion"
     output.mkdir()
-    (output / "suggestion.md").write_text(text, encoding="utf8")
     (output / "review.json").write_text(json.dumps(meta, indent=2)+"\n", encoding="utf8")
+    require(not blocked, "Unmeasured relations at selected destinations. See review.json")
+    (output / "suggestion.md").write_text(text, encoding="utf8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("commit", "path", "tam", "proposal", "verification", "output"):
         parser.add_argument("--" + arg, required=True)
+    parser.add_argument("--review-tam", help="Check for unmeasured relations in a wider TAM")
     args = parser.parse_args()
     try:
+        wider = load_document(args.review_tam) if args.review_tam is not None else None
+        require(args.review_tam is None or isinstance(wider, dict), "Invalid review TAM")
         prepare(args.commit, args.path, load_document(args.tam), load_document(args.proposal),
-                load_document(args.verification), Path(args.output))
+                load_document(args.verification), Path(args.output),
+                review_tam=wider)
     except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))

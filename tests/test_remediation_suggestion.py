@@ -56,3 +56,21 @@ class SuggestionTests(unittest.TestCase):
                                                return_value="fixture") as render_mock:
             prepare(commit, name, self.t, self.p, self.v, Path(tmp)/"out")
             self.assertEqual(render_mock.call_args.args[-1], subprocess.check_output(["git", "show", "HEAD:"+name]))
+
+    def test_wider_scope_withholds_suggestion(self):
+        relation = dict(self.t["relations"][0], id="another-port", port=8081)
+        wide = dict(self.t, relations=[*self.t["relations"], relation])
+        with TemporaryDirectory() as tmp, patch("netpolguard.remediation.suggestion.subprocess.check_output",
+                side_effect=[b"a"*40, b"100644 blob object\tpolicy.yaml\n", self.source]*2):
+            root = Path(tmp)
+            args = ("a"*40, "policy.yaml", self.t, self.p, self.v)
+            with self.assertRaisesRegex(ValueError, "Unmeasured"):
+                prepare(*args, root/"held", review_tam=wide)
+            self.assertFalse((root/"held/suggestion.md").exists())
+            report = load_document(root/"held/review.json")
+            self.assertEqual(report["status"], "additional-review-required")
+            missing, = report["scopeReview"]["unmeasuredAtSelectedDestinations"]
+            self.assertEqual(missing["relationId"], "another-port")
+            prepare(*args, root/"same", review_tam=self.t)
+            self.assertTrue((root/"same/suggestion.md").is_file())
+            self.assertEqual(load_document(root/"same/review.json")["status"], "local-suggestion")

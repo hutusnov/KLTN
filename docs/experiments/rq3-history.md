@@ -599,3 +599,16 @@ Chỉ dùng verification.json lấy từ lần kiểm chứng tin cậy của nh
 Tệp review.json ghi commit, đường dẫn và dải dòng của toàn bộ tài liệu. Tệp suggestion.md chứa khối đề xuất chỉnh sửa. Người duyệt cần xác nhận commit của PR còn khớp, toàn bộ dải dòng có thể được nhận xét trên phần thay đổi, kiểm tra các quyền ngoài TAM rồi mới cân nhắc đưa gợi ý vào PR. Nếu chỉ một phần tệp xuất hiện trong phần thay đổi, không dán toàn bộ gợi ý vào một dòng. Với tệp nhiều tài nguyên, có chú thích hay siêu dữ liệu bổ sung, cần rà soát thủ công để tránh mất nội dung. Chính sách thử nghiệm có không gian tên khác chính sách trong kho cũng bị từ chối.
 
 Lệnh chỉ tạo tệp cục bộ, không liên hệ GitHub, không đặt trạng thái CI, không tự sửa tệp hay hợp nhất PR. Đã kiểm thử ngoại tuyến đường dẫn Git và các điều kiện từ chối. Chưa xác minh việc đăng gợi ý trên PR thực tế.
+
+### Kiểm tra phạm vi trước khi xuất gợi ý
+
+Khi có TAM rộng hơn, thêm `--review-tam "$WideTam"` vào lệnh xuất gợi ý. TAM này phải giữ nguyên các đơn vị triển khai và quan hệ đã đo. Nếu còn quan hệ chưa đo đến đích mà chính sách chọn theo nhãn khai báo, công cụ ghi `additional-review-required` vào `review.json`, trả mã khác 0 và không tạo `suggestion.md`. Cần kiểm tra các quan hệ đó và xác minh lại bản vá trên phạm vi mở rộng. Nếu bỏ tùy chọn này, `scopeReview` có giá trị null và kết luận chỉ áp dụng cho TAM đã đo.
+
+[Đối chiếu price-peer](rq3-price-review.json) dùng bản vá quy tắc của ca 13 quan hệ. Cả TAM 17 và 216 quan hệ đều bổ sung cùng một kết nối đến dịch vụ giá vé mà bản vá chưa cấp quyền, từ ts-basic-service qua TCP 16579 (r014). Đây là một thiếu sót có sẵn trong [chính sách sau thay đổi](rq3-ticket-scope.json). Phép kiểm tra chỉ xét một chính sách chiều vào và nhãn khai báo. [Hai lượt đo trên cụm](train-ticket-pilot.md) xác nhận lỗi của chính sách trước khi sửa ở phạm vi 17 quan hệ. Chưa đo bản vá này trên toàn bộ 216 quan hệ.
+
+Để tái lập, dùng tệp đề xuất từ thư mục `ticket-price-peer-50642984717-1` của lần phát lại bản vá quy tắc.
+
+~~~powershell
+python -m scripts.review_price_scope ticket-price-peer-50642984717-1/proposal.json price-local.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq3-price-review.json price-local.json
+~~~
