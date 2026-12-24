@@ -481,6 +481,29 @@ class IntegrationTests(unittest.TestCase):
         self.assertFalse(records[0]['readyServiceMember'])
         self.assertEqual(records[0]['endpointSlices'][0]['conditions'], {'ready': False})
 
+    def test_probe_endpoint_conditions_by_uid_or_address(self):
+        client = RuntimeClient(self.tam, 'test')
+        original = dict(uid='original', namespace='kltn-s2', node='node', labels={'app': 'frontend'})
+        probe = dict(original, uid='probe', name='probe', ip='10.0.0.9')
+        raw = {'metadata': {'annotations': {'netpolguard.io/probe-run': 'run'},
+                            'ownerReferences': [{'uid': 'original', 'controller': True}]},
+               'spec': {'containers': [{'name': 'probe'}]}}
+        def verify(ref, addresses, conditions):
+            endpoint = dict(targetRef=ref, addresses=addresses, conditions=conditions)
+            group = dict(metadata=dict(namespace='kltn-s2', name='frontend'), endpoints=[endpoint])
+            client.run = Mock(side_effect=[dict(items=[group]), raw])
+            return client.verify_probe_safety({'frontend': [original]}, {'frontend': [probe]}, 'run')[0]
+        for ref, addresses in ((None, [probe['ip']]), (dict(uid='probe'), ['10.0.0.8'])):
+            for state in (True, None, 'false', 0):
+                with self.subTest(ref=ref, state=state), self.assertRaisesRegex(ValidationError, 'serving'):
+                    verify(ref, addresses, dict(ready=False, serving=state))
+            for state in (None, {}, dict(serving=False)):
+                with self.assertRaisesRegex(ValidationError, 'ready Service'):
+                    verify(ref, addresses, state)
+            state = dict(ready=False, serving=False)
+            self.assertEqual(verify(ref, addresses, state)['endpointSlices'][0]['conditions'], state)
+        self.assertEqual(verify(None, ['10.0.0.8'], dict(ready=True, serving=True))['endpointSlices'], [])
+
     def test_host_vm_clock_skew_does_not_invalidate_monotonic_order(self):
         for sample in self.evidence['samples']:
             for row in sample['controlEvidence']['after']:

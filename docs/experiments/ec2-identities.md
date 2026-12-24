@@ -65,3 +65,11 @@ python -m scripts.s2_service_membership .. membership-local.csv
 git diff --no-index --ignore-cr-at-eol docs/experiments/s2-service-membership.csv membership-local.csv
 python -m unittest discover -s tests -p test_s2_service_membership.py
 ~~~
+
+### Điều kiện kiểm tra cho các lượt đo tiếp theo
+
+Sau khi đối chiếu 180 cặp, nhóm bổ sung điều kiện trong `RuntimeClient.verify_probe_safety`. Nếu UID hoặc địa chỉ IP trùng Pod thăm dò trong cùng không gian tên, trường `ready` phải bằng false. Nếu có trường `serving`, giá trị cũng phải bằng false. Trường `serving` vắng mặt vẫn được giữ nguyên để tương thích với dữ liệu cũ. Khi phân tích, cột `servingNotFalse` tính cả trường hợp vắng mặt, nên chỉ kết luận có bằng chứng chưa phục vụ khi trường này được ghi rõ.
+
+Nếu kiểm tra trước khi đo thất bại, chương trình không tiếp tục thăm dò. Nếu thất bại ở lần kiểm tra sau, chương trình lưu lỗi ổn định, không coi đây là sai lệch quyền truy cập. Khối dọn dẹp vẫn được thực hiện. Các lần đo cũ chỉ kiểm tra trực tiếp `ready`. Việc đọc lại dữ liệu gốc cho cùng tệp CSV với ba cột cảnh báo đều bằng 0, nên không loại thêm cặp nào theo hai điều kiện trên. Chưa chạy phiên bản mới trên cụm.
+
+Kiểm tra bằng `python -m unittest discover -s tests -p test_runtime_integration.py`. Các tình huống gồm trùng riêng UID, trùng riêng IP, thiếu thông tin sẵn sàng, giá trị sai kiểu và điểm cuối thuộc Pod khác.

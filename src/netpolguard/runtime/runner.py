@@ -128,9 +128,20 @@ class RuntimeClient(Kubectl):
                         continue
                     require(isinstance(entries, list), 'Invalid EndpointSlice entries')
                     for endpoint in entries:
-                        if endpoint.get('targetRef', {}).get('uid') == probe['uid'] or probe['ip'] in endpoint.get('addresses', []):
-                            require(endpoint.get('conditions', {}).get('ready') is False, 'Probe published as a ready Service endpoint')
-                            endpoints.append({'slice': group['metadata']['name'], 'conditions': endpoint.get('conditions', {})})
+                        require(isinstance(endpoint, dict), 'Invalid EndpointSlice endpoint')
+                        ref = endpoint.get('targetRef')
+                        addresses = endpoint.get('addresses', [])
+                        require((ref is None or isinstance(ref, dict)) and isinstance(addresses, list),
+                                'Invalid EndpointSlice identity')
+                        if (ref or {}).get('uid') != probe['uid'] and probe['ip'] not in addresses:
+                            continue
+                        conditions = endpoint.get('conditions')
+                        require(isinstance(conditions, dict) and conditions.get('ready') is False,
+                                'Probe may be published as a ready Service endpoint')
+                        # Older snapshots may omit serving. Preserve absence instead of inferring False.
+                        require('serving' not in conditions or conditions['serving'] is False,
+                                'Probe may be a serving Service endpoint')
+                        endpoints.append({'slice': group['metadata']['name'], 'conditions': conditions})
                 records.append({'probeUID': probe['uid'], 'originalUID': original['uid'],
                                 'sameLabelsNamespaceNode': True, 'readyServiceMember': False, 'endpointSlices': endpoints})
         return records
