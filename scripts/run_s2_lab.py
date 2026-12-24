@@ -98,7 +98,10 @@ def main(argv=None):
     parser.add_argument("--output", required=True)
     parser.add_argument("--restore-policy", type=Path)
     parser.add_argument("--restore-sha256")
+    parser.add_argument("--source-parity", action="store_true", help="Dedicated single-node kind fixture only")
     args = parser.parse_args(argv)
+    if args.source_parity and args.context != "kind-npg-synthetic":
+        parser.error("Source comparison requires kind-npg-synthetic")
     if (args.restore_policy is None) != (args.restore_sha256 is None):
         parser.error("Specify both restore policy and digest")
     restore_path = "examples/runtime/baseline.yaml"
@@ -152,12 +155,22 @@ def main(argv=None):
         if execute([sys.executable, "-m", "netpolguard.runtime.preflight", "--context", args.context,
                     "--kubeconfig", args.kubeconfig, "--output", str(out / "preflight")], "preflight", 100):
             raise RuntimeError("Infrastructure preflight failed; fixtures were not changed")
+        if args.source_parity:
+            nodes = json.loads((out / "preflight/nodes.json").read_text())["items"]
+            if len(nodes) != 1 or nodes[0]["metadata"]["name"] != "npg-synthetic-control-plane":
+                raise RuntimeError("Expected isolated single-node kind lab")
+            ns = kube + ["get", "namespace", "kltn-s2", "--ignore-not-found", "-o", "name"]
+            if execute(ns, "namespace-before") or (out / "namespace-before.txt").read_text().strip():
+                raise RuntimeError("Source comparison requires a fresh fixture namespace")
         touched = True  # An unsuccessful apply may still have changed some resources.
         for filename in ("app.yaml", "controls-app.yaml"):
             if execute(kube + ["apply", "-f", "examples/runtime/" + filename], "apply-" + filename):
                 raise RuntimeError("Fixture apply failed")
         if execute(kube + ["rollout", "status", "deployment", "-n", "kltn-s2", "--timeout=180s"], "readiness"):
             raise RuntimeError("Workloads not ready")
+        if args.source_parity:
+            from scripts.source_parity import prepare_clients
+            prepare_clients(kube, execute, out)
         for case in EXPECTED:
             if execute(kube + ["apply", "-f", "examples/runtime/" + case + ".yaml"], "apply-" + case):
                 raise RuntimeError("Policy apply failed")
@@ -166,7 +179,7 @@ def main(argv=None):
             checks.append(assess_case(case, code, out / case / "report.json"))
             if not checks[-1]["passed"]:
                 raise RuntimeError("Unexpected result for " + case)
-    except (RuntimeError, OSError) as exc:
+    except (RuntimeError, OSError, ValueError, KeyError) as exc:
         failure = str(exc)
     finally:
         if touched:
@@ -189,6 +202,12 @@ def main(argv=None):
                 if not restore_check["passed"]:
                     failure = failure or "Restored baseline connectivity not confirmed"
             execute(kube + ["get", "pods", "-n", "kltn-s2", "-o", "json"], "pods-after")
+        if args.source_parity and failure is None and restored and restore_check and restore_check["passed"]:
+            from scripts.source_parity import collect_clients
+            try:
+                collect_clients(kube, execute, out)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                failure = "Source comparison: " + str(exc)
         passed = (failure is None and restored and restore_check is not None and restore_check["passed"]
                   and len(checks) == len(EXPECTED) and all(c["passed"] for c in checks))
         report = {"startedAt": started, "timeUTC": datetime.now(timezone.utc).isoformat(),

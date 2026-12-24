@@ -1,0 +1,199 @@
+name: Isolated source and price checks
+'on':
+  push:
+    branches:
+    - feature/kltn-source-price-check
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Prepare tools
+      run: 'set -euo pipefail
+
+        python -m pip install -r requirements.lock
+
+        mkdir evidence
+
+        cd "$RUNNER_TEMP"
+
+        mkdir bin
+
+        curl -fL --retry 3 -o kind https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64
+
+        curl -fL --retry 3 -o kind.sha256sum https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64.sha256sum
+
+        printf ''%s  kind\n'' "$(cut -d '' '' -f1 kind.sha256sum)" | sha256sum --check
+
+        install -m 0755 kind ./bin/kind
+
+        curl -fL --retry 3 -o kubectl https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl
+
+        curl -fL --retry 3 -o kubectl.sha256 https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl.sha256
+
+        printf ''%s  kubectl\n'' "$(cat kubectl.sha256)" | sha256sum --check
+
+        install -m 0755 kubectl ./bin/kubectl
+
+        curl -fL --retry 3 -o helm.tar.gz https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz
+
+        curl -fL --retry 3 -o helm.sha256 https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz.sha256sum
+
+        printf ''%s  helm.tar.gz\n'' "$(cut -d '' '' -f1 helm.sha256)" | sha256sum --check
+
+        tar -xzf helm.tar.gz
+
+        install -m 0755 linux-amd64/helm ./bin/helm
+
+        echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+        echo "KUBECONFIG=$RUNNER_TEMP/npg.config" >> "$GITHUB_ENV"
+
+        '
+    - name: Create disposable cluster
+      run: "set -euo pipefail\n{ kind version; helm version; kubectl version --client; python --version; } > evidence/tools.txt\ncat > kind.yaml\
+        \ <<'EOF'\nkind: Cluster\napiVersion: kind.x-k8s.io/v1alpha4\nnetworking:\n  disableDefaultCNI: true\n  podSubnet: \"10.244.0.0/16\"\n\
+        nodes:\n  - role: control-plane\n    image: kindest/node:v1.33.0@sha256:02f73d6ae3f11ad5d543f16736a2cb2a63a300ad60e81dac22099b0b04784a4e\n\
+        EOF\ncp kind.yaml evidence/\nmkdir -p evidence/evidence/bootstrap\ntick() { python -c 'import time; print(time.monotonic_ns())'; }\nstart=$(tick)\n\
+        kind create cluster --name npg-synthetic --config kind.yaml --kubeconfig \"$KUBECONFIG\"\ncreated=$(tick)\nhelm upgrade --install cilium\
+        \ cilium --repo https://helm.cilium.io/ --version 1.18.3 \\\n  --namespace kube-system --set operator.replicas=1 \\\n  --set ipam.mode=kubernetes\
+        \ --set kubeProxyReplacement=false \\\n  --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m\nkubectl -n kube-system\
+        \ rollout status daemonset/cilium --timeout=240s\nkubectl wait --for=condition=Ready node --all --timeout=180s\nready=$(tick)\nprintf\
+        \ '{\"startNs\":%s,\"kindEndNs\":%s,\"readyEndNs\":%s}\\n' \"$start\" \"$created\" \"$ready\" > evidence/evidence/bootstrap/cluster-timing.json\n"
+    - name: Check malformed intent and missing workloads before deployment
+      env:
+        PYTHONPATH: src:.
+      run: python -m scripts.e3_negative evidence/negative "$KUBECONFIG"
+    - name: Verify regression and restored connectivity
+      env:
+        SOURCE_PARITY: 'true'
+        PYTHONPATH: src:.
+      run: "set -euo pipefail\nextra=()\nif [[ \"$SOURCE_PARITY\" == true ]]; then extra+=(--source-parity); fi\ngit rev-parse HEAD > evidence/commit.txt\n\
+        printf '{\"commit\":\"%s\",\"environment\":\"kind-local\"}\\n' \"$(cat evidence/commit.txt)\" > evidence/source.json\ncp examples/runtime/baseline.yaml\
+        \ \"$RUNNER_TEMP/restore.yaml\"\ndigest=$(sha256sum \"$RUNNER_TEMP/restore.yaml\" | cut -d ' ' -f1)\nif [ -n \"${LAB_IMAGE:-}\" ]; then\n\
+        \  bash scripts/run_image_kind.sh \"$LAB_IMAGE\" \"$digest\"\nelse\n  python -m scripts.run_s2_lab --context kind-npg-synthetic --kubeconfig\
+        \ \"$KUBECONFIG\" \\\n    --output evidence/evidence/runtime --restore-policy \"$RUNNER_TEMP/restore.yaml\" --restore-sha256 \"$digest\"\
+        \ \"${extra[@]}\"\nfi\n"
+    - name: Recompute the four verdicts
+      if: always() && hashFiles('evidence/evidence/runtime/verification.json') != ''
+      env:
+        PYTHONPATH: src:.
+      run: 'python -m scripts.render_ci_summary --mode runtime --evidence evidence --output evidence/report
+
+        python -c "from scripts.pr_gate import replay_suite, Path; import sys; sys.exit(0 if replay_suite(Path(''evidence'')) else 1)"
+
+        '
+    - name: Record status and remove cluster
+      if: always() && env.KUBECONFIG != ''
+      run: 'kubectl --context kind-npg-synthetic get pods -A -o wide > evidence/pods.txt || true
+
+        kind delete cluster --name npg-synthetic
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: source-parity-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        retention-days: 14
+    if: github.event.created == true && github.run_attempt == '1' && github.ref == 'refs/heads/feature/kltn-source-price-check'
+  price:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        layout:
+        - price-wide
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Prepare tools
+      run: 'set -euo pipefail
+
+        python -m pip install -r requirements.lock
+
+        mkdir evidence
+
+        cd "$RUNNER_TEMP"
+
+        mkdir bin
+
+        curl -fL --retry 3 -o kind https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64
+
+        curl -fL --retry 3 -o kind.sha256sum https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64.sha256sum
+
+        printf ''%s  kind\n'' "$(cut -d '' '' -f1 kind.sha256sum)" | sha256sum --check
+
+        install -m 0755 kind ./bin/kind
+
+        curl -fL --retry 3 -o kubectl https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl
+
+        curl -fL --retry 3 -o kubectl.sha256 https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl.sha256
+
+        printf ''%s  kubectl\n'' "$(cat kubectl.sha256)" | sha256sum --check
+
+        install -m 0755 kubectl ./bin/kubectl
+
+        curl -fL --retry 3 -o helm.tar.gz https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz
+
+        curl -fL --retry 3 -o helm.sha256 https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz.sha256sum
+
+        printf ''%s  helm.tar.gz\n'' "$(cut -d '' '' -f1 helm.sha256)" | sha256sum --check
+
+        tar -xzf helm.tar.gz
+
+        install -m 0755 linux-amd64/helm ./bin/helm
+
+        echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+        echo "KUBECONFIG=$RUNNER_TEMP/npg.config" >> "$GITHUB_ENV"
+
+        '
+    - name: Create disposable cluster
+      run: "set -euo pipefail\n{ kind version; helm version; kubectl version --client; python --version; } > evidence/tools.txt\ncat > kind.yaml\
+        \ <<'EOF'\nkind: Cluster\napiVersion: kind.x-k8s.io/v1alpha4\nnetworking:\n  disableDefaultCNI: true\n  podSubnet: \"10.244.0.0/16\"\n\
+        nodes:\n  - role: control-plane\n    image: kindest/node:v1.33.0@sha256:02f73d6ae3f11ad5d543f16736a2cb2a63a300ad60e81dac22099b0b04784a4e\n\
+        EOF\ncp kind.yaml evidence/\nkind create cluster --name npg-synthetic --config kind.yaml --kubeconfig \"$KUBECONFIG\"\nhelm upgrade --install\
+        \ cilium cilium --repo https://helm.cilium.io/ --version 1.18.3 \\\n  --namespace kube-system --set operator.replicas=1 \\\n  --set ipam.mode=kubernetes\
+        \ --set kubeProxyReplacement=false \\\n  --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m\nkubectl -n kube-system\
+        \ rollout status daemonset/cilium --timeout=240s\nkubectl wait --for=condition=Ready node --all --timeout=180s\n"
+    - name: Verify rule patch and rollback
+      env:
+        PYTHONPATH: src:.
+        CASE: ${{ matrix.layout }}
+      run: python -m scripts.run_ticket_rule "$CASE" evidence/trial "$KUBECONFIG"
+    - name: Replay six stages independently
+      env:
+        PYTHONPATH: src:.
+        CASE: ${{ matrix.layout }}
+      run: python -m scripts.audit_ticket_rule --single "$CASE" evidence/trial evidence/audit.json
+    - name: Record status and remove cluster
+      if: always() && env.KUBECONFIG != ''
+      run: 'kubectl --context kind-npg-synthetic get pods -A -o wide > evidence/pods.txt || true
+
+        kubectl --context kind-npg-synthetic get events -A > evidence/events.txt || true
+
+        kind delete cluster --name npg-synthetic
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: rule-${{ matrix.layout }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        retention-days: 14
+    if: github.event.created == true && github.run_attempt == '1' && github.ref == 'refs/heads/feature/kltn-source-price-check'
