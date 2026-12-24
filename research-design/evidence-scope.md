@@ -1,6 +1,17 @@
 # Đối chiếu thiết kế và bằng chứng thực nghiệm
 
-Bản đầu ngày 18/12/2026. Dùng [thiết kế chi tiết](research-design-details-2026-09-28.md), đặc biệt các giả thuyết H1–H3 và kế hoạch ở mục 8. Các ngưỡng và cỡ mẫu ban đầu được giữ nguyên để người đọc thấy mức độ đáp ứng. Các kết quả dưới đây thuộc giai đoạn khảo sát.
+Cập nhật ngày 24/12/2026. Dùng [thiết kế chi tiết](research-design-details-2026-09-28.md), đặc biệt các giả thuyết H1–H3 và kế hoạch ở mục 8. Các ngưỡng và cỡ mẫu ban đầu được giữ nguyên để người đọc thấy mức độ đáp ứng. Các kết quả dưới đây thuộc giai đoạn khảo sát.
+
+## Bốn mục tiêu và ba câu hỏi nghiên cứu
+
+Đối chiếu với Decuong_KLTN_23521696_23521782.pdf, trang 2–3 và 9. Các câu hỏi đánh giá những thành phần có liên hệ với nhau.
+
+| Mục tiêu | Bằng chứng và phạm vi kết luận |
+|---|---|
+| 1. Biểu diễn ý định và quan sát kết nối | [Đối chiếu lại OAM](../docs/experiments/rq1-replay.md) phục vụ RQ1. TAM là kỳ vọng do người phát triển khai báo. Kiểm tra cấu trúc không xác nhận đúng sai của yêu cầu nghiệp vụ. |
+| 2. Phát hiện hồi quy và tích hợp CI/CD | RQ1 đánh giá sai lệch, RQ2 đo chi phí và khả năng bỏ sót. [Kiểm tra CI](../docs/experiments/ci-history.md) là bằng chứng riêng. Thời gian thăm dò không đại diện cho thời gian từ lúc gửi yêu cầu hợp nhất đến khi có kết quả. |
+| 3. Bộ đột biến và nhãn | Bộ ca là cơ sở đánh giá RQ1 và RQ2. [Quy trình rà soát độc lập](rq1-review.md) chưa hoàn tất. Độ khớp với toàn ma trận không thay thế nhãn đã thẩm định. |
+| 4. Giải thích và đề xuất bản vá | [Kiểm chứng cô lập](../docs/experiments/rq3-isolated.md) phục vụ RQ3. Bốn bản vá cho hai ca đã dùng trong phát triển chưa đủ để xếp hạng phương pháp hay đánh giá riêng chất lượng giải thích. |
 
 ## Vì sao cần cả phân tích cấu hình và đo trên cụm?
 
@@ -11,15 +22,15 @@ Khi nhận hai phiên bản cấu hình, NetPolGuard chọn các quan hệ cần
 | Mục | Bằng chứng hiện có | Giới hạn khi kết luận |
 |---|---|---|
 | E1, H1 | [18 ca trên hai ứng dụng](../docs/experiments/rq1-replay.md). Mỗi ca chạy năm lần ở từng quy mô. Cả 16 tổ hợp có sai lệch đều được nhận diện đúng chiều qua các lượt. | Chỉ bốn quan hệ có sai lệch. Hai lượt đọc nhãn độc lập còn thiếu. Chưa dùng điểm số sơ bộ để xác nhận ngưỡng độ chính xác và độ bao phủ 0,95 hoặc tỷ lệ dương tính giả 0,05. |
-| E2, H2 | [S1](../docs/experiments/ec2-case-statistics.md) có 180 cặp. [S2](../docs/experiments/s2-small-r1/README.md) có 90 cặp ở quy mô nhỏ, gồm 18 ca lặp lại qua [năm vòng](../docs/experiments/s2-small-r45/README.md). Ở [quy mô vừa](../docs/experiments/s2-medium-r1.md) đã có 18/90 cặp S2. Mỗi cặp có một lần đo toàn ma trận làm mốc. | Kế hoạch nghiên cứu đặt mục tiêu 10 lần lặp cặp cho từng cấu hình. Lịch triển khai chỉ có 5. Hai quy mô là hai cấu hình khác nhau. Hoàn tất lịch 5 vòng vẫn chưa đủ 10 lần lặp. |
-| E1 và E2, bổ sung đa nút | [Sáu cặp trên bốn EC2](../docs/experiments/vm-placement.md) gồm ba lỗi thiếu quyền, mỗi lỗi thử cùng nút và khác nút. Toàn ma trận thử 108 lượt quan hệ, S2 thử 12. Hai chiến lược cùng phát hiện đúng quan hệ đích trong cả sáu cặp. | Mỗi bố trí đo một lần, luôn chạy toàn ma trận trước. Chỉ dùng một phần Train Ticket. Không cộng vào lịch lặp đơn nút, không dùng để kết luận về lỗi thừa quyền hay độ trễ liên nút. |
+| E2, H2 | [S1](../docs/experiments/ec2-case-statistics.md) và [S2](../docs/experiments/s2-medium-final/README.md) có 180 cặp mỗi phương án. Mỗi cặp so sánh một phương án nhận biết thay đổi với toàn ma trận. | Đề cương trang 9 yêu cầu lặp phép đo trên cùng cấu hình. Đã đo 5 lần cho mỗi ca ở từng quy mô, thấp hơn mục tiêu 10 lần trong thiết kế chi tiết. Hai quy mô không phải hai lần lặp. |
+| E1 và E2, bổ sung đa nút | [Sáu cặp ban đầu](../docs/experiments/vm-placement.md) kiểm tra ba lỗi thiếu quyền. [Tám cặp bổ sung](../docs/experiments/vm-placement-extension.md) kiểm tra hai lỗi thừa quyền và hai ca đối chứng. Mỗi ca có bố trí cùng nút và khác nút. | Mỗi bố trí đo một lần, toàn ma trận chạy trước. Không gộp thời gian với thí nghiệm đơn nút. Train Ticket chỉ có mặt ở nhóm đầu, với một phần dịch vụ. |
 | E3 | [Hai phiên GitHub Actions](../docs/experiments/ci-history.md) được khởi chạy thủ công, trong đó một phiên kiểm tra mã của yêu cầu hợp nhất. | [Ba cụm kind](../docs/experiments/ci-history.md#năm-tình-huống-trên-ba-cụm-tạm) đã kiểm tra năm tình huống ở mức lệnh. Chưa đủ ba lượt cho từng tình huống trên PR thực tế. Đã tách [thời gian dựng cụm, triển khai và thăm dò trên Train Ticket](../docs/experiments/train-ticket-pilot.md#thời-gian-theo-giai-đoạn-trên-github-actions). Sáu công việc này đều chạy cả hai chiến lược, không thay cho các lượt đo yêu cầu hợp nhất. |
 | E4, H3 | [Hai ca phát triển](../docs/experiments/rq3-history.md) có kết quả của cả hai phương pháp. [Bốn lượt kiểm chứng trên TeaStore và Online Boutique](../docs/experiments/rq3-isolated.md) cho kết quả 2/2 ca khớp TAM ở mỗi phương pháp. Năm và chín quan hệ ngoài TAM tương ứng vẫn bị chặn sau sửa. | Chưa chứng minh mô hình có tỷ lệ sửa thành công cao hơn. [30 ca ứng viên](e4-protocol.md) có trùng lặp về đích và tác động dự kiến với S2, chưa dùng làm tập đánh giá độc lập. |
 
 ## Các bằng chứng bổ sung và giới hạn sử dụng
 
 - **H1.** [Bốn cặp trên cùng các Pod](../docs/experiments/rq1-replay.md#so-sánh-ghép-cặp-trên-cùng-các-pod) kiểm tra ảnh hưởng của chính sách hỗ trợ. Các ca được chọn vì dự đoán có khác biệt. Không dùng chúng để thay nhãn 18 ca EC2 hoặc tăng cỡ mẫu độc lập.
-- **H2.** [Phân tích 108 cặp](../docs/experiments/s2-coverage.md#chi-phí-xác-nhận-theo-từng-cặp) tách thời gian sàng lọc đã đo khỏi thời gian ước tính khi xác nhận. Trong mô hình, cả 12 ca đối chứng đều chậm hơn. Không dùng trung vị ước tính thay cho thời gian toàn quy trình trong giả thuyết ban đầu.
+- **H2.** Ước tính chi phí xác nhận sau đây chỉ áp dụng cho tập con ban đầu. [Phân tích 108 cặp](../docs/experiments/s2-coverage.md#chi-phí-xác-nhận-theo-từng-cặp) tách thời gian sàng lọc đã đo khỏi thời gian ước tính khi xác nhận. Trong mô hình, cả 12 ca đối chứng đều chậm hơn. Không dùng trung vị ước tính thay cho thời gian toàn quy trình trong giả thuyết ban đầu.
 - **H3.** [NP-Guard đối chiếu bốn bản vá](../docs/experiments/rq3-sandbox.md#đối-chiếu-tĩnh-bốn-bản-vá-theo-nhóm-sai-lệch) trên hai đầu vào chung. Mỗi phương pháp có hai đề xuất. Phân tích tĩnh không xác nhận việc Kubernetes chấp nhận bản vá hoặc khả năng kết nối sau sửa.
 
 ## Đọc kết quả H2
@@ -49,7 +60,7 @@ Trung vị của 18 cặp trong từng vòng lần lượt là 80,57%, 80,70%, 8
 
 Trong từng vòng, S2 ghi nhận đúng chiều cả 16 sai lệch của toàn ma trận và không báo sai lệch ở hai ca đối chứng. Mỗi lần S2 chỉ kiểm tra 2/48 quan hệ. 46 quan hệ còn lại chưa được S2 quan sát. Năm lần lặp giúp kiểm tra tính nhất quán nhưng chưa đủ để bảo đảm mức mất phát hiện không vượt 5 điểm phần trăm trên các thay đổi khác.
 
-Ở quy mô vừa, S2 dùng 432/8.514 lần thử chính trong vòng đầu, giảm 94,93% tính trên tổng số lần thử. Không dùng tỷ lệ này thay cho trung vị của từng cặp. Trong [18 ca ghép theo thứ tự chạy](../docs/experiments/s2-matched-r1.csv), S2 tốn nhiều giây hơn ở quy mô vừa, đồng thời tiết kiệm tỷ lệ thời gian cao hơn so với toàn ma trận. Loại máy cũng thay đổi nên chưa thể tách riêng ảnh hưởng của số bản sao.
+Ở quy mô vừa, S2 dùng [2.160/42.570 lần thử chính qua năm vòng](../docs/experiments/s2-medium-final/pairs.csv), giảm 94,93% tính trên tổng số lần thử. Không dùng tỷ lệ này thay cho trung vị của từng cặp. Trong [18 ca ghép theo thứ tự chạy](../docs/experiments/s2-matched-r1.csv), S2 tốn nhiều giây hơn ở quy mô vừa, đồng thời tiết kiệm tỷ lệ thời gian cao hơn so với toàn ma trận. Loại máy cũng thay đổi nên chưa thể tách riêng ảnh hưởng của số bản sao.
 
 [Đối chiếu với NP-Guard](../docs/experiments/npguard-comparison.md) ở vòng 1 của từng quy mô cho cùng tập sai lệch và cùng chiều trong 18 ca trên 47 quan hệ so sánh được. Phép đối chiếu loại quan hệ tự kết nối r008 của TeaStore. Kết quả này chưa cho thấy thăm dò phát hiện thêm lỗi so với phân tích tĩnh và chưa thay thế việc xác nhận nhãn độc lập cho RQ1. RQ2 đo chi phí khi vẫn cần bằng chứng kết nối thực tế.
 

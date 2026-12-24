@@ -204,3 +204,11 @@ Trạng thái thành công chỉ áp dụng cho bộ `examples/runtime` ở phi�
 Trước khi công bố thành công, bộ điều phối đọc TAM tham chiếu từ bản mã điều phối. Với từng bước nền, chặn nhầm, mở nhầm và khôi phục, chương trình [dựng lại OAM](../../src/netpolguard/runtime/audit.py) từ danh sách Pod, mẫu kết nối và đối chứng, kiểm tra thu hồi Pod thăm dò, rồi tính lại báo cáo. [Cổng PR](../../scripts/pr_gate.py) yêu cầu bốn mã lượt đo khác nhau, mã thoát lần lượt 0, 1, 1, 0 và bản xuất chứa đủ bốn tệp evidence.json trùng với dữ liệu đã đối chiếu. Các điều kiện về phiên bản PR và dọn hạ tầng vẫn được giữ nguyên.
 
 Phát lại ngoại tuyến ba bộ thử của [phiên 50699326478](https://github.com/hutusnov/KLTN/actions/runs/50699326478) cho cùng kết quả trên 216 lần thử chính. [Kiểm thử tích hợp](../../tests/test_gate_integration.py) xác nhận cổng từ chối khi mất một mẫu dù gói xuất đã được đóng lại, khi gói thiếu tệp mẫu hoặc khi thay kết quả sau khôi phục bằng lượt nền. Phép phát lại kiểm tra tính nhất quán nội bộ của dữ liệu. Chưa kiểm chứng việc công bố trạng thái lên PR thật bằng phiên bản này.
+
+## Đối chiếu sự kiện GitHub Actions ngày 24/12/2026
+
+[Danh sách truy vấn](ci-events-20261224.json) gồm 77 phiên do sự kiện pull_request kích hoạt, đều thuộc Python tests, và 24 phiên AWS runtime lab, đều do workflow_dispatch kích hoạt. Trong nhóm thứ hai có 15 phiên thành công, 7 phiên thất bại và 2 phiên bị hủy. Đây là trạng thái của quy trình GitHub Actions. Không dùng chúng để tính độ chính xác phát hiện sai lệch.
+
+Một phiên chạy thủ công vẫn có thể kiểm tra mã của PR. Năm phiên có bằng chứng trạng thái PR đã được ghi ở bảng trên. Tên gói lưu trữ hiện còn trên GitHub không đủ để xác định toàn bộ lịch sử. Phiên 45544745976 đã được tính, không bổ sung thành lần đo mới. Chưa có cơ sở để xác nhận ba lần lặp cho từng tình huống E3.
+
+Để đối chiếu, truy vấn GitHub REST API của hutusnov/KLTN với actions/runs?event=pull_request và actions/workflows/aws-runtime-lab.yml/runs. Đọc đủ các trang, đối chiếu mã phiên với trường workflow_run.id của actions/artifacts. Danh sách gói thay đổi theo thời hạn lưu trữ.

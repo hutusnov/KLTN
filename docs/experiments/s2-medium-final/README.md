@@ -1,0 +1,39 @@
+# RQ2 – Kết quả đo đơn nút trên EC2
+
+Đã thu đủ 360 cặp so sánh. [S1](../ec2-180/pairs.csv) và S2 mỗi phương pháp có 180 cặp, gồm 18 ca × 5 vòng × 2 quy mô. Một cặp gồm một lần chạy toàn ma trận và một lần chọn quan hệ theo thay đổi trên cùng trạng thái. Đây là các lần đo lặp, không phải 360 lỗi khác nhau.
+
+## Kết quả S2
+
+| Quy mô | Cặp | Lần thử toàn ma trận | Lần thử S2 | Giảm | Sai lệch cùng chiều / tham chiếu | Đối chứng không cảnh báo |
+|---|---:|---:|---:|---:|---:|---:|
+| Nhỏ | 90 | 7.470 | 360 | 95,18% | 80/80 | 10 |
+| Vừa | 90 | 42.570 | 2.160 | 94,93% | 80/80 | 10 |
+
+Ở quy mô vừa, TeaStore có 35 Pod và Online Boutique có 33 Pod. Toàn ma trận thử cả hai ứng dụng, tổng 473 lần thử chính mỗi cặp. S2 chọn 42 lần thử khi TeaStore thay đổi hoặc 6 lần khi Online Boutique thay đổi. Các con số trên không đếm lượt kiểm tra điều kiện sẵn sàng và đối chứng kỹ thuật.
+
+Trong [90 cặp quy mô vừa](pairs.csv), thời gian toàn nhánh S2 ngắn hơn toàn ma trận ở cả 90 cặp. Mức giảm từng cặp bằng 100 × (1 − thời gian S2 / thời gian toàn ma trận). [Trung vị từng đợt](blocks.json) dao động từ 80,20% đến 93,87% qua 12 đợt. Không lấy trung bình các trung vị. Không gộp thời gian do thông số bộ nhớ ghi nhận khác nhau giữa các lần khởi động. Tỷ lệ giảm số lần thử không phải tỷ lệ giảm chi phí hóa đơn AWS.
+
+Cả hai quy mô đều ghi nhận đúng hướng của các sai lệch mà toàn ma trận phát hiện trong mẫu. Mỗi quy mô có 16 ca gây sai lệch và hai ca đối chứng, lặp năm vòng. Ca không có sai lệch tham chiếu không góp vào mẫu số tính khả năng phát hiện. Không có cảnh báo trong phạm vi đã chọn chưa chứng minh tất cả quan hệ đều đúng. Đây là kết quả RQ2 so với toàn ma trận. Đánh giá RQ1 theo nhãn độc lập vẫn ở mức sơ bộ.
+
+## Tái lập
+
+[Kiểm tra lịch](audit.json) xác nhận 90 vị trí và 612 mã lượt chạy riêng biệt, gồm cả kiểm tra nền và khôi phục. Lần đo bị gián đoạn ở vòng 1 được lưu riêng, chỉ tính lần đo lại hoàn chỉnh. Xem [vòng 1](../s2-medium-r1.md) và các bảng quy mô nhỏ [vòng 1](../s2-small-r1/pairs.csv), [vòng 2](../s2-small-r23/pairs-r2.csv), [vòng 3](../s2-small-r23/pairs-r3.csv), [vòng 4](../s2-small-r45/pairs-r4.csv), [vòng 5](../s2-small-r45/pairs-r5.csv).
+
+Từ thư mục gốc, dùng bốn thư mục vòng 1 đã xác minh theo hướng dẫn trên. Giải nén tám gói sau bằng scripts.extract_s2 với tệp SHA-256 tương ứng. Dùng thư mục đầu ra mới.
+
+```powershell
+$env:PYTHONPATH='src;.'
+$roots = @('recovered/out','m06/out','m10/out','m14/out')
+foreach ($r in 2..5) {
+  foreach ($i in 0,9) {
+    $a = '{0:D2}' -f $i
+    $b = '{0:D2}' -f ($i+8)
+    $k = "s2-med-r$r-$a"
+    python -m scripts.extract_s2 "NetPolGuard-S2-medium-R$r-$a-$b.zip" "docs/experiments/s2-medium-final/$k.sha256" $k
+    if ($LASTEXITCODE) { throw $k }
+    $roots += "$k/out"
+  }
+}
+python -m scripts.export_medium_pairs reproduced @roots
+git diff --no-index docs/experiments/s2-medium-final/pairs.csv reproduced/pairs.csv
+```
