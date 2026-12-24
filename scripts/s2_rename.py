@@ -1,8 +1,8 @@
 """Offline identity invariance on the Deployment/NetworkPolicy projection of EC2 cases."""
+import json
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
-import sys
 
 from scripts.prepare_s2 import prepare, check, build_plan, S2, RULE, save
 from scripts.rq2_synthetic import model
@@ -59,32 +59,68 @@ def projection(snapshot, rename):
     return docs[::-1] if rename else docs
 
 
-def compare(case, app, tam, before):
+def shift_port(value):
+    check(type(value) is int and 1 <= value <= 65535, "Expected numeric port")
+    return 1 + (value - 1 + 32768) % 65535
+
+
+def shift_inputs(tam, *snapshots):
+    # Shared mapping objects must be shifted once per serialized occurrence.
+    tam, *snapshots = json.loads(json.dumps([tam, *snapshots]))
+    for relation in tam["relations"]:
+        relation["port"] = shift_port(relation["port"])
+    validate_tam(tam)
+    for snapshot in snapshots:
+        for resource in snapshot:
+            if resource["kind"] == "NetworkPolicy":
+                for direction in ("ingress", "egress"):
+                    for rule in resource["spec"].get(direction, []):
+                        for entry in rule.get("ports", []):
+                            check("endPort" not in entry, "Port ranges cannot be shifted")
+                            if "port" in entry:
+                                entry["port"] = shift_port(entry["port"])
+    return tam, *snapshots
+
+
+def compare(case, app, tam, before, *, ports=False):
     results = []
-    for renamed in (False, True):
+    variants = [(False, False), (True, False)]
+    if ports:
+        variants.extend([(False, True), (True, True)])
+    for renamed, shifted in variants:
         t = rename_tam(tam) if renamed else tam
         ids = {alias("edge", r["id"]) if renamed else r["id"]: r["id"] for r in tam["relations"]}
         check(len(ids) == len(tam["relations"]), "Identifier collision")
         old, new = projection(before, renamed), projection(case["after"], renamed)
+        if shifted:
+            t, old, new = shift_inputs(t, old, new)
         plan = build_plan(t, S2, old, new, t, selection_rule=RULE)
         selected = sorted(ids[r["relationId"]] for r in plan["selectedRelations"])
         check(selected == case["selected"][app] and not plan["fallbackReason"], "Selection changed")
         results.append([{ids[k]: v for k, v in model(snapshot, t).items()} for snapshot in (old, new)])
-    check(results[0] == results[1], "Modeled connectivity changed")
+    check(all(result == results[0] for result in results[1:]), "Modeled connectivity changed")
     baseline, changed = results[0]
     check(baseline == {r["id"]: r["expected"] for r in tam["relations"]}, "Baseline mismatch")
     return dict(selected=selected, changed=sorted(k for k in baseline if baseline[k] != changed[k]))
 
 
-def run(profile):
+def run(profile, *, ports=False):
     p = prepare(profile)
-    cases = {key: {app: compare(case, app, data["tam"], p["before"]) for app, data in p["inputs"].items()}
+    cases = {key: {app: compare(case, app, data["tam"], p["before"], ports=ports) for app, data in p["inputs"].items()}
              for key, case in p["cases"].items()}
     check(len(cases) == 18, "Incomplete case set")
     return cases
 
 
 if __name__ == "__main__":
-    small, medium = map(run, ("small", "medium"))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--ports", action="store_true")
+    args = parser.parse_args()
+    small, medium = (run(profile, ports=args.ports) for profile in ("small", "medium"))
     check(small == medium, "Scale changed results")
-    save(Path(sys.argv[1]), dict(runtimeExecuted=False, profiles=["small", "medium"], cases=small))
+    report = dict(runtimeExecuted=False, profiles=["small", "medium"], cases=small)
+    if args.ports:
+        report.update(portOffset=32768, modulus=65535, variants=["original", "names", "ports", "both"])
+    save(args.output, report)

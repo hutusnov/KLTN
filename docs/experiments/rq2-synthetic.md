@@ -606,3 +606,17 @@ Trong cả bốn lượt, S2 đo bốn quan hệ đều khớp, còn năm quan h
 Danh tính Cilium của các Pod ứng dụng và đối chứng ổn định giữa hai lượt trên cả bốn cụm. Khi phát lại ngoại tuyến, nhóm thay một danh tính trong bản sao bằng chứng của lượt toàn ma trận, giữ nguyên giá trị đã thay ở đầu và cuối lượt đó. Hàm so sánh từ chối ghép trong cả tám phép thử, gồm bốn lần đổi danh tính Pod ứng dụng và bốn lần đổi Pod đối chứng. Chưa thực hiện thay đổi danh tính trực tiếp trên cụm.
 
 Giải nén NetPolGuard-Confirmation-50677535993.zip vào thư mục raw, giữ nguyên bốn ZIP con. SHA-256 của gói là `9f43ae6f5e833a9867f5906e91d8bb06b281f7a8b1af080a4c792afe57c75700`. Với PYTHONPATH gồm src và thư mục gốc, chạy `python -m scripts.replay_confirmation_kind raw checked-new.json` rồi đối chiếu với [kết quả và mã băm từng gói](confirmation-kind.json).
+
+### Kiểm tra sự phụ thuộc vào số cổng
+
+Phép thử trước giữ nguyên cổng dịch vụ. Để kiểm tra liệu S2 có phụ thuộc vào các số cổng quen thuộc của ứng dụng mẫu, nhóm dịch mỗi cổng số p thành 1 + ((p − 1 + 32.768) mod 65.535) trong TAM và trong cả hai phiên bản NetworkPolicy. Ánh xạ một đối một này giữ nguyên việc hai số cổng bằng nhau hay khác nhau. Ví dụ, TCP 8080 thành TCP 40848. Giao thức được giữ nguyên, kể cả ca đổi nhầm TCP sang UDP.
+
+Với mỗi ca và quy mô, nhóm so sánh bốn cấu hình gồm bản gốc, chỉ đổi tên, chỉ đổi cổng và đổi cả hai. Sau khi quy mã quan hệ về mã gốc, tập quan hệ được chọn và kết quả mô hình hóa trước và sau thay đổi phải bằng bản gốc trên cả hai ứng dụng. Chương trình từ chối kết quả nếu phải chuyển sang toàn ma trận.
+
+[Kết quả ngoại tuyến](s2-port-transfer.json) khớp ở cả 18 ca tại hai quy mô. Mỗi quy mô giữ nguyên 16 trường hợp thay đổi quyền và hai đối chứng. Đây vẫn là cùng 18 ca. Phép thử kiểm tra tính nhất quán của bộ lập kế hoạch trên cấu trúc cũ, chưa xác minh ứng dụng thật lắng nghe cổng mới. Cổng có tên và dải cổng nằm ngoài phép thử này.
+
+~~~powershell
+python -m scripts.s2_rename ports-local.json --ports
+git diff --no-index --ignore-cr-at-eol docs/experiments/s2-port-transfer.json ports-local.json
+python -m unittest discover -s tests -p test_s2_rename.py
+~~~
