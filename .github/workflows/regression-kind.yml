@@ -2,6 +2,10 @@ name: Regression restoration on kind
 on:
   workflow_dispatch:
     inputs:
+      source_parity:
+        type: boolean
+        default: false
+        description: Compare source and dedicated Pod TCP outcomes in a separate fixture run
       container:
         type: boolean
         default: false
@@ -13,6 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
+      - name: Reject incompatible fixture modes
+        if: inputs.container && inputs.source_parity
+        run: exit 1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -80,9 +87,12 @@ jobs:
         run: python -m scripts.e3_negative evidence/negative "$KUBECONFIG"
       - name: Verify regression and restored connectivity
         env:
+          SOURCE_PARITY: ${{ inputs.source_parity }}
           PYTHONPATH: src:.
         run: |
           set -euo pipefail
+          extra=()
+          if [[ "$SOURCE_PARITY" == true ]]; then extra+=(--source-parity); fi
           git rev-parse HEAD > evidence/commit.txt
           printf '{"commit":"%s","environment":"kind-local"}\n' "$(cat evidence/commit.txt)" > evidence/source.json
           cp examples/runtime/baseline.yaml "$RUNNER_TEMP/restore.yaml"
@@ -91,7 +101,7 @@ jobs:
             bash scripts/run_image_kind.sh "$LAB_IMAGE" "$digest"
           else
             python -m scripts.run_s2_lab --context kind-npg-synthetic --kubeconfig "$KUBECONFIG" \
-              --output evidence/evidence/runtime --restore-policy "$RUNNER_TEMP/restore.yaml" --restore-sha256 "$digest"
+              --output evidence/evidence/runtime --restore-policy "$RUNNER_TEMP/restore.yaml" --restore-sha256 "$digest" "${extra[@]}"
           fi
       - name: Recompute the four verdicts
         if: always() && hashFiles('evidence/evidence/runtime/verification.json') != ''
