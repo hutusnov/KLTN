@@ -23,7 +23,13 @@ python -m scripts.s2_large_plan large-new.json large-inputs
 python -m unittest discover -s tests -p test_s2_large_plan.py
 ~~~
 
-Đối chiếu mã băm đầu vào và lịch trong JSON. Bộ kiểm thử so sánh riêng từng ca với lựa chọn S2 quy mô vừa và kiểm tra số phép thử tính từ bộ lập kế hoạch với giới hạn của mô-đun thực thi. Lịch này chưa được bật trong quy trình triển khai.
+Đối chiếu mã băm đầu vào và lịch trong JSON. Bộ kiểm thử so sánh riêng từng ca với lựa chọn S2 quy mô vừa và kiểm tra số phép thử tính từ bộ lập kế hoạch với giới hạn của mô-đun thực thi. Cấu hình `large` chỉ được chọn thủ công trong `scripts.run_s2_block` trên cụm kind đơn nút đã chuẩn bị sẵn. Chưa tự động triển khai hoặc đo trên cụm thật.
+
+## Kiểm tra trước khi đo
+
+Sau khi xác minh kết nối mở và áp dụng chính sách cơ sở, chương trình đối chiếu kế hoạch với tệp JSON đã lưu, kiểm tra các Deployment và chính sách, rồi cộng nhu cầu của hai ứng dụng trên cùng nút. Mỗi Pod đang chiếm chỗ chỉ được tính một lần. Tệp `preflight-probe-placement.json` ghi số Pod đang chiếm chỗ, số Pod cần tạo và phần thiếu theo từng tài nguyên. Nếu thiếu, chương trình dừng trước ba lượt đo cơ sở.
+
+Chạy `python -m unittest discover -s tests -p test_s2_large_plan.py` để kiểm tra ngoại tuyến. Khi chưa tính Pod hệ thống, mô phỏng đạt ở 199 chỗ, 10.345 mCPU và 21.432 MiB. Giảm riêng từng ngưỡng một đơn vị đều bị phát hiện dù xét từng ứng dụng riêng vẫn đạt. Thêm một Pod hệ thống vào nút có 199 chỗ cũng khiến thiếu một chỗ. Các ngưỡng dựa trên yêu cầu tài nguyên khai báo, chưa phản ánh mức sử dụng thực tế hoặc bảo đảm lập lịch thành công.
 
 ## Dự trù trên ba nút làm việc
 

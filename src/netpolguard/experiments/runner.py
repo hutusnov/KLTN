@@ -108,25 +108,33 @@ def eligible_nodes(nodes):
 
 def probe_placement(nodes, pods, app, tam, controls):
     """Check node-local requests after rollout, before creating dedicated probes."""
-    expected, _ = full_matrix_demand(app, tam, controls)
-    sources = {r['source'] for r in tam['relations']} | {controls['listenerSource']}
-    replicas = {(d['metadata']['namespace'], d['metadata']['name']): d['spec'].get('replicas', 1)
-                for d in app if d['kind'] == 'Deployment'}
+    return concurrent_probe_placement(nodes, pods, [(app, tam, controls)])
+
+
+def concurrent_probe_placement(nodes, pods, applications):
+    """Charge resident Pods once and sum simultaneous probes on each node."""
     active = [p for p in pods['items'] if p.get('status', {}).get('phase') not in ('Succeeded', 'Failed')]
     available = {n['metadata']['name']: n['status']['allocatable'] for n in eligible_nodes(nodes)}
     by_node, seen = {}, set()
-    for w in tam['workloads']:
-        if w['id'] not in sources:
-            continue
-        matched = [p for p in active if p['metadata']['namespace'] == w['namespace']
-                   and all(p['metadata'].get('labels', {}).get(k) == v for k, v in w['matchLabels'].items())]
-        require(len(matched) == replicas[w['namespace'], w['name']], 'Unexpected source count: ' + w['id'])
-        for pod in matched:
-            uid, node = pod['metadata']['uid'], pod['spec'].get('nodeName')
-            require(uid and uid not in seen and node and not pod['metadata'].get('deletionTimestamp'),
-                    'Overlapping, terminating or unassigned source: ' + w['id'])
-            seen.add(uid)
-            by_node[node] = by_node.get(node, 0) + 1
+    expected = 0
+    for app, tam, controls in applications:
+        count, _ = full_matrix_demand(app, tam, controls)
+        expected += count
+        sources = {r['source'] for r in tam['relations']} | {controls['listenerSource']}
+        replicas = {(d['metadata']['namespace'], d['metadata']['name']): d['spec'].get('replicas', 1)
+                    for d in app if d['kind'] == 'Deployment'}
+        for w in tam['workloads']:
+            if w['id'] not in sources:
+                continue
+            matched = [p for p in active if p['metadata']['namespace'] == w['namespace']
+                       and all(p['metadata'].get('labels', {}).get(k) == v for k, v in w['matchLabels'].items())]
+            require(len(matched) == replicas[w['namespace'], w['name']], 'Unexpected source count: ' + w['id'])
+            for pod in matched:
+                uid, node = pod['metadata']['uid'], pod['spec'].get('nodeName')
+                require(uid and uid not in seen and node and not pod['metadata'].get('deletionTimestamp'),
+                        'Overlapping, terminating or unassigned source: ' + w['id'])
+                seen.add(uid)
+                by_node[node] = by_node.get(node, 0) + 1
     require(len(seen) == expected, 'Incomplete source placement')
     result = {'passed': True, 'probePods': expected, 'nodes': {}}
     for node, count in sorted(by_node.items()):

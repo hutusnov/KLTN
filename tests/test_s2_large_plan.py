@@ -24,3 +24,40 @@ class LargePlan(unittest.TestCase):
         case["plannedAttempts"]["full-matrix"] += 1
         with self.assertRaisesRegex(ValueError, "budgets differ"):
             summarize(plan)
+
+    def test_shared_capacity(self):
+        from scripts.run_s2_block import block_plan
+        from netpolguard.experiments.runner import concurrent_probe_placement
+        plan = block_plan("large")
+        apps, pods = [], {"items": []}
+        for data in plan["inputs"].values():
+            resources = data["app"]["items"]
+            apps.append((resources, data["tam"], data["controls"]))
+            for d in resources:
+                if d["kind"] != "Deployment":
+                    continue
+                template = d["spec"]["template"]
+                for _ in range(d["spec"].get("replicas", 1)):
+                    pods["items"].append({
+                        "metadata": dict(template["metadata"], namespace=d["metadata"]["namespace"],
+                                         uid=str(len(pods["items"]))),
+                        "spec": dict(template["spec"], nodeName="lab")})
+        limits = dict(pods="199", cpu="10345m", memory="21432Mi")
+        nodes = {"items": [{"metadata": {"name": "lab"}, "status": {
+            "conditions": [{"type": "Ready", "status": "True"}], "allocatable": limits}}]}
+        def assess(group):
+            return concurrent_probe_placement(nodes, pods, group)
+        result = assess(apps)
+        self.assertTrue(result["passed"], result)
+        self.assertEqual(result["probePods"], 79)
+        for key, value, field in [("pods", "198", "podShortfall"), ("cpu", "10344m", "cpuShortfallMilli"),
+                                  ("memory", "21431Mi", "memoryShortfallMi")]:
+            original, limits[key] = limits[key], value
+            self.assertTrue(all(assess([app])["passed"] for app in apps))
+            result = assess(apps)
+            self.assertFalse(result["passed"], key)
+            self.assertEqual(result["nodes"]["lab"][field], 1)
+            limits[key] = original
+        pods["items"].append({"metadata": {"namespace": "kube-system", "uid": "system"},
+                              "spec": {"nodeName": "lab", "containers": []}})
+        self.assertEqual(assess(apps)["nodes"]["lab"]["podShortfall"], 1)

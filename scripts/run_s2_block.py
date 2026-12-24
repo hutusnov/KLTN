@@ -13,6 +13,17 @@ from scripts.prepare_s2 import (CONFIG, FULL, S2, RULE, PROFILES, TICKET, TICKET
                                 export, prepare, read, save)
 
 
+def block_plan(profile):
+    if profile != "large":
+        return prepare(profile)
+    from scripts.prepare_s2 import prepare_sizes
+    from scripts.s2_large_plan import LARGE, summarize
+    plan = prepare_sizes(profile, LARGE, "medium")
+    reference = Path(__file__).resolve().parents[1] / "docs/experiments/s2-large-plan.json"
+    check(summarize(plan) == read(reference), "Large plan differs from pinned budget")
+    return plan
+
+
 class Block:
     def __init__(self, plan, dest, context, kubeconfig):
         check(context.startswith("kind-") and context != "kind-", "Explicit kind lab required")
@@ -52,13 +63,12 @@ class Block:
             save(self.dest / (app + "-deployments.json"), projection(actual))
         compare_policies(index(self.plan["before"]), index(self.kube("get", "networkpolicy", "-A", "-o", "json")["items"]))
 
-        if self.plan.get("profile") in TICKET_PROFILES:
-            from netpolguard.experiments.runner import probe_placement
-            data = self.plan["inputs"][TICKET]
-            placement = probe_placement(nodes, self.kube("get", "pods", "-A", "-o", "json"),
-                                        data["app"]["items"], data["tam"], data["controls"])
+        if self.plan.get("profile") in (*TICKET_PROFILES, "large"):
+            from netpolguard.experiments.runner import concurrent_probe_placement
+            apps = [(d["app"]["items"], d["tam"], d["controls"]) for d in self.plan["inputs"].values()]
+            placement = concurrent_probe_placement(nodes, self.kube("get", "pods", "-A", "-o", "json"), apps)
             save(self.dest / "preflight-probe-placement.json", placement)
-            check(placement["passed"], "Insufficient node capacity for Train Ticket probes")
+            check(placement["passed"], "Insufficient node capacity for concurrent probes")
 
     def probe(self, folder, strategy, app):
         src = self.dest / "inputs" / app
@@ -139,7 +149,7 @@ class Block:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=PROFILES)
+    parser.add_argument("profile", choices=(*PROFILES, "large"))
     parser.add_argument("destination", type=Path)
     parser.add_argument("--context", required=True)
     parser.add_argument("--kubeconfig", type=Path, required=True)
@@ -148,5 +158,5 @@ if __name__ == "__main__":
     parser.add_argument("--count", type=int, required=True)
     parser.add_argument("--execute-isolated-lab", action="store_true", required=True)
     args = parser.parse_args()
-    Block(prepare(args.profile), args.destination, args.context, args.kubeconfig).execute(
+    Block(block_plan(args.profile), args.destination, args.context, args.kubeconfig).execute(
         args.round, args.offset, args.count)
