@@ -1,0 +1,84 @@
+[
+  {
+    "case": "port-union",
+    "method": "rule",
+    "target": "reader-journal-8112",
+    "targetResolvedStatic": true,
+    "newStaticDrift": {},
+    "cleanStatic": true,
+    "verifiedRuntime": true
+  },
+  {
+    "case": "port-union",
+    "method": "qwen",
+    "target": "reader-journal-8112",
+    "targetResolvedStatic": false,
+    "newStaticDrift": {
+      "ledger/archiver-journal-8111": "over-permission",
+      "ledger/archiver-journal-8112": "over-permission"
+    },
+    "cleanStatic": false,
+    "verifiedRuntime": null
+  },
+  {
+    "case": "port-union",
+    "method": "focus",
+    "target": "reader-journal-8112",
+    "targetResolvedStatic": false,
+    "newStaticDrift": {
+      "ledger/reader-journal-8111": "under-permission"
+    },
+    "cleanStatic": false,
+    "verifiedRuntime": null
+  },
+  {
+    "case": "port-union",
+    "method": "retrieval",
+    "target": "reader-journal-8112",
+    "targetResolvedStatic": true,
+    "newStaticDrift": {
+      "ledger/reader-journal-8111": "under-permission"
+    },
+    "cleanStatic": false,
+    "verifiedRuntime": null
+  },
+  {
+    "case": "peer-intersection",
+    "method": "rule",
+    "target": "publisher-vault-8112",
+    "targetResolvedStatic": true,
+    "newStaticDrift": {},
+    "cleanStatic": true,
+    "verifiedRuntime": true
+  },
+  {
+    "case": "peer-intersection",
+    "method": "qwen",
+    "target": "publisher-vault-8112",
+    "targetResolvedStatic": false,
+    "newStaticDrift": {},
+    "cleanStatic": false,
+    "verifiedRuntime": null
+  },
+  {
+    "case": "peer-intersection",
+    "method": "focus",
+    "target": "publisher-vault-8112",
+    "targetResolvedStatic": true,
+    "newStaticDrift": {
+      "ledger/reader-vault-8111": "under-permission",
+      "ledger/publisher-vault-8111": "over-permission"
+    },
+    "cleanStatic": false,
+    "verifiedRuntime": null
+  },
+  {
+    "case": "peer-intersection",
+    "method": "retrieval",
+    "target": "publisher-vault-8112",
+    "targetResolvedStatic": true,
+    "newStaticDrift": {},
+    "cleanStatic": true,
+    "verifiedRuntime": true
+  }
+]
