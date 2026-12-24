@@ -10,7 +10,7 @@ Cập nhật ngày 24/12/2026. Dùng [thiết kế chi tiết](research-design-d
 |---|---|
 | 1. Biểu diễn ý định và quan sát kết nối | [Đối chiếu lại OAM](../docs/experiments/rq1-replay.md) phục vụ RQ1. TAM là kỳ vọng do người phát triển khai báo. Kiểm tra cấu trúc không xác nhận đúng sai của yêu cầu nghiệp vụ. |
 | 2. Phát hiện hồi quy và tích hợp CI/CD | RQ1 đánh giá sai lệch, RQ2 đo chi phí và khả năng bỏ sót. [Kiểm tra CI](../docs/experiments/ci-history.md) là bằng chứng riêng. Thời gian thăm dò không đại diện cho thời gian từ lúc gửi yêu cầu hợp nhất đến khi có kết quả. |
-| 3. Bộ đột biến và nhãn | Bộ ca là cơ sở đánh giá RQ1 và RQ2. [Quy trình rà soát độc lập](rq1-review.md) chưa hoàn tất. Độ khớp với toàn ma trận không thay thế nhãn đã thẩm định. |
+| 3. Bộ đột biến và nhãn | [Đã xác nhận 18 ca EC2](rq1-reference.md) bằng nhãn lập trước phép đo, phân tích tĩnh và xác nhận thủ công ngoại lệ TeaStore r008. Không dùng mức đồng thuận giữa hai phiếu để chứng minh tính độc lập. |
 | 4. Giải thích và đề xuất bản vá | [Kiểm chứng cô lập](../docs/experiments/rq3-isolated.md) phục vụ RQ3. Bốn bản vá cho hai ca đã dùng trong phát triển chưa đủ để xếp hạng phương pháp hay đánh giá riêng chất lượng giải thích. |
 
 ## Vì sao cần cả phân tích cấu hình và đo trên cụm?
@@ -21,11 +21,34 @@ Khi nhận hai phiên bản cấu hình, NetPolGuard chọn các quan hệ cần
 
 | Mục | Bằng chứng hiện có | Giới hạn khi kết luận |
 |---|---|---|
-| E1, H1 | [18 ca trên hai ứng dụng](../docs/experiments/rq1-replay.md). Mỗi ca chạy năm lần ở từng quy mô. Cả 16 tổ hợp có sai lệch đều được nhận diện đúng chiều qua các lượt. | Chỉ bốn quan hệ có sai lệch. Hai lượt đọc nhãn độc lập còn thiếu. Chưa dùng điểm số sơ bộ để xác nhận ngưỡng độ chính xác và độ bao phủ 0,95 hoặc tỷ lệ dương tính giả 0,05. |
+| E1, H1 | [Tính lại từ 360 OAM](../docs/experiments/rq1-reference-confirmed.json). Nhận diện đúng chiều 160/160 lượt, không báo nhầm trên 8.480 lượt dự kiến khớp. | Các chỉ số quan sát đạt ngưỡng H1 trên 18 ca EC2. Chỉ 16 tổ hợp có sai lệch ở bốn quan hệ. Không suy rộng ngưỡng này cho ứng dụng khác. |
 | E2, H2 | [S1](../docs/experiments/ec2-case-statistics.md) và [S2](../docs/experiments/s2-medium-final/README.md) có 180 cặp mỗi phương án. Mỗi cặp so sánh một phương án nhận biết thay đổi với toàn ma trận. | Đề cương trang 9 yêu cầu lặp phép đo trên cùng cấu hình. Đã đo 5 lần cho mỗi ca ở từng quy mô, thấp hơn mục tiêu 10 lần trong thiết kế chi tiết. Hai quy mô không phải hai lần lặp. |
 | E1 và E2, bổ sung đa nút | [Sáu cặp ban đầu](../docs/experiments/vm-placement.md) kiểm tra ba lỗi thiếu quyền. [Tám cặp bổ sung](../docs/experiments/vm-placement-extension.md) kiểm tra hai lỗi thừa quyền và hai ca đối chứng. Mỗi ca có bố trí cùng nút và khác nút. | Mỗi bố trí đo một lần, toàn ma trận chạy trước. Không gộp thời gian với thí nghiệm đơn nút. Train Ticket chỉ có mặt ở nhóm đầu, với một phần dịch vụ. |
 | E3 | [PR số 9](../docs/experiments/ci-history.md#e3-trên-pr-số-9) kích hoạt ba cụm kind, mỗi cụm kiểm tra đủ năm tình huống và xác nhận khôi phục. | Ba lần lặp trên cùng một commit. Chưa kiểm tra ba PR độc lập, chưa chứng minh nhánh chính bắt buộc chặn hợp nhất. |
 | E4, H3 | [Hai ca phát triển](../docs/experiments/rq3-history.md) có kết quả của cả hai phương pháp. [Bốn lượt kiểm chứng trên TeaStore và Online Boutique](../docs/experiments/rq3-isolated.md) cho kết quả 2/2 ca khớp TAM ở mỗi phương pháp. Năm và chín quan hệ ngoài TAM tương ứng vẫn bị chặn sau sửa. | Chưa chứng minh mô hình có tỷ lệ sửa thành công cao hơn. [30 ca ứng viên](e4-protocol.md) có trùng lặp về đích và tác động dự kiến với S2, chưa dùng làm tập đánh giá độc lập. |
+
+## Ba ứng dụng và ba quy mô theo đề cương
+
+Trang 7 của đề cương nêu ba mức Pod. Bảng tính theo số Pod ứng dụng, không cộng Pod hỗ trợ, thăm dò hay hệ thống. Mỗi ô có hai số cặp ghi theo thứ tự S1 rồi S2. Mỗi cặp gồm một lần chạy chiến lược chọn lọc và một lần toàn ma trận.
+
+| Ứng dụng bị sửa | Nhỏ (10–15) | Vừa (25–35) | Lớn (50–80) |
+|---|---|---|---|
+| TeaStore | 12 Pod, 45 và 45 cặp | 32 Pod, 45 và 45 cặp | 57 Pod dự kiến, chưa đo |
+| Online Boutique | 12 Pod, 45 và 45 cặp | 30 Pod, 45 và 45 cặp | 57 Pod dự kiến, chưa đo |
+| Train Ticket rút gọn, riêng r110 | 10 Pod, 1 cặp S2 | 25 Pod, 1 cặp S2 | 50 Pod, 1 cặp S2 |
+
+[Tính theo ứng dụng](../docs/experiments/scale-by-application.json) từ [các đợt EC2](../docs/experiments/ec2-180/README.md) bằng `python -m scripts.scale_by_application local-scale.json` với PYTHONPATH gồm src và thư mục gốc. Mỗi ô EC2 gồm chín ca lặp năm lần cho từng phương án. Phân nhóm theo ứng dụng bị sửa, toàn ma trận vẫn đo cả hai ứng dụng. S1 và S2 dùng các đợt khác nhau.
+
+| Ứng dụng | Quy mô | Lần thử toàn ma trận trong cặp S2 | Lần thử S2 | Giảm | Phát hiện cùng chiều |
+|---|---|---:|---:|---:|---:|
+| TeaStore | Nhỏ | 3.735 | 270 | 92,77% | 40/40 |
+| TeaStore | Vừa | 21.285 | 1.890 | 91,12% | 40/40 |
+| Online Boutique | Nhỏ | 3.735 | 90 | 97,59% | 40/40 |
+| Online Boutique | Vừa | 21.285 | 270 | 98,73% | 40/40 |
+
+Tỷ lệ giảm tính trên tổng số lần thử chính. Khi tăng số bản sao, tỷ lệ này giảm trên TeaStore và tăng trên Online Boutique. Cùng chọn hai quan hệ nhưng số cặp bản sao nguồn và đích khác nhau. Không dùng tỷ lệ này thay cho thời gian.
+
+[Thử nghiệm Train Ticket](../docs/experiments/ticket-scale.json) tăng số bản sao giao diện, giữ nguyên năm Pod ứng dụng khác. Mỗi mức chỉ có một cặp cho r110. Cần lặp trên cùng cấu hình để đánh giá biến động thời gian. Chưa có phép đo hai ứng dụng quy mô lớn theo [kế hoạch 57 Pod](../docs/experiments/s2-large-plan.md). Đợt 14 đích bổ sung trên kind nếu thực hiện sẽ mở rộng phạm vi quan hệ ở quy mô nhỏ, không lấp hai ô quy mô lớn.
 
 ## Các bằng chứng bổ sung và giới hạn sử dụng
 
@@ -62,7 +85,7 @@ Trong từng vòng, S2 ghi nhận đúng chiều cả 16 sai lệch của toàn 
 
 Ở quy mô vừa, S2 dùng [2.160/42.570 lần thử chính qua năm vòng](../docs/experiments/s2-medium-final/pairs.csv), giảm 94,93% tính trên tổng số lần thử. Không dùng tỷ lệ này thay cho trung vị của từng cặp. Trong [18 ca ghép theo thứ tự chạy](../docs/experiments/s2-matched-r1.csv), S2 tốn nhiều giây hơn ở quy mô vừa, đồng thời tiết kiệm tỷ lệ thời gian cao hơn so với toàn ma trận. Loại máy cũng thay đổi nên chưa thể tách riêng ảnh hưởng của số bản sao.
 
-[Đối chiếu với NP-Guard](../docs/experiments/npguard-comparison.md) ở vòng 1 của từng quy mô cho cùng tập sai lệch và cùng chiều trong 18 ca trên 47 quan hệ so sánh được. Phép đối chiếu loại quan hệ tự kết nối r008 của TeaStore. Kết quả này chưa cho thấy thăm dò phát hiện thêm lỗi so với phân tích tĩnh và chưa thay thế việc xác nhận nhãn độc lập cho RQ1. RQ2 đo chi phí khi vẫn cần bằng chứng kết nối thực tế.
+[Đối chiếu với NP-Guard](../docs/experiments/npguard-comparison.md) ở vòng 1 của từng quy mô cho cùng tập sai lệch và cùng chiều trong 18 ca trên 47 quan hệ so sánh được. Phép đối chiếu loại quan hệ tự kết nối r008 của TeaStore. Kết quả này chưa cho thấy thăm dò phát hiện thêm lỗi so với phân tích tĩnh. [Xác nhận ngoại lệ](rq1-reference.md) được ghi riêng. RQ2 đo chi phí khi vẫn cần bằng chứng kết nối thực tế.
 
 ### Phạm vi kiểm chứng trên Train Ticket
 
@@ -93,7 +116,9 @@ python -m scripts.replay_ticket_series ../../NetPolGuard-TrainTicket-47pairs-a47
 
 [240 tổ hợp sửa hai chính sách](../docs/experiments/rq2-paired.md) và [thử nghiệm đổi tên, tách không gian tên](../docs/experiments/rq2-synthetic.md) kiểm tra cách chọn quan hệ ngoài hai đích đã đo. Cần tiếp tục đo trên các đích khác để đánh giá khả năng áp dụng. Không cộng các phép tính ngoại tuyến vào số ca đo thực tế.
 
-## Đối chiếu phiếu RQ1
+## Đối chiếu phiếu RQ1 theo quy trình ban đầu
+
+Phần dưới chỉ dùng để tái lập phân tích hai phiếu. Trạng thái chờ là của quy trình cũ. Kết luận trên 18 ca EC2 dùng [quy trình điều chỉnh](rq1-reference.md).
 
 Mỗi người đọc nhận một [gói phiếu riêng](rq1-review.md). Dùng thư mục phản hồi riêng cho mỗi người. Giữ bản gốc và mã băm của phản hồi, không sửa trực tiếp phiếu để hai bên khớp nhau. Sau khi nhận đủ hai bộ, từ gốc kho mã chạy với các đường dẫn tương ứng.
 
