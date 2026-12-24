@@ -212,3 +212,23 @@ Phát lại ngoại tuyến ba bộ thử của [phiên 50699326478](https://git
 Một phiên chạy thủ công vẫn có thể kiểm tra mã của PR. Năm phiên có bằng chứng trạng thái PR đã được ghi ở bảng trên. Tên gói lưu trữ hiện còn trên GitHub không đủ để xác định toàn bộ lịch sử. Phiên 45544745976 đã được tính, không bổ sung thành lần đo mới. Chưa có cơ sở để xác nhận ba lần lặp cho từng tình huống E3.
 
 Để đối chiếu, truy vấn GitHub REST API của hutusnov/KLTN với actions/runs?event=pull_request và actions/workflows/aws-runtime-lab.yml/runs. Đọc đủ các trang, đối chiếu mã phiên với trường workflow_run.id của actions/artifacts. Danh sách gói thay đổi theo thời hạn lưu trữ.
+
+## E3 trên PR số 9
+
+Sau lần thống kê ở trên, [PR nháp số 9](https://github.com/hutusnov/KLTN/pull/9) kích hoạt [phiên 51481506270](https://github.com/hutusnov/KLTN/actions/runs/51481506270) qua sự kiện pull_request. Ba công việc chạy song song trên ba cụm kind riêng. Mã kiểm thử ở cả ba cụm trùng với đầu nhánh 22d9189f, nhánh đích ở 68196db7. Đây là một PR thử nghiệm trên nhánh nghiên cứu, chưa đánh giá quy tắc bảo vệ main hoặc ba PR độc lập.
+
+| Lượt | Dựng cụm và chờ sẵn sàng (giây) | Bộ kiểm tra kết nối (giây) | Tổng công việc (giây) |
+|---|---:|---:|---:|
+| 1 | 84,581 | 1.136,212 | 1.250 |
+| 2 | 82,301 | 885,801 | 995 |
+| 3 | 63,444 | 1.101,916 | 1.192 |
+
+Mỗi tình huống cho kết quả dự kiến ở cả ba lượt. TAM có đích không tồn tại trả mã 2. Khi chưa triển khai ứng dụng, hệ thống trả mã 3. Chính sách nền trả mã 0. Hai thay đổi chặn nhầm và mở nhầm đều trả mã 1 với đúng hướng sai lệch. Sau khôi phục, cả ba lần đều trả mã 0. Trạng thái xanh của công việc cho biết các kết quả khớp kỳ vọng thử nghiệm, kể cả các tình huống cố ý tạo lỗi. Tổng công việc gồm cả chuẩn bị và thu dọn, không tính thời gian xếp hàng. Không cộng thời gian ba lượt song song.
+
+[Bảng đối chiếu](pr9-e3.json) lưu 12 mã lượt thăm dò riêng biệt của bốn giai đoạn kết nối trên ba cụm. Hai tình huống đầu được kiểm tra riêng. Cả ba bước thu hồi cụm đều báo thành công. Gói NetPolGuard-E3-PR9-51481506270.zip lưu ngoài Git, SHA-256 `aa3198750516eabf64dbb0524bced70fb2f705ffd9b106c26c22261d60f986e9`. Giải nén vào thư mục pr9 rồi chạy từ thư mục gốc.
+
+~~~powershell
+$env:PYTHONPATH='src;.'
+python -m scripts.replay_pr9 pr9 replay-pr9.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/pr9-e3.json replay-pr9.json
+~~~
