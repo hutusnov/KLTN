@@ -15,7 +15,7 @@ Trong [pairs.csv](pairs.csv), `testedRelations` liệt kê các quan hệ có l�
 | Nhỏ | 90 | 7.470 | 360 | 95,18% | 80/80 | 10 |
 | Vừa | 90 | 42.570 | 2.160 | 94,93% | 80/80 | 10 |
 
-Ở quy mô vừa, TeaStore có 35 Pod và Online Boutique có 33 Pod. Toàn ma trận thử cả hai ứng dụng, tổng 473 lần thử chính mỗi cặp. S2 chọn 42 lần thử khi TeaStore thay đổi hoặc 6 lần khi Online Boutique thay đổi. Các con số trên không đếm lượt kiểm tra điều kiện sẵn sàng và đối chứng kỹ thuật.
+Ở quy mô vừa, TeaStore có 32 Pod ứng dụng và Online Boutique có 30 Pod ứng dụng. Mỗi bên có thêm ba Pod hỗ trợ (npg-witness, npg-outsider và một Pod đối chứng mạng), nâng tổng lên lần lượt 35 và 33 trước khi tạo Pod thăm dò. Toàn ma trận thử cả hai ứng dụng, tổng 473 lần thử chính mỗi cặp. S2 chọn 42 lần thử khi TeaStore thay đổi hoặc 6 lần khi Online Boutique thay đổi. Các con số trên không đếm lượt kiểm tra điều kiện sẵn sàng và đối chứng kỹ thuật.
 
 Trong [90 cặp quy mô vừa](pairs.csv), thời gian toàn nhánh S2 ngắn hơn toàn ma trận ở cả 90 cặp. Mức giảm từng cặp bằng 100 × (1 − thời gian S2 / thời gian toàn ma trận). [Trung vị từng đợt](blocks.json) dao động từ 80,20% đến 93,87% qua 12 đợt. Không lấy trung bình các trung vị. Không gộp thời gian do thông số bộ nhớ ghi nhận khác nhau giữa các lần khởi động. Tỷ lệ giảm số lần thử không phải tỷ lệ giảm chi phí hóa đơn AWS.
 

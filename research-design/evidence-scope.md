@@ -2,6 +2,8 @@
 
 Cập nhật ngày 24/12/2026. Dùng [thiết kế chi tiết](research-design-details-2026-09-28.md), đặc biệt các giả thuyết H1–H3 và kế hoạch ở mục 8. Các ngưỡng và cỡ mẫu ban đầu được giữ nguyên để người đọc thấy mức độ đáp ứng. Các kết quả dưới đây thuộc giai đoạn khảo sát.
 
+[Bản thảo kết luận theo ba câu hỏi nghiên cứu](ket-luan.md) tách kết quả quan sát khỏi phạm vi có thể suy rộng.
+
 ## Bốn mục tiêu và ba câu hỏi nghiên cứu
 
 Đối chiếu với Decuong_KLTN_23521696_23521782.pdf, trang 2–3 và 9. Các câu hỏi đánh giá những thành phần có liên hệ với nhau.
@@ -59,7 +61,7 @@ Tỷ lệ giảm tính trên tổng số lần thử chính. Khi tăng số bả
 
 ## Đọc kết quả H2
 
-[Phân bố và khoảng lấy mẫu lại theo ca](../docs/experiments/s2-coverage.md#phân-bố-mức-giảm-thời-gian-theo-ca) giữ nguyên năm vòng của từng ca nhỏ. Với S2, trung vị mức giảm thời gian chạy lệnh là 76,08% khi thay đổi TeaStore và 82,77% khi thay đổi Online Boutique. Quy mô vừa chỉ có thống kê mô tả cho vòng đầu.
+[Phân bố và khoảng lấy mẫu lại theo ca](../docs/experiments/s2-coverage.md#phân-bố-mức-giảm-thời-gian-theo-ca) giữ nguyên năm vòng của từng ca nhỏ. Với S2, trung vị mức giảm thời gian chạy lệnh là 76,08% khi thay đổi TeaStore và 82,77% khi thay đổi Online Boutique. Ở quy mô vừa, [90 cặp qua năm vòng](../docs/experiments/s2-medium-final/README.md) được mô tả theo 12 đợt đo. Trung vị mức giảm thời gian từng đợt dao động từ 80,20% đến 93,87%.
 
 Trong [mã lập kế hoạch](../src/netpolguard/probe_planner/planning.py), S1 mở rộng theo quan hệ phụ thuộc trong không gian tên. Đây là một phần của B1 dự kiến. S2 gần với B2 ở việc xét trực tiếp nguồn hoặc đích được chọn trước và sau thay đổi. Hai đợt đo riêng chưa cô lập được tác động của việc mở rộng phụ thuộc. Muốn so sánh trực tiếp, cần cùng cấu hình, cùng thay đổi và quy trình đo có kiểm soát cho cả ba chiến lược.
 
