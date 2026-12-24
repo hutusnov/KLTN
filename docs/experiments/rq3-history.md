@@ -585,3 +585,17 @@ python -m netpolguard.remediation screen --tam "$Trial/tam.json" --oam "$Trial/r
 Trong screen.json, scopeReview.unmeasuredAtSelectedDestinations liệt kê các quan hệ bổ sung có đích khớp bộ chọn theo nhãn khai báo. Trường grantedByCandidateOnDeclaredLabels chỉ xét quyền do riêng chính sách đề xuất cấp. Nhãn thực tế có thể đầy đủ hơn, chính sách khác có thể cùng cấp quyền và chiều đi có thể bị hạn chế. Khi additionalReviewRequired bằng true, cần kiểm tra những quan hệ liệt kê trước khi kết luận về phạm vi rộng hơn. Mã thoát 0 của screen vẫn chỉ xác nhận qua bước sàng lọc trên phạm vi ban đầu. Phải xem xét thủ công ngay cả khi danh sách trống.
 
 [Kết quả trên mười lượt có đề xuất](rq3-ticket-scope-review.json) ghi nhận r014 ở cả hai lượt price-peer và r017, r102, r108 ở cả hai lượt train-extra. [Phân tích toàn cấu hình](rq3-ticket-scope.json) dự đoán chỉ r014 còn thiếu quyền. Sáu lượt còn lại không có quan hệ bổ sung cùng đích trong TAM 216 quan hệ. Tính năng được bổ sung sau phân tích hồi cứu, không tham gia các phép đo thời gian trước đó.
+
+## Chuẩn bị gợi ý chỉnh sửa cho Pull Request
+
+Với một tệp YAML chỉ chứa một NetworkPolicy, người duyệt có thể tạo gợi ý từ kết quả verify của cụm cô lập. Chạy tại gốc kho ở đúng phiên bản được duyệt. Dùng mã commit đầy đủ của đầu PR đã kiểm tra, đường dẫn tương đối của tệp chính sách và thư mục đầu ra mới.
+
+~~~powershell
+python -m netpolguard.remediation.suggestion --commit "$ReviewedCommit" --path "$PolicyPath" --tam "$Tam" --proposal "$Proposal" --verification "$Verification" --output "$ReviewDir"
+~~~
+
+Chỉ dùng verification.json lấy từ lần kiểm chứng tin cậy của nhóm. Mã băm giúp đối chiếu các tệp, không chứng thực nguồn phát hành. Kết quả phải ghi nhận API chấp nhận, sửa đúng đích, đủ quan sát, toàn TAM khớp, không có sai lệch mới và kiểm tra lại thành công sau hoàn tác. Các hồ sơ cũ thiếu proposalSha256 hoặc tamSha256 không đủ điều kiện. Không điền thêm trường vào hồ sơ cũ.
+
+Tệp review.json ghi commit, đường dẫn và dải dòng của toàn bộ tài liệu. Tệp suggestion.md chứa khối đề xuất chỉnh sửa. Người duyệt cần xác nhận commit của PR còn khớp, toàn bộ dải dòng có thể được nhận xét trên phần thay đổi, kiểm tra các quyền ngoài TAM rồi mới cân nhắc đưa gợi ý vào PR. Nếu chỉ một phần tệp xuất hiện trong phần thay đổi, không dán toàn bộ gợi ý vào một dòng. Với tệp nhiều tài nguyên, có chú thích hay siêu dữ liệu bổ sung, cần rà soát thủ công để tránh mất nội dung. Chính sách thử nghiệm có không gian tên khác chính sách trong kho cũng bị từ chối.
+
+Lệnh chỉ tạo tệp cục bộ, không liên hệ GitHub, không đặt trạng thái CI, không tự sửa tệp hay hợp nhất PR. Đã kiểm thử ngoại tuyến đường dẫn Git và các điều kiện từ chối. Chưa xác minh việc đăng gợi ý trên PR thực tế.

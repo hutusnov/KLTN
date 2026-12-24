@@ -96,6 +96,7 @@ def verify(proposal_path, tam_path, controls_path, context, kubeconfig, output, 
               'startedAt': datetime.now(timezone.utc).isoformat(), 'context': context,
               'namespace': ns, 'targetRelationId': proposal['targetRelationId'],
               'candidateSha256': proposal['afterSha256'], 'apiAccepted': False,
+              'proposalSha256': digest(proposal), 'tamSha256': proposal['tamSha256'],
               'probeTimeoutSeconds': probe_timeout, 'probeCpuLimit': probe_cpu_limit,
               'restored': False, 'restoredStateProbed': False, 'restoredStateMatches': False}
     touched, original = False, None
