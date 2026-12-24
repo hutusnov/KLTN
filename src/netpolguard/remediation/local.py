@@ -60,7 +60,7 @@ def response_schema(current):
             'properties': {'explanation': {'type': 'string', 'minLength': 1, 'maxLength': 600}, 'policy': document}}
 
 
-def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, max_tokens=2048, context_tokens=4096, *, group_missing=False):
+def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, max_tokens=2048, context_tokens=4096, *, group_missing=False, expected_digest=None):
     endpoint = endpoint_url(endpoint)
     require(isinstance(model, str) and model.strip(), 'Explicit model required')
     require(1 <= timeout <= 900 and 128 <= max_tokens <= 4096, 'Invalid inference limits')
@@ -90,6 +90,9 @@ def generate(tam, oam, current, relation, model, endpoint, output, timeout=300, 
         require(len(matches) == 1 and matches[0].get('digest'), 'Model must already exist locally under its exact tag')
         result['modelDigest'] = matches[0]['digest']
         save('model-inventory', matches[0])
+        if expected_digest is not None:
+            result['expectedModelDigest'] = expected_digest
+            require(result['modelDigest'] == expected_digest, 'Local model digest differs from pinned version')
         info = exchange(endpoint, '/api/show', {'model': model}, timeout)
         require(isinstance(info, dict), 'Invalid model metadata')
         require(not info.get('remote_host') and not info.get('remote_model'), 'Remote models are forbidden')

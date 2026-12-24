@@ -10,6 +10,7 @@ from scripts.rq3_ticket_rules import DOCS, FIRST, DIGEST, check, initial, read, 
 
 FROZEN = DOCS / "rq3-ticket-inputs.json"
 MODEL = "qwen3:4b"
+MODEL_DIGEST = "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
 
 
 def prepare(archives, dest):
@@ -78,11 +79,11 @@ def infer(packet, out, endpoint):
     jobs = verify(packet)
     url = endpoint_url(endpoint)
     installed, = [m for m in exchange(url, "/api/tags")["models"] if m["name"] == MODEL]
-    check(installed["digest"], "Missing model digest")
+    check(installed["digest"] == MODEL_DIGEST, "Unexpected Qwen3 version")
     out.mkdir()
     save(out / "model.json", installed)
     for row, args in jobs:
-        result = generate(*args, MODEL, url, out / row["case"], context_tokens=8192,
+        result = generate(*args, MODEL, url, out / row["case"], context_tokens=8192, expected_digest=MODEL_DIGEST,
                           group_missing=len(row["alerts"]) > 1)
         check(result.get("modelDigest") == installed["digest"], "Model changed or unavailable")
 

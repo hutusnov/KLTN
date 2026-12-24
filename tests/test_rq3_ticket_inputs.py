@@ -44,7 +44,22 @@ class TicketInputs(unittest.TestCase):
                 mod.infer(None, out, "https://example.org")
             exchange.assert_not_called()
             exchange.return_value = {"models": [{"name": mod.MODEL, "digest": "initial"}]}
+            with self.assertRaisesRegex(ValueError, "Unexpected Qwen3 version"):
+                mod.infer(None, out, "http://127.0.0.1:11439")
+            generate.assert_not_called()
+            exchange.return_value["models"][0]["digest"] = mod.MODEL_DIGEST
             generate.return_value = {"modelDigest": "changed"}
             with self.assertRaisesRegex(ValueError, "Model changed"):
                 mod.infer(None, out, "http://127.0.0.1:11439")
             generate.assert_called_once()
+
+    def test_digest_checked_before_sending_prompt(self):
+        with TemporaryDirectory() as d, patch("netpolguard.remediation.local.model_request", return_value={}), \
+                patch("netpolguard.remediation.local.exchange") as exchange:
+            exchange.return_value = {"models": [{"name": mod.MODEL, "digest": "other"}]}
+            result = mod.generate({}, {}, {}, "x", mod.MODEL, "http://127.0.0.1:11439",
+                                  Path(d) / "trial", expected_digest=mod.MODEL_DIGEST)
+            self.assertFalse(result["modelInvoked"])
+            self.assertEqual(result["status"], "failed")
+            self.assertIn("digest differs", result["error"])
+            exchange.assert_called_once()

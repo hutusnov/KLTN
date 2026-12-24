@@ -546,3 +546,5 @@ python -m scripts.rq3_ticket_inputs ../ticket-packet ../ticket-generations --inf
 ~~~
 
 Trước khi liên hệ dịch vụ, chương trình đối chiếu mã băm TAM, OAM, chính sách đang lỗi và yêu cầu, sau đó tạo lại yêu cầu để so sánh. Không chuyển chính sách nền hoặc bản vá theo quy tắc vào yêu cầu. Mỗi ca gọi tối đa một lần với cửa sổ ngữ cảnh 8.192 token. Lưu kết quả từ chối và lỗi, kiểm tra phiên bản mô hình theo mã băm. Trạng thái prepared-unverified chỉ cho biết bản vá đã qua bước sàng lọc cục bộ. Cần kiểm chứng riêng trên Kubernetes.
+
+Đợt Train Ticket yêu cầu qwen3:4b có mã SHA-256 của bản kê mô hình là 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7, trùng với [hồ sơ trước](rq3-history.json). Chương trình kiểm tra mã này khi bắt đầu và trước từng lần gửi yêu cầu. Kiểm tra bản lưu cục bộ ngày 24/12/2026 cho thấy kích thước và SHA-256 của cả năm tệp trùng với bản kê, trong đó tệp trọng số có 2.497.280.480 byte. Việc kiểm tra tệp không xác nhận mô hình đã chạy.
