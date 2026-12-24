@@ -24,3 +24,21 @@ Từ thư mục gốc với PYTHONPATH chứa src và thư mục gốc, dùng b�
 python -m scripts.audit_rq1_reference ../../NetPolGuard-RQ1-review-24 ../reconcile-main/results audit-local.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/rq1-reference-confirmed.json audit-local.json
 ~~~
+
+## Cảnh báo sai theo quan hệ và theo thay đổi
+
+[Đối chiếu từ OAM toàn ma trận](../docs/experiments/rq1-clean-changes.json) dùng nhãn đã xác nhận cho 18 ca. Mỗi ca chạy năm vòng ở mỗi quy mô nhỏ và vừa. Mỗi lượt đối chiếu đủ 48 quan hệ của hai ứng dụng, kể cả ứng dụng không bị sửa.
+
+| Đơn vị tính | Số báo sai / số có thể báo sai |
+|---|---:|
+| Lượt quan hệ không sai lệch trong 16 ca có lỗi | 0 / 7.520 |
+| Lượt quan hệ trong hai ca đối chứng | 0 / 960 |
+| Lượt chạy toàn ma trận của hai ca đối chứng | 0 / 20 |
+| Ca đối chứng có ít nhất một lần báo sai | 0 / 2 |
+
+Tỷ lệ dương tính giả theo quan hệ là 0/8.480. Trong đó, 7.520 lượt thuộc các ca có lỗi vì mỗi lượt chỉ sai một trong 48 quan hệ (16 × 10 × 47). Hai ca đối chứng là `teastore/equivalent-peer` và `online-boutique/equivalent-peer`. Cả hai cùng một loại thay đổi, mỗi ca được lặp mười lần. Kết quả chưa cho phép ước lượng tần suất cảnh báo nhầm trên các loại thay đổi hợp lệ khác. Cảnh báo ở đây là sai lệch kết nối, không bao gồm lỗi hạ tầng hay mọi nguyên nhân làm CI thất bại.
+
+~~~powershell
+python -m scripts.rq1_clean_changes ../../NetPolGuard-RQ1-review-24 ../reconcile-main/results clean-local.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/rq1-clean-changes.json clean-local.json
+~~~

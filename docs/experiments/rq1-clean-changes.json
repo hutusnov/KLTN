@@ -1,0 +1,139 @@
+{
+  "scope": "EC2-18",
+  "runtimeExecuted": false,
+  "referenceCommit": "c8cc1973",
+  "inputSha256": "26be186fb7e77fc12ddc8524d6be150ac47c8b39959496c98e224c102fe7e80a",
+  "counts": {
+    "cleanCases": 2,
+    "cleanCasesWithAnyAlert": 0,
+    "cleanTrials": 20,
+    "cleanTrialsWithAlert": 0,
+    "faultRelationUnits": 768,
+    "faultNegativeTrials": 7520,
+    "faultFalseAlerts": 0,
+    "cleanRelationUnits": 96,
+    "cleanNegativeTrials": 960,
+    "cleanFalseAlerts": 0
+  },
+  "byTrial": {
+    "tp": 160,
+    "fp": 0,
+    "fn": 0,
+    "tn": 20,
+    "exact": 180,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "falsePositiveRate": 0.0
+  },
+  "cases": {
+    "online-boutique/equivalent-peer": {
+      "expectedAlert": false,
+      "trials": 10,
+      "alerts": 0,
+      "exact": 10
+    },
+    "online-boutique/extra-open-rule": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "online-boutique/extra-peer": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "online-boutique/missing-app-policy": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "online-boutique/missing-rule": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "online-boutique/peer-mismatch": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "online-boutique/port-mismatch": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "online-boutique/protocol-mismatch": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "online-boutique/target-mismatch": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "teastore/equivalent-peer": {
+      "expectedAlert": false,
+      "trials": 10,
+      "alerts": 0,
+      "exact": 10
+    },
+    "teastore/extra-open-rule": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "teastore/extra-peer": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "teastore/missing-app-policy": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "teastore/missing-rule": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "teastore/peer-mismatch": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "teastore/port-mismatch": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "teastore/protocol-mismatch": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    },
+    "teastore/target-mismatch": {
+      "expectedAlert": true,
+      "trials": 10,
+      "alerts": 10,
+      "exact": 10
+    }
+  }
+}
