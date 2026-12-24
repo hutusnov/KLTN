@@ -27,3 +27,13 @@ class LedgerTests(unittest.TestCase):
                                     for i,(s,d,p,e) in enumerate(checks)]
                 for stage in ("before", "after"):
                     self.assertEqual(model(f[stage]["items"],tam),{r["id"]:r["expected"] for r in tam["relations"]})
+
+    def test_static_evidence(self):
+        from scripts.ledger_npguard import ROOT, read
+        result = read(ROOT / "research-design/ledger-npguard.json")
+        self.assertFalse(result["runtimeExecuted"])
+        self.assertEqual(len(result["results"]), 4)
+        for case, data in generate():
+            self.assertEqual(result["results"][case + "-before"]["predicted"], {})
+            expected = {"ledger/" + k: v for k, v in data["static_labels"].items() if v != "match"}
+            self.assertEqual(result["results"][case + "-after"]["predicted"], expected)

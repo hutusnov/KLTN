@@ -14,3 +14,7 @@ Chạy python -m scripts.ledger_holdout ledger-local và đối chiếu manifest
 - peer-intersection thu hẹp nhóm có quyền trên 8112 của vault, loại nhầm publisher.
 
 Hai ca lần lượt kiểm tra cấp thừa và thiếu quyền khi một nguồn giữ quyền khác trên cùng đích hoặc khi một cổng phục vụ nhiều nguồn. Không cung cấp chính sách nền, tên ca hay nhãn dự kiến cho bộ sinh. Cả hai phương pháp phải nhận cùng TAM, OAM và chính sách lỗi sau khi đo thật. Tính cả lần không tạo được bản vá. Kiểm tra cú pháp, API, đủ 12 quan hệ sau sửa và khả năng tái hiện lỗi khi hoàn tác. Chưa có quan sát trên cụm thì chưa chấm thành công.
+
+## Đối chiếu tĩnh
+
+Sau khi khóa bộ ca ở 46bceea8, chạy `python -m scripts.ledger_npguard ../npguard-compare/deps/bin/netpolicy.exe ../ledger-static-46bceea8` với thư mục đích mới. [Kết quả](ledger-npguard.json) ghi mã băm của tệp thực thi và bốn cấu hình. NP-Guard không phát hiện sai lệch ở hai cấu hình nền và dự đoán đúng quan hệ, chiều sai lệch đã định ở cả hai cấu hình lỗi. Phép đối chiếu dùng cùng dữ liệu đầu vào. Không dùng kết quả này thay OAM.
