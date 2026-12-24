@@ -198,3 +198,16 @@ Từ thư mục gốc với PYTHONPATH gồm src và thư mục gốc, chạy `p
 Cấu hình dự kiến chỉ dùng khi tạo mới nhánh feature/rq2-kind-targets-14 với tệp .github/workflows/rq2-targets.yml. Không đưa tệp sinh ra vào main. Mỗi ca dùng một máy chạy Ubuntu riêng, tối đa hai ca đồng thời, 65 phút mỗi công việc và 45 phút cho bước đo kèm kiểm tra lại. Trần thời lượng cộng dồn của 14 công việc là 910 phút máy chạy. Đây là giới hạn cấu hình, không phải dự báo chi phí. Không tự chạy lại khi cập nhật nhánh.
 
 Bước kiểm tra đầu vào xác minh mã ca và tập quan hệ dự kiến trước khi tạo cụm. Sau khi đo, quy trình kiểm tra lại dữ liệu, yêu cầu xóa cụm và tải thư mục evidence lên GitHub Actions với hạn lưu 14 ngày. Nếu công việc bị hủy hoặc hết thời gian, phải kiểm tra riêng trạng thái thu hồi và bằng chứng. Không coi công việc thành công đồng nghĩa với việc S2 phát hiện đủ sai lệch. Cần đối chiếu comparison trong verified.json và mã lượt đo của hai chiến lược.
+
+### Tính lại từ bằng chứng của từng ca
+
+Giải nén NetPolGuard-TeaStore-retry-tea-50497948753-1.zip và NetPolGuard-Catalog-retry-shop-50513193296-1.zip vào hai thư mục riêng tea và shop. Từ thư mục gốc với PYTHONPATH như trên, dùng đường dẫn đầu ra chưa tồn tại.
+
+~~~powershell
+python -m scripts.replay_kind_targets archived local-archived.json tea/trial shop/trial
+git diff --no-index --ignore-cr-at-eol docs/experiments/kind-archived-replay.json local-archived.json
+~~~
+
+[Kết quả đối chiếu](kind-archived-replay.json) gồm 10 mã đo riêng, mỗi ca có năm giai đoạn. Với TeaStore, S2 kiểm tra 3/21 quan hệ bằng 10 lần thử so với 56 lần thử toàn ma trận. Hai quan hệ thiếu quyền được phát hiện cùng chiều. Với Online Boutique, S2 kiểm tra 4/27 quan hệ bằng 4 lần thử so với 27 lần thử toàn ma trận. Ba quan hệ thiếu quyền được phát hiện cùng chiều. Không cộng hai ca này vào 14 ca đích mới.
+
+Đối với đợt mới, thay archived bằng new-target và truyền các thư mục trial đã tải về cùng tệp extended-case.json và extended-commit.txt trong thư mục cha. Chương trình dựng lại kết quả từ bằng chứng gốc. Thiếu dữ liệu trong một ca sẽ làm lệnh dừng. Ca chưa nộp xuất hiện trong missing. Chỉ kết luận đủ đợt khi missing trống và đã kiểm tra nhật ký thu hồi cụm. skippedAlerts là sai lệch nằm ngoài tập chọn, missedOnTested là sai lệch được thử nhưng S2 báo khớp, reversed là sai chiều và extraAlerts là cảnh báo chỉ có ở S2. Khi toàn ma trận không báo sai lệch, recall không xác định.
