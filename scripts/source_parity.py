@@ -59,8 +59,8 @@ def compare_sources(e, logs):
     inventory = e["originalInventory"]
     samples = e["samples"]
     check(len(samples) == 18 and len(inventory["api"]) == 2, "Expected 18 attempts")
-    start = min(datetime.fromisoformat(s["startedAt"]).timestamp() for s in samples)
-    end = max(datetime.fromisoformat(s["endedAt"]).timestamp() for s in samples)
+    check(len({p["uid"] for p in inventory["api"]}) == len({p["ip"] for p in inventory["api"]}) == 2,
+          "Duplicate API identity")
     results = []
     for src in SOURCES:
         original, = inventory[src]
@@ -72,6 +72,12 @@ def compare_sources(e, logs):
             attempts = [s for s in samples if s["sourcePod"] == probe["uid"] and s["destinationPod"] == dst["uid"]]
             check(len(attempts) == 3 and all(s["port"] == 8080 and s["protocol"] == "TCP" for s in attempts),
                   "Wrong attempts")
+            attempts.sort(key=lambda s: s["attempt"])
+            check([s["attempt"] for s in attempts] == [1, 2, 3], "Duplicate or missing attempt")
+            times = [datetime.fromisoformat(s[k]) for s in attempts for k in ("startedAt", "endedAt")]
+            check(all(t.tzinfo is not None for t in times) and times == sorted(times),
+                  "Invalid attempt timestamps")
+            start, end = times[0].timestamp(), times[-1].timestamp()
             direct = [r for r in logs[src] if r["uid"] == original["uid"] and r["ip"] == dst["ip"]
                       and start <= r["start"] <= r["end"] <= end]
             raw = sorted({s["rawOutcome"] for s in attempts})
@@ -81,7 +87,8 @@ def compare_sources(e, logs):
                     and set(raw + actual) <= {"connected", "timeout"}):
                 status = "agree" if raw == actual else "disagree"
             results.append(dict(source=src, sourceUid=original["uid"], probeUid=probe["uid"],
-                                destinationUid=dst["uid"], directCount=len(direct), direct=actual,
+                                destinationUid=dst["uid"], windowStart=times[0].isoformat(),
+                                windowEnd=times[-1].isoformat(), directCount=len(direct), direct=actual,
                                 probe=raw, status=status))
     return results
 

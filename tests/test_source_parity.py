@@ -6,8 +6,8 @@ from scripts.source_parity import CLIENT, SOURCES, compare_sources, fixture
 
 class SourceParity(unittest.TestCase):
     def setUp(self):
-        start = datetime.fromtimestamp(100, timezone.utc).isoformat()
-        end = datetime.fromtimestamp(110, timezone.utc).isoformat()
+        def stamp(value):
+            return datetime.fromtimestamp(value, timezone.utc).isoformat()
         api = [dict(uid=str(i), ip=f"10.244.0.{i}") for i in (2, 3)]
         self.e = dict(inventoryStable=True, status="complete", originalInventory={"api": api},
                       sourceInventory={}, sourceMapping=[], samples=[])
@@ -20,7 +20,8 @@ class SourceParity(unittest.TestCase):
             for dst in api:
                 for i in range(3):
                     self.e["samples"].append(dict(sourcePod=src+"-probe", destinationPod=dst["uid"],
-                        protocol="TCP", port=8080, startedAt=start, endedAt=end, rawOutcome="connected"))
+                        protocol="TCP", port=8080, attempt=i+1, startedAt=stamp(100+4*i),
+                        endedAt=stamp(102+4*i), rawOutcome="connected"))
                     self.logs[src].append(dict(uid=src, ip=dst["ip"], start=101+i, end=102+i, outcome="connected"))
 
     def test_comparison(self):
@@ -51,3 +52,20 @@ class SourceParity(unittest.TestCase):
         pods[1]["status"]["podIP"] = "192.0.2.1"
         with self.assertRaises(ValueError):
             fixture(pods)
+
+    def test_same_stage_different_pair_window(self):
+        for row in self.e["samples"][:3]:
+            for k in ("startedAt", "endedAt"):
+                row[k] = datetime.fromtimestamp(datetime.fromisoformat(row[k]).timestamp()+30,
+                                                timezone.utc).isoformat()
+        first, second, *_ = compare_sources(self.e, self.logs)
+        self.assertEqual((first["directCount"], first["status"]), (0, "inconclusive"))
+        self.assertEqual(second["status"], "agree")
+
+    def test_bad_clock_or_repeated_attempt(self):
+        self.e["samples"][0]["endedAt"] = self.e["samples"][2]["endedAt"]
+        with self.assertRaisesRegex(ValueError, "timestamps"):
+            compare_sources(self.e, self.logs)
+        self.e["samples"][1]["attempt"] = 1
+        with self.assertRaisesRegex(ValueError, "missing attempt"):
+            compare_sources(self.e, self.logs)

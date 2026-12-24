@@ -17,11 +17,11 @@ Trong [quy trình kind](../../.github/workflows/regression-kind.yml), chọn sou
 | Mở nhầm | Cho phép | Cho phép | Cho phép |
 | Khôi phục | Cho phép | Cho phép | Từ chối |
 
-Bảng là kỳ vọng dựa trên [TAM](../../examples/runtime/tam.yaml) và [ba chính sách](../../examples/runtime/). Mỗi ô có hai đích, tổng cộng 24 cặp theo giai đoạn. Mỗi cặp có ba lần thử từ Pod thăm dò. Đối chiếu UID nguồn qua sourceMapping và IP đích qua originalInventory. Từ nhật ký khách, chỉ lấy lần thử bắt đầu và kết thúc trong khoảng từ lần thăm dò đầu tiên đến cuối cùng của giai đoạn. Hai bên dùng chung đồng hồ nút. Các lần thử không nhất thiết trùng thời điểm.
+Bảng là kỳ vọng dựa trên [TAM](../../examples/runtime/tam.yaml) và [ba chính sách](../../examples/runtime/). Mỗi ô có hai đích, tổng cộng 24 cặp theo giai đoạn. Mỗi cặp có ba lần thử từ Pod thăm dò. Đối chiếu UID nguồn qua sourceMapping và IP đích qua originalInventory. Từ nhật ký khách, chỉ lấy lần thử bắt đầu và kết thúc trong khoảng từ lúc bắt đầu lần thử thứ nhất đến khi kết thúc lần thử thứ ba của chính cặp Pod đang xét. Hai bên dùng chung đồng hồ nút. Các lần thử không nhất thiết trùng thời điểm.
 
 ## Đọc và tái lập
 
-Trong thư mục evidence/runtime của gói kết quả, đọc verification.json và source-parity.json. Giá trị agree nghĩa là hai bên cùng kết nối thành công hoặc cùng hết hạn, disagree nghĩa là kết quả ổn định nhưng trái nhau. Nếu thiếu ba lượt khách có thời điểm bắt đầu khác nhau, có lỗi khác hoặc có kết quả lẫn lộn, ghi inconclusive. Hết hạn ở phía khách chưa xác định nguyên nhân do chính sách. Việc phân loại sai lệch vẫn dùng TAM, OAM và đối chứng của NetPolGuard. Phép so sánh không thay đổi nhãn RQ1.
+Trong thư mục evidence/runtime của gói kết quả, đọc verification.json và source-parity.json. Giá trị agree nghĩa là hai bên cùng kết nối thành công hoặc cùng hết hạn, disagree nghĩa là kết quả ổn định nhưng trái nhau. Nếu có dưới ba lượt khách có thời điểm bắt đầu khác nhau, có lỗi khác hoặc có kết quả lẫn lộn, ghi inconclusive. Hết hạn ở phía khách chưa xác định nguyên nhân do chính sách. Việc phân loại sai lệch vẫn dùng TAM, OAM và đối chứng của NetPolGuard. Phép so sánh không thay đổi nhãn RQ1.
 
 Với PYTHONPATH gồm src và thư mục gốc, từ kho mã chạy các lệnh sau. Lệnh thứ hai cần gói có nhật ký trực tiếp và dùng đường dẫn tương ứng sau giải nén.
 
@@ -31,3 +31,14 @@ python -c "from scripts.source_parity import replay,Path,json; p=Path('evidence/
 ~~~
 
 Đã kiểm tra logic ghép bằng dữ liệu mô phỏng. Khi cấp nhật ký nguồn rỗng cho các bản ghi thăm dò của [ba lượt PR số 9](ci-history.md), cả 72 cặp theo giai đoạn đều chưa đủ bằng chứng. Đây là kiểm tra khi thiếu dữ liệu. Chưa có số liệu đồng thuận từ Pod nguồn. Ngay cả khi đủ 24 cặp, kết quả chỉ áp dụng cho ứng dụng tự dựng, TCP và cấu hình một nút đã thử.
+
+### Căn cứ chọn khoảng thời gian đối chiếu
+
+[Nhật ký của lượt 51481506270](source-parity-windows.json) cho 72 khoảng quan sát theo cặp Pod (3 công việc × 4 giai đoạn × 6 cặp). Thời gian từ đầu lần thử thứ nhất đến cuối lần thử thứ ba có giá trị nhỏ nhất 17,50 giây, trung vị 26,41 giây và lớn nhất 37,60 giây. Đây là khoảng bao gồm cả thời gian giữa các lần thử, không phải độ trễ kết nối. Không dùng toàn bộ thời gian của giai đoạn vì có thể ghép với lần thử của khách xảy ra khi đang đo đích khác. Hai trường windowStart và windowEnd trong kết quả mới lưu ranh giới dùng để đối chiếu.
+
+Thời gian lịch sử chỉ giúp lập kế hoạch. Nếu lần chạy mới nhanh hơn và không đủ ba quan sát trực tiếp, giữ kết quả chưa xác định, không mở rộng khoảng thời gian sau khi xem kết quả. Tái lập từ gói PR đã lưu bằng lệnh sau.
+
+~~~powershell
+python -m scripts.source_parity_windows ../../NetPolGuard-E3-PR9-51481506270.zip windows-local.json
+git diff --no-index --ignore-cr-at-eol docs/experiments/source-parity-windows.json windows-local.json
+~~~
