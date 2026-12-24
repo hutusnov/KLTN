@@ -1,0 +1,75 @@
+{
+  "observationCommit": "340279b6445a261b73562f6fc72038f35bb09e1f",
+  "methodRevision": "a9d493fc4c7c902c2dd5c19befd3704c122fcc3d",
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "cases": {
+    "port-union": {
+      "target": "reader-journal-8112",
+      "inputs": {
+        "tam": "f59285f67853c29b4d3fd38ae82178317b576ab7497b21d8c97af1f375a8eafd",
+        "oam": "e470f100568729d8a1906cab53dc2fe1bdc908800ccd98596fe860471ec44c00",
+        "policy": "0ffc15f5ca15f37efb1ac3e2f7f38293e3cf84e55d2cc8a5aa68da5307889921",
+        "request": "176f9a77b202fd9c16ded63a183fbd0cac09751c8b2149369b108d6a073baca1"
+      },
+      "generated": true,
+      "apiAccepted": null,
+      "runtimeVerified": null,
+      "yamlRoundTrip": true,
+      "snapshot": {
+        "status": "prepared-unverified",
+        "target": "reader-journal-8112",
+        "unresolved": false,
+        "remainingAlerts": [],
+        "resolvedAlerts": [
+          "reader-journal-8112"
+        ],
+        "newAlerts": [],
+        "runId": "7f5a929cb6fd49d382b2695b99299e91",
+        "policySnapshotSha256": "bcd55cd4dda5ae3fc22747bc3d38762e0edd0b8a928e1e65b0035801c89d90c9",
+        "afterSha256": "7f5d0d761eb1c61bf0e28e723aee0bd2d82afc3d4c6878b8434d7cf016b13743",
+        "oamSha256": "e470f100568729d8a1906cab53dc2fe1bdc908800ccd98596fe860471ec44c00",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "npguardBefore": {
+        "ledger/reader-journal-8112": "over-permission"
+      },
+      "npguardAfter": {},
+      "predictedClean": true
+    },
+    "peer-intersection": {
+      "target": "publisher-vault-8112",
+      "inputs": {
+        "tam": "f59285f67853c29b4d3fd38ae82178317b576ab7497b21d8c97af1f375a8eafd",
+        "oam": "06f00241238c1d13dad331101c57a9ee60e487a4d7f228786660a4157f74dfb6",
+        "policy": "625a8b7adffcd78877edaabcac5321c2498bc400c1de6eaad5af1d34b7cd981e",
+        "request": "c91c255cc09fcb6f84dffbbe4263355e2ef32262589bb737e37e345b524e280c"
+      },
+      "generated": true,
+      "apiAccepted": null,
+      "runtimeVerified": null,
+      "yamlRoundTrip": true,
+      "snapshot": {
+        "status": "prepared-unverified",
+        "target": "publisher-vault-8112",
+        "unresolved": false,
+        "remainingAlerts": [],
+        "resolvedAlerts": [
+          "publisher-vault-8112"
+        ],
+        "newAlerts": [],
+        "runId": "7c0e1bd559cf4d5daf95a0c6c4fbef34",
+        "policySnapshotSha256": "aa1188f4d2902ce83ce65328bbf9706d4f80d6a9331ce37cac8c44e6d815dc0e",
+        "afterSha256": "9a925cd4fc66822664abb3043850aac1e9f379c3751f0e92f9f955969cff005c",
+        "oamSha256": "06f00241238c1d13dad331101c57a9ee60e487a4d7f228786660a4157f74dfb6",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "npguardBefore": {
+        "ledger/publisher-vault-8112": "under-permission"
+      },
+      "npguardAfter": {},
+      "predictedClean": true
+    }
+  }
+}
