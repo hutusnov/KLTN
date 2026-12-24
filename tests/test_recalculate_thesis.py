@@ -1,0 +1,37 @@
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from scripts.recalculate_thesis import FILES, calculate
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "docs/experiments"
+
+
+class ThesisReplay(unittest.TestCase):
+    def test_thesis(self):
+        result = calculate(DATA)
+        self.assertEqual(result["RQ1"]["tp"], 160)
+        self.assertEqual(result["S2"]["medium"]["hits"], 80)
+        self.assertEqual(len(result["sequentialControls"]), 10)
+        self.assertEqual(result["ticket"]["staticResidual"], {"price-peer": {"r014": "under-permission"}})
+
+    def test_incomplete_pair_and_invalid_checksum(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in FILES:
+                (root/name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(DATA/name, root/name)
+            sheet = root / "ec2-180/pairs.csv"
+            sheet.write_bytes(b"".join(sheet.read_bytes().splitlines(keepends=True)[:-1]))
+            with self.assertRaisesRegex(ValueError, "RQ1 scope"):
+                calculate(root)
+            (root/"sha256.json").write_text(json.dumps(dict.fromkeys(FILES, "0"*64)))
+            cmd = [sys.executable, "-I", str(ROOT/"scripts/recalculate_thesis.py"), tmp]
+            result = subprocess.run(cmd, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(FILES[0].encode(), result.stderr)
+            self.assertFalse(result.stdout)
