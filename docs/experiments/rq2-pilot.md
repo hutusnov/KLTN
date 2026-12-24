@@ -177,3 +177,16 @@ python -m scripts.tea_recommender_trial evidence-db-extra --case $key
 ~~~
 
 Chương trình thử kết nối khi chưa hạn chế, kiểm tra cấu hình nền, áp dụng thay đổi rồi chạy S2 trước toàn ma trận. Sau đó chương trình khôi phục chính sách và đo lại. Lưu cả thư mục và thông tin phiên bản cụm trước khi thu hồi cụm tạm. Nếu phép đo gián đoạn, giữ nguyên dữ liệu và không tính cặp đó. Khi đọc verified.json, đối chiếu predictionMatches với comparison.referenceDrift, selectedDrift và untested. Tập dự đoán không thay thế quan sát. Không gộp thời gian các ca một ứng dụng chạy S2 trước với lịch EC2 hai ứng dụng cân bằng thứ tự. Chương trình này chưa tự tạo hoặc xóa cụm.
+
+## Lịch bổ sung trên kind
+
+[Lịch 48 ca](extended-kind-schedule.csv) phân biệt quan hệ được thử với quan hệ thực sự đổi quyền. Các cột planned và predicted là dự kiến từ cấu hình quy mô nhỏ. Chạy `python -m scripts.extended_kind_schedule schedule-local.csv` để dựng lại. Không tính một ca đã đo chỉ vì có tên trong lịch.
+
+| Nhóm | Ca | Câu hỏi |
+|---|---:|---|
+| new-target | 14 | S2 có chọn và thử đủ 37 quan hệ trên 14 đích còn lại không? |
+| other-direction | 15 | S2 có phát hiện việc mở nhầm quyền, kể cả teastore/r019 và online-boutique/r024 vốn khớp khi xóa quy tắc không? |
+| control | 17 | Hai chiến lược có báo nhầm trong 16 ca lặp nguồn và một ca xóa quy tắc không đổi quyền theo TAM không? |
+| archived | 2 | Hai ca đã có bằng chứng riêng trên kind, gồm 5 sai lệch trên 7 quan hệ. |
+
+Hai nhóm đầu dự kiến tạo 39 sai lệch khác nhau. Mỗi ca chạy riêng một ứng dụng, dùng toàn ma trận của ứng dụng đó để so sánh. Thứ tự ưu tiên đích có nhiều quan hệ giúp kiểm tra sớm trường hợp một thay đổi ảnh hưởng nhiều nguồn. Không suy rộng từ các ca chạy đầu hoặc cộng thời gian với thí nghiệm EC2. Nếu một nhánh thiếu bằng chứng, giữ nguyên nhật ký và đánh dấu chưa kết luận.
