@@ -103,3 +103,25 @@ Sau khi [phát lại các gói gốc](../docs/experiments/train-ticket-pilot.md#
 python -m scripts.e4_ticket_overlap e4-ticket-new.csv
 git diff --no-index --ignore-cr-at-eol research-design/e4-ticket-overlap.csv e4-ticket-new.csv
 ~~~
+
+## Kiểm tra chéo trước khi sinh đề xuất
+
+[Hồ sơ NP-Guard](e4-npguard.json) ghi kết quả phân tích tĩnh trên ba cấu hình nền và 30 cấu hình sau thay đổi. Chương trình đối chiếu từng quan hệ TCP trong TAM với danh sách kết nối do netpolicy xuất ra. Đơn vị đếm là một quan hệ trong một ca. Nhiều ca có thể tác động đến cùng quan hệ.
+
+| Ứng dụng | Ca | Lượt đối chiếu trực tiếp | Thiếu quyền | Thừa quyền | Lượt cần xét riêng |
+|---|---:|---:|---:|---:|---:|
+| TeaStore | 10 | 200 | 12 | 5 | 10 |
+| Online Boutique | 10 | 270 | 8 | 5 | 0 |
+| Train Ticket | 10 | 2.160 | 17 | 5 | 0 |
+
+Không có khác biệt trên 2.630 lượt đối chiếu trực tiếp. Mười lượt còn lại đều thuộc quan hệ r008 của TeaStore, có cùng thành phần nguồn và đích. Để mô phỏng cách NetPolGuard phát kết nối, nhóm thêm riêng một Pod nguồn vào đầu vào phân tích, đối chiếu nhãn với nhật ký đã lưu và kiểm tra rằng các kết nối giữa những thành phần cũ không đổi.
+
+Ở cấu hình nền và chín ca, nguồn này vẫn được phép kết nối TCP 8080 tới teastore-recommender. Riêng ca teastore/teastore-recommender/conjoined-label bổ sung điều kiện npg-helper=npg-witness vào cùng bộ chọn nguồn. Pod mô phỏng thiếu nhãn này nên kết quả dự kiến là thiếu quyền. Ca này thay đổi chính sách khác với 18 ca RQ1. Kết quả xác nhận thủ công r008 ở RQ1 vẫn giữ nguyên.
+
+Khi tính cả phần mô phỏng bổ sung, hai cách phân tích cùng dự kiến 38 lượt thiếu quyền và 15 lượt thừa quyền. Cả hai dùng chung TAM và cấu hình. Các số này chưa phải quan sát kết nối hay kết quả sửa lỗi. Bộ ca vẫn chỉ dùng để khảo sát do trùng phạm vi với dữ liệu đã dùng trong quá trình phát triển.
+
+Để tái lập từ thư mục gốc, dùng tệp thực thi có mã băm trong hồ sơ, thư mục đầu ra mới và bản ghi nguồn của TeaStore ở vòng đầu quy mô nhỏ. Mỗi thư mục con lưu cấu hình, kết quả và thông báo chẩn đoán.
+
+~~~powershell
+python -m scripts.e4_npguard ../npguard-compare/deps/bin/netpolicy.exe ../e4-replay ../s2-1612-small-r1/out/case00/full-matrix/teastore/evidence.json
+~~~

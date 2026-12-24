@@ -1,0 +1,402 @@
+{
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "cases": [
+    {
+      "afterSha256": "c68fc3ec04593a2efad59b38488a29e514f669161cca240a74fa53e48332e5c8",
+      "case": "teastore/teastore-db/conjoined-label",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r005": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "85cca333acb20fce3d0c32ed04071809152b7a5fbd2ffa476f80e4466c0a6552",
+      "case": "teastore/teastore-db/shared-helper-rule",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r016": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "bf2d045fe9da7c9a757484c2e0f09071adaf01f81a7a7d1c54b5be02d1a685f2",
+      "case": "teastore/teastore-image/conjoined-label",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r011": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "210f116536431bc7457686ab1c9de65eb3c7bc79c95a38faf9f278047a56b4c5",
+      "case": "teastore/teastore-image/shared-helper-rule",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r017": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "438cd1dc3ff5acd5e2930237a0a78ff8e601fe8538f1df095e18e93f6a1ae2b7",
+      "case": "teastore/teastore-recommender/conjoined-label",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r013": "under-permission"
+      },
+      "uncoveredDrift": [
+        "r008"
+      ]
+    },
+    {
+      "afterSha256": "51027570e40d1af0b1e5babd39d915a1d71208b6fe3b09cd9f31bdf7d1979a41",
+      "case": "teastore/teastore-recommender/shared-helper-rule",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r019": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "81d7ac297637a6b723500f838454c130a35f3e85c51684896619eecd89f0175d",
+      "case": "teastore/teastore-persistence/conjoined-label",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r001": "under-permission",
+        "r003": "under-permission",
+        "r007": "under-permission",
+        "r012": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "4ad60c1e39726aef43ee3011c965fa4de755da35908e62177565a400fd0cdd10",
+      "case": "teastore/teastore-persistence/shared-helper-rule",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r018": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "cea994b9f58313d9a1519722f772e843235baa30172bfd0d9b3b489274609f57",
+      "case": "teastore/teastore-registry/conjoined-label",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r002": "under-permission",
+        "r004": "under-permission",
+        "r006": "under-permission",
+        "r009": "under-permission",
+        "r014": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "e844bf547e9c416226e566c3f89f71cace81c8e8bec88e16b42002919c22879c",
+      "case": "teastore/teastore-registry/shared-helper-rule",
+      "compared": 20,
+      "differences": {},
+      "excluded": [
+        "r008"
+      ],
+      "predictedDrift": {
+        "r020": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "5522baeaeb206bb232b12e486124711206df1721c4b70b7d35db86c847622dbb",
+      "case": "online-boutique/checkoutservice/conjoined-label",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r010": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "5c78ddb37fdaa92bdcf7181833d130937a50d35093ccd08565f412be50d1112a",
+      "case": "online-boutique/checkoutservice/shared-helper-rule",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r019": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "c408326f79b8d7b0c1b06a9f403c5c537dca6a3906554dec030c66e4e828de2b",
+      "case": "online-boutique/frontend/conjoined-label",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r015": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "7e9548e25a987e8731aa32b3ce1db46aa579c2b0374966cb8d14994a7ae4661f",
+      "case": "online-boutique/frontend/shared-helper-rule",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r022": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "ccf6e05007abbe107f727805cffc4673e80f76b5e20701c49330801b152ed7c5",
+      "case": "online-boutique/recommendationservice/conjoined-label",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r013": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "2468a067c2b5a536cf960118f1cc87cdff462a0a57c89fc5c54552532ce0811b",
+      "case": "online-boutique/recommendationservice/shared-helper-rule",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r025": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "db8e9afb221eda8aba24ea314d2c5a8b8924419b089d604642d29bcddbbc941e",
+      "case": "online-boutique/cartservice/conjoined-label",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r002": "under-permission",
+        "r009": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "acbe6bc307ca93a866dd2b320623bbb260c380bee033ef7238ecb12fcf652e2d",
+      "case": "online-boutique/cartservice/shared-helper-rule",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r018": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "05bb5e63a5300dca7310f5f7bb65bf2a36957828a2b47bb8d0f622d794dc34de",
+      "case": "online-boutique/productcatalogservice/conjoined-label",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r006": "under-permission",
+        "r012": "under-permission",
+        "r016": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "c32583a55e95a361386274ab9b025ef81fef6e991549d4f5a14c4aa9010fc934",
+      "case": "online-boutique/productcatalogservice/shared-helper-rule",
+      "compared": 27,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r024": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "e560948f378fd4fd93eaa04ea03dd657c0b9f8d37bbcdc816c669624a385f00b",
+      "case": "train-ticket/ts-admin-order-service/conjoined-label",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r111": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "5388e60c39a11ad8766519ed8ec9ccaf0e3b18adb3b8cf2ab99c966b2a129b46",
+      "case": "train-ticket/ts-admin-order-service/shared-helper-rule",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r151": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "2b920f45378fc7d4413a64f054a45b9a3f2a50f9d909dd228f07033ef08e677b",
+      "case": "train-ticket/ts-food-map-mongo/conjoined-label",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r031": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "18f0b0cf2719eb36a4c525a8eb48804a91b66dbdc32d397aaaac5b232d8d6a5c",
+      "case": "train-ticket/ts-food-map-mongo/shared-helper-rule",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r173": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "ea604f55f9e554060a2d5343dbfb1e55689b9f90b0c596bc296c731e73a96ece",
+      "case": "train-ticket/ts-station-mongo/conjoined-label",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r089": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "c4d0a1c59dc054861d27345a9d03980b0b038018e4bcd3d4aafdc1f34acdadfb",
+      "case": "train-ticket/ts-station-mongo/shared-helper-rule",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r199": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "2040f3edbabdce6e428187d14779b95577846ba487b8bd3592269cf7b28c0d09",
+      "case": "train-ticket/ts-consign-service/conjoined-label",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r047": "under-permission",
+        "r058": "under-permission",
+        "r121": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "13be6409af6ba2337e81af85bf2a559a2a8b13503e9e882e7223c712589fc97f",
+      "case": "train-ticket/ts-consign-service/shared-helper-rule",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r167": "over-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "16215a822c19894b607663c1fd4eedfa48cc33f7004aa18327f89ee21eabf92b",
+      "case": "train-ticket/ts-station-service/conjoined-label",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r004": "under-permission",
+        "r016": "under-permission",
+        "r034": "under-permission",
+        "r042": "under-permission",
+        "r044": "under-permission",
+        "r053": "under-permission",
+        "r064": "under-permission",
+        "r073": "under-permission",
+        "r077": "under-permission",
+        "r094": "under-permission",
+        "r138": "under-permission"
+      },
+      "uncoveredDrift": []
+    },
+    {
+      "afterSha256": "e1b0fb4b94e325b28ed4dc1806893e48e9c75281f650cef876e18bbcc02c094b",
+      "case": "train-ticket/ts-station-service/shared-helper-rule",
+      "compared": 216,
+      "differences": {},
+      "excluded": [],
+      "predictedDrift": {
+        "r200": "over-permission"
+      },
+      "uncoveredDrift": []
+    }
+  ],
+  "commit": "fa0dbf2816979f90b0582f39d8e045669fa6cf4c",
+  "evaluationEligible": false,
+  "finish": "2026-12-24T07:32:25.838412+00:00",
+  "frozenSha256": "3467986b1e8f747866b92e0d21b13e47dbea99f138e92fe8222efe5ff5272b4d",
+  "runtimeExecuted": false,
+  "scriptSha256": "e31c7569b866b4dd2939142e87688dd6d80aac26fd41f891e9d7eb50f97be322",
+  "simulatedR008": {
+    "labels": {
+      "baseline": "match",
+      "teastore/teastore-db/conjoined-label": "match",
+      "teastore/teastore-db/shared-helper-rule": "match",
+      "teastore/teastore-image/conjoined-label": "match",
+      "teastore/teastore-image/shared-helper-rule": "match",
+      "teastore/teastore-persistence/conjoined-label": "match",
+      "teastore/teastore-persistence/shared-helper-rule": "match",
+      "teastore/teastore-recommender/conjoined-label": "under-permission",
+      "teastore/teastore-recommender/shared-helper-rule": "match",
+      "teastore/teastore-registry/conjoined-label": "match",
+      "teastore/teastore-registry/shared-helper-rule": "match"
+    },
+    "sourceSha256": "15ce3c6dc9d13ace5cef0ec871677c7f6348b322994fd8deb533cd0006dcde03"
+  },
+  "start": "2026-12-24T07:32:10.956450+00:00"
+}
