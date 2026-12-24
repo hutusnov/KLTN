@@ -42,3 +42,11 @@ Thời gian lịch sử chỉ giúp lập kế hoạch. Nếu lần chạy mới
 python -m scripts.source_parity_windows ../../NetPolGuard-E3-PR9-51481506270.zip windows-local.json
 git diff --no-index --ignore-cr-at-eol docs/experiments/source-parity-windows.json windows-local.json
 ~~~
+
+## Chạy riêng hai phép xác minh khi workflow chưa có trên main
+
+Tại thời điểm đối chiếu, main ở b975f092 và nhánh nghiên cứu từ xa ở 68196db7. Tệp [render_source_price.py](../../scripts/render_source_price.py) dựng YAML từ hai quy trình tại máy. Lệnh `python -m scripts.render_source_price check-local.yml` chỉ ghi tệp, không tạo nhánh hoặc gọi GitHub. Dùng `python -m unittest discover -s tests -p test_render_source_price.py` để kiểm tra lựa chọn.
+
+YAML giới hạn ở sự kiện tạo nhánh feature/kltn-source-price-check, lượt thực thi đầu tiên. Hai công việc độc lập là đối chứng Pod nguồn (35 phút) và [kiểm tra price-wide](rq3-history.md) (25 phút). Mỗi công việc tạo cụm kind riêng và có bước dọn cụm. Tổng giới hạn 60 phút máy chạy. Không đưa kết quả vào nhóm 14 ca mở rộng. Việc tạo lại nhánh sau khi xóa có thể kích hoạt lượt mới.
+
+Bản thử cục bộ dùng nền 68196db7 và các tệp liên quan ở 7c5b48e7. Kiểm tra cú pháp Bash và dựng lại bản vá từ hai OAM đã lưu chưa xác nhận GitHub thực thi thành công. Chỉ ghi nhận lần đo mới sau khi lưu nhật ký, đối chiếu kết quả và kiểm tra trạng thái dọn cụm của từng công việc.
