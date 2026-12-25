@@ -27,3 +27,14 @@ python -m scripts.coder_transfer audit ledger-rule-source relay-20261224-233806 
 ~~~
 
 Để sinh lại trên máy đã cài đúng mô hình, dùng run thay cho audit và chọn thư mục mới thay coder-01. Mã băm, thời gian, số token và kết quả sàng lọc nằm trong [bảng tổng hợp](coder-transfer.json). Giữ riêng phản hồi gốc trong thư mục từng ca.
+
+## Chấm lại tám phản hồi đã lưu
+
+Từ thư mục gốc của kho mã, lệnh sau đọc năm thư mục dữ liệu gốc theo thứ tự bên dưới. Có thể thay các đường dẫn bằng vị trí đã giải nén.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.audit_local_responses ../ledger-rule-source D:/NPG-WSL/relay-20261224-233806 D:/NPG-WSL/coder-01 ../ledger-retrieval-v1 D:/NPG-WSL/relay-local-01
+~~~
+
+Lần đối chiếu này không gọi mô hình hoặc triển khai lại. Cả tám mã băm phản hồi khớp với bản ghi. Qwen2.5-Coder không có đề xuất qua sàng lọc. Với Qwen3 có truy xuất, chính sách ở peer-intersection và lost-port khớp theo mã băm với chính sách đã kiểm chứng trên cụm. Giá trị null ở previousRuntimeVerified cho biết chưa có kết quả triển khai cho đề xuất đó. Ở extra-peer, đầu vào truy xuất trùng với đầu vào dùng ghi chú cố định nên dùng lại cùng một phản hồi. Hai mô hình nhận ngữ cảnh khác nhau dù cùng khuôn dạng trả lời, do đó không dùng chênh lệch này để ước lượng riêng tác động của truy xuất.
