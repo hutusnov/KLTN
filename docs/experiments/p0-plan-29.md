@@ -43,3 +43,15 @@ python -m scripts.large_reduced reduced.json R1/out A/out B/out C/out D/out E/ou
 ### So sánh theo cùng vị trí
 
 Sau khi có đủ dữ liệu, chạy `python -m scripts.large_matched matched.json R1/out A/out B/out C/out D/out E/out`. Công cụ đối chiếu cả ứng dụng, ca, vòng, vị trí và thứ tự chiến lược trước khi tính lại từ thời gian gốc. Không ghép đợt có cấu hình khác. Các phép đo cùng tên ca trên phần cứng khác nhau chỉ dùng để mô tả.
+
+### Tổng hợp theo lần khởi động
+
+Đợt A bắt đầu sớm hơn lịch, khoảng 23 giờ 07 ngày 25/12. Các đợt kế tiếp chỉ khởi động khi đã kiểm tra gói dữ liệu và xác nhận máy dừng. Giữ nguyên thứ tự, vòng và vị trí ca. Mốc giờ trong bảng là dự kiến.
+
+Kubernetes ghi nhận 64.771.448 KiB ở đợt đầu và 64.771.456 KiB ở A. Sau khi thấy chênh lệch 8 KiB, nhóm đặt giới hạn chênh tối đa 1 MiB cho bảng mô tả giữa các lần khởi động. Đây là điều kiện ghép số liệu của nhóm, chưa chứng minh hai môi trường có hiệu năng tương đương. Chương trình kiểm tra riêng từng đợt bằng collect, đối chiếu phiên bản mã, Kubernetes, kubelet, Cilium và mọi trường dung lượng còn lại. Nếu sai khác vượt giới hạn, trình bày riêng. Lưu dung lượng từng đợt và kiểm tra trùng mã lượt chạy giữa các đợt.
+
+Từ thư mục gốc của mã nguồn, đặt PYTHONPATH gồm src và thư mục hiện hành. Chạy lệnh sau với các thư mục đã hoàn tất, theo thứ tự. Chọn tên tệp đầu ra mới mỗi lần.
+
+```powershell
+python -m scripts.large_matched ../matched-all25.json ../large25-r1/out ../reduced25-a/out ../reduced25-b/out ../reduced25-c/out ../reduced25-d/out ../reduced25-e/out
+```

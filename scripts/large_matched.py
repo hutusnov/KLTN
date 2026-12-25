@@ -1,5 +1,6 @@
 """Compare identical case, repetition and order across three scale configurations."""
 import csv
+import json
 from pathlib import Path
 from statistics import median
 import sys
@@ -53,10 +54,41 @@ def compare(pairs, tables):
     return dict(rows=rows, timeReductionPctAndAttempts=summary)
 
 
+def verify_environments(environments):
+    """Only tiny boot-time memory differences may vary in the descriptive series."""
+    sizes = []
+    reference_env = None
+    for env in environments:
+        capacity = dict(env["capacity"])
+        memory = capacity.pop("memory")
+        check(memory.endswith("Ki") and memory[:-2].isdigit(), "Memory units")
+        sizes.append(int(memory[:-2]))
+        current = dict(env, capacity=capacity)
+        check(reference_env in (None, current), "Different environment")
+        reference_env = current
+    check(min(sizes) > 0 and max(sizes) - min(sizes) <= 1024, "Memory spread exceeds 1 MiB")
+
+
+def matched_blocks(plan, folders):
+    pairs, blocks, ids = [], [], set()
+    for i, root in enumerate(folders):
+        block = collect(plan, [root], bounded=[root] if i == 0 else [])
+        progress(plan, block)
+        for file in root.rglob("evidence.json"):
+            rid = json.loads(file.read_bytes())["runId"]
+            check(rid and rid not in ids, "Repeated run ID across blocks")
+            ids.add(rid)
+        blocks.append(dict(environment=block["environment"],
+                           slots=[[r["round"], r["index"]] for r in block["pairs"]]))
+        pairs.extend(block["pairs"])
+    verify_environments([b["environment"] for b in blocks])
+    report = progress(plan, dict(profile="large", environment=blocks[0]["environment"],
+                                 pairs=pairs, scheduleComplete=False))
+    report.update(blocks=blocks, matched=compare(pairs, reference()), descriptiveOnly=True)
+    return report
+
+
 if __name__ == "__main__":
     output, first, *other = map(Path, sys.argv[1:])
     plan = block_plan("large")
-    data = collect(plan, [first, *other], bounded=[first])
-    result = progress(plan, data)
-    result["matched"] = compare(data["pairs"], reference())
-    save(output, result)
+    save(output, matched_blocks(plan, [first, *other]))
