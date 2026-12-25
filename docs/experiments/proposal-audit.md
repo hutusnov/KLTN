@@ -11,8 +11,8 @@ Mốc đối chiếu là Decuong_KLTN_23521696_23521782.pdf, mục 2, 3, 7, 8 v�
 
 ## Phần cần xử lý trước khi chốt báo cáo
 
-1. Trang 3 và mục 7 nêu ba mức 10–15, 25–35 và 50–80 Pod. TeaStore và Online Boutique đã có chuỗi nhỏ và vừa. [Kế hoạch 57 Pod mỗi ứng dụng](s2-large-plan.md) đã qua bước kiểm tra mở kết nối trên EC2 và một lượt nền. Chưa đủ 90 cặp. Nếu giữ thiết kế chạy đồng thời, cần kiểm tra chỗ cho 199 Pod ngoài thành phần hệ thống cùng yêu cầu CPU và RAM trước khi đo. Train Ticket có sáu cặp trên nhóm dịch vụ ở 10, 25 và 50 Pod với một lỗi r110. Không dùng sáu cặp này để lấp các ô trống của hai ứng dụng kia.
-2. Trang 8 nêu mô hình chuyên mã nguồn cục bộ, mô hình đám mây và quy tắc. Đã kiểm chứng [Gemini 3.1 Flash-Lite](gemini-verified.md) trên bốn ca tổng hợp, đối chiếu với quy tắc và Qwen2.5-Coder. Cần cập nhật báo cáo Word với số liệu này và giới hạn của phép so sánh.
+1. Trang 3 và mục 7 nêu ba mức 10–15, 25–35 và 50–80 Pod. TeaStore và Online Boutique đã có chuỗi nhỏ và vừa. [Kế hoạch 57 Pod mỗi ứng dụng](s2-large-plan.md) đã có [2/90 cặp trên EC2](large25-progress.md) sau ba lượt nền. Nếu giữ thiết kế chạy đồng thời, cần kiểm tra chỗ cho 199 Pod ngoài thành phần hệ thống cùng yêu cầu CPU và RAM trước khi đo. Train Ticket có sáu cặp trên nhóm dịch vụ ở 10, 25 và 50 Pod với một lỗi r110. Không dùng sáu cặp này để lấp các ô trống của hai ứng dụng kia.
+2. Trang 8 nêu mô hình chuyên mã nguồn cục bộ, mô hình đám mây và quy tắc. Đã kiểm chứng [Gemini 3.1 Flash-Lite](gemini-verified.md) trên bốn ca tổng hợp, đối chiếu với quy tắc và Qwen2.5-Coder. Báo cáo NT505-NetPolGuard-25-12-Do-lon.docx trình bày kết quả ở Phụ lục H và I.
 3. Phân biệt thiết kế hạ tầng dự kiến ở trang 4–5 với nơi đo thực tế. Giữ số liệu EC2, cụm kind của GitHub Actions và WSL2 thành các nhóm riêng. Phần kiểm chứng môi trường bổ sung ở trang 3 là tùy chọn.
 
 ## Tài liệu liên quan
