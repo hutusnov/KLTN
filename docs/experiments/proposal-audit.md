@@ -1,0 +1,18 @@
+# Đối chiếu đề cương với dữ liệu ngày 25/12/2026
+
+Mốc đối chiếu là Decuong_KLTN_23521696_23521782.pdf, mục 2, 3, 7, 8 và 9. Báo cáo Word NT505-NetPolGuard-Relay.docx đã có Phụ lục F, chưa chứa phép thử bổ sung Qwen2.5-Coder.
+
+| Mục tiêu | Bằng chứng hiện có | Ranh giới kết luận |
+|---|---|---|
+| 1. Biểu diễn ý định và quan sát kết nối | [Kiểm tra phạm vi](../check-scope.md), [Relay](relay.md) và [kịch bản trình diễn](../demo-thesis.md) | Cần người phát triển xác nhận TAM. Việc khớp các quan hệ đã khai báo chưa xác nhận đủ quyền cho nghiệp vụ. |
+| 2. Hai chiến lược, phân loại và tích hợp CI | [Tính lại kết quả](recalculate-thesis.md), [số liệu từng ứng dụng](scale-by-application.json), [thử nghiệm Train Ticket](train-ticket-pilot.md) | Tách số lần thử, thời gian lệnh và toàn phiên. S2 có thể chọn toàn bộ quan hệ như trên Relay. |
+| 3. Bộ đột biến và nhãn | [Phát lại RQ1](rq1-replay.md), [nhãn đã xác nhận](rq1-reference-confirmed.json), [thay đổi bộ chọn](rq1-selector-transfer.md) | 180 cặp EC2 lặp lại 18 ca, 160 lượt sai lệch tập trung ở bốn quan hệ. Không diễn giải thành 160 lỗi độc lập hay độ chính xác chung của Kubernetes. |
+| 4. Giải thích, tạo và kiểm chứng bản vá | [Ledger](ledger-outcomes.md), [Relay](relay.md), [mô hình chuyên mã nguồn](coder-transfer.md) | Tách đề xuất bị loại trước triển khai, chính sách đã thử trên cụm và nhận xét về lời giải thích. Không suy ra mô hình nào tốt hơn trên mọi ứng dụng. |
+
+## Phần cần xử lý trước khi chốt báo cáo
+
+1. Trang 3 và mục 7 nêu ba mức 10–15, 25–35 và 50–80 Pod. TeaStore và Online Boutique đã có chuỗi nhỏ và vừa. [Kế hoạch 57 Pod mỗi ứng dụng](s2-large-plan.md) mới là dự trù. Nếu giữ thiết kế chạy đồng thời, cần kiểm tra chỗ cho 199 Pod ngoài thành phần hệ thống cùng yêu cầu CPU và RAM trước khi đo. Train Ticket có sáu cặp trên nhóm dịch vụ ở 10, 25 và 50 Pod với một lỗi r110. Không dùng sáu cặp này để lấp các ô trống của hai ứng dụng kia.
+2. Trang 8 nêu mô hình chuyên mã nguồn cục bộ, mô hình đám mây và quy tắc. Đã có đối chứng cục bộ và quy tắc. Chưa tìm thấy bộ phản hồi đám mây có thể phát lại. Chỉ gửi dữ liệu sau khi xác định nhà cung cấp, quyền chia sẻ và giới hạn chi phí. Nếu bỏ đối chứng này, cần nêu rõ thay đổi với giảng viên.
+3. Phân biệt thiết kế hạ tầng dự kiến ở trang 4–5 với nơi đo thực tế. Giữ số liệu EC2, cụm kind của GitHub Actions và WSL2 thành các nhóm riêng. Phần kiểm chứng môi trường bổ sung ở trang 3 là tùy chọn.
+4. Đối chiếu lại mô tả tài liệu trong chương 2 với [ma trận công trình](../../literature/related-work-matrix.md) và bản gốc trước khi chốt. Giữ riêng nhận định của nhóm và phát biểu của tác giả.
+5. Đưa kết quả đối chứng chuyên mã nguồn vào báo cáo, kiểm tra [hướng dẫn cài đặt](../install-cli.md) từ bản mã sạch và chạy thử lại kịch bản trình diễn trước khi đóng gói.
