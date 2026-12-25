@@ -114,6 +114,10 @@ def package(reference, model, out, ec2=None, s2=None, shared=None):
         copy(ROOT / 'scripts/Demo-RQ2.cmd', out / 'Demo-RQ2.cmd')
     if s2:
         package_s2(s2, out)
+    from scripts.recalculate_thesis import FILES
+    for name in FILES:
+        copy(ROOT / "docs/experiments" / name, out / "docs/experiments" / name)
+    copy(ROOT / "scripts/recalculate_thesis.py", out / "scripts/recalculate_thesis.py")
     for f in ("docs/experiments/npguard-comparison.json",
               "docs/experiments/s2-medium-fragments.json", "docs/experiments/s2-medium-06-09.json",
               "docs/experiments/s2-direction-counts.json", "docs/experiments/s2-medium-stages.csv",

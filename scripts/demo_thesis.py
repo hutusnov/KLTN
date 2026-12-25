@@ -147,7 +147,7 @@ def ec2_case(path):
 
 
 def totals():
-    print("\n5. RQ2 | 180 cặp EC2 đo toàn ma trận và S1, nhãn sơ bộ")
+    print("\n5. RQ2 | 180 cặp EC2 đo toàn ma trận và S1")
     with (DOCS / "ec2-180/pairs.csv").open(encoding="utf8") as f:
         rows = list(csv.DictReader(f))
     check(len(rows) == len({(r["profile"], r["round"], r["application"], r["case"]) for r in rows}) == 180,
@@ -397,11 +397,31 @@ def protocol_example(folder):
     print("  Cần rà soát quyền UDP. Chưa kiểm chứng bản vá này trên cụm.")
 
 
+def final_results():
+    from scripts.recalculate_thesis import calculate
+    result = calculate(DOCS)
+    r = result["RQ1"]
+    print("\n6. RQ1 | Đối chiếu toàn ma trận với nhãn tham chiếu trên EC2")
+    print(f"  {r['pairs']} cặp từ 18 ca lặp ở hai quy mô. "
+          f"{r['over']} lượt thừa quyền, {r['under']} lượt thiếu quyền.")
+    print(f"  Báo sai {r['fp']}, bỏ sót {r['fn']}, sai chiều {r['wrongDirection']}. "
+          "Các lượt lặp không phải lỗi độc lập.")
+    print("\n7. RQ2 | S2 trên EC2, đo riêng với S1")
+    for key, label in (("small", "Nhỏ"), ("medium", "Vừa")):
+        row = result["S2"][key]
+        print(f"  {label}: 90 cặp, {row['fullAttempts']} -> {row['s2Attempts']} lần thử chính, "
+              f"giảm {row['attemptReductionPct']:.2f}%, "
+              f"phát hiện đúng chiều {row['hits']}/{row['referenceAlerts']} lượt sai lệch.")
+    print("  Mỗi cặp S2 đo 2/48 quan hệ. 46 quan hệ chưa đo không được tính là khớp.")
+    print("  Tỷ lệ trên tính theo số lần thử, không phải thời gian.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
     parser.add_argument("--case", choices=(*CASES, "both", "plans", "ec2", "rollback", "rq1"), default="blocked")
     parser.add_argument("--pause", action="store_true")
+    parser.add_argument("--historical", action="store_true", help="Xem các đợt S2 sơ bộ")
     args = parser.parse_args()
     print("NETPOLGUARD | Phát lại ngoại tuyến. Không gọi dịch vụ, không sửa cụm.")
     if args.case == 'rq1':
@@ -427,7 +447,10 @@ def main():
                 input("Enter để tiếp tục... ")
     selection()
     totals()
-    s2_totals()
+    if args.historical:
+        s2_totals()
+    else:
+        final_results()
 
 
 if __name__ == "__main__":

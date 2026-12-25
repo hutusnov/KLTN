@@ -7,6 +7,15 @@ from scripts.demo_thesis import ROOT, grants, read, selection, totals, s2_totals
 
 
 class DemoTests(unittest.TestCase):
+    def test_confirmed_demo(self):
+        from scripts.demo_thesis import final_results
+        output = StringIO()
+        with redirect_stdout(output):
+            final_results()
+        for value in ("180", "7470 -> 360", "42570 -> 2160", "95.18%", "94.93%", "2/48"):
+            self.assertIn(value, output.getvalue())
+        self.assertEqual(output.getvalue().count("80/80"), 2)
+
     def test_protocol_demo_rejects_wrong_observation(self):
         from scripts.demo_thesis import protocol_example
         values = [{}, {"runId": "other"}, {}, read(ROOT / "docs/experiments/rq3-rule-replay.json")]

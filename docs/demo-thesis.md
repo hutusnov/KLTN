@@ -1,5 +1,7 @@
 # Demo NetPolGuard trong 5 phút
 
+Với gói ngoại tuyến Windows x64 kèm thư mục wheels, giải nén vào thư mục mới. Cần CPython 3.12 x64 có venv và pip. Mở PowerShell tại thư mục vừa giải nén, chạy `.\Install-Demo.cmd` một lần rồi chạy `.\Demo.cmd --case both`. Bộ cài chỉ đọc các gói có sẵn, tự kiểm tra SHA-256 và các bảng đối chiếu. Không di chuyển thư mục sau khi cài.
+
 Trên máy trình bày Windows, mở Demo.cmd trong thư mục NetPolGuard-Demo. Nhấn Enter sau từng phần. Chạy nhanh một ca trong PowerShell bằng `.\Demo.cmd --case blocked` hoặc `.\Demo.cmd --case open`. Không cần Internet, GPU hay tài khoản đám mây khi đã có môi trường Python.
 
 ## 0:00–1:00 | Bài toán
@@ -26,7 +28,9 @@ Chuyển sang ca open. Nguồn outsider kết nối được dù TAM yêu cầu 
 
 Phần 4 dùng ví dụ giả lập khác. Khi bỏ chính sách chiều vào của alpha, S1 chọn cả chín quan hệ cùng không gian tên. S2 chọn bốn quan hệ có đích alpha. Năm quan hệ còn lại chưa được kiểm tra. Ví dụ giả lập này chỉ minh họa việc chọn quan hệ.
 
-Phần 5 tính lại từ 180 cặp EC2. Mỗi cặp chạy toàn ma trận và S1 trên cùng thay đổi. Có 18 ca, năm vòng, hai quy mô. S1 bỏ qua ứng dụng ở không gian tên còn lại nên tổng số lần thử giảm một nửa. Trung vị mức giảm thời gian theo cặp là 23,71% và 31,73%. Hiệu quả phụ thuộc ứng dụng nào thay đổi. Nhãn vẫn sơ bộ.
+Phần 5 tính lại từ 180 cặp EC2. Mỗi cặp chạy toàn ma trận và S1 trên cùng thay đổi. Có 18 ca, năm vòng, hai quy mô. S1 bỏ qua ứng dụng ở không gian tên còn lại nên tổng số lần thử giảm một nửa. Trung vị mức giảm thời gian theo cặp là 23,71% và 31,73%. Hiệu quả phụ thuộc ứng dụng nào thay đổi. Phần 6 tính lại kết quả toàn ma trận theo nhãn tham chiếu của 18 ca. 160 lượt sai lệch là các lần đo lặp trên bốn quan hệ.
+
+Phần 7 đối chiếu 90 cặp S2 ở mỗi quy mô. Tổng số lần thử giảm 95,18% ở quy mô nhỏ và 94,93% ở quy mô vừa. S2 phát hiện đúng chiều 80/80 lượt sai lệch ở mỗi quy mô. Mỗi cặp chỉ kiểm tra 2/48 quan hệ. Không kết luận 46 quan hệ còn lại đều đúng. Nếu cần xem lại số liệu sơ bộ của từng đợt cũ, chạy `.\Demo.cmd --case plans --historical`.
 
 ## Tạo lại gói
 
@@ -37,7 +41,9 @@ $env:PYTHONPATH = 'src'
 python -m scripts.package_thesis_demo ../../KLTN/results/remediation-runtime-20261117-44039653230/aws-lab-44039653230-1/evidence/runtime/remediation ../../aws-lab-44660099443-1/evidence/runtime/remediation ../../NetPolGuard-Demo
 ~~~
 
-Trên máy khác, từ thư mục gói đã giải nén, chuẩn bị một lần trước buổi demo. Bước cài phụ thuộc cần Internet nếu chưa có bộ cài cục bộ.
+Để đóng gói ngoại tuyến trên Windows x64, dùng CPython 3.12 và chạy `python -m pip download --only-binary=:all: -r requirements.lock -d wheels` trong thư mục gốc có mã nguồn. Dùng thư mục wheels mới. Chạy `python -m scripts.package_demo_windows <thu-muc-quy-tac> <thu-muc-mo-hinh> wheels NetPolGuard-Demo-Windows` với hai đường dẫn đầu vào như trên. Gói cơ bản hỗ trợ blocked, open, both và plans. Các lệnh nâng cao cần bộ dữ liệu riêng như mô tả bên dưới.
+
+Với gói cơ bản không kèm wheels, từ thư mục gói đã giải nén, chuẩn bị một lần trước buổi demo. Bước cài phụ thuộc cần Internet nếu chưa có bộ cài cục bộ.
 
 ~~~powershell
 python -m venv .venv
