@@ -29,6 +29,10 @@ def score(records, fault, sha):
 def audit(root, case, commit, *, provider=None):
     files = dict(generate())[case]
     check(freeze() == read(ROOT/"research-design/ledger-holdout.json"), "Changed fixture")
+    return audit_files(root, case, commit, files, provider)
+
+
+def audit_files(root, case, commit, files, provider):
     for name, data in files.items():
         check(read(root/(name+".json")) == data, name)
     run = read(root/"run.json")

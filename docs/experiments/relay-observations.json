@@ -1,0 +1,120 @@
+{
+  "extra-peer": {
+    "case": "extra-peer",
+    "commit": "fcc72bd005f35e9f676a3ab0aea0e3bae8623f64",
+    "order": [
+      "open",
+      "baseline",
+      "reference",
+      "selected",
+      "restore"
+    ],
+    "records": {
+      "open": {
+        "seconds": 103.688977182,
+        "attempts": 9,
+        "runId": "dfd8d930f0c84a9d9f20d75ccaf1a5fa"
+      },
+      "baseline": {
+        "seconds": 110.52162164000003,
+        "attempts": 9,
+        "runId": "99d450a62cae47c0829f3f1ef361534c"
+      },
+      "reference": {
+        "seconds": 108.507177587,
+        "attempts": 9,
+        "runId": "a42a30d14b6348ad8cf9b750fb5a35d5"
+      },
+      "selected": {
+        "seconds": 109.91836273500002,
+        "attempts": 9,
+        "runId": "4a6f7f53cccb48e8935a955850947d80"
+      },
+      "restore": {
+        "seconds": 108.87303346099998,
+        "attempts": 9,
+        "runId": "051208fdf1f6465f866bf106de4bffb5"
+      }
+    },
+    "comparison": {
+      "fullAttempts": 9,
+      "selectedAttempts": 9,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "link-08": "over-permission"
+      },
+      "selectedDrift": {
+        "link-08": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [],
+      "sameDirectionRecall": 1.0
+    },
+    "sha256": {
+      "tam": "b7eb2a12706b22106c6fbadc4d70a7ee680a1abbf27258287bb9086ff53a1bf5",
+      "oam": "1e2d5c7965ad5c1cbeae4cee14f00f87b332b05634efe25605e00c5d89efbba4",
+      "policy": "efcb0e75c9004d96bfbd414593fd8d4abc33aa13df16ae6d2709c2ddebe72b5f",
+      "request": "67e64be1756c194a1c9f8de60a0a69ea9d04f42e112b46394c1d7bfb1b141b23"
+    }
+  },
+  "lost-port": {
+    "case": "lost-port",
+    "commit": "fcc72bd005f35e9f676a3ab0aea0e3bae8623f64",
+    "order": [
+      "open",
+      "baseline",
+      "selected",
+      "reference",
+      "restore"
+    ],
+    "records": {
+      "open": {
+        "seconds": 98.46419214900004,
+        "attempts": 9,
+        "runId": "4dbd92cfa6674fc7834d5f60b8a83ab9"
+      },
+      "baseline": {
+        "seconds": 104.08449474700012,
+        "attempts": 9,
+        "runId": "ee86493bcf824f2eb053375314144f35"
+      },
+      "selected": {
+        "seconds": 101.361624097,
+        "attempts": 9,
+        "runId": "bfd3db0809c44498b1eae3debd0b37a2"
+      },
+      "reference": {
+        "seconds": 104.81867388400019,
+        "attempts": 9,
+        "runId": "c4d2a8b39646450eafaac27870d44aad"
+      },
+      "restore": {
+        "seconds": 99.897962323,
+        "attempts": 9,
+        "runId": "ad0824b16ade4fe4a23093f65160a9f7"
+      }
+    },
+    "comparison": {
+      "fullAttempts": 9,
+      "selectedAttempts": 9,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "link-06": "under-permission"
+      },
+      "selectedDrift": {
+        "link-06": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [],
+      "sameDirectionRecall": 1.0
+    },
+    "sha256": {
+      "tam": "b7eb2a12706b22106c6fbadc4d70a7ee680a1abbf27258287bb9086ff53a1bf5",
+      "oam": "82a217bf5412e533dd114f8d592735e8b0d98ffee177c67fb67d37e607bbd84b",
+      "policy": "11d28ac55588f0a9db49b8e78b79fa9e15f9b27ec64a69aaa30792a80aa69100",
+      "request": "ecbf349e0b91d1a855cf11753870f373ee12b2a04ca23579ef4092a324b039b7"
+    }
+  }
+}
