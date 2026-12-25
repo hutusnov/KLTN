@@ -138,6 +138,24 @@ def recovered_medium_prefix(root, rows, plan):
                       "reason": "instance shutdown during full matrix", "baselineRestored": False}
 
 
+def validate_large_block(plan, root, node):
+    from scripts.prepare_s2 import schedule_snapshot
+    from scripts.s2_large_plan import summarize
+
+    check(read(root / "schedule.json") == schedule_snapshot(plan), "Large schedule or input changed")
+    budget = summarize(plan)
+    placement = read(root / "preflight-probe-placement.json")
+    expected = sum(app["probePods"] for app in budget["full"].values())
+    check(placement["passed"] is True and placement["probePods"] == expected
+          and set(placement["nodes"]) == {node["metadata"]["name"]}, "Large placement mismatch")
+    row = placement["nodes"][node["metadata"]["name"]]
+    check(row["eligible"] is True and row["passed"] is True and row["probePods"] == expected
+          and row["occupiedPods"] >= budget["residentPods"]
+          and row["occupiedPods"] + expected <= int(node["status"]["allocatable"]["pods"])
+          and all(row[k] == 0 for k in ("podShortfall", "cpuShortfallMilli", "memoryShortfallMi")),
+          "Large capacity mismatch")
+
+
 def collect(plan, folders, *, interrupted=(), bounded=(), recovered=()):
     tams = {a: d["tam"] for a, d in plan["inputs"].items()}
     runs, seen, pairs = set(), set(), []
@@ -175,6 +193,8 @@ def collect(plan, folders, *, interrupted=(), bounded=(), recovered=()):
         check(read(root / "before.json") == plan["before"], "Baseline changed")
         nodes = read(root / "nodes.json")["items"]
         check(len(nodes) == 1, "Expected one node")
+        if plan["profile"] == "large":
+            validate_large_block(plan, root, nodes[0])
         info = nodes[0]["status"]
         current = {"git": block["git"], "kubernetes": read(root / "version.json")["serverVersion"]["gitVersion"],
                    "cilium": read(root / "cilium.json"), "capacity": info["capacity"],
@@ -292,7 +312,8 @@ def verify_round(result, folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=PROFILES)
+    from scripts.run_s2_block import block_plan
+    parser.add_argument("profile", choices=(*PROFILES, "large"))
     parser.add_argument("output", type=Path)
     parser.add_argument("folders", nargs="+", type=Path)
     parser.add_argument("--verify-round", type=Path)
@@ -303,7 +324,7 @@ if __name__ == "__main__":
                         help="Require a documented stop before the next trial and verify the preceding pairs.")
     parser.add_argument("--recovered-medium-r1", type=Path, action="append", default=[])
     args = parser.parse_args()
-    result = collect(prepare(args.profile), args.folders, interrupted=args.interrupted, bounded=args.bounded,
+    result = collect(block_plan(args.profile), args.folders, interrupted=args.interrupted, bounded=args.bounded,
                      recovered=args.recovered_medium_r1)
     if args.verify_round:
         verify_round(result, args.verify_round)

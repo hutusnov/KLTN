@@ -94,3 +94,16 @@ python -m scripts.s2_probe_cost .. pods-local.csv
 | Vừa | 12 | 90 | 150 | 8 vCPU | 49 chỗ Pod và 2.345 mCPU |
 
 Chỉ tăng giới hạn Pod vẫn thiếu CPU. Cần kiểm tra cả ba tài nguyên sau khi trừ Pod hệ thống. Chạy hai ứng dụng lần lượt sẽ thay đổi cách đo thời gian, nên không gộp kết quả đó vào chuỗi chạy đồng thời. Đây là đối chiếu với cấu hình lịch sử, chưa đo quy mô lớn. Để tái lập, chạy `python -m scripts.s2_archived_capacity .. capacity-local.json` với 18 thư mục đợt chạy trong `..` và gói `NetPolGuard-S2-medium-recovered06.zip` trong `../..`.
+
+## Tổng hợp sau khi đo
+
+Lệnh dưới đây chỉ đọc dữ liệu của các đợt đã xuất từ cụm. Thay hai đường dẫn ví dụ bằng danh sách thư mục kết quả thực tế, mỗi thư mục chứa block.json. Ghi vào tệp mới.
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+python -m scripts.summarize_s2 large large-summary.json large-r1-01 large-r1-02
+~~~
+
+Lệnh dùng cùng kế hoạch đã cố định với bộ chạy. Mỗi đợt phải có schedule.json khớp cả cấu hình, lịch và mã băm thay đổi. Bản ghi preflight-probe-placement.json phải thể hiện một nút đủ điều kiện, ít nhất 120 Pod đang chiếm chỗ, đủ chỗ tạo thêm 79 Pod và không báo thiếu CPU, bộ nhớ hoặc chỗ Pod. Số chỗ thực tế cần tính cả Pod hệ thống. Đây là đối chiếu bản ghi lúc chạy, không đo lại tài nguyên của nút.
+
+Chỉ xem lịch đã đủ khi scheduleComplete bằng true và không còn vị trí trong missing. Một đợt hợp lệ riêng lẻ chưa đại diện cho 90 cặp. Nếu còn thiếu, giữ nguyên dữ liệu và xác định vòng cùng chỉ số cần đo tiếp. Không nhập kết quả quy mô vừa vào chuỗi lớn dù hai chuỗi dùng chung thứ tự ca. Kiểm thử ngoại tuyến với dữ liệu giả lập không cung cấp thời gian hay độ chính xác ở 57 Pod.

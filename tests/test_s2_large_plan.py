@@ -6,6 +6,37 @@ from scripts.s2_large_plan import LARGE, summarize
 
 
 class LargePlan(unittest.TestCase):
+
+    def test_large_replay_checks_capacity_and_schedule(self):
+        from tempfile import TemporaryDirectory
+        from scripts.run_s2_block import block_plan
+        from scripts.prepare_s2 import export, save
+        from scripts.summarize_s2 import validate_large_block
+        plan = block_plan("large")
+        node = {"metadata": {"name": "lab"}, "status": {"allocatable": {"pods": "209"}}}
+        row = dict(passed=True, eligible=True, occupiedPods=130, probePods=79,
+                   podShortfall=0, cpuShortfallMilli=0, memoryShortfallMi=0)
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "block"
+            export(plan, root)
+            path = root / "preflight-probe-placement.json"
+            save(path, dict(passed=True, probePods=79, nodes={"lab": row}))
+            validate_large_block(plan, root, node)
+            for field, value in (("probePods", 78), ("occupiedPods", 131), ("occupiedPods", 119),
+                                 ("cpuShortfallMilli", 1), ("memoryShortfallMi", 1), ("eligible", False)):
+                with self.subTest(field=field, value=value):
+                    path.unlink()
+                    save(path, dict(passed=True, probePods=79, nodes={"lab": dict(row, **{field: value})}))
+                    with self.assertRaisesRegex(ValueError, "Large capacity"):
+                        validate_large_block(plan, root, node)
+            schedule = root / "schedule.json"
+            wrong = read(schedule)
+            wrong["profile"] = "medium"
+            schedule.unlink()
+            save(schedule, wrong)
+            with self.assertRaisesRegex(ValueError, "Large schedule"):
+                validate_large_block(plan, root, node)
+
     def test_large(self):
         plan = prepare_sizes("large", LARGE, "medium")
         result = summarize(plan)

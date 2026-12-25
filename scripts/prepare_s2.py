@@ -145,6 +145,16 @@ def finalize(profile, before, inputs, cases, rows):
             "before": before, "inputs": inputs, "cases": cases, "schedule": rows}
 
 
+def schedule_snapshot(plan):
+    summary = {k: v for k, v in plan.items() if k not in ("inputs", "before", "cases")}
+    summary["inputDigest"] = digest(plan["inputs"])
+    summary["cases"] = {}
+    for key, case in plan["cases"].items():
+        summary["cases"][key] = {k: v for k, v in case.items() if k != "after"}
+        summary["cases"][key]["afterDigest"] = digest(case["after"])
+    return summary
+
+
 def export(plan, dest):
     dest.mkdir(parents=True, exist_ok=False)
     for app, data in plan["inputs"].items():
@@ -153,12 +163,7 @@ def export(plan, dest):
         for key, value in data.items():
             save(folder / (key + ".json"), value)
     save(dest / "before.json", plan["before"])
-    summary = {k: v for k, v in plan.items() if k not in ("inputs", "before", "cases")}
-    summary["inputDigest"] = digest(plan["inputs"])
-    summary["cases"] = {}
-    for key, case in plan["cases"].items():
-        summary["cases"][key] = {k: v for k, v in case.items() if k != "after"}
-        summary["cases"][key]["afterDigest"] = digest(case["after"])
+    summary = schedule_snapshot(plan)
     save(dest / "schedule.json", summary)
     return summary
 
