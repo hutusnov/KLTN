@@ -1,6 +1,6 @@
 # RQ3 – đối chứng trên bốn yêu cầu cố định
 
-Đây là giao thức trước khi đo. Chưa có kết quả từ dịch vụ đám mây. Bốn ca gồm hai ca [Ledger](ledger-outcomes.md) và hai ca [Relay](relay.md), được dùng lại để so sánh theo cặp. Không tính là bốn ca mới.
+Đây là giao thức trước khi đo. Kết quả sau khi đo nằm trong [báo cáo Gemini](gemini-verified.md). Bốn ca gồm hai ca [Ledger](ledger-outcomes.md) và hai ca [Relay](relay.md), được dùng lại để so sánh theo cặp. Không tính là bốn ca mới.
 
 ## Tạo đầu vào ngoại tuyến
 

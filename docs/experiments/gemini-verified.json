@@ -1,0 +1,486 @@
+[
+  {
+    "case": "port-union",
+    "commit": "fa3649ad48d15c401798fdd08922fab910f6c6c8",
+    "runIds": [
+      "6382b3f06cb44a25a0402de1ccebb29a",
+      "c0d9fc50b2724dd685103bd10748d299",
+      "d43891b883e8456dba61871583ba48e2",
+      "2d03b533afd24028b0925aee7991b5af",
+      "c391fb52eae34d7c8506dfd93f839b58",
+      "2a30e49994ea46e88a666b164076e5f5"
+    ],
+    "verification": {
+      "stages": {
+        "open": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "baseline": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "reference": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "over-permission",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "patched": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "rollback": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "over-permission",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "restore": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        }
+      },
+      "apiAccepted": true,
+      "afterSha256": "7f5d0d761eb1c61bf0e28e723aee0bd2d82afc3d4c6878b8434d7cf016b13743",
+      "verifiedInTam": true,
+      "drift": {},
+      "humanReviewRequired": true
+    },
+    "usage": {
+      "promptTokenCount": 2194,
+      "candidatesTokenCount": 408,
+      "totalTokenCount": 2602
+    },
+    "model": "gemini-3.1-flash-lite",
+    "inputSha256": "d01f05e6a68c7354033f364567bdf5f6eaa64da4090f47d4732866ffc1d8a9fd"
+  },
+  {
+    "case": "peer-intersection",
+    "commit": "fa3649ad48d15c401798fdd08922fab910f6c6c8",
+    "runIds": [
+      "e9d5cd6622ef46e792a9898c9b4193fa",
+      "ccea7ca47ab941b3b3b65f16d61a0d3f",
+      "6581eb4fdecf493c944b092d2c003b2e",
+      "c945280e0ab84e8d888fb31ae99870dc",
+      "7a17df295c344dd5ba7a6c217a89988b",
+      "90432ccf6f5d44d1acd916641afbdc4e"
+    ],
+    "verification": {
+      "stages": {
+        "open": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "baseline": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "reference": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "under-permission",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "patched": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "rollback": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "under-permission",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        },
+        "restore": {
+          "labels": {
+            "reader-journal-8111": "match",
+            "publisher-journal-8111": "match",
+            "archiver-journal-8111": "match",
+            "reader-journal-8112": "match",
+            "publisher-journal-8112": "match",
+            "archiver-journal-8112": "match",
+            "reader-vault-8111": "match",
+            "publisher-vault-8111": "match",
+            "archiver-vault-8111": "match",
+            "reader-vault-8112": "match",
+            "publisher-vault-8112": "match",
+            "archiver-vault-8112": "match"
+          },
+          "attempts": 12
+        }
+      },
+      "apiAccepted": true,
+      "afterSha256": "9f525a09218fc71272c89f93c3580c2cc32804f1f2787fb8cbecb6ccc6522644",
+      "verifiedInTam": true,
+      "drift": {},
+      "humanReviewRequired": true
+    },
+    "usage": {
+      "promptTokenCount": 2223,
+      "candidatesTokenCount": 455,
+      "totalTokenCount": 2678
+    },
+    "model": "gemini-3.1-flash-lite",
+    "inputSha256": "91fe201e97790193df65d3705812f0d8f8baed2327e529853d1140fece189e41"
+  },
+  {
+    "case": "extra-peer",
+    "commit": "fa3649ad48d15c401798fdd08922fab910f6c6c8",
+    "runIds": [
+      "f18f3e812fbb4c7badda3211617014a6",
+      "4c03056944f549efbc40509b315b8419",
+      "a822d1ed8b874fefaaaa12e303656e64",
+      "c5f76b64035c473cb0193f333fdd28f3",
+      "b28f4bd9e0d9497eb4fb474d95ecd2f3",
+      "25f26d72688d461aa040ef4d4373cfeb"
+    ],
+    "verification": {
+      "stages": {
+        "open": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "baseline": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "reference": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "over-permission",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "patched": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "rollback": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "over-permission",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "restore": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        }
+      },
+      "apiAccepted": true,
+      "afterSha256": "c3ec665ec577d4419f30d8a0bac14d8164de7c0616d89528f73f1e2df2c91a5e",
+      "verifiedInTam": true,
+      "drift": {},
+      "humanReviewRequired": true
+    },
+    "usage": {
+      "promptTokenCount": 1845,
+      "candidatesTokenCount": 536,
+      "totalTokenCount": 2381
+    },
+    "model": "gemini-3.1-flash-lite",
+    "inputSha256": "5097dee1d2db04263ef14f72e77f0e8a6b75563ce1462cde5c69e75e7d49c802"
+  },
+  {
+    "case": "lost-port",
+    "commit": "fa3649ad48d15c401798fdd08922fab910f6c6c8",
+    "runIds": [
+      "bac19bfc679146eabe18550ecf31dd29",
+      "5b30cfeb90c74e709ef4f347d178f11d",
+      "bf70f4c2f51543948eed14173fad6633",
+      "40154fcd14d042838ce462e10b4f01ca",
+      "a7859a6b278e4019a7cd7ea19c56e4e1",
+      "14e5c093547847188ce6cda9cfb22e4a"
+    ],
+    "verification": {
+      "stages": {
+        "open": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "baseline": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "reference": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "under-permission",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "patched": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "rollback": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "under-permission",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "restore": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        }
+      },
+      "apiAccepted": true,
+      "afterSha256": "c3ec665ec577d4419f30d8a0bac14d8164de7c0616d89528f73f1e2df2c91a5e",
+      "verifiedInTam": true,
+      "drift": {},
+      "humanReviewRequired": true
+    },
+    "usage": {
+      "promptTokenCount": 1817,
+      "candidatesTokenCount": 554,
+      "totalTokenCount": 2371
+    },
+    "model": "gemini-3.1-flash-lite",
+    "inputSha256": "c30d960074d6ff76e045a302fdfa193db4b08e7095ddc7c7682d8e24a8f9d88b"
+  }
+]
