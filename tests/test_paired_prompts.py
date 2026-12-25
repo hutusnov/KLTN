@@ -38,3 +38,21 @@ class PinnedPrompts(unittest.TestCase):
             (folder / "retry.txt").touch()
             with self.assertRaisesRegex(ValueError, "Response set"):
                 grade(records, folder)
+
+    def test_ambiguous_or_unreadable_responses_do_not_abort_batch(self):
+        from unittest.mock import patch
+        _, content = packet(self.body, self.pin)
+        samples = [b'{"policy":{"port":80,"port":443}}', b'{"policy":NaN}',
+                   b'{"policy":"\xff"}', b"[" * 3000 + b"]" * 3000, b'{"policy":{}}']
+        with TemporaryDirectory() as tmp, patch("scripts.paired_prompts.screen_content",
+                                                return_value={"passed": True}) as screen:
+            rows = {}
+            for i, raw in enumerate(samples):
+                key = str(i)
+                rows[key] = (key, content, {}, {})
+                (Path(tmp) / (key + ".txt")).write_bytes(raw)
+            report = grade(rows, Path(tmp))
+            screen.assert_called_once()
+            self.assertEqual([r["staticScreen"]["passed"] for r in report["cases"].values()],
+                             [False, False, False, False, True])
+            self.assertTrue(all(r["runtimeVerified"] is None for r in report["cases"].values()))

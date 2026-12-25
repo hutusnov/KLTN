@@ -34,12 +34,24 @@ def inputs(ledger, relay):
     return records
 
 
+def unique_fields(pairs):
+    obj = dict(pairs)
+    check(len(obj) == len(pairs), "Duplicate JSON field")
+    return obj
+
+
+def reject_constant(value):
+    raise ValueError("Non-JSON constant")
+
+
 def score(text, body, data, evidence):
     try:
-        obj = json.loads(text)
+        if isinstance(text, bytes):
+            text = text.decode("utf8")
+        obj = json.loads(text, object_pairs_hook=unique_fields, parse_constant=reject_constant)
         validate(obj, json.loads(body)["format"])
         result = screen_content(obj, data, evidence)
-    except (ValueError, TypeError, KeyError, ValidationError, AttributeError) as exc:
+    except (ValueError, TypeError, KeyError, ValidationError, AttributeError, RecursionError) as exc:
         return dict(passed=False, error=type(exc).__name__)
     return result
 
@@ -50,7 +62,7 @@ def grade(records, responses):
     for key, (case, body, data, ev) in records.items():
         raw = (responses / (key + ".txt")).read_bytes()
         check(len(raw) <= 65536, "Response exceeds limit")
-        result = score(raw.decode("utf8"), body, data, ev)
+        result = score(raw, body, data, ev)
         rows[case] = dict(inputSha256=key, outputSha256=sha256(raw).hexdigest(),
                           staticScreen=result, runtimeVerified=None)
     return dict(runtimeExecuted=False, providerIdentityVerified=False, cases=rows)
