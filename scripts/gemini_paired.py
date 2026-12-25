@@ -28,6 +28,10 @@ def schema(node):
         out.setdefault("type", "string")
     if "properties" in out:
         out["properties"] = {k: schema(v) for k, v in out["properties"].items()}
+    if isinstance(out.get("additionalProperties"), dict):
+        out["additionalProperties"] = schema(out["additionalProperties"])
+    if out.get("maxItems") == 16:
+        out.pop("maxItems")
     if "items" in out:
         out["items"] = schema(out["items"])
     return out
@@ -52,7 +56,10 @@ def generate(payload):
         conn.request("POST", f"/v1beta/models/{MODEL}:generateContent", body=payload,
                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         res = conn.getresponse()
-        check(res.status == 200, f"Gemini HTTP {res.status}, batch stopped")
+        if res.status != 200:
+            error = json.loads(res.read()).get("error", {})
+            message = str(error.get("message", "")).replace(key, "[redacted]")[:450]
+            raise ValueError(f"Gemini HTTP {res.status}: {message}")
         return json.loads(res.read())
     finally:
         conn.close()

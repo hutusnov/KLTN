@@ -13,6 +13,10 @@ class GeminiTest(unittest.TestCase):
                       options=dict(temperature=0, seed=42, num_predict=2048), format={"type": "object"})
         self.records = {str(i): (str(i), encode(packet), {}, {}) for i in range(4)}
 
+    def test_nested_labels(self):
+        self.assertEqual(schema({"additionalProperties": {"type": "string", "maxLength": 63}}),
+                         {"additionalProperties": {"type": "string"}})
+
     def test_constants(self):
         self.assertEqual(schema({"const": ["Ingress"]})["items"]["enum"], ["Ingress"])
         self.assertEqual(schema({"const": {"name": "n"}})["properties"]["name"]["enum"], ["n"])
