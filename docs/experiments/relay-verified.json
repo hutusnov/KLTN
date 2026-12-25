@@ -1,0 +1,223 @@
+[
+  {
+    "case": "extra-peer",
+    "commit": "0dc080ea0b573db2a933e35f7e22d27933b117a5",
+    "runIds": [
+      "ffa0d56c581147b7837dfc9c57899abb",
+      "d881d980edc5427b904fb9bcefa9cdb2",
+      "565be00abdca481688ccb3bdc5c78718",
+      "6959bd404f8149f39bfcc694611dd55f",
+      "1d3cdf9b2dea476baf014abc07e8d13c",
+      "177534987d444127944306d11e33af6e"
+    ],
+    "verification": {
+      "stages": {
+        "open": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "baseline": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "reference": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "over-permission",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "patched": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "rollback": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "over-permission",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "restore": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        }
+      },
+      "apiAccepted": true,
+      "afterSha256": "95266005f5373a6c6f89dbfda2e0e783ca10b0dbcfa594b25b7bd63975fe1578",
+      "verifiedInTam": true,
+      "drift": {},
+      "humanReviewRequired": true
+    },
+    "modes": [
+      "rule",
+      "original",
+      "focus"
+    ]
+  },
+  {
+    "case": "lost-port",
+    "commit": "0dc080ea0b573db2a933e35f7e22d27933b117a5",
+    "runIds": [
+      "33647a0e17f54f389aff596c62bbd4da",
+      "7925af1a2c334873a63f3ac8768d942c",
+      "47329ae5eedc4fcbb2a0cae9218c7aac",
+      "a09a40eb31c644629a1ef4bc672dfe11",
+      "1f10b9158da44dfea426e253643f0f18",
+      "8c21b7c2ee7b4517ab6ea487f7f4f953"
+    ],
+    "verification": {
+      "stages": {
+        "open": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "baseline": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "reference": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "under-permission",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "patched": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "rollback": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "under-permission",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        },
+        "restore": {
+          "labels": {
+            "link-01": "match",
+            "link-02": "match",
+            "link-03": "match",
+            "link-04": "match",
+            "link-05": "match",
+            "link-06": "match",
+            "link-07": "match",
+            "link-08": "match",
+            "link-09": "match"
+          },
+          "attempts": 9
+        }
+      },
+      "apiAccepted": true,
+      "afterSha256": "f679473d91226047666c5b8fc6a00b98cf49acba4ae31ecd255b9d2f68732f4a",
+      "verifiedInTam": true,
+      "drift": {},
+      "humanReviewRequired": true
+    },
+    "modes": [
+      "rule",
+      "original",
+      "focus",
+      "retrieval"
+    ]
+  }
+]
