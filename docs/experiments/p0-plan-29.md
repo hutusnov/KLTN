@@ -4,7 +4,7 @@
 
 Đề cương, trang 3, 7 và 9, nêu ba mức quy mô và yêu cầu lặp phép đo trên cùng cấu hình. Lịch 90 cặp là thiết kế thực nghiệm của nhóm. Đề xuất dùng 12 cặp để khảo sát tác động của tăng bản sao ở quy mô lớn, giữ nguyên 90 cặp mỗi mức nhỏ và vừa. Cần trình bày với giảng viên vì đây là điều chỉnh sau khi đã xem hai kết quả đầu. Nếu phải giữ 90 cặp, báo cáo phần còn thiếu và không thay mẫu số.
 
-Giữ hai ca thiếu quyền đã chạy. Mỗi ứng dụng bổ sung ca bỏ chính sách bảo vệ đích (missing-app-policy, kỳ vọng thừa quyền trong cấu hình này) và ca thay đổi bộ chọn tương đương (equivalent-peer, kỳ vọng giữ nguyên). Mỗi ca chạy hai lần, một lần toàn ma trận trước, một lần S2 trước. Tổng cộng 2 ứng dụng × 3 ca × 2 thứ tự = 12 cặp, gồm 4 cặp thiếu quyền, 4 thừa quyền và 4 đối chứng. Một lần theo mỗi thứ tự chỉ đủ so sánh mô tả. Không ước lượng tác động thứ tự độc lập với thời điểm chạy.
+Giữ hai ca thiếu quyền đã chạy. Mỗi ứng dụng bổ sung ca bỏ chính sách bảo vệ đích (missing-app-policy, kỳ vọng thiếu quyền trong cấu hình này) và ca thay đổi bộ chọn tương đương (equivalent-peer, kỳ vọng giữ nguyên). Mỗi ca chạy hai lần, một lần toàn ma trận trước, một lần S2 trước. Tổng cộng 2 ứng dụng × 3 ca × 2 thứ tự = 12 cặp, gồm 8 cặp thiếu quyền và 4 đối chứng. Một lần theo mỗi thứ tự chỉ đủ so sánh mô tả. Không ước lượng tác động thứ tự độc lập với thời điểm chạy.
 
 Chọn các đoạn liên tiếp trong lịch đã khóa theo khả năng chạy cả hai ứng dụng trong một đợt. Không chọn theo thời gian hay mức tiết kiệm quan sát được. Hai lỗi thiếu quyền khác loại giữa hai ứng dụng nên không quy chênh lệch riêng cho ứng dụng. Báo cáo từng lần cùng khoảng nhỏ nhất và lớn nhất. Khi so sánh ba mức chỉ dùng đúng 12 vị trí tương ứng ở mức nhỏ và vừa và chỉ rõ khác biệt phần cứng. Giữ riêng kết quả toàn chuỗi 90 cặp.
 
@@ -55,3 +55,12 @@ Từ thư mục gốc của mã nguồn, đặt PYTHONPATH gồm src và thư m�
 ```powershell
 python -m scripts.large_matched ../matched-all25.json ../large25-r1/out ../reduced25-a/out ../reduced25-b/out ../reduced25-c/out ../reduced25-d/out ../reduced25-e/out
 ```
+
+
+### Đính chính sau đợt A
+
+Bản đầu ghi sai chiều của missing-app-policy. Chính sách npg-witness-access tiếp tục chọn Pod đích nên xóa chính sách cho phép của ứng dụng làm mất kết nối hợp lệ. Xem [đối chiếu RQ1](rq1-replay.md), r010 của TeaStore và r008 của Online Boutique. Giữ nguyên các vị trí đã chọn. Không suy rộng cho thừa quyền ở mức lớn.
+
+Đợt A có hai lần kiểm tra nền không ổn định trước khi áp dụng đột biến. Hai lượt TeaStore trả mã 3, với thông báo Workloads changed during measurement. Hai Pod teastore-image có trạng thái OOMKilled. Lưu dữ liệu riêng trong NetPolGuard-Large25-A-excluded.zip và NetPolGuard-Large25-A-excluded2.zip. Sau đó chỉ tăng giới hạn bộ nhớ mỗi bản sao teastore-image từ 768 lên 1.536 MiB, giữ nguyên yêu cầu 256 MiB, đo lại mạng mở và ba lượt nền. Cấu hình mới áp dụng cho các đợt tiếp theo, khôi phục giới hạn gốc khi kết thúc. Không gộp thống kê thời gian giữa hai cấu hình.
+
+Đã đo vị trí 15 vòng 2. Cả hai chiến lược xác định thiếu quyền tại r008. Thời gian tương ứng 2.328,41 và 80,40 giây. Vị trí 16 vòng 2 chưa được chạy trong giới hạn tám giờ. Chuỗi rút gọn còn thiếu ca này dù các đợt B–E chạy đủ. Xem thêm [đối chứng đầu vào thiếu](ledger-partial.md).

@@ -72,6 +72,12 @@ def verify_environments(environments):
 def matched_blocks(plan, folders):
     pairs, blocks, ids = [], [], set()
     for i, root in enumerate(folders):
+        if i:
+            evidence = root.parent / ("memory.sh" if root.parent.name == "reduced25-a" else "prepare.sh")
+            command = evidence.read_text()
+            check("patch deployment teastore-image" in command and
+                  '"/spec/template/spec/containers/0/resources/limits/memory","value":"1536Mi"' in command,
+                  "Missing memory adjustment")
         block = collect(plan, [root], bounded=[root] if i == 0 else [])
         progress(plan, block)
         for file in root.rglob("evidence.json"):
@@ -84,7 +90,21 @@ def matched_blocks(plan, folders):
     verify_environments([b["environment"] for b in blocks])
     report = progress(plan, dict(profile="large", environment=blocks[0]["environment"],
                                  pairs=pairs, scheduleComplete=False))
-    report.update(blocks=blocks, matched=compare(pairs, reference()), descriptiveOnly=True)
+    # The historical bounded block predates the teastore-image memory change.
+    # Never report a pooled timing estimate across these two configurations.
+    report.pop("overall")
+    report.pop("byCase")
+    tables = reference()
+    report["strata"] = []
+    for limit, group in ((768, pairs[:len(blocks[0]["slots"])]),
+                         (1536, pairs[len(blocks[0]["slots"]):])):
+        if not group:
+            continue
+        metrics = progress(plan, dict(profile="large", environment=blocks[0]["environment"],
+                                      pairs=group, scheduleComplete=False))
+        report["strata"].append(dict(teastoreImageLimitMiB=limit, overall=metrics["overall"],
+                                     byCase=metrics["byCase"], matched=compare(group, tables)))
+    report.update(blocks=blocks, descriptiveOnly=True)
     return report
 
 
