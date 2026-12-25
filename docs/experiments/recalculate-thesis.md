@@ -53,3 +53,11 @@ Mục `ticketCI` dùng hai phiên 50651637186 và 50652978078, gồm ba ca chạ
 Các khoảng thăm dò nằm trong thời gian lệnh. Cả hai lệnh đều thuộc bước thực nghiệm. Không cộng các trung vị để suy ra tổng thời gian và không diễn giải 573 giây thành chi phí của riêng một chiến lược.
 
 Chương trình đối chiếu mốc đầu và cuối từng bước với ticket-ci-jobs.json, kiểm tra các khoảng con trong ticket-ci-stages.json và tính trung vị trên sáu công việc thành công. Trong kho mã, có thể dựng lại bảng từ bảy tệp ZIP bằng lệnh `python -m scripts.ticket_ci_stages raw stages-new.json` với raw là thư mục chứa các tệp gốc.
+
+## Đối chiếu phụ lục E, F và G
+
+Mục `synthetic` tách các ca bổ sung khỏi số liệu chính. Với Ledger, mỗi phương án có hai đề xuất. `cleanStatic` đếm số đề xuất qua sàng lọc. `verifiedRuns` đếm số lượt đã kiểm chứng trên cụm. Với Relay, ba phương án ở extra-peer và bốn phương án ở lost-port cho cùng nội dung chính sách trong từng ca. Chỉ có hai lượt triển khai. Chương trình đối chiếu mã băm của bản vá và kiểm tra từng quan hệ qua sáu bước, kể cả khi hoàn tác. Hai chiến lược đều thử chín kết nối mỗi ca Relay.
+
+Với Qwen2.5-Coder, `coderStaticOnly` chỉ ghi dự đoán tĩnh. Hai đề xuất xử lý được sai lệch ban đầu nhưng cả bốn đều tạo thêm sai lệch. Không đề xuất nào được gửi đến Kubernetes.
+
+Gói sử dụng dữ liệu đã xử lý. Chạy lại chương trình chỉ tính và kiểm tra số liệu, không tạo cụm hay gọi mô hình. Để đóng gói từ thư mục gốc của kho mã, chạy `python -m scripts.package_replay replay.zip` với tên tệp mới.

@@ -16,6 +16,93 @@ FILES = [*SMALL, "ec2-180/pairs.csv", "rq1-reference-confirmed.json", "s2-medium
          "ticket-ci-jobs.json", "ticket-ci-stages.json"]
 
 
+FILES.extend(f"{name}.json" for name in (
+    "ledger-outcomes", "ledger-rule-51629531285", "ledger-retrieval-wsl",
+    "relay-local", "relay-verified", "relay-observations", "coder-transfer"))
+
+
+def synthetic(read):
+    ledger = {"port-union": "reader-journal-8112", "peer-intersection": "publisher-vault-8112"}
+    relay = {"extra-peer": "link-08", "lost-port": "link-06"}
+    targets = ledger | relay
+
+    def drift(case):
+        direction = "over" if case in ("port-union", "extra-peer") else "under"
+        return {targets[case]: direction + "-permission"}
+
+    def verify(case, row):
+        v = row["verification"]
+        check(row["case"] == case and v["verifiedInTam"] is True and v["apiAccepted"] is True
+              and v["drift"] == {}, "Runtime verdict")
+        ids = ({f"link-{i:02}" for i in range(1, 10)} if case in relay else
+               {f"{a}-{b}-{p}" for a in ("reader", "publisher", "archiver")
+                for b in ("journal", "vault") for p in (8111, 8112)})
+        for stage in ("open", "baseline", "reference", "patched", "rollback", "restore"):
+            r = v["stages"][stage]
+            expected = dict.fromkeys(ids, "match")
+            if stage in ("reference", "rollback"):
+                expected.update(drift(case))
+            check(r["labels"] == expected and r["attempts"] == len(ids), case + "/" + stage)
+        return v["afterSha256"]
+
+    rules = read("ledger-rule-51629531285.json")["cases"]
+    rag = read("ledger-retrieval-wsl.json")
+    check(rules.keys() == ledger.keys() and rag["method"] == "retrieval", "Ledger runs")
+    runs = {(c, "rule"): verify(c, row) for c, row in rules.items()}
+    runs["peer-intersection", "retrieval"] = verify("peer-intersection", rag)
+    rows = read("ledger-outcomes.json")
+    modes = ("rule", "qwen", "focus", "retrieval")
+    check(len(rows) == 8 and {(r["case"], r["method"]) for r in rows} ==
+          {(c, m) for c in ledger for m in modes}, "Ledger cases")
+    summary = {m: dict(cleanStatic=0, verifiedRuns=0) for m in modes}
+    for r in rows:
+        c, m = r["case"], r["method"]
+        clean = r["targetResolvedStatic"] and not r["newStaticDrift"]
+        ran = (c, m) in runs
+        check(r["target"] == ledger[c] and r["cleanStatic"] is clean
+              and r["verifiedRuntime"] is (True if ran else None) and (not ran or clean), "Ledger labels")
+        summary[m]["cleanStatic"] += int(clean)
+        summary[m]["verifiedRuns"] += int(ran)
+
+    local = read("relay-local.json")["cases"]
+    obs = read("relay-observations.json")
+    deployed = read("relay-verified.json")
+    check(local.keys() == obs.keys() == relay.keys() and len(deployed) == 2
+          and {d["case"] for d in deployed} == relay.keys(), "Relay cases")
+    pairs = {}
+    for d in deployed:
+        c = d["case"]
+        digest = verify(c, d)
+        candidates = local[c]
+        check(set(candidates) == {"rule", "original", "focus", "fixed", "retrieval"}, "Relay methods")
+        passed = {m for m, r in candidates.items() if r["passed"]}
+        check(len(d["modes"]) == len(passed) and set(d["modes"]) == passed and
+              all(candidates[m]["afterSha256"] == digest and not candidates[m]["predictedDrift"]
+                  and candidates[m]["target"] == relay[c] for m in passed), "Relay patch")
+        comp, records = obs[c]["comparison"], obs[c]["records"]
+        full, sel = records["reference"], records["selected"]
+        check(obs[c]["case"] == c and comp["referenceDrift"] == comp["selectedDrift"] == drift(c)
+              and not any(comp[k] for k in ("staticVsFull", "omittedDrift", "disagreementOnTested", "untested"))
+              and full["attempts"] == comp["fullAttempts"] == sel["attempts"] == comp["selectedAttempts"] == 9
+              and full["runId"] != sel["runId"], "Relay pair")
+        pairs[c] = dict(methods=sorted(passed), fullSeconds=round(full["seconds"], 2),
+                        selectedSeconds=round(sel["seconds"], 2),
+                        attemptReductionPct=pct(full["attempts"], sel["attempts"]))
+    coder = read("coder-transfer.json")["cases"]
+    check(coder.keys() == targets.keys(), "Coder cases")
+    static = {}
+    for c, r in coder.items():
+        a = r["snapshot"]
+        t = targets[c]
+        fixed = t in a["resolvedAlerts"]
+        check(a["target"] == t and a["remainingAlerts"] == ([] if fixed else [t])
+              and a["resolvedAlerts"] == ([t] if fixed else []) and t not in a["newAlerts"]
+              and a["newAlerts"] and a["status"] == "rejected" and r["passed"] is False
+              and r["runtimeVerified"] is None, "Coder static only")
+        static[c] = dict(targetResolved=fixed, newAlerts=len(a["newAlerts"]))
+    return dict(ledger=summary, relay=dict(deployments=len(deployed), cases=pairs), coderStaticOnly=static)
+
+
 def check(condition, reason):
     if not condition:
         raise ValueError(reason)
@@ -207,6 +294,7 @@ def calculate(root):
         check(passed == t["verifiedInTam"], "RQ3 verification")
         result["RQ3"][t["application"]+"/"+t["method"]] = dict(verifiedInTam=passed,
             persistentOutsideTam=len(t["persistentOutsideTam"]))
+    result["synthetic"] = synthetic(read)
     result["ticketCI"] = ticket_ci(read("ticket-ci-jobs.json"), read("ticket-ci-stages.json"))
     result["ticketScale"] = balanced_ticket(read("ticket-balanced.json"), read("ticket-balanced-manifest.json"))
     patches = read("rq3-ticket-scope.json")["cases"]

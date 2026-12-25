@@ -66,3 +66,40 @@ class ThesisReplay(unittest.TestCase):
         trials[0]["stages"]["reference"]["seconds"] += 1
         with self.assertRaisesRegex(ValueError, "Ticket reduction"):
             balanced_ticket(data, manifest)
+
+class SyntheticReplay(unittest.TestCase):
+    def test_inconsistent_records(self):
+        from scripts.recalculate_thesis import synthetic
+        for name, change in [
+            ("ledger-retrieval-wsl", lambda d: d["verification"]["stages"]["rollback"]["labels"].clear()),
+            ("relay-verified", lambda d: d[0]["modes"].append("rule")),
+            ("relay-local", lambda d: d["cases"]["lost-port"]["retrieval"].update(afterSha256="wrong")),
+            ("coder-transfer", lambda d: d["cases"].pop("extra-peer")),
+        ]:
+            def read(file):
+                data = json.loads((DATA / file).read_bytes())
+                if file == name + ".json":
+                    change(data)
+                return data
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                synthetic(read)
+
+    def test_offline_archive(self):
+        from scripts.package_replay import build
+        from zipfile import ZipFile
+        with TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "check.zip"
+            build(archive)
+            with self.assertRaises(FileExistsError):
+                build(archive)
+            with ZipFile(archive) as z:
+                z.extractall(tmp)
+            cmd = [sys.executable, "-I", "recalculate_thesis.py"]
+            result = json.loads(subprocess.check_output(cmd, cwd=tmp))
+            self.assertEqual(result, calculate(DATA))
+            self.assertEqual(result["synthetic"]["relay"]["deployments"], 2)
+            self.assertEqual(result["synthetic"]["ledger"]["retrieval"]["verifiedRuns"], 1)
+            (Path(tmp) / "data/relay-local.json").write_bytes(b"{}")
+            run = subprocess.run(cmd, cwd=tmp, capture_output=True)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(b"relay-local.json", run.stderr)
