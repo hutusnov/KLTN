@@ -45,6 +45,20 @@ def evaluate(raw, data, evidence, items):
     return result
 
 
+def paired_input(case, ledger, relay_dir):
+    if case in CASES[:2]:
+        base = ledger/case/"trial"
+        data, record = replay(base, case, COMMIT)
+        pin = read(ROOT/"docs/experiments/ledger-rule-static.json")["cases"][case]["inputs"]
+    else:
+        base = relay_dir/case
+        data, record = relay(base, case)
+        pin = read(ROOT/"docs/experiments/relay-observations.json")[case]["sha256"]
+    check(record["sha256"] == pin, "Input mismatch")
+    body = payload(data)
+    return base, data, body
+
+
 def run(mode, ledger, relay_dir, out):
     check(mode in ("run", "audit"), "Mode")
     if mode == "run":
@@ -57,16 +71,7 @@ def run(mode, ledger, relay_dir, out):
     check(meta["model"] == NAME and meta["digest"] == PIN, "Model pin")
     rows = {}
     for case in CASES:
-        if case in CASES[:2]:
-            base = ledger/case/"trial"
-            data, record = replay(base, case, COMMIT)
-            pin = read(ROOT/"docs/experiments/ledger-rule-static.json")["cases"][case]["inputs"]
-        else:
-            base = relay_dir/case
-            data, record = relay(base, case)
-            pin = read(ROOT/"docs/experiments/relay-observations.json")[case]["sha256"]
-        check(record["sha256"] == pin, "Input mismatch")
-        body = payload(data)
+        base, data, body = paired_input(case, ledger, relay_dir)
         folder = out/case
         if mode == "run":
             folder.mkdir()
@@ -82,7 +87,7 @@ def run(mode, ledger, relay_dir, out):
         check(fingerprint(read(folder/"payload.json")) == fingerprint(body), "Prompt changed")
         row = evaluate(read(folder/"raw.json"), data, read(base/"reference/synthetic/evidence.json"),
                        read(base/"after.json")["items"])
-        row.update(seconds=read(folder/"elapsed.json"), request=pin["request"], payload=fingerprint(body))
+        row.update(seconds=read(folder/"elapsed.json"), request=digest(data["request"]), payload=fingerprint(body))
         rows[case] = row
         print(case, row["passed"], row.get("predictedDrift"), flush=True)
     summary = dict(run=meta, cases=rows)

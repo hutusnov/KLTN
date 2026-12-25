@@ -24,7 +24,10 @@ def focus(request):
 
 def screen(raw, inputs, evidence):
     check(raw["done"] and raw["done_reason"] == "stop", "Incomplete output")
-    content = json.loads(raw["message"]["content"])
+    return screen_content(json.loads(raw["message"]["content"]), inputs, evidence)
+
+
+def screen_content(content, inputs, evidence):
     explanation = content["explanation"]
     check(isinstance(explanation, str) and len(explanation) <= 600, "Explanation")
     tam, oam = inputs["tam"], inputs["oam"]
