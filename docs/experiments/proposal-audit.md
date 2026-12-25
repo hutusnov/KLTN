@@ -1,6 +1,6 @@
 # Đối chiếu đề cương với dữ liệu ngày 25/12/2026
 
-Mốc đối chiếu là Decuong_KLTN_23521696_23521782.pdf, mục 2, 3, 7, 8 và 9. Báo cáo Word NT505-NetPolGuard-Relay.docx đã có Phụ lục F, chưa chứa phép thử bổ sung Qwen2.5-Coder.
+Mốc đối chiếu là Decuong_KLTN_23521696_23521782.pdf, mục 2, 3, 7, 8 và 9. Báo cáo Word NT505-NetPolGuard-25-12-RQ3.docx ghi phạm vi quy mô ở mục 1.3, kết quả Relay ở Phụ lục F và đối chứng Qwen2.5-Coder ở Phụ lục G.
 
 | Mục tiêu | Bằng chứng hiện có | Ranh giới kết luận |
 |---|---|---|
@@ -15,4 +15,6 @@ Mốc đối chiếu là Decuong_KLTN_23521696_23521782.pdf, mục 2, 3, 7, 8 v�
 2. Trang 8 nêu mô hình chuyên mã nguồn cục bộ, mô hình đám mây và quy tắc. Đã có đối chứng cục bộ và quy tắc. Chưa tìm thấy bộ phản hồi đám mây có thể phát lại. Chỉ gửi dữ liệu sau khi xác định nhà cung cấp, quyền chia sẻ và giới hạn chi phí. Nếu bỏ đối chứng này, cần nêu rõ thay đổi với giảng viên.
 3. Phân biệt thiết kế hạ tầng dự kiến ở trang 4–5 với nơi đo thực tế. Giữ số liệu EC2, cụm kind của GitHub Actions và WSL2 thành các nhóm riêng. Phần kiểm chứng môi trường bổ sung ở trang 3 là tùy chọn.
 4. Đối chiếu lại mô tả tài liệu trong chương 2 với [ma trận công trình](../../literature/related-work-matrix.md) và bản gốc trước khi chốt. Giữ riêng nhận định của nhóm và phát biểu của tác giả.
-5. Đưa kết quả đối chứng chuyên mã nguồn vào báo cáo, kiểm tra [hướng dẫn cài đặt](../install-cli.md) từ bản mã sạch và chạy thử lại kịch bản trình diễn trước khi đóng gói.
+## Đã kiểm tra trên Windows
+
+Đã cài từ bản mã sạch cbdbecd5, chạy pip check, diff và plan-probes theo [hướng dẫn cài đặt](../install-cli.md). Gói NetPolGuard-Demo-25.zip ở 890fef26 chạy ngoại tuyến với CPython 3.12 x64. Bốn chế độ blocked, open, both và plans trả mã 0. Đây là phát lại dữ liệu đã ghi. Đã bổ sung kết quả bốn ca chuyên mã nguồn vào bản báo cáo 80 trang.
