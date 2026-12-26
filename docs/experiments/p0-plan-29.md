@@ -64,3 +64,9 @@ Bản đầu ghi sai chiều của missing-app-policy. Chính sách npg-witness-
 Đợt A có hai lần kiểm tra nền không ổn định trước khi áp dụng đột biến. Hai lượt TeaStore trả mã 3, với thông báo Workloads changed during measurement. Hai Pod teastore-image có trạng thái OOMKilled. Lưu dữ liệu riêng trong NetPolGuard-Large25-A-excluded.zip và NetPolGuard-Large25-A-excluded2.zip. Sau đó chỉ tăng giới hạn bộ nhớ mỗi bản sao teastore-image từ 768 lên 1.536 MiB, giữ nguyên yêu cầu 256 MiB, đo lại mạng mở và ba lượt nền. Cấu hình mới áp dụng cho các đợt tiếp theo, khôi phục giới hạn gốc khi kết thúc. Không gộp thống kê thời gian giữa hai cấu hình.
 
 Đã đo vị trí 15 vòng 2. Cả hai chiến lược xác định thiếu quyền tại r008. Thời gian tương ứng 2.328,41 và 80,40 giây. Vị trí 16 vòng 2 chưa được chạy trong giới hạn tám giờ. Chuỗi rút gọn còn thiếu ca này dù các đợt B–E chạy đủ. Xem thêm [đối chứng đầu vào thiếu](ledger-partial.md).
+
+### Nhật ký đợt C
+
+Dịch vụ bị khởi động lại lúc 14 giờ 05 ngày 26/12 trong lượt nền đầu, cùng thời điểm cập nhật hệ điều hành. Chưa chạy đột biến. Lần khởi động lại tự dừng vì phát hiện tệp cấu hình đã tồn tại. Sau khi kiểm tra mã lượt chạy, tên, không gian tên, Pod chủ quản và tên container, nhóm dọn 57 Pod thăm dò TeaStore và 22 Pod thăm dò Online Boutique. Gói NetPolGuard-Large25-C-interrupted.zip chứa nhật ký và danh sách. Giữ phép thử mạng mở đã hoàn tất, đo lại ba lượt nền và cả hai ca. Không tính thời gian gián đoạn vào thời gian kiểm thử. Đã khôi phục cấu hình và dừng máy lúc 19 giờ 19.
+
+[Xem bảng từng cặp](large-progress.md) và [số liệu theo ba quy mô](large-progress.json). Để tính lại dữ liệu JSON, dùng lệnh large_matched ở trên và chỉ đưa vào các khối đã hoàn tất. Khối hai cặp gốc luôn đứng đầu. Giữ tệp memory.sh của A và prepare.sh của các khối tiếp theo cạnh thư mục out để xác định giới hạn RAM.

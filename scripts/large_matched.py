@@ -79,6 +79,9 @@ def matched_blocks(plan, folders):
                   '"/spec/template/spec/containers/0/resources/limits/memory","value":"1536Mi"' in command,
                   "Missing memory adjustment")
         block = collect(plan, [root], bounded=[root] if i == 0 else [])
+        if not i:
+            check([(r["round"], r["index"]) for r in block["pairs"]] == [(1, 0), (1, 1)],
+                  "Expected the original two-pair block first")
         progress(plan, block)
         for file in root.rglob("evidence.json"):
             rid = json.loads(file.read_bytes())["runId"]
@@ -104,6 +107,11 @@ def matched_blocks(plan, folders):
                                       pairs=group, scheduleComplete=False))
         report["strata"].append(dict(teastoreImageLimitMiB=limit, overall=metrics["overall"],
                                      byCase=metrics["byCase"], matched=compare(group, tables)))
+    lookup = {(p["round"], p["index"]): p for p in pairs}
+    for group in report["strata"]:
+        for row in group["matched"]["rows"]:
+            pair = lookup[row["round"], row["index"]]
+            row.update(referenceDrift=pair["referenceDrift"], selectedDrift=pair["selectedDrift"])
     report.update(blocks=blocks, descriptiveOnly=True)
     return report
 
