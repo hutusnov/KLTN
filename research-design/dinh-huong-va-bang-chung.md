@@ -1,12 +1,12 @@
 # NetPolGuard – hướng nghiên cứu và điều kiện kết luận
 
-Ngày 16/12/2026. Bản đối chiếu bổ sung cho [thiết kế nghiên cứu](research-design.md) và [ma trận công trình](../literature/related-work-matrix.md).
+Cập nhật ngày 27/12/2026. Bản đối chiếu bổ sung cho [thiết kế nghiên cứu](research-design.md) và [ma trận công trình](../literature/related-work-matrix.md).
 
 ## 1. Vấn đề cần giải quyết
 
-Khi thay đổi cấu hình, kiểm thử toàn bộ quan hệ kỳ vọng có thể tốn thời gian. Nếu chỉ kiểm thử một phần, quan hệ bị bỏ qua có thể chính là nơi xuất hiện sai lệch. Khóa luận cần đo đồng thời hai đại lượng trên cùng thay đổi, gồm chi phí thực thi tiết kiệm được và số sai lệch phát hiện được bằng toàn ma trận nhưng bị phương pháp chọn lọc bỏ qua.
+NetPolGuard kiểm tra xem các kết nối thực tế sau khi thay đổi chính sách có còn phù hợp với ý định do người phát triển khai báo hay không. Hệ thống đối chiếu TAM với OAM, phân biệt thiếu quyền và thừa quyền, rồi cung cấp kết quả cho CI. Việc giảm số phép thử là mục tiêu của RQ2. Bản vá chỉ là gợi ý và phải được kiểm chứng trước khi người phát triển xem xét.
 
-Giữ ba câu hỏi của đề cương. RQ1 đánh giá phân loại theo nhãn sai lệch độc lập. RQ2 đo chi phí và phần phát hiện bị mất. RQ3 kiểm tra bản vá theo cùng TAM trên môi trường cô lập, đối chiếu với cách sửa theo quy tắc. Chỉ kết quả thăm dò đủ điều kiện mới được dùng để kết luận về kết nối khi chạy. Kết quả ngoài TAM không được suy diễn.
+Giữ ba câu hỏi của đề cương. RQ1 đối chiếu phân loại với nhãn xác định trước khi đo. RQ2 đo chi phí và phần phát hiện bị mất. RQ3 kiểm tra bản vá theo cùng TAM trên môi trường cô lập, đối chiếu với cách sửa theo quy tắc. Chỉ kết quả thăm dò đủ điều kiện mới được dùng để kết luận về kết nối khi chạy. Kết quả ngoài TAM không được suy diễn.
 
 ## 2. Đối chứng gần và giới hạn phát biểu
 
@@ -22,25 +22,20 @@ Ba nguồn cuối là tài liệu kỹ thuật hoặc kinh nghiệm triển khai
 
 ## 3. Đóng góp có thể kiểm chứng
 
-1. Mô tả rõ TAM độc lập với chính sách được sửa, cơ chế đối chứng và tiêu chí loại phép đo thiếu bằng chứng. Ghi trạng thái chưa thử riêng với khớp. Toàn ma trận là tham chiếu chiến lược, không thay thế nhãn độc lập.
+1. Mô tả rõ TAM độc lập với chính sách được sửa, cơ chế đối chứng và tiêu chí loại phép đo thiếu bằng chứng. Ghi trạng thái chưa thử riêng với khớp. Toàn ma trận là tham chiếu chiến lược, không thay thế nhãn dự kiến.
 2. So sánh ghép cặp S0 (toàn ma trận), S1 (theo namespace) và S2 (theo nguồn hoặc đích bị chọn trước và sau sửa). S1 và S2 là hai biến thể nhận biết thay đổi. Phân tích tĩnh chỉ dùng để lập kế hoạch hoặc kiểm tra giả định.
 3. Công bố cả trường hợp không tiết kiệm, thay đổi ngoài phạm vi hỗ trợ và hạn chế của TAM. Khi có lỗi mà S0 cũng bỏ sót, phải ghi lỗi đó ở RQ1. Chỉ đếm phần mất thêm so với S0 ở RQ2.
 
-## 4. Bằng chứng hiện có
+## 4. Cách đọc bằng chứng
 
-- [180 cặp thực thi](../docs/experiments/ec2-180/README.md) so sánh S0 và S1. Hai ứng dụng có namespace riêng nên chưa tách được tác động của ranh giới ứng dụng với ranh giới namespace. Chỉ hai chính sách đích bị sửa. Dữ liệu sơ bộ do nhãn chưa được hai người duyệt độc lập.
-- [48 thay đổi trên 16 đích khác](../docs/experiments/rq2-pilot.md) là phép tính trên cấu hình. Hai quy mô dùng cùng thay đổi. Không cộng 96 dòng vào 180 cặp và không đổi tỷ lệ giảm số lần thử thành tỷ lệ giảm thời gian.
-- [Bộ tổng hợp độc lập tên ứng dụng](../docs/experiments/rq2-synthetic.md) kiểm tra trường hợp một hoặc hai namespace, nhiều chính sách, hai hướng lưu lượng và nhãn thay đổi. Đây là kiểm tra logic trong tập con mô hình hỗ trợ.
-- [Hồ sơ EKS](../docs/eks/README.md) tách riêng. Chưa có đối chứng thời gian S0/S1/S2 trên EKS.
-
-## 5. Điều kiện để đi tiếp
-
-| Hạng mục | Điều kiện nghiệm thu |
+| Câu hỏi | Bằng chứng và giới hạn |
 |---|---|
-| RQ1 | Giữ kết quả sơ bộ theo quyết định của nhóm. Khi có hai phiếu độc lập, xử lý bất đồng trước khi tính lại. Rà soát TAM thiếu quan hệ cho phép tới teastore-webui dựa trên kiến trúc thực tế. |
-| RQ2 | Khóa phiên bản và lịch thử trước khi chạy. Thử một đích có nhiều nguồn, một thay đổi nhiều đích, Egress, liên namespace, chồng lấn và đổi nhãn. So sánh trên cùng nền, thời hạn, đối chứng và tài nguyên. Giữ riêng đợt mới. |
-| Đề cương | Còn phải kiểm tra cùng nút và khác nút, Train Ticket và mức 50–80 Pod. Nếu hạ tầng khác cụm cố định của đề cương, nêu sai khác và giới hạn hoặc xin thống nhất điều chỉnh phạm vi. |
-| RQ3 | Cùng bộ ca, cùng ngân sách thử cho mô hình và quy tắc. Đếm cả lần thất bại. Kiểm tra YAML, API, sai lệch mục tiêu và toàn TAM sau sửa. Không tự động áp dụng vào sản xuất. |
-| NT505 và demo | Tách số liệu sáu cặp ban đầu, 180 cặp, phép tính S2 và EKS. Demo từ thay đổi tới kế hoạch, OAM, phân loại và khôi phục. Ghi rõ khi phát lại dữ liệu đã lưu. |
+| RQ1 | [Nhãn đối chiếu](rq1-reference.md) giữ nguyên sau khi nhóm thay đổi cách xác nhận. Hai phiếu đã biết kết quả không chứng minh đồng thuận độc lập. [Kết quả](../docs/experiments/rq1-replay.md) tính trên quan hệ, tách thừa quyền và thiếu quyền. |
+| RQ2 | [180 cặp S1](../docs/experiments/ec2-180/README.md) và 180 cặp S2 ở [mức nhỏ](../docs/experiments/s2-coverage.md) và [mức vừa](../docs/experiments/s2-medium-final/README.md) dùng toàn ma trận làm đối chứng trong từng cặp. [Ước lượng ngoại tuyến](../docs/experiments/rq2-pilot.md) chỉ dùng để giải thích phạm vi chọn. |
+| Khả năng áp dụng | [Kịch bản tổng hợp](../docs/experiments/rq2-synthetic.md), [Relay](../docs/experiments/relay.md) và [Ledger](../docs/experiments/ledger-partial.md) kiểm tra lần lượt thay đổi bố trí, đích chung và thiếu thông tin đầu vào. Vẫn cần TAM phù hợp và nhận dạng được nguồn, đích. |
+| Hạ tầng | Báo cáo riêng [Train Ticket thu hẹp](../docs/experiments/ticket-job-times.md), [mức lớn](../docs/experiments/large-progress.md), [bố trí nhiều nút](../docs/experiments/vm-placement.md) và [EKS](../docs/eks/README.md). Không coi các môi trường này là cùng một cụm cố định. |
+| RQ3 | [Kết quả Ledger](../docs/experiments/ledger-outcomes.md), [Relay](../docs/experiments/relay.md) và [Gemini](../docs/experiments/gemini-verified.md) phân biệt bản vá qua sàng lọc, triển khai được và khôi phục toàn bộ TAM. |
 
-Chưa có cơ sở kết luận S2 nhanh hơn S1 khi thực thi. Kết quả âm hoặc lợi ích nhỏ ở một số cấu hình vẫn trả lời được câu hỏi nghiên cứu nếu phương pháp và điều kiện đo được giữ nhất quán.
+## 5. Giới hạn kết luận
+
+Xem [kết luận theo câu hỏi nghiên cứu](ket-luan.md). Mỗi chiến lược được đối chiếu với lần chạy toàn ma trận tương ứng. Chưa tách riêng tác động của việc đổi thuật toán S1 sang S2 khi thời điểm và điều kiện chạy khác nhau. Không dùng việc cả hai cùng báo lỗi để kết luận chúng phát hiện cùng tập sai lệch.

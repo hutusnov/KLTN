@@ -23,6 +23,14 @@ Hiệu quả phụ thuộc vào cách chọn quan hệ cần thăm dò. Khi mở
 
 Trong mỗi cặp, S2 chỉ kiểm tra hai trong 48 quan hệ. Khi phát hiện sai lệch, nhóm có thể sử dụng kết quả này để cảnh báo sớm. Khi không có cảnh báo, 46 quan hệ chưa đo vẫn chưa có bằng chứng về kết nối thực tế. Vì vậy, nếu yêu cầu nghiệm thu là xác nhận toàn bộ TAM, hệ thống cần kiểm tra bổ sung trước khi kết luận đạt. Chưa đủ bằng chứng để bảo đảm mức suy giảm khả năng phát hiện luôn nằm trong giới hạn năm điểm phần trăm đối với các thay đổi khác.
 
+### Phạm vi áp dụng ngoài hai ứng dụng chính
+
+Trong [20 lần chạy trên hai cách bố trí](../docs/experiments/rq2-synthetic.md), mỗi kịch bản cho cùng tập quan hệ được chọn và cùng phân loại ở hai bố trí. Ở 14 lượt chỉ thay đổi chính sách, S2 dùng 80 thay cho 126 phép thử và nhận ra đúng chiều cả 42 lượt sai lệch. Các lần lặp theo bố trí không phải 20 dạng lỗi khác nhau.
+
+[Relay](../docs/experiments/relay.md) dùng tên, nhãn và cổng khác bộ mẫu. Cả hai cách nhận ra kết nối mở nhầm của viewer tới TCP 7312 và kết nối bị chặn nhầm của indexer tới TCP 7313 trong hai ca riêng. Cả chín quan hệ đều đi tới một đích nên S2 vẫn thử đủ chín lần mỗi ca. Khi chỉ một phần nhỏ quan hệ liên quan đến thay đổi, S2 có thể tiết kiệm nhiều lần thử hơn. Số Pod riêng lẻ chưa đủ để dự đoán mức tiết kiệm.
+
+[Ledger](../docs/experiments/ledger-partial.md) cho thấy kết quả đạt hoặc không đạt của một lượt chưa phản ánh đầy đủ số lỗi được tìm thấy. Khi có hai lỗi đồng thời, cả hai chiến lược đều tìm được hai lỗi nếu khai báo đủ thay đổi. Nếu chỉ khai báo một trong hai, S2 vẫn báo không đạt nhưng bỏ sót lỗi còn lại. Nên dùng toàn ma trận khi không xác định được đầy đủ thay đổi hoặc cần xác nhận mọi quan hệ.
+
 ### RQ3. Hỗ trợ khắc phục sai lệch
 
 Trên hai ca thiếu quyền đã dùng trong quá trình phát triển, cả phương pháp dựa trên quy tắc và mô hình Qwen3 đều tạo được bản vá được Kubernetes chấp nhận. Sau khi áp dụng từng bản vá trong môi trường cô lập, toàn bộ 21 quan hệ của TeaStore và 27 quan hệ của Online Boutique đều khớp với yêu cầu tương ứng. Hai phương pháp cùng đạt 2/2 ca, nên chưa có bằng chứng cho thấy mô hình tạo bản vá thành công thường xuyên hơn.
@@ -31,13 +39,17 @@ Kiểm tra bổ sung cho thấy năm kết nối ngoài TAM của TeaStore và c
 
 Trên Train Ticket, phạm vi khai báo ảnh hưởng trực tiếp đến kết luận về bản vá. Trong ca price-peer, nhóm dịch vụ thử nghiệm chỉ khai báo một trong hai nguồn cần truy cập dịch vụ tính giá qua TCP 16579. Khi đối chiếu bản vá theo quy tắc với ma trận đầy đủ gồm 216 quan hệ, NP-Guard dự đoán nguồn thứ nhất được khôi phục nhưng nguồn thứ hai vẫn bị chặn. Sai lệch thứ hai đã có từ trước khi sửa. Kết quả phân tích tĩnh này cho thấy cần kiểm tra cả các nguồn dùng chung dịch vụ đích trước khi chấp thuận bản vá.
 
+Theo [kết quả từng giai đoạn](../docs/experiments/rq3-stages.md), trên bốn ca [Ledger](../docs/experiments/ledger-outcomes.md) và [Relay](../docs/experiments/relay.md), phương pháp theo quy tắc và [Gemini](../docs/experiments/gemini-verified.md) đều đạt 4/4. Qwen2.5-Coder 1.5B có bốn đề xuất bị loại trước khi gửi tới Kubernetes. Qwen3 nguyên bản đạt 2/4, đều ở Relay. Khi nhắc lại đích và truy xuất hai ghi chú, Qwen3 đạt 1/2 trên mỗi cấu hình. Số ca đạt giữ nguyên nhưng thay đổi theo từng ca. Chưa đủ căn cứ kết luận truy xuất cải thiện tỷ lệ sửa thành công. Tính cả đề xuất bị loại trước khi triển khai trong mẫu số. Chỉ tính đạt nếu Kubernetes chấp nhận, lỗi đích biến mất và toàn bộ TAM khớp sau sửa.
+
+Bốn lượt Gemini chỉ có ba chính sách sau sửa khác nhau. [Thử nghiệm duyệt mã](../docs/experiments/gemini-review.md) kiểm tra gợi ý trong kho Git cục bộ và từ chối khi phiên bản mã thay đổi. Chưa xác nhận thao tác đăng gợi ý trực tiếp lên GitHub trong thử nghiệm này.
+
 ## Hạn chế và hướng phát triển
 
 Kết quả phụ thuộc vào tính đầy đủ của TAM và mức độ đại diện của Pod thăm dò. [Đối chứng trên ứng dụng tự dựng](../docs/experiments/source-price-51554546970.md) cho kết quả khớp ở 24/24 khoảng quan sát. Tuy nhiên, chỉ 16/72 lần thử của Pod thăm dò có thời gian giao với phép thử trực tiếp nằm trọn trong cùng khoảng. Cần kiểm chứng thêm trên ứng dụng thực tế.
 
 Sau ba cặp đầu tiên, nhóm [đo thêm sáu cặp](../docs/experiments/ticket-job-times.md) theo cả hai thứ tự ở 10, 25 và 50 Pod. Ở mức 50 Pod, thời gian lệnh giảm 51,48–54,34%. Chỉ tăng số bản sao giao diện trên một phần Train Ticket và dùng một lỗi. Không suy rộng kết quả cho toàn ứng dụng.
 
-Cần mở rộng phép đo sang những quan hệ ít được chọn, đánh giá tác động của bố trí nút và tách thời gian toàn quy trình CI cho từng chiến lược. [Hai ca Ledger](../docs/experiments/ledger-51613838538.md) được chuẩn bị sau khi chốt phương pháp. Cần kiểm chứng bản vá của cả hai phương pháp trên cụm cô lập trước khi so sánh.
+[Cụm nhiều nút](../docs/experiments/vm-placement-extension.md) đã có tám cặp bổ sung, gồm bốn lượt thừa quyền được phát hiện đúng chiều và bốn đối chứng không cảnh báo. [Khảo sát 57 Pod mỗi ứng dụng](../docs/experiments/large-progress.md) trình bày riêng từng cấu hình bộ nhớ. Không gộp các đợt này vào 180 cặp S2 nhỏ và vừa. Cần tách thêm thời gian toàn quy trình CI cho từng chiến lược.
 
 ## Hồ sơ đối chiếu khi biên tập
 
