@@ -25,3 +25,24 @@ python -m scripts.replay_gemini_review "$data/gemini25-check-20261225-024433" re
 
 Mỗi thư mục chứa before.yaml, suggestion.md, evidence.json, review.json và checks.json. Mã commit của kho tạm chỉ dùng để kiểm tra. Khi duyệt PR thật, người duyệt cần kiểm tra đúng tệp YAML độc lập và mã HEAD hiện tại, đối chiếu phạm vi nghiệp vụ ngoài TAM, rồi tạo lại gợi ý trên chính bản sao của nhánh đó. Không dùng mã commit tạm để đăng lên GitHub. Phiên CI của PR số 9 trong khóa luận là bằng chứng riêng về kiểm tra kết nối, không chứng minh bước đăng gợi ý của Gemini.
 Xem [đối chiếu lời giải thích với các quan hệ đã đo](rq3-explanations.md) trước khi sử dụng gợi ý.
+
+## Phạm vi gợi ý trong phần chênh lệch Git
+
+Khi chuẩn bị gợi ý theo dòng, truyền thêm `--base` và mã commit đầy đủ của nhánh đích vào scripts.gemini_review. Công cụ lấy tổ tiên chung, đọc phần chênh lệch với ba dòng ngữ cảnh, bỏ đầu và cuối trùng nhau rồi chỉ xuất đoạn thay thế nếu nằm trong một khối phía phiên bản mới. Không có tham số này, kết quả vẫn là bản xem trước toàn tệp. Người duyệt phải kiểm tra lại phiên bản hai nhánh và phần chênh lệch GitHub trước khi đăng.
+
+Thử lại ngày 27/12 với bốn ca đã đo. Mỗi ca dùng cùng một phiên bản có lỗi và hai mốc so sánh trong kho Git tạm. Mốc thứ nhất chứa chính sách nền từ before.json. Mốc thứ hai là cây rỗng, mô phỏng tệp mới. Cả hai chỉ là tình huống duyệt mã, không tính thêm lần kiểm chứng trên cụm.
+
+| Ca | Sửa tệp có sẵn | Thêm tệp mới, dòng tính từ 1 |
+|---|---|---|
+| port-union | Duyệt thủ công | 7–24 |
+| peer-intersection | Duyệt thủ công | 7–29 |
+| extra-peer | Duyệt thủ công | 7–41 |
+| lost-port | Duyệt thủ công | 7–36 |
+
+Với tệp có sẵn, đoạn thay thế cả bốn ca đều vượt phạm vi một khối. Ví dụ ở extra-peer, thứ tự trường podSelector thay đổi và các quy tắc được nhóm lại theo cổng. Với tệp mới, ghép lại theo khoảng dòng cho đúng chính sách đã kiểm chứng ở cả bốn ca. Chưa xác nhận GitHub chấp nhận các khoảng dòng này. Ba gói con của NetPolGuard-E3-PR9-51481506270.zip không có tệp gợi ý để kiểm chứng bước này.
+
+Chạy lại từ thư mục chứa bốn ca đã giải nén, dùng thư mục đầu ra mới và môi trường Python có src cùng thư mục gốc kho mã trong PYTHONPATH.
+
+~~~powershell
+python -m scripts.replay_gemini_review D:/NPG-WSL/gemini25-check-20261225-024433 ../inline-review-new
+~~~
