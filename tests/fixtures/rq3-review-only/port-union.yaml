@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: journal-access
+  namespace: npg-ledger
+spec:
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          identity: publisher
+    - podSelector:
+        matchLabels:
+          identity: reader
+    ports:
+    - protocol: TCP
+      port: 8111
+    - protocol: TCP
+      port: 8112
+  podSelector:
+    matchLabels:
+      identity: journal

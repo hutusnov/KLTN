@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vault-access
+  namespace: npg-ledger
+spec:
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          identity: archiver
+    - podSelector:
+        matchLabels:
+          identity: reader
+    ports:
+    - protocol: TCP
+      port: 8111
+  - from:
+    - podSelector:
+        matchLabels:
+          identity: archiver
+    ports:
+    - protocol: TCP
+      port: 8112
+  podSelector:
+    matchLabels:
+      identity: vault
