@@ -1,0 +1,14 @@
+tam: ../runtime/tam.yaml
+controls: ../runtime/controls.json
+manifests:
+  - ../runtime/app.yaml
+  - ../runtime/controls-app.yaml
+context: ""
+namespaces: [kltn-s2]
+strategy: full-matrix
+attempts: 3
+timeout: 2
+max-probe-pods: 100
+max-measurement-attempts: 10000
+max-total-attempts: 60000
+output: ../../reports
