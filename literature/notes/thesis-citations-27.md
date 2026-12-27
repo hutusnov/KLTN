@@ -1,6 +1,6 @@
 # Đối chiếu trích dẫn trong báo cáo 27/12
 
-NT505-NetPolGuard-27-12-PR10.docx và bản PDF cùng tên. Số trang tính từ trang bìa của PDF. Loại danh mục hình và ba trang tài liệu tham khảo khi đếm. Số lần xuất hiện gồm bảng và chú thích hình. Một số trích dẫn xuất hiện nhiều lần trên cùng trang.
+NT505-NetPolGuard-Ra-soat.docx và bản PDF cùng tên. Số trang tính từ trang bìa của PDF. Loại danh mục hình và ba trang tài liệu tham khảo khi đếm. Số lần xuất hiện gồm bảng và chú thích hình. Một số trích dẫn xuất hiện nhiều lần trên cùng trang.
 
 Bảng kiểm tra vị trí sử dụng. Việc xuất hiện trong văn bản chưa chứng minh nguồn hỗ trợ mọi nhận định trên trang.
 
@@ -42,4 +42,4 @@ Bảng kiểm tra vị trí sử dụng. Việc xuất hiện trong văn bản c
 - [20] Barr và cộng sự, IEEE TSE 41(5), 2015, tr. 507–525, [DOI 10.1109/TSE.2014.2372785](https://doi.org/10.1109/TSE.2014.2372785). [Bản toàn văn](https://web.eecs.umich.edu/~weimerw/2019-481F/readings/testoracles.pdf), mục 1, 4, 5 và 7. Phân biệt việc thực thi phép thử với việc xác định kết quả đúng. TAM là cách nhóm cụ thể hóa chuẩn đối chiếu trong phạm vi chính sách mạng.
 - [8]–[10], [13]–[18] và [21]–[24] là tài liệu kỹ thuật hoặc kho phần mềm. Xem [vị trí đối chiếu các nguồn kỹ thuật](technical-sources-27.md).
 
-SHA-256 của PDF đã kiểm tra là `b0d76b7d14eb8e61c4d788dcc943733c802ae0715760a25ec3be47872dc20ac7`.
+SHA-256 của PDF đã kiểm tra là `64b817fe6892e4d702a20cd6709e14286b17701d50236d06da97b7e85b364fc6`.

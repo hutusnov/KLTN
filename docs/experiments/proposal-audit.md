@@ -1,6 +1,6 @@
 # Đối chiếu đề cương với dữ liệu ngày 27/12/2026
 
-Mốc đối chiếu là Decuong_KLTN_23521696_23521782.pdf, mục 2, 3, 7, 8 và 9. Báo cáo Word NT505-NetPolGuard-27-12-PR10.docx ghi phạm vi quy mô ở mục 1.3, kết quả Relay ở Phụ lục F và đối chứng Qwen2.5-Coder ở Phụ lục G.
+Mốc đối chiếu là Decuong_KLTN_23521696_23521782.pdf, mục 2, 3, 7, 8 và 9. Báo cáo Word [NT505-NetPolGuard.docx](../thesis/NT505-NetPolGuard.docx) ghi phạm vi quy mô ở mục 1.3, kết quả Relay ở Phụ lục F và đối chứng Qwen2.5-Coder ở Phụ lục G.
 
 | Mục tiêu | Bằng chứng hiện có | Ranh giới kết luận |
 |---|---|---|
@@ -12,7 +12,7 @@ Mốc đối chiếu là Decuong_KLTN_23521696_23521782.pdf, mục 2, 3, 7, 8 v�
 ## Phần cần xử lý trước khi chốt báo cáo
 
 1. Trang 3 và mục 7 nêu ba mức 10–15, 25–35 và 50–80 Pod. TeaStore và Online Boutique đã có chuỗi nhỏ và vừa. Với 57 Pod mỗi ứng dụng, nhóm đã kiểm tra [12/12 cặp bổ sung](large-progress.md) theo [lịch rút gọn](p0-plan-29.md). Đây là một phần của [lịch 90 cặp ban đầu](s2-large-plan.md). Hai cấu hình bộ nhớ được thống kê riêng. Không dùng kết quả trên mẫu này để kết luận về khả năng phát hiện thừa quyền ở mức lớn. Train Ticket có sáu cặp trên nhóm dịch vụ ở 10, 25 và 50 Pod với một lỗi r110. Không dùng sáu cặp này để lấp các ô trống của hai ứng dụng kia.
-2. Trang 8 nêu mô hình chuyên mã nguồn cục bộ, mô hình đám mây và quy tắc. Đã kiểm chứng [Gemini 3.1 Flash-Lite](gemini-verified.md) trên bốn ca tổng hợp, đối chiếu với quy tắc và Qwen2.5-Coder. Báo cáo NT505-NetPolGuard-27-12-PR10.docx trình bày kết quả ở Phụ lục H và I.
+2. Trang 8 nêu mô hình chuyên mã nguồn cục bộ, mô hình đám mây và quy tắc. Đã kiểm chứng [Gemini 3.1 Flash-Lite](gemini-verified.md) trên bốn ca tổng hợp, đối chiếu với quy tắc và Qwen2.5-Coder. Báo cáo [NT505-NetPolGuard.docx](../thesis/NT505-NetPolGuard.docx) trình bày kết quả ở Phụ lục H và I.
 3. Phân biệt thiết kế hạ tầng dự kiến ở trang 4–5 với nơi đo thực tế. Giữ số liệu EC2, cụm kind của GitHub Actions và WSL2 thành các nhóm riêng. Phần kiểm chứng môi trường bổ sung ở trang 3 là tùy chọn.
 4. Trang 7–8 phân biệt cổng kiểm soát CI với gợi ý bản vá. [Thử nghiệm gợi ý](gemini-review.md) đã xác nhận bốn gợi ý trên bốn tệp mới của [PR số 10](https://github.com/hutusnov/KLTN/pull/10#pullrequestreview-6520062863). Chưa thử sinh bản vá tự động từ một PR đang mở.
 5. Trang 9 yêu cầu thời gian triển khai, thăm dò và toàn quy trình. [Thời gian Train Ticket](ticket-job-times.md) tách những thành phần này. Mức giảm thời gian trong bảng 57 Pod chỉ xét hai lệnh kiểm thử sau thay đổi. Không diễn giải thành mức giảm toàn bộ thời gian CI hoặc hóa đơn hạ tầng.
