@@ -117,6 +117,12 @@ def package(reference, model, out, ec2=None, s2=None, shared=None):
     from scripts.recalculate_thesis import FILES
     for name in FILES:
         copy(ROOT / "docs/experiments" / name, out / "docs/experiments" / name)
+    copy(ROOT / "scripts/rq3_stage_audit.py", out / "scripts/rq3_stage_audit.py")
+    for name in ("coder-transfer", "gemini-pins", "gemini-verified", "ledger-outcomes",
+                 "ledger-retrieval", "ledger-retrieval-wsl", "ledger-rule-51629531285",
+                 "ledger-rule-static", "relay-local", "relay-verified", "large-progress"):
+        relative = Path("docs/experiments") / (name + ".json")
+        copy(ROOT / relative, out / relative)
     copy(ROOT / "scripts/recalculate_thesis.py", out / "scripts/recalculate_thesis.py")
     for f in ("docs/experiments/npguard-comparison.json",
               "docs/experiments/s2-medium-fragments.json", "docs/experiments/s2-medium-06-09.json",

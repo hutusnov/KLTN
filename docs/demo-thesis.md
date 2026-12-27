@@ -4,6 +4,16 @@ Với gói ngoại tuyến Windows x64 kèm thư mục wheels, giải nén vào 
 
 Trên máy trình bày Windows, mở Demo.cmd trong thư mục NetPolGuard-Demo. Nhấn Enter sau từng phần. Chạy nhanh một ca trong PowerShell bằng `.\Demo.cmd --case blocked` hoặc `.\Demo.cmd --case open`. Không cần Internet, GPU hay tài khoản đám mây khi đã có môi trường Python.
 
+## Nếu chỉ có một phút
+
+Chạy `.\Demo.cmd --case defense` sau khi cài. Lệnh đọc dữ liệu đã lưu và không đăng nhập dịch vụ bên ngoài.
+
+1. RQ1 có 18 ca lặp năm lần ở hai quy mô. Chỉ số phát hiện tính trên lượt quan hệ. Có 160 lượt sai lệch nhưng chỉ bốn quan hệ khác nhau bị ảnh hưởng.
+2. RQ2 cho thấy S2 giảm số phép thử khi chỉ chọn hai trong 48 quan hệ. Ở 57 Pod mỗi ứng dụng, xem riêng từng nhóm bộ nhớ. Thời gian chỉ bao gồm hai lệnh kiểm thử được so sánh, không bao gồm tạo cụm hay khôi phục.
+3. RQ3 đối chiếu kết quả từng giai đoạn trên bốn ca Ledger và Relay. Quy tắc và Gemini đều đạt 4/4. Mẫu này chưa đủ để xếp hạng mô hình. Người duyệt quyết định áp dụng.
+
+Muốn minh họa cách phát hiện sai lệch, dùng `.\Demo.cmd --case blocked` hoặc `.\Demo.cmd --case open`. Hai ca minh họa này thuộc bộ thử phát triển riêng, không cộng vào bốn ca Ledger và Relay.
+
 ## 0:00–1:00 | Bài toán
 
 “Hệ thống có ba nguồn gọi đến dịch vụ api trên cổng TCP 8080. Theo yêu cầu của nhóm phát triển, frontend và control được phép kết nối, còn outsider phải bị chặn. Sau khi sửa chính sách mạng, làm sao biết ba yêu cầu này vẫn đúng?”

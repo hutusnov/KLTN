@@ -401,12 +401,14 @@ def final_results():
     from scripts.recalculate_thesis import calculate
     result = calculate(DOCS)
     r = result["RQ1"]
-    print("\n6. RQ1 | Đối chiếu toàn ma trận với nhãn tham chiếu trên EC2")
+    print("\nRQ1 | Đối chiếu toàn ma trận với nhãn tham chiếu trên EC2")
     print(f"  {r['pairs']} cặp từ 18 ca lặp ở hai quy mô. "
           f"{r['over']} lượt thừa quyền, {r['under']} lượt thiếu quyền.")
     print(f"  Báo sai {r['fp']}, bỏ sót {r['fn']}, sai chiều {r['wrongDirection']}. "
           "Các lượt lặp không phải lỗi độc lập.")
-    print("\n7. RQ2 | S2 trên EC2, đo riêng với S1")
+    print(f"  Precision {r['precision']:.3f}, Recall {r['recall']:.3f}, F1 {r['f1']:.3f}, "
+          f"tỷ lệ dương tính giả {r['falsePositiveRate']:.2%} trên {r['tn']+r['fp']} lượt âm.")
+    print("\nRQ2 | S2 trên EC2, đo riêng với S1")
     for key, label in (("small", "Nhỏ"), ("medium", "Vừa")):
         row = result["S2"][key]
         print(f"  {label}: 90 cặp, {row['fullAttempts']} -> {row['s2Attempts']} lần thử chính, "
@@ -416,14 +418,72 @@ def final_results():
     print("  Tỷ lệ trên tính theo số lần thử, không phải thời gian.")
 
 
+def large_results(data):
+    check(data["reducedComplete"] and not data["originalComplete"] and
+          data["planned"] == data["measured"] == 12 and data["originalPlanned"] == 90,
+          "Unexpected schedule")
+    schedule = []
+    for block in data["strata"]:
+        for row in block["matched"]["rows"]:
+            schedule.append({k: row[k] for k in ("round", "index", "key", "order")})
+    check(len(schedule) == len(data["series"]) == 12 and
+          len({(r["round"], r["index"]) for r in schedule}) == 12 and
+          all(row in data["series"] for row in schedule), "Unexpected pairs")
+    print("\nRQ2 | 57 Pod mỗi ứng dụng, lịch rút gọn 12/90 cặp")
+    check([s["teastoreImageLimitMiB"] for s in data["strata"]] == [768, 1536], "Memory")
+    for block, size in zip(data["strata"], (2, 10), strict=True):
+        rows = block["matched"]["rows"]
+        check(len(rows) == size, "Group size")
+        reductions = {}
+        hits = 0
+        for row in rows:
+            drift = row["referenceDrift"]
+            check(drift == row["selectedDrift"] and len(drift) <= 1 and
+                  all(v == "under-permission" for v in drift.values()), "Detection differs")
+            hits += bool(drift)
+            pair = row["large"]
+            check(pair["fullSeconds"] > 0 and pair["selectedSeconds"] > 0, "Time")
+            pct = 100 * (1 - pair["selectedSeconds"] / pair["fullSeconds"])
+            check(abs(pct - pair["timePct"]) < 1e-6, "Reduction differs")
+            reductions.setdefault(row["key"].split("/")[0], []).append(pct)
+        check(hits == block["overall"]["directionHits"] and
+              size - hits == block["overall"]["noReferenceDriftPairs"], "Drift count")
+        print(f"  teastore-image {block['teastoreImageLimitMiB']} MiB | {hits} lượt thiếu quyền, "
+              f"{size-hits} đối chứng. Kết quả hai cách trùng nhau.")
+        for name, app in (("TeaStore", "teastore"), ("Online Boutique", "online-boutique")):
+            values = reductions[app]
+            check(len(values) == size // 2, "Unbalanced sample")
+            metric = "giảm thời gian" if len(values) == 1 else "trung vị mức giảm thời gian"
+            print(f"    {name}: {len(values)} cặp, {metric} {median(values):.2f}%")
+    print("  Chỉ tính thời gian chạy lệnh kiểm thử. Chưa đánh giá thừa quyền ở mức lớn.")
+
+
+def defense():
+    from scripts.rq3_stage_audit import summarize
+    final_results()
+    large_results(read(DOCS / "large-progress.json"))
+    print("\nRQ3 | Bản vá đã kiểm chứng trên Ledger và Relay")
+    results = summarize()
+    for method, label in (("rule", "Quy tắc"), ("qwen", "Qwen3"),
+                          ("retrieval", "Qwen3 có truy xuất"), ("coder", "Qwen2.5-Coder"),
+                          ("gemini", "Gemini")):
+        r = results[method]
+        print(f"  {label}: {r['verified']}/{r['candidates']} đạt, "
+              f"{r['screenedOut']} bị loại trước khi gửi Kubernetes.")
+    print("  Chỉ kết luận trong phạm vi TAM. Người duyệt quyết định áp dụng.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
-    parser.add_argument("--case", choices=(*CASES, "both", "plans", "ec2", "rollback", "rq1"), default="blocked")
+    parser.add_argument("--case", choices=(*CASES, "defense", "both", "plans", "ec2", "rollback", "rq1"), default="blocked")
     parser.add_argument("--pause", action="store_true")
     parser.add_argument("--historical", action="store_true", help="Xem các đợt S2 sơ bộ")
     args = parser.parse_args()
     print("NETPOLGUARD | Phát lại ngoại tuyến. Không gọi dịch vụ, không sửa cụm.")
+    if args.case == 'defense':
+        defense()
+        return
     if args.case == 'rq1':
         from scripts.demo_rq1 import replay
         replay(args.data / 'rq1.json')

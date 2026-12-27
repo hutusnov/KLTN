@@ -7,6 +7,22 @@ from scripts.demo_thesis import ROOT, grants, read, selection, totals, s2_totals
 
 
 class DemoTests(unittest.TestCase):
+    def test_defense(self):
+        from scripts.demo_thesis import defense
+        output = StringIO()
+        with redirect_stdout(output):
+            defense()
+        for value in ("8480", "12/90", "80.98%", "96.58%", "Gemini: 4/4", "Qwen2.5-Coder: 0/4"):
+            self.assertIn(value, output.getvalue())
+
+    def test_reject_inconsistent_large_rows(self):
+        from scripts.demo_thesis import DOCS, large_results
+        for key, value in (("index", -1), ("selectedDrift", {"bad": "match"})):
+            data = read(DOCS / "large-progress.json")
+            data["strata"][0]["matched"]["rows"][0][key] = value
+            with redirect_stdout(StringIO()), self.assertRaises(ValueError):
+                large_results(data)
+
     def test_confirmed_demo(self):
         from scripts.demo_thesis import final_results
         output = StringIO()
