@@ -1,0 +1,52 @@
+{
+  "runtimeExecuted": false,
+  "uniqueReports": 457,
+  "kind": {
+    "50577083125/same-node": {
+      "stages": 5,
+      "probesByNode": {
+        "npg-synthetic-worker": 15
+      }
+    },
+    "50577083125/cross-node": {
+      "stages": 5,
+      "probesByNode": {
+        "npg-synthetic-worker": 15
+      }
+    },
+    "50627749355/spread-api": {
+      "stages": 5,
+      "probesByNode": {
+        "npg-synthetic-worker": 15
+      }
+    },
+    "50629282661/one-api": {
+      "stages": 5,
+      "probesByNode": {
+        "npg-synthetic-worker": 15
+      }
+    },
+    "50630682402/one-api": {
+      "stages": 5,
+      "probesByNode": {
+        "npg-synthetic-worker": 15
+      }
+    }
+  },
+  "ec2": {
+    "small": {
+      "pairs": 90,
+      "probes": {
+        "full-matrix": 1710,
+        "change-aware": 315
+      }
+    },
+    "medium": {
+      "pairs": 18,
+      "probes": {
+        "full-matrix": 810,
+        "change-aware": 99
+      }
+    }
+  }
+}

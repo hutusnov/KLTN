@@ -1,0 +1,121 @@
+{
+  "profile": "small",
+  "environment": {
+    "git": "6029999eca6669a81ca7b1d0ac4cebdcf16f0036",
+    "kubernetes": "v1.33.0",
+    "cilium": [
+      "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15"
+    ],
+    "capacity": {
+      "cpu": "4",
+      "ephemeral-storage": "29378688Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "16078388Ki",
+      "pods": "110"
+    },
+    "kubelet": "v1.33.0"
+  },
+  "scheduleComplete": false,
+  "overall": {
+    "pairs": 18,
+    "attempts": {
+      "full-matrix": 1494,
+      "change-aware": 72
+    },
+    "probeReductionPct": 95.18072289156626,
+    "medianWallReductionPct": 80.56707564065515,
+    "slowerPairs": 0,
+    "targetWindows": 18,
+    "skippedTargetWindows": 0,
+    "medianTargetWindowReductionPct": 85.51774010845293,
+    "referenceDrifts": 16,
+    "directionHits": 16,
+    "sameDirectionRecall": 1.0,
+    "omittedDrifts": 0,
+    "disagreements": 0,
+    "noReferenceDriftPairs": 2
+  },
+  "byApplication": {
+    "teastore": {
+      "pairs": 9,
+      "attempts": {
+        "full-matrix": 747,
+        "change-aware": 54
+      },
+      "probeReductionPct": 92.7710843373494,
+      "medianWallReductionPct": 76.18884132611845,
+      "slowerPairs": 0,
+      "targetWindows": 9,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 83.55901898674787,
+      "referenceDrifts": 8,
+      "directionHits": 8,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 1
+    },
+    "online-boutique": {
+      "pairs": 9,
+      "attempts": {
+        "full-matrix": 747,
+        "change-aware": 18
+      },
+      "probeReductionPct": 97.59036144578313,
+      "medianWallReductionPct": 82.79127841691675,
+      "slowerPairs": 0,
+      "targetWindows": 9,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.5832176907762,
+      "referenceDrifts": 8,
+      "directionHits": 8,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 1
+    }
+  },
+  "byFirstStrategy": {
+    "full-matrix": {
+      "pairs": 9,
+      "attempts": {
+        "full-matrix": 747,
+        "change-aware": 38
+      },
+      "probeReductionPct": 94.91298527443107,
+      "medianWallReductionPct": 78.52012494420107,
+      "slowerPairs": 0,
+      "targetWindows": 9,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.28997268057084,
+      "referenceDrifts": 8,
+      "directionHits": 8,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 1
+    },
+    "change-aware": {
+      "pairs": 9,
+      "attempts": {
+        "full-matrix": 747,
+        "change-aware": 34
+      },
+      "probeReductionPct": 95.44846050870147,
+      "medianWallReductionPct": 82.15982965348927,
+      "slowerPairs": 0,
+      "targetWindows": 9,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 85.54765232679712,
+      "referenceDrifts": 8,
+      "directionHits": 8,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 1
+    }
+  },
+  "round": 1,
+  "remaining": 72
+}

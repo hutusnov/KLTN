@@ -14,17 +14,32 @@ lab = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lab)
 
 
-def report_for(case):
-    labels = lab.EXPECTED[case]
-    return {'exitCode': 0 if case == 'baseline' else 1,
-            'executionMode': 'runtime', 'runtimeExecuted': True, 'runtimeStatus': 'complete',
-            'orchestration': {'exitCode': 0 if case == 'baseline' else 1},
-            'relations': [{'relationId': k, 'classification': v} for k, v in labels.items()],
-            'summary': {'totalRelations': 3, 'fullyObservedRelations': 3, 'untested': 0, 'inconclusive': 0,
-                        **{k: list(labels.values()).count(k) for k in ('match', 'over-permission', 'under-permission')}}}
+from ci_case_fixture import report_for
 
 
 class LabAcceptanceTests(unittest.TestCase):
+    def test_summary_cannot_hide_incomplete_measurement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "report.json"
+            for flaw in ("partial", "missing", "replica", "control", "inconsistent", "reused"):
+                with self.subTest(flaw=flaw):
+                    doc = report_for("blocked")
+                    a, b = doc["relations"][0]["probes"]
+                    if flaw == "partial":
+                        doc["strategy"] = "change-aware"
+                    elif flaw == "missing":
+                        a["attempts"].pop()
+                    elif flaw == "replica":
+                        b["destination"] = a["destination"]
+                    elif flaw == "control":
+                        a["attempts"][0]["checks"]["controlsHealthy"] = False
+                    elif flaw == "inconsistent":
+                        a["attempts"][1]["outcome"] = "connected"
+                    else:
+                        b["probeId"] = a["probeId"]
+                    path.write_text(json.dumps(doc))
+                    self.assertFalse(lab.assess_case("blocked", 1, path)["passed"])
+
     def test_same_exit_code_with_wrong_relation_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'report.json'
@@ -55,7 +70,7 @@ class LabAcceptanceTests(unittest.TestCase):
                 path.write_text(json.dumps(doc))
                 self.assertFalse(lab.assess_case('baseline', 0, path)['passed'])
 
-    def run_lab(self, output, mode):
+    def run_lab(self, output, mode, extra=()):
         def execute(command, **kwargs):
             if 'netpolguard.runtime.preflight' in command and mode == 'preflight':
                 return Mock(returncode=3, stdout='', stderr='not ready')
@@ -64,7 +79,13 @@ class LabAcceptanceTests(unittest.TestCase):
                 if mode == 'timeout':
                     raise subprocess.TimeoutExpired(command, 600, output=b'partial evidence', stderr=b'timed out')
                 path.mkdir()
-                doc = report_for(path.name)
+                case = path.name
+                if case == 'baseline' and mode == 'bad-pr':
+                    case = 'blocked'
+                if case == 'restored':
+                    case = 'open' if mode == 'drift' else 'baseline'
+                doc = report_for(case)
+                doc['runId'] = case if mode == 'reuse' else path.name
                 (path / 'report.json').write_text(json.dumps(doc))
                 return Mock(returncode=doc['exitCode'], stdout='', stderr='')
             if mode == 'restore' and command[-1] == 'examples/runtime/baseline.yaml':
@@ -75,7 +96,7 @@ class LabAcceptanceTests(unittest.TestCase):
             return Mock(returncode=0, stdout='', stderr='')
         self.baseline_calls = 0
         with patch.object(lab.subprocess, 'run', side_effect=execute) as run, redirect_stdout(io.StringIO()):
-            code = lab.main(['--context', 'lab', '--kubeconfig', 'explicit.config', '--output', str(output)])
+            code = lab.main(['--context', 'lab', '--kubeconfig', 'explicit.config', '--output', str(output), *extra])
         return code, run
 
     def test_preflight_failure_never_changes_cluster(self):
@@ -115,3 +136,33 @@ class LabAcceptanceTests(unittest.TestCase):
             self.assertEqual(code, 2)
             run.assert_not_called()
             self.assertEqual(saved, (output / 'verification.json').read_bytes())
+
+    def test_restore_requires_new_complete_baseline(self):
+        for mode in ('success', 'drift', 'reuse'):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp:
+                output = Path(temp) / 'new'
+                code, _ = self.run_lab(output, mode)
+                report = json.loads((output / 'verification.json').read_text())
+                self.assertTrue(report['restoredBaselineProbed'])
+                self.assertEqual(report['restoreCheck']['passed'], mode == 'success')
+                self.assertEqual(code, int(mode != 'success'))
+
+    def test_bad_pr_recovers_with_controller_policy_but_still_fails(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            trusted = root / 'approved.yaml'
+            trusted.write_bytes((lab.ROOT / 'examples/runtime/baseline.yaml').read_bytes())
+            sha = hashlib.sha256(trusted.read_bytes()).hexdigest()
+            out = root / 'output'
+            code, run = self.run_lab(out, 'bad-pr', ['--restore-policy', str(trusted), '--restore-sha256', sha])
+            report = json.loads((out / 'verification.json').read_bytes())
+            self.assertEqual(code, 1)
+            self.assertEqual(report['failure'], 'Unexpected result for baseline')
+            self.assertTrue(report['restoreCheck']['passed'])
+            self.assertFalse(report['passed'])
+            self.assertEqual(report['restorePolicySha256'], sha)
+            applied = [c.args[0][-1] for c in run.call_args_list if 'apply' in c.args[0]]
+            self.assertEqual(applied[-2], 'examples/runtime/baseline.yaml')
+            self.assertEqual(applied[-1], str(out / 'controller-baseline.yaml'))
+            self.assertEqual(Path(applied[-1]).read_bytes(), trusted.read_bytes())

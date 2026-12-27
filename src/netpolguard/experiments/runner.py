@@ -1,6 +1,7 @@
 """Experiment lifecycle. Missing evidence, rollback errors and partial observations never pass."""
 from copy import deepcopy
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 import hashlib
 import importlib.metadata
 import json
@@ -18,6 +19,7 @@ from netpolguard.mutations.corpus import apply_mutation, digest, resource_key
 from netpolguard.mutations.scoring import score_case
 from netpolguard.oam import tam_digest, validate_oam
 from netpolguard.tam import validate_tam
+from netpolguard.runtime.controls import validate_controls
 from netpolguard.runtime.core import ValidationError, require
 from netpolguard.runtime.dedicated import translate
 from netpolguard.runtime.runner import RuntimeClient, run
@@ -44,26 +46,151 @@ def memory_mi(value):
     return float(value) / 1048576
 
 
-def pod_request(spec):
-    normal = sum(memory_mi(c.get('resources', {}).get('requests', {}).get('memory', 0)) for c in spec.get('containers', []))
-    init = max([memory_mi(c.get('resources', {}).get('requests', {}).get('memory', 0)) for c in spec.get('initContainers', [])] or [0])
-    return max(normal, init) + memory_mi(spec.get('overhead', {}).get('memory', 0))
+def cpu_milli(value):
+    """Handle the whole-core and millicore quantities used by our fixtures."""
+    text = str(value)
+    try:
+        amount = Decimal(text[:-1]) if text.endswith('m') else Decimal(text) * 1000
+    except InvalidOperation as exc:
+        raise ValidationError('Unsupported CPU request') from exc
+    require(amount.is_finite() and 0 <= amount <= 2**63 - 1 and amount == amount.to_integral_value(),
+            'Unsupported CPU request')
+    return int(amount)
 
 
-def resource_preflight(nodes, pods, app, tam, headroom):
-    ready = [n for n in nodes['items'] if not n.get('spec', {}).get('unschedulable') and any(c['type'] == 'Ready' and c['status'] == 'True' for c in n['status']['conditions'])]
+def pod_request(spec, resource='memory'):
+    parse = {'cpu': cpu_milli, 'memory': memory_mi}[resource]
+
+    def request(container):
+        values = container.get('resources', {})
+        default = values.get('limits', {}).get(resource, 0)
+        return parse(values.get('requests', {}).get(resource, default))
+
+    # Earlier restartable init containers remain active in subsequent phases.
+    persistent = peak = 0
+    for container in spec.get('initContainers', []):
+        quantity = request(container)
+        peak = max(peak, persistent + quantity)
+        if container.get('restartPolicy') == 'Always':
+            persistent += quantity
+    steady = persistent + sum(request(c) for c in spec.get('containers', []))
+    demand = max(steady, peak, request(spec))
+    return demand + parse(spec.get('overhead', {}).get(resource, 0))
+
+
+def full_matrix_demand(app, tam, controls):
+    """Count each source replica once, including the listener control source."""
+    workloads = {w['id']: w for w in tam['workloads']}
+    validate_controls(controls, workloads)
+    deployments = {(d['metadata']['namespace'], d['metadata']['name']): d['spec']
+                   for d in app if d['kind'] == 'Deployment'}
+    counts = {}
+    for wid, w in workloads.items():
+        key = (w['namespace'], w['name'])
+        require(w['kind'] == 'Deployment' and key in deployments, 'Missing Deployment for ' + wid)
+        spec = deployments[key]
+        labels = spec['template']['metadata'].get('labels', {})
+        require(all(labels.get(k) == v for k, v in w['matchLabels'].items()), 'Deployment labels differ: ' + wid)
+        count = spec.get('replicas', 1)
+        require(type(count) is int and count > 0, 'Invalid Deployment replicas: ' + wid)
+        counts[wid] = count
+    sources = {r['source'] for r in tam['relations']} | {controls['listenerSource']}
+    probes = sum(counts[s] for s in sources)
+    pairs = sum(counts[r['source']] * counts[r['destination']] for r in tam['relations'])
+    return probes, pairs
+
+
+def eligible_nodes(nodes):
+    return [n for n in nodes['items'] if not n.get('spec', {}).get('unschedulable')
+             and not any(t['effect'] in ('NoSchedule', 'NoExecute') for t in n.get('spec', {}).get('taints', []))
+             and any(c['type'] == 'Ready' and c['status'] == 'True' for c in n['status']['conditions'])]
+
+
+def probe_placement(nodes, pods, app, tam, controls):
+    """Check node-local requests after rollout, before creating dedicated probes."""
+    return concurrent_probe_placement(nodes, pods, [(app, tam, controls)])
+
+
+def concurrent_probe_placement(nodes, pods, applications):
+    """Charge resident Pods once and sum simultaneous probes on each node."""
     active = [p for p in pods['items'] if p.get('status', {}).get('phase') not in ('Succeeded', 'Failed')]
-    required = sum(pod_request(d['spec']['template']['spec']) * d['spec'].get('replicas', 1) for d in app if d['kind'] == 'Deployment')
-    probe_count = len({r['source'] for r in tam['relations']} | {'npg-witness'})
+    available = {n['metadata']['name']: n['status']['allocatable'] for n in eligible_nodes(nodes)}
+    by_node, seen = {}, set()
+    expected = 0
+    for app, tam, controls in applications:
+        count, _ = full_matrix_demand(app, tam, controls)
+        expected += count
+        sources = {r['source'] for r in tam['relations']} | {controls['listenerSource']}
+        replicas = {(d['metadata']['namespace'], d['metadata']['name']): d['spec'].get('replicas', 1)
+                    for d in app if d['kind'] == 'Deployment'}
+        for w in tam['workloads']:
+            if w['id'] not in sources:
+                continue
+            matched = [p for p in active if p['metadata']['namespace'] == w['namespace']
+                       and all(p['metadata'].get('labels', {}).get(k) == v for k, v in w['matchLabels'].items())]
+            require(len(matched) == replicas[w['namespace'], w['name']], 'Unexpected source count: ' + w['id'])
+            for pod in matched:
+                uid, node = pod['metadata']['uid'], pod['spec'].get('nodeName')
+                require(uid and uid not in seen and node and not pod['metadata'].get('deletionTimestamp'),
+                        'Overlapping, terminating or unassigned source: ' + w['id'])
+                seen.add(uid)
+                by_node[node] = by_node.get(node, 0) + 1
+    require(len(seen) == expected, 'Incomplete source placement')
+    result = {'passed': True, 'probePods': expected, 'nodes': {}}
+    for node, count in sorted(by_node.items()):
+        resident = [p['spec'] for p in active if p['spec'].get('nodeName') == node]
+        limits = available.get(node)
+        row = {'eligible': limits is not None, 'probePods': count, 'occupiedPods': len(resident)}
+        if limits is not None:
+            cpu = sum(pod_request(spec, 'cpu') for spec in resident)
+            memory = sum(pod_request(spec) for spec in resident)
+            row.update(podShortfall=max(0, len(resident) + count - int(limits['pods'])),
+                       cpuShortfallMilli=max(0, cpu + count * 5 - cpu_milli(limits['cpu'])),
+                       memoryShortfallMi=max(0, memory + count * 16 - memory_mi(limits['memory'])))
+        row['passed'] = row['eligible'] and not any(row[k] for k in (
+            'podShortfall', 'cpuShortfallMilli', 'memoryShortfallMi'))
+        result['nodes'][node] = row
+        result['passed'] &= row['passed']
+    return result
+
+
+def resource_preflight(nodes, pods, app, tam, headroom, *, controls):
+    # The benchmark Deployments carry no tolerations for dedicated nodes.
+    ready = eligible_nodes(nodes)
+    excluded = {n['metadata']['name'] for n in nodes['items'] if n not in ready and n.get('metadata', {}).get('name')}
+    active = [p for p in pods['items'] if p.get('status', {}).get('phase') not in ('Succeeded', 'Failed')
+              and p['spec'].get('nodeName') not in excluded]
     capacity = sum(memory_mi(n['status']['allocatable']['memory']) for n in ready)
     used = sum(pod_request(p['spec']) for p in active)
     pod_capacity = sum(int(n['status']['allocatable']['pods']) for n in ready)
+    result = resource_bound(app, tam, headroom, controls=controls, capacity=capacity, used=used,
+                          existing_pods=len(active), pod_capacity=pod_capacity, ready=bool(ready))
+    cpu_capacity = sum(cpu_milli(n['status']['allocatable'].get('cpu', 0)) for n in ready)
+    cpu_used = sum(pod_request(p['spec'], 'cpu') for p in active)
+    cpu_app = sum(pod_request(d['spec']['template']['spec'], 'cpu') * d['spec'].get('replicas', 1)
+                  for d in app if d['kind'] == 'Deployment')
+    cpu_probes = result['probePods'] * 5
+    cpu_gap = max(0, cpu_used + cpu_app + cpu_probes - cpu_capacity)
+    result.update(excludedNodes=sorted(excluded), allocatableCpuMilli=cpu_capacity, existingCpuMilli=cpu_used,
+                  applicationCpuMilli=cpu_app, probeCpuMilli=cpu_probes,
+                  requiredAdditionalCpuMilli=cpu_app + cpu_probes, cpuShortfallMilli=cpu_gap)
+    result['passed'] = result['passed'] and not cpu_gap
+    return result
+
+
+def resource_bound(app, tam, headroom, *, controls, capacity, used, existing_pods, pod_capacity, ready):
+    """Aggregate memory and Pod bound shared by live preflight and offline replay."""
+    required = sum(pod_request(d['spec']['template']['spec']) * d['spec'].get('replicas', 1) for d in app if d['kind'] == 'Deployment')
+    probe_count, pairs = full_matrix_demand(app, tam, controls)
     new_pods = sum(d['spec'].get('replicas', 1) for d in app if d['kind'] == 'Deployment') + probe_count
     needed = required + probe_count * 16 + headroom
-    return {'passed': bool(ready) and needed <= capacity - used and len(active) + new_pods <= pod_capacity,
+    return {'passed': ready and needed <= capacity - used and existing_pods + new_pods <= pod_capacity,
             'allocatableMi': capacity, 'existingRequestsMi': used, 'applicationRequestsMi': required,
+            'probePods': probe_count, 'plannedPodPairs': pairs,
+            'podShortfall': max(0, existing_pods + new_pods - pod_capacity),
+            'memoryShortfallMi': max(0, used + needed - capacity),
             'probeRequestsMi': probe_count * 16, 'headroomMi': headroom, 'requiredAdditionalMi': needed,
-            'existingPods': len(active), 'additionalPods': new_pods, 'podCapacity': pod_capacity,
+            'existingPods': existing_pods, 'additionalPods': new_pods, 'podCapacity': pod_capacity,
             'limit': 'Necessary aggregate scheduling bound, not a sufficient multi-node placement or working-set guarantee. Rollout and runtime checks remain required.'}
 
 
@@ -165,11 +292,9 @@ class Recorder:
 
 
 class RecordedClient(RuntimeClient):
-    def __init__(self, *args, recorder, probe_cpu_limit='1000m', **kwargs):
+    def __init__(self, *args, recorder, **kwargs):
         super().__init__(*args, **kwargs)
         self.recorder = recorder
-        require(probe_cpu_limit in ('100m', '500m', '1000m'), 'Unsupported probe CPU limit')
-        self.probe_cpu_limit = probe_cpu_limit
 
     def run(self, args, timeout=30, ndjson=False, raw=False):
         stdin = None
@@ -180,7 +305,6 @@ class RecordedClient(RuntimeClient):
             index = args.index('-f') + 1
             manifest = read(Path(args[index]))
             require(manifest['kind'] == 'Pod' and manifest['metadata'].get('annotations', {}).get('netpolguard.io/probe-run'), 'Unexpected runtime create')
-            manifest['spec']['containers'][0]['resources']['limits']['cpu'] = self.probe_cpu_limit
             stdin, args[index] = json.dumps(manifest), '-'
         result = self.recorder.execute(self.prefix + args, timeout=timeout, stdin=stdin)
         if raw:
@@ -271,12 +395,12 @@ class Experiment:
         evidence = {}
         started = time.monotonic()
         try:
-            client = RecordedClient(tam, self.context, self.kubeconfig, controls=self.data['controls'], recorder=self.record, probe_cpu_limit=self.probe_cpu_limit)
+            client = RecordedClient(tam, self.context, self.kubeconfig, controls=self.data['controls'], recorder=self.record)
             oam, report, evidence = run(tam, client, self.context, attempts=self.attempts, timeout=1, wait_timeout=self.wait_timeout,
-                                       interval=2, trial_interval=0.2, evidence=evidence)
+                                       interval=2, trial_interval=0.2, evidence=evidence, probe_cpu_limit=self.probe_cpu_limit)
             for key, value in [('tam', tam), ('oam', oam), ('report', report)]:
                 save(dest / (key + '.json'), value)
-            (dest / 'report.md').write_text(render_markdown(report), encoding='utf-8')
+            (dest / 'report.md').write_text(render_markdown(report, evidence=evidence), encoding='utf-8')
             valid = qualified_result(tam, oam, report, evidence, baseline=baseline)
             result = {'artifact': dest.relative_to(self.out).as_posix(), 'qualified': valid, 'exitCode': report['orchestration']['exitCode'],
                       'durationSeconds': time.monotonic() - started, 'mainAttempts': len(oam['attempts']), 'plannedProbes': len(oam['plan']),
@@ -290,9 +414,10 @@ class Experiment:
         try:
             self.kubectl(['version', '-o', 'json'])
             nodes, pods = self.get(['get', 'nodes']), self.get(['get', 'pods', '-A'])
-            resources = resource_preflight(nodes, pods, self.data['app']['items'], self.data['tam'], self.data['profile']['minimumHeadroomMi'])
+            resources = resource_preflight(nodes, pods, self.data['app']['items'], self.data['tam'], self.data['profile']['minimumHeadroomMi'],
+                                           controls=self.data['controls'])
             save(self.out / 'preflight-resources.json', resources)
-            require(resources['passed'], 'Insufficient aggregate memory or Pod capacity; application was not deployed')
+            require(resources['passed'], 'Insufficient aggregate CPU, memory or Pod capacity; application was not deployed')
             require(not self.get(['get', 'namespace', '--field-selector', 'metadata.name=' + self.ns])['items'], 'Namespace already exists; refusing adoption')
             namespace = {'apiVersion': 'v1', 'kind': 'Namespace', 'metadata': {'name': self.ns, 'annotations': {'netpolguard.io/experiment-run': self.run_id}}}
             self.creation_attempted = True
@@ -305,6 +430,10 @@ class Experiment:
             self.apply(self.data['app']['items'])
             self.kubectl(['rollout', 'status', 'deployment', '-n', self.ns, '--timeout=' + str(self.wait_timeout) + 's'], timeout=self.wait_timeout + 30)
             save(self.out / 'live-inventory.json', self.get(['get', 'pods,services,deployments,endpointslices', '-n', self.ns]))
+            placement = probe_placement(self.get(['get', 'nodes']), self.get(['get', 'pods', '-A']),
+                                        self.data['app']['items'], self.data['tam'], self.data['controls'])
+            save(self.out / 'preflight-probe-placement.json', placement)
+            require(placement['passed'], 'Insufficient node-local capacity for dedicated probes')
             for index in range(self.repeats):
                 # Independently create probe Pods and freeze a fresh revision/inventory each run.
                 result, _ = self.measure('baseline-%02d' % (index + 1), baseline=True)

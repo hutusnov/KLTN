@@ -1,0 +1,128 @@
+{
+  "stages": {
+    "one-source": {
+      "baseline": {
+        "frontendByNode": {
+          "npg-synthetic-worker": "connected",
+          "npg-synthetic-worker2": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "run": "d873e699da4d45bb8dfc1b12a94e5d29",
+        "startedAt": "2026-12-20T14:26:09.790951+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      },
+      "blocked": {
+        "frontendByNode": {
+          "npg-synthetic-worker": "connected",
+          "npg-synthetic-worker2": "timeout"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "run": "d21a47380fef4686a86616a0f20238aa",
+        "startedAt": "2026-12-20T14:27:21.058099+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "frontend-to-api": "under-permission"
+        },
+        "expected": {
+          "frontend-to-api": "under-permission"
+        },
+        "agrees": true
+      },
+      "restored-blocked": {
+        "frontendByNode": {
+          "npg-synthetic-worker": "connected",
+          "npg-synthetic-worker2": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "run": "52a31e3fd4574d859e56d53f4f613bf7",
+        "startedAt": "2026-12-20T14:28:25.156225+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      },
+      "open": {
+        "frontendByNode": {
+          "npg-synthetic-worker": "connected",
+          "npg-synthetic-worker2": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "run": "558310e4fb2644058e3b3240f3677419",
+        "startedAt": "2026-12-20T14:29:25.254311+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "outsider-to-api": "over-permission"
+        },
+        "expected": {
+          "outsider-to-api": "over-permission"
+        },
+        "agrees": true
+      },
+      "restored-open": {
+        "frontendByNode": {
+          "npg-synthetic-worker": "connected",
+          "npg-synthetic-worker2": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "run": "b46dda6f4a6545178c363cbebfd82fae",
+        "startedAt": "2026-12-20T14:30:24.403855+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      }
+    }
+  },
+  "allMatched": true,
+  "mainAttempts": 20,
+  "controlAttempts": 100,
+  "diagnosticOnly": true
+}

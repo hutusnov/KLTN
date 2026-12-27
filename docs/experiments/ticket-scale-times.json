@@ -1,0 +1,299 @@
+[
+  {
+    "applicationPods": 10,
+    "archive": "NetPolGuard-ticket-scale-10-50819665247-1.zip",
+    "commandSavingPercent": 54.58349986991261,
+    "probeSavingPercent": 71.65283211957212,
+    "selectedCleanupPercent": 35.68938730640427,
+    "times": {
+      "open": {
+        "command": 198.16488868800002,
+        "preparation": 100.640378439,
+        "probing": 64.12609848699998,
+        "cleanup": 29.64038308900001,
+        "checksAndDiff": 3.4911855020000075,
+        "residual": 0.266843171000005,
+        "stages": {
+          "workloadReadiness": 92.63286186700002,
+          "preflight": 0.2379185229999905,
+          "createProbePods": 2.3034658169999886,
+          "probeReadinessAndPolicy": 5.466132232000007,
+          "probeWindow": 64.12609848699998,
+          "stabilityChecks": 3.4742240990000255,
+          "cleanup": 29.64038308900001,
+          "oamAndDiff": 0.016961402999982056
+        }
+      },
+      "baseline": {
+        "command": 120.77537628600004,
+        "preparation": 10.626646668999967,
+        "probing": 77.05349578000005,
+        "cleanup": 29.570140342000002,
+        "checksAndDiff": 3.317704805999938,
+        "residual": 0.20738868900008356,
+        "stages": {
+          "workloadReadiness": 2.015160938000008,
+          "preflight": 0.24014731699998038,
+          "createProbePods": 2.6977559740000174,
+          "probeReadinessAndPolicy": 5.6735824399999615,
+          "probeWindow": 77.05349578000005,
+          "stabilityChecks": 3.3020168919999833,
+          "cleanup": 29.570140342000002,
+          "oamAndDiff": 0.015687913999954617
+        }
+      },
+      "reference": {
+        "command": 128.25903424999996,
+        "preparation": 10.192699484999991,
+        "probing": 84.56723907699995,
+        "cleanup": 29.808329436999998,
+        "checksAndDiff": 3.5479927339999904,
+        "residual": 0.14277351700002328,
+        "stages": {
+          "workloadReadiness": 1.8051282059999494,
+          "preflight": 0.24926153800004158,
+          "createProbePods": 2.5707235739999987,
+          "probeReadinessAndPolicy": 5.567586167000002,
+          "probeWindow": 84.56723907699995,
+          "stabilityChecks": 3.5318231090000154,
+          "cleanup": 29.808329436999998,
+          "oamAndDiff": 0.016169624999974985
+        }
+      },
+      "selected": {
+        "command": 58.25076445700006,
+        "preparation": 9.580826342000023,
+        "probing": 23.972417232999987,
+        "cleanup": 20.78934093600003,
+        "checksAndDiff": 3.737594309999963,
+        "residual": 0.17058563600005527,
+        "stages": {
+          "workloadReadiness": 1.9358785220000527,
+          "preflight": 0.2598776559999578,
+          "createProbePods": 1.7867073329999812,
+          "probeReadinessAndPolicy": 5.598362831000031,
+          "probeWindow": 23.972417232999987,
+          "stabilityChecks": 3.7312357079999856,
+          "cleanup": 20.78934093600003,
+          "oamAndDiff": 0.006358601999977509
+        }
+      },
+      "restore": {
+        "command": 124.1723143769999,
+        "preparation": 10.618029019000005,
+        "probing": 80.04335513600006,
+        "cleanup": 29.680012414999965,
+        "checksAndDiff": 3.689427040999931,
+        "residual": 0.14149076599994714,
+        "stages": {
+          "workloadReadiness": 1.7728897340000458,
+          "preflight": 0.23845364500004962,
+          "createProbePods": 2.801899280999919,
+          "probeReadinessAndPolicy": 5.804786358999991,
+          "probeWindow": 80.04335513600006,
+          "stabilityChecks": 3.6728627029999643,
+          "cleanup": 29.680012414999965,
+          "oamAndDiff": 0.016564337999966483
+        }
+      }
+    }
+  },
+  {
+    "applicationPods": 25,
+    "archive": "NetPolGuard-ticket-scale-25-50819665247-1.zip",
+    "commandSavingPercent": 51.672172753876346,
+    "probeSavingPercent": 69.71569045240025,
+    "selectedCleanupPercent": 34.2393362975073,
+    "times": {
+      "open": {
+        "command": 448.98981784000006,
+        "preparation": 133.33416182300002,
+        "probing": 232.24199013700002,
+        "cleanup": 75.17278995799995,
+        "checksAndDiff": 7.8854467959999965,
+        "residual": 0.35542912600004684,
+        "stages": {
+          "workloadReadiness": 104.65145269199999,
+          "preflight": 0.3535778510000114,
+          "createProbePods": 9.333590075000018,
+          "probeReadinessAndPolicy": 18.995541204999995,
+          "probeWindow": 232.24199013700002,
+          "stabilityChecks": 7.815979641000013,
+          "cleanup": 75.17278995799995,
+          "oamAndDiff": 0.0694671549999839
+        }
+      },
+      "baseline": {
+        "command": 378.305649679,
+        "preparation": 33.967880119999904,
+        "probing": 260.824761469,
+        "cleanup": 75.41783628099995,
+        "checksAndDiff": 7.757188071000087,
+        "residual": 0.3379837380000481,
+        "stages": {
+          "workloadReadiness": 4.90459512599989,
+          "preflight": 0.30263963900006274,
+          "createProbePods": 9.63750641699994,
+          "probeReadinessAndPolicy": 19.12313893800001,
+          "probeWindow": 260.824761469,
+          "stabilityChecks": 7.691343388000064,
+          "cleanup": 75.41783628099995,
+          "oamAndDiff": 0.065844683000023
+        }
+      },
+      "reference": {
+        "command": 399.85104445699994,
+        "preparation": 33.060372685000175,
+        "probing": 283.733760266,
+        "cleanup": 74.9580636180001,
+        "checksAndDiff": 7.859557357999847,
+        "residual": 0.2392905299998347,
+        "stages": {
+          "workloadReadiness": 3.9847716330000367,
+          "preflight": 0.3061552809999739,
+          "createProbePods": 9.428947002000086,
+          "probeReadinessAndPolicy": 19.340498769000078,
+          "probeWindow": 283.733760266,
+          "stabilityChecks": 7.7925979289998395,
+          "cleanup": 74.9580636180001,
+          "oamAndDiff": 0.06695942900000773
+        }
+      },
+      "selected": {
+        "command": 193.23932200700006,
+        "preparation": 33.391690033999794,
+        "probing": 85.92681025000002,
+        "cleanup": 66.16386132099979,
+        "checksAndDiff": 7.480450357000109,
+        "residual": 0.27651004500035015,
+        "stages": {
+          "workloadReadiness": 4.061937556999965,
+          "preflight": 0.29036943999994946,
+          "createProbePods": 8.3018917710001,
+          "probeReadinessAndPolicy": 20.73749126599978,
+          "probeWindow": 85.92681025000002,
+          "stabilityChecks": 7.462057300000197,
+          "cleanup": 66.16386132099979,
+          "oamAndDiff": 0.018393056999912005
+        }
+      },
+      "restore": {
+        "command": 379.6072258859999,
+        "preparation": 36.23773228799996,
+        "probing": 260.39275547600005,
+        "cleanup": 74.76543246699998,
+        "checksAndDiff": 7.968766912999854,
+        "residual": 0.24253874200007886,
+        "stages": {
+          "workloadReadiness": 3.940213999999969,
+          "preflight": 0.28906050899990987,
+          "createProbePods": 9.495354624000129,
+          "probeReadinessAndPolicy": 22.513103154999953,
+          "probeWindow": 260.39275547600005,
+          "stabilityChecks": 7.902725256999929,
+          "cleanup": 74.76543246699998,
+          "oamAndDiff": 0.06604165599992484
+        }
+      }
+    }
+  },
+  {
+    "applicationPods": 50,
+    "archive": "NetPolGuard-ticket-scale-50-50826126451-1.zip",
+    "commandSavingPercent": 48.52496028308031,
+    "probeSavingPercent": 68.7809628767453,
+    "selectedCleanupPercent": 34.8379043135138,
+    "times": {
+      "open": {
+        "command": 755.989218956,
+        "preparation": 139.605713795,
+        "probing": 453.59656924999996,
+        "cleanup": 150.04846182099993,
+        "checksAndDiff": 12.315425530000084,
+        "residual": 0.4230485599999838,
+        "stages": {
+          "workloadReadiness": 88.19750926,
+          "preflight": 0.2709850260000053,
+          "createProbePods": 14.778753099999989,
+          "probeReadinessAndPolicy": 36.358466409000016,
+          "probeWindow": 453.59656924999996,
+          "stabilityChecks": 12.22468225700004,
+          "cleanup": 150.04846182099993,
+          "oamAndDiff": 0.0907432730000437
+        }
+      },
+      "baseline": {
+        "command": 743.3562907539999,
+        "preparation": 69.841057708,
+        "probing": 510.79488265299995,
+        "cleanup": 150.70300929699988,
+        "checksAndDiff": 11.62436029200012,
+        "residual": 0.3929808039999898,
+        "stages": {
+          "workloadReadiness": 9.451599276000024,
+          "preflight": 0.2555780950000326,
+          "createProbePods": 17.211124743000028,
+          "probeReadinessAndPolicy": 42.92275559399991,
+          "probeWindow": 510.79488265299995,
+          "stabilityChecks": 11.53401259500015,
+          "cleanup": 150.70300929699988,
+          "oamAndDiff": 0.09034769699997014
+        }
+      },
+      "reference": {
+        "command": 789.6950631149998,
+        "preparation": 74.84873294000022,
+        "probing": 551.5442301829999,
+        "cleanup": 150.90832442300007,
+        "checksAndDiff": 12.137734823999835,
+        "residual": 0.25604074499983653,
+        "stages": {
+          "workloadReadiness": 6.023383221000131,
+          "preflight": 0.26867764200005695,
+          "createProbePods": 16.714871958000003,
+          "probeReadinessAndPolicy": 51.84180011900003,
+          "probeWindow": 551.5442301829999,
+          "stabilityChecks": 12.05024640900001,
+          "cleanup": 150.90832442300007,
+          "oamAndDiff": 0.08748841499982518
+        }
+      },
+      "selected": {
+        "command": 406.4958473810002,
+        "preparation": 80.60297290999961,
+        "probing": 172.18679797200002,
+        "cleanup": 141.61463434899997,
+        "checksAndDiff": 11.877401376000307,
+        "residual": 0.21404077400029564,
+        "stages": {
+          "workloadReadiness": 6.023654783999973,
+          "preflight": 0.24759147299982942,
+          "createProbePods": 15.794255193000026,
+          "probeReadinessAndPolicy": 58.53747145999978,
+          "probeWindow": 172.18679797200002,
+          "stabilityChecks": 11.855082691000007,
+          "cleanup": 141.61463434899997,
+          "oamAndDiff": 0.02231868500030032
+        }
+      },
+      "restore": {
+        "command": 723.6076220919999,
+        "preparation": 67.44679469399989,
+        "probing": 494.04884727299986,
+        "cleanup": 150.76710051700002,
+        "checksAndDiff": 11.106777515999966,
+        "residual": 0.23810209200019017,
+        "stages": {
+          "workloadReadiness": 5.523322832999838,
+          "preflight": 0.2381462130001637,
+          "createProbePods": 15.534501401999933,
+          "probeReadinessAndPolicy": 46.15082424599996,
+          "probeWindow": 494.04884727299986,
+          "stabilityChecks": 11.023068046999924,
+          "cleanup": 150.76710051700002,
+          "oamAndDiff": 0.08370946900004128
+        }
+      }
+    }
+  }
+]

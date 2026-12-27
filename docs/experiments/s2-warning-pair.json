@@ -1,0 +1,110 @@
+{
+  "single": {
+    "commit": "a097dc3cd8d5ad3f678f3b064717fb868f6982aa",
+    "started": 1797737095.8204017,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "commandOrder": [
+      "reported",
+      "cli"
+    ],
+    "drift": {
+      "client-beta-80": "under-permission",
+      "client-beta-81": "over-permission"
+    },
+    "incomplete": {
+      "seconds": 92.32123647399999,
+      "decision": {
+        "selectedExitCode": 3,
+        "confirmed": true,
+        "finalReport": "full/report.json",
+        "selectedPolicyScopeWarning": {
+          "onlyInCluster": [],
+          "onlyInManifest": [],
+          "changed": [
+            "npg-single-front/npg-single-two"
+          ]
+        },
+        "sameContext": true,
+        "exitCode": 1
+      },
+      "attempts": [
+        4,
+        9
+      ]
+    },
+    "complete": {
+      "seconds": 52.834649781999985,
+      "decision": {
+        "selectedExitCode": 1,
+        "confirmed": false,
+        "finalReport": "selected/report.json",
+        "exitCode": 1
+      },
+      "attempts": [
+        8
+      ]
+    }
+  },
+  "split": {
+    "commit": "a097dc3cd8d5ad3f678f3b064717fb868f6982aa",
+    "started": 1797737087.263491,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "commandOrder": [
+      "cli",
+      "reported"
+    ],
+    "drift": {
+      "client-beta-80": "under-permission",
+      "client-beta-81": "over-permission"
+    },
+    "incomplete": {
+      "seconds": 83.10849234599999,
+      "decision": {
+        "selectedExitCode": 3,
+        "confirmed": true,
+        "finalReport": "full/report.json",
+        "selectedPolicyScopeWarning": {
+          "onlyInCluster": [],
+          "onlyInManifest": [],
+          "changed": [
+            "npg-split-back/npg-split-two"
+          ]
+        },
+        "sameContext": true,
+        "exitCode": 1
+      },
+      "attempts": [
+        4,
+        9
+      ]
+    },
+    "complete": {
+      "seconds": 47.088150213999995,
+      "decision": {
+        "selectedExitCode": 1,
+        "confirmed": false,
+        "finalReport": "selected/report.json",
+        "exitCode": 1
+      },
+      "attempts": [
+        8
+      ]
+    }
+  }
+}

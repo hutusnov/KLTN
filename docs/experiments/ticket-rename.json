@@ -1,0 +1,197 @@
+{
+  "renamedRuntimeExecuted": false,
+  "measuredInventories": 16,
+  "staticRelations": 216,
+  "cases": {
+    "config": {
+      "sliceReplay": {
+        "selected": [
+          "r023",
+          "r162"
+        ],
+        "drift": {
+          "r023": "under-permission"
+        }
+      },
+      "fullStatic": {
+        "selected": [
+          "r023",
+          "r162"
+        ],
+        "drift": {
+          "r023": "under-permission"
+        }
+      }
+    },
+    "station": {
+      "sliceReplay": {
+        "selected": [
+          "r089",
+          "r199"
+        ],
+        "drift": {
+          "r199": "over-permission"
+        }
+      },
+      "fullStatic": {
+        "selected": [
+          "r089",
+          "r199"
+        ],
+        "drift": {
+          "r199": "over-permission"
+        }
+      }
+    },
+    "peer-mismatch": {
+      "sliceReplay": {
+        "selected": [
+          "r110",
+          "r150"
+        ],
+        "drift": {
+          "r110": "under-permission"
+        }
+      },
+      "fullStatic": {
+        "selected": [
+          "r110",
+          "r150"
+        ],
+        "drift": {
+          "r110": "under-permission"
+        }
+      }
+    },
+    "extra-peer": {
+      "sliceReplay": {
+        "selected": [
+          "r110",
+          "r150"
+        ],
+        "drift": {
+          "r150": "over-permission"
+        }
+      },
+      "fullStatic": {
+        "selected": [
+          "r110",
+          "r150"
+        ],
+        "drift": {
+          "r150": "over-permission"
+        }
+      }
+    },
+    "equivalent-peer": {
+      "sliceReplay": {
+        "selected": [
+          "r110",
+          "r150"
+        ],
+        "drift": {}
+      },
+      "fullStatic": {
+        "selected": [
+          "r110",
+          "r150"
+        ],
+        "drift": {}
+      }
+    },
+    "price-peer": {
+      "sliceReplay": {
+        "selected": [
+          "r003",
+          "r133",
+          "r191"
+        ],
+        "drift": {
+          "r003": "under-permission"
+        }
+      },
+      "fullStatic": {
+        "selected": [
+          "r003",
+          "r014",
+          "r133",
+          "r191"
+        ],
+        "drift": {
+          "r003": "under-permission",
+          "r014": "under-permission"
+        }
+      }
+    },
+    "train-extra": {
+      "sliceReplay": {
+        "selected": [
+          "r005",
+          "r141",
+          "r205"
+        ],
+        "drift": {
+          "r205": "over-permission"
+        }
+      },
+      "fullStatic": {
+        "selected": [
+          "r005",
+          "r017",
+          "r102",
+          "r108",
+          "r141",
+          "r205"
+        ],
+        "drift": {
+          "r205": "over-permission"
+        }
+      }
+    },
+    "price-equivalent": {
+      "sliceReplay": {
+        "selected": [
+          "r003",
+          "r133",
+          "r191"
+        ],
+        "drift": {}
+      },
+      "fullStatic": {
+        "selected": [
+          "r003",
+          "r014",
+          "r133",
+          "r191"
+        ],
+        "drift": {}
+      }
+    },
+    "price-wide": {
+      "sliceReplay": {
+        "selected": [
+          "r003",
+          "r014",
+          "r133",
+          "r191"
+        ],
+        "drift": {
+          "r003": "under-permission",
+          "r014": "under-permission"
+        }
+      },
+      "fullStatic": {
+        "selected": [
+          "r003",
+          "r014",
+          "r133",
+          "r191"
+        ],
+        "drift": {
+          "r003": "under-permission",
+          "r014": "under-permission"
+        }
+      }
+    }
+  }
+}

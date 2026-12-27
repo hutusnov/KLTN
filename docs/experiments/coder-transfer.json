@@ -1,0 +1,172 @@
+{
+  "run": {
+    "model": "qwen2.5-coder:1.5b",
+    "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+    "server": {
+      "version": "0.40.16"
+    },
+    "started": 1798162361.8806102,
+    "commit": "755ccb233d5ca461a784f75a595de51d40dfe442"
+  },
+  "cases": {
+    "port-union": {
+      "response": "57039b8c4ccee3988093d5c8234ced1e283e4595ef1def461157fd521a5b160a",
+      "passed": false,
+      "prompt": 2215,
+      "generated": 242,
+      "runtimeVerified": null,
+      "lost": [
+        "publisher-journal-8112"
+      ],
+      "unwanted": [],
+      "snapshot": {
+        "status": "rejected",
+        "target": "reader-journal-8112",
+        "unresolved": false,
+        "remainingAlerts": [],
+        "resolvedAlerts": [
+          "reader-journal-8112"
+        ],
+        "newAlerts": [
+          "publisher-journal-8112"
+        ],
+        "runId": "7f5a929cb6fd49d382b2695b99299e91",
+        "policySnapshotSha256": "bcd55cd4dda5ae3fc22747bc3d38762e0edd0b8a928e1e65b0035801c89d90c9",
+        "afterSha256": "c50cccf90858eca01ba013e8b913675eb99d2f595bb78aaeeab3ca13584fd908",
+        "oamSha256": "e470f100568729d8a1906cab53dc2fe1bdc908800ccd98596fe860471ec44c00",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "c50cccf90858eca01ba013e8b913675eb99d2f595bb78aaeeab3ca13584fd908",
+      "predictedDrift": {
+        "publisher-journal-8112": "deny"
+      },
+      "seconds": 79.96799999999348,
+      "request": "176f9a77b202fd9c16ded63a183fbd0cac09751c8b2149369b108d6a073baca1",
+      "payload": "0cdd2a717b8d2dcabc2c274f009d179fce73d1f3fe7e0e516694f39d1b6390bb"
+    },
+    "peer-intersection": {
+      "response": "7a205308e399e17fdaf6ac600154509eeac9931febc8e0a1eab869a8283dae92",
+      "passed": false,
+      "prompt": 2244,
+      "generated": 271,
+      "runtimeVerified": null,
+      "lost": [
+        "archiver-vault-8112"
+      ],
+      "unwanted": [],
+      "snapshot": {
+        "status": "rejected",
+        "target": "publisher-vault-8112",
+        "unresolved": true,
+        "remainingAlerts": [
+          "publisher-vault-8112"
+        ],
+        "resolvedAlerts": [],
+        "newAlerts": [
+          "archiver-vault-8112"
+        ],
+        "runId": "7c0e1bd559cf4d5daf95a0c6c4fbef34",
+        "policySnapshotSha256": "aa1188f4d2902ce83ce65328bbf9706d4f80d6a9331ce37cac8c44e6d815dc0e",
+        "afterSha256": "174283b01087aee909d978d76a0ded7240edd26af64b4f248e5992d2838c92e8",
+        "oamSha256": "06f00241238c1d13dad331101c57a9ee60e487a4d7f228786660a4157f74dfb6",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "174283b01087aee909d978d76a0ded7240edd26af64b4f248e5992d2838c92e8",
+      "predictedDrift": {
+        "publisher-vault-8112": "deny",
+        "archiver-vault-8112": "deny"
+      },
+      "seconds": 11.35899999999674,
+      "request": "c91c255cc09fcb6f84dffbbe4263355e2ef32262589bb737e37e345b524e280c",
+      "payload": "b948a5af0b99de413d78cec59a76a6406afccb052c5200aebc6978300ff57b51"
+    },
+    "extra-peer": {
+      "response": "da92a43bea2dbd4e7f6bdeca02e302478cde15e31f2fdf0260febd76a5700784",
+      "passed": false,
+      "prompt": 1870,
+      "generated": 371,
+      "runtimeVerified": null,
+      "lost": [
+        "link-02",
+        "link-05",
+        "link-06",
+        "link-07"
+      ],
+      "unwanted": [
+        "link-09"
+      ],
+      "snapshot": {
+        "status": "rejected",
+        "target": "link-08",
+        "unresolved": false,
+        "remainingAlerts": [],
+        "resolvedAlerts": [
+          "link-08"
+        ],
+        "newAlerts": [
+          "link-02",
+          "link-05",
+          "link-06",
+          "link-07",
+          "link-09"
+        ],
+        "runId": "a42a30d14b6348ad8cf9b750fb5a35d5",
+        "policySnapshotSha256": "d920bdd70e4b1508048bf1868cb28bb3ca8405392760b35f48190bb60915d0c6",
+        "afterSha256": "46a2a480cfe4bb3f77d16e3b3624c01aea2a1d7140e80431bdb235dda59978dc",
+        "oamSha256": "1e2d5c7965ad5c1cbeae4cee14f00f87b332b05634efe25605e00c5d89efbba4",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "46a2a480cfe4bb3f77d16e3b3624c01aea2a1d7140e80431bdb235dda59978dc",
+      "predictedDrift": {
+        "link-02": "deny",
+        "link-05": "deny",
+        "link-06": "deny",
+        "link-07": "deny",
+        "link-09": "allow"
+      },
+      "seconds": 13.921999999991385,
+      "request": "67e64be1756c194a1c9f8de60a0a69ea9d04f42e112b46394c1d7bfb1b141b23",
+      "payload": "0018ff070a7309bfb8bcf931b0afcfe16149a1e34760fcdf8bcae56ce27b91de"
+    },
+    "lost-port": {
+      "response": "c323e7c031ab23bf914f12c8a4cd2f254b3e4debaff9c093e750ef7f875c3293",
+      "passed": false,
+      "prompt": 1843,
+      "generated": 332,
+      "runtimeVerified": null,
+      "lost": [
+        "link-05"
+      ],
+      "unwanted": [],
+      "snapshot": {
+        "status": "rejected",
+        "target": "link-06",
+        "unresolved": true,
+        "remainingAlerts": [
+          "link-06"
+        ],
+        "resolvedAlerts": [],
+        "newAlerts": [
+          "link-05"
+        ],
+        "runId": "c4d2a8b39646450eafaac27870d44aad",
+        "policySnapshotSha256": "2a6b826ecbc09cb7df5504d01f9241d6db7a0afcd5ac3d451c8f02175693e205",
+        "afterSha256": "d3cbb3a86c4874cf0ac5608ac7c6738f9fe55dc183523b858046bcda341f9bf9",
+        "oamSha256": "82a217bf5412e533dd114f8d592735e8b0d98ffee177c67fb67d37e607bbd84b",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "d3cbb3a86c4874cf0ac5608ac7c6738f9fe55dc183523b858046bcda341f9bf9",
+      "predictedDrift": {
+        "link-05": "deny",
+        "link-06": "deny"
+      },
+      "seconds": 11.98399999999674,
+      "request": "ecbf349e0b91d1a855cf11753870f373ee12b2a04ca23579ef4092a324b039b7",
+      "payload": "ae538fa7bd219608491b70d327a91982a0cad18b9235e24488af4b1be18bcb41"
+    }
+  }
+}

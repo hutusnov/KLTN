@@ -1,0 +1,64 @@
+{
+  "run": 50571107167,
+  "commit": "667cccf4db62cbab8b2bccf2d62868f0b813a955",
+  "artifactSHA256": "5b5a4b9cf29f0d6c7142c9929458739b368ed85635673d97e6d83b56007c1bde",
+  "files": {
+    "netpolguard-0.1.0-py3-none-any.whl": "920227b1761961683a2f4c2730bd7c59f738ddd59257d60eaaa8cb5e32874558",
+    "netpolguard-linux-amd64.tar.gz": "10d64457b8f966c461ef7c84ccf61f94764d913b072847b7dc81d360e20e88ae",
+    "checks.txt": "d21d0ae5e19c6a3e181f873fe317f9c9ecb5f638eedb4e4ef226721b2f7a9316",
+    "commit.txt": "2f14a74c587c6193c5fcc6b65d3db5429fc68f09f49a25625309476b894f0c0a",
+    "image.txt": "6dc76fd2d602bd742a016515525886f184f9d969704b53325a3bed44f8f5f10c"
+  },
+  "image": "sha256:d34a43d92b256c5894643175957679828f3281f3ee50408bcee3963df07a2961 250735768 65532:65532 amd64",
+  "runtimeExecuted": false,
+  "offline": [
+    {
+      "case": "match",
+      "exitCode": 0,
+      "summary": {
+        "attemptCount": 4,
+        "coverage": 1.0,
+        "fullyObservedRelations": 2,
+        "inconclusive": 0,
+        "match": 2,
+        "over-permission": 0,
+        "plannedProbes": 2,
+        "totalRelations": 2,
+        "under-permission": 0,
+        "untested": 0
+      }
+    },
+    {
+      "case": "over-permission",
+      "exitCode": 1,
+      "summary": {
+        "attemptCount": 4,
+        "coverage": 1.0,
+        "fullyObservedRelations": 2,
+        "inconclusive": 0,
+        "match": 1,
+        "over-permission": 1,
+        "plannedProbes": 2,
+        "totalRelations": 2,
+        "under-permission": 0,
+        "untested": 0
+      }
+    },
+    {
+      "case": "under-permission",
+      "exitCode": 1,
+      "summary": {
+        "attemptCount": 4,
+        "coverage": 1.0,
+        "fullyObservedRelations": 2,
+        "inconclusive": 0,
+        "match": 1,
+        "over-permission": 0,
+        "plannedProbes": 2,
+        "totalRelations": 2,
+        "under-permission": 1,
+        "untested": 0
+      }
+    }
+  ]
+}

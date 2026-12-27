@@ -58,7 +58,13 @@ nodes:
   - role: control-plane
     image: kindest/node:v1.33.0@sha256:02f73d6ae3f11ad5d543f16736a2cb2a63a300ad60e81dac22099b0b04784a4e
 EOF
+# Use one host's monotonic clock across all cluster setup commands.
+cluster_tick() {
+  python3 -c 'import time; print(time.monotonic_ns())'
+}
+cluster_start=$(cluster_tick)
 kind create cluster --name netpolguard-aws --config kind.yaml --kubeconfig "$KUBECONFIG"
+kind_end=$(cluster_tick)
 helm repo add cilium https://helm.cilium.io/
 helm repo update
 helm upgrade --install cilium cilium/cilium --version 1.18.3 \
@@ -66,6 +72,9 @@ helm upgrade --install cilium cilium/cilium --version 1.18.3 \
   --set ipam.mode=kubernetes --set kubeProxyReplacement=false \
   --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
 kubectl --context kind-netpolguard-aws wait --for=condition=Ready node --all --timeout=180s
+ready_end=$(cluster_tick)
+printf '{"startNs":%s,"kindEndNs":%s,"readyEndNs":%s}\n' \
+  "$cluster_start" "$kind_end" "$ready_end" > /var/log/netpolguard/cluster-timing.json
 kubectl --context kind-netpolguard-aws get nodes -o json > /var/log/netpolguard/nodes.json
 kubectl --context kind-netpolguard-aws version -o json > /var/log/netpolguard/kubernetes-version.json
 helm list -A -o json > /var/log/netpolguard/helm-releases.json

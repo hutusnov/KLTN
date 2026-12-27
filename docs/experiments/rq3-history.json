@@ -1,0 +1,456 @@
+{
+  "independentEvaluation": false,
+  "runtimeExecutedByAudit": false,
+  "identicalPolicyByCase": {
+    "blocked": false,
+    "open": true
+  },
+  "runs": [
+    {
+      "case": "blocked",
+      "method": "rule-based",
+      "startedAt": "2026-11-17T07:41:28.382674+00:00",
+      "verificationSeconds": 495.166,
+      "relations": 3,
+      "observations": {
+        "before": {
+          "oamSha256": "a66032fdb8ecb7e84291f7c49cceb72d79025f68e3dd17b21483195f822cbbdc",
+          "attempts": 18,
+          "matches": 2,
+          "drift": {
+            "frontend-to-api": "under-permission"
+          },
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "after": {
+          "oamSha256": "ba031009f1c5607732e97b067932dc947a7d1b4a2db1bc4027899ea96b7df699",
+          "attempts": 18,
+          "matches": 3,
+          "drift": {},
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        }
+      },
+      "sampleSpanSeconds": {
+        "before": 224.739,
+        "after": 208.063
+      },
+      "target": {
+        "frontend-to-api": "under-permission"
+      },
+      "apiAccepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "restoredPolicy": true,
+      "rollbackProbed": false,
+      "humanReviewRequired": true,
+      "bindings": {
+        "beforeSha256": "7394368c46acdc10aa54f3ac0565084d793648643f17c46bec0781799e487d19",
+        "afterSha256": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "oamSha256": "9b9de2beed2ad61f02d5cade73c7fd5246ae8df24cc86f8a334b908fa23e29e0"
+      }
+    },
+    {
+      "case": "blocked",
+      "method": "model-import",
+      "startedAt": "2026-11-20T02:24:28.337784+00:00",
+      "verificationSeconds": 437.83,
+      "relations": 3,
+      "observations": {
+        "before": {
+          "oamSha256": "94736d75b8ed478531b70ab8dd50a5fd5482cd444eed74a20d4cec9fbb321e7b",
+          "attempts": 18,
+          "matches": 2,
+          "drift": {
+            "frontend-to-api": "under-permission"
+          },
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "after": {
+          "oamSha256": "8c4cc26e21f196b395ceb90e809497bfbdc01661b801bebeac8d3212db5cc16f",
+          "attempts": 18,
+          "matches": 3,
+          "drift": {},
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        }
+      },
+      "sampleSpanSeconds": {
+        "before": 200.052,
+        "after": 180.976
+      },
+      "target": {
+        "frontend-to-api": "under-permission"
+      },
+      "apiAccepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "restoredPolicy": true,
+      "rollbackProbed": false,
+      "humanReviewRequired": true,
+      "bindings": {
+        "beforeSha256": "7394368c46acdc10aa54f3ac0565084d793648643f17c46bec0781799e487d19",
+        "afterSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "oamSha256": "a66032fdb8ecb7e84291f7c49cceb72d79025f68e3dd17b21483195f822cbbdc"
+      },
+      "generation": {
+        "requestedModel": "qwen3:4b",
+        "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "wallSeconds": 19.968,
+        "apiFeeUsd": 0,
+        "totalCostUsd": null,
+        "retryCount": 0
+      }
+    },
+    {
+      "case": "open",
+      "method": "rule-based",
+      "startedAt": "2026-11-17T07:53:31.106173+00:00",
+      "verificationSeconds": 468.102,
+      "relations": 3,
+      "observations": {
+        "before": {
+          "oamSha256": "0c82cbbca9d5ca474d680179d8d8b7f4235cf9930402a3a7f35c685fb54722bf",
+          "attempts": 18,
+          "matches": 2,
+          "drift": {
+            "outsider-to-api": "over-permission"
+          },
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "after": {
+          "oamSha256": "223d25e5a99c1b4f11d79623f2d8cd9d7ea0e7e5bcd037d33c829f037ecbe356",
+          "attempts": 18,
+          "matches": 3,
+          "drift": {},
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        }
+      },
+      "sampleSpanSeconds": {
+        "before": 198.359,
+        "after": 205.738
+      },
+      "target": {
+        "outsider-to-api": "over-permission"
+      },
+      "apiAccepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "restoredPolicy": true,
+      "rollbackProbed": false,
+      "humanReviewRequired": true,
+      "bindings": {
+        "beforeSha256": "a172edc329716e297e0e6272255aaad79e8226d9cda4b6d17db7c15de96e495f",
+        "afterSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "oamSha256": "4375d85d338fdf877ef2689eebb47c0ece2002db6aacceccc1aa10d351a5c6ff"
+      }
+    },
+    {
+      "case": "open",
+      "method": "model-import",
+      "startedAt": "2026-11-20T02:31:46.371468+00:00",
+      "verificationSeconds": 416.664,
+      "relations": 3,
+      "observations": {
+        "before": {
+          "oamSha256": "7b82159cb4911319d471719025fb6b7f1ef475f004181a0188b39db0de108496",
+          "attempts": 18,
+          "matches": 2,
+          "drift": {
+            "outsider-to-api": "over-permission"
+          },
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "after": {
+          "oamSha256": "54703ba7aee37357398b97a810760114f269d3b9070650a6d51967bb5cb3b9fa",
+          "attempts": 18,
+          "matches": 3,
+          "drift": {},
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        }
+      },
+      "sampleSpanSeconds": {
+        "before": 175.413,
+        "after": 183.59
+      },
+      "target": {
+        "outsider-to-api": "over-permission"
+      },
+      "apiAccepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "restoredPolicy": true,
+      "rollbackProbed": false,
+      "humanReviewRequired": true,
+      "bindings": {
+        "beforeSha256": "a172edc329716e297e0e6272255aaad79e8226d9cda4b6d17db7c15de96e495f",
+        "afterSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "oamSha256": "0c82cbbca9d5ca474d680179d8d8b7f4235cf9930402a3a7f35c685fb54722bf"
+      },
+      "generation": {
+        "requestedModel": "qwen3:4b",
+        "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "wallSeconds": 18.281,
+        "apiFeeUsd": 0,
+        "totalCostUsd": null,
+        "retryCount": 0
+      }
+    },
+    {
+      "case": "teastore",
+      "method": "rule-based",
+      "startedAt": "2026-12-12T05:14:13.795363+00:00",
+      "verificationSeconds": 950.538,
+      "relations": 21,
+      "observations": {
+        "before": {
+          "oamSha256": "00173a8ab2a7bd028d20ae1791749cc8f401d3504987bdefa3c67c02f7823bec",
+          "attempts": 63,
+          "matches": 20,
+          "drift": {
+            "r010": "under-permission"
+          },
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "after": {
+          "oamSha256": "1f5106c2e4fd80d091f36044674fad246b21d9f22ad18a6ff7ad0ca307868bb6",
+          "attempts": 63,
+          "matches": 21,
+          "drift": {},
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "restored": {
+          "oamSha256": "f1cab036abc48bbb0fb6bec5b512a7947740b9ba1fe1c27042d3871b6ebbd8ec",
+          "attempts": 63,
+          "matches": 20,
+          "drift": {
+            "r010": "under-permission"
+          },
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "baseline": {
+          "oamSha256": "613c3cf761c31a0cee1a9127c62590983f657757ee5ae3656daedd7a94dd65f3",
+          "attempts": 21,
+          "matches": 21,
+          "drift": {},
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "fault": {
+          "oamSha256": "20206788a1181860671127c02d93beefe45ead784cef92f73304874eca475ab0",
+          "attempts": 21,
+          "matches": 20,
+          "drift": {
+            "r010": "under-permission"
+          },
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "clean": {
+          "oamSha256": "6929033a42925fd02b30b02613788c8695e22939f08ecf5be78001e8fa632a3a",
+          "attempts": 21,
+          "matches": 21,
+          "drift": {},
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        }
+      },
+      "sampleSpanSeconds": {
+        "before": 279.791,
+        "after": 273.863,
+        "restored": 280.115
+      },
+      "target": {
+        "r010": "under-permission"
+      },
+      "apiAccepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "restoredPolicy": true,
+      "rollbackProbed": true,
+      "humanReviewRequired": true,
+      "bindings": {
+        "beforeSha256": "3269e5140b3ebe6e27ef29650ede51911a731942cfdf59f30fce40d384750df4",
+        "afterSha256": "cb559b1c28814632aad046ae4a02a39e62800e9c76f1fabe2b7ce8367c28fc6c",
+        "tamSha256": "dff973e94ea780d6f345dbabf38b153bf4504ff574578113ce8ba0aade103fe0",
+        "oamSha256": "20206788a1181860671127c02d93beefe45ead784cef92f73304874eca475ab0"
+      }
+    },
+    {
+      "case": "online-boutique",
+      "method": "rule-based",
+      "startedAt": "2026-12-12T05:30:04.617592+00:00",
+      "verificationSeconds": 1212.295,
+      "relations": 27,
+      "observations": {
+        "before": {
+          "oamSha256": "0e177ea173b6d12a2c82058d7226a2ca85686d37bda5efb29c488d690ae3690b",
+          "attempts": 81,
+          "matches": 26,
+          "drift": {
+            "r017": "over-permission"
+          },
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "after": {
+          "oamSha256": "624453a4c786934318736292d32ee80d7fd5f58f9cab08041eb4907b77500ca1",
+          "attempts": 81,
+          "matches": 27,
+          "drift": {},
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "restored": {
+          "oamSha256": "d14cbef1654996c8a61c8d2917ed54dd71e482f1e59027875babb901c29e0400",
+          "attempts": 81,
+          "matches": 26,
+          "drift": {
+            "r017": "over-permission"
+          },
+          "config": {
+            "attempts": 3,
+            "timeoutSeconds": 2,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "baseline": {
+          "oamSha256": "48b5acb2c1b596cd4ba8cd1a745e36e3b83d1c28575475a8fab4c011af4ae363",
+          "attempts": 27,
+          "matches": 27,
+          "drift": {},
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "fault": {
+          "oamSha256": "72a82c87e6442b38667b345812e713abf00a5b5b363cf703e9088fd5283c5bd9",
+          "attempts": 27,
+          "matches": 26,
+          "drift": {
+            "r017": "over-permission"
+          },
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        },
+        "clean": {
+          "oamSha256": "02378e9748f2635423bf9e46d0076979acc4bc24f0202142424b840f4016d646",
+          "attempts": 27,
+          "matches": 27,
+          "drift": {},
+          "config": {
+            "attempts": 1,
+            "timeoutSeconds": 1.0,
+            "retryIntervalSeconds": 1,
+            "settleSeconds": 0
+          }
+        }
+      },
+      "sampleSpanSeconds": {
+        "before": 358.206,
+        "after": 365.053,
+        "restored": 358.88
+      },
+      "target": {
+        "r017": "over-permission"
+      },
+      "apiAccepted": true,
+      "fixed": true,
+      "newDrift": [],
+      "restoredPolicy": true,
+      "rollbackProbed": true,
+      "humanReviewRequired": true,
+      "bindings": {
+        "beforeSha256": "96573b33053e93e027793e4939c4024b79fecb2c4c7606caf6a58c960b3c5a02",
+        "afterSha256": "61ccf201974009169f8d3b6b84593810386b7d057b08667a3760576c0b0d20d2",
+        "tamSha256": "867eadff79f17765771a1fea975e50260cccf8f22dcd59a20b8f62db315f374c",
+        "oamSha256": "72a82c87e6442b38667b345812e713abf00a5b5b363cf703e9088fd5283c5bd9"
+      }
+    }
+  ]
+}

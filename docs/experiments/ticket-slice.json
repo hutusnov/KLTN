@@ -1,0 +1,146 @@
+{
+  "config": {
+    "commit": "6e1045d2d9858d5e6140d0740b18c46ad662f948",
+    "case": "config",
+    "started": 1797682495.2962666,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 116.16939205799997,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "baseline": {
+        "seconds": 38.96214993399997,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "reference": {
+        "seconds": 40.154425844,
+        "exitCode": 1,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "selected": {
+        "seconds": 25.010339155999986,
+        "exitCode": 1,
+        "attempts": 2,
+        "probePods": 3
+      },
+      "restore": {
+        "seconds": 39.075351515999955,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      }
+    },
+    "selected": [
+      "r023",
+      "r162"
+    ],
+    "comparison": {
+      "fullAttempts": 6,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r023": "under-permission"
+      },
+      "selectedDrift": {
+        "r023": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r089",
+        "r163",
+        "r199",
+        "r200"
+      ],
+      "sameDirectionRecall": 1.0
+    }
+  },
+  "station": {
+    "commit": "6e1045d2d9858d5e6140d0740b18c46ad662f948",
+    "case": "station",
+    "started": 1797682495.371607,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 112.74906996499996,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "baseline": {
+        "seconds": 39.05185308200004,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "reference": {
+        "seconds": 37.09094738199997,
+        "exitCode": 1,
+        "attempts": 6,
+        "probePods": 4
+      },
+      "selected": {
+        "seconds": 23.047543424000025,
+        "exitCode": 1,
+        "attempts": 2,
+        "probePods": 3
+      },
+      "restore": {
+        "seconds": 39.15458037899998,
+        "exitCode": 0,
+        "attempts": 6,
+        "probePods": 4
+      }
+    },
+    "selected": [
+      "r089",
+      "r199"
+    ],
+    "comparison": {
+      "fullAttempts": 6,
+      "selectedAttempts": 2,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r199": "over-permission"
+      },
+      "selectedDrift": {
+        "r199": "over-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r023",
+        "r162",
+        "r163",
+        "r200"
+      ],
+      "sameDirectionRecall": 1.0
+    }
+  }
+}

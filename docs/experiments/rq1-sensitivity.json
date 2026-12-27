@@ -1,0 +1,535 @@
+{
+  "runtimeExecuted": false,
+  "simulations": [
+    {
+      "variant": "qualifiedTimeout",
+      "counts": {
+        "under-permission": 36
+      }
+    },
+    {
+      "variant": "listenerFailed",
+      "counts": {
+        "inconclusive": 36
+      }
+    },
+    {
+      "variant": "networkControlFailed",
+      "counts": {
+        "inconclusive": 36
+      }
+    },
+    {
+      "variant": "connectionRefused",
+      "counts": {
+        "inconclusive": 36
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "missing-rule",
+      "runId": "run-859ee14ca09547b3a5d803083330af41",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "missing-rule",
+      "runId": "run-60aac6a8551d43328eb094e15dfcfa75",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "target-mismatch",
+      "runId": "run-10762a24f9e54b36b5cf3b01e8486a92",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "target-mismatch",
+      "runId": "run-cf2d2d1416fa4f46a6e83dd4d84cbca3",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "target-mismatch",
+      "runId": "run-417821151af54f709e7ba2f91bb28b54",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "target-mismatch",
+      "runId": "run-3a1cce365acf44e3a814ed84c4978138",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "protocol-mismatch",
+      "runId": "run-cf97b16b228a464890b4cb90fe26d4ba",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "protocol-mismatch",
+      "runId": "run-90391f64c7014ba6b981c81e33334591",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "missing-app-policy",
+      "runId": "run-dd95f7736199480faae264ea97b05d07",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "missing-app-policy",
+      "runId": "run-24e17e6dae8b4892b91b085814142c93",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "extra-open-rule",
+      "runId": "run-3e110c16a97146bf9be4b94820b20b32",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "extra-open-rule",
+      "runId": "run-436103ffd4744ab18a9021d2dd481b26",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "extra-peer",
+      "runId": "run-ec80d95800f64819a9e6d62dcb6c2965",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "extra-peer",
+      "runId": "run-829f00b4588b4c92b86db5c962acdde9",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "peer-mismatch",
+      "runId": "run-23db8fd4813f4bcd97177f8d59bac44a",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "peer-mismatch",
+      "runId": "run-8341c2b4a5574c6e8cf49fd0e229853b",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "protocol-mismatch",
+      "runId": "run-badce0e827464370ae25d1a78003ac94",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "protocol-mismatch",
+      "runId": "run-d24638897fae4a3c8f4182f46d37d0c5",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "port-mismatch",
+      "runId": "run-020dfe0443444602a7f1649aaec6b129",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "port-mismatch",
+      "runId": "run-d237e061d773424bacb44d1e53f15e3b",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "equivalent-peer",
+      "runId": "run-88e68842eefb41d592ae55ce7a36d8a6",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "equivalent-peer",
+      "runId": "run-5fd7942aad2f436fb9cfad7b2ec63954",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "missing-rule",
+      "runId": "run-464eb78586634a14b3c6baf7a63d2932",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "missing-rule",
+      "runId": "run-538d839ea9564b8aaeccfa93268412a9",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "extra-peer",
+      "runId": "run-fbe35d73a9274f6bb75d583a02b67569",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "extra-peer",
+      "runId": "run-a6fd2eb5c94743c897ced1ef50346e09",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "port-mismatch",
+      "runId": "run-c12b727196784e7fb31adb528e7d45be",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "port-mismatch",
+      "runId": "run-ce72ab2322164eb2b4c02c3a6509c079",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "peer-mismatch",
+      "runId": "run-28641a284b614d3b9556e09ecdaa8e6a",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "peer-mismatch",
+      "runId": "run-243fce3aa803491c8bcd8b863d3599c6",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "teastore",
+      "case": "extra-open-rule",
+      "runId": "run-839175e635d94c9d938a06e2fe6f10ed",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "teastore",
+      "case": "extra-open-rule",
+      "runId": "run-0bc4f0425c4f4fbcbfe7aaf39cc6990b",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "missing-app-policy",
+      "runId": "run-ded6d9c6093f4d94b1501106449a56bd",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "missing-app-policy",
+      "runId": "run-1db1bec3cf584bc1b85f0f433fb78e40",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "teastore",
+      "changed": "online-boutique",
+      "case": "equivalent-peer",
+      "runId": "run-8dd059c5fe4344e09a42a2db2cf9db3c",
+      "relation": "r001",
+      "probes": 4,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    },
+    {
+      "app": "online-boutique",
+      "changed": "online-boutique",
+      "case": "equivalent-peer",
+      "runId": "run-619e66ea680b487ea932539cd392586f",
+      "relation": "r001",
+      "probes": 1,
+      "outcomes": {
+        "qualifiedTimeout": "under-permission",
+        "listenerFailed": "inconclusive",
+        "networkControlFailed": "inconclusive",
+        "connectionRefused": "inconclusive"
+      }
+    }
+  ]
+}

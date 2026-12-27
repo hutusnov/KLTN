@@ -1,0 +1,287 @@
+[
+  {
+    "commit": "321dd2ff9ac56a8a1262a39d0089f603ded350d5",
+    "case": "scale-10",
+    "first": "reference",
+    "started": 1797862566.2366576,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 198.16488868800002,
+        "exitCode": 0,
+        "attempts": 29,
+        "probePods": 10
+      },
+      "baseline": {
+        "seconds": 120.77537628600004,
+        "exitCode": 0,
+        "attempts": 29,
+        "probePods": 10
+      },
+      "reference": {
+        "seconds": 128.25903424999996,
+        "exitCode": 1,
+        "attempts": 29,
+        "probePods": 10
+      },
+      "selected": {
+        "seconds": 58.25076445700006,
+        "exitCode": 1,
+        "attempts": 6,
+        "probePods": 7
+      },
+      "restore": {
+        "seconds": 124.1723143769999,
+        "exitCode": 0,
+        "attempts": 29,
+        "probePods": 10
+      }
+    },
+    "selected": [
+      "r110",
+      "r150"
+    ],
+    "comparison": {
+      "fullAttempts": 29,
+      "selectedAttempts": 6,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r110": "under-permission"
+      },
+      "selectedDrift": {
+        "r110": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r004",
+        "r023",
+        "r089",
+        "r120",
+        "r138",
+        "r162",
+        "r163",
+        "r199",
+        "r200",
+        "r211"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "archive": "NetPolGuard-ticket-scale-10-50819665247-1.zip",
+    "sha256": "bca4c5ef16e2592318edc0a1a617e5dc3b9b63e173e918d7f3aed23d4879549b",
+    "applicationPods": 10,
+    "dashboardReplicas": 5,
+    "helperPods": 3,
+    "systemPods": 12,
+    "allocatable": {
+      "cpu": "2",
+      "ephemeral-storage": "75085112Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "8122960Ki",
+      "pods": "110"
+    },
+    "savingPercent": 54.58349986991261
+  },
+  {
+    "commit": "321dd2ff9ac56a8a1262a39d0089f603ded350d5",
+    "case": "scale-25",
+    "first": "reference",
+    "started": 1797862567.663029,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 448.98981784000006,
+        "exitCode": 0,
+        "attempts": 89,
+        "probePods": 25
+      },
+      "baseline": {
+        "seconds": 378.305649679,
+        "exitCode": 0,
+        "attempts": 89,
+        "probePods": 25
+      },
+      "reference": {
+        "seconds": 399.85104445699994,
+        "exitCode": 1,
+        "attempts": 89,
+        "probePods": 25
+      },
+      "selected": {
+        "seconds": 193.23932200700006,
+        "exitCode": 1,
+        "attempts": 21,
+        "probePods": 22
+      },
+      "restore": {
+        "seconds": 379.6072258859999,
+        "exitCode": 0,
+        "attempts": 89,
+        "probePods": 25
+      }
+    },
+    "selected": [
+      "r110",
+      "r150"
+    ],
+    "comparison": {
+      "fullAttempts": 89,
+      "selectedAttempts": 21,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r110": "under-permission"
+      },
+      "selectedDrift": {
+        "r110": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r004",
+        "r023",
+        "r089",
+        "r120",
+        "r138",
+        "r162",
+        "r163",
+        "r199",
+        "r200",
+        "r211"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "archive": "NetPolGuard-ticket-scale-25-50819665247-1.zip",
+    "sha256": "b3c02bb6084e089eea60e7b14ecb48500e96b05812c5972a5b16f0086ebf4c06",
+    "applicationPods": 25,
+    "dashboardReplicas": 20,
+    "helperPods": 3,
+    "systemPods": 12,
+    "allocatable": {
+      "cpu": "2",
+      "ephemeral-storage": "75085112Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "8121948Ki",
+      "pods": "110"
+    },
+    "savingPercent": 51.672172753876346
+  },
+  {
+    "commit": "1ff3023c3bda16883da700272ef7d220788a6ca9",
+    "case": "scale-50",
+    "first": "reference",
+    "started": 1797864565.9560611,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "kubernetes": "v1.33.0",
+    "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+    "stages": {
+      "open": {
+        "seconds": 755.989218956,
+        "exitCode": 0,
+        "attempts": 189,
+        "probePods": 50
+      },
+      "baseline": {
+        "seconds": 743.3562907539999,
+        "exitCode": 0,
+        "attempts": 189,
+        "probePods": 50
+      },
+      "reference": {
+        "seconds": 789.6950631149998,
+        "exitCode": 1,
+        "attempts": 189,
+        "probePods": 50
+      },
+      "selected": {
+        "seconds": 406.4958473810002,
+        "exitCode": 1,
+        "attempts": 46,
+        "probePods": 47
+      },
+      "restore": {
+        "seconds": 723.6076220919999,
+        "exitCode": 0,
+        "attempts": 189,
+        "probePods": 50
+      }
+    },
+    "selected": [
+      "r110",
+      "r150"
+    ],
+    "comparison": {
+      "fullAttempts": 189,
+      "selectedAttempts": 46,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "r110": "under-permission"
+      },
+      "selectedDrift": {
+        "r110": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "r001",
+        "r004",
+        "r023",
+        "r089",
+        "r120",
+        "r138",
+        "r162",
+        "r163",
+        "r199",
+        "r200",
+        "r211"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "archive": "NetPolGuard-ticket-scale-50-50826126451-1.zip",
+    "sha256": "215e716f1d401fd36aebaf638ff91655f0dd5747781fb924d2b04dff1116cc33",
+    "applicationPods": 50,
+    "dashboardReplicas": 45,
+    "helperPods": 3,
+    "systemPods": 12,
+    "allocatable": {
+      "cpu": "2",
+      "ephemeral-storage": "75085112Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "8122952Ki",
+      "pods": "130"
+    },
+    "savingPercent": 48.52496028308031
+  }
+]

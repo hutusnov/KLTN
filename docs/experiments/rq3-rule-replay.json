@@ -1,0 +1,193 @@
+{
+  "profile": "small",
+  "round": 1,
+  "runtimePatchVerified": false,
+  "modelExecuted": false,
+  "targetPolicyKnown": true,
+  "excluded": [
+    "teastore/r008"
+  ],
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "cases": [
+    {
+      "case": "teastore/missing-rule",
+      "observed": {
+        "teastore/r010": "under-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "0ce28a037b7ef5ff265c271a85ccfc2910a065c21a4dd4aaa1c15aa26bdf1cd4",
+      "changedWorkloadPairs": 5,
+      "afterSha256": "bf7b24f3fdfa74d1add72e7d09f3a836231abcb4c1ca3ae24ac43b80d6b01e65",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "online-boutique/target-mismatch",
+      "observed": {
+        "online-boutique/r008": "under-permission"
+      },
+      "status": "selector-mismatch",
+      "oamSha256": "79efda5992f4de3e3eaab43a122938ac71bd309b7c2ce2db3116db99288e746e"
+    },
+    {
+      "case": "teastore/target-mismatch",
+      "observed": {
+        "teastore/r010": "under-permission"
+      },
+      "status": "selector-mismatch",
+      "oamSha256": "0c45a1958e49c5a241ab4267ea3fe5a6a9b5daa79cc6a9c5ab4a9e075076bab4"
+    },
+    {
+      "case": "teastore/protocol-mismatch",
+      "observed": {
+        "teastore/r010": "under-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "fac406af1da8f4795567051cdcbf2b47d6257a9839a2539f9ab1e2b86cbf660e",
+      "changedWorkloadPairs": 6,
+      "afterSha256": "2ea52f2c00aff1881008ab41effe7f9d0c6df92bb8e5e33505422121d883ac84",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "teastore/missing-app-policy",
+      "observed": {
+        "teastore/r010": "under-permission"
+      },
+      "status": "absent-policy",
+      "oamSha256": "7aaf746cab76896f460ca5ae958b50968c7c65854fe5743d3b1508d5d6a6d565"
+    },
+    {
+      "case": "online-boutique/extra-open-rule",
+      "observed": {
+        "online-boutique/r017": "over-permission"
+      },
+      "status": "unsupported-rule",
+      "oamSha256": "b7262eb1fae367d3c47e875c1265a500bc9b55a1cda1b5624bdd388c16764203"
+    },
+    {
+      "case": "online-boutique/extra-peer",
+      "observed": {
+        "online-boutique/r017": "over-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "eb886b063d59847218510c47821b4c732cfc506af2814300973a0f43dca4c060",
+      "changedWorkloadPairs": 0,
+      "afterSha256": "cdc37fb062bbc5a6857aaf43fe596e7d9f1020b6950c239a4ef055394992aad3",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "online-boutique/peer-mismatch",
+      "observed": {
+        "online-boutique/r008": "under-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "9ab4f60a780aa828c2b8e24b5ca08633a84292015e4b7d44c3f5415d0208dd8c",
+      "changedWorkloadPairs": 10,
+      "afterSha256": "5b5e9d857de75503feab1d177df87c50160c4709674fef5662f3ffba10e81167",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "online-boutique/protocol-mismatch",
+      "observed": {
+        "online-boutique/r008": "under-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "ac282a6cee15f3a6fcabba7d34631127ef194165600e53b8865a54f16f2c2de9",
+      "changedWorkloadPairs": 11,
+      "afterSha256": "a8d19f38a7daf97fed626af0cbaa8847757466355f439f3ee0bf8f03a04ac18d",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "teastore/port-mismatch",
+      "observed": {
+        "teastore/r010": "under-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "3067c09bb563b0f92010c0ff02fb91ae1de7e478b12066df5c4c7c316f055ce5",
+      "changedWorkloadPairs": 6,
+      "afterSha256": "947dbe94b70b8d38febfd9117bc3a935f034ee6899962ece42d3c679d50f385d",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "teastore/equivalent-peer",
+      "observed": {},
+      "status": "control",
+      "oamSha256": "f96ae03b404295a91f9f5b7e83de088b3b97e7841dd4c753f4448775f7a9b042"
+    },
+    {
+      "case": "online-boutique/missing-rule",
+      "observed": {
+        "online-boutique/r008": "under-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "c96321eec88b80a6f49ec1b73ca011d8aa92a23beac82225df32ede6cc56808f",
+      "changedWorkloadPairs": 10,
+      "afterSha256": "94f761067874ff6f976de011abd2084d1fc9994cd4f61fd741f7c26702351d08",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "teastore/extra-peer",
+      "observed": {
+        "teastore/r015": "over-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "31e5a15c2f4a5ec2cbaa0bc57c2c46097807dabf04b2db25e9080d13fb5da3a0",
+      "changedWorkloadPairs": 0,
+      "afterSha256": "2bbd3065f07e730c7b2e18c75143f5bab119d5da3a7a0db542dc1b0438378324",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "online-boutique/port-mismatch",
+      "observed": {
+        "online-boutique/r008": "under-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "f39e7b3899b8094b00af5d97076714265ab0ef6553935e886f61dc6814e51529",
+      "changedWorkloadPairs": 11,
+      "afterSha256": "ed5c2afd66bfb06518df0e05b1c09849594e22e3c36e2a2c24634ae825afa333",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "teastore/peer-mismatch",
+      "observed": {
+        "teastore/r010": "under-permission"
+      },
+      "status": "proposed",
+      "oamSha256": "10c14656ef2e74586465a49fb45349ad6c0d1683c1a7c3f4cf76ff662d083016",
+      "changedWorkloadPairs": 5,
+      "afterSha256": "a8d4ea567539eec057e558b681b9724db0b753e25686a87ee35687d97d14ce87",
+      "staticAfter": {},
+      "newAlerts": []
+    },
+    {
+      "case": "teastore/extra-open-rule",
+      "observed": {
+        "teastore/r015": "over-permission"
+      },
+      "status": "unsupported-rule",
+      "oamSha256": "96a1544784e844247ca43a876899d47edd8871c130c2e3b783f06fcc30c33524"
+    },
+    {
+      "case": "online-boutique/missing-app-policy",
+      "observed": {
+        "online-boutique/r008": "under-permission"
+      },
+      "status": "absent-policy",
+      "oamSha256": "5c27b3562d37b470653df28b1519317d634ea53899d66deb62a45f429ae2a430"
+    },
+    {
+      "case": "online-boutique/equivalent-peer",
+      "observed": {},
+      "status": "control",
+      "oamSha256": "bab59bd5efb5a376de853410df9945ccff929d2297a37c01410baae73a59377e"
+    }
+  ]
+}

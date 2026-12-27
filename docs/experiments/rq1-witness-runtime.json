@@ -1,0 +1,480 @@
+{
+  "run": "50667082945",
+  "completed": {
+    "shop-missing-app-policy": {
+      "archive": "NetPolGuard-witness-shop-missing-app-policy-50667082945-1.zip",
+      "run": {
+        "case": "shop-missing-app-policy",
+        "started": 1797793555.722574,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "commit": "be168626162f3b05d98fb955f0ffb618cebba82c"
+      },
+      "stages": {
+        "open": {
+          "attempts": 27,
+          "runId": "afe5867f5438472ab64117d3dd1876dd",
+          "drift": {},
+          "seconds": 160.15044711699997
+        },
+        "baseline": {
+          "attempts": 27,
+          "runId": "40fd6980da5740fab15cd298ed31d17a",
+          "drift": {},
+          "seconds": 114.83420313600004
+        },
+        "selected": {
+          "attempts": 2,
+          "runId": "7d7f4b424ca141e1a5a03b7d5e9ea6bc",
+          "drift": {
+            "r017": "over-permission"
+          },
+          "seconds": 31.802391211999975
+        },
+        "reference": {
+          "attempts": 27,
+          "runId": "81aada9ed96d45dcafa6639f54c8e070",
+          "drift": {
+            "r017": "over-permission"
+          },
+          "seconds": 112.38994956099998
+        },
+        "restore": {
+          "attempts": 27,
+          "runId": "ba397e7716564e6dbe0d871ddbb40f8f",
+          "drift": {},
+          "seconds": 113.18419926499996
+        }
+      },
+      "comparison": {
+        "referenceDrift": {
+          "r017": "over-permission"
+        },
+        "selectedDrift": {
+          "r017": "over-permission"
+        },
+        "omittedDrift": [],
+        "disagreementOnTested": [],
+        "untested": [
+          "r001",
+          "r002",
+          "r003",
+          "r004",
+          "r005",
+          "r006",
+          "r007",
+          "r009",
+          "r010",
+          "r011",
+          "r012",
+          "r013",
+          "r014",
+          "r015",
+          "r016",
+          "r018",
+          "r019",
+          "r020",
+          "r021",
+          "r022",
+          "r023",
+          "r024",
+          "r025",
+          "r026",
+          "r027"
+        ],
+        "sameDirectionRecall": 1.0
+      },
+      "matchesPrediction": true,
+      "nodes": 1,
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "baselinePods": {
+        "adservice": 1,
+        "cartservice": 1,
+        "checkoutservice": 1,
+        "currencyservice": 1,
+        "emailservice": 1,
+        "frontend": 1,
+        "loadgenerator": 1,
+        "paymentservice": 1,
+        "productcatalogservice": 1,
+        "recommendationservice": 1,
+        "redis-cart": 1,
+        "shippingservice": 1,
+        "npg-witness": 1,
+        "npg-outsider": 1
+      },
+      "controlPods": 1,
+      "standalonePrediction": {
+        "r008": "under-permission"
+      },
+      "relations": 27,
+      "selected": [
+        "r008",
+        "r017"
+      ]
+    },
+    "shop-target-mismatch": {
+      "archive": "NetPolGuard-witness-shop-target-mismatch-50667082945-2.zip",
+      "run": {
+        "case": "shop-target-mismatch",
+        "started": 1797794918.0299273,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "commit": "be168626162f3b05d98fb955f0ffb618cebba82c"
+      },
+      "stages": {
+        "open": {
+          "attempts": 27,
+          "runId": "d1a0b15998974eb0a9c1ad022978a942",
+          "drift": {},
+          "seconds": 188.046905028
+        },
+        "baseline": {
+          "attempts": 27,
+          "runId": "70e33051bd6b429ebd9338011f4fdcc8",
+          "drift": {},
+          "seconds": 142.622609312
+        },
+        "selected": {
+          "attempts": 2,
+          "runId": "f41dfb71d2b243be89cbc84aeadabb03",
+          "drift": {
+            "r017": "over-permission"
+          },
+          "seconds": 40.709659199999976
+        },
+        "reference": {
+          "attempts": 27,
+          "runId": "c0b4ac54095741c1b83ef74bdc6cdc6b",
+          "drift": {
+            "r017": "over-permission"
+          },
+          "seconds": 140.61985276200005
+        },
+        "restore": {
+          "attempts": 27,
+          "runId": "da8365f2c45146d7b08f27d820124a9f",
+          "drift": {},
+          "seconds": 146.14083702599999
+        }
+      },
+      "comparison": {
+        "referenceDrift": {
+          "r017": "over-permission"
+        },
+        "selectedDrift": {
+          "r017": "over-permission"
+        },
+        "omittedDrift": [],
+        "disagreementOnTested": [],
+        "untested": [
+          "r001",
+          "r002",
+          "r003",
+          "r004",
+          "r005",
+          "r006",
+          "r007",
+          "r009",
+          "r010",
+          "r011",
+          "r012",
+          "r013",
+          "r014",
+          "r015",
+          "r016",
+          "r018",
+          "r019",
+          "r020",
+          "r021",
+          "r022",
+          "r023",
+          "r024",
+          "r025",
+          "r026",
+          "r027"
+        ],
+        "sameDirectionRecall": 1.0
+      },
+      "matchesPrediction": true,
+      "nodes": 1,
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "baselinePods": {
+        "adservice": 1,
+        "cartservice": 1,
+        "checkoutservice": 1,
+        "currencyservice": 1,
+        "emailservice": 1,
+        "frontend": 1,
+        "loadgenerator": 1,
+        "paymentservice": 1,
+        "productcatalogservice": 1,
+        "recommendationservice": 1,
+        "redis-cart": 1,
+        "shippingservice": 1,
+        "npg-witness": 1,
+        "npg-outsider": 1
+      },
+      "controlPods": 1,
+      "standalonePrediction": {
+        "r008": "under-permission"
+      },
+      "relations": 27,
+      "selected": [
+        "r008",
+        "r017"
+      ]
+    },
+    "tea-missing-app-policy": {
+      "archive": "NetPolGuard-witness-tea-missing-app-policy-50667082945-1.zip",
+      "run": {
+        "case": "tea-missing-app-policy",
+        "started": 1797793607.2583008,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "commit": "be168626162f3b05d98fb955f0ffb618cebba82c"
+      },
+      "stages": {
+        "open": {
+          "attempts": 56,
+          "runId": "b5abed380830442d8fd8898d32444818",
+          "drift": {},
+          "seconds": 392.36892526
+        },
+        "baseline": {
+          "attempts": 56,
+          "runId": "4718b77fbd254f31aa81f62e7292deef",
+          "drift": {},
+          "seconds": 239.37619424700006
+        },
+        "selected": {
+          "attempts": 6,
+          "runId": "a66b94b333c84691b21c9e5a681b1973",
+          "drift": {
+            "r015": "over-permission"
+          },
+          "seconds": 49.5494773769999
+        },
+        "reference": {
+          "attempts": 56,
+          "runId": "4a3f0b05f0d449029ce65db9cf1f4431",
+          "drift": {
+            "r015": "over-permission"
+          },
+          "seconds": 243.29203545400003
+        },
+        "restore": {
+          "attempts": 56,
+          "runId": "a11c5a436edd4590ac00811af09cda2c",
+          "drift": {},
+          "seconds": 244.13842795100004
+        }
+      },
+      "comparison": {
+        "referenceDrift": {
+          "r015": "over-permission"
+        },
+        "selectedDrift": {
+          "r015": "over-permission"
+        },
+        "omittedDrift": [],
+        "disagreementOnTested": [],
+        "untested": [
+          "r001",
+          "r002",
+          "r003",
+          "r004",
+          "r005",
+          "r006",
+          "r007",
+          "r008",
+          "r009",
+          "r011",
+          "r012",
+          "r013",
+          "r014",
+          "r016",
+          "r017",
+          "r018",
+          "r019",
+          "r020",
+          "r021"
+        ],
+        "sameDirectionRecall": 1.0
+      },
+      "matchesPrediction": true,
+      "nodes": 1,
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "baselinePods": {
+        "teastore-auth": 2,
+        "teastore-db": 1,
+        "teastore-image": 2,
+        "teastore-persistence": 2,
+        "teastore-recommender": 2,
+        "teastore-registry": 1,
+        "teastore-webui": 2,
+        "npg-witness": 1,
+        "npg-outsider": 1
+      },
+      "controlPods": 1,
+      "standalonePrediction": {
+        "r010": "under-permission"
+      },
+      "relations": 21,
+      "selected": [
+        "r010",
+        "r015"
+      ]
+    },
+    "tea-target-mismatch": {
+      "archive": "NetPolGuard-witness-tea-target-mismatch-50667082945-1.zip",
+      "run": {
+        "case": "tea-target-mismatch",
+        "started": 1797793560.4588847,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "commit": "be168626162f3b05d98fb955f0ffb618cebba82c"
+      },
+      "stages": {
+        "open": {
+          "attempts": 56,
+          "runId": "b6ba590b48934dfab631e4819cf49efd",
+          "drift": {},
+          "seconds": 297.60069276499996
+        },
+        "baseline": {
+          "attempts": 56,
+          "runId": "b5d0ec50af784a788da3f5afe7b9a290",
+          "drift": {},
+          "seconds": 207.81311803300002
+        },
+        "selected": {
+          "attempts": 6,
+          "runId": "928fc41edff6473eb14b334c79d268c0",
+          "drift": {
+            "r015": "over-permission"
+          },
+          "seconds": 41.40593131200001
+        },
+        "reference": {
+          "attempts": 56,
+          "runId": "ae25ecdbec6c4e2fb6b550909a685e55",
+          "drift": {
+            "r015": "over-permission"
+          },
+          "seconds": 200.85254572600002
+        },
+        "restore": {
+          "attempts": 56,
+          "runId": "af53d1bf5e4d42fa84ea9cfe3a1591f8",
+          "drift": {},
+          "seconds": 202.08551232499997
+        }
+      },
+      "comparison": {
+        "referenceDrift": {
+          "r015": "over-permission"
+        },
+        "selectedDrift": {
+          "r015": "over-permission"
+        },
+        "omittedDrift": [],
+        "disagreementOnTested": [],
+        "untested": [
+          "r001",
+          "r002",
+          "r003",
+          "r004",
+          "r005",
+          "r006",
+          "r007",
+          "r008",
+          "r009",
+          "r011",
+          "r012",
+          "r013",
+          "r014",
+          "r016",
+          "r017",
+          "r018",
+          "r019",
+          "r020",
+          "r021"
+        ],
+        "sameDirectionRecall": 1.0
+      },
+      "matchesPrediction": true,
+      "nodes": 1,
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "baselinePods": {
+        "teastore-auth": 2,
+        "teastore-db": 1,
+        "teastore-image": 2,
+        "teastore-persistence": 2,
+        "teastore-recommender": 2,
+        "teastore-registry": 1,
+        "teastore-webui": 2,
+        "npg-witness": 1,
+        "npg-outsider": 1
+      },
+      "controlPods": 1,
+      "standalonePrediction": {
+        "r010": "under-permission"
+      },
+      "relations": 21,
+      "selected": [
+        "r010",
+        "r015"
+      ]
+    }
+  },
+  "interrupted": {
+    "NetPolGuard-witness-shop-target-mismatch-50667082945-1.zip": {
+      "error": "Pod emailservice-7f6b7cbc9-lfzvl is not ready",
+      "summary": {
+        "totalRelations": 27,
+        "fullyObservedRelations": 0,
+        "coverage": 0.0,
+        "plannedProbes": 27,
+        "attemptCount": 0,
+        "match": 0,
+        "over-permission": 0,
+        "under-permission": 0,
+        "untested": 0,
+        "inconclusive": 27
+      }
+    }
+  }
+}

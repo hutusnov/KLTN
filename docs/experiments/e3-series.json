@@ -1,0 +1,387 @@
+{
+  "run": "50699326478",
+  "excludedRun": "50699029805",
+  "trials": {
+    "1": {
+      "jobSeconds": 1152.0,
+      "cleanupStepSeconds": 2.0,
+      "excluded": {
+        "invalidSeconds": 0.35069586599999525,
+        "absentSeconds": 5.5330218470000005,
+        "error": "workload-readiness timed out: No pods found for frontend",
+        "archiveSha256": "42f88d7c0d2106cbfb1887241aa4cec4305bb7d6fdf9a4d8f0e6a92354a3614a"
+      },
+      "negative": {
+        "invalidSeconds": 0.3075151160000047,
+        "absentSeconds": 5.492761325999993,
+        "error": "workload-readiness timed out: No pods found for frontend",
+        "archiveSha256": "a6239db07517a5854358f7eaf9789186e07b28710cf6005d257ec61226e72fe9"
+      },
+      "suite": {
+        "commit": "4bb216055792eb4d622ea2d8010a4dde2a52445a",
+        "started": "2026-12-21T00:14:20.257476+00:00",
+        "timing": {
+          "kindSeconds": 36.144,
+          "ciliumAndReadinessSeconds": 36.541,
+          "clusterCreationSeconds": 72.685
+        },
+        "seconds": 1052.61,
+        "stepSeconds": {
+          "preflight": 0.621,
+          "apply-app.yaml": 1.158,
+          "apply-controls-app.yaml": 0.314,
+          "readiness": 13.834,
+          "apply-baseline": 0.083,
+          "probe-baseline": 255.606,
+          "apply-blocked": 0.098,
+          "probe-blocked": 264.534,
+          "apply-open": 0.096,
+          "probe-open": 255.525,
+          "restore-baseline": 0.115,
+          "probe-restored": 260.555,
+          "pods-after": 0.071
+        },
+        "restorePolicySha256": "af0d20d07a173ba632bc716555820b1c9e944583839eb532b5657400c46d587a",
+        "kubernetes": "v1.33.0",
+        "nodes": 1,
+        "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+        "cases": {
+          "baseline": {
+            "status": "pass",
+            "exitCode": 0,
+            "runId": "run-c41ef42ecc0f4303b9ee269ef3862590",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 3,
+              "over-permission": 0,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {}
+          },
+          "blocked": {
+            "status": "drift",
+            "exitCode": 1,
+            "runId": "run-e687b457067e4b99bd50207da5add90e",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 2,
+              "over-permission": 0,
+              "under-permission": 1,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {
+              "frontend-to-api": "under-permission"
+            }
+          },
+          "open": {
+            "status": "drift",
+            "exitCode": 1,
+            "runId": "run-35589f719ee4422c8b1ffca9a9ca3a0e",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 2,
+              "over-permission": 1,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {
+              "outsider-to-api": "over-permission"
+            }
+          },
+          "restored": {
+            "status": "pass",
+            "exitCode": 0,
+            "runId": "run-dde1db1b7748491cbe5c1fd81509a3ed",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 3,
+              "over-permission": 0,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {}
+          }
+        }
+      }
+    },
+    "2": {
+      "jobSeconds": 1168.0,
+      "cleanupStepSeconds": 3.0,
+      "excluded": {
+        "invalidSeconds": 0.38971851200000174,
+        "absentSeconds": 5.465977636999995,
+        "error": "workload-readiness timed out: No pods found for frontend",
+        "archiveSha256": "3ccc37cad01e5e2248c389ce4c7f7c3a53212073c07c16013e19afa1084cafee"
+      },
+      "negative": {
+        "invalidSeconds": 0.3927573510000002,
+        "absentSeconds": 5.583646803999997,
+        "error": "workload-readiness timed out: No pods found for frontend",
+        "archiveSha256": "86e8817f80b584b6287ae35bf60a7e1d4a59440df772c9f27f6d0fa283ec1601"
+      },
+      "suite": {
+        "commit": "4bb216055792eb4d622ea2d8010a4dde2a52445a",
+        "started": "2026-12-21T00:14:19.183496+00:00",
+        "timing": {
+          "kindSeconds": 31.405,
+          "ciliumAndReadinessSeconds": 33.797,
+          "clusterCreationSeconds": 65.202
+        },
+        "seconds": 1070.865,
+        "stepSeconds": {
+          "preflight": 0.612,
+          "apply-app.yaml": 1.132,
+          "apply-controls-app.yaml": 0.365,
+          "readiness": 15.017,
+          "apply-baseline": 0.084,
+          "probe-baseline": 255.575,
+          "apply-blocked": 0.101,
+          "probe-blocked": 272.588,
+          "apply-open": 0.103,
+          "probe-open": 257.527,
+          "restore-baseline": 0.102,
+          "probe-restored": 267.584,
+          "pods-after": 0.071
+        },
+        "restorePolicySha256": "af0d20d07a173ba632bc716555820b1c9e944583839eb532b5657400c46d587a",
+        "kubernetes": "v1.33.0",
+        "nodes": 1,
+        "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+        "cases": {
+          "baseline": {
+            "status": "pass",
+            "exitCode": 0,
+            "runId": "run-b3fb2e57a71f4ab9adb2830cee731504",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 3,
+              "over-permission": 0,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {}
+          },
+          "blocked": {
+            "status": "drift",
+            "exitCode": 1,
+            "runId": "run-6ede7bd4e4864171bf959b70c02951aa",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 2,
+              "over-permission": 0,
+              "under-permission": 1,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {
+              "frontend-to-api": "under-permission"
+            }
+          },
+          "open": {
+            "status": "drift",
+            "exitCode": 1,
+            "runId": "run-af2b0abf042d486298a3d5a8fa0e7e8e",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 2,
+              "over-permission": 1,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {
+              "outsider-to-api": "over-permission"
+            }
+          },
+          "restored": {
+            "status": "pass",
+            "exitCode": 0,
+            "runId": "run-87bf983e533f4c948d1531a4f3240328",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 3,
+              "over-permission": 0,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {}
+          }
+        }
+      }
+    },
+    "3": {
+      "jobSeconds": 830.0,
+      "cleanupStepSeconds": 1.0,
+      "excluded": {
+        "invalidSeconds": 0.31646718999999734,
+        "absentSeconds": 5.492259159,
+        "error": "workload-readiness timed out: No pods found for frontend",
+        "archiveSha256": "b4683372f6a2540cae99642ac91d655c6a9ee701b968495f0bb2a1aa2328c577"
+      },
+      "negative": {
+        "invalidSeconds": 0.28996988100000465,
+        "absentSeconds": 5.240214926999997,
+        "error": "workload-readiness timed out: No pods found for frontend",
+        "archiveSha256": "f0d41c3d45e57a50694c3e68c77d6342396035c834c998064a2342a52993e9d9"
+      },
+      "suite": {
+        "commit": "4bb216055792eb4d622ea2d8010a4dde2a52445a",
+        "started": "2026-12-21T00:14:28.342197+00:00",
+        "timing": {
+          "kindSeconds": 38.909,
+          "ciliumAndReadinessSeconds": 35.145,
+          "clusterCreationSeconds": 74.054
+        },
+        "seconds": 724.208,
+        "stepSeconds": {
+          "preflight": 0.232,
+          "apply-app.yaml": 0.607,
+          "apply-controls-app.yaml": 0.292,
+          "readiness": 8.576,
+          "apply-baseline": 0.054,
+          "probe-baseline": 176.317,
+          "apply-blocked": 0.065,
+          "probe-blocked": 190.325,
+          "apply-open": 0.065,
+          "probe-open": 168.274,
+          "restore-baseline": 0.064,
+          "probe-restored": 179.292,
+          "pods-after": 0.044
+        },
+        "restorePolicySha256": "af0d20d07a173ba632bc716555820b1c9e944583839eb532b5657400c46d587a",
+        "kubernetes": "v1.33.0",
+        "nodes": 1,
+        "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+        "cases": {
+          "baseline": {
+            "status": "pass",
+            "exitCode": 0,
+            "runId": "run-85ebb14c9f9541bca2f20a826ebe0a12",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 3,
+              "over-permission": 0,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {}
+          },
+          "blocked": {
+            "status": "drift",
+            "exitCode": 1,
+            "runId": "run-9a3b93429e9d4945b4bcf5f09089ed0c",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 2,
+              "over-permission": 0,
+              "under-permission": 1,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {
+              "frontend-to-api": "under-permission"
+            }
+          },
+          "open": {
+            "status": "drift",
+            "exitCode": 1,
+            "runId": "run-1cf1d19aa191427d82cbda93b01984d3",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 2,
+              "over-permission": 1,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {
+              "outsider-to-api": "over-permission"
+            }
+          },
+          "restored": {
+            "status": "pass",
+            "exitCode": 0,
+            "runId": "run-182d801a383b4e32b43edca99a4545e7",
+            "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983",
+            "summary": {
+              "totalRelations": 3,
+              "fullyObservedRelations": 3,
+              "coverage": 1.0,
+              "plannedProbes": 6,
+              "attemptCount": 18,
+              "match": 3,
+              "over-permission": 0,
+              "under-permission": 0,
+              "untested": 0,
+              "inconclusive": 0
+            },
+            "drift": {}
+          }
+        }
+      }
+    }
+  }
+}

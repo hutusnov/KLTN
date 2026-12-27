@@ -1,0 +1,108 @@
+{
+  "runtimeExecuted": false,
+  "kindArchiveSha256": "a0236adc4df93b4f503082b311f1bf84563b7577e05634fec7a9259fb74f4a6a",
+  "ruleArchiveSha256": "a803323cf0188b2f3e4ba2ab631b8cdfab4c3ae8d26362fe69dc5520f3ef199e",
+  "staticRelations": 216,
+  "baseline": "4d0f517574a4150508b77feea61e8764b5c96548b9ef5f5c714082f45d055710",
+  "cases": {
+    "config": {
+      "patch": "2cc43b576aa324028aa669ec04cd3041aa9e945fe43298b45d44dba5102b5aee",
+      "sourceOam": "a76b4a02f5849dd90732dbabdf8b678cb6a206274354b92da746e39a53089524",
+      "predictedBefore": {
+        "r023": "under-permission"
+      },
+      "predictedAfter": {},
+      "permissions": {
+        "restored": 1,
+        "remainingMissing": 65,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      },
+      "separateKindOam": "b67ddc06cb92d6630de17cb0d4b8544f7c5aebe4ed9ec5c2252ed020c8de512a"
+    },
+    "station": {
+      "patch": "e55497d86b2107c6718c305a982e3b81af1fb3c0e8bab373fb26e2788670e25c",
+      "sourceOam": "03f998a9f8bf69a9144eb50390eba4953412cbf143a1d6a6e4a4833006057611",
+      "predictedBefore": {
+        "r199": "over-permission"
+      },
+      "predictedAfter": {},
+      "permissions": {
+        "restored": 1,
+        "remainingMissing": 0,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      },
+      "separateKindOam": "b5b3c388f9b3186be7b0fcb84ffb4d3510394e41335d2ef8a0050f3eee5b026d"
+    },
+    "peer-mismatch": {
+      "patch": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+      "sourceOam": "3171c684dd411bc1ca3b3a4ecb8519949e5c9dee088d99d1631cda05725ccbcd",
+      "predictedBefore": {
+        "r110": "under-permission"
+      },
+      "predictedAfter": {},
+      "permissions": {
+        "restored": 1,
+        "remainingMissing": 66,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      },
+      "separateKindOam": "22d7de7139c176cf05b78c2e92a4cdcf56a4ce01f7d42b68e16c4e934843008d"
+    },
+    "extra-peer": {
+      "patch": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+      "sourceOam": "ce73e230c4b88970d6cce30797b68c01832ab14dbff0fcb672b1a1c3441e8373",
+      "predictedBefore": {
+        "r150": "over-permission"
+      },
+      "predictedAfter": {},
+      "permissions": {
+        "restored": 1,
+        "remainingMissing": 0,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      },
+      "separateKindOam": "b71239440430baf3f7c76b39378cf8c191f12f3e84b1732a4d61996b5f837ace"
+    },
+    "price-peer": {
+      "patch": "af14641f8c4aa2a3b5ce0fccbf1c9f22db214047cafe5fae7648d315cd2a4ff2",
+      "sourceOam": "359186d1387889602136a33f1173003e4a934b8b161fc16e21deb1b00ed44075",
+      "predictedBefore": {
+        "r003": "under-permission",
+        "r014": "under-permission"
+      },
+      "predictedAfter": {
+        "r014": "under-permission"
+      },
+      "permissions": {
+        "restored": 1,
+        "remainingMissing": 65,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      },
+      "separateKindOam": null
+    },
+    "train-extra": {
+      "patch": "70fdf2ae924afc58f6336fb42b22ad68463c42bb447f655e1399f040095601e9",
+      "sourceOam": "1cd6a28ab2a1c514bd9dfd3f8c0d233e1706bf892da353a349458a81db96bd21",
+      "predictedBefore": {
+        "r205": "over-permission"
+      },
+      "predictedAfter": {},
+      "permissions": {
+        "restored": 1,
+        "remainingMissing": 0,
+        "remainingExtra": 0,
+        "newMissing": 0,
+        "newExtra": 0
+      },
+      "separateKindOam": null
+    }
+  }
+}

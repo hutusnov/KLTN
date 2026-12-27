@@ -1,0 +1,878 @@
+{
+  "runtimeExecutedByReplay": false,
+  "mainEvaluationEligible": false,
+  "startedAt": "2026-10-14T16:13:24.402014+00:00",
+  "apiRejected": [
+    "S3-022",
+    "S3-023"
+  ],
+  "baselineAttempts": {
+    "allow": 105,
+    "deny": 210
+  },
+  "mutationAttempts": {
+    "allow": 237,
+    "deny": 384
+  },
+  "mutationRelations": 207,
+  "drift": {
+    "over-permission": 23,
+    "under-permission": 13
+  },
+  "plans": {
+    "S1": {
+      "selected": 162,
+      "missed": 0,
+      "fallback": {}
+    },
+    "S2": {
+      "selected": 207,
+      "missed": 0,
+      "fallback": {
+        "missing-deployment": 20,
+        "non-policy-change": 3
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "S3-001",
+      "family": "target-selector",
+      "observedDrift": {
+        "r2": "over-permission",
+        "r4": "over-permission",
+        "r5": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-002",
+      "family": "peer-selector",
+      "observedDrift": {
+        "r1": "under-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-003",
+      "family": "namespace-selector",
+      "observedDrift": {
+        "r3": "under-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-004",
+      "family": "peer-AND-OR",
+      "observedDrift": {
+        "r4": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-005",
+      "family": "policy-namespace",
+      "observedDrift": {
+        "r2": "over-permission",
+        "r4": "over-permission",
+        "r5": "over-permission",
+        "r6": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-006",
+      "family": "numeric-port",
+      "observedDrift": {
+        "r1": "under-permission",
+        "r3": "under-permission",
+        "r5": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-007",
+      "family": "protocol",
+      "observedDrift": {
+        "r1": "under-permission",
+        "r3": "under-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-008",
+      "family": "missing-peer",
+      "observedDrift": {
+        "r1": "under-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-009",
+      "family": "extra-peer",
+      "observedDrift": {
+        "r2": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-010",
+      "family": "missing-peer-restriction",
+      "observedDrift": {
+        "r2": "over-permission",
+        "r4": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-011",
+      "family": "deleted-policy",
+      "observedDrift": {
+        "r2": "over-permission",
+        "r4": "over-permission",
+        "r5": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-012",
+      "family": "default-deny-deletion",
+      "observedDrift": {
+        "r6": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r3",
+          "r4",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-013",
+      "family": "empty-rule-list",
+      "observedDrift": {
+        "r6": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r3",
+          "r4",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-014",
+      "family": "policyTypes-defaulting",
+      "observedDrift": {
+        "r8": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-015",
+      "family": "added-egress-isolation",
+      "observedDrift": {
+        "r3": "under-permission"
+      },
+      "S1": {
+        "selected": [
+          "r3",
+          "r4",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-016",
+      "family": "pod-label-context",
+      "observedDrift": {
+        "r1": "under-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "non-policy-change"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-017",
+      "family": "pod-label-context",
+      "observedDrift": {
+        "r1": "under-permission",
+        "r2": "over-permission",
+        "r4": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "non-policy-change"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-018",
+      "family": "namespace-label-context",
+      "observedDrift": {
+        "r3": "under-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "non-policy-change"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-019",
+      "family": "control-peer-order",
+      "observedDrift": {},
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-020",
+      "family": "control-additive-overlap",
+      "observedDrift": {},
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-021",
+      "family": "control-default-protocol",
+      "observedDrift": {},
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-024",
+      "family": "missing-rule",
+      "observedDrift": {
+        "r1": "under-permission",
+        "r3": "under-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    },
+    {
+      "id": "S3-025",
+      "family": "extra-rule",
+      "observedDrift": {
+        "r2": "over-permission",
+        "r4": "over-permission",
+        "r5": "over-permission"
+      },
+      "S1": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7",
+          "r8"
+        ],
+        "missed": [],
+        "fallback": null
+      },
+      "S2": {
+        "selected": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ],
+        "missed": [],
+        "fallback": "missing-deployment"
+      },
+      "agreesWithDraft": true
+    }
+  ]
+}

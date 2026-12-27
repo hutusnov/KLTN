@@ -1,0 +1,168 @@
+{
+  "single": {
+    "sha256": "15ba98dc595c364cc1f97cde90deb7d95b0083b149438cb292425c90d71095dd",
+    "run": {
+      "commit": "9b3c4e60d84c8f0103c134c7518c71a58f97d024",
+      "started": 1797696822.26905,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      }
+    },
+    "stages": {
+      "open": {
+        "runId": "ecd1b324c23b4f8184173419f9419bf4",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": null
+      },
+      "baseline": {
+        "runId": "8eb62c8a94f54e8a98bca85a46b0baf0",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": null
+      },
+      "before-full-matrix": {
+        "runId": "f1ce7e180a474f9c8023e1da25374c44",
+        "attempts": 9,
+        "exitCode": 1,
+        "drift": {
+          "client-beta-80": "over-permission",
+          "client-beta-81": "under-permission"
+        },
+        "fallback": null
+      },
+      "before-change-aware": {
+        "runId": "001f652e0f24454ebb4b8a92ac807691",
+        "attempts": 9,
+        "exitCode": 1,
+        "drift": {
+          "client-beta-80": "over-permission",
+          "client-beta-81": "under-permission"
+        },
+        "fallback": "tam-changed"
+      },
+      "old-intent": {
+        "runId": "dad16820605742df8143a717968eb4fe",
+        "attempts": 9,
+        "exitCode": 1,
+        "drift": {
+          "client-beta-80": "under-permission",
+          "client-beta-81": "over-permission"
+        },
+        "fallback": null
+      },
+      "migrated-full-matrix": {
+        "runId": "ddc3aac4919b4aa4800d9a42c7582506",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": null
+      },
+      "migrated-change-aware": {
+        "runId": "bbfde9e36dbc4eaea989c8cfccafaa0f",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": "tam-changed"
+      },
+      "restore": {
+        "runId": "e224c8f32ce24df59ce072ed5f8e3e59",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": null
+      }
+    }
+  },
+  "split": {
+    "sha256": "5bd560c4273c8bfd3032354a4cf165f40c112b3faf4605b20ddfe3aadeea98fa",
+    "run": {
+      "commit": "9b3c4e60d84c8f0103c134c7518c71a58f97d024",
+      "started": 1797696835.387848,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      }
+    },
+    "stages": {
+      "open": {
+        "runId": "e4771ea579de4f929b1bd54e54b1b949",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": null
+      },
+      "baseline": {
+        "runId": "4145b9b9b0504ebf9a825fae36838d5f",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": null
+      },
+      "before-change-aware": {
+        "runId": "b5939ea12dd24ac38b6eb0ca26dc70d9",
+        "attempts": 9,
+        "exitCode": 1,
+        "drift": {
+          "client-beta-80": "over-permission",
+          "client-beta-81": "under-permission"
+        },
+        "fallback": "tam-changed"
+      },
+      "before-full-matrix": {
+        "runId": "3e856297c72b41deb9909facd6ae3c07",
+        "attempts": 9,
+        "exitCode": 1,
+        "drift": {
+          "client-beta-80": "over-permission",
+          "client-beta-81": "under-permission"
+        },
+        "fallback": null
+      },
+      "old-intent": {
+        "runId": "5408820a7ed7404d80c1542713cebb32",
+        "attempts": 9,
+        "exitCode": 1,
+        "drift": {
+          "client-beta-80": "under-permission",
+          "client-beta-81": "over-permission"
+        },
+        "fallback": null
+      },
+      "migrated-change-aware": {
+        "runId": "23a5a83943564bc596ade137b645ae75",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": "tam-changed"
+      },
+      "migrated-full-matrix": {
+        "runId": "a835cc52ac2444d3abd9ec7267290c21",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": null
+      },
+      "restore": {
+        "runId": "e4064dfe5d34458d9b06278963de42de",
+        "attempts": 9,
+        "exitCode": 0,
+        "drift": {},
+        "fallback": null
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+name: Package and test CLI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, feature/rq2-synthetic-checks]
+    paths: [Dockerfile, Dockerfile.dockerignore, .github/workflows/cli-package.yml, scripts/check_cli_image.py]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build Linux image and exercise CLI
+        run: |
+          set -euo pipefail
+          mkdir artifacts
+          image="netpolguard:$GITHUB_SHA"
+          docker build --platform linux/amd64 --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$image" .
+          python3 scripts/check_cli_image.py "$image" | tee artifacts/checks.txt
+          docker image inspect "$image" --format '{{.Id}} {{.Size}} {{.Config.User}} {{.Architecture}}' > artifacts/image.txt
+          docker build --platform linux/amd64 --target build -t npg-build .
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/artifacts:/out" npg-build sh -c 'cp /wheels/netpolguard-*.whl /out/'
+          python3 -m zipfile -t artifacts/*.whl
+          docker save "$image" | gzip -1 > artifacts/netpolguard-linux-amd64.tar.gz
+          echo "$GITHUB_SHA" > artifacts/commit.txt
+          cd artifacts
+          sha256sum *.whl *.tar.gz *.txt > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cli-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

@@ -145,6 +145,15 @@ class OamDiffTests(unittest.TestCase):
             self.assertEqual(compare(self.tam, value)['exitCode'], 2)
         self.assertEqual(compare({}, self.oam)['exitCode'], 2)
 
+    def test_markdown_keeps_lifecycle_failure_separate(self):
+        report = dict(self.report(), executionMode="runtime", runtimeExecuted=True,
+                      runtimeStatus="failed", orchestration={"exitCode": 3})
+        text = render_markdown(report)
+        self.assertIn("Probe command: **failed** (exit code: 3)", text)
+        self.assertIn("Connectivity comparison: **pass** (code: 0)", text)
+        self.assertNotIn("offline validation", text)
+        self.assertIn("offline validation", render_markdown(self.report()))
+
     def test_order_independent_and_markdown(self):
         before = self.report()
         self.oam['plan'].reverse()

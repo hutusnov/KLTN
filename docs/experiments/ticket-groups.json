@@ -1,0 +1,246 @@
+{
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "baseline": "4d0f517574a4150508b77feea61e8764b5c96548b9ef5f5c714082f45d055710",
+  "runtime": false,
+  "groups": [
+    {
+      "batch": 1,
+      "policy": "app-ts-station-service",
+      "fullSnapshot": "d53a8ec77273f41d44baa17339c60baaadaac3f008a0839ec56c307214746e7c",
+      "snapshots": {
+        "opened": "6f09eaf06e0e64e0ddbae17ff602990ffeceea61bd4fa5f66bdf7ec6e5ecfc87",
+        "before": "38d866fe1c1e16d70b6f76f8c8d5540ad6c77c1fbf8c26b6c1735c3fea8f2e57",
+        "after": "08900748d23739eb6d4104c49b9b9b0da7ac68468cecbd200ae2b5dde499840f"
+      },
+      "relations": 40,
+      "predicted": {
+        "r004": "under-permission",
+        "r016": "under-permission",
+        "r034": "under-permission",
+        "r042": "under-permission",
+        "r044": "under-permission",
+        "r053": "under-permission",
+        "r064": "under-permission",
+        "r073": "under-permission",
+        "r077": "under-permission",
+        "r094": "under-permission",
+        "r138": "under-permission"
+      },
+      "selected": [
+        "r004",
+        "r016",
+        "r034",
+        "r042",
+        "r044",
+        "r053",
+        "r064",
+        "r073",
+        "r077",
+        "r094",
+        "r138",
+        "r200"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 2,
+      "policy": "app-ts-admin-order-service",
+      "fullSnapshot": "2afb72bf147c20ab9469af094932474235ea1b0089fc7ac0954dbf5f893afb37",
+      "snapshots": {
+        "opened": "b0de75d2a1ad44944f24b36eef686ece68a714a4bb5e2cb3bb97137578293715",
+        "before": "8afae43d6945db5f8a69eac9f23e73ca9ecc835bf9f4a01e5470ad95ea9a838a",
+        "after": "b4d58d2ba8b0bde242f3fb5c79ca4c49b5ebd9bf57a59e75273132c815b57d7f"
+      },
+      "relations": 42,
+      "predicted": {
+        "r151": "over-permission"
+      },
+      "selected": [
+        "r111",
+        "r151"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 3,
+      "policy": "app-ts-order-service",
+      "fullSnapshot": "89a448b4747e77b9533c8770b0d4ecd2c3ac67ee36192547d3fdbc17b62cba3e",
+      "snapshots": {
+        "opened": "1c47ebf2a0c0a439218b83e212b1bad1ea412ab64a94c4ed04c1e833010f574a",
+        "before": "43fa2f0c6e42882a49ae310bfab61245c61e6405887b16cc37232ab630da9503",
+        "after": "d002c282884c5772269e81fbf691ea1cd22b5699b1617f63eeff8fd6fa8cf48a"
+      },
+      "relations": 41,
+      "predicted": {
+        "r007": "under-permission",
+        "r021": "under-permission",
+        "r030": "under-permission",
+        "r038": "under-permission",
+        "r061": "under-permission",
+        "r071": "under-permission",
+        "r083": "under-permission",
+        "r087": "under-permission",
+        "r098": "under-permission",
+        "r129": "under-permission"
+      },
+      "selected": [
+        "r007",
+        "r021",
+        "r030",
+        "r038",
+        "r061",
+        "r071",
+        "r083",
+        "r087",
+        "r098",
+        "r129",
+        "r185"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 4,
+      "policy": "app-ts-admin-travel-service",
+      "fullSnapshot": "9c2355a72e4f2d6a9fdc8de30b76f96b895e3da3c3730f551d54c9ea785f97c9",
+      "snapshots": {
+        "opened": "12d32a3cc7d315184854ae8c3f16c945ef2aeb9bc379d2675533414d141beee6",
+        "before": "1e4a0e01f85ac6a7e1e227b83be5272743d5733f4c6777fe59caea9e6e44e8c1",
+        "after": "e0fb266cf1b4b68f6229ee32021b5836f5aa93395f013713445fa21c967638ff"
+      },
+      "relations": 49,
+      "predicted": {
+        "r153": "over-permission"
+      },
+      "selected": [
+        "r113",
+        "r153"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 5,
+      "policy": "app-ts-route-service",
+      "fullSnapshot": "6aea5da8f049ceed82b4611d521aef50fbfea5cae3f998d09a25411a3694a395",
+      "snapshots": {
+        "opened": "4a66242088ddac7eb1f51d2087e52afe875d0a03afebbae6f69aee138f60aad6",
+        "before": "cb8021768df51543602a0fa178579c58ff6068d1bd70895ca228469da44be4ca",
+        "after": "d5b0eb39892604fd9bd1e2eed27ea9474626cc7f93111b8e53f7f12a8c8a6b72"
+      },
+      "relations": 42,
+      "predicted": {
+        "r008": "under-permission",
+        "r015": "under-permission",
+        "r076": "under-permission",
+        "r099": "under-permission",
+        "r105": "under-permission",
+        "r136": "under-permission"
+      },
+      "selected": [
+        "r008",
+        "r015",
+        "r076",
+        "r099",
+        "r105",
+        "r136",
+        "r195"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 6,
+      "policy": "app-ts-admin-user-service",
+      "fullSnapshot": "edf9fb005e76ffd4090a103e071d3c27fd99ef8eecd5846ce27366ae84dd0d6d",
+      "snapshots": {
+        "opened": "b907fa4b5d828b2d3e77d379260da045d1f106900be071a85467bcd954d7f0e0",
+        "before": "76c9fb2e1627ec8e505923669e4ecd62aa68afc6810e4cfac17439405ad3c75e",
+        "after": "b64e469514212decc9fda9e1e5c1072cd423906380fcf6fbf61ab67bf30e701d"
+      },
+      "relations": 36,
+      "predicted": {
+        "r154": "over-permission"
+      },
+      "selected": [
+        "r114",
+        "r154"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 7,
+      "policy": "app-ts-payment-service",
+      "fullSnapshot": "e80e636cce0a299a9b2139ddabedeed42e869a479c90e1e365e4c65bf00f1b7b",
+      "snapshots": {
+        "opened": "aae4059ffbd29cf04f0f599795c79d7e15e5c73450fc4029a35d3ec9257c0003",
+        "before": "74d4fa006195317412bd3f71f0faf922cc90c3b25d2c1053dc66f37def1b7ca4",
+        "after": "f63e2e740ffdefe01860e0f2db723ec505e6d1bc9142d5533d5423af670b7323"
+      },
+      "relations": 24,
+      "predicted": {
+        "r039": "under-permission",
+        "r130": "under-permission"
+      },
+      "selected": [
+        "r039",
+        "r130",
+        "r187"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 8,
+      "policy": "app-ts-delivery-mongo",
+      "fullSnapshot": "f02b34e0998e88bd958751c95fbfd961bf448b0850fd59cec0482dc33df9beca",
+      "snapshots": {
+        "opened": "156bc802a9c763f08ae395cdb69b78cb9373ab17619a17985053ef08e6c4057a",
+        "before": "2fc43d1572592f52c9984bb5d3ac9c4a3d60bd8f538ab30cb78e51c162e01453",
+        "after": "506f833561ccce4eb6425f80760bc2f01a60cd1c987bdcf46d45115b15160a82"
+      },
+      "relations": 22,
+      "predicted": {
+        "r170": "over-permission"
+      },
+      "selected": [
+        "r028",
+        "r170"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 9,
+      "policy": "app-ts-order-mongo",
+      "fullSnapshot": "3ed6192af801bcfcce7779e859325d68fd98febf224578176148921e8a19fc6c",
+      "snapshots": {
+        "opened": "82568ffe75fdd3ead8d1f2fde67281cd428a03abaf71cb0eb37c3e7a30904e45",
+        "before": "8e8553747506c56f96ff7198ff91c18fdd6008bdac4fa89dfeb6f530aa49e3cf",
+        "after": "e6ee6e8f36bf358f12302582b698b69b9a831ede9d921e90da48eeb7601f61d9"
+      },
+      "relations": 25,
+      "predicted": {
+        "r043": "under-permission"
+      },
+      "selected": [
+        "r043",
+        "r182"
+      ],
+      "omitted": []
+    },
+    {
+      "batch": 10,
+      "policy": "app-rabbitmq",
+      "fullSnapshot": "c555a8c332368da44893c049d7358fe0237cff9f6bf876e825f3f52d47f0262c",
+      "snapshots": {
+        "opened": "a1c1886ec0f02b95aab10066c8abc5333c630c9aec71985196161c5ffe0a3f68",
+        "before": "693f5ee276068b1034d83172cbe79c0a11fdd4f0d6b2b7222807e646a73ece62",
+        "after": "ef6a949caf3f4c1ff69ccff0100736ef9b3602b712fd055ce9bb008f43991b4e"
+      },
+      "relations": 16,
+      "predicted": {
+        "r149": "over-permission"
+      },
+      "selected": [
+        "r149"
+      ],
+      "omitted": []
+    }
+  ]
+}

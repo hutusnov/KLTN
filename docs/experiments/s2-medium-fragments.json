@@ -1,0 +1,114 @@
+{
+  "blockVerified": false,
+  "uniqueRuns": 42,
+  "fragments": [
+    {
+      "case": "teastore/missing-rule",
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 42
+      },
+      "strategyWallSeconds": {
+        "full-matrix": 897.9380627160003,
+        "change-aware": 177.5807754499997
+      },
+      "timeReductionPct": 80.22349393310384,
+      "referenceDrift": {
+        "teastore/r010": "under-permission"
+      },
+      "selectedDrift": {
+        "teastore/r010": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/target-mismatch",
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 6
+      },
+      "strategyWallSeconds": {
+        "change-aware": 53.044162682000206,
+        "full-matrix": 859.5624850690001
+      },
+      "timeReductionPct": 93.82893464949879,
+      "referenceDrift": {
+        "online-boutique/r008": "under-permission"
+      },
+      "selectedDrift": {
+        "online-boutique/r008": "under-permission"
+      }
+    },
+    {
+      "case": "teastore/target-mismatch",
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 42
+      },
+      "strategyWallSeconds": {
+        "full-matrix": 895.5805667269997,
+        "change-aware": 180.6619268049999
+      },
+      "timeReductionPct": 79.82739537714075,
+      "referenceDrift": {
+        "teastore/r010": "under-permission"
+      },
+      "selectedDrift": {
+        "teastore/r010": "under-permission"
+      }
+    },
+    {
+      "case": "teastore/protocol-mismatch",
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 42
+      },
+      "strategyWallSeconds": {
+        "change-aware": 178.73508611000034,
+        "full-matrix": 901.7686320169996
+      },
+      "timeReductionPct": 80.17949618515551,
+      "referenceDrift": {
+        "teastore/r010": "under-permission"
+      },
+      "selectedDrift": {
+        "teastore/r010": "under-permission"
+      }
+    },
+    {
+      "case": "teastore/missing-app-policy",
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 42
+      },
+      "strategyWallSeconds": {
+        "change-aware": 179.83662157400067,
+        "full-matrix": 899.7134067299994
+      },
+      "timeReductionPct": 80.01178817290105,
+      "referenceDrift": {
+        "teastore/r010": "under-permission"
+      },
+      "selectedDrift": {
+        "teastore/r010": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/extra-open-rule",
+      "attempts": {
+        "full-matrix": 473,
+        "change-aware": 6
+      },
+      "strategyWallSeconds": {
+        "full-matrix": 860.4613087859998,
+        "change-aware": 45.88254879499982
+      },
+      "timeReductionPct": 94.66768019357731,
+      "referenceDrift": {
+        "online-boutique/r017": "over-permission"
+      },
+      "selectedDrift": {
+        "online-boutique/r017": "over-permission"
+      }
+    }
+  ]
+}

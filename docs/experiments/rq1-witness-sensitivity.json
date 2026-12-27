@@ -1,0 +1,146 @@
+{
+  "runtimeExecuted": false,
+  "profile": "small",
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "excludedFromNPGuard": [
+    "teastore/r008"
+  ],
+  "cases": {
+    "teastore/peer-mismatch": {
+      "withWitness": {
+        "r010": "under-permission"
+      },
+      "withoutWitness": {
+        "r010": "under-permission"
+      }
+    },
+    "teastore/extra-peer": {
+      "withWitness": {
+        "r015": "over-permission"
+      },
+      "withoutWitness": {
+        "r015": "over-permission"
+      }
+    },
+    "teastore/equivalent-peer": {
+      "withWitness": {},
+      "withoutWitness": {}
+    },
+    "teastore/port-mismatch": {
+      "withWitness": {
+        "r010": "under-permission"
+      },
+      "withoutWitness": {
+        "r010": "under-permission"
+      }
+    },
+    "teastore/protocol-mismatch": {
+      "withWitness": {
+        "r010": "under-permission"
+      },
+      "withoutWitness": {
+        "r010": "under-permission"
+      }
+    },
+    "teastore/missing-rule": {
+      "withWitness": {
+        "r010": "under-permission"
+      },
+      "withoutWitness": {
+        "r010": "under-permission"
+      }
+    },
+    "teastore/extra-open-rule": {
+      "withWitness": {
+        "r015": "over-permission"
+      },
+      "withoutWitness": {
+        "r015": "over-permission"
+      }
+    },
+    "teastore/target-mismatch": {
+      "withWitness": {
+        "r010": "under-permission"
+      },
+      "withoutWitness": {
+        "r015": "over-permission"
+      }
+    },
+    "teastore/missing-app-policy": {
+      "withWitness": {
+        "r010": "under-permission"
+      },
+      "withoutWitness": {
+        "r015": "over-permission"
+      }
+    },
+    "online-boutique/peer-mismatch": {
+      "withWitness": {
+        "r008": "under-permission"
+      },
+      "withoutWitness": {
+        "r008": "under-permission"
+      }
+    },
+    "online-boutique/extra-peer": {
+      "withWitness": {
+        "r017": "over-permission"
+      },
+      "withoutWitness": {
+        "r017": "over-permission"
+      }
+    },
+    "online-boutique/equivalent-peer": {
+      "withWitness": {},
+      "withoutWitness": {}
+    },
+    "online-boutique/port-mismatch": {
+      "withWitness": {
+        "r008": "under-permission"
+      },
+      "withoutWitness": {
+        "r008": "under-permission"
+      }
+    },
+    "online-boutique/protocol-mismatch": {
+      "withWitness": {
+        "r008": "under-permission"
+      },
+      "withoutWitness": {
+        "r008": "under-permission"
+      }
+    },
+    "online-boutique/missing-rule": {
+      "withWitness": {
+        "r008": "under-permission"
+      },
+      "withoutWitness": {
+        "r008": "under-permission"
+      }
+    },
+    "online-boutique/extra-open-rule": {
+      "withWitness": {
+        "r017": "over-permission"
+      },
+      "withoutWitness": {
+        "r017": "over-permission"
+      }
+    },
+    "online-boutique/target-mismatch": {
+      "withWitness": {
+        "r008": "under-permission"
+      },
+      "withoutWitness": {
+        "r017": "over-permission"
+      }
+    },
+    "online-boutique/missing-app-policy": {
+      "withWitness": {
+        "r008": "under-permission"
+      },
+      "withoutWitness": {
+        "r017": "over-permission"
+      }
+    }
+  }
+}

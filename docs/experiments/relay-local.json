@@ -1,0 +1,147 @@
+{
+  "run": {
+    "commit": "f3bf0650d1584f39df0d17b0d52db89de92597c9",
+    "model": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "server": {
+      "version": "0.40.16"
+    },
+    "started": 1798160213.5303934
+  },
+  "cases": {
+    "extra-peer": {
+      "rule": {
+        "target": "link-08",
+        "predictedDrift": {},
+        "passed": true,
+        "afterSha256": "95266005f5373a6c6f89dbfda2e0e783ca10b0dbcfa594b25b7bd63975fe1578",
+        "runtimeVerified": null
+      },
+      "original": {
+        "target": "link-08",
+        "predictedDrift": {},
+        "passed": true,
+        "afterSha256": "95266005f5373a6c6f89dbfda2e0e783ca10b0dbcfa594b25b7bd63975fe1578",
+        "runtimeVerified": null,
+        "response": "f2d2dff9946198036f45c8c960df63132cbeb38b3979f12c2b87b8d41df8890f",
+        "prompt": 1872,
+        "generated": 415,
+        "seconds": 34.29700000002049,
+        "notes": []
+      },
+      "focus": {
+        "target": "link-08",
+        "predictedDrift": {},
+        "passed": true,
+        "afterSha256": "95266005f5373a6c6f89dbfda2e0e783ca10b0dbcfa594b25b7bd63975fe1578",
+        "runtimeVerified": null,
+        "response": "a812e551d00c17a55b91d6d2efe0a5c8f15a355855ba20fe3e161e03af33d694",
+        "prompt": 1918,
+        "generated": 451,
+        "seconds": 33.89100000000326,
+        "notes": []
+      },
+      "fixed": {
+        "target": "link-08",
+        "predictedDrift": {
+          "link-09": "allow"
+        },
+        "passed": false,
+        "afterSha256": "78d46c7ce7cb4f44e73145bac397565f2c2c702933da7136bd86ff97ad2b56ab",
+        "runtimeVerified": null,
+        "response": "a85bb07355471d0b53e8b4dbbf034b886098d538dd9eb81773fde88dc1e72991",
+        "prompt": 2001,
+        "generated": 415,
+        "seconds": 33.937999999994645,
+        "notes": [
+          "NetworkPolicyIngressRule.from",
+          "NetworkPolicyIngressRule.ports"
+        ]
+      },
+      "retrieval": {
+        "target": "link-08",
+        "predictedDrift": {
+          "link-09": "allow"
+        },
+        "passed": false,
+        "afterSha256": "78d46c7ce7cb4f44e73145bac397565f2c2c702933da7136bd86ff97ad2b56ab",
+        "runtimeVerified": null,
+        "response": "a85bb07355471d0b53e8b4dbbf034b886098d538dd9eb81773fde88dc1e72991",
+        "prompt": 2001,
+        "generated": 415,
+        "seconds": 33.937999999994645,
+        "notes": [
+          "NetworkPolicyIngressRule.from",
+          "NetworkPolicyIngressRule.ports"
+        ],
+        "reusedFrom": "fixed"
+      }
+    },
+    "lost-port": {
+      "rule": {
+        "target": "link-06",
+        "predictedDrift": {},
+        "passed": true,
+        "afterSha256": "f679473d91226047666c5b8fc6a00b98cf49acba4ae31ecd255b9d2f68732f4a",
+        "runtimeVerified": null
+      },
+      "original": {
+        "target": "link-06",
+        "predictedDrift": {},
+        "passed": true,
+        "afterSha256": "f679473d91226047666c5b8fc6a00b98cf49acba4ae31ecd255b9d2f68732f4a",
+        "runtimeVerified": null,
+        "response": "e3c48666e5f27a6fbb9808932a195ae315482372dc8bd1475d94f12985e421df",
+        "prompt": 1845,
+        "generated": 466,
+        "seconds": 39.29700000002049,
+        "notes": []
+      },
+      "focus": {
+        "target": "link-06",
+        "predictedDrift": {},
+        "passed": true,
+        "afterSha256": "f679473d91226047666c5b8fc6a00b98cf49acba4ae31ecd255b9d2f68732f4a",
+        "runtimeVerified": null,
+        "response": "5c475533d3b72cb2c3aa2cce507f08328bf00b78927b6aa80bd5bf951f835067",
+        "prompt": 1892,
+        "generated": 441,
+        "seconds": 31.421999999991385,
+        "notes": []
+      },
+      "fixed": {
+        "target": "link-06",
+        "predictedDrift": {
+          "link-03": "allow",
+          "link-08": "allow",
+          "link-09": "allow"
+        },
+        "passed": false,
+        "afterSha256": "c40a12d6751b4e9873a62cd9d26f45bb46c8f28b2874c00f36244081c423b8b7",
+        "runtimeVerified": null,
+        "response": "cb580214465bcd2931f0b7abf2e12c0fa197e4e865e05919b29b42fcfe708099",
+        "prompt": 1975,
+        "generated": 454,
+        "seconds": 34.953000000008615,
+        "notes": [
+          "NetworkPolicyIngressRule.from",
+          "NetworkPolicyIngressRule.ports"
+        ]
+      },
+      "retrieval": {
+        "target": "link-06",
+        "predictedDrift": {},
+        "passed": true,
+        "afterSha256": "f679473d91226047666c5b8fc6a00b98cf49acba4ae31ecd255b9d2f68732f4a",
+        "runtimeVerified": null,
+        "response": "389945c46562089f984a3a8ffb7560067abeedb6b3d6c91ca3adb9ec3d4610ca",
+        "prompt": 1975,
+        "generated": 438,
+        "seconds": 32.14100000000326,
+        "notes": [
+          "NetworkPolicyIngressRule.from",
+          "NetworkPolicySpec.ingress"
+        ]
+      }
+    }
+  }
+}

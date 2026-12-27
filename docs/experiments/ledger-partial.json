@@ -1,0 +1,80 @@
+{
+  "run": {
+    "commit": "bbb63f12018c2f79033b893675e481082f15e80b",
+    "started": 1798217746.0524483,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    }
+  },
+  "stages": {
+    "open": {
+      "runId": "1e69738783974aa08200a64e97e8da59",
+      "attempts": 12,
+      "drift": {},
+      "exitCode": 0,
+      "missed": []
+    },
+    "baseline": {
+      "runId": "86a3511fbe04481ba0da8258b9c98179",
+      "attempts": 12,
+      "drift": {},
+      "exitCode": 0,
+      "missed": []
+    },
+    "reference": {
+      "runId": "3eb85f942f574e7eaac8adf6e82a1c40",
+      "attempts": 12,
+      "drift": {
+        "reader-journal-8112": "over-permission",
+        "publisher-vault-8112": "under-permission"
+      },
+      "exitCode": 1,
+      "missed": []
+    },
+    "selected": {
+      "runId": "a7c9823905af435c95238d8e58edfb44",
+      "attempts": 12,
+      "drift": {
+        "reader-journal-8112": "over-permission",
+        "publisher-vault-8112": "under-permission"
+      },
+      "exitCode": 1,
+      "missed": []
+    },
+    "journal-only": {
+      "runId": "508182b31ea54010b9d2c78ba49a3006",
+      "attempts": 6,
+      "drift": {
+        "reader-journal-8112": "over-permission"
+      },
+      "exitCode": 1,
+      "missed": [
+        "publisher-vault-8112"
+      ]
+    },
+    "vault-only": {
+      "runId": "1cabbfbc1cbd4edb870be90c0cf1e157",
+      "attempts": 6,
+      "drift": {
+        "publisher-vault-8112": "under-permission"
+      },
+      "exitCode": 1,
+      "missed": [
+        "reader-journal-8112"
+      ]
+    },
+    "restore": {
+      "runId": "73629ff929f14a7a987f23c7d2c227c0",
+      "attempts": 12,
+      "drift": {},
+      "exitCode": 0,
+      "missed": []
+    }
+  }
+}

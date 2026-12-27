@@ -77,3 +77,14 @@ class AwsCiLabTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 lab.cleanup(Path(directory), '123-1', '456')
             aws.assert_not_called()
+
+    def test_regression_passes_controller_policy_and_digest(self):
+        import base64
+        import hashlib
+        with patch.object(lab, 'send', return_value='command') as send, patch.object(lab, 'wait_command'):
+            lab.execute_lab('i-test')
+            command = send.call_args.args[1]
+            raw = (lab.ROOT / 'examples/runtime/baseline.yaml').read_bytes()
+            self.assertIn(base64.b64encode(raw).decode(), command)
+            self.assertIn('--restore-policy ' + lab.REMOTE + '/controller-baseline.yaml', command)
+            self.assertIn('--restore-sha256 ' + hashlib.sha256(raw).hexdigest(), command)

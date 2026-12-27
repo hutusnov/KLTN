@@ -1,0 +1,1111 @@
+{
+  "profile": "large",
+  "environment": {
+    "git": "11b57f06c84e07374e7cbbfd5631f42f70f0f9f6",
+    "kubernetes": "v1.33.0",
+    "cilium": [
+      "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15"
+    ],
+    "capacity": {
+      "cpu": "16",
+      "ephemeral-storage": "29378688Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "64771448Ki",
+      "pods": "230"
+    },
+    "kubelet": "v1.33.0"
+  },
+  "missing": [
+    {
+      "round": 1,
+      "index": 2,
+      "key": "teastore/target-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 3,
+      "key": "teastore/protocol-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 4,
+      "key": "teastore/missing-app-policy",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 5,
+      "key": "online-boutique/extra-open-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 6,
+      "key": "online-boutique/extra-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 7,
+      "key": "online-boutique/peer-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 8,
+      "key": "online-boutique/protocol-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 9,
+      "key": "teastore/port-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 10,
+      "key": "teastore/equivalent-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 11,
+      "key": "online-boutique/missing-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 12,
+      "key": "teastore/extra-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 13,
+      "key": "online-boutique/port-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 14,
+      "key": "teastore/peer-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 15,
+      "key": "teastore/extra-open-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 16,
+      "key": "online-boutique/missing-app-policy",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 1,
+      "index": 17,
+      "key": "online-boutique/equivalent-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 0,
+      "key": "online-boutique/extra-open-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 1,
+      "key": "online-boutique/extra-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 2,
+      "key": "teastore/extra-open-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 3,
+      "key": "online-boutique/missing-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 4,
+      "key": "online-boutique/peer-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 5,
+      "key": "online-boutique/protocol-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 6,
+      "key": "teastore/target-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 7,
+      "key": "online-boutique/equivalent-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 8,
+      "key": "teastore/equivalent-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 9,
+      "key": "online-boutique/target-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 10,
+      "key": "teastore/missing-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 11,
+      "key": "teastore/protocol-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 12,
+      "key": "teastore/peer-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 13,
+      "key": "teastore/port-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 14,
+      "key": "online-boutique/port-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 15,
+      "key": "online-boutique/missing-app-policy",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 16,
+      "key": "teastore/missing-app-policy",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 2,
+      "index": 17,
+      "key": "teastore/extra-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 0,
+      "key": "teastore/missing-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 1,
+      "key": "online-boutique/extra-open-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 2,
+      "key": "teastore/protocol-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 3,
+      "key": "teastore/port-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 4,
+      "key": "teastore/equivalent-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 5,
+      "key": "online-boutique/missing-app-policy",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 6,
+      "key": "teastore/peer-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 7,
+      "key": "online-boutique/equivalent-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 8,
+      "key": "online-boutique/target-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 9,
+      "key": "teastore/target-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 10,
+      "key": "online-boutique/peer-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 11,
+      "key": "online-boutique/missing-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 12,
+      "key": "online-boutique/port-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 13,
+      "key": "teastore/extra-open-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 14,
+      "key": "online-boutique/protocol-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 15,
+      "key": "online-boutique/extra-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 16,
+      "key": "teastore/extra-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 3,
+      "index": 17,
+      "key": "teastore/missing-app-policy",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 0,
+      "key": "online-boutique/extra-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 1,
+      "key": "teastore/extra-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 2,
+      "key": "teastore/missing-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 3,
+      "key": "teastore/missing-app-policy",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 4,
+      "key": "teastore/peer-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 5,
+      "key": "online-boutique/extra-open-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 6,
+      "key": "teastore/target-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 7,
+      "key": "online-boutique/peer-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 8,
+      "key": "teastore/port-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 9,
+      "key": "online-boutique/missing-app-policy",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 10,
+      "key": "online-boutique/port-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 11,
+      "key": "teastore/extra-open-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 12,
+      "key": "online-boutique/equivalent-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 13,
+      "key": "online-boutique/protocol-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 14,
+      "key": "teastore/equivalent-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 15,
+      "key": "online-boutique/target-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 16,
+      "key": "online-boutique/missing-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 4,
+      "index": 17,
+      "key": "teastore/protocol-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 0,
+      "key": "teastore/equivalent-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 1,
+      "key": "teastore/port-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 2,
+      "key": "teastore/missing-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 3,
+      "key": "online-boutique/peer-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 4,
+      "key": "teastore/extra-open-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 5,
+      "key": "online-boutique/protocol-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 6,
+      "key": "teastore/extra-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 7,
+      "key": "teastore/peer-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 8,
+      "key": "online-boutique/extra-peer",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 9,
+      "key": "online-boutique/missing-app-policy",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 10,
+      "key": "teastore/missing-app-policy",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 11,
+      "key": "online-boutique/equivalent-peer",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 12,
+      "key": "teastore/protocol-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 13,
+      "key": "online-boutique/extra-open-rule",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 14,
+      "key": "online-boutique/missing-rule",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 15,
+      "key": "online-boutique/target-mismatch",
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 16,
+      "key": "online-boutique/port-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    },
+    {
+      "round": 5,
+      "index": 17,
+      "key": "teastore/target-mismatch",
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ]
+    }
+  ],
+  "scheduleComplete": false,
+  "overall": {
+    "pairs": 2,
+    "attempts": {
+      "full-matrix": 2896,
+      "change-aware": 144
+    },
+    "probeReductionPct": 95.02762430939227,
+    "medianWallReductionPct": 88.73384217500531,
+    "slowerPairs": 0,
+    "targetWindows": 2,
+    "skippedTargetWindows": 0,
+    "medianTargetWindowReductionPct": 87.82873629323836,
+    "referenceDrifts": 2,
+    "directionHits": 2,
+    "sameDirectionRecall": 1.0,
+    "omittedDrifts": 0,
+    "disagreements": 0,
+    "noReferenceDriftPairs": 0
+  },
+  "byApplication": {
+    "teastore": {
+      "pairs": 1,
+      "attempts": {
+        "full-matrix": 1448,
+        "change-aware": 132
+      },
+      "probeReductionPct": 90.88397790055248,
+      "medianWallReductionPct": 80.95243132287776,
+      "slowerPairs": 0,
+      "targetWindows": 1,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 82.05402680366129,
+      "referenceDrifts": 1,
+      "directionHits": 1,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 0
+    },
+    "online-boutique": {
+      "pairs": 1,
+      "attempts": {
+        "full-matrix": 1448,
+        "change-aware": 12
+      },
+      "probeReductionPct": 99.17127071823204,
+      "medianWallReductionPct": 96.51525302713286,
+      "slowerPairs": 0,
+      "targetWindows": 1,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 93.60344578281546,
+      "referenceDrifts": 1,
+      "directionHits": 1,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 0
+    }
+  },
+  "byFirstStrategy": {
+    "full-matrix": {
+      "pairs": 1,
+      "attempts": {
+        "full-matrix": 1448,
+        "change-aware": 132
+      },
+      "probeReductionPct": 90.88397790055248,
+      "medianWallReductionPct": 80.95243132287776,
+      "slowerPairs": 0,
+      "targetWindows": 1,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 82.05402680366129,
+      "referenceDrifts": 1,
+      "directionHits": 1,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 0
+    },
+    "change-aware": {
+      "pairs": 1,
+      "attempts": {
+        "full-matrix": 1448,
+        "change-aware": 12
+      },
+      "probeReductionPct": 99.17127071823204,
+      "medianWallReductionPct": 96.51525302713286,
+      "slowerPairs": 0,
+      "targetWindows": 1,
+      "skippedTargetWindows": 0,
+      "medianTargetWindowReductionPct": 93.60344578281546,
+      "referenceDrifts": 1,
+      "directionHits": 1,
+      "sameDirectionRecall": 1.0,
+      "omittedDrifts": 0,
+      "disagreements": 0,
+      "noReferenceDriftPairs": 0
+    }
+  },
+  "budgetStops": [
+    {
+      "round": 1,
+      "nextIndex": 2,
+      "markerTime": 1798184028,
+      "verifiedPrefix": 2
+    }
+  ],
+  "pairs": [
+    {
+      "selectionRule": "relation-endpoints-v1",
+      "fallback": {},
+      "attempts": {
+        "full-matrix": 1448,
+        "change-aware": 132
+      },
+      "order": [
+        "full-matrix",
+        "change-aware"
+      ],
+      "probeWindowSeconds": {
+        "full-matrix": {
+          "teastore": 2356.9088978930013,
+          "online-boutique": 784.4617315830001
+        },
+        "change-aware": {
+          "teastore": 422.9702390780003,
+          "online-boutique": null
+        }
+      },
+      "probeWindowReductionPct": {
+        "teastore": 82.05402680366129,
+        "online-boutique": null
+      },
+      "strategyWallSeconds": {
+        "full-matrix": 2571.611854658,
+        "change-aware": 489.82953412499955
+      },
+      "timeReductionPct": 80.95243132287776,
+      "probeReductionPct": 90.88397790055248,
+      "referenceDrift": {
+        "teastore/r010": "under-permission"
+      },
+      "selectedDrift": {
+        "teastore/r010": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "online-boutique/r001",
+        "online-boutique/r002",
+        "online-boutique/r003",
+        "online-boutique/r004",
+        "online-boutique/r005",
+        "online-boutique/r006",
+        "online-boutique/r007",
+        "online-boutique/r008",
+        "online-boutique/r009",
+        "online-boutique/r010",
+        "online-boutique/r011",
+        "online-boutique/r012",
+        "online-boutique/r013",
+        "online-boutique/r014",
+        "online-boutique/r015",
+        "online-boutique/r016",
+        "online-boutique/r017",
+        "online-boutique/r018",
+        "online-boutique/r019",
+        "online-boutique/r020",
+        "online-boutique/r021",
+        "online-boutique/r022",
+        "online-boutique/r023",
+        "online-boutique/r024",
+        "online-boutique/r025",
+        "online-boutique/r026",
+        "online-boutique/r027",
+        "teastore/r001",
+        "teastore/r002",
+        "teastore/r003",
+        "teastore/r004",
+        "teastore/r005",
+        "teastore/r006",
+        "teastore/r007",
+        "teastore/r008",
+        "teastore/r009",
+        "teastore/r011",
+        "teastore/r012",
+        "teastore/r013",
+        "teastore/r014",
+        "teastore/r016",
+        "teastore/r017",
+        "teastore/r018",
+        "teastore/r019",
+        "teastore/r020",
+        "teastore/r021"
+      ],
+      "sameDirectionRecall": 1.0,
+      "round": 1,
+      "index": 0,
+      "key": "teastore/missing-rule",
+      "app": "teastore",
+      "block": "D:\\STUDY\\KLTN\\tmp\\large25-r1\\out"
+    },
+    {
+      "selectionRule": "relation-endpoints-v1",
+      "fallback": {},
+      "attempts": {
+        "full-matrix": 1448,
+        "change-aware": 12
+      },
+      "order": [
+        "change-aware",
+        "full-matrix"
+      ],
+      "probeWindowSeconds": {
+        "full-matrix": {
+          "teastore": 2219.7202630009997,
+          "online-boutique": 795.2125123139995
+        },
+        "change-aware": {
+          "teastore": null,
+          "online-boutique": 50.866199492000305
+        }
+      },
+      "probeWindowReductionPct": {
+        "teastore": null,
+        "online-boutique": 93.60344578281546
+      },
+      "strategyWallSeconds": {
+        "change-aware": 84.81940026899974,
+        "full-matrix": 2434.018909534001
+      },
+      "timeReductionPct": 96.51525302713286,
+      "probeReductionPct": 99.17127071823204,
+      "referenceDrift": {
+        "online-boutique/r008": "under-permission"
+      },
+      "selectedDrift": {
+        "online-boutique/r008": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "online-boutique/r001",
+        "online-boutique/r002",
+        "online-boutique/r003",
+        "online-boutique/r004",
+        "online-boutique/r005",
+        "online-boutique/r006",
+        "online-boutique/r007",
+        "online-boutique/r009",
+        "online-boutique/r010",
+        "online-boutique/r011",
+        "online-boutique/r012",
+        "online-boutique/r013",
+        "online-boutique/r014",
+        "online-boutique/r015",
+        "online-boutique/r016",
+        "online-boutique/r018",
+        "online-boutique/r019",
+        "online-boutique/r020",
+        "online-boutique/r021",
+        "online-boutique/r022",
+        "online-boutique/r023",
+        "online-boutique/r024",
+        "online-boutique/r025",
+        "online-boutique/r026",
+        "online-boutique/r027",
+        "teastore/r001",
+        "teastore/r002",
+        "teastore/r003",
+        "teastore/r004",
+        "teastore/r005",
+        "teastore/r006",
+        "teastore/r007",
+        "teastore/r008",
+        "teastore/r009",
+        "teastore/r010",
+        "teastore/r011",
+        "teastore/r012",
+        "teastore/r013",
+        "teastore/r014",
+        "teastore/r015",
+        "teastore/r016",
+        "teastore/r017",
+        "teastore/r018",
+        "teastore/r019",
+        "teastore/r020",
+        "teastore/r021"
+      ],
+      "sameDirectionRecall": 1.0,
+      "round": 1,
+      "index": 1,
+      "key": "online-boutique/target-mismatch",
+      "app": "online-boutique",
+      "block": "D:\\STUDY\\KLTN\\tmp\\large25-r1\\out"
+    }
+  ]
+}

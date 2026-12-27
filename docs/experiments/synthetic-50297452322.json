@@ -1,0 +1,58 @@
+{
+  "run": {
+    "commit": "0dc1351d08091e6afa5838fcc72e3a656fb53ae6",
+    "started": 1797597799.057446,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    }
+  },
+  "comparison": {
+    "fullAttempts": 9,
+    "selectedAttempts": 4,
+    "staticVsFull": {},
+    "referenceDrift": {
+      "client-alpha-81": "over-permission",
+      "guest-alpha-80": "over-permission",
+      "guest-alpha-81": "over-permission"
+    },
+    "selectedDrift": {
+      "client-alpha-81": "over-permission",
+      "guest-alpha-80": "over-permission",
+      "guest-alpha-81": "over-permission"
+    },
+    "omittedDrift": [],
+    "disagreementOnTested": [],
+    "untested": [
+      "client-beta-80",
+      "client-beta-81",
+      "guest-beta-80",
+      "guest-beta-81",
+      "other"
+    ],
+    "sameDirectionRecall": 1.0
+  },
+  "static_labels": {
+    "client-alpha-80": "match",
+    "client-alpha-81": "over-permission",
+    "guest-alpha-80": "over-permission",
+    "guest-alpha-81": "over-permission",
+    "client-beta-80": "match",
+    "client-beta-81": "match",
+    "guest-beta-80": "match",
+    "guest-beta-81": "match",
+    "other": "match"
+  },
+  "seconds": {
+    "open": 49.428815136,
+    "baseline": 44.16937614599999,
+    "reference": 41.08700376200002,
+    "selected": 26.981298664000008,
+    "restore": 45.15009441300003
+  }
+}

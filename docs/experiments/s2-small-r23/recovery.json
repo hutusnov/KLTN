@@ -1,0 +1,202 @@
+{
+  "beforeRestart": {
+    "rows": [
+      {
+        "case": "teastore/missing-rule",
+        "r2Index": 10,
+        "r3Index": 0,
+        "r3First": "full-matrix",
+        "fullSeconds": 2.520475291999901,
+        "s2Seconds": 0.2848006060003172,
+        "reductionPp": 0.16101597179576288,
+        "sameDrift": true
+      },
+      {
+        "case": "online-boutique/extra-open-rule",
+        "r2Index": 0,
+        "r3Index": 1,
+        "r3First": "full-matrix",
+        "fullSeconds": 2.5364224470001773,
+        "s2Seconds": 0.1448334299996077,
+        "reductionPp": 0.14050143052635633,
+        "sameDrift": true
+      },
+      {
+        "case": "teastore/protocol-mismatch",
+        "r2Index": 11,
+        "r3Index": 2,
+        "r3First": "change-aware",
+        "fullSeconds": -0.5999578569990263,
+        "s2Seconds": -0.3290883279996706,
+        "reductionPp": 0.09465362411805245,
+        "sameDrift": true
+      },
+      {
+        "case": "teastore/port-mismatch",
+        "r2Index": 13,
+        "r3Index": 3,
+        "r3First": "full-matrix",
+        "fullSeconds": -0.44816475700008596,
+        "s2Seconds": 0.3197051349989124,
+        "reductionPp": -0.21935220430289348,
+        "sameDrift": true
+      },
+      {
+        "case": "teastore/equivalent-peer",
+        "r2Index": 8,
+        "r3Index": 4,
+        "r3First": "change-aware",
+        "fullSeconds": -0.522543314998984,
+        "s2Seconds": 0.6624269439998898,
+        "reductionPp": -0.4061753759008013,
+        "sameDrift": true
+      },
+      {
+        "case": "online-boutique/missing-app-policy",
+        "r2Index": 15,
+        "r3Index": 5,
+        "r3First": "change-aware",
+        "fullSeconds": 1.4089490459991794,
+        "s2Seconds": -0.27029636800034496,
+        "reductionPp": 0.26738108802692295,
+        "sameDrift": true
+      },
+      {
+        "case": "teastore/peer-mismatch",
+        "r2Index": 12,
+        "r3Index": 6,
+        "r3First": "full-matrix",
+        "fullSeconds": 5.77138412199929,
+        "s2Seconds": 1.2657211129981079,
+        "reductionPp": 0.06346093434790134,
+        "sameDrift": true
+      },
+      {
+        "case": "online-boutique/equivalent-peer",
+        "r2Index": 7,
+        "r3Index": 7,
+        "r3First": "full-matrix",
+        "fullSeconds": 4.889700027001254,
+        "s2Seconds": 0.28209465299960357,
+        "reductionPp": 0.27106082745810056,
+        "sameDrift": true
+      },
+      {
+        "case": "online-boutique/target-mismatch",
+        "r2Index": 9,
+        "r3Index": 8,
+        "r3First": "change-aware",
+        "fullSeconds": 2.710072866999326,
+        "s2Seconds": 0.6301590530010799,
+        "reductionPp": -0.083619199156999,
+        "sameDrift": true
+      },
+      {
+        "case": "teastore/target-mismatch",
+        "r2Index": 6,
+        "r3Index": 9,
+        "r3First": "full-matrix",
+        "fullSeconds": 3.5627106780002578,
+        "s2Seconds": 0.30251568700032294,
+        "reductionPp": 0.2774636720629786,
+        "sameDrift": true
+      },
+      {
+        "case": "online-boutique/peer-mismatch",
+        "r2Index": 4,
+        "r3Index": 10,
+        "r3First": "full-matrix",
+        "fullSeconds": 0.6209946249996392,
+        "s2Seconds": 0.34113567699978375,
+        "reductionPp": -0.12031533940590577,
+        "sameDrift": true
+      },
+      {
+        "case": "online-boutique/missing-rule",
+        "r2Index": 3,
+        "r3Index": 11,
+        "r3First": "change-aware",
+        "fullSeconds": 4.454864277000297,
+        "s2Seconds": 0.6789704779998829,
+        "reductionPp": 0.05010140253247641,
+        "sameDrift": true
+      }
+    ],
+    "medians": {
+      "fullSeconds": 2.528448869500039,
+      "s2Seconds": 0.31111041099961767,
+      "reductionPp": 0.0790572792329769
+    },
+    "maxAbsolutePp": 0.4061753759008013
+  },
+  "afterRestart": {
+    "rows": [
+      {
+        "case": "online-boutique/port-mismatch",
+        "r2Index": 14,
+        "r3Index": 12,
+        "r3First": "full-matrix",
+        "fullSeconds": -1.270299350999494,
+        "s2Seconds": 0.30505575399968166,
+        "reductionPp": -0.27516733441827057,
+        "sameDrift": true
+      },
+      {
+        "case": "teastore/extra-open-rule",
+        "r2Index": 2,
+        "r3Index": 13,
+        "r3First": "change-aware",
+        "fullSeconds": 1.3101325790000828,
+        "s2Seconds": 0.7343016039999384,
+        "reductionPp": -0.2450024597286955,
+        "sameDrift": true
+      },
+      {
+        "case": "online-boutique/protocol-mismatch",
+        "r2Index": 5,
+        "r3Index": 14,
+        "r3First": "change-aware",
+        "fullSeconds": -1.7278405659997134,
+        "s2Seconds": -0.3018318880001516,
+        "reductionPp": 0.0029584472370487447,
+        "sameDrift": true
+      },
+      {
+        "case": "online-boutique/extra-peer",
+        "r2Index": 1,
+        "r3Index": 15,
+        "r3First": "change-aware",
+        "fullSeconds": 0.5119705360000353,
+        "s2Seconds": -0.2958951220000472,
+        "reductionPp": 0.20073409792274788,
+        "sameDrift": true
+      },
+      {
+        "case": "teastore/extra-peer",
+        "r2Index": 17,
+        "r3Index": 16,
+        "r3First": "full-matrix",
+        "fullSeconds": 1.542255197000486,
+        "s2Seconds": -0.7075975960001415,
+        "reductionPp": 0.544393718285221,
+        "sameDrift": true
+      },
+      {
+        "case": "teastore/missing-app-policy",
+        "r2Index": 16,
+        "r3Index": 17,
+        "r3First": "change-aware",
+        "fullSeconds": -1.7729083600002014,
+        "s2Seconds": -0.25751456700072595,
+        "reductionPp": -0.0887224958537729,
+        "sameDrift": true
+      }
+    ],
+    "medians": {
+      "fullSeconds": -0.37916440749972935,
+      "s2Seconds": -0.27670484450038657,
+      "reductionPp": -0.04288202430836208
+    },
+    "maxAbsolutePp": 0.544393718285221
+  }
+}

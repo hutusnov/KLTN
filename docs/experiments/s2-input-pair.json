@@ -1,0 +1,96 @@
+{
+  "single": {
+    "commit": "4f1bd43e295c93b5319d96303b7849bdbe6e67ea",
+    "started": 1797660073.8214703,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "commandOrder": [
+      "reported",
+      "cli"
+    ],
+    "drift": {
+      "client-beta-80": "under-permission",
+      "client-beta-81": "over-permission"
+    },
+    "incomplete": {
+      "seconds": 84.252914336,
+      "decision": {
+        "selectedExitCode": 3,
+        "confirmed": true,
+        "finalReport": "full/report.json",
+        "sameContext": true,
+        "exitCode": 1
+      },
+      "attempts": [
+        4,
+        9
+      ]
+    },
+    "complete": {
+      "seconds": 47.07082937200002,
+      "decision": {
+        "selectedExitCode": 1,
+        "confirmed": false,
+        "finalReport": "selected/report.json",
+        "exitCode": 1
+      },
+      "attempts": [
+        8
+      ]
+    }
+  },
+  "split": {
+    "commit": "4f1bd43e295c93b5319d96303b7849bdbe6e67ea",
+    "started": 1797660072.202849,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    },
+    "commandOrder": [
+      "cli",
+      "reported"
+    ],
+    "drift": {
+      "client-beta-80": "under-permission",
+      "client-beta-81": "over-permission"
+    },
+    "incomplete": {
+      "seconds": 83.110719835,
+      "decision": {
+        "selectedExitCode": 3,
+        "confirmed": true,
+        "finalReport": "full/report.json",
+        "sameContext": true,
+        "exitCode": 1
+      },
+      "attempts": [
+        4,
+        9
+      ]
+    },
+    "complete": {
+      "seconds": 46.15926378199998,
+      "decision": {
+        "selectedExitCode": 1,
+        "confirmed": false,
+        "finalReport": "selected/report.json",
+        "exitCode": 1
+      },
+      "attempts": [
+        8
+      ]
+    }
+  }
+}

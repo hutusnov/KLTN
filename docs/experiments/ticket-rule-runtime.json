@@ -1,0 +1,249 @@
+{
+  "modelExecuted": false,
+  "cases": [
+    {
+      "commit": "ffdd0d894f65d6c484f6acf6186f4439f5fcb5af",
+      "case": "config",
+      "started": 1797685783.5425916,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "stages": {
+        "open": {
+          "attempts": 6,
+          "exitCode": 0,
+          "seconds": 111.28081575600004,
+          "drift": {}
+        },
+        "baseline": {
+          "attempts": 6,
+          "exitCode": 0,
+          "seconds": 38.033473980999986,
+          "drift": {}
+        },
+        "reference": {
+          "attempts": 6,
+          "exitCode": 1,
+          "seconds": 39.126688305000016,
+          "drift": {
+            "r023": "under-permission"
+          }
+        },
+        "patch": {
+          "attempts": 6,
+          "exitCode": 0,
+          "seconds": 38.11962324799998,
+          "drift": {}
+        },
+        "rollback": {
+          "attempts": 6,
+          "exitCode": 1,
+          "seconds": 39.145842526000024,
+          "drift": {
+            "r023": "under-permission"
+          }
+        },
+        "restore": {
+          "attempts": 6,
+          "exitCode": 0,
+          "seconds": 38.131259229999955,
+          "drift": {}
+        }
+      },
+      "method": "rule-based",
+      "patchSha256": "2cc43b576aa324028aa669ec04cd3041aa9e945fe43298b45d44dba5102b5aee",
+      "oamSha256": "b67ddc06cb92d6630de17cb0d4b8544f7c5aebe4ed9ec5c2252ed020c8de512a"
+    },
+    {
+      "commit": "ffdd0d894f65d6c484f6acf6186f4439f5fcb5af",
+      "case": "station",
+      "started": 1797685773.303394,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "stages": {
+        "open": {
+          "attempts": 6,
+          "exitCode": 0,
+          "seconds": 126.772155219,
+          "drift": {}
+        },
+        "baseline": {
+          "attempts": 6,
+          "exitCode": 0,
+          "seconds": 48.30292468900001,
+          "drift": {}
+        },
+        "reference": {
+          "attempts": 6,
+          "exitCode": 1,
+          "seconds": 46.615347670999995,
+          "drift": {
+            "r199": "over-permission"
+          }
+        },
+        "patch": {
+          "attempts": 6,
+          "exitCode": 0,
+          "seconds": 48.600086439999984,
+          "drift": {}
+        },
+        "rollback": {
+          "attempts": 6,
+          "exitCode": 1,
+          "seconds": 46.62524461100003,
+          "drift": {
+            "r199": "over-permission"
+          }
+        },
+        "restore": {
+          "attempts": 6,
+          "exitCode": 0,
+          "seconds": 47.617840645,
+          "drift": {}
+        }
+      },
+      "method": "rule-based",
+      "patchSha256": "e55497d86b2107c6718c305a982e3b81af1fb3c0e8bab373fb26e2788670e25c",
+      "oamSha256": "b5b3c388f9b3186be7b0fcb84ffb4d3510394e41335d2ef8a0050f3eee5b026d"
+    },
+    {
+      "commit": "ffdd0d894f65d6c484f6acf6186f4439f5fcb5af",
+      "case": "peer-mismatch",
+      "started": 1797685769.4645634,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "stages": {
+        "open": {
+          "attempts": 13,
+          "exitCode": 0,
+          "seconds": 149.68496004000002,
+          "drift": {}
+        },
+        "baseline": {
+          "attempts": 13,
+          "exitCode": 0,
+          "seconds": 82.74049944000001,
+          "drift": {}
+        },
+        "reference": {
+          "attempts": 13,
+          "exitCode": 1,
+          "seconds": 84.23941763099998,
+          "drift": {
+            "r110": "under-permission"
+          }
+        },
+        "patch": {
+          "attempts": 13,
+          "exitCode": 0,
+          "seconds": 82.22750297500005,
+          "drift": {}
+        },
+        "rollback": {
+          "attempts": 13,
+          "exitCode": 1,
+          "seconds": 82.36088162499993,
+          "drift": {
+            "r110": "under-permission"
+          }
+        },
+        "restore": {
+          "attempts": 13,
+          "exitCode": 0,
+          "seconds": 81.04299681999998,
+          "drift": {}
+        }
+      },
+      "method": "rule-based",
+      "patchSha256": "ab3996fd3def3c9822246258ab18ca0c5a1ebe8e2840e0f939a17938742adf02",
+      "oamSha256": "22d7de7139c176cf05b78c2e92a4cdcf56a4ce01f7d42b68e16c4e934843008d"
+    },
+    {
+      "commit": "ffdd0d894f65d6c484f6acf6186f4439f5fcb5af",
+      "case": "extra-peer",
+      "started": 1797685798.719234,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      },
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "stages": {
+        "open": {
+          "attempts": 13,
+          "exitCode": 0,
+          "seconds": 148.829306222,
+          "drift": {}
+        },
+        "baseline": {
+          "attempts": 13,
+          "exitCode": 0,
+          "seconds": 75.202304792,
+          "drift": {}
+        },
+        "reference": {
+          "attempts": 13,
+          "exitCode": 1,
+          "seconds": 74.49976467799996,
+          "drift": {
+            "r150": "over-permission"
+          }
+        },
+        "patch": {
+          "attempts": 13,
+          "exitCode": 0,
+          "seconds": 75.47516016100002,
+          "drift": {}
+        },
+        "rollback": {
+          "attempts": 13,
+          "exitCode": 1,
+          "seconds": 74.474746288,
+          "drift": {
+            "r150": "over-permission"
+          }
+        },
+        "restore": {
+          "attempts": 13,
+          "exitCode": 0,
+          "seconds": 75.47620707299996,
+          "drift": {}
+        }
+      },
+      "method": "rule-based",
+      "patchSha256": "ea5e5ef5d56f35a0bd1a541f2f1ca2c95d4e703a9d36636e461b3efef96978ba",
+      "oamSha256": "b71239440430baf3f7c76b39378cf8c191f12f3e84b1732a4d61996b5f837ace"
+    }
+  ]
+}

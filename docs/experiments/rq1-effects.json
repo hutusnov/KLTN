@@ -1,0 +1,550 @@
+{
+  "small": {
+    "groups": {
+      "configuration": [
+        [
+          "online-boutique/equivalent-peer"
+        ],
+        [
+          "online-boutique/extra-open-rule"
+        ],
+        [
+          "online-boutique/extra-peer"
+        ],
+        [
+          "online-boutique/missing-app-policy"
+        ],
+        [
+          "online-boutique/missing-rule"
+        ],
+        [
+          "online-boutique/peer-mismatch"
+        ],
+        [
+          "online-boutique/port-mismatch"
+        ],
+        [
+          "online-boutique/protocol-mismatch"
+        ],
+        [
+          "online-boutique/target-mismatch"
+        ],
+        [
+          "teastore/equivalent-peer"
+        ],
+        [
+          "teastore/extra-open-rule"
+        ],
+        [
+          "teastore/extra-peer"
+        ],
+        [
+          "teastore/missing-app-policy"
+        ],
+        [
+          "teastore/missing-rule"
+        ],
+        [
+          "teastore/peer-mismatch"
+        ],
+        [
+          "teastore/port-mismatch"
+        ],
+        [
+          "teastore/protocol-mismatch"
+        ],
+        [
+          "teastore/target-mismatch"
+        ]
+      ],
+      "connections": [
+        [
+          "online-boutique/equivalent-peer",
+          "teastore/equivalent-peer"
+        ],
+        [
+          "online-boutique/extra-open-rule"
+        ],
+        [
+          "online-boutique/extra-peer"
+        ],
+        [
+          "online-boutique/missing-app-policy",
+          "online-boutique/missing-rule",
+          "online-boutique/peer-mismatch",
+          "online-boutique/target-mismatch"
+        ],
+        [
+          "online-boutique/port-mismatch"
+        ],
+        [
+          "online-boutique/protocol-mismatch"
+        ],
+        [
+          "teastore/extra-open-rule"
+        ],
+        [
+          "teastore/extra-peer"
+        ],
+        [
+          "teastore/missing-app-policy",
+          "teastore/missing-rule",
+          "teastore/peer-mismatch",
+          "teastore/target-mismatch"
+        ],
+        [
+          "teastore/port-mismatch"
+        ],
+        [
+          "teastore/protocol-mismatch"
+        ]
+      ],
+      "observed": [
+        [
+          "online-boutique/equivalent-peer",
+          "teastore/equivalent-peer"
+        ],
+        [
+          "online-boutique/extra-open-rule",
+          "online-boutique/extra-peer"
+        ],
+        [
+          "online-boutique/missing-app-policy",
+          "online-boutique/missing-rule",
+          "online-boutique/peer-mismatch",
+          "online-boutique/port-mismatch",
+          "online-boutique/protocol-mismatch",
+          "online-boutique/target-mismatch"
+        ],
+        [
+          "teastore/extra-open-rule",
+          "teastore/extra-peer"
+        ],
+        [
+          "teastore/missing-app-policy",
+          "teastore/missing-rule",
+          "teastore/peer-mismatch",
+          "teastore/port-mismatch",
+          "teastore/protocol-mismatch",
+          "teastore/target-mismatch"
+        ]
+      ]
+    },
+    "cases": {
+      "teastore/peer-mismatch": {
+        "configuration": "88ebb06e2ee28c7635c00f85d1b3ba1eee0d022ed601efbcba3f2ff443b9ed4c",
+        "connections": "e83983bfede50b85e63978d05cc7e835801b6082666cc1b419b90faa5f984416",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/extra-peer": {
+        "configuration": "aca8c116679db2d0d9b218c296f567ddaab71402b4f0aa9a9f2a2d51d88a5862",
+        "connections": "73857bc711b0dc4f7c6d63055ddc4c8cb13fe2f1cb5b491a3cac7062b3f648bb",
+        "observed": "cb78704066a526049794a5691515f68636b6c43549e54b2069938e38f10423a6",
+        "drift": {
+          "teastore/r015": "over-permission"
+        }
+      },
+      "teastore/equivalent-peer": {
+        "configuration": "6361d4e3693f796b7f483d5e3b2197453d2c7ce12ab8e7ed193d4fa7cf93b8b0",
+        "connections": "2fb295531fd0c3c493f75505497bb65e507858f6bee9a8242a061d6a44420313",
+        "observed": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "drift": {}
+      },
+      "teastore/port-mismatch": {
+        "configuration": "dd9b6b94eeb120141e5f869522f86d667bc2eaf1c643dc27572038f62c24888a",
+        "connections": "4df809ebd3c298ea6868ff4a22a92acb64b2d7f779a6102fec1cc85295f3167f",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/protocol-mismatch": {
+        "configuration": "4e655e904c1245a853f42286dee9fe50c456ea79747658d239c4a326dfcf4872",
+        "connections": "4fb68461da068a7eff1ea14bfd5f920a29eaf8886d3df50a68a1ea5775c917df",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/missing-rule": {
+        "configuration": "ccbd8cd4d27128c74e3bfc8d697e7a11cd625bcd6fa7cb6d0089544033880341",
+        "connections": "e83983bfede50b85e63978d05cc7e835801b6082666cc1b419b90faa5f984416",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/extra-open-rule": {
+        "configuration": "011b03803ba7c2bd51415a0763daa78aa5bd8a248bbcbbbb53bcc6db5a85e22d",
+        "connections": "b68a3baf3beb3314367889fe52e85f5ec8b1d40c78174d8c00472507f1aa26bc",
+        "observed": "cb78704066a526049794a5691515f68636b6c43549e54b2069938e38f10423a6",
+        "drift": {
+          "teastore/r015": "over-permission"
+        }
+      },
+      "teastore/target-mismatch": {
+        "configuration": "330822aeb6efa38ada6918865d5f10cf96dc2badcb5b834f5336e68fe3e4b351",
+        "connections": "e83983bfede50b85e63978d05cc7e835801b6082666cc1b419b90faa5f984416",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/missing-app-policy": {
+        "configuration": "03048b1d326e5e67bcb2204f91ba4ef97ee1ba10903a678d19b408c50489c8e3",
+        "connections": "e83983bfede50b85e63978d05cc7e835801b6082666cc1b419b90faa5f984416",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "online-boutique/peer-mismatch": {
+        "configuration": "c441df666020506506e435b926bfb1b7c5e03a6092052dac84dd89babc81a12e",
+        "connections": "eccfc75cecafc2205fcb644696c0922243694a02db3403375328f2fccd8d21fa",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/extra-peer": {
+        "configuration": "108452fcb3dbf5eca322d08f99c844005787571dbaceb57ddf2152fc3847c466",
+        "connections": "a4fe3758298101cb9781bc85bffbb28ef9ef0b0fb991c4b1525782636c8ab780",
+        "observed": "8ee1dd7b8d0f0534ebeb95c51852fbf9629413477501c743b5198b350683362d",
+        "drift": {
+          "online-boutique/r017": "over-permission"
+        }
+      },
+      "online-boutique/equivalent-peer": {
+        "configuration": "64c3237b6adcb2d0a6cffa1126f2a643fc8fb047d9d14c2296668ac2290d73d2",
+        "connections": "2fb295531fd0c3c493f75505497bb65e507858f6bee9a8242a061d6a44420313",
+        "observed": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "drift": {}
+      },
+      "online-boutique/port-mismatch": {
+        "configuration": "03f09d0653a3446545105cd75ad64acc2e676e51ef571f8de391f03964e71d9c",
+        "connections": "c0400a158efcd5a388acc6c3be0435f4acd0ed03ef1949a8befcb22b08785f7e",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/protocol-mismatch": {
+        "configuration": "e5fc6dc55bacd21598b6bf3ef5ddfd82247804b8a1ce53c8a39239297bd78b48",
+        "connections": "0e1cb0dab3e3773151b65b96c2a3054eb92ebc4ed71e2519a632c403da7585c1",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/missing-rule": {
+        "configuration": "7ae618050b165214fe2906ef50aeda45dce2c74ba7ea0e8d279718a960e4052c",
+        "connections": "eccfc75cecafc2205fcb644696c0922243694a02db3403375328f2fccd8d21fa",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/extra-open-rule": {
+        "configuration": "068063f6704b4fc50d713fdfdbf3df48fd0278c92840fe2bd94ac7624ad5d323",
+        "connections": "5c5822940395444ae69ae5ba8b068aae7b2706258fd7739e911f14e5ee0995f2",
+        "observed": "8ee1dd7b8d0f0534ebeb95c51852fbf9629413477501c743b5198b350683362d",
+        "drift": {
+          "online-boutique/r017": "over-permission"
+        }
+      },
+      "online-boutique/target-mismatch": {
+        "configuration": "1f5fb328b28915dd509e5d7a733dd63f5c14f252dd889facc773624b445c3437",
+        "connections": "eccfc75cecafc2205fcb644696c0922243694a02db3403375328f2fccd8d21fa",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/missing-app-policy": {
+        "configuration": "ff64b27dd0a0944ce5f44490187525d849e9fb46a28a89f32ce98c7984830033",
+        "connections": "eccfc75cecafc2205fcb644696c0922243694a02db3403375328f2fccd8d21fa",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      }
+    }
+  },
+  "medium": {
+    "groups": {
+      "configuration": [
+        [
+          "online-boutique/equivalent-peer"
+        ],
+        [
+          "online-boutique/extra-open-rule"
+        ],
+        [
+          "online-boutique/extra-peer"
+        ],
+        [
+          "online-boutique/missing-app-policy"
+        ],
+        [
+          "online-boutique/missing-rule"
+        ],
+        [
+          "online-boutique/peer-mismatch"
+        ],
+        [
+          "online-boutique/port-mismatch"
+        ],
+        [
+          "online-boutique/protocol-mismatch"
+        ],
+        [
+          "online-boutique/target-mismatch"
+        ],
+        [
+          "teastore/equivalent-peer"
+        ],
+        [
+          "teastore/extra-open-rule"
+        ],
+        [
+          "teastore/extra-peer"
+        ],
+        [
+          "teastore/missing-app-policy"
+        ],
+        [
+          "teastore/missing-rule"
+        ],
+        [
+          "teastore/peer-mismatch"
+        ],
+        [
+          "teastore/port-mismatch"
+        ],
+        [
+          "teastore/protocol-mismatch"
+        ],
+        [
+          "teastore/target-mismatch"
+        ]
+      ],
+      "connections": [
+        [
+          "online-boutique/equivalent-peer",
+          "teastore/equivalent-peer"
+        ],
+        [
+          "online-boutique/extra-open-rule"
+        ],
+        [
+          "online-boutique/extra-peer"
+        ],
+        [
+          "online-boutique/missing-app-policy",
+          "online-boutique/missing-rule",
+          "online-boutique/peer-mismatch",
+          "online-boutique/target-mismatch"
+        ],
+        [
+          "online-boutique/port-mismatch"
+        ],
+        [
+          "online-boutique/protocol-mismatch"
+        ],
+        [
+          "teastore/extra-open-rule"
+        ],
+        [
+          "teastore/extra-peer"
+        ],
+        [
+          "teastore/missing-app-policy",
+          "teastore/missing-rule",
+          "teastore/peer-mismatch",
+          "teastore/target-mismatch"
+        ],
+        [
+          "teastore/port-mismatch"
+        ],
+        [
+          "teastore/protocol-mismatch"
+        ]
+      ],
+      "observed": [
+        [
+          "online-boutique/equivalent-peer",
+          "teastore/equivalent-peer"
+        ],
+        [
+          "online-boutique/extra-open-rule",
+          "online-boutique/extra-peer"
+        ],
+        [
+          "online-boutique/missing-app-policy",
+          "online-boutique/missing-rule",
+          "online-boutique/peer-mismatch",
+          "online-boutique/port-mismatch",
+          "online-boutique/protocol-mismatch",
+          "online-boutique/target-mismatch"
+        ],
+        [
+          "teastore/extra-open-rule",
+          "teastore/extra-peer"
+        ],
+        [
+          "teastore/missing-app-policy",
+          "teastore/missing-rule",
+          "teastore/peer-mismatch",
+          "teastore/port-mismatch",
+          "teastore/protocol-mismatch",
+          "teastore/target-mismatch"
+        ]
+      ]
+    },
+    "cases": {
+      "teastore/peer-mismatch": {
+        "configuration": "0c5770caa4dda982f9baa35b88ad63256e8af71ea99ec2f022a71a17a35d244b",
+        "connections": "e83983bfede50b85e63978d05cc7e835801b6082666cc1b419b90faa5f984416",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/extra-peer": {
+        "configuration": "93a8b8969172ac721ccfc33ed84a481982959c7c241f6abfbf8c98fff2157260",
+        "connections": "73857bc711b0dc4f7c6d63055ddc4c8cb13fe2f1cb5b491a3cac7062b3f648bb",
+        "observed": "cb78704066a526049794a5691515f68636b6c43549e54b2069938e38f10423a6",
+        "drift": {
+          "teastore/r015": "over-permission"
+        }
+      },
+      "teastore/equivalent-peer": {
+        "configuration": "922d06a3a8e3d94c41a87d697905e03333024d24eac9892ce21805c7108d6180",
+        "connections": "2fb295531fd0c3c493f75505497bb65e507858f6bee9a8242a061d6a44420313",
+        "observed": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "drift": {}
+      },
+      "teastore/port-mismatch": {
+        "configuration": "4f2e233a53a80871526586d723ec8fdf0ab68e4c0a3e6e7a3de38535f635aaa5",
+        "connections": "4df809ebd3c298ea6868ff4a22a92acb64b2d7f779a6102fec1cc85295f3167f",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/protocol-mismatch": {
+        "configuration": "feb410dc332546be46059e875806b449adfd2eb252f5fdea837115bdb88de740",
+        "connections": "4fb68461da068a7eff1ea14bfd5f920a29eaf8886d3df50a68a1ea5775c917df",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/missing-rule": {
+        "configuration": "c0f3ee1c4b26d918267b2fe96607e1d7b191d2c687889e353f7972bc237668aa",
+        "connections": "e83983bfede50b85e63978d05cc7e835801b6082666cc1b419b90faa5f984416",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/extra-open-rule": {
+        "configuration": "3628328a32aec0ce8f9ded1afa1f56142aa315f86e0dc02ed1d552d1a9f678e1",
+        "connections": "b68a3baf3beb3314367889fe52e85f5ec8b1d40c78174d8c00472507f1aa26bc",
+        "observed": "cb78704066a526049794a5691515f68636b6c43549e54b2069938e38f10423a6",
+        "drift": {
+          "teastore/r015": "over-permission"
+        }
+      },
+      "teastore/target-mismatch": {
+        "configuration": "de49441e48f2eac2dbf833383091d74cfe9e6a7db93949543de8aaacc0eec132",
+        "connections": "e83983bfede50b85e63978d05cc7e835801b6082666cc1b419b90faa5f984416",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "teastore/missing-app-policy": {
+        "configuration": "4fb7ac3a3d3037839a05e138667a657fcb26dce2f9ca56b1e2582fba5b43ee52",
+        "connections": "e83983bfede50b85e63978d05cc7e835801b6082666cc1b419b90faa5f984416",
+        "observed": "83976b025215bb0bf9e67a93fe2a33c081f89d71cda7860ba3e323990f0133a2",
+        "drift": {
+          "teastore/r010": "under-permission"
+        }
+      },
+      "online-boutique/peer-mismatch": {
+        "configuration": "f5dc2b7c46059cd71472f725524e6988c85f9707eff62bb66b1867b4346382d1",
+        "connections": "eccfc75cecafc2205fcb644696c0922243694a02db3403375328f2fccd8d21fa",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/extra-peer": {
+        "configuration": "15166fe98e6bdf06735754214986b025c169d4558103ac7800ff2bb740cd0384",
+        "connections": "a4fe3758298101cb9781bc85bffbb28ef9ef0b0fb991c4b1525782636c8ab780",
+        "observed": "8ee1dd7b8d0f0534ebeb95c51852fbf9629413477501c743b5198b350683362d",
+        "drift": {
+          "online-boutique/r017": "over-permission"
+        }
+      },
+      "online-boutique/equivalent-peer": {
+        "configuration": "349fa5385b084170b3cb9f5d64881a81582b68d332d8a825fe4724c760e3415d",
+        "connections": "2fb295531fd0c3c493f75505497bb65e507858f6bee9a8242a061d6a44420313",
+        "observed": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "drift": {}
+      },
+      "online-boutique/port-mismatch": {
+        "configuration": "c364bd78b5b5e75f6725f1bb06025c961d58f95e492b6f0bbe60cb446aeb123f",
+        "connections": "c0400a158efcd5a388acc6c3be0435f4acd0ed03ef1949a8befcb22b08785f7e",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/protocol-mismatch": {
+        "configuration": "4fec0cc16c300e24e4e822b98fae79ca4190a864deb3e78fc063e0d4488ed190",
+        "connections": "0e1cb0dab3e3773151b65b96c2a3054eb92ebc4ed71e2519a632c403da7585c1",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/missing-rule": {
+        "configuration": "279b3b403c00935029af524cff7f1bc405ed07a35bdd37ed3ae4e6eb791d105e",
+        "connections": "eccfc75cecafc2205fcb644696c0922243694a02db3403375328f2fccd8d21fa",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/extra-open-rule": {
+        "configuration": "9374113ba8105983e4f5b3427de7e7d54a809ff01688744f07703f3d49de4cf6",
+        "connections": "5c5822940395444ae69ae5ba8b068aae7b2706258fd7739e911f14e5ee0995f2",
+        "observed": "8ee1dd7b8d0f0534ebeb95c51852fbf9629413477501c743b5198b350683362d",
+        "drift": {
+          "online-boutique/r017": "over-permission"
+        }
+      },
+      "online-boutique/target-mismatch": {
+        "configuration": "74227bfc1bfd706072e2b045abd77efbe8c9083dcc19ae7b7ee92788321fa684",
+        "connections": "eccfc75cecafc2205fcb644696c0922243694a02db3403375328f2fccd8d21fa",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      },
+      "online-boutique/missing-app-policy": {
+        "configuration": "2789d378309e73c1a5f02774e358388d2f4c6f3f8223b165c341e86529035c50",
+        "connections": "eccfc75cecafc2205fcb644696c0922243694a02db3403375328f2fccd8d21fa",
+        "observed": "3eba7edafbe17c4bb71adaf92e0a00c1fb2442d4a73f618e4960be9cde54ade0",
+        "drift": {
+          "online-boutique/r008": "under-permission"
+        }
+      }
+    }
+  }
+}

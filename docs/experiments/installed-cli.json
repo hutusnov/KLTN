@@ -1,0 +1,133 @@
+{
+  "source": "3ac8bf353618b7bf3834365cc3c50d8fcc3be8e7",
+  "wheel": "netpolguard-0.1.0-py3-none-any.whl",
+  "wheelSha256": "59e42db21c234b6e8849aa5ec562b066798b14637110299f3bb73df17e8cb85a",
+  "runs": [
+    {
+      "archive": "NetPolGuard-ticket-scale-10-50819665247-1.zip",
+      "sha256": "bca4c5ef16e2592318edc0a1a617e5dc3b9b63e173e918d7f3aed23d4879549b",
+      "runtimeExecuted": false,
+      "stages": {
+        "baseline": {
+          "exitCode": 0,
+          "counts": {
+            "match": 13
+          },
+          "drift": []
+        },
+        "reference": {
+          "exitCode": 1,
+          "counts": {
+            "match": 12,
+            "under-permission": 1
+          },
+          "drift": [
+            "r110"
+          ]
+        },
+        "selected": {
+          "exitCode": 1,
+          "counts": {
+            "untested": 11,
+            "under-permission": 1,
+            "match": 1
+          },
+          "drift": [
+            "r110"
+          ]
+        },
+        "restore": {
+          "exitCode": 0,
+          "counts": {
+            "match": 13
+          },
+          "drift": []
+        }
+      }
+    },
+    {
+      "archive": "NetPolGuard-ticket-scale-25-50819665247-1.zip",
+      "sha256": "b3c02bb6084e089eea60e7b14ecb48500e96b05812c5972a5b16f0086ebf4c06",
+      "runtimeExecuted": false,
+      "stages": {
+        "baseline": {
+          "exitCode": 0,
+          "counts": {
+            "match": 13
+          },
+          "drift": []
+        },
+        "reference": {
+          "exitCode": 1,
+          "counts": {
+            "match": 12,
+            "under-permission": 1
+          },
+          "drift": [
+            "r110"
+          ]
+        },
+        "selected": {
+          "exitCode": 1,
+          "counts": {
+            "untested": 11,
+            "under-permission": 1,
+            "match": 1
+          },
+          "drift": [
+            "r110"
+          ]
+        },
+        "restore": {
+          "exitCode": 0,
+          "counts": {
+            "match": 13
+          },
+          "drift": []
+        }
+      }
+    },
+    {
+      "archive": "NetPolGuard-ticket-scale-50-50826126451-1.zip",
+      "sha256": "215e716f1d401fd36aebaf638ff91655f0dd5747781fb924d2b04dff1116cc33",
+      "runtimeExecuted": false,
+      "stages": {
+        "baseline": {
+          "exitCode": 0,
+          "counts": {
+            "match": 13
+          },
+          "drift": []
+        },
+        "reference": {
+          "exitCode": 1,
+          "counts": {
+            "match": 12,
+            "under-permission": 1
+          },
+          "drift": [
+            "r110"
+          ]
+        },
+        "selected": {
+          "exitCode": 1,
+          "counts": {
+            "untested": 11,
+            "under-permission": 1,
+            "match": 1
+          },
+          "drift": [
+            "r110"
+          ]
+        },
+        "restore": {
+          "exitCode": 0,
+          "counts": {
+            "match": 13
+          },
+          "drift": []
+        }
+      }
+    }
+  ]
+}

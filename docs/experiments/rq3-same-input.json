@@ -1,0 +1,59 @@
+{
+  "runtimeExecuted": false,
+  "modelExecuted": false,
+  "independentEvaluation": false,
+  "cases": {
+    "blocked": {
+      "input": {
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "oamSha256": "a66032fdb8ecb7e84291f7c49cceb72d79025f68e3dd17b21483195f822cbbdc",
+        "beforeSha256": "7394368c46acdc10aa54f3ac0565084d793648643f17c46bec0781799e487d19",
+        "targetRelationId": "frontend-to-api",
+        "targetClassification": "under-permission"
+      },
+      "sameAsHistoricalRule": true,
+      "samePolicy": false,
+      "sameDeclaredGrants": true,
+      "rule": {
+        "afterSha256": "e702b00bed11a6c938490db2ee17900a70883e0a18ab368ec581d433d41ccb57",
+        "grants": [
+          "control-to-api",
+          "frontend-to-api"
+        ]
+      },
+      "model": {
+        "afterSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+        "grants": [
+          "control-to-api",
+          "frontend-to-api"
+        ]
+      }
+    },
+    "open": {
+      "input": {
+        "tamSha256": "b55d39c9e7af2b56cc2f3dcfdf2f55de4ef5303cf5901ffea9ff52d823e67dd6",
+        "oamSha256": "0c82cbbca9d5ca474d680179d8d8b7f4235cf9930402a3a7f35c685fb54722bf",
+        "beforeSha256": "a172edc329716e297e0e6272255aaad79e8226d9cda4b6d17db7c15de96e495f",
+        "targetRelationId": "outsider-to-api",
+        "targetClassification": "over-permission"
+      },
+      "sameAsHistoricalRule": true,
+      "samePolicy": true,
+      "sameDeclaredGrants": true,
+      "rule": {
+        "afterSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+        "grants": [
+          "control-to-api",
+          "frontend-to-api"
+        ]
+      },
+      "model": {
+        "afterSha256": "c497b34b4b5bbc46ad0c11046c63f5237cf6e354c2e18d399e903a7d854f62e7",
+        "grants": [
+          "control-to-api",
+          "frontend-to-api"
+        ]
+      }
+    }
+  }
+}

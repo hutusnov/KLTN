@@ -1,0 +1,137 @@
+name: Isolated rule verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    env:
+      PYTHONPATH: src:.
+      CASE_ID: case00
+      PROBE_CPU: 1000m
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare tools
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.lock
+          mkdir evidence
+          cd "$RUNNER_TEMP"
+          mkdir bin
+          curl -fL --retry 3 -o kind https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64
+          curl -fL --retry 3 -o kind.sha256sum https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64.sha256sum
+          printf '%s  kind\n' "$(cut -d ' ' -f1 kind.sha256sum)" | sha256sum --check
+          install -m 0755 kind ./bin/kind
+          curl -fL --retry 3 -o kubectl https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl
+          curl -fL --retry 3 -o kubectl.sha256 https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl.sha256
+          printf '%s  kubectl\n' "$(cat kubectl.sha256)" | sha256sum --check
+          install -m 0755 kubectl ./bin/kubectl
+          curl -fL --retry 3 -o helm.tar.gz https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz
+          curl -fL --retry 3 -o helm.sha256 https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz.sha256sum
+          printf '%s  helm.tar.gz\n' "$(cut -d ' ' -f1 helm.sha256)" | sha256sum --check
+          tar -xzf helm.tar.gz
+          install -m 0755 linux-amd64/helm ./bin/helm
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          echo "KUBECONFIG=$RUNNER_TEMP/npg.config" >> "$GITHUB_ENV"
+      - name: Create disposable cluster
+        run: |
+          set -euo pipefail
+          { kind version; helm version; kubectl version --client; python --version; } > evidence/tools.txt
+          cat > kind.yaml <<'EOF'
+          kind: Cluster
+          apiVersion: kind.x-k8s.io/v1alpha4
+          networking:
+            disableDefaultCNI: true
+            podSubnet: "10.244.0.0/16"
+          nodes:
+            - role: control-plane
+              image: kindest/node:v1.33.0@sha256:02f73d6ae3f11ad5d543f16736a2cb2a63a300ad60e81dac22099b0b04784a4e
+          EOF
+          cp kind.yaml evidence/
+          kind create cluster --name npg-rq3 --config kind.yaml --kubeconfig "$KUBECONFIG"
+          helm upgrade --install cilium cilium --repo https://helm.cilium.io/ --version 1.18.3 \
+            --namespace kube-system --set operator.replicas=1 \
+            --set ipam.mode=kubernetes --set kubeProxyReplacement=false \
+            --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
+          kubectl -n kube-system rollout status daemonset/cilium --timeout=240s
+          kubectl wait --for=condition=Ready node --all --timeout=180s
+      - name: Create isolated workload
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > evidence/commit.txt
+          kubectl version -o json > evidence/version.json
+          kubectl get nodes -o json > evidence/nodes.json
+          kubectl get daemonset cilium -n kube-system -o json > evidence/cilium.json
+          python -m scripts.prepare_rq3_trial evidence/input "$CASE_ID"
+          src=evidence/input/$CASE_ID
+          kubectl create -f "$src/namespace.json" -o json > evidence/namespace.json
+          kubectl create -f "$src/base.json"
+          kubectl -n "npg-remediation-$CASE_ID" wait --for=condition=Available deployment --all --timeout=360s
+      - name: Measure baseline
+        run: |
+          set -euo pipefail
+          src=evidence/input/$CASE_ID
+          python -m netpolguard probe --context kind-npg-rq3 --kubeconfig "$KUBECONFIG" \
+            --controls "$src/controls.json" --tam "$src/tam.json" --strategy full-matrix \
+            --attempts 3 --probe-cpu-limit "$PROBE_CPU" --output evidence/base > evidence/base.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: baseline-${{ env.CASE_ID }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 14
+      - name: Check baseline duration before mutating policy
+        run: jq -e '.totalDurationSeconds > 0 and .totalDurationSeconds <= 1200' evidence/base/evidence.json
+      - name: Measure fault, verify proposal and restore baseline
+        timeout-minutes: 120
+        run: |
+          set -euo pipefail
+          exec 2> >(tee evidence/steps.log >&2)
+          set -x
+          src=evidence/input/$CASE_ID
+          ns=npg-remediation-$CASE_ID
+          flags=(--context kind-npg-rq3 --kubeconfig "$KUBECONFIG" --controls "$src/controls.json" --tam "$src/tam.json")
+          probe() {
+            local rc=0
+            python -m netpolguard probe "${flags[@]}" --strategy full-matrix --attempts 3 --probe-cpu-limit "$PROBE_CPU" --output "evidence/$1" > "evidence/$1.log" || rc=$?
+            test "$rc" = "$2"
+          }
+          uid=$(kubectl get ns "$ns" -o jsonpath='{.metadata.uid}')
+          test "$uid" = "$(jq -r .metadata.uid evidence/namespace.json)"
+          replace_policy() {
+            kubectl -n "$ns" get networkpolicy "$(jq -r .metadata.name "$1")" -o json |
+              jq --slurpfile policy "$1" '.spec = $policy[0].spec' |
+              kubectl replace -f -
+          }
+          restore() {
+            set -e
+            test "$uid" = "$(kubectl get ns "$ns" -o jsonpath='{.metadata.uid}')"
+            replace_policy "$src/restore.json"
+            probe final 0
+          }
+          trap restore EXIT
+          replace_policy "$src/fault.json"
+          probe fault 1
+          python -m scripts.bind_rq3_sandbox "$src" evidence/base evidence/fault evidence/proposal.json
+          python -m netpolguard.remediation verify "${flags[@]}" --proposal evidence/proposal.json --output evidence/verify --probe-timeout 1800 --probe-cpu-limit "$PROBE_CPU"
+          trap - EXIT
+          restore
+      - name: Replay six independent observations
+        run: python -m scripts.audit_rq3_trial evidence "$CASE_ID" > evidence/replay.json
+      - name: Record status and remove cluster
+        if: always() && env.KUBECONFIG != ''
+        run: |
+          kubectl --context kind-npg-rq3 get pods -A -o wide > evidence/pods.txt || true
+          kind delete cluster --name npg-rq3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rq3-${{ env.CASE_ID }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 14

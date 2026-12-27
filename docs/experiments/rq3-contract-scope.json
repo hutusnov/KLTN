@@ -1,0 +1,151 @@
+{
+  "modelExecuted": false,
+  "runtimeExecuted": false,
+  "outcomes": {
+    "baseline-expressible": 10,
+    "fixed-selector-misses-target": 2,
+    "absent-policy": 2,
+    "unsupported-rule": 2,
+    "control": 2
+  },
+  "cases": [
+    {
+      "folder": "case00",
+      "case": "teastore/missing-rule",
+      "destinationPods": 2,
+      "currentMatches": 2,
+      "baselineMatches": 2,
+      "baselineSha256": "2bbd3065f07e730c7b2e18c75143f5bab119d5da3a7a0db542dc1b0438378324",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case01",
+      "case": "online-boutique/target-mismatch",
+      "destinationPods": 1,
+      "currentMatches": 0,
+      "baselineMatches": 1,
+      "baselineSha256": "cdc37fb062bbc5a6857aaf43fe596e7d9f1020b6950c239a4ef055394992aad3",
+      "outcome": "fixed-selector-misses-target"
+    },
+    {
+      "folder": "case02",
+      "case": "teastore/target-mismatch",
+      "destinationPods": 2,
+      "currentMatches": 0,
+      "baselineMatches": 2,
+      "baselineSha256": "2bbd3065f07e730c7b2e18c75143f5bab119d5da3a7a0db542dc1b0438378324",
+      "outcome": "fixed-selector-misses-target"
+    },
+    {
+      "folder": "case03",
+      "case": "teastore/protocol-mismatch",
+      "destinationPods": 2,
+      "currentMatches": 2,
+      "baselineMatches": 2,
+      "baselineSha256": "2bbd3065f07e730c7b2e18c75143f5bab119d5da3a7a0db542dc1b0438378324",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case04",
+      "case": "teastore/missing-app-policy",
+      "outcome": "absent-policy"
+    },
+    {
+      "folder": "case05",
+      "case": "online-boutique/extra-open-rule",
+      "outcome": "unsupported-rule"
+    },
+    {
+      "folder": "case06",
+      "case": "online-boutique/extra-peer",
+      "destinationPods": 1,
+      "currentMatches": 1,
+      "baselineMatches": 1,
+      "baselineSha256": "cdc37fb062bbc5a6857aaf43fe596e7d9f1020b6950c239a4ef055394992aad3",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case07",
+      "case": "online-boutique/peer-mismatch",
+      "destinationPods": 1,
+      "currentMatches": 1,
+      "baselineMatches": 1,
+      "baselineSha256": "cdc37fb062bbc5a6857aaf43fe596e7d9f1020b6950c239a4ef055394992aad3",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case08",
+      "case": "online-boutique/protocol-mismatch",
+      "destinationPods": 1,
+      "currentMatches": 1,
+      "baselineMatches": 1,
+      "baselineSha256": "cdc37fb062bbc5a6857aaf43fe596e7d9f1020b6950c239a4ef055394992aad3",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case09",
+      "case": "teastore/port-mismatch",
+      "destinationPods": 2,
+      "currentMatches": 2,
+      "baselineMatches": 2,
+      "baselineSha256": "2bbd3065f07e730c7b2e18c75143f5bab119d5da3a7a0db542dc1b0438378324",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case10",
+      "case": "teastore/equivalent-peer",
+      "outcome": "control"
+    },
+    {
+      "folder": "case11",
+      "case": "online-boutique/missing-rule",
+      "destinationPods": 1,
+      "currentMatches": 1,
+      "baselineMatches": 1,
+      "baselineSha256": "cdc37fb062bbc5a6857aaf43fe596e7d9f1020b6950c239a4ef055394992aad3",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case12",
+      "case": "teastore/extra-peer",
+      "destinationPods": 2,
+      "currentMatches": 2,
+      "baselineMatches": 2,
+      "baselineSha256": "2bbd3065f07e730c7b2e18c75143f5bab119d5da3a7a0db542dc1b0438378324",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case13",
+      "case": "online-boutique/port-mismatch",
+      "destinationPods": 1,
+      "currentMatches": 1,
+      "baselineMatches": 1,
+      "baselineSha256": "cdc37fb062bbc5a6857aaf43fe596e7d9f1020b6950c239a4ef055394992aad3",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case14",
+      "case": "teastore/peer-mismatch",
+      "destinationPods": 2,
+      "currentMatches": 2,
+      "baselineMatches": 2,
+      "baselineSha256": "2bbd3065f07e730c7b2e18c75143f5bab119d5da3a7a0db542dc1b0438378324",
+      "outcome": "baseline-expressible"
+    },
+    {
+      "folder": "case15",
+      "case": "teastore/extra-open-rule",
+      "outcome": "unsupported-rule"
+    },
+    {
+      "folder": "case16",
+      "case": "online-boutique/missing-app-policy",
+      "outcome": "absent-policy"
+    },
+    {
+      "folder": "case17",
+      "case": "online-boutique/equivalent-peer",
+      "outcome": "control"
+    }
+  ]
+}

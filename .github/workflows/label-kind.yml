@@ -1,0 +1,81 @@
+name: Pod label scope check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        layout: [single, split]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare tools
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.lock
+          mkdir evidence
+          cd "$RUNNER_TEMP"
+          mkdir bin
+          curl -fL --retry 3 -o kind https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64
+          curl -fL --retry 3 -o kind.sha256sum https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64.sha256sum
+          printf '%s  kind\n' "$(cut -d ' ' -f1 kind.sha256sum)" | sha256sum --check
+          install -m 0755 kind ./bin/kind
+          curl -fL --retry 3 -o kubectl https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl
+          curl -fL --retry 3 -o kubectl.sha256 https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl.sha256
+          printf '%s  kubectl\n' "$(cat kubectl.sha256)" | sha256sum --check
+          install -m 0755 kubectl ./bin/kubectl
+          curl -fL --retry 3 -o helm.tar.gz https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz
+          curl -fL --retry 3 -o helm.sha256 https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz.sha256sum
+          printf '%s  helm.tar.gz\n' "$(cut -d ' ' -f1 helm.sha256)" | sha256sum --check
+          tar -xzf helm.tar.gz
+          install -m 0755 linux-amd64/helm ./bin/helm
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          echo "KUBECONFIG=$RUNNER_TEMP/npg.config" >> "$GITHUB_ENV"
+      - name: Create disposable cluster
+        run: |
+          set -euo pipefail
+          { kind version; helm version; kubectl version --client; python --version; } > evidence/tools.txt
+          cat > kind.yaml <<'EOF'
+          kind: Cluster
+          apiVersion: kind.x-k8s.io/v1alpha4
+          networking:
+            disableDefaultCNI: true
+            podSubnet: "10.244.0.0/16"
+          nodes:
+            - role: control-plane
+              image: kindest/node:v1.33.0@sha256:02f73d6ae3f11ad5d543f16736a2cb2a63a300ad60e81dac22099b0b04784a4e
+          EOF
+          cp kind.yaml evidence/
+          kind create cluster --name npg-synthetic --config kind.yaml --kubeconfig "$KUBECONFIG"
+          helm upgrade --install cilium cilium --repo https://helm.cilium.io/ --version 1.18.3 \
+            --namespace kube-system --set operator.replicas=1 \
+            --set ipam.mode=kubernetes --set kubeProxyReplacement=false \
+            --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
+          kubectl -n kube-system rollout status daemonset/cilium --timeout=240s
+          kubectl wait --for=condition=Ready node --all --timeout=180s
+      - name: Check open access, baseline, mutation, selection and restoration
+        env:
+          PYTHONPATH: src:.
+          LAYOUT: ${{ matrix.layout }}
+        run: python -m scripts.run_label_trial "$LAYOUT" evidence/trial "$KUBECONFIG"
+      - name: Record status and remove cluster
+        if: always() && env.KUBECONFIG != ''
+        run: |
+          kubectl --context kind-npg-synthetic get pods -A -o wide > evidence/pods.txt || true
+          kind delete cluster --name npg-synthetic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: label-${{ matrix.layout }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 14

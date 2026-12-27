@@ -1,0 +1,118 @@
+{
+  "run": {
+    "commit": "3b98c9503fdf8a5c8e1ff84e11d702ae9f4a8bcc",
+    "started": 1797691811.1537352,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    }
+  },
+  "afterSha256": "00f1b216364d0bf5f07d346d6fe2b3646b8acb656fa981412ceef72def8a8a51",
+  "stages": {
+    "open": {
+      "runId": "5b00cf6f8a5c4a5297d4cdc8020ecf64",
+      "attempts": 56,
+      "relations": 21,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 294.77178808199994
+    },
+    "baseline": {
+      "runId": "1dee788ae20240f8a3c206181fb29f57",
+      "attempts": 56,
+      "relations": 21,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 208.66737445800004
+    },
+    "baseline-extra": {
+      "runId": "6e5a8d3d8eee46f899c840874eae182a",
+      "attempts": 16,
+      "relations": 5,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 82.24757469199994
+    },
+    "reference": {
+      "runId": "0b9da3aa9c7b4f50b00617213e5ed932",
+      "attempts": 56,
+      "relations": 21,
+      "drift": {
+        "r008": "under-permission",
+        "r013": "under-permission"
+      },
+      "exitCode": 1,
+      "seconds": 204.27359275899994
+    },
+    "reference-extra": {
+      "runId": "fc42515158bd44bcb2d7567505a67610",
+      "attempts": 16,
+      "relations": 5,
+      "drift": {
+        "extra-0": "under-permission",
+        "extra-1": "under-permission",
+        "extra-2": "under-permission",
+        "extra-3": "under-permission",
+        "extra-4": "under-permission"
+      },
+      "exitCode": 1,
+      "seconds": 101.10405399399997
+    },
+    "fixed": {
+      "runId": "e77f03c101fe4b7eb495c7142c6888be",
+      "attempts": 56,
+      "relations": 21,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 202.34137099600002
+    },
+    "fixed-extra": {
+      "runId": "c4776f2aa94a43a1a367cc4f73f104d6",
+      "attempts": 16,
+      "relations": 5,
+      "drift": {
+        "extra-0": "under-permission",
+        "extra-1": "under-permission",
+        "extra-2": "under-permission",
+        "extra-3": "under-permission",
+        "extra-4": "under-permission"
+      },
+      "exitCode": 1,
+      "seconds": 105.29373128599991
+    },
+    "rollback": {
+      "runId": "2dcdca522ca64c1fa08cd43b9532ed53",
+      "attempts": 56,
+      "relations": 21,
+      "drift": {
+        "r008": "under-permission",
+        "r013": "under-permission"
+      },
+      "exitCode": 1,
+      "seconds": 204.14916109499995
+    },
+    "restore": {
+      "runId": "440ccf7418514a2190d95336b6947627",
+      "attempts": 56,
+      "relations": 21,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 196.12112832000003
+    },
+    "restore-extra": {
+      "runId": "3ff366ee0eab41589b18632a27d63031",
+      "attempts": 16,
+      "relations": 5,
+      "drift": {},
+      "exitCode": 0,
+      "seconds": 80.24248111099996
+    }
+  },
+  "humanReviewRequired": true,
+  "method": "paired-rule"
+}

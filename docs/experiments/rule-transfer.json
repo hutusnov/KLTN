@@ -1,0 +1,106 @@
+{
+  "port-union": [
+    {
+      "names": true,
+      "ports": false,
+      "relations": 12,
+      "target": "edge-dbec6c9dd8943a2d",
+      "direction": "over-permission",
+      "patch": "367808ee5d0830723cf0b620d166d55c683ba73757dd82a98f8212c255fbbc5e"
+    },
+    {
+      "names": false,
+      "ports": true,
+      "relations": 12,
+      "target": "reader-journal-8112",
+      "direction": "over-permission",
+      "patch": "4acef973ca2158f9b18722489b2956ec0e21254584b8975dbf51739d386eab74"
+    },
+    {
+      "names": true,
+      "ports": true,
+      "relations": 12,
+      "target": "edge-dbec6c9dd8943a2d",
+      "direction": "over-permission",
+      "patch": "3d8e2cba45b55d33972518e6bb9b1ca4a39b09d8389b638ee4b73b111c3938c3"
+    }
+  ],
+  "peer-intersection": [
+    {
+      "names": true,
+      "ports": false,
+      "relations": 12,
+      "target": "edge-6f276ff79ef9d834",
+      "direction": "under-permission",
+      "patch": "59845d80c2e69309a3ce09c6f8bb57490f6998b5b08cb54d326f1211d48b97a5"
+    },
+    {
+      "names": false,
+      "ports": true,
+      "relations": 12,
+      "target": "publisher-vault-8112",
+      "direction": "under-permission",
+      "patch": "c589687512d10613b138346d0c1744af6ee3889b0798902082a88edd7eff1366"
+    },
+    {
+      "names": true,
+      "ports": true,
+      "relations": 12,
+      "target": "edge-6f276ff79ef9d834",
+      "direction": "under-permission",
+      "patch": "ad05bcb89381c6e31baa644f8966e43c0a773cb819a14c8255c71fc79e9957b3"
+    }
+  ],
+  "extra-peer": [
+    {
+      "names": true,
+      "ports": false,
+      "relations": 9,
+      "target": "edge-c780278035739205",
+      "direction": "over-permission",
+      "patch": "ebf30b604d7949382d880e3fcc53d7a873dbad77e423fdb0854d25f927156f2e"
+    },
+    {
+      "names": false,
+      "ports": true,
+      "relations": 9,
+      "target": "link-08",
+      "direction": "over-permission",
+      "patch": "4ee8e3c740b29cd59c338aeb5bc5b8364398f9bc06fc97161cbba7a12213823c"
+    },
+    {
+      "names": true,
+      "ports": true,
+      "relations": 9,
+      "target": "edge-c780278035739205",
+      "direction": "over-permission",
+      "patch": "6b3ec5acd6b7eba584894dd941ee79732de3e83d44f36d2991f9d98fe00f174b"
+    }
+  ],
+  "lost-port": [
+    {
+      "names": true,
+      "ports": false,
+      "relations": 9,
+      "target": "edge-3a7a55c1d3a5d836",
+      "direction": "under-permission",
+      "patch": "69759969d825aeab3278c2d2e468a5c774ea860f7d7f61247d44d540187f9247"
+    },
+    {
+      "names": false,
+      "ports": true,
+      "relations": 9,
+      "target": "link-06",
+      "direction": "under-permission",
+      "patch": "72339c25aef07b56be053c3c742598d426fcf1975a8dfd333365923159ead3fb"
+    },
+    {
+      "names": true,
+      "ports": true,
+      "relations": 9,
+      "target": "edge-3a7a55c1d3a5d836",
+      "direction": "under-permission",
+      "patch": "f7ef34a7575d6752d08ab9963933f442f573af237b50658607b8684cf552b872"
+    }
+  ]
+}

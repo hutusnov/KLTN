@@ -1,0 +1,15 @@
+{
+  "observedAtUtc": "2026-12-17T21:02:16Z",
+  "profile": "medium",
+  "decodedScriptSha256": "96677d75a58d825b8a9c5d37ba804d749ecd711be69c81ee5f9c14ade6686f9a",
+  "lines": {
+    "11": "cat > /etc/systemd/system/netpolguard-stop.service <<'EOF'",
+    "16": "ExecStart=/usr/sbin/shutdown -h now",
+    "18": "cat > /etc/systemd/system/netpolguard-stop.timer <<EOF",
+    "22": "OnBootSec=4h",
+    "27": "systemctl enable --now netpolguard-stop.timer"
+  },
+  "startedRequestUtc": 1797526354.31898,
+  "scheduledShutdownUsec": 1797554212522224,
+  "stop": "Client.InstanceInitiatedShutdown"
+}

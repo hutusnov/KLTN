@@ -1,0 +1,73 @@
+{
+  "runtimeExecuted": false,
+  "baselineAccepted": false,
+  "tamSha256": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+  "units": [
+    "mCPU",
+    "MiB",
+    "Pods"
+  ],
+  "assumedSystem": [
+    850,
+    240,
+    12
+  ],
+  "nodes": {
+    "s2-1712-small-r5": {
+      "maxExistingRequests": [
+        -1715,
+        6989.49609375,
+        -1
+      ],
+      "projectedRemaining": [
+        -2565,
+        6749.49609375,
+        -13
+      ],
+      "requestsFit": false,
+      "applicationAloneExceedsCpu": true
+    },
+    "s2-1812-m06": {
+      "maxExistingRequests": [
+        2285,
+        22840.12890625,
+        39
+      ],
+      "projectedRemaining": [
+        1435,
+        22600.12890625,
+        27
+      ],
+      "requestsFit": true,
+      "applicationAloneExceedsCpu": false
+    },
+    "s2-1812-m10": {
+      "maxExistingRequests": [
+        2285,
+        22840.11328125,
+        39
+      ],
+      "projectedRemaining": [
+        1435,
+        22600.11328125,
+        27
+      ],
+      "requestsFit": true,
+      "applicationAloneExceedsCpu": false
+    },
+    "s2-1812-m14": {
+      "maxExistingRequests": [
+        2285,
+        22840.12890625,
+        39
+      ],
+      "projectedRemaining": [
+        1435,
+        22600.12890625,
+        27
+      ],
+      "requestsFit": true,
+      "applicationAloneExceedsCpu": false
+    }
+  }
+}

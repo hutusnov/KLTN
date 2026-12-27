@@ -17,14 +17,15 @@ def _json(value):
 
 
 def run_offline(tam, oam, output_root, strategy="full-matrix", before=None, after=None,
-                baseline_tam=None, default_namespace="default"):
+                baseline_tam=None, default_namespace="default", *, selection_rule="namespace-endpoints-v1"):
     """Replay supplied observations, never create observations or change intent.
 
     Missing selected relations remain untested. Extra relations are rejected
     to prevent a full OAM from being presented as a change-aware execution.
     A new exclusive directory is used for every invocation that can be planned.
     """
-    plan = build_plan(tam, strategy, before, after, baseline_tam, default_namespace)
+    plan = build_plan(tam, strategy, before, after, baseline_tam, default_namespace,
+                      selection_rule=selection_rule)
     issues = [issue.to_dict() for issue in validate_oam(oam, tam)]
     selected = {r["relationId"] for r in plan["selectedRelations"]}
     if not issues:
@@ -59,7 +60,7 @@ def run_offline(tam, oam, output_root, strategy="full-matrix", before=None, afte
             hashes[name] = hashlib.sha256(data).hexdigest()
         manifest = {"runId": run_id, "createdAt": started.isoformat(), "executionMode": "offline-replay",
                     "runtimeExecuted": False, "status": report["status"], "exitCode": report["exitCode"],
-                    "strategy": strategy, "artifactSha256": hashes,
+                    "strategy": strategy, "selectionRule": plan["selectionRule"], "artifactSha256": hashes,
                     "inputRepresentation": "Parsed JSON snapshots, not original file bytes.",
                     "manifestInputs": "Not copied; before/after content hashes are in logical-plan.json.",
                     "complete": True}

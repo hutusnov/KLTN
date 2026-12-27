@@ -1,0 +1,396 @@
+{
+  "runtimeExecuted": false,
+  "profile": "small",
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "excludedFromNPGuard": [
+    "teastore/r008"
+  ],
+  "cases": {
+    "teastore/peer-mismatch": {
+      "drift": {
+        "r010": "under-permission"
+      },
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "teastore/extra-peer": {
+      "drift": {
+        "r015": "over-permission"
+      },
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "teastore/equivalent-peer": {
+      "drift": {},
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "teastore/port-mismatch": {
+      "drift": {
+        "r010": "under-permission"
+      },
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "teastore/protocol-mismatch": {
+      "drift": {
+        "r010": "under-permission"
+      },
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "teastore/missing-rule": {
+      "drift": {
+        "r010": "under-permission"
+      },
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "teastore/extra-open-rule": {
+      "drift": {
+        "r015": "over-permission"
+      },
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "teastore/target-mismatch": {
+      "drift": {
+        "r015": "over-permission"
+      },
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "teastore/missing-app-policy": {
+      "drift": {
+        "r015": "over-permission"
+      },
+      "selected": [
+        "r010",
+        "r015"
+      ],
+      "listenerTargets": 7,
+      "blockedWithoutWitness": [
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/peer-mismatch": {
+      "drift": {
+        "r008": "under-permission"
+      },
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/extra-peer": {
+      "drift": {
+        "r017": "over-permission"
+      },
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/equivalent-peer": {
+      "drift": {},
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/port-mismatch": {
+      "drift": {
+        "r008": "under-permission"
+      },
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/protocol-mismatch": {
+      "drift": {
+        "r008": "under-permission"
+      },
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/missing-rule": {
+      "drift": {
+        "r008": "under-permission"
+      },
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-0",
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/extra-open-rule": {
+      "drift": {
+        "r017": "over-permission"
+      },
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/target-mismatch": {
+      "drift": {
+        "r017": "over-permission"
+      },
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    },
+    "online-boutique/missing-app-policy": {
+      "drift": {
+        "r017": "over-permission"
+      },
+      "selected": [
+        "r008",
+        "r017"
+      ],
+      "listenerTargets": 11,
+      "blockedWithoutWitness": [
+        "probe-1",
+        "probe-10",
+        "probe-2",
+        "probe-3",
+        "probe-4",
+        "probe-5",
+        "probe-6",
+        "probe-7",
+        "probe-8",
+        "probe-9"
+      ],
+      "blockedWithAttachedRule": []
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "run": "50677535993",
+  "cases": {
+    "cli-single": {
+      "sha256": "1f40b8c3f5d2bd472347359cad2d6b16533647d024e3644bd3750bd8754204d7",
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "nodes": 1,
+      "measured": {
+        "commit": "fb7c43e191d13497d41c5383029f8195823a31ab",
+        "started": 1797799520.6896358,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "decision": {
+          "selectedExitCode": 3,
+          "confirmed": true,
+          "finalReport": "full/report.json",
+          "sameContext": true,
+          "exitCode": 0
+        },
+        "remainingLimits": {
+          "maxProbePods": 97,
+          "maxMeasurementAttempts": 9996,
+          "maxTotalAttempts": 59976
+        },
+        "seconds": {
+          "selected": 33.840547611999995,
+          "full": 49.151723634999996,
+          "internal": 82.99563367799996,
+          "process": 83.17996960600001
+        }
+      },
+      "offlineSameContextAfterIdentityChange": {
+        "application": false,
+        "control": false
+      }
+    },
+    "cli-split": {
+      "sha256": "d95726502e4c2194a1cd176dfdf83b600c83a8c7323a6bbc0e8a487c134f94c9",
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "nodes": 1,
+      "measured": {
+        "commit": "fb7c43e191d13497d41c5383029f8195823a31ab",
+        "started": 1797799512.610093,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "decision": {
+          "selectedExitCode": 3,
+          "confirmed": true,
+          "finalReport": "full/report.json",
+          "sameContext": true,
+          "exitCode": 0
+        },
+        "remainingLimits": {
+          "maxProbePods": 97,
+          "maxMeasurementAttempts": 9996,
+          "maxTotalAttempts": 59976
+        },
+        "seconds": {
+          "selected": 29.094589770000027,
+          "full": 42.10740265299998,
+          "internal": 71.20413031000004,
+          "process": 71.32583942900001
+        }
+      },
+      "offlineSameContextAfterIdentityChange": {
+        "application": false,
+        "control": false
+      }
+    },
+    "unreported-single": {
+      "sha256": "2eec37571e7856bb47a81d0b2dabd364d7d55b3378c0f7979d735665a7fcae4e",
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "nodes": 1,
+      "measured": {
+        "commit": "fb7c43e191d13497d41c5383029f8195823a31ab",
+        "started": 1797799509.0023994,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "appliedLabels": {
+          "client-alpha-80": "match",
+          "client-alpha-81": "match",
+          "guest-alpha-80": "match",
+          "guest-alpha-81": "match",
+          "client-beta-80": "under-permission",
+          "client-beta-81": "over-permission",
+          "guest-beta-80": "match",
+          "guest-beta-81": "match",
+          "other": "match"
+        },
+        "decision": {
+          "selectedExitCode": 3,
+          "confirmed": true,
+          "finalReport": "full/report.json",
+          "selectedPolicyScopeWarning": {
+            "onlyInCluster": [],
+            "onlyInManifest": [],
+            "changed": [
+              "npg-single-front/npg-single-two"
+            ]
+          },
+          "sameContext": true,
+          "exitCode": 1
+        },
+        "remainingLimits": {
+          "maxProbePods": 97,
+          "maxMeasurementAttempts": 9996,
+          "maxTotalAttempts": 59976
+        },
+        "seconds": {
+          "selected": 31.980424183999986,
+          "full": 47.143136931000015,
+          "internal": 79.12637678600001,
+          "process": 79.279737837
+        }
+      },
+      "offlineSameContextAfterIdentityChange": {
+        "application": false,
+        "control": false
+      }
+    },
+    "unreported-split": {
+      "sha256": "befa9d5961246488496790e28643ddea2caac3b42ae660cff9a29a6800ae3927",
+      "kubernetes": "v1.33.0",
+      "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+      "nodes": 1,
+      "measured": {
+        "commit": "fb7c43e191d13497d41c5383029f8195823a31ab",
+        "started": 1797799495.0228937,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 1.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2,
+          "probeCpuLimit": "1000m"
+        },
+        "appliedLabels": {
+          "client-alpha-80": "match",
+          "client-alpha-81": "match",
+          "guest-alpha-80": "match",
+          "guest-alpha-81": "match",
+          "client-beta-80": "under-permission",
+          "client-beta-81": "over-permission",
+          "guest-beta-80": "match",
+          "guest-beta-81": "match",
+          "other": "match"
+        },
+        "decision": {
+          "selectedExitCode": 3,
+          "confirmed": true,
+          "finalReport": "full/report.json",
+          "selectedPolicyScopeWarning": {
+            "onlyInCluster": [],
+            "onlyInManifest": [],
+            "changed": [
+              "npg-split-back/npg-split-two"
+            ]
+          },
+          "sameContext": true,
+          "exitCode": 1
+        },
+        "remainingLimits": {
+          "maxProbePods": 97,
+          "maxMeasurementAttempts": 9996,
+          "maxTotalAttempts": 59976
+        },
+        "seconds": {
+          "selected": 35.55222604900001,
+          "full": 53.159867577,
+          "internal": 88.71739623900001,
+          "process": 88.92025469499998
+        }
+      },
+      "offlineSameContextAfterIdentityChange": {
+        "application": false,
+        "control": false
+      }
+    }
+  }
+}

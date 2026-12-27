@@ -1,0 +1,95 @@
+{
+  "case": "teastore/missing-rule",
+  "candidate": "fed855de28f130326cf6a2cc9392dd59c284fed6223ea7eeb728061306a04e30",
+  "stages": {
+    "base": {
+      "runId": "run-009645fada764477bf3b571691c55c59",
+      "drift": {},
+      "attempts": 168,
+      "timeSeconds": 1062.863,
+      "controls": {
+        "listener": 336,
+        "network-allow": 336,
+        "network-deny": 168
+      }
+    },
+    "fault": {
+      "runId": "run-e46cf937f2dd41fc8b1c82fe5d92344f",
+      "drift": {
+        "r010": "under-permission"
+      },
+      "attempts": 168,
+      "timeSeconds": 979.507,
+      "controls": {
+        "listener": 336,
+        "network-allow": 336,
+        "network-deny": 168
+      }
+    },
+    "verify/before": {
+      "runId": "run-e9d1c885f411492fbf2ca21061fcf7c1",
+      "drift": {
+        "r010": "under-permission"
+      },
+      "attempts": 168,
+      "timeSeconds": 966.283,
+      "controls": {
+        "listener": 336,
+        "network-allow": 336,
+        "network-deny": 168
+      }
+    },
+    "verify/after": {
+      "runId": "run-9989d976ba034e489a9035882c20f2d6",
+      "drift": {},
+      "attempts": 168,
+      "timeSeconds": 940.75,
+      "controls": {
+        "listener": 336,
+        "network-allow": 336,
+        "network-deny": 168
+      }
+    },
+    "verify/restored": {
+      "runId": "run-69e1aa3eddee475a9be66bb85db95ecc",
+      "drift": {
+        "r010": "under-permission"
+      },
+      "attempts": 168,
+      "timeSeconds": 959.764,
+      "controls": {
+        "listener": 336,
+        "network-allow": 336,
+        "network-deny": 168
+      }
+    },
+    "final": {
+      "runId": "run-7dbc0ab519364b86891482bda359c7cd",
+      "drift": {},
+      "attempts": 168,
+      "timeSeconds": 932.664,
+      "controls": {
+        "listener": 336,
+        "network-allow": 336,
+        "network-deny": 168
+      }
+    }
+  },
+  "mainEvaluationEligible": false,
+  "commit": "0f7debe025aca3e241d00869cb2950e0001a5844",
+  "config": {
+    "attempts": 3,
+    "timeoutSeconds": 2,
+    "retryIntervalSeconds": 1,
+    "settleSeconds": 0,
+    "readinessTimeoutSeconds": 180,
+    "readinessPollSeconds": 2,
+    "probeCpuLimit": "1000m"
+  },
+  "archiveSha256": "f59cb4445b50af73500b1e4f77747c233fb949156292feba5a2e82df953a95fa",
+  "workflow": 50320021994,
+  "method": "rule",
+  "kubernetes": "v1.33.0",
+  "cilium": "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15",
+  "relations": 21
+}

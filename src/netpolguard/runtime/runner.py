@@ -64,6 +64,16 @@ class RuntimeClient(Kubectl):
         for record in records:
             raw = self.run(['get', 'pod', record['name'], '-n', record['namespace'], '-o', 'json'])
             require(raw['metadata']['uid'] == record['uid'], 'Pod replaced during resolution')
+            require(raw['metadata'].get('labels', {}) == record['labels'],
+                    'Pod labels changed during resolution')
+            require(not raw['metadata'].get('deletionTimestamp'), 'Pod terminating during resolution')
+            live = raw.get('status', {})
+            require(live.get('phase') == 'Running' and any(
+                c.get('type') == 'Ready' and c.get('status') == 'True'
+                for c in live.get('conditions') or []), 'Pod lost readiness during resolution')
+            require(live.get('podIP') == record['ip'], 'Pod IP changed during resolution')
+            restarts = {c['name']: c.get('restartCount', 0) for c in live.get('containerStatuses') or []}
+            require(restarts == record['restarts'], 'Pod restart counts changed during resolution')
             if w['kind'] == 'Pod':
                 require(record['uid'] == uid, 'Selector matches a different Pod')
                 continue
@@ -113,10 +123,25 @@ class RuntimeClient(Kubectl):
                 for group in slices:
                     if group['metadata']['namespace'] != probe['namespace']:
                         continue
-                    for endpoint in group.get('endpoints', []):
-                        if endpoint.get('targetRef', {}).get('uid') == probe['uid'] or probe['ip'] in endpoint.get('addresses', []):
-                            require(endpoint.get('conditions', {}).get('ready') is False, 'Probe published as a ready Service endpoint')
-                            endpoints.append({'slice': group['metadata']['name'], 'conditions': endpoint.get('conditions', {})})
+                    entries = group.get('endpoints', [])
+                    if entries is None:  # Empty EndpointSlice returned by Kubernetes.
+                        continue
+                    require(isinstance(entries, list), 'Invalid EndpointSlice entries')
+                    for endpoint in entries:
+                        require(isinstance(endpoint, dict), 'Invalid EndpointSlice endpoint')
+                        ref = endpoint.get('targetRef')
+                        addresses = endpoint.get('addresses', [])
+                        require((ref is None or isinstance(ref, dict)) and isinstance(addresses, list),
+                                'Invalid EndpointSlice identity')
+                        if (ref or {}).get('uid') != probe['uid'] and probe['ip'] not in addresses:
+                            continue
+                        conditions = endpoint.get('conditions')
+                        require(isinstance(conditions, dict) and conditions.get('ready') is False,
+                                'Probe may be published as a ready Service endpoint')
+                        # Older snapshots may omit serving. Preserve absence instead of inferring False.
+                        require('serving' not in conditions or conditions['serving'] is False,
+                                'Probe may be a serving Service endpoint')
+                        endpoints.append({'slice': group['metadata']['name'], 'conditions': conditions})
                 records.append({'probeUID': probe['uid'], 'originalUID': original['uid'],
                                 'sameLabelsNamespaceNode': True, 'readyServiceMember': False, 'endpointSlices': endpoints})
         return records
@@ -172,7 +197,8 @@ def to_oam(tam, evidence, config, *, relation_ids=None, strategy="full-matrix"):
     return oam
 
 
-def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interval=2, trial_interval=1, evidence=None, relation_ids=None, strategy="full-matrix"):
+def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interval=2, trial_interval=1, evidence=None, relation_ids=None, strategy="full-matrix", allowed_namespaces=None, max_probe_pods=100, max_measurement_attempts=10000, max_total_attempts=60000, probe_cpu_limit="100m", scope_check=None):
+    require(probe_cpu_limit in ('100m', '500m', '1000m'), 'Unsupported probe CPU limit')
     require(type(attempts) is int and 1 <= attempts <= 5, 'Runtime supports attempts 1..5')
     require(0 < timeout <= 30 and 0 < wait_timeout <= 1800 and 0 < interval <= 30
             and 0 <= trial_interval <= 30, 'Unsupported timeout/retry settings')
@@ -191,22 +217,34 @@ def run(tam, client, context, *, attempts=3, timeout=2, wait_timeout=180, interv
     evidence['selection'] = {'strategy': strategy, 'relationIds': sorted(chosen), 'tamSha256': tam_digest(tam)}
     evidence['effectiveConfig'] = {'attempts': attempts, 'timeoutSeconds': timeout,
         'retryIntervalSeconds': trial_interval, 'settleSeconds': 0,
-        'readinessTimeoutSeconds': wait_timeout, 'readinessPollSeconds': interval}
+        'readinessTimeoutSeconds': wait_timeout, 'readinessPollSeconds': interval, 'probeCpuLimit': probe_cpu_limit}
     # Dedicated backend validates its bounds before any Kubernetes mutation.
     try:
         if selected:
             dedicated_probe(legacy, client, context, attempts=attempts, timeout=timeout,
                             wait_timeout=wait_timeout, interval=interval, trial_interval=trial_interval,
-                            selected=selected, evidence=evidence)
+                            selected=selected, evidence=evidence, allowed_namespaces=allowed_namespaces,
+                            max_probe_pods=max_probe_pods, max_measurement_attempts=max_measurement_attempts,
+                            max_total_attempts=max_total_attempts, probe_cpu_limit=probe_cpu_limit,
+                            scope_check=scope_check)
         else:
+            if scope_check is not None:
+                from .safety import validate_scope
+                validate_scope(legacy, allowed_namespaces, getattr(client, 'control_config', None))
+                inventory = {w['id']: client.pods(w) for w in legacy['workloads']}
+                evidence['emptyScopeInventory'] = inventory
+                scope_check(inventory)
             evidence.update(status='not-run', reason='empty-logical-plan')
     except ValidationError as exc:
         evidence.update(status='failed', error=str(exc))
     evidence.setdefault('runId', uuid.uuid4().hex)
     evidence['sourceControls'] = deepcopy(getattr(client, 'controls', []))
     config = {k: evidence['effectiveConfig'][k] for k in ('attempts', 'timeoutSeconds', 'retryIntervalSeconds', 'settleSeconds')}
+    import time
+    diff_start = time.monotonic()
     oam = to_oam(tam, evidence, config, relation_ids=chosen, strategy=strategy)
     report = compare(tam, oam)
+    evidence.setdefault("stageSeconds", {})["oamAndDiff"] = time.monotonic() - diff_start
     # Connectivity result remains byte-for-byte replayable via compare().
     # Lifecycle failure changes only the process/orchestration outcome.
     code = report['exitCode']

@@ -1,0 +1,110 @@
+{
+  "archiveSha256": "a803323cf0188b2f3e4ba2ab631b8cdfab4c3ae8d26362fe69dc5520f3ef199e",
+  "model": "qwen3:4b",
+  "contextTokens": 8192,
+  "evaluationEligible": false,
+  "cases": [
+    {
+      "case": "config",
+      "run": "ticket-50485946444-config",
+      "tamSha256": "98d005d2a34e0801e996e393c99e529c58cc8cd35a5bd468d84a9770a5f5a7e1",
+      "oamSha256": "a76b4a02f5849dd90732dbabdf8b678cb6a206274354b92da746e39a53089524",
+      "policySha256": "04395f4ffb84efeebb9f38012a1f58ab708d9ae4138c42ef466784299e4fe099",
+      "alerts": {
+        "r023": "under-permission"
+      },
+      "target": "r023",
+      "requestSha256": "bf4e606cb188619ece8310fd01e5feae573c31caed49ca9d4d44a194f4bd6b38"
+    },
+    {
+      "case": "station",
+      "run": "ticket-50485946444-station",
+      "tamSha256": "98d005d2a34e0801e996e393c99e529c58cc8cd35a5bd468d84a9770a5f5a7e1",
+      "oamSha256": "03f998a9f8bf69a9144eb50390eba4953412cbf143a1d6a6e4a4833006057611",
+      "policySha256": "e775b78c3e042e4221be469f35d8c96d3fcccf202c77d49a5a361fcaa61cfd71",
+      "alerts": {
+        "r199": "over-permission"
+      },
+      "target": "r199",
+      "requestSha256": "d4578677a356329e410cc4d44bb9af9d324259e7cb61b859bb85f3945b256710"
+    },
+    {
+      "case": "peer-mismatch",
+      "run": "ticket-50487524663-peer-mismatch",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "3171c684dd411bc1ca3b3a4ecb8519949e5c9dee088d99d1631cda05725ccbcd",
+      "policySha256": "564771f2250887792912ff456fa427aae13011fc95a77155df45b520fd7bbb21",
+      "alerts": {
+        "r110": "under-permission"
+      },
+      "target": "r110",
+      "requestSha256": "c0a057187a5e34e5a1de3878f953507c262a321de8d05545ea333ff846e45803"
+    },
+    {
+      "case": "extra-peer",
+      "run": "ticket-50487524663-extra-peer",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "ce73e230c4b88970d6cce30797b68c01832ab14dbff0fcb672b1a1c3441e8373",
+      "policySha256": "8efa57cf6ba702e6b195072c4b387b4d13d92d9145ec24168b6979834c4e02b5",
+      "alerts": {
+        "r150": "over-permission"
+      },
+      "target": "r150",
+      "requestSha256": "416ae7cb290b55d999f2d11731e0c31660f54eec5005cb5db7d6129ee7149d31"
+    },
+    {
+      "case": "equivalent-peer",
+      "run": "ticket-50487524663-equivalent-peer",
+      "tamSha256": "f4dc06f06097378614252de1f0f52888931e9cda6b1c2f11053f21f57f15d788",
+      "oamSha256": "940d2e18025beb78812d4a2c824a732771e5b6c18235d58962a49e1d6bff5c6f",
+      "policySha256": "9a916c44f2ba3e3590ea7fc9b57f087cbc03a5720d92a238b07af7f9e628fffb",
+      "alerts": {},
+      "skip": "control"
+    },
+    {
+      "case": "price-peer",
+      "run": "ticket-price-peer-50642984717-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "359186d1387889602136a33f1173003e4a934b8b161fc16e21deb1b00ed44075",
+      "policySha256": "a9eae73a2f66c805be3e8c6bd0f1bb1520652bc20f54abd1a0451dde5b58a15d",
+      "alerts": {
+        "r003": "under-permission"
+      },
+      "target": "r003",
+      "requestSha256": "6bc0ce00727532831f3d2d084438f4cd47e05325f39096ed2e594564943dc8ce"
+    },
+    {
+      "case": "train-extra",
+      "run": "ticket-train-extra-50642984717-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "1cd6a28ab2a1c514bd9dfd3f8c0d233e1706bf892da353a349458a81db96bd21",
+      "policySha256": "e79bde91e84fb087a6f0d57bb1c0280734623649134011dbe192c5cdc6babd9f",
+      "alerts": {
+        "r205": "over-permission"
+      },
+      "target": "r205",
+      "requestSha256": "b5f113b8932d389085797beb713c9902e748ee7b8139d9233a7ea65d416b47e7"
+    },
+    {
+      "case": "price-equivalent",
+      "run": "ticket-price-equivalent-50642984717-1",
+      "tamSha256": "933c373d07ef92f7723aa4d7d6a126a56bce9d7ba3c60da978dbb54b5a277c04",
+      "oamSha256": "b89d449c7ff5e5cd706dde6a1bfa1db39868716164f98bf91446e911f9751ae3",
+      "policySha256": "460367d35b56188b3f8cddc2563ee346f200db0c8cc72f98f388ad672aa993bb",
+      "alerts": {},
+      "skip": "control"
+    },
+    {
+      "case": "price-wide",
+      "run": "ticket-price-wide-reference-50645625007-1",
+      "tamSha256": "5f2f82187e933d573f4e42e69aecc7b94d835738c3e3bdac8cffe3420d24adee",
+      "oamSha256": "7ef93c3e7f822c7296ea7758c3699244cb4c274f3f32be421d7fd79e527f70cb",
+      "policySha256": "a9eae73a2f66c805be3e8c6bd0f1bb1520652bc20f54abd1a0451dde5b58a15d",
+      "alerts": {
+        "r003": "under-permission",
+        "r014": "under-permission"
+      },
+      "skip": "unsupported-nonempty-group"
+    }
+  ]
+}

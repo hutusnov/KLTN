@@ -71,17 +71,42 @@ def compare(tam, oam):
             "relations": results}
 
 
-def render_markdown(report):
+def render_markdown(report, *, evidence=None):
     # Escape user-provided error messages before embedding in a Markdown table.
     def cell(value):
         return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("|", "&#124;").replace("\n", " ").replace("\r", " ")
-    lines = ["# NetPolGuard TAM/OAM report", "", f"Status: **{report['status']}**; exit code: {report['exitCode']}.", ""]
+    lines = ["# NetPolGuard TAM/OAM report", ""]
+    runtime = report.get("executionMode") == "runtime"
+    if runtime:
+        code = report["orchestration"]["exitCode"]
+        samples = "yes" if report["runtimeExecuted"] else "no"
+        lines += [f"Probe command: **{cell(report['runtimeStatus'])}** (exit code: {code}).",
+                  "", f"Runtime samples recorded: {samples}.",
+                  "", f"Connectivity comparison: **{report['status']}** (code: {report['exitCode']}).", ""]
+        if evidence is not None:
+            gaps = evidence.get("policyScope", {})
+            if any(gaps.values()):
+                lines += ["**Scope warning:** NetworkPolicies differ or could not be compared with the after snapshot.", ""]
+                for key, title in (("onlyInCluster", "Only in cluster"), ("onlyInManifest", "Only in manifest"),
+                                   ("changed", "Different specification"), ("uncompared", "Unable to compare")):
+                    if gaps.get(key):
+                        lines.append(title + ": " + ", ".join(map(cell, gaps[key])))
+                lines += ["", "Review the snapshot and rerun the full matrix. This is not a connectivity verdict.", ""]
+            missing = evidence.get("liveScope", {}).get("missing", [])
+            if missing:
+                lines += ["Pod labels indicate additional relations to test: " + ", ".join(map(cell, missing)),
+                          "", "Rerun the full matrix. This scope warning does not establish drift.", ""]
+            elif evidence.get("reason") == "empty-logical-plan":
+                lines += ["The plan selected no relations. Connectivity was not measured.", ""]
+    else:
+        lines += [f"Status: **{report['status']}**; exit code: {report['exitCode']}.", ""]
     if report["issues"]:
         lines += ["| Path | Code | Message |", "|---|---|---|"]
         lines += ["| " + " | ".join(cell(i[k]) for k in ("path", "code", "message")) + " |" for i in report["issues"]]
     else:
         s = report["summary"]
-        lines += [f"Coverage: {s['fullyObservedRelations']}/{s['totalRelations']} relations. Scope: declared plan, offline validation.", "",
+        scope = "runtime probe plan" if runtime else "declared plan, offline validation"
+        lines += [f"Coverage: {s['fullyObservedRelations']}/{s['totalRelations']} relations. Scope: {scope}.", "",
                   "| Relation | Expected | Classification |", "|---|---|---|"]
         lines += [f"| {cell(r['relationId'])} | {r['expected']} | {r['classification']} |" for r in report["relations"]]
         lines += ["", "Untested/inconclusive is not a successful connectivity check. See JSON and OAM for per-attempt evidence."]

@@ -1,0 +1,154 @@
+{
+  "stages": {
+    "one-api": {
+      "baseline": {
+        "byNode": {
+          "npg-synthetic-worker2": {},
+          "npg-synthetic-worker": {}
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "35a743baf2a843148596aca89cf411bd",
+        "startedAt": "2026-12-20T13:25:24.087027+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      },
+      "blocked": {
+        "guard": {
+          "selected": [],
+          "missing": [
+            "control-to-api",
+            "frontend-to-api",
+            "outsider-to-api"
+          ],
+          "exitCode": 3,
+          "guardSeconds": 0.947906494140625,
+          "fullSeconds": 81.06019186973572
+        },
+        "byNode": {
+          "npg-synthetic-worker2": {
+            "frontend-to-api": "under-permission"
+          },
+          "npg-synthetic-worker": {}
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "eec48ba4a10c48f383faab359a24f3a3",
+        "startedAt": "2026-12-20T13:27:09.287228+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "frontend-to-api": "under-permission"
+        },
+        "expected": {
+          "frontend-to-api": "under-permission"
+        },
+        "agrees": true
+      },
+      "restored-blocked": {
+        "byNode": {
+          "npg-synthetic-worker2": {},
+          "npg-synthetic-worker": {}
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "502c7a7d1b4146629af282b62454d1d3",
+        "startedAt": "2026-12-20T13:28:30.498193+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      },
+      "open": {
+        "guard": {
+          "selected": [],
+          "missing": [
+            "control-to-api",
+            "frontend-to-api",
+            "outsider-to-api"
+          ],
+          "exitCode": 3,
+          "guardSeconds": 1.0472168922424316,
+          "fullSeconds": 77.95949959754944
+        },
+        "byNode": {
+          "npg-synthetic-worker2": {
+            "outsider-to-api": "over-permission"
+          },
+          "npg-synthetic-worker": {}
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "991ab532cfdc4c9ba54a27b466f5dbd0",
+        "startedAt": "2026-12-20T13:29:51.694108+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "outsider-to-api": "over-permission"
+        },
+        "expected": {
+          "outsider-to-api": "over-permission"
+        },
+        "agrees": true
+      },
+      "restored-open": {
+        "byNode": {
+          "npg-synthetic-worker2": {},
+          "npg-synthetic-worker": {}
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "e2540586c9604525ad1cd0c459ead158",
+        "startedAt": "2026-12-20T13:31:09.794170+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      }
+    }
+  },
+  "allMatched": true,
+  "mainAttempts": 30,
+  "controlAttempts": 150,
+  "diagnosticOnly": true
+}

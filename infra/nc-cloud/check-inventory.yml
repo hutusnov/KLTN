@@ -1,0 +1,22 @@
+---
+- name: Verify NC Cloud host assignments without connecting to any node
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    cluster_nodes: "{{ groups.get('control', []) + groups.get('workers', []) }}"
+    helpers: "{{ groups.get('ci', []) + groups.get('inference', []) }}"
+    addresses: "{{ groups['all'] | map('extract', hostvars, 'ansible_host') | list }}"
+  tasks:
+    - name: Require separate machines and unique private inventory addresses
+      ansible.builtin.assert:
+        that:
+          - groups.get('control', []) | length == 1
+          - groups.get('workers', []) | length == 3
+          - groups.get('ci', []) | length <= 1
+          - groups.get('inference', []) | length <= 1
+          - cluster_nodes | intersect(helpers) | length == 0
+          - (cluster_nodes + helpers) | unique | length == 4 + (helpers | length)
+          - groups['all'] | length == 4 + (helpers | length)
+          - addresses | unique | length == groups['all'] | length
+          - addresses | select('match', '^(10[.]|172[.](1[6-9]|2[0-9]|3[01])[.]|192[.]168[.])') | list | length == addresses | length

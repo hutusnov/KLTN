@@ -1,0 +1,183 @@
+{
+  "archives": {
+    "NetPolGuard-Multinode-placement-50638240547-1.zip": {
+      "sha256": "53ac66beb653ae16b0ea39cd7ca12c6132b91fc2354e93e4534c06b164701d21",
+      "commit": "ad27a7170420478bc0087af8d1e818808a1cabaa"
+    },
+    "NetPolGuard-Multinode-placement-50649908936-1.zip": {
+      "commit": "c8af5cb7d024c8846686154cc1bd934a18e33446",
+      "sha256": "5d7ca9d21d19dc29787e694bbf8ed71b3d3e4e0f78348ec34688f44ef55cba25"
+    }
+  },
+  "perTrial": {
+    "inputs": {
+      "trial/inputs/manifest.json": "d8bc5fa82edffe8956f9db4465efb265f4b8ba249cff6c2044136cc9b7989145",
+      "trial/inputs/one-source/app.yaml": "869002c9ef67517054c4750c40cfa285f4255b07f160cb0d11e0703f4775a7b3",
+      "trial/inputs/one-source/baseline.yaml": "b2f67e7cf44503a510001eb7c59a648fcd75f761415b1479b3a2ced08047f80b",
+      "trial/inputs/one-source/blocked.yaml": "e3c5060d22e020d7c52dafa758b77ec53394c6a404b70c6de5e7a991572755de",
+      "trial/inputs/one-source/controls-app.yaml": "0290d6bfdbc394fde5998393ba9e4f092513ac2c45b1628af96db1eb52d908d6",
+      "trial/inputs/one-source/controls.json": "8294cdcb1569d3c0fe5cb16bb5b573d754bf303a8218c5a492b944ea7d5537df",
+      "trial/inputs/one-source/open.yaml": "a3cccb3a69ae6fd00531553d1fbdcbdae98100738bcade2e7cb6b27b7e18b9b2",
+      "trial/inputs/one-source/tam.yaml": "4d8d1f2a39f1ee0503c932e8079c7fe9ded455e3b74b8741984dca083b629d9e"
+    },
+    "stages": {
+      "baseline": {
+        "frontendByNode": {
+          "npg-synthetic-worker2": "connected",
+          "npg-synthetic-worker": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      },
+      "blocked": {
+        "frontendByNode": {
+          "npg-synthetic-worker2": "timeout",
+          "npg-synthetic-worker": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "frontend-to-api": "under-permission"
+        },
+        "expected": {
+          "frontend-to-api": "under-permission"
+        },
+        "agrees": true
+      },
+      "blocked-guard": {
+        "frontendByNode": {
+          "npg-synthetic-worker2": "timeout",
+          "npg-synthetic-worker": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "frontend-to-api": "under-permission"
+        },
+        "expected": {
+          "frontend-to-api": "under-permission"
+        },
+        "agrees": true
+      },
+      "restored-blocked": {
+        "frontendByNode": {
+          "npg-synthetic-worker2": "connected",
+          "npg-synthetic-worker": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      },
+      "open": {
+        "frontendByNode": {
+          "npg-synthetic-worker2": "connected",
+          "npg-synthetic-worker": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "outsider-to-api": "over-permission"
+        },
+        "expected": {
+          "outsider-to-api": "over-permission"
+        },
+        "agrees": true
+      },
+      "open-guard": {
+        "frontendByNode": {
+          "npg-synthetic-worker2": "connected",
+          "npg-synthetic-worker": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "outsider-to-api": "over-permission"
+        },
+        "expected": {
+          "outsider-to-api": "over-permission"
+        },
+        "agrees": true
+      },
+      "restored-open": {
+        "frontendByNode": {
+          "npg-synthetic-worker2": "connected",
+          "npg-synthetic-worker": "connected"
+        },
+        "mainAttempts": 4,
+        "controlAttempts": 20,
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      }
+    },
+    "probePods": 28
+  }
+}

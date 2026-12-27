@@ -1,0 +1,86 @@
+{
+  "run": {
+    "commit": "f6baceab09cf88cae0a97231602b0c2d830316d3",
+    "started": 1797689988.5534816,
+    "config": {
+      "attempts": 1,
+      "timeoutSeconds": 1.0,
+      "retryIntervalSeconds": 0.2,
+      "settleSeconds": 0,
+      "readinessTimeoutSeconds": 240.0,
+      "readinessPollSeconds": 2,
+      "probeCpuLimit": "1000m"
+    }
+  },
+  "stages": {
+    "open": {
+      "relations": 21,
+      "attempts": 56,
+      "runId": "1d7fda6e7de54a76b5a6dc774ed490dc",
+      "exitCode": 0,
+      "seconds": 412.53997986799993
+    },
+    "baseline": {
+      "relations": 21,
+      "attempts": 56,
+      "runId": "fead7e8df0f64c5981f1ae573785b67d",
+      "exitCode": 0,
+      "seconds": 276.16564991100006
+    },
+    "reference": {
+      "relations": 21,
+      "attempts": 56,
+      "runId": "45ddb35dbf2c42f9b0099c714cae847e",
+      "exitCode": 1,
+      "seconds": 263.301714466
+    },
+    "selected": {
+      "relations": 3,
+      "attempts": 10,
+      "runId": "24cb9aea489b46d78dec7ce7ce9ba50f",
+      "exitCode": 1,
+      "seconds": 88.48330507399999
+    },
+    "restore": {
+      "relations": 21,
+      "attempts": 56,
+      "runId": "574b300d9d2d482cb10cef6eb4333c83",
+      "exitCode": 0,
+      "seconds": 258.4412145900001
+    }
+  },
+  "comparison": {
+    "referenceDrift": {
+      "r008": "under-permission",
+      "r013": "under-permission"
+    },
+    "selectedDrift": {
+      "r008": "under-permission",
+      "r013": "under-permission"
+    },
+    "omittedDrift": [],
+    "disagreementOnTested": [],
+    "untested": [
+      "r001",
+      "r002",
+      "r003",
+      "r004",
+      "r005",
+      "r006",
+      "r007",
+      "r009",
+      "r010",
+      "r011",
+      "r012",
+      "r014",
+      "r015",
+      "r016",
+      "r017",
+      "r018",
+      "r020",
+      "r021"
+    ],
+    "sameDirectionRecall": 1.0
+  },
+  "predictionMatches": true
+}

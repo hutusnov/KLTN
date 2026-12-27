@@ -1,0 +1,95 @@
+{
+  "start": "2026-12-19T05:51:47.826443+00:00",
+  "end": "2026-12-19T05:51:50.634276+00:00",
+  "runtimeExecuted": false,
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "uniqueInputs": 8,
+  "rows": [
+    {
+      "layout": "single",
+      "case": "declared",
+      "snapshots": {
+        "opened": "873c621032232cf0f3a3d73e797de2c611fb12f37cc3aacf9509d9156ce3ec6b",
+        "before": "1b28b70e209a48d96c7d8632aa8150147be04b0c742c6217d73950f43f8337a7",
+        "after": "feb51900e7f0f460b0511771b5d6b87491d73016e512d8f097f733aec354ffe4"
+      },
+      "drift": {},
+      "missed": [],
+      "fallback": null,
+      "selected": [
+        "client-alpha-80",
+        "client-alpha-81",
+        "guest-alpha-80",
+        "guest-alpha-81"
+      ]
+    },
+    {
+      "layout": "single",
+      "case": "applied",
+      "snapshots": {
+        "opened": "873c621032232cf0f3a3d73e797de2c611fb12f37cc3aacf9509d9156ce3ec6b",
+        "before": "1b28b70e209a48d96c7d8632aa8150147be04b0c742c6217d73950f43f8337a7",
+        "after": "5ef71e0497a3f287e2b1b527f06e0ef9698677f085b0cc992ecb68f8cf943af6"
+      },
+      "drift": {
+        "client-beta-80": "under-permission",
+        "client-beta-81": "over-permission"
+      },
+      "missed": [],
+      "fallback": null,
+      "selected": [
+        "client-alpha-80",
+        "client-alpha-81",
+        "client-beta-80",
+        "client-beta-81",
+        "guest-alpha-80",
+        "guest-alpha-81",
+        "guest-beta-80",
+        "guest-beta-81"
+      ]
+    },
+    {
+      "layout": "split",
+      "case": "declared",
+      "snapshots": {
+        "opened": "ba946f129d9678a526a477d3ed93a0fefa54eb865cedf96925f552695e837f49",
+        "before": "08a0b72cb05c5d3d16dec08023afb2c1d93b35dd06a86438c6a81ac2fe2203f1",
+        "after": "0e09efd3fa8cda20ae7bed8cb1e9a4d28a8079c17fffa3265c9cc04c4edd3ef5"
+      },
+      "drift": {},
+      "missed": [],
+      "fallback": null,
+      "selected": [
+        "client-alpha-80",
+        "client-alpha-81",
+        "guest-alpha-80",
+        "guest-alpha-81"
+      ]
+    },
+    {
+      "layout": "split",
+      "case": "applied",
+      "snapshots": {
+        "opened": "ba946f129d9678a526a477d3ed93a0fefa54eb865cedf96925f552695e837f49",
+        "before": "08a0b72cb05c5d3d16dec08023afb2c1d93b35dd06a86438c6a81ac2fe2203f1",
+        "after": "366f0174112fea734b074f644bd2dc8bf1ab9161ed74b6419159bcf8fb8f9308"
+      },
+      "drift": {
+        "client-beta-80": "under-permission",
+        "client-beta-81": "over-permission"
+      },
+      "missed": [],
+      "fallback": null,
+      "selected": [
+        "client-alpha-80",
+        "client-alpha-81",
+        "client-beta-80",
+        "client-beta-81",
+        "guest-alpha-80",
+        "guest-alpha-81",
+        "guest-beta-80",
+        "guest-beta-81"
+      ]
+    }
+  ]
+}

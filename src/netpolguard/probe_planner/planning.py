@@ -90,12 +90,16 @@ def _graph(tam, old, new):
 
 
 def build_plan(tam, strategy="full-matrix", before=None, after=None,
-               baseline_tam=None, default_namespace="default"):
+               baseline_tam=None, default_namespace="default", *, selection_rule="namespace-endpoints-v1"):
     """Plan logical TAM relations. Change-aware requires before/after snapshots.
 
     Missing or changed baseline TAM causes full selection; identity/intent
     changes must not disappear behind an unchanged manifest diff.
     """
+    if selection_rule not in ("namespace-endpoints-v1", "relation-endpoints-v1"):
+        raise DocumentInputError("Unknown selection rule.")
+    if selection_rule == "relation-endpoints-v1" and strategy != "change-aware":
+        raise DocumentInputError("Relation selection requires change-aware planning.")
     if validate_tam(tam):
         raise DocumentInputError("Invalid TAM for planning.")
     if strategy not in ("full-matrix", "change-aware"):
@@ -140,6 +144,12 @@ def build_plan(tam, strategy="full-matrix", before=None, after=None,
     if full_reason:
         for entries in reasons.values():
             entries.append({"code": full_reason})
+    elif selection_rule == "relation-endpoints-v1":
+        from .relation_pilot import plan_relations
+        decision = plan_relations(tam, before, after, baseline_tam, default_namespace=default_namespace)
+        full_reason = decision["fallbackReason"]
+        for relation_id in decision["selected"]:
+            reasons[relation_id].append({"code": full_reason or "policy-endpoint-scope"})
     elif analysis:
         for change in analysis["changes"]:
             impact = change["impact"]
@@ -166,7 +176,7 @@ def build_plan(tam, strategy="full-matrix", before=None, after=None,
         "tamSha256": tam_digest(tam),
         "baselineTamSha256": tam_digest(baseline_tam) if baseline_tam is not None else None,
         "manifestDigests": {"before": analysis["beforeSha256"], "after": analysis["afterSha256"]} if analysis else None,
-        "selectionRule": "namespace-endpoints-v1", "fallbackReason": full_reason if strategy == "change-aware" else None,
+        "selectionRule": selection_rule, "fallbackReason": full_reason if strategy == "change-aware" else None,
         "executionStatus": "not-run", "ciVerdict": "not-evaluated",
         "selectedRelations": selected, "omittedRelationIds": omitted,
         "summary": {"totalRelations": total, "selectedRelations": count, "omittedRelations": total-count,

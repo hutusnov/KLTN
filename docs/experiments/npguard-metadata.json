@@ -1,0 +1,112 @@
+{
+  "started": "2026-12-17T00:33:54.578341+00:00",
+  "python": "3.12.14",
+  "yaml": "6.0.3",
+  "excluded": [
+    "teastore/r008"
+  ],
+  "runtimeExecuted": false,
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "scriptSha256": "7b79774c1f699fd47b5d30e3d9ea39fcbdd23696d017f3c2168de0c72eb4f50c",
+  "git": "868f1c7d5c3c656299b17e8b42bb2a10b50ade20",
+  "command": "netpolicy list --dirpath <folder> -o json",
+  "snapshots": {
+    "baseline": {
+      "connections.json": "008bb7f79d325e726562dadcc4a856f660d665bf43ad8e4b429ea64b9a5b3c28",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "808d8611ba231df9c9fd4c7d4dfd0e6607a710eb858fa95a817e610c9a71b32f"
+    },
+    "teastore_peer-mismatch": {
+      "connections.json": "baa2941100562deccbdf24d298c97770c74f3354def7a65ad2f744c85c670bd4",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "4ebce7877b69dabb7a64ec9687b17dc209cc79d1c872d2d46ad8ecb0d368a899"
+    },
+    "teastore_extra-peer": {
+      "connections.json": "6acd75330b66ee0b3ea2c4636a690663f8a92e8da64c7076434d63b0b32b3b77",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "d0cccdbce08363252b43a75e2eaf8250b44926f9244a70a451eb06c330305651"
+    },
+    "teastore_equivalent-peer": {
+      "connections.json": "008bb7f79d325e726562dadcc4a856f660d665bf43ad8e4b429ea64b9a5b3c28",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "eea94c9160049e68be8193de0a8c26416901cd0de3bf86df1c78577aac779381"
+    },
+    "teastore_port-mismatch": {
+      "connections.json": "ad9c34e254207fd8913f7eb4c0f84b59574c08e312e756fecf83f9a5965309b1",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "7ba32b85bb0ee016ccf9f051f569e325cf0a6c1dcaf1e0a0bf858e40f6cc72f6"
+    },
+    "teastore_protocol-mismatch": {
+      "connections.json": "9c6e911deaab4b3c03c867e6378d19e7cd9dc046d7b95caf05ac8e47e3b66527",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "2f6558962873ea45d6cf3ac765530bf69fc30d0e18c4ce8377e36b63a1ccb4d5"
+    },
+    "teastore_missing-rule": {
+      "connections.json": "baa2941100562deccbdf24d298c97770c74f3354def7a65ad2f744c85c670bd4",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "81f969a4c57dcabc2ea5000c977568e8365e148e9ebb36ad9ebcc1e85ae0332d"
+    },
+    "teastore_extra-open-rule": {
+      "connections.json": "90f15a44ee32f39e3039e8ce5d34280c6e90d71afcf43cb87c3370617dca0b1f",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "91177025fa6a275771cd1f5347a10ccb2e1ef1bc04045ba3802743db3df9f529"
+    },
+    "teastore_target-mismatch": {
+      "connections.json": "baa2941100562deccbdf24d298c97770c74f3354def7a65ad2f744c85c670bd4",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "93b7a381faa4134ddcd2bdc3dff2e7309fe63e0d84833b69ff9eb31e14d15d92"
+    },
+    "teastore_missing-app-policy": {
+      "connections.json": "baa2941100562deccbdf24d298c97770c74f3354def7a65ad2f744c85c670bd4",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "4a9f72cf31b353204ffd4bd9efab6b34e339cc8fbf408a4ab2a97bc9c2821866"
+    },
+    "online-boutique_peer-mismatch": {
+      "connections.json": "d02071e69e2daffb980ac5b46a452a8b37e7944897e1dceb87e3c607547c8f3b",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "c25fb8360a616fa84a689d97c98cd11338ed707956eb4a5e7c6d93a2a1ab05e0"
+    },
+    "online-boutique_extra-peer": {
+      "connections.json": "75a5c2f103349e75f15e858423c3af78b902cba7bed060b8d944b3affe183de9",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "a741e65dd5afa60c14e41dfb9bbea179b08d7c3277d35e0779009f91a44d3b6d"
+    },
+    "online-boutique_equivalent-peer": {
+      "connections.json": "008bb7f79d325e726562dadcc4a856f660d665bf43ad8e4b429ea64b9a5b3c28",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "1ca05249bc0d16bb2d70020345a12b9111a79e7e52486b206ce2899a7473fed6"
+    },
+    "online-boutique_port-mismatch": {
+      "connections.json": "8a50fc660b5d2bcbb05068fac55624363dcaea10f1e5e76871ccb7a19ac0a323",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "a7e5a3a290248eac914edf193dc73ea9aa26146708f18aff7ba8b65017682b20"
+    },
+    "online-boutique_protocol-mismatch": {
+      "connections.json": "37da28784af5a42c87adc618ac8dca78b9eea9970c044629c40b0d15f31a253f",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "3d910dce8eeac8197ef50da55c04a14cc4d0e47e07cfc24b8da6710aa2b0440b"
+    },
+    "online-boutique_missing-rule": {
+      "connections.json": "d02071e69e2daffb980ac5b46a452a8b37e7944897e1dceb87e3c607547c8f3b",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "744be8048e1817bb5ac6abc86c17f594d846389f2110f4a5c6e0e4b6cc22d577"
+    },
+    "online-boutique_extra-open-rule": {
+      "connections.json": "7849e54e2c7ab48ecb18f7c146ba3ee12c849833463bd427a9f37ed97184e576",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "c47199191c0679f978ff9f3cd35a08cd1befe19306c66a934f0ceba67dd902ab"
+    },
+    "online-boutique_target-mismatch": {
+      "connections.json": "d02071e69e2daffb980ac5b46a452a8b37e7944897e1dceb87e3c607547c8f3b",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "d4682264fb4663aaf7e4fd7ce918c657f10681674e593a3dae7365105faa3380"
+    },
+    "online-boutique_missing-app-policy": {
+      "connections.json": "d02071e69e2daffb980ac5b46a452a8b37e7944897e1dceb87e3c607547c8f3b",
+      "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input.yaml": "a984e1af83554768e8cb83dc7c49b80fb632490d689fe6723b98de1d63007e26"
+    }
+  },
+  "finished": "2026-12-17T00:34:00.197525+00:00",
+  "referenceSha256": "9791525fb9044445147cb90c279871b0d477bd62e3828039ff21eca49b8aa345"
+}

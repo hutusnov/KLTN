@@ -1,0 +1,102 @@
+{
+  "runtimeExecuted": false,
+  "modelExecuted": false,
+  "cases": {
+    "blocked": {
+      "before": {
+        "namespace": "npg-remediation-runtime",
+        "destinationApp": "api",
+        "sourceAppTcpPort": [
+          [
+            "control",
+            8080
+          ]
+        ]
+      },
+      "after": {
+        "model": {
+          "namespace": "npg-remediation-runtime",
+          "destinationApp": "api",
+          "sourceAppTcpPort": [
+            [
+              "control",
+              8080
+            ],
+            [
+              "frontend",
+              8080
+            ]
+          ]
+        },
+        "rule": {
+          "namespace": "npg-remediation-runtime",
+          "destinationApp": "api",
+          "sourceAppTcpPort": [
+            [
+              "control",
+              8080
+            ],
+            [
+              "frontend",
+              8080
+            ]
+          ]
+        }
+      },
+      "identicalPolicy": false,
+      "equalIngress": true
+    },
+    "open": {
+      "before": {
+        "namespace": "npg-remediation-runtime",
+        "destinationApp": "api",
+        "sourceAppTcpPort": [
+          [
+            "control",
+            8080
+          ],
+          [
+            "frontend",
+            8080
+          ],
+          [
+            "outsider",
+            8080
+          ]
+        ]
+      },
+      "after": {
+        "model": {
+          "namespace": "npg-remediation-runtime",
+          "destinationApp": "api",
+          "sourceAppTcpPort": [
+            [
+              "control",
+              8080
+            ],
+            [
+              "frontend",
+              8080
+            ]
+          ]
+        },
+        "rule": {
+          "namespace": "npg-remediation-runtime",
+          "destinationApp": "api",
+          "sourceAppTcpPort": [
+            [
+              "control",
+              8080
+            ],
+            [
+              "frontend",
+              8080
+            ]
+          ]
+        }
+      },
+      "identicalPolicy": true,
+      "equalIngress": true
+    }
+  }
+}

@@ -1,0 +1,123 @@
+name: Regression restoration on kind
+on:
+  workflow_dispatch:
+    inputs:
+      source_parity:
+        type: boolean
+        default: false
+        description: Compare source and dedicated Pod TCP outcomes in a separate fixture run
+      container:
+        type: boolean
+        default: false
+        description: Run lab from the packaged CLI image
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Reject incompatible fixture modes
+        if: inputs.container && inputs.source_parity
+        run: exit 1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare tools
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.lock
+          mkdir evidence
+          cd "$RUNNER_TEMP"
+          mkdir bin
+          curl -fL --retry 3 -o kind https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64
+          curl -fL --retry 3 -o kind.sha256sum https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64.sha256sum
+          printf '%s  kind\n' "$(cut -d ' ' -f1 kind.sha256sum)" | sha256sum --check
+          install -m 0755 kind ./bin/kind
+          curl -fL --retry 3 -o kubectl https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl
+          curl -fL --retry 3 -o kubectl.sha256 https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl.sha256
+          printf '%s  kubectl\n' "$(cat kubectl.sha256)" | sha256sum --check
+          install -m 0755 kubectl ./bin/kubectl
+          curl -fL --retry 3 -o helm.tar.gz https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz
+          curl -fL --retry 3 -o helm.sha256 https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz.sha256sum
+          printf '%s  helm.tar.gz\n' "$(cut -d ' ' -f1 helm.sha256)" | sha256sum --check
+          tar -xzf helm.tar.gz
+          install -m 0755 linux-amd64/helm ./bin/helm
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          echo "KUBECONFIG=$RUNNER_TEMP/npg.config" >> "$GITHUB_ENV"
+      - name: Build CLI from selected revision
+        if: inputs.container
+        run: |
+          docker build --platform linux/amd64 -t "netpolguard:$GITHUB_SHA" .
+          echo "LAB_IMAGE=netpolguard:$GITHUB_SHA" >> "$GITHUB_ENV"
+      - name: Create disposable cluster
+        run: |
+          set -euo pipefail
+          { kind version; helm version; kubectl version --client; python --version; } > evidence/tools.txt
+          cat > kind.yaml <<'EOF'
+          kind: Cluster
+          apiVersion: kind.x-k8s.io/v1alpha4
+          networking:
+            disableDefaultCNI: true
+            podSubnet: "10.244.0.0/16"
+          nodes:
+            - role: control-plane
+              image: kindest/node:v1.33.0@sha256:02f73d6ae3f11ad5d543f16736a2cb2a63a300ad60e81dac22099b0b04784a4e
+          EOF
+          cp kind.yaml evidence/
+          mkdir -p evidence/evidence/bootstrap
+          tick() { python -c 'import time; print(time.monotonic_ns())'; }
+          start=$(tick)
+          kind create cluster --name npg-synthetic --config kind.yaml --kubeconfig "$KUBECONFIG"
+          created=$(tick)
+          helm upgrade --install cilium cilium --repo https://helm.cilium.io/ --version 1.18.3 \
+            --namespace kube-system --set operator.replicas=1 \
+            --set ipam.mode=kubernetes --set kubeProxyReplacement=false \
+            --set hubble.enabled=true --set hubble.relay.enabled=true --wait --timeout 10m
+          kubectl -n kube-system rollout status daemonset/cilium --timeout=240s
+          kubectl wait --for=condition=Ready node --all --timeout=180s
+          ready=$(tick)
+          printf '{"startNs":%s,"kindEndNs":%s,"readyEndNs":%s}\n' "$start" "$created" "$ready" > evidence/evidence/bootstrap/cluster-timing.json
+      - name: Check malformed intent and missing workloads before deployment
+        env:
+          PYTHONPATH: src:.
+        run: python -m scripts.e3_negative evidence/negative "$KUBECONFIG"
+      - name: Verify regression and restored connectivity
+        env:
+          SOURCE_PARITY: ${{ inputs.source_parity }}
+          PYTHONPATH: src:.
+        run: |
+          set -euo pipefail
+          extra=()
+          if [[ "$SOURCE_PARITY" == true ]]; then extra+=(--source-parity); fi
+          git rev-parse HEAD > evidence/commit.txt
+          printf '{"commit":"%s","environment":"kind-local"}\n' "$(cat evidence/commit.txt)" > evidence/source.json
+          cp examples/runtime/baseline.yaml "$RUNNER_TEMP/restore.yaml"
+          digest=$(sha256sum "$RUNNER_TEMP/restore.yaml" | cut -d ' ' -f1)
+          if [ -n "${LAB_IMAGE:-}" ]; then
+            bash scripts/run_image_kind.sh "$LAB_IMAGE" "$digest"
+          else
+            python -m scripts.run_s2_lab --context kind-npg-synthetic --kubeconfig "$KUBECONFIG" \
+              --output evidence/evidence/runtime --restore-policy "$RUNNER_TEMP/restore.yaml" --restore-sha256 "$digest" "${extra[@]}"
+          fi
+      - name: Recompute the four verdicts
+        if: always() && hashFiles('evidence/evidence/runtime/verification.json') != ''
+        env:
+          PYTHONPATH: src:.
+        run: |
+          python -m scripts.render_ci_summary --mode runtime --evidence evidence --output evidence/report
+          python -c "from scripts.pr_gate import replay_suite, Path; import sys; sys.exit(0 if replay_suite(Path('evidence')) else 1)"
+      - name: Record status and remove cluster
+        if: always() && env.KUBECONFIG != ''
+        run: |
+          kubectl --context kind-npg-synthetic get pods -A -o wide > evidence/pods.txt || true
+          kind delete cluster --name npg-synthetic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 14

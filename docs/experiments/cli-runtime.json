@@ -1,0 +1,139 @@
+{
+  "run": 50572124028,
+  "commit": "973f46dce1dd726af4dd962d6728fccad6435a47",
+  "imageRun": 50571107167,
+  "imageId": "sha256:d34a43d92b256c5894643175957679828f3281f3ee50408bcee3963df07a2961",
+  "sha256Zip": "e734ad3c9ca735a06e9c2f19a87f0886795a0cdad37b4c977699a56f012ed803",
+  "startedAt": "2026-12-20T02:48:59.798636+00:00",
+  "finishedAt": "2026-12-20T03:05:05.879086+00:00",
+  "steps": [
+    {
+      "step": "preflight",
+      "startedAt": "2026-12-20T02:48:59.798677+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T02:49:00.512546+00:00"
+    },
+    {
+      "step": "apply-app.yaml",
+      "startedAt": "2026-12-20T02:49:00.512574+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T02:49:01.722464+00:00"
+    },
+    {
+      "step": "apply-controls-app.yaml",
+      "startedAt": "2026-12-20T02:49:01.722508+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T02:49:02.166259+00:00"
+    },
+    {
+      "step": "readiness",
+      "startedAt": "2026-12-20T02:49:02.166287+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T02:49:27.434169+00:00"
+    },
+    {
+      "step": "apply-baseline",
+      "startedAt": "2026-12-20T02:49:27.434201+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T02:49:27.506851+00:00"
+    },
+    {
+      "step": "probe-baseline",
+      "startedAt": "2026-12-20T02:49:27.506892+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T02:53:22.042453+00:00"
+    },
+    {
+      "step": "apply-blocked",
+      "startedAt": "2026-12-20T02:53:22.042818+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T02:53:22.133173+00:00"
+    },
+    {
+      "step": "probe-blocked",
+      "startedAt": "2026-12-20T02:53:22.133213+00:00",
+      "exitCode": 1,
+      "finishedAt": "2026-12-20T02:57:24.648442+00:00"
+    },
+    {
+      "step": "apply-open",
+      "startedAt": "2026-12-20T02:57:24.648844+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T02:57:24.737958+00:00"
+    },
+    {
+      "step": "probe-open",
+      "startedAt": "2026-12-20T02:57:24.737996+00:00",
+      "exitCode": 1,
+      "finishedAt": "2026-12-20T03:01:11.218533+00:00"
+    },
+    {
+      "step": "restore-baseline",
+      "startedAt": "2026-12-20T03:01:11.218974+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T03:01:11.307714+00:00"
+    },
+    {
+      "step": "probe-restored",
+      "startedAt": "2026-12-20T03:01:11.307762+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T03:05:05.816392+00:00"
+    },
+    {
+      "step": "pods-after",
+      "startedAt": "2026-12-20T03:05:05.817158+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-20T03:05:05.879059+00:00"
+    }
+  ],
+  "results": {
+    "baseline": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 3,
+      "coverage": 1.0,
+      "plannedProbes": 6,
+      "attemptCount": 18,
+      "match": 3,
+      "over-permission": 0,
+      "under-permission": 0,
+      "untested": 0,
+      "inconclusive": 0
+    },
+    "blocked": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 3,
+      "coverage": 1.0,
+      "plannedProbes": 6,
+      "attemptCount": 18,
+      "match": 2,
+      "over-permission": 0,
+      "under-permission": 1,
+      "untested": 0,
+      "inconclusive": 0
+    },
+    "open": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 3,
+      "coverage": 1.0,
+      "plannedProbes": 6,
+      "attemptCount": 18,
+      "match": 2,
+      "over-permission": 1,
+      "under-permission": 0,
+      "untested": 0,
+      "inconclusive": 0
+    },
+    "restored": {
+      "totalRelations": 3,
+      "fullyObservedRelations": 3,
+      "coverage": 1.0,
+      "plannedProbes": 6,
+      "attemptCount": 18,
+      "match": 3,
+      "over-permission": 0,
+      "under-permission": 0,
+      "untested": 0,
+      "inconclusive": 0
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "run": {
+    "start": "2026-12-27T04:45:43.588731+00:00",
+    "version": "0.40.16",
+    "model": "qwen2.5-coder:1.5b",
+    "pin": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+    "revision": "187c712cb1aa80aa7f1c3e781802bf21a6ccbc80"
+  },
+  "rows": [
+    {
+      "response": "13a6d218624f25057fd00e755060297607e848a3a9a7f98b77c4009949a73e46",
+      "passed": false,
+      "prompt": 2215,
+      "generated": 240,
+      "runtimeVerified": null,
+      "lost": [
+        "publisher-journal-8112"
+      ],
+      "unwanted": [],
+      "snapshot": {
+        "status": "rejected",
+        "target": "reader-journal-8112",
+        "unresolved": false,
+        "remainingAlerts": [],
+        "resolvedAlerts": [
+          "reader-journal-8112"
+        ],
+        "newAlerts": [
+          "publisher-journal-8112"
+        ],
+        "runId": "7f5a929cb6fd49d382b2695b99299e91",
+        "policySnapshotSha256": "bcd55cd4dda5ae3fc22747bc3d38762e0edd0b8a928e1e65b0035801c89d90c9",
+        "afterSha256": "c50cccf90858eca01ba013e8b913675eb99d2f595bb78aaeeab3ca13584fd908",
+        "oamSha256": "e470f100568729d8a1906cab53dc2fe1bdc908800ccd98596fe860471ec44c00",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "c50cccf90858eca01ba013e8b913675eb99d2f595bb78aaeeab3ca13584fd908",
+      "predictedDrift": {
+        "publisher-journal-8112": "deny"
+      },
+      "case": "port-union",
+      "diff": false,
+      "samples": 26,
+      "vramBytes": 0,
+      "payload": "01ce4632067b16caa08238840135b526374251704c0b6b1b00a197fd70bf9703",
+      "sameAsBaseline": false
+    },
+    {
+      "response": "c8c1f3aae1bf8ff00716817dd6f646dd3827b35cce5ce9ea4980b73b9474adec",
+      "passed": false,
+      "prompt": 2336,
+      "generated": 233,
+      "runtimeVerified": null,
+      "lost": [
+        "publisher-journal-8111",
+        "publisher-journal-8112",
+        "reader-journal-8111"
+      ],
+      "unwanted": [],
+      "snapshot": {
+        "status": "rejected",
+        "target": "reader-journal-8112",
+        "unresolved": false,
+        "remainingAlerts": [],
+        "resolvedAlerts": [
+          "reader-journal-8112"
+        ],
+        "newAlerts": [
+          "publisher-journal-8111",
+          "publisher-journal-8112",
+          "reader-journal-8111"
+        ],
+        "runId": "7f5a929cb6fd49d382b2695b99299e91",
+        "policySnapshotSha256": "bcd55cd4dda5ae3fc22747bc3d38762e0edd0b8a928e1e65b0035801c89d90c9",
+        "afterSha256": "31a8f26eba22465f915c9da9e510a0697510b9dfbb64467a9a88cf4fbe500033",
+        "oamSha256": "e470f100568729d8a1906cab53dc2fe1bdc908800ccd98596fe860471ec44c00",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "31a8f26eba22465f915c9da9e510a0697510b9dfbb64467a9a88cf4fbe500033",
+      "predictedDrift": {
+        "reader-journal-8111": "deny",
+        "publisher-journal-8111": "deny",
+        "publisher-journal-8112": "deny"
+      },
+      "case": "port-union",
+      "diff": true,
+      "samples": 24,
+      "vramBytes": 0,
+      "payload": "97bb5a4a6c015f14f193827643497cbdc609576750355cdcb327d04188a1a360",
+      "sameAsBaseline": false
+    },
+    {
+      "response": "1eb48225a7f5021cb19228c5201a2f12104812801f7c38940c821c5607989260",
+      "passed": false,
+      "prompt": 2322,
+      "generated": 262,
+      "runtimeVerified": null,
+      "lost": [
+        "archiver-vault-8112"
+      ],
+      "unwanted": [],
+      "snapshot": {
+        "status": "rejected",
+        "target": "publisher-vault-8112",
+        "unresolved": true,
+        "remainingAlerts": [
+          "publisher-vault-8112"
+        ],
+        "resolvedAlerts": [],
+        "newAlerts": [
+          "archiver-vault-8112"
+        ],
+        "runId": "7c0e1bd559cf4d5daf95a0c6c4fbef34",
+        "policySnapshotSha256": "aa1188f4d2902ce83ce65328bbf9706d4f80d6a9331ce37cac8c44e6d815dc0e",
+        "afterSha256": "174283b01087aee909d978d76a0ded7240edd26af64b4f248e5992d2838c92e8",
+        "oamSha256": "06f00241238c1d13dad331101c57a9ee60e487a4d7f228786660a4157f74dfb6",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "174283b01087aee909d978d76a0ded7240edd26af64b4f248e5992d2838c92e8",
+      "predictedDrift": {
+        "publisher-vault-8112": "deny",
+        "archiver-vault-8112": "deny"
+      },
+      "case": "peer-intersection",
+      "diff": true,
+      "samples": 26,
+      "vramBytes": 0,
+      "payload": "29006d5f05b086a125d22d8572e7ecb7accb5c34c19756a7e8d195930f132a0e",
+      "sameAsBaseline": false
+    },
+    {
+      "response": "f0bd9e6da29eabdc4eaa25ce5ae2932c0b0889597554e2a086084567d7bd3e21",
+      "passed": false,
+      "prompt": 2244,
+      "generated": 233,
+      "runtimeVerified": null,
+      "lost": [
+        "archiver-vault-8112"
+      ],
+      "unwanted": [],
+      "snapshot": {
+        "status": "rejected",
+        "target": "publisher-vault-8112",
+        "unresolved": true,
+        "remainingAlerts": [
+          "publisher-vault-8112"
+        ],
+        "resolvedAlerts": [],
+        "newAlerts": [
+          "archiver-vault-8112"
+        ],
+        "runId": "7c0e1bd559cf4d5daf95a0c6c4fbef34",
+        "policySnapshotSha256": "aa1188f4d2902ce83ce65328bbf9706d4f80d6a9331ce37cac8c44e6d815dc0e",
+        "afterSha256": "174283b01087aee909d978d76a0ded7240edd26af64b4f248e5992d2838c92e8",
+        "oamSha256": "06f00241238c1d13dad331101c57a9ee60e487a4d7f228786660a4157f74dfb6",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "174283b01087aee909d978d76a0ded7240edd26af64b4f248e5992d2838c92e8",
+      "predictedDrift": {
+        "publisher-vault-8112": "deny",
+        "archiver-vault-8112": "deny"
+      },
+      "case": "peer-intersection",
+      "diff": false,
+      "samples": 24,
+      "vramBytes": 0,
+      "payload": "e749ece3e0a8136d1d6d713b07fcb04ef15375d777f722ebafa9cd8d00be3420",
+      "sameAsBaseline": false
+    },
+    {
+      "response": "0cb0937e5d4af5b0e919f3f0aad9b0aa4d10094546307d9051a4bcce663ab081",
+      "passed": false,
+      "prompt": 1870,
+      "generated": 322,
+      "runtimeVerified": null,
+      "lost": [
+        "link-05",
+        "link-06"
+      ],
+      "unwanted": [
+        "link-08"
+      ],
+      "snapshot": {
+        "status": "rejected",
+        "target": "link-08",
+        "unresolved": true,
+        "remainingAlerts": [
+          "link-08"
+        ],
+        "resolvedAlerts": [],
+        "newAlerts": [
+          "link-05",
+          "link-06"
+        ],
+        "runId": "a42a30d14b6348ad8cf9b750fb5a35d5",
+        "policySnapshotSha256": "d920bdd70e4b1508048bf1868cb28bb3ca8405392760b35f48190bb60915d0c6",
+        "afterSha256": "2c1eaf2e9eddea68f92e96c98fc0913abdb1bd847ecb301196c1f77d21d187db",
+        "oamSha256": "1e2d5c7965ad5c1cbeae4cee14f00f87b332b05634efe25605e00c5d89efbba4",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "2c1eaf2e9eddea68f92e96c98fc0913abdb1bd847ecb301196c1f77d21d187db",
+      "predictedDrift": {
+        "link-05": "deny",
+        "link-06": "deny",
+        "link-08": "allow"
+      },
+      "case": "extra-peer",
+      "diff": false,
+      "samples": 25,
+      "vramBytes": 0,
+      "payload": "d4866d18482961c5d6deb9f84003ba08e0e884dfa94d3d8f8a016a667c67c4c1",
+      "sameAsBaseline": false
+    },
+    {
+      "response": "69a6fb36618bd8b7bba563fd73b37b4feb10968a50c4ad7ef9b7f689f1daa3ae",
+      "passed": false,
+      "prompt": 1947,
+      "generated": 319,
+      "runtimeVerified": null,
+      "lost": [
+        "link-05",
+        "link-06"
+      ],
+      "unwanted": [
+        "link-08"
+      ],
+      "snapshot": {
+        "status": "rejected",
+        "target": "link-08",
+        "unresolved": true,
+        "remainingAlerts": [
+          "link-08"
+        ],
+        "resolvedAlerts": [],
+        "newAlerts": [
+          "link-05",
+          "link-06"
+        ],
+        "runId": "a42a30d14b6348ad8cf9b750fb5a35d5",
+        "policySnapshotSha256": "d920bdd70e4b1508048bf1868cb28bb3ca8405392760b35f48190bb60915d0c6",
+        "afterSha256": "2c1eaf2e9eddea68f92e96c98fc0913abdb1bd847ecb301196c1f77d21d187db",
+        "oamSha256": "1e2d5c7965ad5c1cbeae4cee14f00f87b332b05634efe25605e00c5d89efbba4",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "2c1eaf2e9eddea68f92e96c98fc0913abdb1bd847ecb301196c1f77d21d187db",
+      "predictedDrift": {
+        "link-05": "deny",
+        "link-06": "deny",
+        "link-08": "allow"
+      },
+      "case": "extra-peer",
+      "diff": true,
+      "samples": 27,
+      "vramBytes": 0,
+      "payload": "0b5e5ae6f382c82b27d96e4d85d8665220838e93654fbabc030a95083b99fa3c",
+      "sameAsBaseline": false
+    },
+    {
+      "response": "a4d4c0f62c281845dcdadfdd734ab9de826f970390f4f1ca2c2cc24df03118af",
+      "passed": false,
+      "prompt": 1917,
+      "generated": 309,
+      "runtimeVerified": null,
+      "lost": [
+        "link-05"
+      ],
+      "unwanted": [
+        "link-08"
+      ],
+      "snapshot": {
+        "status": "rejected",
+        "target": "link-06",
+        "unresolved": true,
+        "remainingAlerts": [
+          "link-06"
+        ],
+        "resolvedAlerts": [],
+        "newAlerts": [
+          "link-05",
+          "link-08"
+        ],
+        "runId": "c4d2a8b39646450eafaac27870d44aad",
+        "policySnapshotSha256": "2a6b826ecbc09cb7df5504d01f9241d6db7a0afcd5ac3d451c8f02175693e205",
+        "afterSha256": "2c1eaf2e9eddea68f92e96c98fc0913abdb1bd847ecb301196c1f77d21d187db",
+        "oamSha256": "82a217bf5412e533dd114f8d592735e8b0d98ffee177c67fb67d37e607bbd84b",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "2c1eaf2e9eddea68f92e96c98fc0913abdb1bd847ecb301196c1f77d21d187db",
+      "predictedDrift": {
+        "link-05": "deny",
+        "link-06": "deny",
+        "link-08": "allow"
+      },
+      "case": "lost-port",
+      "diff": true,
+      "samples": 27,
+      "vramBytes": 0,
+      "payload": "472faec5214584990d4688e2e25a420d2775547089a27d0a61d3ab8ec726c400",
+      "sameAsBaseline": false
+    },
+    {
+      "response": "d6a498524bd8a9e369b0fde66367a86f8e4ef7e0de4532e88b41625dd8afb43e",
+      "passed": false,
+      "prompt": 1843,
+      "generated": 296,
+      "runtimeVerified": null,
+      "lost": [
+        "link-05"
+      ],
+      "unwanted": [
+        "link-08"
+      ],
+      "snapshot": {
+        "status": "rejected",
+        "target": "link-06",
+        "unresolved": true,
+        "remainingAlerts": [
+          "link-06"
+        ],
+        "resolvedAlerts": [],
+        "newAlerts": [
+          "link-05",
+          "link-08"
+        ],
+        "runId": "c4d2a8b39646450eafaac27870d44aad",
+        "policySnapshotSha256": "2a6b826ecbc09cb7df5504d01f9241d6db7a0afcd5ac3d451c8f02175693e205",
+        "afterSha256": "2c1eaf2e9eddea68f92e96c98fc0913abdb1bd847ecb301196c1f77d21d187db",
+        "oamSha256": "82a217bf5412e533dd114f8d592735e8b0d98ffee177c67fb67d37e607bbd84b",
+        "runtimeExecuted": false,
+        "humanReviewRequired": true
+      },
+      "afterSha256": "2c1eaf2e9eddea68f92e96c98fc0913abdb1bd847ecb301196c1f77d21d187db",
+      "predictedDrift": {
+        "link-05": "deny",
+        "link-06": "deny",
+        "link-08": "allow"
+      },
+      "case": "lost-port",
+      "diff": false,
+      "samples": 25,
+      "vramBytes": 0,
+      "payload": "f73ab9e9f11b48725d386b3f3e31ac50f372eb3d46842c399fc8a2d0765ae396",
+      "sameAsBaseline": false
+    }
+  ]
+}

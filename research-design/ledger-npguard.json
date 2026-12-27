@@ -1,0 +1,46 @@
+{
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "runtimeExecuted": false,
+  "results": {
+    "port-union-before": {
+      "predicted": {},
+      "agrees": true,
+      "files": {
+        "connections.json": "47d2b90fb4707d8c16179491eb58ac09d0609795ef5bdb1f5c16fdbd22caa94e",
+        "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input.yaml": "f4ed4cd7af08f9159de2b0e8faab70759835e212b833d30f530b8793beb764bb"
+      }
+    },
+    "port-union-after": {
+      "predicted": {
+        "ledger/reader-journal-8112": "over-permission"
+      },
+      "agrees": true,
+      "files": {
+        "connections.json": "cffbdda0a20ce0ab89e02b32da02d119bcf03ff7ba9bbb8543a460f064e9b277",
+        "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input.yaml": "aff5c8b64e40f42838abf0cdd44e5d5e4260f38055a103149ecc0dbdc7e47800"
+      }
+    },
+    "peer-intersection-before": {
+      "predicted": {},
+      "agrees": true,
+      "files": {
+        "connections.json": "47d2b90fb4707d8c16179491eb58ac09d0609795ef5bdb1f5c16fdbd22caa94e",
+        "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input.yaml": "f4ed4cd7af08f9159de2b0e8faab70759835e212b833d30f530b8793beb764bb"
+      }
+    },
+    "peer-intersection-after": {
+      "predicted": {
+        "ledger/publisher-vault-8112": "under-permission"
+      },
+      "agrees": true,
+      "files": {
+        "connections.json": "95946ea17a341ef121a3a1f57263f14b2f3d42184b065b9fc207140c39b7d2d2",
+        "diagnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input.yaml": "08a2621eaf03abc60e09c55de653a5b079ac0bfadb4b7a7f2170946ef6c62ef1"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "teastore/missing-rule": {
+    "retainedRules": [],
+    "remainingExtra": 0,
+    "newExtra": 0
+  },
+  "teastore/protocol-mismatch": {
+    "retainedRules": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "npg-application": "teastore"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "UDP"
+          }
+        ]
+      }
+    ],
+    "remainingExtra": 6,
+    "newExtra": 0
+  },
+  "online-boutique/extra-peer": {
+    "retainedRules": [],
+    "remainingExtra": 0,
+    "newExtra": 0
+  },
+  "online-boutique/peer-mismatch": {
+    "retainedRules": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "npg-application": "nonexistent"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 9555,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "remainingExtra": 0,
+    "newExtra": 0
+  },
+  "online-boutique/protocol-mismatch": {
+    "retainedRules": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "npg-application": "online-boutique"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 9555,
+            "protocol": "UDP"
+          }
+        ]
+      }
+    ],
+    "remainingExtra": 11,
+    "newExtra": 0
+  },
+  "teastore/port-mismatch": {
+    "retainedRules": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "npg-application": "teastore"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 65535,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "remainingExtra": 6,
+    "newExtra": 0
+  },
+  "online-boutique/missing-rule": {
+    "retainedRules": [],
+    "remainingExtra": 0,
+    "newExtra": 0
+  },
+  "teastore/extra-peer": {
+    "retainedRules": [],
+    "remainingExtra": 0,
+    "newExtra": 0
+  },
+  "online-boutique/port-mismatch": {
+    "retainedRules": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "npg-application": "online-boutique"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 65535,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "remainingExtra": 11,
+    "newExtra": 0
+  },
+  "teastore/peer-mismatch": {
+    "retainedRules": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "npg-application": "nonexistent"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 8080,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "remainingExtra": 0,
+    "newExtra": 0
+  }
+}

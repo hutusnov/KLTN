@@ -1,0 +1,217 @@
+{
+  "runtimeExecuted": false,
+  "binarySha256": "f77a63a0068366cb8201fd4e4c0c2f2a882bd6a788d730ac5b39d58c62c1b2fb",
+  "started": "2026-12-18T07:44:10.641710+00:00",
+  "apps": {
+    "teastore": {
+      "target": "app-teastore-registry",
+      "tamDigest": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c",
+      "commonDigest": "52dae04047ff343b9f680c2745e77d07b659043af4c64ea124c4e8b010fa484c",
+      "policiesDigest": "bcb407a619b89ebeb73657beb241a3324a3321a2e7919d7a708d6a5b9fefec61",
+      "excludedSelf": [
+        "r008"
+      ],
+      "total": 21,
+      "cases": {
+        "baseline": {
+          "afterSha256": "94459e48513eb17772c3aaa6f115f0a0fe4867670397b936de205588434c87f6",
+          "selected": [],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "first": {
+          "afterSha256": "1f969bcfe1d10707f30c28fb58c202023ad08a632449974b6582a0ef16a4ba59",
+          "selected": [
+            "teastore/r002",
+            "teastore/r004",
+            "teastore/r006",
+            "teastore/r009",
+            "teastore/r014",
+            "teastore/r020"
+          ],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "second": {
+          "afterSha256": "6ebb53d317402d50d1fd3d6459a1072d0aff25bcd5be7ad390657298a79ba11d",
+          "selected": [
+            "teastore/r002",
+            "teastore/r004",
+            "teastore/r006",
+            "teastore/r009",
+            "teastore/r014",
+            "teastore/r020"
+          ],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "both": {
+          "afterSha256": "45ba58aafda3ffafc73db2ecf0e39fabe9dce5a7be26dd6585068e1976e11fdd",
+          "selected": [
+            "teastore/r002",
+            "teastore/r004",
+            "teastore/r006",
+            "teastore/r009",
+            "teastore/r014",
+            "teastore/r020"
+          ],
+          "drift": {
+            "teastore/r002": "under-permission",
+            "teastore/r004": "under-permission",
+            "teastore/r006": "under-permission",
+            "teastore/r009": "under-permission",
+            "teastore/r014": "under-permission"
+          },
+          "omitted": [],
+          "fallback": null
+        }
+      }
+    },
+    "online-boutique": {
+      "target": "app-currencyservice",
+      "tamDigest": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1",
+      "commonDigest": "f3cdf948f701a63419c07ea3d77655bc921e056127cf35ef4c8f6871ca0fafb2",
+      "policiesDigest": "bb60afa505c80a6d67debe06e9b69a4d4f96f749ba013125be643346ceb92140",
+      "excludedSelf": [],
+      "total": 27,
+      "cases": {
+        "baseline": {
+          "afterSha256": "b504c1bfd742a62fef720c25a422a992cfa30cc22965452a56275b49ca9e16c0",
+          "selected": [],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "first": {
+          "afterSha256": "7263e8e3e943118484870fc8da3db25aa9085476c0944e30fc158dca279d88e3",
+          "selected": [
+            "online-boutique/r003",
+            "online-boutique/r011",
+            "online-boutique/r020"
+          ],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "second": {
+          "afterSha256": "d8d4136e1d53e11ad42dabd535f6e0df8233c45d6b691f324992d86a2fe09b4b",
+          "selected": [
+            "online-boutique/r003",
+            "online-boutique/r011",
+            "online-boutique/r020"
+          ],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "both": {
+          "afterSha256": "40e1bc710af5268a9b8fbc9de5be5b155eb74d3d223f9f47c050b875085c6e2c",
+          "selected": [
+            "online-boutique/r003",
+            "online-boutique/r011",
+            "online-boutique/r020"
+          ],
+          "drift": {
+            "online-boutique/r003": "under-permission",
+            "online-boutique/r011": "under-permission"
+          },
+          "omitted": [],
+          "fallback": null
+        }
+      }
+    },
+    "train-ticket": {
+      "target": "app-ts-station-service",
+      "tamDigest": "692def1524745ec3cb428924458ba78277c244f916518065b144f399d5266bb2",
+      "commonDigest": "c4afa94407a43b15cf229719e19b74faa4341998357b4c8c88862bf6b16133a5",
+      "policiesDigest": "f60ad37b6f2b55fe865d4eb661e9dad5e683af2f0e51a6f94461388ab23a3414",
+      "excludedSelf": [],
+      "total": 216,
+      "cases": {
+        "baseline": {
+          "afterSha256": "98aa5adf99bdc58887fe3d181923d881fcbef90f0258f7fbe0501c70fa762622",
+          "selected": [],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "first": {
+          "afterSha256": "680f0d7df7d4b46826385674370861a2be4ffe94695cbbce9d3226477fe405b1",
+          "selected": [
+            "train-ticket/r004",
+            "train-ticket/r016",
+            "train-ticket/r034",
+            "train-ticket/r042",
+            "train-ticket/r044",
+            "train-ticket/r053",
+            "train-ticket/r064",
+            "train-ticket/r073",
+            "train-ticket/r077",
+            "train-ticket/r094",
+            "train-ticket/r138",
+            "train-ticket/r200"
+          ],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "second": {
+          "afterSha256": "e142053c2fedf0dd87fb0316b1c0d52a6adbe04d47b97a8787c384acd14a6df2",
+          "selected": [
+            "train-ticket/r004",
+            "train-ticket/r016",
+            "train-ticket/r034",
+            "train-ticket/r042",
+            "train-ticket/r044",
+            "train-ticket/r053",
+            "train-ticket/r064",
+            "train-ticket/r073",
+            "train-ticket/r077",
+            "train-ticket/r094",
+            "train-ticket/r138",
+            "train-ticket/r200"
+          ],
+          "drift": {},
+          "omitted": [],
+          "fallback": null
+        },
+        "both": {
+          "afterSha256": "8b9e8b96a38680d9a4be5bcefe91d51a7af2a5ed4f474966abb414488b59569e",
+          "selected": [
+            "train-ticket/r004",
+            "train-ticket/r016",
+            "train-ticket/r034",
+            "train-ticket/r042",
+            "train-ticket/r044",
+            "train-ticket/r053",
+            "train-ticket/r064",
+            "train-ticket/r073",
+            "train-ticket/r077",
+            "train-ticket/r094",
+            "train-ticket/r138",
+            "train-ticket/r200"
+          ],
+          "drift": {
+            "train-ticket/r004": "under-permission",
+            "train-ticket/r016": "under-permission",
+            "train-ticket/r034": "under-permission",
+            "train-ticket/r042": "under-permission",
+            "train-ticket/r044": "under-permission",
+            "train-ticket/r053": "under-permission",
+            "train-ticket/r064": "under-permission",
+            "train-ticket/r073": "under-permission",
+            "train-ticket/r077": "under-permission",
+            "train-ticket/r094": "under-permission",
+            "train-ticket/r138": "under-permission"
+          },
+          "omitted": [],
+          "fallback": null
+        }
+      }
+    }
+  },
+  "finished": "2026-12-18T07:44:22.930689+00:00"
+}

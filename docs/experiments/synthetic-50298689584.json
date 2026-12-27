@@ -1,0 +1,147 @@
+{
+  "unchanged": {
+    "archive": "NetPolGuard-synthetic-unchanged-50298689584-1.zip",
+    "sha256": "d0f5c8ef99eb5070e0b4d85e5fe95875d11caac2aa85ff4f2f991753ad05135f",
+    "run": {
+      "commit": "7ec5c45fda8f721849c280b58edafcf8967b7efe",
+      "started": 1797598263.1691666,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      }
+    },
+    "comparison": {
+      "fullAttempts": 9,
+      "selectedAttempts": 0,
+      "staticVsFull": {},
+      "referenceDrift": {},
+      "selectedDrift": {},
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "client-alpha-80",
+        "client-alpha-81",
+        "client-beta-80",
+        "client-beta-81",
+        "guest-alpha-80",
+        "guest-alpha-81",
+        "guest-beta-80",
+        "guest-beta-81",
+        "other"
+      ],
+      "sameDirectionRecall": null
+    },
+    "seconds": {
+      "open": 49.8442989,
+      "baseline": 47.058578100999995,
+      "reference": 47.151271940000015,
+      "selected": 0.16292052799997236,
+      "restore": 47.783541947
+    },
+    "fallback": null,
+    "selectedStatus": "not-run",
+    "selectedExit": 3
+  },
+  "namespace-label": {
+    "archive": "NetPolGuard-synthetic-namespace-label-50298689584-1.zip",
+    "sha256": "370e14275bb20925ee5dbe62d70c2b9013775591522d22944685ff8b8c769ba0",
+    "run": {
+      "commit": "7ec5c45fda8f721849c280b58edafcf8967b7efe",
+      "started": 1797598275.801642,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      }
+    },
+    "comparison": {
+      "fullAttempts": 9,
+      "selectedAttempts": 9,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "client-alpha-80": "under-permission",
+        "client-beta-80": "under-permission"
+      },
+      "selectedDrift": {
+        "client-alpha-80": "under-permission",
+        "client-beta-80": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [],
+      "sameDirectionRecall": 1.0
+    },
+    "seconds": {
+      "open": 54.23272059500002,
+      "baseline": 48.89410548500001,
+      "reference": 81.069124107,
+      "selected": 52.041328566000004,
+      "restore": 62.12945345999998
+    },
+    "fallback": "non-policy-change",
+    "selectedStatus": "complete",
+    "selectedExit": 1
+  },
+  "combined": {
+    "archive": "NetPolGuard-synthetic-combined-50298689584-1.zip",
+    "sha256": "b7d69b7ea692e1e211710b9bf6ea3b9dcd92252d1c4a93b08fa283dc79804243",
+    "run": {
+      "commit": "7ec5c45fda8f721849c280b58edafcf8967b7efe",
+      "started": 1797598250.8914135,
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1.0,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0,
+        "readinessTimeoutSeconds": 240.0,
+        "readinessPollSeconds": 2,
+        "probeCpuLimit": "1000m"
+      }
+    },
+    "comparison": {
+      "fullAttempts": 9,
+      "selectedAttempts": 7,
+      "staticVsFull": {},
+      "referenceDrift": {
+        "client-alpha-80": "under-permission",
+        "client-beta-80": "under-permission",
+        "guest-beta-80": "over-permission",
+        "guest-beta-81": "over-permission",
+        "other": "under-permission"
+      },
+      "selectedDrift": {
+        "client-alpha-80": "under-permission",
+        "client-beta-80": "under-permission",
+        "guest-beta-80": "over-permission",
+        "guest-beta-81": "over-permission",
+        "other": "under-permission"
+      },
+      "omittedDrift": [],
+      "disagreementOnTested": [],
+      "untested": [
+        "guest-alpha-80",
+        "guest-alpha-81"
+      ],
+      "sameDirectionRecall": 1.0
+    },
+    "seconds": {
+      "open": 56.84513007800001,
+      "baseline": 53.69988719700001,
+      "reference": 55.690108404,
+      "selected": 47.028307401000006,
+      "restore": 52.77412521999997
+    },
+    "fallback": null,
+    "selectedStatus": "complete",
+    "selectedExit": 1
+  }
+}

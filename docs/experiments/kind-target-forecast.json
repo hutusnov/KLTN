@@ -1,0 +1,195 @@
+{
+  "runtimeExecuted": false,
+  "uniqueRelations": 37,
+  "trials": [
+    {
+      "case": "teastore/app-teastore-registry/missing-rule",
+      "fullPairs": 56,
+      "selectedPairs": 11,
+      "planned": [
+        "teastore/r002",
+        "teastore/r004",
+        "teastore/r006",
+        "teastore/r009",
+        "teastore/r014",
+        "teastore/r020"
+      ],
+      "predicted": {
+        "teastore/r002": "under-permission",
+        "teastore/r004": "under-permission",
+        "teastore/r006": "under-permission",
+        "teastore/r009": "under-permission",
+        "teastore/r014": "under-permission"
+      }
+    },
+    {
+      "case": "teastore/app-teastore-persistence/missing-rule",
+      "fullPairs": 56,
+      "selectedPairs": 18,
+      "planned": [
+        "teastore/r001",
+        "teastore/r003",
+        "teastore/r007",
+        "teastore/r012",
+        "teastore/r018"
+      ],
+      "predicted": {
+        "teastore/r001": "under-permission",
+        "teastore/r003": "under-permission",
+        "teastore/r007": "under-permission",
+        "teastore/r012": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-cartservice/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 3,
+      "planned": [
+        "online-boutique/r002",
+        "online-boutique/r009",
+        "online-boutique/r018"
+      ],
+      "predicted": {
+        "online-boutique/r002": "under-permission",
+        "online-boutique/r009": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-currencyservice/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 3,
+      "planned": [
+        "online-boutique/r003",
+        "online-boutique/r011",
+        "online-boutique/r020"
+      ],
+      "predicted": {
+        "online-boutique/r003": "under-permission",
+        "online-boutique/r011": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-shippingservice/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 3,
+      "planned": [
+        "online-boutique/r007",
+        "online-boutique/r014",
+        "online-boutique/r027"
+      ],
+      "predicted": {
+        "online-boutique/r007": "under-permission",
+        "online-boutique/r014": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-checkoutservice/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 2,
+      "planned": [
+        "online-boutique/r010",
+        "online-boutique/r019"
+      ],
+      "predicted": {
+        "online-boutique/r010": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-emailservice/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 2,
+      "planned": [
+        "online-boutique/r004",
+        "online-boutique/r021"
+      ],
+      "predicted": {
+        "online-boutique/r004": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-frontend/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 2,
+      "planned": [
+        "online-boutique/r015",
+        "online-boutique/r022"
+      ],
+      "predicted": {
+        "online-boutique/r015": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-paymentservice/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 2,
+      "planned": [
+        "online-boutique/r005",
+        "online-boutique/r023"
+      ],
+      "predicted": {
+        "online-boutique/r005": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-recommendationservice/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 2,
+      "planned": [
+        "online-boutique/r013",
+        "online-boutique/r025"
+      ],
+      "predicted": {
+        "online-boutique/r013": "under-permission"
+      }
+    },
+    {
+      "case": "online-boutique/app-redis-cart/missing-rule",
+      "fullPairs": 27,
+      "selectedPairs": 2,
+      "planned": [
+        "online-boutique/r001",
+        "online-boutique/r026"
+      ],
+      "predicted": {
+        "online-boutique/r001": "under-permission"
+      }
+    },
+    {
+      "case": "teastore/app-teastore-db/missing-rule",
+      "fullPairs": 56,
+      "selectedPairs": 3,
+      "planned": [
+        "teastore/r005",
+        "teastore/r016"
+      ],
+      "predicted": {
+        "teastore/r005": "under-permission"
+      }
+    },
+    {
+      "case": "teastore/app-teastore-image/missing-rule",
+      "fullPairs": 56,
+      "selectedPairs": 6,
+      "planned": [
+        "teastore/r011",
+        "teastore/r017"
+      ],
+      "predicted": {
+        "teastore/r011": "under-permission"
+      }
+    },
+    {
+      "case": "teastore/app-teastore-webui/extra-peer",
+      "fullPairs": 56,
+      "selectedPairs": 2,
+      "planned": [
+        "teastore/r021"
+      ],
+      "predicted": {
+        "teastore/r021": "over-permission"
+      }
+    }
+  ],
+  "fullPairs": 523,
+  "selectedPairs": 61
+}

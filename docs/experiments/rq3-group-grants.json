@@ -1,0 +1,134 @@
+{
+  "runtimeVerified": false,
+  "cases": {
+    "tea": {
+      "policy": {
+        "name": "app-teastore-recommender",
+        "namespace": "kltn-s4-teastore"
+      },
+      "destination": {
+        "matchLabels": {
+          "app": "teastore",
+          "run": "teastore-recommender"
+        }
+      },
+      "sameTuples": true,
+      "sameDocument": false,
+      "methods": {
+        "model": {
+          "policySha256": "29fdbeaa4ae0dd25723c4e4f4e5d69e2c3d75044882bc2d6c5b1888e4b64f60f",
+          "rules": 1,
+          "grants": [
+            {
+              "sourceMatchLabels": {
+                "app": "teastore",
+                "run": "teastore-recommender"
+              },
+              "protocol": "TCP",
+              "port": 8080
+            },
+            {
+              "sourceMatchLabels": {
+                "app": "teastore",
+                "run": "teastore-webui"
+              },
+              "protocol": "TCP",
+              "port": 8080
+            }
+          ]
+        },
+        "rule": {
+          "policySha256": "00f1b216364d0bf5f07d346d6fe2b3646b8acb656fa981412ceef72def8a8a51",
+          "rules": 2,
+          "grants": [
+            {
+              "sourceMatchLabels": {
+                "app": "teastore",
+                "run": "teastore-recommender"
+              },
+              "protocol": "TCP",
+              "port": 8080
+            },
+            {
+              "sourceMatchLabels": {
+                "app": "teastore",
+                "run": "teastore-webui"
+              },
+              "protocol": "TCP",
+              "port": 8080
+            }
+          ]
+        }
+      }
+    },
+    "catalog": {
+      "policy": {
+        "name": "app-productcatalogservice",
+        "namespace": "kltn-s4-online-boutique"
+      },
+      "destination": {
+        "matchLabels": {
+          "app": "productcatalogservice"
+        }
+      },
+      "sameTuples": true,
+      "sameDocument": false,
+      "methods": {
+        "model": {
+          "policySha256": "17096acb826bf0692c7f876af9a73c2117698779872e6d1ddfa52835a1c0b00a",
+          "rules": 1,
+          "grants": [
+            {
+              "sourceMatchLabels": {
+                "app": "checkoutservice"
+              },
+              "protocol": "TCP",
+              "port": 3550
+            },
+            {
+              "sourceMatchLabels": {
+                "app": "frontend"
+              },
+              "protocol": "TCP",
+              "port": 3550
+            },
+            {
+              "sourceMatchLabels": {
+                "app": "recommendationservice"
+              },
+              "protocol": "TCP",
+              "port": 3550
+            }
+          ]
+        },
+        "rule": {
+          "policySha256": "478f61fc6307c8ed8619d3b0f289f016c77d31b612782541648071b0aebbded2",
+          "rules": 3,
+          "grants": [
+            {
+              "sourceMatchLabels": {
+                "app": "checkoutservice"
+              },
+              "protocol": "TCP",
+              "port": 3550
+            },
+            {
+              "sourceMatchLabels": {
+                "app": "frontend"
+              },
+              "protocol": "TCP",
+              "port": 3550
+            },
+            {
+              "sourceMatchLabels": {
+                "app": "recommendationservice"
+              },
+              "protocol": "TCP",
+              "port": 3550
+            }
+          ]
+        }
+      }
+    }
+  }
+}

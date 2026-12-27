@@ -1,0 +1,92 @@
+{
+  "runtimeExecuted": false,
+  "origins": {
+    "reference": [
+      "50642984717",
+      "3f0433ec1ec5ecc2ff409af890571d7fd1f440d5"
+    ],
+    "selected": [
+      "50641534152",
+      "1cec6cad75cc0f2a3b8735e1df726f1ddaa8025d"
+    ]
+  },
+  "stageCount": 30,
+  "newRelationIds": [
+    "r003",
+    "r005",
+    "r068",
+    "r091",
+    "r133",
+    "r141",
+    "r190",
+    "r191",
+    "r204",
+    "r205"
+  ],
+  "commonRelationIds": [
+    "r110",
+    "r150",
+    "r211"
+  ],
+  "distinctRelations": 23,
+  "pairs": [
+    {
+      "case": "price-peer",
+      "drift": {
+        "r003": "under-permission"
+      },
+      "selectedExit": 1,
+      "fullExit": 1,
+      "times": [
+        {
+          "first": "reference",
+          "full": 82.27113533299996,
+          "selected": 40.063035673
+        },
+        {
+          "first": "selected",
+          "full": 82.3052688050002,
+          "selected": 41.18729728299991
+        }
+      ]
+    },
+    {
+      "case": "train-extra",
+      "drift": {
+        "r205": "over-permission"
+      },
+      "selectedExit": 1,
+      "fullExit": 1,
+      "times": [
+        {
+          "first": "reference",
+          "full": 80.35201422099999,
+          "selected": 38.041864034000014
+        },
+        {
+          "first": "selected",
+          "full": 73.23315619199997,
+          "selected": 34.27836657700004
+        }
+      ]
+    },
+    {
+      "case": "price-equivalent",
+      "drift": {},
+      "selectedExit": 3,
+      "fullExit": 0,
+      "times": [
+        {
+          "first": "reference",
+          "full": 64.91512685600003,
+          "selected": 31.042244160999985
+        },
+        {
+          "first": "selected",
+          "full": 74.32353446499997,
+          "selected": 36.29141660100004
+        }
+      ]
+    }
+  ]
+}

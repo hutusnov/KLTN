@@ -1,0 +1,156 @@
+{
+  "case": "combined",
+  "layouts": {
+    "single": {
+      "complete": {
+        "hasAlert": true,
+        "missed": {},
+        "recall": 1.0,
+        "selected": [
+          "client-alpha-80",
+          "client-alpha-81",
+          "client-beta-80",
+          "client-beta-81",
+          "guest-beta-80",
+          "guest-beta-81",
+          "other"
+        ],
+        "visible": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission",
+          "other": "under-permission"
+        }
+      },
+      "egress-only": {
+        "hasAlert": true,
+        "missed": {
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission"
+        },
+        "recall": 0.6,
+        "selected": [
+          "client-alpha-80",
+          "client-alpha-81",
+          "client-beta-80",
+          "client-beta-81",
+          "other"
+        ],
+        "visible": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "other": "under-permission"
+        }
+      },
+      "ingress-only": {
+        "hasAlert": true,
+        "missed": {
+          "client-alpha-80": "under-permission",
+          "other": "under-permission"
+        },
+        "recall": 0.6,
+        "selected": [
+          "client-beta-80",
+          "client-beta-81",
+          "guest-beta-80",
+          "guest-beta-81"
+        ],
+        "visible": {
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission"
+        }
+      },
+      "unchanged": {
+        "hasAlert": false,
+        "missed": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission",
+          "other": "under-permission"
+        },
+        "recall": 0.0,
+        "selected": [],
+        "visible": {}
+      }
+    },
+    "split": {
+      "complete": {
+        "hasAlert": true,
+        "missed": {},
+        "recall": 1.0,
+        "selected": [
+          "client-alpha-80",
+          "client-alpha-81",
+          "client-beta-80",
+          "client-beta-81",
+          "guest-beta-80",
+          "guest-beta-81",
+          "other"
+        ],
+        "visible": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission",
+          "other": "under-permission"
+        }
+      },
+      "egress-only": {
+        "hasAlert": true,
+        "missed": {
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission"
+        },
+        "recall": 0.6,
+        "selected": [
+          "client-alpha-80",
+          "client-alpha-81",
+          "client-beta-80",
+          "client-beta-81",
+          "other"
+        ],
+        "visible": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "other": "under-permission"
+        }
+      },
+      "ingress-only": {
+        "hasAlert": true,
+        "missed": {
+          "client-alpha-80": "under-permission",
+          "other": "under-permission"
+        },
+        "recall": 0.6,
+        "selected": [
+          "client-beta-80",
+          "client-beta-81",
+          "guest-beta-80",
+          "guest-beta-81"
+        ],
+        "visible": {
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission"
+        }
+      },
+      "unchanged": {
+        "hasAlert": false,
+        "missed": {
+          "client-alpha-80": "under-permission",
+          "client-beta-80": "under-permission",
+          "guest-beta-80": "over-permission",
+          "guest-beta-81": "over-permission",
+          "other": "under-permission"
+        },
+        "recall": 0.0,
+        "selected": [],
+        "visible": {}
+      }
+    }
+  },
+  "runtimeExecuted": false
+}

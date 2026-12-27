@@ -96,15 +96,15 @@ class ExperimentTests(unittest.TestCase):
     def test_memory_units_and_train_resource_gate(self):
         self.assertEqual(memory_mi('1Gi'), 1024)
         self.assertEqual(memory_mi('1024Ki'), 1)
-        nodes = {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'memory': '8Gi', 'pods': '110'}}}]}
+        nodes = {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'cpu': '16', 'memory': '8Gi', 'pods': '110'}}}]}
         data = validate_bundle(ROOT / 'benchmarks/applications/train-ticket/generated')
-        result = resource_preflight(nodes, {'items': []}, data['app']['items'], data['tam'], 1024)
+        result = resource_preflight(nodes, {'items': []}, data['app']['items'], data['tam'], 1024, controls=data['controls'])
         self.assertFalse(result['passed'])
         self.assertEqual(result['applicationRequestsMi'], 7048)
 
     def test_pod_capacity_is_independent_of_memory(self):
-        nodes = {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'memory': '100Gi', 'pods': '5'}}}]}
-        result = resource_preflight(nodes, {'items': []}, self.data['app']['items'], self.data['tam'], 1024)
+        nodes = {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'cpu': '16', 'memory': '100Gi', 'pods': '5'}}}]}
+        result = resource_preflight(nodes, {'items': []}, self.data['app']['items'], self.data['tam'], 1024, controls=self.data['controls'])
         self.assertFalse(result['passed'])
 
     def test_historical_oam_replay_and_missing_evidence_fail_closed(self):
@@ -173,7 +173,16 @@ class ExperimentTests(unittest.TestCase):
             experiment.kubectl = Mock(return_value=Mock(stdout=json.dumps({'metadata': {'uid': 'created'}})))
             def get(args):
                 if args[1] == 'nodes':
-                    return {'items': [{'status': {'conditions': [{'type': 'Ready', 'status': 'True'}], 'allocatable': {'memory': '100Gi', 'pods': '1000'}}}]}
+                    return {'items': [{'metadata': {'name': 'worker'}, 'status': {
+                        'conditions': [{'type': 'Ready', 'status': 'True'}],
+                        'allocatable': {'cpu': '16', 'memory': '100Gi', 'pods': '1000'}}}]}
+                if args[1] == 'pods' and experiment.creation_attempted:
+                    return {'items': [
+                        {'metadata': dict(d['spec']['template']['metadata'], namespace=experiment.ns,
+                                          uid=d['metadata']['name'] + str(i)),
+                         'spec': dict(d['spec']['template']['spec'], nodeName='worker')}
+                        for d in experiment.data['app']['items'] if d['kind'] == 'Deployment'
+                        for i in range(d['spec'].get('replicas', 1))]}
                 if args[1] == 'networkpolicy':
                     return {'items': current + self.data['control-policies']['items']}
                 return {'items': []}
@@ -192,6 +201,8 @@ class ExperimentTests(unittest.TestCase):
             experiment.measure = measure
             result = experiment.execute()
             self.assertEqual(result['status'], 'failed')
+            placement = json.loads((experiment.out / 'preflight-probe-placement.json').read_text())
+            self.assertTrue(placement['nodes']['worker']['passed'])
             self.assertEqual(len(transitions), 2)
             self.assertEqual(transitions[-1], baseline)
             self.assertIn('peer-mismatch/restored', measured)
@@ -220,5 +231,5 @@ class ExperimentTests(unittest.TestCase):
             submitted = json.loads(recorder.execute.call_args.kwargs['stdin'])
             self.assertEqual(submitted['metadata'], manifest['metadata'])
             self.assertEqual(submitted['spec']['readinessGates'], manifest['spec']['readinessGates'])
-            self.assertEqual(submitted['spec']['containers'][0]['resources']['limits']['cpu'], '1000m')
+            self.assertEqual(submitted, manifest)
             self.assertEqual(json.loads(path.read_text()), manifest)

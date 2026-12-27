@@ -1,0 +1,51 @@
+{
+  "run": 51554546970,
+  "scope": "positive-overlap-within-original-window",
+  "stages": {
+    "baseline": {
+      "connected/noOverlap": 12,
+      "timeout/agree": 6
+    },
+    "blocked": {
+      "timeout/agree": 7,
+      "timeout/noOverlap": 5,
+      "connected/noOverlap": 6
+    },
+    "open": {
+      "connected/noOverlap": 18
+    },
+    "restored": {
+      "connected/noOverlap": 12,
+      "timeout/agree": 3,
+      "timeout/noOverlap": 3
+    }
+  },
+  "totals": {
+    "connected/noOverlap": 48,
+    "timeout/agree": 16,
+    "timeout/noOverlap": 8
+  },
+  "includingBoundaryCrossings": {
+    "stages": {
+      "baseline": {
+        "connected/noOverlap": 12,
+        "timeout/agree": 6
+      },
+      "blocked": {
+        "timeout/agree": 12,
+        "connected/noOverlap": 6
+      },
+      "open": {
+        "connected/noOverlap": 18
+      },
+      "restored": {
+        "connected/noOverlap": 12,
+        "timeout/agree": 6
+      }
+    },
+    "totals": {
+      "connected/noOverlap": 48,
+      "timeout/agree": 24
+    }
+  }
+}

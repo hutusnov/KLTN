@@ -54,7 +54,7 @@ Kiểm thử cục bộ ngày 17/11/2026: 191 ca đạt, gồm 12 ca mới. Ki�
 
 ## Giới hạn và việc cần làm tiếp
 
-Nguyên mẫu chỉ hỗ trợ một NetworkPolicy ingress với `matchLabels` không rỗng, nguồn cùng namespace, cổng số TCP/UDP. Không hỗ trợ egress, `namespaceSelector`, `ipBlock`, biểu thức chọn, cổng đặt tên hoặc khoảng cổng. Bộ quy tắc từ chối xóa một phần quy tắc nhiều cổng. Đây là giới hạn có chủ đích của nguyên mẫu, không đại diện toàn bộ ngữ nghĩa NetworkPolicy.
+Nguyên mẫu chỉ hỗ trợ một NetworkPolicy ingress với `matchLabels` không rỗng, nguồn cùng namespace, cổng số TCP/UDP. Không hỗ trợ egress, `namespaceSelector`, `ipBlock`, biểu thức chọn, cổng đặt tên hoặc khoảng cổng. Khi thu hồi một quyền có nguồn khớp chính xác, bộ quy tắc tách riêng cổng và giao thức cần sửa để giữ các quyền còn lại. Xem [kiểm chứng hai cổng TCP](experiments/port-history.md). Đây là giới hạn có chủ đích của nguyên mẫu, không đại diện toàn bộ ngữ nghĩa NetworkPolicy.
 
 1. Chạy xác minh thật trong môi trường riêng, lưu cấu hình cụm, phiên bản Kubernetes/Cilium và kết quả thăm dò trước/sau. Mẫu ba quan hệ chỉ kiểm tra tích hợp, không thay thế đánh giá trên ứng dụng chuẩn.
 2. Tự tái lập các lượt đo còn thiếu từ cấu hình được quản lý phiên bản; không suy diễn hoặc tái tạo số liệu thô từ bảng tổng hợp cũ.

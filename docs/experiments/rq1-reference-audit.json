@@ -1,0 +1,402 @@
+{
+  "referenceCommit": "c8cc1973",
+  "inputSha256": "26be186fb7e77fc12ddc8524d6be150ac47c8b39959496c98e224c102fe7e80a",
+  "blocks": [
+    "rq-scale-medium-20261212-01",
+    "rq-scale-medium-20261212-02",
+    "rq-scale-medium-20261212-04",
+    "rq-scale-medium-20261212-05",
+    "rq-scale-medium-20261212-06",
+    "rq-scale-medium-20261212-07",
+    "rq-scale-medium-20261212-08",
+    "rq-scale-medium-20261212-09",
+    "rq-scale-medium-20261212-10",
+    "rq-scale-medium-20261212-11",
+    "rq-scale-medium-20261212-12",
+    "rq-scale-medium-20261212-13",
+    "rq-scale-medium-20261212-14",
+    "rq-scale-medium-20261212-15",
+    "rq-scale-medium-20261212-16",
+    "rq-scale-medium-20261212-17",
+    "rq-scale-medium-20261212-18",
+    "rq-scale-medium-20261212-19",
+    "rq-scale-medium-20261212-20",
+    "rq-scale-small-20261212-01",
+    "rq-scale-small-20261212-02",
+    "rq-scale-small-20261212-03",
+    "rq-scale-small-20261212-04",
+    "rq-scale-small-20261212-05"
+  ],
+  "excluded": "teastore/r008",
+  "checks": [
+    {
+      "case": "teastore/peer-mismatch",
+      "form": "case-01",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "teastore/extra-peer",
+      "form": "case-02",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "teastore/equivalent-peer",
+      "form": "case-03",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "teastore/port-mismatch",
+      "form": "case-04",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "teastore/protocol-mismatch",
+      "form": "case-05",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "teastore/missing-rule",
+      "form": "case-06",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "teastore/extra-open-rule",
+      "form": "case-07",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "teastore/target-mismatch",
+      "form": "case-08",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "teastore/missing-app-policy",
+      "form": "case-09",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/peer-mismatch",
+      "form": "case-01",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/extra-peer",
+      "form": "case-02",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/equivalent-peer",
+      "form": "case-03",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/port-mismatch",
+      "form": "case-04",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/protocol-mismatch",
+      "form": "case-05",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/missing-rule",
+      "form": "case-06",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/extra-open-rule",
+      "form": "case-07",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/target-mismatch",
+      "form": "case-08",
+      "formDifferences": [
+        [],
+        []
+      ]
+    },
+    {
+      "case": "online-boutique/missing-app-policy",
+      "form": "case-09",
+      "formDifferences": [
+        [],
+        []
+      ]
+    }
+  ],
+  "formFlags": {
+    "teastore": [
+      "case-01/category",
+      "case-02/category",
+      "case-03/category",
+      "case-04/category",
+      "case-05/category",
+      "case-06/category",
+      "case-07/category",
+      "case-08/category",
+      "case-09/category"
+    ],
+    "online-boutique": [
+      "case-01/category",
+      "case-02/category",
+      "case-03/category",
+      "case-04/category",
+      "case-05/category",
+      "case-06/category",
+      "case-07/category",
+      "case-08/category",
+      "case-09/category"
+    ]
+  },
+  "manualReview": "pending",
+  "evaluationEligible": false,
+  "replay": {
+    "labels": "preliminary",
+    "runtimeExecuted": false,
+    "fullMatrixOams": 360,
+    "repeatAudit": {
+      "byApplicationRole": {
+        "changed": {
+          "units": 432,
+          "unstable": 0,
+          "alwaysCorrect": 432,
+          "match": 416,
+          "over-permission": 4,
+          "under-permission": 12
+        },
+        "other": {
+          "units": 432,
+          "unstable": 0,
+          "alwaysCorrect": 432,
+          "match": 432
+        }
+      },
+      "referenceDriftUnits": {
+        "online-boutique/r017": 2,
+        "online-boutique/r008": 6,
+        "teastore/r015": 2,
+        "teastore/r010": 6
+      }
+    },
+    "metricsByApplicationRole": {
+      "changed": {
+        "tp": 160,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4160,
+        "wrongDirection": 0,
+        "over": 40,
+        "under": 120,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      },
+      "other": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4320,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "falsePositiveRate": 0.0
+      }
+    },
+    "overall": {
+      "tp": 160,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8480,
+      "wrongDirection": 0,
+      "over": 40,
+      "under": 120,
+      "pairs": 180,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0
+    },
+    "byMutation": {
+      "equivalent-peer": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 960,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 0,
+        "pairs": 20,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "falsePositiveRate": 0.0
+      },
+      "extra-open-rule": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 940,
+        "wrongDirection": 0,
+        "over": 20,
+        "under": 0,
+        "pairs": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      },
+      "extra-peer": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 940,
+        "wrongDirection": 0,
+        "over": 20,
+        "under": 0,
+        "pairs": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      },
+      "missing-app-policy": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 940,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 20,
+        "pairs": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      },
+      "missing-rule": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 940,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 20,
+        "pairs": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      },
+      "peer-mismatch": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 940,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 20,
+        "pairs": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      },
+      "port-mismatch": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 940,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 20,
+        "pairs": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      },
+      "protocol-mismatch": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 940,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 20,
+        "pairs": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      },
+      "target-mismatch": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 940,
+        "wrongDirection": 0,
+        "over": 0,
+        "under": 20,
+        "pairs": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "falsePositiveRate": 0.0
+      }
+    }
+  }
+}

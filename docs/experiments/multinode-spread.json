@@ -1,0 +1,136 @@
+{
+  "stages": {
+    "spread-api": {
+      "baseline": {
+        "byNode": {
+          "npg-synthetic-worker2": {},
+          "npg-synthetic-worker": {}
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "29871f6c4ef44c6bb1e89d70d4e1ce22",
+        "startedAt": "2026-12-20T12:56:17.584648+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      },
+      "blocked": {
+        "byNode": {
+          "npg-synthetic-worker2": {
+            "frontend-to-api": "under-permission"
+          },
+          "npg-synthetic-worker": {
+            "frontend-to-api": "under-permission"
+          }
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "4290d0a01cb64eccb8a305c912991867",
+        "startedAt": "2026-12-20T12:58:42.558621+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "frontend-to-api": "under-permission"
+        },
+        "expected": {
+          "frontend-to-api": "under-permission"
+        },
+        "agrees": true
+      },
+      "restored-blocked": {
+        "byNode": {
+          "npg-synthetic-worker2": {},
+          "npg-synthetic-worker": {}
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "f508c2e945c94a95a6d2ef75f3c3ed2d",
+        "startedAt": "2026-12-20T13:00:43.871413+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      },
+      "open": {
+        "byNode": {
+          "npg-synthetic-worker2": {
+            "outsider-to-api": "over-permission"
+          },
+          "npg-synthetic-worker": {
+            "outsider-to-api": "over-permission"
+          }
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "3884fc3cb16a42a3a19bedf7a1aad8ed",
+        "startedAt": "2026-12-20T13:02:37.158063+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {
+          "outsider-to-api": "over-permission"
+        },
+        "expected": {
+          "outsider-to-api": "over-permission"
+        },
+        "agrees": true
+      },
+      "restored-open": {
+        "byNode": {
+          "npg-synthetic-worker2": {},
+          "npg-synthetic-worker": {}
+        },
+        "mainAttempts": 6,
+        "controlAttempts": 30,
+        "run": "fcef34b87e6049ef8f5c154ea84066ed",
+        "startedAt": "2026-12-20T13:04:25.469604+00:00",
+        "config": {
+          "attempts": 1,
+          "timeoutSeconds": 2.0,
+          "retryIntervalSeconds": 0.2,
+          "settleSeconds": 0,
+          "readinessTimeoutSeconds": 240.0,
+          "readinessPollSeconds": 2.0,
+          "probeCpuLimit": "100m"
+        },
+        "observed": {},
+        "expected": {},
+        "agrees": true
+      }
+    }
+  },
+  "allMatched": true,
+  "mainAttempts": 30,
+  "controlAttempts": 150,
+  "diagnosticOnly": true
+}
