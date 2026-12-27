@@ -1,38 +1,10 @@
 {
   "planned": 12,
-  "measured": 9,
-  "reducedComplete": false,
+  "measured": 12,
+  "reducedComplete": true,
   "originalPlanned": 90,
   "originalComplete": false,
-  "missing": [
-    {
-      "round": 2,
-      "index": 16,
-      "key": "teastore/missing-app-policy",
-      "order": [
-        "full-matrix",
-        "change-aware"
-      ]
-    },
-    {
-      "round": 5,
-      "index": 10,
-      "key": "teastore/missing-app-policy",
-      "order": [
-        "change-aware",
-        "full-matrix"
-      ]
-    },
-    {
-      "round": 5,
-      "index": 11,
-      "key": "online-boutique/equivalent-peer",
-      "order": [
-        "full-matrix",
-        "change-aware"
-      ]
-    }
-  ],
+  "missing": [],
   "series": [
     {
       "round": 1,
@@ -308,43 +280,43 @@
     {
       "teastoreImageLimitMiB": 1536,
       "overall": {
-        "pairs": 7,
+        "pairs": 10,
         "attempts": {
-          "full-matrix": 10136,
-          "change-aware": 444
+          "full-matrix": 14480,
+          "change-aware": 720
         },
-        "probeReductionPct": 95.61957379636937,
-        "medianWallReductionPct": 96.51750892859926,
+        "probeReductionPct": 95.02762430939227,
+        "medianWallReductionPct": 91.15172786684175,
         "slowerPairs": 0,
-        "targetWindows": 7,
+        "targetWindows": 10,
         "skippedTargetWindows": 0,
-        "medianTargetWindowReductionPct": 93.56012136065367,
-        "referenceDrifts": 4,
-        "directionHits": 4,
+        "medianTargetWindowReductionPct": 90.46653530811,
+        "referenceDrifts": 6,
+        "directionHits": 6,
         "sameDirectionRecall": 1.0,
         "omittedDrifts": 0,
         "disagreements": 0,
-        "noReferenceDriftPairs": 3
+        "noReferenceDriftPairs": 4
       },
       "byCase": {
         "online-boutique/equivalent-peer": {
-          "pairs": 1,
+          "pairs": 2,
           "attempts": {
-            "full-matrix": 1448,
-            "change-aware": 12
+            "full-matrix": 2896,
+            "change-aware": 24
           },
           "probeReductionPct": 99.17127071823204,
-          "medianWallReductionPct": 96.84279052250824,
+          "medianWallReductionPct": 96.85603261489157,
           "slowerPairs": 0,
-          "targetWindows": 1,
+          "targetWindows": 2,
           "skippedTargetWindows": 0,
-          "medianTargetWindowReductionPct": 94.4622431512186,
+          "medianTargetWindowReductionPct": 94.50266545722528,
           "referenceDrifts": 0,
           "directionHits": 0,
           "sameDirectionRecall": null,
           "omittedDrifts": 0,
           "disagreements": 0,
-          "noReferenceDriftPairs": 1
+          "noReferenceDriftPairs": 2
         },
         "online-boutique/missing-app-policy": {
           "pairs": 2,
@@ -402,6 +374,25 @@
           "omittedDrifts": 0,
           "disagreements": 0,
           "noReferenceDriftPairs": 2
+        },
+        "teastore/missing-app-policy": {
+          "pairs": 2,
+          "attempts": {
+            "full-matrix": 2896,
+            "change-aware": 264
+          },
+          "probeReductionPct": 90.88397790055248,
+          "medianWallReductionPct": 80.80157999717136,
+          "slowerPairs": 0,
+          "targetWindows": 2,
+          "skippedTargetWindows": 0,
+          "medianTargetWindowReductionPct": 81.87053500204559,
+          "referenceDrifts": 2,
+          "directionHits": 2,
+          "sameDirectionRecall": 1.0,
+          "omittedDrifts": 0,
+          "disagreements": 0,
+          "noReferenceDriftPairs": 0
         },
         "teastore/missing-rule": {
           "pairs": 1,
@@ -664,29 +655,133 @@
             "selectedDrift": {
               "online-boutique/r008": "under-permission"
             }
+          },
+          {
+            "round": 5,
+            "index": 10,
+            "key": "teastore/missing-app-policy",
+            "order": [
+              "change-aware",
+              "full-matrix"
+            ],
+            "small": {
+              "fullSeconds": 194.34748805600066,
+              "selectedSeconds": 46.871533970999735,
+              "fullAttempts": 83,
+              "selectedAttempts": 6,
+              "timePct": 75.88261395100005
+            },
+            "medium": {
+              "fullSeconds": 906.8084822500005,
+              "selectedSeconds": 179.82427076000022,
+              "fullAttempts": 473,
+              "selectedAttempts": 42,
+              "timePct": 80.1695424910655
+            },
+            "large": {
+              "fullSeconds": 2451.6719447859996,
+              "selectedSeconds": 471.62817389799966,
+              "fullAttempts": 1448,
+              "selectedAttempts": 132,
+              "timePct": 80.76299829179769
+            },
+            "referenceDrift": {
+              "teastore/r010": "under-permission"
+            },
+            "selectedDrift": {
+              "teastore/r010": "under-permission"
+            }
+          },
+          {
+            "round": 5,
+            "index": 11,
+            "key": "online-boutique/equivalent-peer",
+            "order": [
+              "full-matrix",
+              "change-aware"
+            ],
+            "small": {
+              "fullSeconds": 191.9037500659997,
+              "selectedSeconds": 32.07877039499999,
+              "fullAttempts": 83,
+              "selectedAttempts": 2,
+              "timePct": 83.28392728960876
+            },
+            "medium": {
+              "fullSeconds": 864.4807653730004,
+              "selectedSeconds": 49.90467733599962,
+              "fullAttempts": 473,
+              "selectedAttempts": 6,
+              "timePct": 94.22720789924493
+            },
+            "large": {
+              "fullSeconds": 2310.680994436001,
+              "selectedSeconds": 72.34107432699966,
+              "fullAttempts": 1448,
+              "selectedAttempts": 12,
+              "timePct": 96.8692747072749
+            },
+            "referenceDrift": {},
+            "selectedDrift": {}
+          },
+          {
+            "round": 2,
+            "index": 16,
+            "key": "teastore/missing-app-policy",
+            "order": [
+              "full-matrix",
+              "change-aware"
+            ],
+            "small": {
+              "fullSeconds": 194.9294940310001,
+              "selectedSeconds": 47.15579514300043,
+              "fullAttempts": 83,
+              "selectedAttempts": 6,
+              "timePct": 75.80879416046649
+            },
+            "medium": {
+              "fullSeconds": 928.9559544189979,
+              "selectedSeconds": 183.65074481199917,
+              "fullAttempts": 473,
+              "selectedAttempts": 42,
+              "timePct": 80.23041416136238
+            },
+            "large": {
+              "fullSeconds": 2498.5161826839994,
+              "selectedSeconds": 478.71166043799894,
+              "fullAttempts": 1448,
+              "selectedAttempts": 132,
+              "timePct": 80.84016170254503
+            },
+            "referenceDrift": {
+              "teastore/r010": "under-permission"
+            },
+            "selectedDrift": {
+              "teastore/r010": "under-permission"
+            }
           }
         ],
         "timeReductionPctAndAttempts": {
           "small": {
-            "minimum": 76.04388318769044,
-            "median": 82.67668912936436,
+            "minimum": 75.80879416046649,
+            "median": 80.35324436589761,
             "maximum": 83.36158445145001,
-            "fullAttempts": 581,
-            "selectedAttempts": 26
+            "fullAttempts": 830,
+            "selectedAttempts": 40
           },
           "medium": {
-            "minimum": 80.28969009471506,
-            "median": 93.84275110480111,
+            "minimum": 80.1695424910655,
+            "median": 88.9493131069963,
             "maximum": 94.28007702218477,
-            "fullAttempts": 3311,
-            "selectedAttempts": 150
+            "fullAttempts": 4730,
+            "selectedAttempts": 240
           },
           "large": {
-            "minimum": 80.9815268189503,
-            "median": 96.51750892859926,
-            "maximum": 96.84279052250824,
-            "fullAttempts": 10136,
-            "selectedAttempts": 444
+            "minimum": 80.76299829179769,
+            "median": 91.15172786684175,
+            "maximum": 96.8692747072749,
+            "fullAttempts": 14480,
+            "selectedAttempts": 720
           }
         }
       }
@@ -826,6 +921,58 @@
         [
           3,
           5
+        ]
+      ]
+    },
+    {
+      "environment": {
+        "git": "11b57f06c84e07374e7cbbfd5631f42f70f0f9f6",
+        "kubernetes": "v1.33.0",
+        "cilium": [
+          "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15"
+        ],
+        "capacity": {
+          "cpu": "16",
+          "ephemeral-storage": "29378688Ki",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "64771468Ki",
+          "pods": "230"
+        },
+        "kubelet": "v1.33.0"
+      },
+      "slots": [
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ]
+      ]
+    },
+    {
+      "environment": {
+        "git": "11b57f06c84e07374e7cbbfd5631f42f70f0f9f6",
+        "kubernetes": "v1.33.0",
+        "cilium": [
+          "quay.io/cilium/cilium:v1.18.3@sha256:5649db451c88d928ea585514746d50d91e6210801b300c897283ea319d68de15"
+        ],
+        "capacity": {
+          "cpu": "16",
+          "ephemeral-storage": "29378688Ki",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "64771468Ki",
+          "pods": "230"
+        },
+        "kubelet": "v1.33.0"
+      },
+      "slots": [
+        [
+          2,
+          16
         ]
       ]
     }

@@ -1,6 +1,6 @@
 # RQ2 – 57 Pod mỗi ứng dụng
 
-Đã kiểm tra 9/12 cặp rút gọn. Lịch ban đầu gồm 90 cặp. Đây là khảo sát bổ sung sau khi xem hai cặp đầu. Xem [thiết kế, các lần bị loại và giới hạn](p0-plan-29.md).
+Đã kiểm tra 12/12 cặp rút gọn. Lịch ban đầu gồm 90 cặp. Đây là khảo sát bổ sung sau khi xem hai cặp đầu. Xem [thiết kế, các lần bị loại và giới hạn](p0-plan-29.md).
 
 TeaStore có 21 quan hệ, Online Boutique có 27. Mỗi lần đo toàn ma trận thử 1.448 kết nối TCP giữa các bản sao. Mức giảm bằng chênh lệch thời gian hai chiến lược chia cho thời gian toàn ma trận của cùng cặp. Thời gian không bao gồm khôi phục.
 
@@ -24,9 +24,21 @@ Trung vị mức giảm thời gian của 2 cặp là 88,73%. S2 phát hiện đ
 | 2 / 10 | teastore/missing-rule | S2 | 2552,53 | 485,45 | 132 | 80,98% | r010 thiếu / r010 thiếu |
 | 3 / 4 | teastore/equivalent-peer | S2 | 2316,94 | 332,88 | 132 | 85,63% | không cảnh báo / không cảnh báo |
 | 3 / 5 | online-boutique/missing-app-policy | S2 | 2313,01 | 79,15 | 12 | 96,58% | r008 thiếu / r008 thiếu |
+| 5 / 10 | teastore/missing-app-policy | S2 | 2451,67 | 471,63 | 132 | 80,76% | r010 thiếu / r010 thiếu |
+| 5 / 11 | online-boutique/equivalent-peer | Toàn bộ | 2310,68 | 72,34 | 12 | 96,87% | không cảnh báo / không cảnh báo |
+| 2 / 16 | teastore/missing-app-policy | Toàn bộ | 2498,52 | 478,71 | 132 | 80,84% | r010 thiếu / r010 thiếu |
 
-Trung vị mức giảm thời gian của 7 cặp là 96,52%. S2 phát hiện đúng chiều 4/4 lượt sai lệch. Có 3 cặp đối chứng không ghi nhận sai lệch ở toàn ma trận.
+Trung vị mức giảm thời gian của 10 cặp là 91,15%. S2 phát hiện đúng chiều 6/6 lượt sai lệch. Có 4 cặp đối chứng không ghi nhận sai lệch ở toàn ma trận.
 
 Không cảnh báo trong phạm vi S2 chỉ phản ánh các quan hệ đã chọn. Các ca lỗi trong lịch rút gọn chỉ đánh giá thiếu quyền. Không dùng bảng này để kết luận cho thừa quyền hoặc tách riêng ảnh hưởng của RAM, thứ tự và quy mô.
 
-Các vị trí còn thiếu theo vòng và chỉ số trong lịch gốc là 2/16 (teastore/missing-app-policy), 5/10 (teastore/missing-app-policy), 5/11 (online-boutique/equivalent-peer).
+## So sánh cùng ca, vòng và thứ tự chạy
+
+Với mười cặp ở cấu hình 1.536 MiB, S2 thực hiện 720 thay vì 14.480 phép thử chính, giảm 95,03%. Bảng dưới ghi trung vị phần trăm giảm thời gian của năm cặp mỗi ứng dụng ở từng quy mô. Hai cặp đầu ở 768 MiB được trình bày riêng phía trên.
+
+| Ứng dụng | Nhỏ | Vừa | Lớn |
+|---|---:|---:|---:|
+| TeaStore | 76,04% | 80,29% | 80,98% |
+| Online Boutique | 82,94% | 93,90% | 96,58% |
+
+Xem [dữ liệu ghép cặp](large-progress.json) và [hướng dẫn tính lại từ bảy ZIP](p0-plan-29.md).

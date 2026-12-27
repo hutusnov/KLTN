@@ -1,5 +1,11 @@
 # Kế hoạch P0 đến hết 29/12/2026
 
+## Kết quả ngày 27/12
+
+Đã hoàn tất [12 cặp theo lịch rút gọn](large-progress.md), gồm hai cặp ban đầu và mười cặp bổ sung. Sáu đợt A–F dùng tổng cộng 35 giờ 23 phút 18 giây trong hạn mức 40 giờ, tính riêng với hai cặp đầu. Máy đã dừng. Các mục bên dưới lưu lại quá trình điều chỉnh kế hoạch.
+
+Để đối chiếu ngoại tuyến, đặt bảy ZIP có tên và mã SHA-256 trong [danh mục](large-archives.json) cùng một thư mục. Từ thư mục gốc kho mã, chạy `python -m scripts.replay_large_archives "D:/STUDY/KLTN"` nếu các ZIP nằm ở đường dẫn này. Chương trình giải nén vào thư mục tạm, kiểm tra từng khối, ghép theo ca, vòng và thứ tự chạy, rồi so sánh với large-progress.json. Giữ nguyên bảy ZIP để tái lập.
+
 ## Quyết định về quy mô lớn
 
 Đề cương, trang 3, 7 và 9, nêu ba mức quy mô và yêu cầu lặp phép đo trên cùng cấu hình. Lịch 90 cặp là thiết kế thực nghiệm của nhóm. Đề xuất dùng 12 cặp để khảo sát tác động của tăng bản sao ở quy mô lớn, giữ nguyên 90 cặp mỗi mức nhỏ và vừa. Cần trình bày với giảng viên vì đây là điều chỉnh sau khi đã xem hai kết quả đầu. Nếu phải giữ 90 cặp, báo cáo phần còn thiếu và không thay mẫu số.
@@ -71,6 +77,6 @@ Dịch vụ bị khởi động lại lúc 14 giờ 05 ngày 26/12 trong lượt
 
 [Xem bảng từng cặp](large-progress.md) và [số liệu theo ba quy mô](large-progress.json). Để tính lại dữ liệu JSON, dùng lệnh large_matched ở trên và chỉ đưa vào các khối đã hoàn tất. Khối hai cặp gốc luôn đứng đầu. Giữ tệp memory.sh của A và prepare.sh của các khối tiếp theo cạnh thư mục out để xác định giới hạn RAM.
 
-### Đợt D và phần còn lại
+### Đợt D đến F
 
-Đợt D đo hai ca ở vòng 3 và kết thúc lúc 00 giờ 46 ngày 27/12 (UTC+7). Đã kiểm tra gói dữ liệu và xác nhận máy dừng. Đợt E gồm vị trí 10 và 11 vòng 5. Đợt F bổ sung đúng vị trí 16 vòng 2 của A (TeaStore, missing-app-policy, toàn ma trận chạy trước). Đây là vị trí đã định sẵn trong 12 cặp. Chỉ chạy sau khi đã kiểm tra dữ liệu E, xác nhận máy dừng và còn ít nhất năm giờ trong tổng giới hạn 40 giờ. Giữ cấu hình 1.536 MiB cho teastore-image, kiểm tra mạng mở, ba lượt nền và khôi phục sau ca. Khi tính lại số liệu sau F, thêm thư mục ../reduced25-f/out vào cuối lệnh tổng hợp.
+Đợt D đo hai ca vòng 3, E đo vị trí 10 và 11 vòng 5. F hoàn tất vị trí 16 vòng 2 còn thiếu từ A (TeaStore, missing-app-policy, toàn ma trận trước). Cả ba giữ giới hạn 1.536 MiB mỗi bản sao teastore-image. Xem thời điểm bắt đầu và kết thúc từng đợt trong danh mục ZIP.
