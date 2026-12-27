@@ -83,7 +83,11 @@ def main(argv=None) -> int:
     scope.add_argument("--controls", required=True)
     scope.add_argument("--manifests", required=True, nargs="+")
     scope.add_argument("--default-namespace", default="default")
+    from . import workspace
+    workspace.register(subparsers)
     args = parser.parse_args(argv)
+    if getattr(args, "workspace_command", False):
+        return workspace.execute(args, main)
     if args.command == "check-scope":
         from .scope import resolve
         try:
