@@ -1,6 +1,6 @@
 # Từ bản vá đã đo đến gợi ý duyệt mã
 
-Đầu vào là bốn thư mục đã kiểm chứng trong NetPolGuard-Gemini-25.zip. Phép thử cục bộ dùng một kho Git tạm cho từng ca. Đây là kiểm tra đường dẫn đến tệp, phiên bản Git và nội dung gợi ý trước khi người duyệt đăng. Không có bình luận GitHub mới, không tự áp dụng hay hợp nhất.
+Đầu vào là bốn thư mục đã kiểm chứng trong NetPolGuard-Gemini-25.zip. Phép thử cục bộ dùng một kho Git tạm cho từng ca. Đây là kiểm tra đường dẫn đến tệp, phiên bản Git và nội dung gợi ý trước khi người duyệt đăng. Bước cục bộ chỉ tạo bản xem trước. Bước đăng trên GitHub được kiểm tra riêng ở PR số 10.
 
 1. Kiểm tra lại phản hồi, mã băm chính sách, 6 mã lượt chạy, dữ liệu quan sát, kết quả Kubernetes và phạm vi TAM của từng ca.
 2. Đối chiếu báo cáo trước và sau sửa. Đòi hỏi tái hiện đúng lỗi khi hoàn tác và khớp nền sau khôi phục.
@@ -9,10 +9,10 @@
 
 | Ca | Khớp chính sách kiểm chứng | Từ chối khi HEAD đổi | Đã đăng |
 |---|---|---|---|
-| port-union | Có | Có | Chưa |
-| peer-intersection | Có | Có | Chưa |
-| extra-peer | Có | Có | Chưa |
-| lost-port | Có | Có | Chưa |
+| port-union | Có | Có | [Dòng 7–24](https://github.com/hutusnov/KLTN/pull/10#discussion_r5065216640) |
+| peer-intersection | Có | Có | [Dòng 7–29](https://github.com/hutusnov/KLTN/pull/10#discussion_r5065216647) |
+| extra-peer | Có | Có | [Dòng 7–41](https://github.com/hutusnov/KLTN/pull/10#discussion_r5065216653) |
+| lost-port | Có | Có | [Dòng 7–36](https://github.com/hutusnov/KLTN/pull/10#discussion_r5065216655) |
 
 ## Phát lại cục bộ
 
@@ -39,7 +39,7 @@ Thử lại ngày 27/12 với bốn ca đã đo. Mỗi ca dùng cùng một phi�
 | extra-peer | Duyệt thủ công | 7–41 |
 | lost-port | Duyệt thủ công | 7–36 |
 
-Với tệp có sẵn, đoạn thay thế cả bốn ca đều vượt phạm vi một khối. Ví dụ ở extra-peer, thứ tự trường podSelector thay đổi và các quy tắc được nhóm lại theo cổng. Với tệp mới, ghép lại theo khoảng dòng cho đúng chính sách đã kiểm chứng ở cả bốn ca. Chưa xác nhận GitHub chấp nhận các khoảng dòng này. Ba gói con của NetPolGuard-E3-PR9-51481506270.zip không có tệp gợi ý để kiểm chứng bước này.
+Với tệp có sẵn, đoạn thay thế cả bốn ca đều vượt phạm vi một khối. Ví dụ ở extra-peer, thứ tự trường podSelector thay đổi và các quy tắc được nhóm lại theo cổng. Với tệp mới, ghép lại theo khoảng dòng cho đúng chính sách đã kiểm chứng ở cả bốn ca. GitHub đã chấp nhận các khoảng dòng trên bốn tệp mới ở PR số 10. Ba gói con của NetPolGuard-E3-PR9-51481506270.zip không có tệp gợi ý để kiểm chứng bước này.
 
 Chạy lại từ thư mục chứa bốn ca đã giải nén, dùng thư mục đầu ra mới và môi trường Python có src cùng thư mục gốc kho mã trong PYTHONPATH.
 
@@ -55,4 +55,8 @@ $env:PYTHONPATH = "src;."
 python -m scripts.fixture_review ../rq3-review-fixtures D:/NPG-WSL/gemini25-check-20261225-024433 ../preview-new b975f092ea03a3487d68c79f11a6ba7c5011dd51 a7b1b881133e5184aecea213e1f1ca880911db31
 ~~~
 
-Đã kiểm tra bốn khoảng dòng trong bảng trên bằng cách ghép YAML tại đúng commit và so sánh mã băm chính sách với kết quả kiểm chứng. Giải thích ngắn đi kèm được dựng từ TAM. Tệp review.json cấp ngoài cùng là bản xem trước theo [cấu trúc GitHub](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request). Chương trình không gửi yêu cầu mạng. Chưa có mã PR, mã bình luận hay xác nhận hiển thị trên GitHub cho lần thử này.
+Đã kiểm tra bốn khoảng dòng trong bảng trên bằng cách ghép YAML tại đúng commit và so sánh mã băm chính sách với kết quả kiểm chứng. Giải thích ngắn đi kèm được dựng từ TAM. Tệp review.json cấp ngoài cùng là bản xem trước theo [cấu trúc GitHub](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request). Chương trình không gửi yêu cầu mạng.
+
+## Kiểm chứng trên [PR số 10](https://github.com/hutusnov/KLTN/pull/10)
+
+GitHub ghi nhận [lượt nhận xét](https://github.com/hutusnov/KLTN/pull/10#pullrequestreview-6520062863) trên commit `a7b1b881133e5184aecea213e1f1ca880911db31`. Dữ liệu đọc lại từ API khớp nội dung, đường dẫn, phía sửa và hai đầu khoảng dòng của từng gợi ý. Nhóm dùng lại bản vá đã kiểm chứng, không sinh lại bản vá từ PR. Không áp dụng hoặc hợp nhất.
