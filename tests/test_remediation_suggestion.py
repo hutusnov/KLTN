@@ -1,3 +1,5 @@
+from contextlib import chdir
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -46,16 +48,28 @@ class SuggestionTests(unittest.TestCase):
             text = (root/"out/suggestion.md").read_text()
             self.assertEqual(yaml.safe_load("\n".join(text.splitlines()[1:-1])), self.p["after"])
             self.assertFalse(load_document(root/"out/review.json")["posted"])
-            with self.assertRaises(ValueError):
-                prepare("0"*40, "policy.yaml", self.t, self.p, self.v, root/"stale")
 
     def test_tracked_yaml_from_head(self):
-        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         name = "examples/runtime/blocked.yaml"
-        with TemporaryDirectory() as tmp, patch("netpolguard.remediation.suggestion.render",
-                                               return_value="fixture") as render_mock:
-            prepare(commit, name, self.t, self.p, self.v, Path(tmp)/"out")
-            self.assertEqual(render_mock.call_args.args[-1], subprocess.check_output(["git", "show", "HEAD:"+name]))
+        source = (Path(__file__).resolve().parents[1] / name).read_bytes()
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, env, clear=True), chdir(tmp):
+            subprocess.run(["git", "init", "-q"], check=True)
+            Path(name).parent.mkdir(parents=True)
+            Path(name).write_bytes(source)
+            subprocess.run(["git", "add", "--", name], check=True)
+            subprocess.run(["git", "-c", "user.name=Snapshot fixture",
+                            "-c", "user.email=fixture@example.invalid", "commit", "-qm",
+                            "Synthetic policy snapshot"], check=True)
+            commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+            with self.assertRaisesRegex(ValueError, "Checkout differs"):
+                prepare("0"*40, name, self.t, self.p, self.v, Path("stale"))
+            self.assertFalse(Path("stale").exists())
+            Path(name).write_text("uncommitted: true")
+            with patch("netpolguard.remediation.suggestion.render", return_value="fixture") as render_mock:
+                prepare(commit, name, self.t, self.p, self.v, Path("out"))
+                self.assertEqual(render_mock.call_args.args[-1], source)
 
     def test_wider_scope_withholds_suggestion(self):
         relation = dict(self.t["relations"][0], id="another-port", port=8081)

@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from scripts.plan_git_change import plan
@@ -22,6 +23,8 @@ class GitPlanTests(unittest.TestCase):
             env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                        GIT_AUTHOR_NAME="Snapshot fixture", GIT_AUTHOR_EMAIL="fixture@example.invalid",
                        GIT_COMMITTER_NAME="Snapshot fixture", GIT_COMMITTER_EMAIL="fixture@example.invalid")
+
+            self.enterContext(patch.dict(os.environ, env, clear=True))
 
             def git(*args):
                 return subprocess.check_output(["git", *args], cwd=root, env=env).decode().strip()
