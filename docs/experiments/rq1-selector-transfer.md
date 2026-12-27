@@ -1,6 +1,6 @@
 # Đối chiếu nguồn gốc các dạng thay đổi trong 18 ca RQ1
 
-Hai ứng dụng có cùng chín dạng thay đổi. Tệp cases.json của [TeaStore](../../benchmarks/extended-candidates-v2/teastore/cases.json) và [Online Boutique](../../benchmarks/extended-candidates-v2/online-boutique/cases.json) ghi chính sách, trường sửa, giá trị trước và sau. Nhóm xây dựng các ca này trước khi đối chiếu dữ liệu Zenodo. Nhãn vẫn sơ bộ.
+Hai ứng dụng có cùng chín dạng thay đổi. Tệp cases.json của [TeaStore](../../benchmarks/extended-candidates-v2/teastore/cases.json) và [Online Boutique](../../benchmarks/extended-candidates-v2/online-boutique/cases.json) ghi chính sách, trường sửa, giá trị trước và sau. Nhóm xây dựng các ca này trước khi đối chiếu dữ liệu Zenodo. Nhãn ở thời điểm đối chiếu còn sơ bộ. Ngày 24/12, nhóm giữ nguyên nhãn theo [quy trình xác nhận có hỗ trợ tự động](../../research-design/rq1-reference.md). Hai phiếu không được tính là hai lượt đánh giá độc lập.
 
 | Mã | Ca trong kho mã | Căn cứ và giới hạn |
 |---|---|---|
@@ -29,7 +29,7 @@ Nguồn bài báo là Bufalino và cộng sự, [Inside Job](https://doi.org/10.
 
 Bốn ca đầu dùng chính sách của TeaStore và Online Boutique do nhóm chuẩn bị. Bốn phép áp dụng bộ chọn lấy từ Zenodo ở mục sau là một phân tích riêng. Không có ca nào trong 18 ca được chạy nguyên trạng từ tệp YAML của Zenodo.
 
-Zhang, Paul, d’Amorim và Rahman, [Configuration Defects in Kubernetes](https://doi.org/10.1109/TSE.2026.3659785), IEEE Transactions on Software Engineering, 2026, [bản tác giả](../../literature/papers/configuration-defects-author-2026.pdf), §5.1.2.3, tr. 12, dòng 17–24, phân biệt cảnh báo Checkov về Pod thiếu NetworkPolicy với lỗi trực tiếp quan sát trong tập dữ liệu. Vì vậy, nhóm không dùng bài này để khẳng định M22 tái hiện một sự cố của tác giả. Trong M22, chính sách cho nguồn đối chứng vẫn chọn Pod đích sau khi xóa chính sách ứng dụng. [Kết quả thiếu quyền](rq1-replay.md) phụ thuộc vào cấu hình đó.
+Zhang, Paul, d’Amorim và Rahman, [Configuration Defects in Kubernetes](https://doi.org/10.1109/TSE.2026.3659785), IEEE Transactions on Software Engineering, 2026, [bản tác giả](../../literature/papers/configuration-defects-author-2026.pdf), §5.1.2.3, tr. 12, dòng 21–25, phân biệt cảnh báo Checkov về Pod thiếu NetworkPolicy với lỗi trực tiếp quan sát trong tập dữ liệu. Vì vậy, nhóm không dùng bài này để khẳng định M22 tái hiện một sự cố của tác giả. Trong M22, chính sách cho nguồn đối chứng vẫn chọn Pod đích sau khi xóa chính sách ứng dụng. [Kết quả thiếu quyền](rq1-replay.md) phụ thuộc vào cấu hình đó.
 
 ## Thử áp dụng hai bộ chọn từ dữ liệu công bố
 
