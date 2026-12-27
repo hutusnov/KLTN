@@ -1,6 +1,6 @@
 # Đối chiếu trích dẫn trong báo cáo 27/12
 
-NT505-NetPolGuard-27-12-Tong-hop.docx và bản PDF cùng tên. Số trang tính từ trang bìa của PDF. Loại danh mục hình và ba trang tài liệu tham khảo khi đếm. Số lần xuất hiện gồm bảng và chú thích hình. Một số trích dẫn xuất hiện nhiều lần trên cùng trang.
+NT505-NetPolGuard-27-12-Doi-chieu.docx và bản PDF cùng tên. Số trang tính từ trang bìa của PDF. Loại danh mục hình và ba trang tài liệu tham khảo khi đếm. Số lần xuất hiện gồm bảng và chú thích hình. Một số trích dẫn xuất hiện nhiều lần trên cùng trang.
 
 Bảng kiểm tra vị trí sử dụng. Việc xuất hiện trong văn bản chưa chứng minh nguồn hỗ trợ mọi nhận định trên trang.
 
@@ -40,6 +40,6 @@ Bảng kiểm tra vị trí sử dụng. Việc xuất hiện trong văn bản c
 - [4] Zhang và cộng sự, IEEE TSE, 2026, [DOI 10.1109/TSE.2026.3659785](https://doi.org/10.1109/TSE.2026.3659785). Bản tác giả, tóm tắt và tr. 12, mục 5.1.2.3, dòng 21–25. Tác giả phân biệt khuyến nghị của Checkov về Pod thiếu NetworkPolicy với lỗi quan sát trong dữ liệu. Không gán nguồn gốc ca M22 cho tập lỗi của bài này.
 - [5] Eom và Hwang, Zenodo, 2026, [DOI 10.5281/zenodo.21288745](https://doi.org/10.5281/zenodo.21288745). [Vị trí hai mẫu và cách chuyển bộ chọn](../../docs/experiments/rq1-selector-transfer.md). Đây là dữ liệu đối chiếu sau thiết kế, không phải nguồn của toàn bộ 18 ca.
 - [20] Barr và cộng sự, IEEE TSE 41(5), 2015, tr. 507–525, [DOI 10.1109/TSE.2014.2372785](https://doi.org/10.1109/TSE.2014.2372785). [Bản toàn văn](https://web.eecs.umich.edu/~weimerw/2019-481F/readings/testoracles.pdf), mục 1, 4, 5 và 7. Phân biệt việc thực thi phép thử với việc xác định kết quả đúng. TAM là cách nhóm cụ thể hóa chuẩn đối chiếu trong phạm vi chính sách mạng.
-- [8]–[10], [13]–[18] và [21]–[24] là tài liệu kỹ thuật hoặc kho phần mềm. Bảng ghi vị trí dẫn trong báo cáo, chưa xác minh lại toàn bộ phiên bản trực tuyến của các nguồn này.
+- [8]–[10], [13]–[18] và [21]–[24] là tài liệu kỹ thuật hoặc kho phần mềm. Xem [vị trí đối chiếu các nguồn kỹ thuật](technical-sources-27.md).
 
-SHA-256 của PDF đã kiểm tra là `9406ccb52d88e36c3449d893fb292bd0996ed962e3a7ab116c6b79be286474b7`.
+SHA-256 của PDF đã kiểm tra là `e020064143593ca0fc620bb2e72626f09190a4eb109d171c28b7691d01c02372`.
