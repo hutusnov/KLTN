@@ -24,3 +24,4 @@ python -m scripts.replay_gemini_review "$data/gemini25-check-20261225-024433" re
 ~~~
 
 Mỗi thư mục chứa before.yaml, suggestion.md, evidence.json, review.json và checks.json. Mã commit của kho tạm chỉ dùng để kiểm tra. Khi duyệt PR thật, người duyệt cần kiểm tra đúng tệp YAML độc lập và mã HEAD hiện tại, đối chiếu phạm vi nghiệp vụ ngoài TAM, rồi tạo lại gợi ý trên chính bản sao của nhánh đó. Không dùng mã commit tạm để đăng lên GitHub. Phiên CI của PR số 9 trong khóa luận là bằng chứng riêng về kiểm tra kết nối, không chứng minh bước đăng gợi ý của Gemini.
+Xem [đối chiếu lời giải thích với các quan hệ đã đo](rq3-explanations.md) trước khi sử dụng gợi ý.
