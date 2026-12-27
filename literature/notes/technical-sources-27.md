@@ -1,6 +1,6 @@
 # Đối chiếu nguồn kỹ thuật – 27/12
 
-Số trong ngoặc theo bản NT505-NetPolGuard-27-12-Cau-hinh. Các trang tài liệu có thể thay đổi theo thời gian. Trang stable của Cilium khi đối chiếu hiển thị 1.20.6, trong khi cụm thử nghiệm dùng 1.18.3. Các mục dưới đây giải thích khái niệm. Phiên bản chạy và số liệu thực nghiệm phải lấy từ nhật ký của nhóm.
+Số trong ngoặc theo bản NT505-NetPolGuard-27-12-CPU. Các trang tài liệu có thể thay đổi theo thời gian. Trang stable của Cilium khi đối chiếu hiển thị 1.20.6, trong khi cụm thử nghiệm dùng 1.18.3. Các mục dưới đây giải thích khái niệm. Phiên bản chạy và số liệu thực nghiệm phải lấy từ nhật ký của nhóm.
 
 ## Tài liệu nền
 
