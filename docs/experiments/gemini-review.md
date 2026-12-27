@@ -46,3 +46,13 @@ Chạy lại từ thư mục chứa bốn ca đã giải nén, dùng thư mục 
 ~~~powershell
 python -m scripts.replay_gemini_review D:/NPG-WSL/gemini25-check-20261225-024433 ../inline-review-new
 ~~~
+## Thử nghiệm trên nhánh tách riêng
+
+Nhánh cục bộ feature/rq3-review-fixtures có một commit a7b1b881133e5184aecea213e1f1ca880911db31 trên b975f092ea03a3487d68c79f11a6ba7c5011dd51. Bốn tệp mới gồm 130 dòng, mỗi tệp là một tình huống riêng. Không áp dụng chung vì hai ca Relay cùng sử dụng chính sách routes. Trước khi tái lập, kiểm tra nhánh đích chưa thay đổi.
+
+~~~powershell
+$env:PYTHONPATH = "src;."
+python -m scripts.fixture_review ../rq3-review-fixtures D:/NPG-WSL/gemini25-check-20261225-024433 ../preview-new b975f092ea03a3487d68c79f11a6ba7c5011dd51 a7b1b881133e5184aecea213e1f1ca880911db31
+~~~
+
+Đã kiểm tra bốn khoảng dòng trong bảng trên bằng cách ghép YAML tại đúng commit và so sánh mã băm chính sách với kết quả kiểm chứng. Giải thích ngắn đi kèm được dựng từ TAM. Tệp review.json cấp ngoài cùng là bản xem trước theo [cấu trúc GitHub](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request). Chương trình không gửi yêu cầu mạng. Chưa có mã PR, mã bình luận hay xác nhận hiển thị trên GitHub cho lần thử này.
