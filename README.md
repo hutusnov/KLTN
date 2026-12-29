@@ -1,6 +1,6 @@
 # NetPolGuard
 
-[CLI theo dự án và báo cáo HTML](docs/workspace-cli.md)
+[CLI theo dự án và báo cáo HTML](docs/workspace-cli.md) · [Amazon VPC CNI](infra/eks-vpc/README.md) · [Kiểm chứng CLI trên EKS](docs/experiments/eks-vpc-cli.md)
 
 [Cài đặt CLI](docs/install-cli.md) · [Kiểm tra ứng dụng mới](docs/check-scope.md) · [Kịch bản trình diễn](docs/demo-thesis.md) · [Kết quả theo dạng lỗi](docs/experiments/rq1-replay.md)
 

@@ -87,7 +87,7 @@ def translate(policy):
 
 
 def snapshot(client):
-    for kind in ("ciliumnetworkpolicies", "ciliumclusterwidenetworkpolicies"):
+    for kind in getattr(client, 'custom_policy_types', ("ciliumnetworkpolicies", "ciliumclusterwidenetworkpolicies")):
         require(not client.run(["get", kind, "-A", "-o", "json"])["items"], "Dedicated mode does not support Cilium custom policies")
     policies = client.run(["get", "networkpolicy", "-A", "-o", "json"])["items"]
     namespaces = client.run(["get", "namespaces", "-o", "json"])["items"]
@@ -325,13 +325,18 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
                 evidence['controlConfig'] = deepcopy(client.control_config)
                 pods += control_pods
             check = lambda: barrier(client, frozen, pods)
-            evidence["barrierBefore"] = wait_for(check, wait_timeout, interval, evidence["waits"], "cilium-policy-realization")
+            stage = 'cilium-policy-realization'
+            if hasattr(client, 'vpc_barrier'):
+                evidence['cni'] = 'aws-vpc'
+                stage = 'aws-vpc-policy-endpoints'
+                check = lambda: client.vpc_barrier(frozen, pods)
+            evidence["barrierBefore"] = wait_for(check, wait_timeout, interval, evidence["waits"], stage)
             identities = {e["podUID"]: e["identity"] for node in evidence["barrierBefore"] for e in node["endpoints"]}
             for mapping in evidence["sourceMapping"]:
                 copied = next(p for group in ready_sources.values() for p in group
                               if p["name"] == mapping["probeName"] and p["namespace"] == mapping["namespace"])
                 require(identities[copied["uid"]] is not None and identities[copied["uid"]] == identities[mapping["originalUID"]],
-                        "Probe Cilium identity differs from original source")
+                        "Probe network identity differs from original source")
             require(workload_inventory(client, tam) == inventory, "Workloads changed before measurement")
             advance("probeWindow")
             oam, measured = probe(tam, client, context, timeout, attempts, "probe", True, selected=expected,
@@ -348,7 +353,7 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
                     evidence['identitySafetyAfter'] = client.verify_probe_safety(inventory, ready_sources, evidence['runId'])
                 after = check()
                 evidence["barrierAfter"] = after
-                require(after == evidence["barrierBefore"], "Cilium revision, agent or endpoint identity changed during measurement")
+                require(after == evidence["barrierBefore"], "Policy state, agent or endpoint identity changed during measurement")
             except ValidationError as exc:
                 for row in oam["observations"]:
                     row.update(status="error", detail=str(exc))

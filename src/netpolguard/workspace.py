@@ -98,16 +98,22 @@ def initialize(args):
     return 0
 
 
-def cluster_check(context, namespaces):
+def cluster_check(context, namespaces, cni='cilium'):
     def kubectl(*args):
         return subprocess.run(['kubectl', '--context', context, '--request-timeout=8s', *args],
                               check=True, timeout=15, capture_output=True, text=True).stdout.strip()
     kubectl('get', '--raw=/version')
-    ready = kubectl('get', 'ds', 'cilium', '-n', 'kube-system',
-                    '-o', 'jsonpath={.status.numberReady}')
-    if int(ready) < 1:
-        raise ValueError('Cilium is not ready')
-    print('Context:', context, 'Cilium ready:', ready)
+    if cni == 'aws-vpc':
+        from .runtime.vpc import check_agents
+        from .runtime.probe import Kubectl
+        check_agents(Kubectl(context))
+        print('Context:', context, 'Amazon VPC CNI and event readers ready')
+    else:
+        ready = kubectl('get', 'ds', 'cilium', '-n', 'kube-system',
+                        '-o', 'jsonpath={.status.numberReady}')
+        if int(ready) < 1:
+            raise ValueError('Cilium is not ready')
+        print('Context:', context, 'Cilium ready:', ready)
     for ns in namespaces:
         for verb in ('list', 'get', 'create', 'delete'):
             if kubectl('auth', 'can-i', verb, 'pods', '-n', ns) != 'yes':
@@ -152,10 +158,13 @@ def execute(args, main):
         config = load_document(args.config)
         if not isinstance(config, dict):
             raise ValueError('Expected YAML mapping')
-        options = {'tam', 'strategy', 'output', 'manifests', 'namespaces', 'oam', 'controls',
+        options = {'tam', 'strategy', 'output', 'cni', 'manifests', 'namespaces', 'oam', 'controls',
                    'before', 'after', 'baseline-tam', 'selectionRule', 'context',
                    'attempts', 'timeout', 'max-probe-pods', 'max-total-attempts',
                    'max-measurement-attempts'}
+        cni = config.get('cni', 'cilium')
+        if cni not in ('aws-vpc', 'cilium'):
+            raise ValueError('Expected cilium or aws-vpc')
         unknown = set(config) - options
         if unknown:
             raise ValueError(f'Unknown options: {sorted(unknown)}')
@@ -207,7 +216,11 @@ def execute(args, main):
                         'max-measurement-attempts'):
                 if key in config:
                     flags.extend(['--'+key, str(config[key])])
-            cluster_check(context, namespaces)
+            if cni == 'aws-vpc':
+                flags.extend(['--cni', cni])
+                cluster_check(context, namespaces, cni)
+            else:
+                cluster_check(context, namespaces)
         elif 'oam' in config and args.command != 'plan':
             code, _ = inspect_command(main, ['validate-oam', '--tam', path('tam'), '--oam', path('oam')])
             if code:

@@ -18,10 +18,11 @@ def main(argv=None) -> int:
     validate.add_argument("path")
     digest = subparsers.add_parser("tam-digest", help="Hash a valid TAM for OAM binding")
     digest.add_argument("path")
-    runtime = subparsers.add_parser('probe', help='Dedicated Cilium probes for explicit TAM relations')
+    runtime = subparsers.add_parser('probe', help='Dedicated Cilium or Amazon VPC CNI probes for explicit TAM relations')
     runtime.add_argument('--tam', required=True)
     runtime.add_argument('--controls', required=True, help='Independent listener and network sentinel configuration')
     runtime.add_argument('--context', required=True)
+    runtime.add_argument('--cni', choices=['cilium', 'aws-vpc'], default='cilium')
     runtime.add_argument('--kubeconfig')
     runtime.add_argument('--strategy', choices=('full-matrix', 'change-aware'), default='full-matrix')
     runtime.add_argument('--confirm-partial', action='store_true',
@@ -165,7 +166,11 @@ def main(argv=None) -> int:
                     folder.mkdir()
                 (folder / 'logical-plan.json').write_text(json.dumps(plan, indent=2), encoding='utf-8')
                 data['planning'] = {k: plan[k] for k in ('tamSha256', 'manifestDigests', 'selectionRule')}
-                client = RuntimeClient(tam, args.context, args.kubeconfig, controls=controls)
+                if args.cni == 'aws-vpc':
+                    from .runtime.vpc import VpcClient
+                    client = VpcClient(tam, args.context, args.kubeconfig, controls=controls)
+                else:
+                    client = RuntimeClient(tam, args.context, args.kubeconfig, controls=controls)
                 matrix, result, data = run(
                     tam, client, args.context, attempts=args.attempts,
                     timeout=args.timeout, wait_timeout=args.wait_timeout,
