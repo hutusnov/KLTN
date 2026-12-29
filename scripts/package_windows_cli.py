@@ -37,7 +37,11 @@ def build(dest, revision, cache):
         subprocess.run(["git", "archive", "--format=zip", "-o", str(base/"snapshot.zip"), commit,
                         "src", "pyproject.toml", "requirements.lock", "LICENSE", "scripts/Install-Offline.cmd",
                         "docs/install-cli.md", "examples/tam/minimal.yaml", "examples/oam/match.json",
-                        "examples/planner", "examples/changes"], check=True)
+                        "examples/planner", "examples/changes", "examples/workspace",
+                        "examples/runtime/app.yaml", "examples/runtime/controls-app.yaml",
+                        "examples/runtime/controls.json", "examples/runtime/tam.yaml",
+                        "examples/runtime/baseline.yaml", "infra/eks-vpc",
+                        "docs/experiments/cli-parity.md", "docs/experiments/eks-vpc-cli.md"], check=True)
         with ZipFile(base/"snapshot.zip") as z:
             z.extractall(src)
         extra = ["--no-index", "--find-links", str(cache.resolve())] if cache else []
@@ -54,6 +58,11 @@ def build(dest, revision, cache):
                     z.write(p, p.relative_to(src).as_posix())
             for name in ("scripts/Install-Offline.cmd", "docs/install-cli.md", "LICENSE"):
                 z.write(src/name, Path(name).name)
+            for name in ("infra/eks-vpc/README.md", "infra/eks-vpc/events.yaml",
+                         "docs/experiments/cli-parity.md", "docs/experiments/eks-vpc-cli.md"):
+                z.write(src/name, name)
+            z.writestr("netpolguard.yaml", "tam: examples/tam/minimal.yaml\n"
+                       "strategy: full-matrix\noutput: reports\noam: examples/oam/match.json\n")
             z.writestr("commit.txt", commit+"\n")
             z.writestr("requirements.lock", lock)
             z.writestr("source-requirements.lock", pins)
