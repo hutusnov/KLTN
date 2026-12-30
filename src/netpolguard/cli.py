@@ -86,7 +86,20 @@ def main(argv=None) -> int:
     scope.add_argument("--default-namespace", default="default")
     from . import workspace
     workspace.register(subparsers)
+    ui = subparsers.add_parser('ui', help='Local NetPolGuard workbench')
+    ui.add_argument('--port', type=int, default=8080)
+    ui.add_argument('--no-browser', action='store_true')
+    ui.add_argument('--data-dir', help='Dedicated directory for UI projects and runs')
+    ui.add_argument('--live-config', help='Opt in to one trusted, fixed Kubernetes project')
+    ui.add_argument('--local-model',help='Enable suggestions from an installed Ollama model by exact tag')
+    ui.add_argument('--local-endpoint',default='http://127.0.0.1:11434',help='Operator-controlled loopback Ollama URL')
+    ui.add_argument('--probe-profile',help='Trusted scope and controls for measurements after discovery')
+    ui.add_argument('--discover-context', help='Allow read-only discovery in one context')
+    ui.add_argument('--namespace', action='append', help='Namespace for read-only discovery (repeatable)')
     args = parser.parse_args(argv)
+    if args.command == 'ui':
+        from .ui import serve
+        return serve(args)
     if getattr(args, "workspace_command", False):
         return workspace.execute(args, main)
     if args.command == "check-scope":

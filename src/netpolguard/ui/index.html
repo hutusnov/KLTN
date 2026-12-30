@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NetPolGuard · Workbench</title>
+    <link rel="stylesheet" href="/ui.css" />
+    <meta name="session" content="__TOKEN__" />
+  </head>
+  <body>
+    <header>
+      <svg width="24" height="26" viewBox="0 0 24 26">
+        <path fill="#409cff" d="M12 0 23 4V14L19 21 12 26 5 21 1 14V4Z" />
+        <path stroke="#10151b" stroke-width="2" fill="none" d="M7 16V9l10 8V9" />
+        <g fill="#edf8ff">
+          <circle cx="7" cy="9" r="2.4" />
+          <circle cx="17" cy="17" r="2.4" />
+        </g>
+      </svg>
+      <b>NetPolGuard</b><span class="muted">/</span><span>Workbench</span
+      ><button id="switch" data-nav="projects">Dự án</button
+      ><button data-nav="help" id="help">Hướng dẫn</button>
+    </header>
+    <aside>
+      <div class="eyebrow">Không gian làm việc</div>
+      <nav id="nav"></nav>
+      <div id="side"></div>
+    </aside>
+    <main>
+      <div id="tab"></div>
+      <div id="error" role="alert" hidden></div>
+      <section id="view">Đang mở dự án…</section>
+    </main>
+    <footer>
+      <span id="connection"></span><span id="status" role="status"></span
+      ><span>NetPolGuard · v1alpha1</span>
+    </footer>
+    <script src="/ui.js"></script>
+  </body>
+</html>
