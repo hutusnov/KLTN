@@ -899,15 +899,26 @@ function emptyPatch() {
 }
 async function propose(useModel = false) {
   $('#proposal').innerHTML = ''
-  patchData = await api('patch', {
-    useModel,
-    run: run.meta.id,
-    relation: selected,
-    policy: $('[name=policy]').value,
-  })
+  patchData = null
+  const relation = selected
+  const policy = $('[name=policy]').value
+  const data = await api('patch', { useModel, run: run.meta.id, relation, policy })
+  if (selected !== relation || $('[name=policy]').value !== policy)
+    throw Error('Đầu vào đã thay đổi. Hãy tạo lại đề xuất cho quan hệ và chính sách đang hiển thị.')
+  patchData = data
+  const other = rows().filter(
+    (r) => r.relationId !== relation && ['over-permission', 'under-permission'].includes(r.classification),
+  )
+  const warning = patchData.proposal.after.spec.ingress?.length
+    ? ''
+    : '<p class="note">Bản vá không còn quy tắc Ingress nào. Chính sách này sẽ không cấp quyền kết nối đến Pod đích. Kiểm tra kỹ các nguồn cần được phép và các chính sách khác cùng chọn Pod đó.</p>'
+  const review = other.length
+    ? '<p>Sai lệch khác trong lần đo ban đầu cần kiểm tra lại sau khi thử bản vá: ' +
+      other.map((r) => html(r.relationId) + ' (' + html(labels[r.classification]) + ')').join(', ') + '.</p>'
+    : ''
   $('#proposal').innerHTML = box(
     useModel ? 'Bản vá mô hình cục bộ · Chưa kiểm chứng' : 'Bản vá theo quy tắc · Chưa kiểm chứng',
-    `<div class="pad"><p>${patchData.proposal.targetClassification === 'over-permission' ? 'Loại bỏ quyền truy cập dư thừa của nguồn đã chọn trên cổng tương ứng.' : 'Bổ sung quyền kết nối tới cổng đích cho nguồn đã chọn.'} Kiểm tra lại toàn bộ TAM trước khi phê duyệt.</p><pre>${patchData.diff
+    `<div class="pad"><p>Đề xuất cho ${html(relation)}${useModel ? ' từ ' + html(state.model) : ''}. Chưa áp dụng lên cụm. Kiểm tra lại toàn bộ TAM trước khi phê duyệt.</p>${warning}${review}<pre>${patchData.diff
       .split('\n')
       .map(
         (l) =>

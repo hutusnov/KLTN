@@ -115,6 +115,6 @@ Chỉ bật khi có Ollama trên cùng máy với máy chủ Web UI, đã cài m
 .\Mo-Web-UI.cmd --local-model qwen2.5-coder:1.5b --local-endpoint http://127.0.0.1:11439
 ~~~
 
-Chọn một lượt có đủ bằng chứng và sai lệch, mở **Khắc phục**. Nhập NetworkPolicy Ingress đang sử dụng rồi chọn nút mô hình hoặc nút theo quy tắc. Máy chủ chỉ chấp nhận địa chỉ loopback. Phản hồi phải qua kiểm tra cấu trúc và sàng lọc quyền. Bản vá được chấp nhận ở bước này vẫn cần kiểm chứng trong môi trường cô lập, chạy lại toàn ma trận, kiểm tra không phát sinh sai lệch và có người duyệt. Không gửi thông tin đăng nhập. Yêu cầu và kết quả có thể được lưu trên máy chạy Web UI.
+Chọn một lượt có đủ bằng chứng và sai lệch, mở **Khắc phục**. Nhập NetworkPolicy Ingress đang sử dụng rồi chọn nút mô hình hoặc nút theo quy tắc. Máy chủ chỉ chấp nhận địa chỉ loopback. Phản hồi phải qua kiểm tra cấu trúc và sàng lọc quyền. Với ca thiếu quyền, Web UI còn yêu cầu mô hình bổ sung đúng quyền đang thiếu trong chính sách được sửa. Nếu danh sách Ingress rỗng, hãy kiểm tra các kết nối khác cũng cần đến Pod đích. Giao diện hiển thị các sai lệch khác của lượt đo gốc để người duyệt kiểm tra lại. Bản vá được chấp nhận ở bước này vẫn cần kiểm chứng trong môi trường cô lập, chạy lại toàn ma trận, kiểm tra không phát sinh sai lệch và có người duyệt. Không gửi thông tin đăng nhập. Yêu cầu và kết quả có thể được lưu trên máy chạy Web UI.
 
 Gói Windows không chứa trọng số hoặc dịch vụ mô hình. Đường hầm tới Web UI trên EC2 không làm cho Ollama trên laptop trở thành dịch vụ cục bộ của EC2.

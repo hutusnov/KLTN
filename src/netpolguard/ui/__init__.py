@@ -504,6 +504,19 @@ class Workbench:
                             + result.get("error", "Kiểm tra mô hình.")[:360]
                         )
                     proposal = read(output / "proposal.json")
+                    # A preservation check alone cannot tell if a missing grant was added.
+                    from ..remediation.screen import declared_grants
+
+                    if proposal["targetClassification"] == "under-permission":
+                        target = proposal["targetRelationId"]
+                        tam = read(archive / "tam.json")
+                        if target not in (
+                            declared_grants(tam, proposal["after"], "allow")
+                            - declared_grants(tam, proposal["before"], "allow")
+                        ):
+                            raise ValueError(
+                                f"Không nhận bản vá. Chính sách chưa bổ sung quyền cho {target}."
+                            )
                 finally:
                     self.model_lock.release()
             else:

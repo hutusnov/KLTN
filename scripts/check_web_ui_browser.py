@@ -65,6 +65,11 @@ with (
     click("#goPatch")
     click("#suggest")
     assert "candidate.yaml" in p.locator("#proposal").inner_text()
+    assert "không còn quy tắc Ingress" not in p.locator("#proposal").text_content()
+    p.select_option("#target", "r02")
+    click("#suggest")
+    assert "r03" in p.locator("#proposal").text_content()
+    assert "không còn quy tắc Ingress" in p.locator("#proposal").text_content()
     snap("patch")
     policy = server.app.state("demo")["project"]["policy"]
     policy["spec"]["ingress"][0]["from"][0]["podSelector"]["matchLabels"]["app"] = (
