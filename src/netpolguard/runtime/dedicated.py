@@ -10,6 +10,7 @@ import uuid
 
 from .core import ValidationError, plan, require
 from .probe import probe
+from .progress import checkpoint
 from .safety import assess, validate_scope
 
 IMAGE = "python:3.12.9-alpine3.21@sha256:28b8a72c4e0704dd2048b79830e692e94ac2d43d30c914d54def6abf74448a4e"
@@ -261,9 +262,11 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
         now = time.monotonic()
         stages[phase] = now - since
         phase, since = next_phase, now
+        checkpoint(next_phase or "finished")
 
     created = []
     try:
+        checkpoint("workloads")
         validate_scope(tam, allowed_namespaces, getattr(client, 'control_config', None))
         inventory = wait_for(lambda: workload_inventory(client, tam), wait_timeout, interval, evidence["waits"], "workload-readiness")
         evidence["originalInventory"] = inventory
@@ -305,6 +308,7 @@ def dedicated_probe(tam, client, context, *, timeout=2, attempts=3, wait_timeout
                     manifest = pod_manifest(source, raw, evidence["runId"], name, cpu_limit=probe_cpu_limit)
                     path = Path(directory) / (name + ".json")
                     path.write_text(json.dumps(manifest), encoding="utf-8")
+                    checkpoint()
                     created.append((source["namespace"], name))
                     client.run(["create", "-f", str(path), "-o", "json"])
                     sources[workload["id"]].append((source["namespace"], name))

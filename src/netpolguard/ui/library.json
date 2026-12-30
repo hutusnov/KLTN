@@ -1,0 +1,3597 @@
+{
+  "minimal": {
+    "tam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "TargetAccessMatrix",
+      "metadata": {
+        "name": "example-shop",
+        "revision": "example-1",
+        "description": "Illustrative intent only; not a verified benchmark baseline."
+      },
+      "workloads": [
+        {
+          "id": "frontend",
+          "namespace": "shop",
+          "kind": "Deployment",
+          "name": "frontend",
+          "matchLabels": {
+            "app": "frontend"
+          }
+        },
+        {
+          "id": "database",
+          "namespace": "data",
+          "kind": "StatefulSet",
+          "name": "database",
+          "matchLabels": {
+            "app": "database"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "id": "frontend-to-database",
+          "source": "frontend",
+          "destination": "database",
+          "port": 5432,
+          "protocol": "TCP",
+          "expected": "allow"
+        },
+        {
+          "id": "database-to-frontend",
+          "source": "database",
+          "destination": "frontend",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "rationale": "Database must not initiate connections to the frontend."
+        }
+      ]
+    },
+    "oam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "ObservedAccessMatrix",
+      "metadata": {
+        "runId": "example-minimal",
+        "tamSha256": "09842a478b98c57e395e3158c0aa613374bc224cf64069e43fc856d99a7c77e6"
+      },
+      "strategy": "full-matrix",
+      "config": {
+        "attempts": 2,
+        "timeoutSeconds": 3,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 5
+      },
+      "plan": [
+        {
+          "id": "probe-1",
+          "relationId": "frontend-to-database",
+          "source": {
+            "namespace": "shop",
+            "pod": "example-1",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            }
+          },
+          "destination": {
+            "namespace": "data",
+            "pod": "example-2",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "database"
+            }
+          },
+          "port": 5432,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-2",
+          "relationId": "database-to-frontend",
+          "source": {
+            "namespace": "data",
+            "pod": "example-2",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "database"
+            }
+          },
+          "destination": {
+            "namespace": "shop",
+            "pod": "example-1",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            }
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ],
+      "attempts": [
+        {
+          "probeId": "probe-1",
+          "number": 1,
+          "startedAt": "2026-09-28T00:00:00Z",
+          "finishedAt": "2026-09-28T00:00:03Z",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "listenerVerified": true,
+            "controlsHealthy": true,
+            "policySettled": true
+          }
+        },
+        {
+          "probeId": "probe-1",
+          "number": 2,
+          "startedAt": "2026-09-28T00:00:05Z",
+          "finishedAt": "2026-09-28T00:00:08Z",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "listenerVerified": true,
+            "controlsHealthy": true,
+            "policySettled": true
+          }
+        },
+        {
+          "probeId": "probe-2",
+          "number": 1,
+          "startedAt": "2026-09-28T00:00:00Z",
+          "finishedAt": "2026-09-28T00:00:03Z",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "listenerVerified": true,
+            "controlsHealthy": true,
+            "policySettled": true
+          }
+        },
+        {
+          "probeId": "probe-2",
+          "number": 2,
+          "startedAt": "2026-09-28T00:00:05Z",
+          "finishedAt": "2026-09-28T00:00:08Z",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "listenerVerified": true,
+            "controlsHealthy": true,
+            "policySettled": true
+          }
+        }
+      ]
+    }
+  },
+  "teastore": {
+    "tam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "TargetAccessMatrix",
+      "metadata": {
+        "name": "teastore",
+        "revision": "s4-candidate-1"
+      },
+      "workloads": [
+        {
+          "id": "teastore-auth",
+          "kind": "Deployment",
+          "name": "teastore-auth",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-auth"
+          }
+        },
+        {
+          "id": "teastore-db",
+          "kind": "Deployment",
+          "name": "teastore-db",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-db"
+          }
+        },
+        {
+          "id": "teastore-image",
+          "kind": "Deployment",
+          "name": "teastore-image",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-image"
+          }
+        },
+        {
+          "id": "teastore-persistence",
+          "kind": "Deployment",
+          "name": "teastore-persistence",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-persistence"
+          }
+        },
+        {
+          "id": "teastore-recommender",
+          "kind": "Deployment",
+          "name": "teastore-recommender",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-recommender"
+          }
+        },
+        {
+          "id": "teastore-registry",
+          "kind": "Deployment",
+          "name": "teastore-registry",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-registry"
+          }
+        },
+        {
+          "id": "teastore-webui",
+          "kind": "Deployment",
+          "name": "teastore-webui",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "app": "teastore",
+            "run": "teastore-webui"
+          }
+        },
+        {
+          "id": "npg-witness",
+          "kind": "Deployment",
+          "name": "npg-witness",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "npg-helper": "npg-witness"
+          }
+        },
+        {
+          "id": "npg-outsider",
+          "kind": "Deployment",
+          "name": "npg-outsider",
+          "namespace": "kltn-s4-teastore",
+          "matchLabels": {
+            "npg-helper": "npg-outsider"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "source": "teastore-auth",
+          "destination": "teastore-persistence",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r001"
+        },
+        {
+          "source": "teastore-auth",
+          "destination": "teastore-registry",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r002"
+        },
+        {
+          "source": "teastore-image",
+          "destination": "teastore-persistence",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r003"
+        },
+        {
+          "source": "teastore-image",
+          "destination": "teastore-registry",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r004"
+        },
+        {
+          "source": "teastore-persistence",
+          "destination": "teastore-db",
+          "port": 3306,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r005"
+        },
+        {
+          "source": "teastore-persistence",
+          "destination": "teastore-registry",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r006"
+        },
+        {
+          "source": "teastore-recommender",
+          "destination": "teastore-persistence",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r007"
+        },
+        {
+          "source": "teastore-recommender",
+          "destination": "teastore-recommender",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r008"
+        },
+        {
+          "source": "teastore-recommender",
+          "destination": "teastore-registry",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r009"
+        },
+        {
+          "source": "teastore-webui",
+          "destination": "teastore-auth",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r010"
+        },
+        {
+          "source": "teastore-webui",
+          "destination": "teastore-image",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r011"
+        },
+        {
+          "source": "teastore-webui",
+          "destination": "teastore-persistence",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r012"
+        },
+        {
+          "source": "teastore-webui",
+          "destination": "teastore-recommender",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r013"
+        },
+        {
+          "source": "teastore-webui",
+          "destination": "teastore-registry",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r014"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "teastore-auth",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r015"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "teastore-db",
+          "port": 3306,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r016"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "teastore-image",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r017"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "teastore-persistence",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r018"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "teastore-recommender",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r019"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "teastore-registry",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r020"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "teastore-webui",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r021"
+        }
+      ]
+    },
+    "oam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "ObservedAccessMatrix",
+      "metadata": {
+        "runId": "example-teastore",
+        "tamSha256": "c31ad1459f47d507bef661fc2597e3cac4efdc1e064a0feddf195698b5b5852c"
+      },
+      "strategy": "full-matrix",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0
+      },
+      "plan": [
+        {
+          "id": "probe-1",
+          "relationId": "r001",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-auth"
+            },
+            "pod": "example-1"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-persistence"
+            },
+            "pod": "example-2"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-2",
+          "relationId": "r002",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-auth"
+            },
+            "pod": "example-1"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-registry"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-3",
+          "relationId": "r003",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-image"
+            },
+            "pod": "example-4"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-persistence"
+            },
+            "pod": "example-2"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-4",
+          "relationId": "r004",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-image"
+            },
+            "pod": "example-4"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-registry"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-5",
+          "relationId": "r005",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-5",
+            "ip": "192.0.2.5",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-persistence"
+            },
+            "pod": "example-5"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-6",
+            "ip": "192.0.2.6",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-db"
+            },
+            "pod": "example-6"
+          },
+          "port": 3306,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-6",
+          "relationId": "r006",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-5",
+            "ip": "192.0.2.5",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-persistence"
+            },
+            "pod": "example-5"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-registry"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-7",
+          "relationId": "r007",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-7",
+            "ip": "192.0.2.7",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-recommender"
+            },
+            "pod": "example-7"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-persistence"
+            },
+            "pod": "example-2"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-8",
+          "relationId": "r008",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-7",
+            "ip": "192.0.2.7",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-recommender"
+            },
+            "pod": "example-7"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-8",
+            "ip": "192.0.2.8",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-recommender"
+            },
+            "pod": "example-8"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-9",
+          "relationId": "r009",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-7",
+            "ip": "192.0.2.7",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-recommender"
+            },
+            "pod": "example-7"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-registry"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-10",
+          "relationId": "r010",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-9",
+            "ip": "192.0.2.9",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-webui"
+            },
+            "pod": "example-9"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-auth"
+            },
+            "pod": "example-10"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-11",
+          "relationId": "r011",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-9",
+            "ip": "192.0.2.9",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-webui"
+            },
+            "pod": "example-9"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-11",
+            "ip": "192.0.2.11",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-image"
+            },
+            "pod": "example-11"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-12",
+          "relationId": "r012",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-9",
+            "ip": "192.0.2.9",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-webui"
+            },
+            "pod": "example-9"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-persistence"
+            },
+            "pod": "example-2"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-13",
+          "relationId": "r013",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-9",
+            "ip": "192.0.2.9",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-webui"
+            },
+            "pod": "example-9"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-8",
+            "ip": "192.0.2.8",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-recommender"
+            },
+            "pod": "example-8"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-14",
+          "relationId": "r014",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-9",
+            "ip": "192.0.2.9",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-webui"
+            },
+            "pod": "example-9"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-registry"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-15",
+          "relationId": "r015",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-12"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-auth"
+            },
+            "pod": "example-10"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-16",
+          "relationId": "r016",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-12"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-6",
+            "ip": "192.0.2.6",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-db"
+            },
+            "pod": "example-6"
+          },
+          "port": 3306,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-17",
+          "relationId": "r017",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-12"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-11",
+            "ip": "192.0.2.11",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-image"
+            },
+            "pod": "example-11"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-18",
+          "relationId": "r018",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-12"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-persistence"
+            },
+            "pod": "example-2"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-19",
+          "relationId": "r019",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-12"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-8",
+            "ip": "192.0.2.8",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-recommender"
+            },
+            "pod": "example-8"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-20",
+          "relationId": "r020",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-12"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-registry"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-21",
+          "relationId": "r021",
+          "source": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-12"
+          },
+          "destination": {
+            "namespace": "kltn-s4-teastore",
+            "uid": "demo-13",
+            "ip": "192.0.2.13",
+            "node": "example-node",
+            "labels": {
+              "app": "teastore",
+              "run": "teastore-webui"
+            },
+            "pod": "example-13"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ],
+      "attempts": [
+        {
+          "probeId": "probe-1",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:33.630306+00:00",
+          "finishedAt": "2026-10-23T02:23:33.630713+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-2",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:36.098519+00:00",
+          "finishedAt": "2026-10-23T02:23:36.098784+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-3",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:38.625346+00:00",
+          "finishedAt": "2026-10-23T02:23:38.625614+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-4",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:41.867866+00:00",
+          "finishedAt": "2026-10-23T02:23:41.868181+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-5",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:44.251946+00:00",
+          "finishedAt": "2026-10-23T02:23:44.252240+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-6",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:46.542846+00:00",
+          "finishedAt": "2026-10-23T02:23:46.543132+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-7",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:48.854880+00:00",
+          "finishedAt": "2026-10-23T02:23:48.855124+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-8",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:51.144149+00:00",
+          "finishedAt": "2026-10-23T02:23:51.144497+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-9",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:53.427719+00:00",
+          "finishedAt": "2026-10-23T02:23:53.427980+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-10",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:55.762046+00:00",
+          "finishedAt": "2026-10-23T02:23:55.763293+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-11",
+          "number": 1,
+          "startedAt": "2026-10-23T02:23:58.046065+00:00",
+          "finishedAt": "2026-10-23T02:23:58.049217+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-12",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:00.324497+00:00",
+          "finishedAt": "2026-10-23T02:24:00.327840+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-13",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:02.637495+00:00",
+          "finishedAt": "2026-10-23T02:24:02.637943+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-14",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:05.054538+00:00",
+          "finishedAt": "2026-10-23T02:24:05.054783+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-15",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:07.393786+00:00",
+          "finishedAt": "2026-10-23T02:24:08.394987+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-16",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:11.822924+00:00",
+          "finishedAt": "2026-10-23T02:24:12.823937+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-17",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:15.447442+00:00",
+          "finishedAt": "2026-10-23T02:24:16.448613+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-18",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:19.043971+00:00",
+          "finishedAt": "2026-10-23T02:24:20.045132+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-19",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:22.611424+00:00",
+          "finishedAt": "2026-10-23T02:24:23.611870+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-20",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:26.066988+00:00",
+          "finishedAt": "2026-10-23T02:24:27.068278+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-21",
+          "number": 1,
+          "startedAt": "2026-10-23T02:24:29.576924+00:00",
+          "finishedAt": "2026-10-23T02:24:30.578158+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        }
+      ]
+    }
+  },
+  "online-boutique": {
+    "tam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "TargetAccessMatrix",
+      "metadata": {
+        "name": "online-boutique",
+        "revision": "s4-candidate-1"
+      },
+      "workloads": [
+        {
+          "id": "adservice",
+          "kind": "Deployment",
+          "name": "adservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "adservice"
+          }
+        },
+        {
+          "id": "cartservice",
+          "kind": "Deployment",
+          "name": "cartservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "cartservice"
+          }
+        },
+        {
+          "id": "checkoutservice",
+          "kind": "Deployment",
+          "name": "checkoutservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "checkoutservice"
+          }
+        },
+        {
+          "id": "currencyservice",
+          "kind": "Deployment",
+          "name": "currencyservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "currencyservice"
+          }
+        },
+        {
+          "id": "emailservice",
+          "kind": "Deployment",
+          "name": "emailservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "emailservice"
+          }
+        },
+        {
+          "id": "frontend",
+          "kind": "Deployment",
+          "name": "frontend",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "frontend"
+          }
+        },
+        {
+          "id": "loadgenerator",
+          "kind": "Deployment",
+          "name": "loadgenerator",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "loadgenerator"
+          }
+        },
+        {
+          "id": "paymentservice",
+          "kind": "Deployment",
+          "name": "paymentservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "paymentservice"
+          }
+        },
+        {
+          "id": "productcatalogservice",
+          "kind": "Deployment",
+          "name": "productcatalogservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "productcatalogservice"
+          }
+        },
+        {
+          "id": "recommendationservice",
+          "kind": "Deployment",
+          "name": "recommendationservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "recommendationservice"
+          }
+        },
+        {
+          "id": "redis-cart",
+          "kind": "Deployment",
+          "name": "redis-cart",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "redis-cart"
+          }
+        },
+        {
+          "id": "shippingservice",
+          "kind": "Deployment",
+          "name": "shippingservice",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "app": "shippingservice"
+          }
+        },
+        {
+          "id": "npg-witness",
+          "kind": "Deployment",
+          "name": "npg-witness",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "npg-helper": "npg-witness"
+          }
+        },
+        {
+          "id": "npg-outsider",
+          "kind": "Deployment",
+          "name": "npg-outsider",
+          "namespace": "kltn-s4-online-boutique",
+          "matchLabels": {
+            "npg-helper": "npg-outsider"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "source": "cartservice",
+          "destination": "redis-cart",
+          "port": 6379,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r001"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "cartservice",
+          "port": 7070,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r002"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "currencyservice",
+          "port": 7000,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r003"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "emailservice",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r004"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "paymentservice",
+          "port": 50051,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r005"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "productcatalogservice",
+          "port": 3550,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r006"
+        },
+        {
+          "source": "checkoutservice",
+          "destination": "shippingservice",
+          "port": 50051,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r007"
+        },
+        {
+          "source": "frontend",
+          "destination": "adservice",
+          "port": 9555,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r008"
+        },
+        {
+          "source": "frontend",
+          "destination": "cartservice",
+          "port": 7070,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r009"
+        },
+        {
+          "source": "frontend",
+          "destination": "checkoutservice",
+          "port": 5050,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r010"
+        },
+        {
+          "source": "frontend",
+          "destination": "currencyservice",
+          "port": 7000,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r011"
+        },
+        {
+          "source": "frontend",
+          "destination": "productcatalogservice",
+          "port": 3550,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r012"
+        },
+        {
+          "source": "frontend",
+          "destination": "recommendationservice",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r013"
+        },
+        {
+          "source": "frontend",
+          "destination": "shippingservice",
+          "port": 50051,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r014"
+        },
+        {
+          "source": "loadgenerator",
+          "destination": "frontend",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r015"
+        },
+        {
+          "source": "recommendationservice",
+          "destination": "productcatalogservice",
+          "port": 3550,
+          "protocol": "TCP",
+          "expected": "allow",
+          "id": "r016"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "adservice",
+          "port": 9555,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r017"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "cartservice",
+          "port": 7070,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r018"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "checkoutservice",
+          "port": 5050,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r019"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "currencyservice",
+          "port": 7000,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r020"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "emailservice",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r021"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "frontend",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r022"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "paymentservice",
+          "port": 50051,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r023"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "productcatalogservice",
+          "port": 3550,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r024"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "recommendationservice",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r025"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "redis-cart",
+          "port": 6379,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r026"
+        },
+        {
+          "source": "npg-outsider",
+          "destination": "shippingservice",
+          "port": 50051,
+          "protocol": "TCP",
+          "expected": "deny",
+          "id": "r027"
+        }
+      ]
+    },
+    "oam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "ObservedAccessMatrix",
+      "metadata": {
+        "runId": "example-online-boutique",
+        "tamSha256": "22c76488e4082e1f9f55d1f0a53783e252f7cdcb9637e0b0c5aa9423dbf826f1"
+      },
+      "strategy": "full-matrix",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 1,
+        "retryIntervalSeconds": 0.2,
+        "settleSeconds": 0
+      },
+      "plan": [
+        {
+          "id": "probe-1",
+          "relationId": "r001",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "app": "cartservice"
+            },
+            "pod": "example-1"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "redis-cart"
+            },
+            "pod": "example-2"
+          },
+          "port": 6379,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-2",
+          "relationId": "r002",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "checkoutservice"
+            },
+            "pod": "example-3"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "app": "cartservice"
+            },
+            "pod": "example-4"
+          },
+          "port": 7070,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-3",
+          "relationId": "r003",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "checkoutservice"
+            },
+            "pod": "example-3"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-5",
+            "ip": "192.0.2.5",
+            "node": "example-node",
+            "labels": {
+              "app": "currencyservice"
+            },
+            "pod": "example-5"
+          },
+          "port": 7000,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-4",
+          "relationId": "r004",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "checkoutservice"
+            },
+            "pod": "example-3"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-6",
+            "ip": "192.0.2.6",
+            "node": "example-node",
+            "labels": {
+              "app": "emailservice"
+            },
+            "pod": "example-6"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-5",
+          "relationId": "r005",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "checkoutservice"
+            },
+            "pod": "example-3"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-7",
+            "ip": "192.0.2.7",
+            "node": "example-node",
+            "labels": {
+              "app": "paymentservice"
+            },
+            "pod": "example-7"
+          },
+          "port": 50051,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-6",
+          "relationId": "r006",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "checkoutservice"
+            },
+            "pod": "example-3"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-8",
+            "ip": "192.0.2.8",
+            "node": "example-node",
+            "labels": {
+              "app": "productcatalogservice"
+            },
+            "pod": "example-8"
+          },
+          "port": 3550,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-7",
+          "relationId": "r007",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "checkoutservice"
+            },
+            "pod": "example-3"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-9",
+            "ip": "192.0.2.9",
+            "node": "example-node",
+            "labels": {
+              "app": "shippingservice"
+            },
+            "pod": "example-9"
+          },
+          "port": 50051,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-8",
+          "relationId": "r008",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-10"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-11",
+            "ip": "192.0.2.11",
+            "node": "example-node",
+            "labels": {
+              "app": "adservice"
+            },
+            "pod": "example-11"
+          },
+          "port": 9555,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-9",
+          "relationId": "r009",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-10"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "app": "cartservice"
+            },
+            "pod": "example-4"
+          },
+          "port": 7070,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-10",
+          "relationId": "r010",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-10"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "app": "checkoutservice"
+            },
+            "pod": "example-12"
+          },
+          "port": 5050,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-11",
+          "relationId": "r011",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-10"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-5",
+            "ip": "192.0.2.5",
+            "node": "example-node",
+            "labels": {
+              "app": "currencyservice"
+            },
+            "pod": "example-5"
+          },
+          "port": 7000,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-12",
+          "relationId": "r012",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-10"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-8",
+            "ip": "192.0.2.8",
+            "node": "example-node",
+            "labels": {
+              "app": "productcatalogservice"
+            },
+            "pod": "example-8"
+          },
+          "port": 3550,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-13",
+          "relationId": "r013",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-10"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-13",
+            "ip": "192.0.2.13",
+            "node": "example-node",
+            "labels": {
+              "app": "recommendationservice"
+            },
+            "pod": "example-13"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-14",
+          "relationId": "r014",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-10",
+            "ip": "192.0.2.10",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-10"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-9",
+            "ip": "192.0.2.9",
+            "node": "example-node",
+            "labels": {
+              "app": "shippingservice"
+            },
+            "pod": "example-9"
+          },
+          "port": 50051,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-15",
+          "relationId": "r015",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-14",
+            "ip": "192.0.2.14",
+            "node": "example-node",
+            "labels": {
+              "app": "loadgenerator"
+            },
+            "pod": "example-14"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-15",
+            "ip": "192.0.2.15",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-15"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-16",
+          "relationId": "r016",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-16",
+            "ip": "192.0.2.16",
+            "node": "example-node",
+            "labels": {
+              "app": "recommendationservice"
+            },
+            "pod": "example-16"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-8",
+            "ip": "192.0.2.8",
+            "node": "example-node",
+            "labels": {
+              "app": "productcatalogservice"
+            },
+            "pod": "example-8"
+          },
+          "port": 3550,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-17",
+          "relationId": "r017",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-11",
+            "ip": "192.0.2.11",
+            "node": "example-node",
+            "labels": {
+              "app": "adservice"
+            },
+            "pod": "example-11"
+          },
+          "port": 9555,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-18",
+          "relationId": "r018",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "app": "cartservice"
+            },
+            "pod": "example-4"
+          },
+          "port": 7070,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-19",
+          "relationId": "r019",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-12",
+            "ip": "192.0.2.12",
+            "node": "example-node",
+            "labels": {
+              "app": "checkoutservice"
+            },
+            "pod": "example-12"
+          },
+          "port": 5050,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-20",
+          "relationId": "r020",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-5",
+            "ip": "192.0.2.5",
+            "node": "example-node",
+            "labels": {
+              "app": "currencyservice"
+            },
+            "pod": "example-5"
+          },
+          "port": 7000,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-21",
+          "relationId": "r021",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-6",
+            "ip": "192.0.2.6",
+            "node": "example-node",
+            "labels": {
+              "app": "emailservice"
+            },
+            "pod": "example-6"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-22",
+          "relationId": "r022",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-15",
+            "ip": "192.0.2.15",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-15"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-23",
+          "relationId": "r023",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-7",
+            "ip": "192.0.2.7",
+            "node": "example-node",
+            "labels": {
+              "app": "paymentservice"
+            },
+            "pod": "example-7"
+          },
+          "port": 50051,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-24",
+          "relationId": "r024",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-8",
+            "ip": "192.0.2.8",
+            "node": "example-node",
+            "labels": {
+              "app": "productcatalogservice"
+            },
+            "pod": "example-8"
+          },
+          "port": 3550,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-25",
+          "relationId": "r025",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-13",
+            "ip": "192.0.2.13",
+            "node": "example-node",
+            "labels": {
+              "app": "recommendationservice"
+            },
+            "pod": "example-13"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-26",
+          "relationId": "r026",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "redis-cart"
+            },
+            "pod": "example-2"
+          },
+          "port": 6379,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-27",
+          "relationId": "r027",
+          "source": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-17",
+            "ip": "192.0.2.17",
+            "node": "example-node",
+            "labels": {
+              "npg-helper": "npg-outsider"
+            },
+            "pod": "example-17"
+          },
+          "destination": {
+            "namespace": "kltn-s4-online-boutique",
+            "uid": "demo-9",
+            "ip": "192.0.2.9",
+            "node": "example-node",
+            "labels": {
+              "app": "shippingservice"
+            },
+            "pod": "example-9"
+          },
+          "port": 50051,
+          "protocol": "TCP"
+        }
+      ],
+      "attempts": [
+        {
+          "probeId": "probe-1",
+          "number": 1,
+          "startedAt": "2026-10-20T01:59:38.984918+00:00",
+          "finishedAt": "2026-10-20T01:59:38.985218+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-2",
+          "number": 1,
+          "startedAt": "2026-10-20T01:59:41.855450+00:00",
+          "finishedAt": "2026-10-20T01:59:41.855872+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-3",
+          "number": 1,
+          "startedAt": "2026-10-20T01:59:44.988812+00:00",
+          "finishedAt": "2026-10-20T01:59:44.989187+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-4",
+          "number": 1,
+          "startedAt": "2026-10-20T01:59:49.149250+00:00",
+          "finishedAt": "2026-10-20T01:59:49.149630+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-5",
+          "number": 1,
+          "startedAt": "2026-10-20T01:59:52.285481+00:00",
+          "finishedAt": "2026-10-20T01:59:52.285821+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-6",
+          "number": 1,
+          "startedAt": "2026-10-20T01:59:55.442467+00:00",
+          "finishedAt": "2026-10-20T01:59:55.442889+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-7",
+          "number": 1,
+          "startedAt": "2026-10-20T01:59:58.767276+00:00",
+          "finishedAt": "2026-10-20T01:59:58.767677+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-8",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:01.908977+00:00",
+          "finishedAt": "2026-10-20T02:00:01.909315+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-9",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:04.972246+00:00",
+          "finishedAt": "2026-10-20T02:00:04.972583+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-10",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:08.177879+00:00",
+          "finishedAt": "2026-10-20T02:00:08.178219+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-11",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:11.312052+00:00",
+          "finishedAt": "2026-10-20T02:00:11.312433+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-12",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:14.462437+00:00",
+          "finishedAt": "2026-10-20T02:00:14.463167+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-13",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:17.581932+00:00",
+          "finishedAt": "2026-10-20T02:00:17.582505+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-14",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:21.800282+00:00",
+          "finishedAt": "2026-10-20T02:00:21.800651+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-15",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:24.989636+00:00",
+          "finishedAt": "2026-10-20T02:00:24.990222+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-16",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:28.257499+00:00",
+          "finishedAt": "2026-10-20T02:00:28.257914+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-17",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:31.552671+00:00",
+          "finishedAt": "2026-10-20T02:00:32.553917+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-18",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:36.172324+00:00",
+          "finishedAt": "2026-10-20T02:00:37.173596+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-19",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:40.695588+00:00",
+          "finishedAt": "2026-10-20T02:00:41.696625+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-20",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:45.298629+00:00",
+          "finishedAt": "2026-10-20T02:00:46.300133+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-21",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:50.836974+00:00",
+          "finishedAt": "2026-10-20T02:00:51.838350+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-22",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:55.365951+00:00",
+          "finishedAt": "2026-10-20T02:00:56.367295+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-23",
+          "number": 1,
+          "startedAt": "2026-10-20T02:00:59.827143+00:00",
+          "finishedAt": "2026-10-20T02:01:00.828400+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-24",
+          "number": 1,
+          "startedAt": "2026-10-20T02:01:04.408155+00:00",
+          "finishedAt": "2026-10-20T02:01:05.409446+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-25",
+          "number": 1,
+          "startedAt": "2026-10-20T02:01:08.911237+00:00",
+          "finishedAt": "2026-10-20T02:01:09.912451+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-26",
+          "number": 1,
+          "startedAt": "2026-10-20T02:01:13.443551+00:00",
+          "finishedAt": "2026-10-20T02:01:14.444743+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-27",
+          "number": 1,
+          "startedAt": "2026-10-20T02:01:17.985231+00:00",
+          "finishedAt": "2026-10-20T02:01:18.986518+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        }
+      ]
+    }
+  },
+  "eks": {
+    "tam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "TargetAccessMatrix",
+      "metadata": {
+        "name": "ops29",
+        "revision": "1"
+      },
+      "workloads": [
+        {
+          "id": "w1",
+          "kind": "Deployment",
+          "name": "reader",
+          "namespace": "field",
+          "matchLabels": {
+            "tier": "reader"
+          }
+        },
+        {
+          "id": "w2",
+          "kind": "Deployment",
+          "name": "relay",
+          "namespace": "field",
+          "matchLabels": {
+            "tier": "relay"
+          }
+        },
+        {
+          "id": "w3",
+          "kind": "Deployment",
+          "name": "vault",
+          "namespace": "field",
+          "matchLabels": {
+            "tier": "vault"
+          }
+        },
+        {
+          "id": "w4",
+          "name": "witness",
+          "kind": "Deployment",
+          "namespace": "field",
+          "matchLabels": {
+            "component": "witness"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "id": "r1",
+          "source": "w1",
+          "destination": "w2",
+          "port": 7231,
+          "protocol": "TCP",
+          "expected": "allow"
+        },
+        {
+          "id": "r2",
+          "source": "w2",
+          "destination": "w3",
+          "port": 7232,
+          "protocol": "TCP",
+          "expected": "allow"
+        },
+        {
+          "id": "r3",
+          "source": "w1",
+          "destination": "w3",
+          "port": 7232,
+          "protocol": "TCP",
+          "expected": "deny"
+        },
+        {
+          "id": "r4",
+          "source": "w3",
+          "destination": "w1",
+          "port": 7233,
+          "protocol": "TCP",
+          "expected": "deny"
+        }
+      ]
+    },
+    "oam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "ObservedAccessMatrix",
+      "metadata": {
+        "runId": "example-eks",
+        "tamSha256": "67a82336f7a444b0e0202caef0445cb5564764f5164066c20a1fd8933678afdf"
+      },
+      "strategy": "full-matrix",
+      "config": {
+        "attempts": 1,
+        "timeoutSeconds": 2.0,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0
+      },
+      "plan": [
+        {
+          "id": "probe-1",
+          "relationId": "r1",
+          "source": {
+            "namespace": "field",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "tier": "reader"
+            },
+            "pod": "example-1"
+          },
+          "destination": {
+            "namespace": "field",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "tier": "relay"
+            },
+            "pod": "example-2"
+          },
+          "port": 7231,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-2",
+          "relationId": "r2",
+          "source": {
+            "namespace": "field",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "tier": "relay"
+            },
+            "pod": "example-3"
+          },
+          "destination": {
+            "namespace": "field",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "tier": "vault"
+            },
+            "pod": "example-4"
+          },
+          "port": 7232,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-3",
+          "relationId": "r3",
+          "source": {
+            "namespace": "field",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "tier": "reader"
+            },
+            "pod": "example-1"
+          },
+          "destination": {
+            "namespace": "field",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "tier": "vault"
+            },
+            "pod": "example-4"
+          },
+          "port": 7232,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-4",
+          "relationId": "r4",
+          "source": {
+            "namespace": "field",
+            "uid": "demo-5",
+            "ip": "192.0.2.5",
+            "node": "example-node",
+            "labels": {
+              "tier": "vault"
+            },
+            "pod": "example-5"
+          },
+          "destination": {
+            "namespace": "field",
+            "uid": "demo-6",
+            "ip": "192.0.2.6",
+            "node": "example-node",
+            "labels": {
+              "tier": "reader"
+            },
+            "pod": "example-6"
+          },
+          "port": 7233,
+          "protocol": "TCP"
+        }
+      ],
+      "attempts": [
+        {
+          "probeId": "probe-1",
+          "number": 1,
+          "startedAt": "2026-12-29T04:01:54.504056+00:00",
+          "finishedAt": "2026-12-29T04:01:56.506343+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-2",
+          "number": 1,
+          "startedAt": "2026-12-29T04:02:41.488472+00:00",
+          "finishedAt": "2026-12-29T04:02:41.488715+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-3",
+          "number": 1,
+          "startedAt": "2026-12-29T04:03:14.093633+00:00",
+          "finishedAt": "2026-12-29T04:03:16.096086+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-4",
+          "number": 1,
+          "startedAt": "2026-12-29T04:03:42.951354+00:00",
+          "finishedAt": "2026-12-29T04:03:44.953886+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        }
+      ]
+    }
+  },
+  "aws": {
+    "tam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "TargetAccessMatrix",
+      "metadata": {
+        "name": "s2-lab",
+        "revision": "1"
+      },
+      "workloads": [
+        {
+          "id": "frontend",
+          "namespace": "kltn-s2",
+          "kind": "Deployment",
+          "name": "frontend",
+          "matchLabels": {
+            "app": "frontend"
+          }
+        },
+        {
+          "id": "outsider",
+          "namespace": "kltn-s2",
+          "kind": "Deployment",
+          "name": "outsider",
+          "matchLabels": {
+            "app": "outsider"
+          }
+        },
+        {
+          "id": "control",
+          "namespace": "kltn-s2",
+          "kind": "Deployment",
+          "name": "control",
+          "matchLabels": {
+            "app": "control"
+          }
+        },
+        {
+          "id": "api",
+          "namespace": "kltn-s2",
+          "kind": "Deployment",
+          "name": "api",
+          "matchLabels": {
+            "app": "api"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "id": "frontend-to-api",
+          "source": "frontend",
+          "destination": "api",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow"
+        },
+        {
+          "id": "outsider-to-api",
+          "source": "outsider",
+          "destination": "api",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "deny"
+        },
+        {
+          "id": "control-to-api",
+          "source": "control",
+          "destination": "api",
+          "port": 8080,
+          "protocol": "TCP",
+          "expected": "allow"
+        }
+      ]
+    },
+    "oam": {
+      "apiVersion": "netpolguard/v1alpha1",
+      "kind": "ObservedAccessMatrix",
+      "metadata": {
+        "runId": "example-aws",
+        "tamSha256": "e2a45a9e139e0d60e1a8524fbf0ca0d8fd024cd6b38e5b1797f41692254d1983"
+      },
+      "strategy": "full-matrix",
+      "config": {
+        "attempts": 3,
+        "timeoutSeconds": 2.0,
+        "retryIntervalSeconds": 1,
+        "settleSeconds": 0
+      },
+      "plan": [
+        {
+          "id": "probe-1",
+          "relationId": "frontend-to-api",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-1"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "api"
+            },
+            "pod": "example-2"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-2",
+          "relationId": "frontend-to-api",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "demo-1",
+            "ip": "192.0.2.1",
+            "node": "example-node",
+            "labels": {
+              "app": "frontend"
+            },
+            "pod": "example-1"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "api"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-3",
+          "relationId": "outsider-to-api",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "app": "outsider"
+            },
+            "pod": "example-4"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "api"
+            },
+            "pod": "example-2"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-4",
+          "relationId": "outsider-to-api",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "demo-4",
+            "ip": "192.0.2.4",
+            "node": "example-node",
+            "labels": {
+              "app": "outsider"
+            },
+            "pod": "example-4"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "api"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-5",
+          "relationId": "control-to-api",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "demo-5",
+            "ip": "192.0.2.5",
+            "node": "example-node",
+            "labels": {
+              "app": "control"
+            },
+            "pod": "example-5"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "demo-2",
+            "ip": "192.0.2.2",
+            "node": "example-node",
+            "labels": {
+              "app": "api"
+            },
+            "pod": "example-2"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        },
+        {
+          "id": "probe-6",
+          "relationId": "control-to-api",
+          "source": {
+            "namespace": "kltn-s2",
+            "uid": "demo-5",
+            "ip": "192.0.2.5",
+            "node": "example-node",
+            "labels": {
+              "app": "control"
+            },
+            "pod": "example-5"
+          },
+          "destination": {
+            "namespace": "kltn-s2",
+            "uid": "demo-3",
+            "ip": "192.0.2.3",
+            "node": "example-node",
+            "labels": {
+              "app": "api"
+            },
+            "pod": "example-3"
+          },
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ],
+      "attempts": [
+        {
+          "probeId": "probe-1",
+          "number": 1,
+          "startedAt": "2026-12-30T13:54:26.640685+00:00",
+          "finishedAt": "2026-12-30T13:54:28.643049+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-1",
+          "number": 2,
+          "startedAt": "2026-12-30T13:54:37.445646+00:00",
+          "finishedAt": "2026-12-30T13:54:39.447892+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-1",
+          "number": 3,
+          "startedAt": "2026-12-30T13:54:49.013889+00:00",
+          "finishedAt": "2026-12-30T13:54:51.039121+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-2",
+          "number": 1,
+          "startedAt": "2026-12-30T13:54:59.217353+00:00",
+          "finishedAt": "2026-12-30T13:55:01.217795+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-2",
+          "number": 2,
+          "startedAt": "2026-12-30T13:55:10.814663+00:00",
+          "finishedAt": "2026-12-30T13:55:12.816005+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-2",
+          "number": 3,
+          "startedAt": "2026-12-30T13:55:21.844862+00:00",
+          "finishedAt": "2026-12-30T13:55:23.847034+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-3",
+          "number": 1,
+          "startedAt": "2026-12-30T13:55:32.046583+00:00",
+          "finishedAt": "2026-12-30T13:55:34.048849+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-3",
+          "number": 2,
+          "startedAt": "2026-12-30T13:55:43.049678+00:00",
+          "finishedAt": "2026-12-30T13:55:45.051953+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-3",
+          "number": 3,
+          "startedAt": "2026-12-30T13:55:54.048329+00:00",
+          "finishedAt": "2026-12-30T13:55:56.050685+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-4",
+          "number": 1,
+          "startedAt": "2026-12-30T13:56:04.118158+00:00",
+          "finishedAt": "2026-12-30T13:56:06.119600+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-4",
+          "number": 2,
+          "startedAt": "2026-12-30T13:56:15.349474+00:00",
+          "finishedAt": "2026-12-30T13:56:17.351983+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-4",
+          "number": 3,
+          "startedAt": "2026-12-30T13:56:26.621247+00:00",
+          "finishedAt": "2026-12-30T13:56:28.623576+00:00",
+          "outcome": "timeout",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-5",
+          "number": 1,
+          "startedAt": "2026-12-30T13:56:38.909356+00:00",
+          "finishedAt": "2026-12-30T13:56:38.909566+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-5",
+          "number": 2,
+          "startedAt": "2026-12-30T13:56:51.307067+00:00",
+          "finishedAt": "2026-12-30T13:56:51.307265+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-5",
+          "number": 3,
+          "startedAt": "2026-12-30T13:57:04.306973+00:00",
+          "finishedAt": "2026-12-30T13:57:04.307171+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-6",
+          "number": 1,
+          "startedAt": "2026-12-30T13:57:16.308586+00:00",
+          "finishedAt": "2026-12-30T13:57:16.308936+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-6",
+          "number": 2,
+          "startedAt": "2026-12-30T13:57:30.006943+00:00",
+          "finishedAt": "2026-12-30T13:57:30.007330+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        },
+        {
+          "probeId": "probe-6",
+          "number": 3,
+          "startedAt": "2026-12-30T13:57:43.109647+00:00",
+          "finishedAt": "2026-12-30T13:57:43.110049+00:00",
+          "outcome": "connected",
+          "reason": "Example replay",
+          "checks": {
+            "workloadsReady": true,
+            "policySettled": true,
+            "controlsHealthy": true,
+            "listenerVerified": true
+          }
+        }
+      ]
+    },
+    "policy": {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "api-ingress",
+        "namespace": "kltn-s2"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "api"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "app": "control"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

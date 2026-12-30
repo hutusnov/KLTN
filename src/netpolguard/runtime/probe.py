@@ -11,6 +11,7 @@ import re
 import subprocess
 import time
 
+from .progress import checkpoint
 from .core import ValidationError, plan, require
 
 
@@ -198,7 +199,8 @@ def probe(tam, client, context, timeout=2.0, attempts=2, container=None, policy_
                 "policyVerdicts": policy_verdicts, "samples": []}
     if analysis is not None:
         evidence["analysis"] = analysis
-    for flow in expected:
+    for index, flow in enumerate(expected):
+        checkpoint("probeWindow", index, len(expected))
         samples = []
         for source in (sources or inventory)[flow.source]:
             selected = container or (source["containers"][0] if len(source["containers"]) == 1 else None)
@@ -206,6 +208,7 @@ def probe(tam, client, context, timeout=2.0, attempts=2, container=None, policy_
                 if source["uid"] == destination["uid"]:
                     continue  # Same-pod traffic does not test inter-pod policy.
                 for attempt in range(attempts):
+                    checkpoint()
                     if attempt and trial_interval:
                         time.sleep(trial_interval)
                     sample = {**asdict(flow), "sourcePod": source["uid"], "destinationPod": destination["uid"],
@@ -230,6 +233,7 @@ def probe(tam, client, context, timeout=2.0, attempts=2, container=None, policy_
                         sample.update(outcome="execution-error", resultCode=4, message=str(exc))
                     samples.append(sample)
         evidence["samples"].extend(samples)
+        checkpoint("probeWindow", index+1, len(expected))
         # One success disproves a deny intent; an allow intent needs all samples.
         successes = [s["outcome"] == "connected" for s in samples]
         connected = bool(samples) and (all(successes) if expected[flow] else any(successes))
