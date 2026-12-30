@@ -97,7 +97,22 @@ Trong **Dự án**, chọn **Sao chép TAM** cạnh dự án đã lưu. Thay đ�
 
 **Chẩn đoán** giúp kiểm tra trước context, Cilium và quyền trên Pod. Khi chạy thật, CLI kiểm tra lại điều kiện và phạm vi đo. Trạng thái hiển thị theo giai đoạn, thời gian và số quan hệ đã đo trong nhóm hiện tại. Chọn **Dừng và dọn Pod** để yêu cầu dừng ở điểm kiểm tra kế tiếp. Chờ thu hồi xong. Đóng tab không hủy lệnh đã gửi. Nếu mất kết nối, mở lại dự án và xem lịch sử trước khi chạy lại. Máy chủ bị tắt đột ngột hoặc mất quyền API có thể khiến Pod chưa được dọn. Kiểm tra trường cleanup trong evidence.json, không xóa theo nhãn chung.
 
-Một bảng có nhiều namespace đích được tách thành các dự án con. Máy chủ xử lý tuần tự theo chiến lược toàn ma trận, một bộ đối chứng và một OAM cho mỗi dự án con. Nếu một lượt lỗi hoặc chưa đủ bằng chứng, nhóm tiếp theo không chạy. Xem số nhóm đã có kết quả. Chọn từng dự án con để tải dữ liệu hoặc chạy S1/S2 riêng. Cùng một namespace đích có thể có nguồn ở nhiều namespace.
+### Đo nhiều namespace đích trong một lần xác nhận
+
+Sau khi đọc cụm, chọn các Deployment thuộc những namespace đã được cấp phép và điền các quan hệ vào cùng một TAM. Ví dụ, nếu cấu hình đo cho phép các nguồn và đích này, có thể dùng bảng sau trên lab mẫu.
+
+| Nguồn | Đích | TCP | Kỳ vọng mẫu |
+|---|---|---:|---|
+| TeaStore / teastore-webui | TeaStore / teastore-auth | 8080 | Cho phép |
+| Online Boutique / frontend | TeaStore / teastore-auth | 8080 | Từ chối |
+| Online Boutique / frontend | Online Boutique / cartservice | 7070 | Cho phép |
+| TeaStore / teastore-webui | Online Boutique / cartservice | 7070 | Từ chối |
+
+1. Chọn **Lưu và chuẩn bị đo trên cụm**. Kiểm tra tên từng namespace đích và số quan hệ. Chọn **Lập kế hoạch** để xem số Pod và số lần thử dự kiến của từng nhóm.
+2. Nhập context một lần và chọn **Đo trên cụm**. Hệ thống chạy tuần tự theo thứ tự xuất hiện của đích trong TAM. Mỗi nhóm dùng chiến lược toàn ma trận, bộ đối chứng, giới hạn tài nguyên và OAM riêng. Các phép đo diễn ra ở các thời điểm khác nhau. Tránh triển khai thay đổi giữa các nhóm.
+3. Xem **Kết quả theo namespace đích** và chọn **Tải báo cáo tổng hợp JSON**. Mở từng dự án con để xem OAM và bằng chứng của đúng mã lượt đo. S1 và S2 chỉ dùng riêng trong từng dự án con.
+
+Kết luận **Đạt** yêu cầu mọi nhóm hoàn tất và mọi quan hệ khớp. Khi một nhóm phát hiện sai lệch, hệ thống tiếp tục đo các nhóm còn lại. Nếu lệnh lỗi khi điều phối hoặc người dùng dừng, các nhóm chưa chạy được liệt kê riêng. Khi thiếu bằng chứng, kết quả chung là **Chưa đủ bằng chứng**. Báo cáo vẫn giữ chi tiết các nhóm đã đo. Bảng kỳ vọng trên chỉ là ví dụ, cần đối chiếu với nhu cầu thực tế trước khi đo.
 
 ## Đo theo thay đổi
 

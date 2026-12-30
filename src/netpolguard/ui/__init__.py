@@ -24,7 +24,7 @@ from ..remediation.core import propose_rule
 from ..change_analyzer import load_snapshot
 from .guide import CATALOG, discover, inventory, problems, scope, template
 from .demo import example
-from .live import ProbeProfile
+from .live import ProbeProfile, summarize_batch
 
 HERE = Path(__file__).resolve().parent
 MODES = {
@@ -383,7 +383,7 @@ class Workbench:
             if not self.profile or body.get("confirm") != self.profile.context:
                 raise ValueError("Chưa bật quyền đo trên cụm này.")
             inventory_now = discover(self.discovery)
-            if body.get("split") is True:
+            if body.get("split", True) is True:
                 tam = body["tam"]
                 if problems(tam):
                     raise ValueError("TAM không hợp lệ.")
@@ -418,7 +418,7 @@ class Workbench:
                     root = self.save(
                         dict(name=title, tam=tam),
                         binding=dict(
-                            target="Nhiều đích", namespaces=self.discovery["namespaces"]
+                            target="Nhiều đích", namespaces=sorted({n for part in parts for n in part["namespaces"]})
                         ),
                     )
                     write(self.folder(root) / "group.json", children)
@@ -576,9 +576,16 @@ class Workbench:
                                 **child,
                                 "log": item["log"][:1400],
                                 "meta": item["meta"],
-                                "report": {"summary": item["report"].get("summary")}
-                                if item["report"]
-                                else None,
+                                "report": {
+                                    **{k: item["report"].get(k) for k in (
+                                        "summary", "runId", "tamSha256", "runtimeExecuted",
+                                        "runtimeStatus", "exitCode",
+                                    )},
+                                    "relations": [
+                                        {k: v for k, v in row.items() if k != "probes"}
+                                        for row in item["report"].get("relations", [])
+                                    ],
+                                } if item["report"] else None,
                             }
                         )
                         if item["meta"]["code"] not in (0, 1):
@@ -589,6 +596,7 @@ class Workbench:
                         cancelled=bool(self.active and self.active.get("cancel")),
                     )
                     if body["action"] == "test":
+                        summarize_batch(obj, batch)
                         write(
                             self.folder(project) / ("batch-" + uuid4().hex + ".json"),
                             batch,
