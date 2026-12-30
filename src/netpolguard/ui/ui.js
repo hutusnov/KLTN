@@ -687,15 +687,21 @@ async function snapshots() {
   }
 }
 function batchTable(data) {
-  const totals = { match: 0, 'over-permission': 0, 'under-permission': 0, untested: 0, inconclusive: 0 }
-  let n = 0
+  const title = {pass: 'Đạt', drift: 'Có sai lệch', incomplete: 'Chưa đủ bằng chứng'}
+  const summary = data.summary
+  const overall = summary
+    ? '<div class="pad" role="status"><b>' + title[data.status] + '</b> · ' +
+      data.completed + '/' + data.count + ' nhóm hoàn tất · ' +
+      (summary.totalRelations - summary.unconfirmed.length) + '/' + summary.totalRelations +
+      ' quan hệ đã xác nhận<br>Khớp ' + summary.match + ' · Thừa quyền ' +
+      summary['over-permission'] + ' · Thiếu quyền ' + summary['under-permission'] +
+      (summary.unconfirmed.length ? '<br>Chưa xác nhận ' + html(summary.unconfirmed.join(', ')) : '') +
+      (data.pendingTargets.length ? '<br>Chưa chạy ' + html(data.pendingTargets.join(', ')) : '') +
+      '</div>'
+    : '<div class="pad">Báo cáo cũ chỉ có kết quả từng nhóm.</div>'
   const body = data.items
     .map((item) => {
       const summary = item.report?.summary
-      if (summary) {
-        n++
-        for (const k in totals) totals[k] += summary[k] || 0
-      }
       return (
         '<tr><td><button data-project="' +
         html(item.id) +
@@ -704,7 +710,7 @@ function batchTable(data) {
         '</button></td><td>' +
         item.count +
         '</td><td>' +
-        html(item.error || verdict[item.meta?.code] || 'Chưa có kết quả') +
+        html(item.error || (item.complete === false ? 'Chưa đủ bằng chứng' : verdict[item.meta?.code]) || 'Chưa có kết quả') +
         '</td><td>' +
         (summary
           ? summary.match + ' / ' + summary['over-permission'] + ' / ' + summary['under-permission']
@@ -715,27 +721,13 @@ function batchTable(data) {
     .join('')
   return box(
     'Kết quả theo namespace đích',
+    overall +
     '<div class="wrap"><table><thead><tr><th>Mở dự án</th><th>Quan hệ</th><th>Trạng thái</th><th>Khớp / Thừa / Thiếu</th></tr></thead><tbody>' +
       body +
       '</tbody></table></div><div class="pad">' +
       (data.cancelled ? 'Đã dừng. ' : '') +
-      n +
-      '/' +
-      data.count +
-      ' nhóm có báo cáo. ' +
-      (n
-        ? 'Khớp ' +
-          totals.match +
-          ' · Thừa ' +
-          totals['over-permission'] +
-          ' · Thiếu ' +
-          totals['under-permission'] +
-          ' · Chưa đo ' +
-          totals.untested +
-          ' · Chưa kết luận ' +
-          totals.inconclusive
-        : '') +
-      '<p>Mỗi nhóm có OAM riêng. Chọn từng dự án để tải kết quả.</p></div>',
+      btn('batchJson', 'Tải báo cáo tổng hợp JSON', 'export') +
+      '<p>Mỗi nhóm dùng bộ đối chứng và OAM riêng. Chọn tên nhóm để xem lịch sử đo.</p></div>',
     'history',
   )
 }
@@ -1063,6 +1055,7 @@ document.addEventListener('click', (event) => {
     if (id === 'goRun') show('run')
     if (id === 'inspect') show('results')
     if (id === 'goPatch') show('patch')
+    if (id === 'batchJson') download('netpolguard-batch.json', JSON.stringify(state.batch, null, 2))
     if (id === 'json') download('report.json', JSON.stringify(run.report, null, 2))
     if (id === 'draft') {
       const files = Array.from($('#manifest').files)

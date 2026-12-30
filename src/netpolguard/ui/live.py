@@ -115,3 +115,49 @@ class ProbeProfile:
             "max-total-attempts": 900,
             "manifests": [self.manifests[n] for n in bound["namespaces"]],
         }
+
+
+
+def summarize_batch(project, batch):
+    """Keep each CLI result bound to its own witness, OAM and run ID."""
+    states = ("match", "over-permission", "under-permission")
+    totals = dict.fromkeys(states, 0)
+    targets = {w["id"]: w["namespace"] for w in project["tam"]["workloads"]}
+    pending = {r["id"]: r for r in project["tam"]["relations"]}
+    total = len(pending)
+    completed = 0
+    for item in batch["items"]:
+        report = item.get("report") or {}
+        rows = report.get("relations", [])
+        code = item.get("meta", {}).get("code")
+        valid = (
+            code in (0, 1)
+            and report.get("runtimeExecuted") is True
+            and report.get("runtimeStatus") == "complete"
+            and report.get("exitCode") == code
+            and len(rows) == item["count"]
+            and len({r["relationId"] for r in rows}) == len(rows)
+            and all(
+                r["relationId"] in pending
+                and targets[pending[r["relationId"]]["destination"]] == item["target"]
+                and r["classification"] in states
+                and all(r[k] == pending[r["relationId"]][k] for k in
+                        ("source", "destination", "expected", "port", "protocol"))
+                for r in rows
+            )
+            and bool(code) == any(r["classification"] != "match" for r in rows)
+        )
+        if valid:
+            completed += 1
+            for row in rows:
+                pending.pop(row["relationId"])
+                totals[row["classification"]] += 1
+        item["complete"] = valid
+    complete = completed == batch["count"] and not pending and not batch["cancelled"]
+    batch.update(
+        context=project["context"],
+        status=("pass" if totals["match"] == total else "drift") if complete else "incomplete",
+        completed=completed,
+        pendingTargets=[c["target"] for c in project["children"][len(batch["items"]):]],
+        summary={**totals, "totalRelations": total, "unconfirmed": list(pending)},
+    )

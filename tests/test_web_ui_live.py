@@ -111,8 +111,10 @@ class GuidedMeasurement(unittest.TestCase):
                 expected="allow",
             )
         )
+        project = self.ui.handle(self.body)["id"]
+        self.assertEqual(len(self.ui.state(project)["project"]["children"]), 2)
         with self.assertRaisesRegex(ValueError, "namespace"):
-            self.ui.handle(self.body)
+            self.ui.handle({**self.body, "split": False})
 
     def test_batch_uses_separate_witnesses_and_retains_history(self):
         self.draft["relations"].append(
@@ -134,6 +136,8 @@ class GuidedMeasurement(unittest.TestCase):
         with patch("netpolguard.ui.cli", return_value=(0, "ok")) as cli:
             result = self.ui.handle({**request, "confirm": "isolated"})
             self.assertEqual(cli.call_count, 2)
+            self.assertEqual(result["status"], "incomplete")
+            self.assertEqual(len(result["summary"]["unconfirmed"]), 2)
             self.assertEqual(self.ui.state(project)["batch"], result)
             for call, item in zip(cli.call_args_list, result["items"]):
                 path = Path(call.args[0][2]).parent
@@ -142,6 +146,35 @@ class GuidedMeasurement(unittest.TestCase):
                 self.assertEqual(
                     self.ui.state(item["id"])["history"][0]["id"], item["meta"]["id"]
                 )
+
+    def test_batch_verdict_requires_all_destinations(self):
+        self.draft["relations"].append(dict(
+            id="r2", source=self.ids["frontend"], destination=self.ids["cartservice"],
+            protocol="TCP", port=7070, expected="allow",
+        ))
+        project = self.ui.handle(self.body)["id"]
+        request = dict(op="run", id=project, mode="full", action="test", confirm="isolated")
+        def result(i, code):
+            rel = self.draft["relations"][i]
+            return dict(log="", meta=dict(code=code), report=dict(
+                runtimeExecuted=True, runtimeStatus="complete", exitCode=code,
+                relations=[dict(**rel, relationId=rel["id"],
+                    classification="under-permission" if code else "match")],
+            ))
+        for codes, status in [([0, 0], "pass"), ([1, 0], "drift"), ([3], "incomplete")]:
+            with patch.object(self.ui, "run", side_effect=[result(i,c) for i,c in enumerate(codes)]):
+                data = self.ui.handle(request)
+            self.assertEqual(data["status"], status)
+            self.assertEqual(len(data["pendingTargets"]), 2-len(codes))
+        with patch.object(self.ui, "run", return_value=result(0,0)):
+            self.assertEqual(self.ui.handle(request)["status"], "incomplete")
+        def cancel(*args):
+            self.ui.active["cancel"] = True
+            return result(0,0)
+        with patch.object(self.ui, "run", side_effect=cancel):
+            data = self.ui.handle(request)
+        self.assertEqual(data["status"], "incomplete")
+        self.assertEqual(data["summary"]["unconfirmed"], ["r2"])
 
     def test_change_aware_modes_need_snapshots(self):
         project = self.ui.handle(self.body)["id"]
